@@ -10,7 +10,8 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - La aproximación A asigna el volumen de cada barra al precio típico; no hay delta, footprint ni profundidad. No es la estrategia privada de Fabio.
 - Fede: subtitulos primarios de Dias 22/26/28/34/37/38/47 y estrategia definitiva 2026 consolidados en `FEDE_PRIMARY_RULEBOOK_2026-11-28.md`.
 - Guards aislados para CISD, SMT a favor del HTF y claridad de temporalidades: `fede_context_rules.py`. No son un modelo de entradas completo.
-- 126 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
+- Features causales Fede 2026: `fede_context_features.py` y `FEDE_CONTEXT_FEATURES_2026-11-28.md`; no generan senales.
+- 143 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -20,6 +21,8 @@ py -3 fede_smt_full_sample.py
 py -3 smt_marginal_value.py
 py -3 smt_direction_candidate.py
 py -3 amt_ohlcv_multiday.py
+py -3 fede_full_session_data.py
+py -3 fede_context_features.py
 py -3 -m unittest test_fede_context_rules.py -v
 py -3 -m unittest discover -q
 ```

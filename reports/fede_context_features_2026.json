@@ -1,0 +1,29 @@
+{
+  "status": "context_inputs_built_no_trade_signals",
+  "daily_context_rows": 132,
+  "daily_context_first_date": "2026-05-26",
+  "daily_context_last_date": "2026-11-25",
+  "previous_day_context_available": 131,
+  "previous_week_context_available": 128,
+  "htf_snapshot_rows": 264,
+  "window_bar_rows": 23760,
+  "window_counts": {
+    "asia_0800_0930": 11880,
+    "ny_am_0930_1100": 11880
+  },
+  "nq_es_common_rows": 181432,
+  "nq_es_alignment": "inner join only; no forward-fill or interpolation",
+  "outputs": [
+    "data\\derived\\fede_full_session\\MNQ_daily_context.parquet",
+    "data\\derived\\fede_full_session\\MNQ_htf_snapshots.parquet",
+    "data\\derived\\fede_full_session\\MNQ_2026_window_bars.parquet",
+    "data\\derived\\fede_full_session\\NQ_ES_1m_common.parquet"
+  ],
+  "rules_not_implemented": [
+    "Daily Bias classification; inputs are exposed, no direction label invented",
+    "swing/pivot identification and protected high/low",
+    "SMT direction mapping between which index swept the pivot",
+    "CISD anchor selection from last opposing candle/series",
+    "single-clear-FVG-on-path and the complete third 2026 setup variable"
+  ]
+}

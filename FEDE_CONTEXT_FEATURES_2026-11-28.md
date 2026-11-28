@@ -1,0 +1,42 @@
+﻿# Insumos de contexto Fede 2026 — 2026-11-28
+
+## Objetivo
+Preparar datos causales para el candidato B-2026 sin inventar una etiqueta alcista/bajista ni generar entradas antes de cerrar las reglas ambiguas.
+
+## Archivos derivados creados
+
+| Archivo | Filas | Contenido |
+|---|---:|---|
+| `MNQ_daily_context.parquet` | 132 | OHLCV diario por trading date, PDH/PDL/PDCC de la sesión anterior, rango y posición de cierre, dirección previa y niveles de la semana anterior completada. |
+| `MNQ_htf_snapshots.parquet` | 264 | Dos instantáneas por día (08:00 y 09:30 ET) con la última barra completa de 4H, 1H y 15M disponible en ese instante. |
+| `MNQ_2026_window_bars.parquet` | 23.760 | Velas 1m de las ventanas 08:00–09:30 ET y 09:30–11:00 ET, etiquetadas por sesión. |
+| `NQ_ES_1m_common.parquet` | 181.432 | NQ y ES unidos únicamente por timestamps comunes para investigación SMT; no hay forward-fill ni interpolación. |
+
+Los Parquet están en `data/derived/fede_full_session/`. La carpeta `data/` está excluida de Git; se regeneran con los scripts y los CSV locales.
+
+## Controles de causalidad
+- Daily context usa `shift(1)` para PDH/PDL/PDCC; no usa el high/low/close de la sesión actual para construir el contexto previo.
+- Previous Week se calcula por semana ISO y se desplaza una semana completa antes de unirlo a cada día. Hay 128 días con semana previa disponible; la primera semana del dataset no tiene semana anterior.
+- Los snapshots HTF incluyen solo barras marcadas completas cuyo `bucket_end` sea menor o igual al momento de apertura de la ventana.
+- En Asia 08:00, el último 4H completo disponible termina a las 06:00; el 1H y 15M más recientes terminan a las 08:00.
+- En NY AM 09:30, el último 4H completo sigue terminando a las 06:00; el 1H termina a las 09:00 y el 15M a las 09:30.
+- Cada ventana tiene exactamente 90 barras por sesión: 11.880 Asia y 11.880 NY AM.
+- Las comparaciones NQ/ES usan inner join por timestamp. Los ocho timestamps no compartidos se excluyen, no se rellenan.
+
+## Qué NO hace este módulo
+- No decide Daily Bias alcista/bajista. Solo expone sus insumos previos.
+- No identifica swings, protected highs/lows ni la dirección de SMT a partir del activo que barrió el nivel.
+- No selecciona automáticamente el ancla CISD.
+- No detecta el FVG único en el camino a liquidez ni clasifica las tres variables de entrada 2026.
+- No genera señales ni simula operaciones.
+
+## Comandos
+```powershell
+py -3 fede_full_session_data.py
+py -3 fede_context_features.py
+py -3 -m unittest test_fede_full_session_data.py -v
+py -3 -m unittest test_fede_context_features.py -v
+```
+
+## Siguiente paso
+Validar visualmente en ejemplos oficiales el swing que se compara en SMT y el nivel exacto del ancla CISD. Después implementar B-2026 como candidato separado, usando los snapshots como contexto y los dos conjuntos de ventanas como marcos de ejecución. Mantener B-2025 congelado como baseline.

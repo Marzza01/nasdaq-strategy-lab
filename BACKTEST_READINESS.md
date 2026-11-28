@@ -38,13 +38,20 @@ La aproximación de perfil asigna todo el volumen de cada vela al precio típico
 
 Los subtitulos son automaticos y pueden contener errores. La seleccion exacta del ancla CISD, el pivote/swing de SMT y la mecanica completa de la tercera variable 2026 siguen abiertos. `fede_context_rules.py` contiene solo guardas aisladas, no un sistema de entradas ni una reproduccion completa.
 
+## Insumos causales Fede 2026
+`fede_context_features.py` ya genera 132 filas de contexto diario (PDH/PDL/PDCC y semana previa), 264 snapshots HTF a las 08:00/09:30 ET, 23.760 barras MNQ para las dos ventanas y 181.432 pares NQ/ES sincronizados. Los snapshots solo incluyen barras 4H/1H/15M completas que ya cerraron al momento de consulta. No se etiqueta Daily Bias ni se generan se?ales todav?a. Ver `FEDE_CONTEXT_FEATURES_2026-11-28.md`.
+
 ## Datos y limitaciones
-- MultiAlphas sample 1m: ES 181.433 filas; NQ 181.439; MNQ 181.440. 132 sesiones completas (2026-05-26 a 2026-11-25), 120 barras RTH por sesión y timestamps alineados.
-- Cero duplicados, celdas nulas, OHLCV inválidas o precios fuera de tick.
-- La página pública declara UTC/bar-start y especificaciones de contrato, pero no identifica los contratos fechados ni documenta el método de rollover/ajuste.
-- OHLCV no proporciona lado agresor, BBO ni profundidad; no valida absorción pasiva.
+- CSV bruto 1m MultiAlphas: ES 181.433 filas; NQ 181.439; MNQ 181.440. 132 trading dates (2026-05-26 a 2026-11-25), sesion CME 18:00-17:00 ET con pausa 17:00-18:00.
+- 129 sesiones de 1.380 minutos y 3 sesiones observadas de 1.140 minutos (2026-06-19, 2026-07-03 y 2026-09-07). El 2026-07-03 NQ tiene un minuto adicional faltante.
+- Cero timestamps duplicados, nulos, OHLC invalido, volumen negativo o precios fuera del tick 0,25.
+- 181.432 timestamps comunes ES/NQ/MNQ; 7 minutos NQ/MNQ sin ES y 1 minuto ES sin NQ/MNQ. No se interpola ni se hace forward-fill.
+- 15 Parquet derivados localmente: ES/NQ/MNQ en 5m, 15m, 1h, 4h y diario. 4H anclado a 18:00 ET; la ultima barra de sesion completa es de 3h. Comparar el anclaje con la plataforma antes de congelar reglas.
+- La pagina publica declara UTC/bar-start y especificaciones de contrato, pero no identifica los contratos fechados ni documenta el metodo de rollover/ajuste.
+- OHLCV no proporciona lado agresor, BBO ni profundidad; no valida absorcion pasiva.
 - Las operaciones simuladas se infieren de barras de 1 minuto; stop-first si stop y objetivo aparecen en la misma barra.
-- El tramo septiembre-noviembre se había examinado antes con un proxy MNQ sin SMT; no llamarlo holdout independiente. El tramo mayo-agosto tampoco es forward testing.
+- El tramo septiembre-noviembre ya se habia examinado con un proxy MNQ; la muestra completa sigue siendo exploratoria, no holdout ni forward test.
+- Auditoria y comandos: `FULL_SESSION_DATA_AUDIT_2026-11-28.md`, `fede_full_session_data.py`.
 
 ## Siguiente trabajo
 1. Revisar visualmente ejemplos primarios para fijar swings SMT y el nivel ancla CISD; no inferir una regla mecanica donde la fuente es ambigua.
@@ -54,6 +61,6 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Verificar rollover/procedencia, congelar reglas y reservar un holdout cronologico intacto antes de paper trading prospectivo.
 
 ## Estado operativo
-- Suite completa tras anadir guards de contexto Fede: 126/126 pruebas tecnicas.
+- Suite completa tras anadir guards, auditoria de sesion y features causales: 143/143 pruebas tecnicas.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.

@@ -1,4 +1,4 @@
-﻿# Fede Esses — regla primaria consolidada y reconciliación 2025–2026
+# Fede Esses — regla primaria consolidada y reconciliación 2025–2026
 Fecha de extracción: 2026-11-28
 
 ## Calidad de la evidencia
@@ -125,7 +125,7 @@ El video de agosto de 2026 es la especificación de estrategia más reciente. Lo
 - Su IFVG proxy no exige el filtro de un solo FVG claro en el camino a liquidez.
 - No existe detección CISD validada por ancla/sweep ni la secuencia de retesteo de la estrategia 2026.
 - No modela las tres variables/ventanas de la estrategia 2026 ni el límite de una operación por sesión.
-- Las barras históricas de 1m disponibles cubren solo 09:30–11:30 ET en 132 sesiones; no bastan para reconstruir fielmente Asia, premarket, sesiones completas, PDCC, diario, semanal y 4H. El dataset tick disponible cubre un solo día y dos horas.
+- Raw 1m CSV files for ES/NQ/MNQ cover 132 CME trading sessions (2026-05-26 to 2026-11-25), from 18:00 ET to 17:00 ET; the earlier research loader was what filtered 09:30-11:30. Derived 5m, 15m, 1h, 4h and daily bars now support Daily Bias and the 2026 windows. Audit flags three 1,140-minute sessions, seven NQ/MNQ timestamps absent from ES, one ES timestamp absent from NQ/MNQ, and incomplete ES/NQ bars; no interpolation. See `FULL_SESSION_DATA_AUDIT_2026-11-28.md`. OHLCV still lacks aggressor side, BBO and depth.
 
 ## 8. Decisión de investigación
 1. Congelar los proxies actuales como baselines; no optimizarlos para perseguir rentabilidad sobre la misma muestra.
