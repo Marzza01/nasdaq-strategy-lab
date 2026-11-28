@@ -1,0 +1,67 @@
+{
+  "status": "exploratory_one_previously_seen_session",
+  "instrument": "NQZ6",
+  "date": "2026-11-09",
+  "source_rows": 710815,
+  "parameters": {
+    "profile_window_minutes": 20,
+    "bin_points": 2,
+    "value_area": 0.7,
+    "location_tolerance_points": 4,
+    "delta_fraction": 0.15
+  },
+  "funnel": {
+    "outside_value": 57,
+    "location_lvn": 19,
+    "aggression_confirmed": 1
+  },
+  "models": {
+    "baseline_A": {
+      "trades": 2,
+      "net_usd": 180.0,
+      "max_drawdown_usd": 410.0,
+      "wins": 1,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:10:00+00:00",
+          "entry": "2026-11-09T15:11:00+00:00",
+          "exit": "2026-11-09T15:11:00+00:00",
+          "side": 1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "signal": "2026-11-09T15:51:00+00:00",
+          "entry": "2026-11-09T15:52:00+00:00",
+          "exit": "2026-11-09T15:56:00+00:00",
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ]
+    },
+    "A_profile_proxy": {
+      "trades": 1,
+      "net_usd": -410.0,
+      "max_drawdown_usd": 410.0,
+      "wins": 0,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:10:00+00:00",
+          "entry": "2026-11-09T15:11:00+00:00",
+          "exit": "2026-11-09T15:11:00+00:00",
+          "side": 1,
+          "net": -410.0,
+          "reason": "stop"
+        }
+      ]
+    },
+    "C_profile_ifvg_agreement": {
+      "trades": 0,
+      "net_usd": 0,
+      "max_drawdown_usd": 0,
+      "wins": 0,
+      "ledger": []
+    }
+  }
+}
