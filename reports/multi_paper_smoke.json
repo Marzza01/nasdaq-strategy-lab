@@ -1,0 +1,85 @@
+{
+  "status": "offline_dual_market_replay_not_live",
+  "date": "2026-11-09",
+  "instrument": "NQZ6",
+  "reference": "ESZ6",
+  "primary_ticks": 244911,
+  "closed_reference_bars": 119,
+  "model_versions": {
+    "A": "migration",
+    "B": "IFVG_SMT",
+    "C": "SMT_value_context"
+  },
+  "limitations": [
+    "precomputed ES bars exposed only at minute boundary",
+    "no live feed or quote-aware execution",
+    "no account risk gate yet",
+    "previously seen session"
+  ],
+  "models": {
+    "A": {
+      "trades": 1,
+      "net_usd": 590.0,
+      "ledger": [
+        {
+          "entry_ns": 1794239520009000000,
+          "exit_ns": 1794239764857016000,
+          "signal_minute": 29903991,
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ],
+      "opening_virtual_balance": 25000,
+      "closing_virtual_balance": 25590.0
+    },
+    "B": {
+      "trades": 3,
+      "net_usd": 755.0,
+      "ledger": [
+        {
+          "entry_ns": 1794236460012000000,
+          "exit_ns": 1794236514817000000,
+          "signal_minute": 29903940,
+          "side": -1,
+          "net": -425.0,
+          "reason": "stop"
+        },
+        {
+          "entry_ns": 1794236940007000000,
+          "exit_ns": 1794237016557000000,
+          "signal_minute": 29903948,
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        },
+        {
+          "entry_ns": 1794240300002000000,
+          "exit_ns": 1794240561278060000,
+          "signal_minute": 29904004,
+          "side": -1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ],
+      "opening_virtual_balance": 25000,
+      "closing_virtual_balance": 25755.0
+    },
+    "C": {
+      "trades": 1,
+      "net_usd": 590.0,
+      "ledger": [
+        {
+          "entry_ns": 1794236940007000000,
+          "exit_ns": 1794237016557000000,
+          "signal_minute": 29903948,
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ],
+      "opening_virtual_balance": 25000,
+      "closing_virtual_balance": 25590.0
+    }
+  }
+}
