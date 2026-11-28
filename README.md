@@ -5,10 +5,10 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 ## Estado al 2026-11-28
 - 132 sesiones sincronizadas ES/NQ/MNQ de 09:30 a 11:30 ET, con 120 barras de un minuto por instrumento y sesión.
 - Validador de integridad: cero duplicados, nulos, OHLCV inválidas y precios fuera de tick; metodología de rollover del proveedor aún no documentada.
-- Evaluación de cuatro variantes B: ninguna rentable en la muestra completa. B base + SMT: 349 operaciones, PF 0,792, neto simulado -$1.872,50.
-- Diagnóstico marginal SMT: señales aceptadas con expectativa -$6,74 frente a -$3,97 de rechazadas en B base; intervalo por sesión incluye cero. Los shorts aceptados del B base fueron particularmente débiles (-$9,44 por evento), sin evidencia suficiente para cambiar dirección o reglas.
-- Auditoría de fuentes de Fede: IFVG confirmado como concepto central en su canal oficial; reglas completas de DOL, CISD, sesgo superior, horarios y gestión aún no extraídas de material primario.
-- 91 pruebas técnicas; el número de pruebas no mide rentabilidad.
+- Evaluación de cuatro variantes B: ninguna rentable en la muestra completa. B base + SMT original: 349 operaciones, PF 0,792, neto simulado -$1.872,50.
+- Diagnóstico marginal: el SMT original no muestra mejora predictiva; una convención alternativa de un resumen no oficial muestra resultados mixtos y queda aislada, no promovida.
+- Fuentes de Fede: IFVG aparece como concepto central en su canal oficial; reglas completas aún pendientes de revisar en material primario.
+- 95 pruebas técnicas; el número de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -16,6 +16,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 py -3 market_data_audit.py
 py -3 fede_smt_full_sample.py
 py -3 smt_marginal_value.py
+py -3 smt_direction_candidate.py
 py -3 -m unittest discover -q
 ```
 
