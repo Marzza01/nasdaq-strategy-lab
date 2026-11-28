@@ -1,0 +1,146 @@
+{
+  "status": "exploratory_same_session_trade_prints_not_quote_fills",
+  "instrument": "NQZ6",
+  "date": "2026-11-09",
+  "source_rows": 710815,
+  "models": {
+    "A_original": {
+      "trades": 2,
+      "wins": 1,
+      "net_usd": 180.0,
+      "closed_drawdown_usd": 410.0,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:10:00+00:00",
+          "entry_ns": 1794237060081000000,
+          "exit_ns": 1794237078924011000,
+          "entry_price": 27809.75,
+          "exit_price": 27789.5,
+          "side": 1,
+          "reason": "stop",
+          "net": -410.0
+        },
+        {
+          "signal": "2026-11-09T15:51:00+00:00",
+          "entry_ns": 1794239520009000000,
+          "exit_ns": 1794239764857016000,
+          "entry_price": 27934.5,
+          "exit_price": 27964.25,
+          "side": 1,
+          "reason": "target",
+          "net": 590.0
+        }
+      ]
+    },
+    "B_original": {
+      "trades": 7,
+      "wins": 1,
+      "net_usd": -1915.0,
+      "closed_drawdown_usd": 1915.0,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:00:00+00:00",
+          "entry_ns": 1794236460012000000,
+          "exit_ns": 1794236514817000000,
+          "entry_price": 27744.25,
+          "exit_price": 27765.25,
+          "side": -1,
+          "reason": "stop",
+          "net": -425.0
+        },
+        {
+          "signal": "2026-11-09T15:07:00+00:00",
+          "entry_ns": 1794236880003000000,
+          "exit_ns": 1794236918607000000,
+          "entry_price": 27719.0,
+          "exit_price": 27739.5,
+          "side": -1,
+          "reason": "stop",
+          "net": -415.0
+        },
+        {
+          "signal": "2026-11-09T15:39:00+00:00",
+          "entry_ns": 1794238800007000000,
+          "exit_ns": 1794238835943000000,
+          "entry_price": 27829.75,
+          "exit_price": 27850.0,
+          "side": -1,
+          "reason": "stop",
+          "net": -410.0
+        },
+        {
+          "signal": "2026-11-09T16:00:00+00:00",
+          "entry_ns": 1794240060001000000,
+          "exit_ns": 1794240075350000000,
+          "entry_price": 27965.25,
+          "exit_price": 27985.5,
+          "side": -1,
+          "reason": "stop",
+          "net": -410.0
+        },
+        {
+          "signal": "2026-11-09T16:04:00+00:00",
+          "entry_ns": 1794240300002000000,
+          "exit_ns": 1794240561278060000,
+          "entry_price": 27946.0,
+          "exit_price": 27916.25,
+          "side": -1,
+          "reason": "target",
+          "net": 590.0
+        },
+        {
+          "signal": "2026-11-09T16:13:00+00:00",
+          "entry_ns": 1794240840020000000,
+          "exit_ns": 1794241031162000000,
+          "entry_price": 27905.5,
+          "exit_price": 27926.0,
+          "side": -1,
+          "reason": "stop",
+          "net": -415.0
+        },
+        {
+          "signal": "2026-11-09T16:20:00+00:00",
+          "entry_ns": 1794241260020000000,
+          "exit_ns": 1794241271200000000,
+          "entry_price": 27879.75,
+          "exit_price": 27901.0,
+          "side": -1,
+          "reason": "stop",
+          "net": -430.0
+        }
+      ]
+    },
+    "C_original": {
+      "trades": 0,
+      "wins": 0,
+      "net_usd": 0,
+      "closed_drawdown_usd": 0,
+      "ledger": []
+    },
+    "A_profile": {
+      "trades": 1,
+      "wins": 0,
+      "net_usd": -410.0,
+      "closed_drawdown_usd": 410.0,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:10:00+00:00",
+          "entry_ns": 1794237060081000000,
+          "exit_ns": 1794237078924011000,
+          "entry_price": 27809.75,
+          "exit_price": 27789.5,
+          "side": 1,
+          "reason": "stop",
+          "net": -410.0
+        }
+      ]
+    },
+    "C_profile": {
+      "trades": 0,
+      "wins": 0,
+      "net_usd": 0,
+      "closed_drawdown_usd": 0,
+      "ledger": []
+    }
+  }
+}
