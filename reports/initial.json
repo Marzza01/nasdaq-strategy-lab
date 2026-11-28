@@ -1,0 +1,112 @@
+{
+  "status": "one_session_exploratory_not_validated",
+  "instrument": "NQZ6",
+  "date": "2026-11-09",
+  "session_utc": "14:30-16:30",
+  "bars": 120,
+  "source_rows": 710815,
+  "assumptions": {
+    "stop_points": 20.0,
+    "target_points": 30.0,
+    "slippage_points_per_side": 0.25,
+    "round_trip_fee_usd": 5.0,
+    "point_value_usd": 20.0
+  },
+  "models": {
+    "A_order_flow_proxy": {
+      "trades": 2,
+      "net_usd": 180.0,
+      "max_drawdown_usd": 410.0,
+      "wins": 1,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:10:00+00:00",
+          "entry": "2026-11-09T15:11:00+00:00",
+          "exit": "2026-11-09T15:11:00+00:00",
+          "side": 1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "signal": "2026-11-09T15:51:00+00:00",
+          "entry": "2026-11-09T15:52:00+00:00",
+          "exit": "2026-11-09T15:56:00+00:00",
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ]
+    },
+    "B_ifvg_invalidation_proxy": {
+      "trades": 7,
+      "net_usd": -1870.0,
+      "max_drawdown_usd": 1870.0,
+      "wins": 1,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:00:00+00:00",
+          "entry": "2026-11-09T15:01:00+00:00",
+          "exit": "2026-11-09T15:01:00+00:00",
+          "side": -1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "signal": "2026-11-09T15:07:00+00:00",
+          "entry": "2026-11-09T15:08:00+00:00",
+          "exit": "2026-11-09T15:08:00+00:00",
+          "side": -1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "signal": "2026-11-09T15:39:00+00:00",
+          "entry": "2026-11-09T15:40:00+00:00",
+          "exit": "2026-11-09T15:40:00+00:00",
+          "side": -1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "signal": "2026-11-09T16:00:00+00:00",
+          "entry": "2026-11-09T16:01:00+00:00",
+          "exit": "2026-11-09T16:01:00+00:00",
+          "side": -1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "signal": "2026-11-09T16:04:00+00:00",
+          "entry": "2026-11-09T16:05:00+00:00",
+          "exit": "2026-11-09T16:09:00+00:00",
+          "side": -1,
+          "net": 590.0,
+          "reason": "target"
+        },
+        {
+          "signal": "2026-11-09T16:13:00+00:00",
+          "entry": "2026-11-09T16:14:00+00:00",
+          "exit": "2026-11-09T16:17:00+00:00",
+          "side": -1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "signal": "2026-11-09T16:20:00+00:00",
+          "entry": "2026-11-09T16:21:00+00:00",
+          "exit": "2026-11-09T16:21:00+00:00",
+          "side": -1,
+          "net": -410.0,
+          "reason": "stop"
+        }
+      ]
+    },
+    "C_same_bar_agreement": {
+      "trades": 0,
+      "net_usd": 0,
+      "max_drawdown_usd": 0,
+      "wins": 0,
+      "ledger": []
+    }
+  }
+}
