@@ -1,0 +1,141 @@
+﻿# Fede Esses — regla primaria consolidada y reconciliación 2025–2026
+Fecha de extracción: 2026-11-28
+
+## Calidad de la evidencia
+Las reglas siguientes se extrajeron de subtítulos automáticos en español de videos publicados en el canal oficial de Fede Esses. Los subtítulos pueden contener errores de reconocimiento (por ejemplo, CISD transcrito como «SIST/SIB» e IFVG como «IFBG»). Los timestamps permiten volver al video original. Esto es extracción de subtítulos, no transcripción revisada ni auditoría de sus resultados financieros.
+
+**Jerarquía aplicada:** el video de estrategia definitiva de agosto de 2026 tiene prioridad sobre el plan del Bootcamp de marzo de 2025 cuando difieren horario, número de operaciones o riesgo. Los conceptos técnicos del Bootcamp siguen sirviendo como explicación, salvo contradicción expresa.
+
+## Fuentes primarias y marcas de tiempo
+
+| Lección | Fecha de publicación | Video oficial | Secciones relevantes |
+|---|---|---|---|
+| Daily Bias — Día 22 | 2025-03-10 | https://www.youtube.com/watch?v=pF3-VLd0Tgg | 01:00–10:00 marco temporal; 10:00–16:00 PDH/PDL y PDCC; 19:00–25:00 ejecución; 28:00–32:00 estructura y continuación |
+| SMT — Día 26 | 2025-03-14 | https://www.youtube.com/watch?v=l568b_-taTY | 02:00–06:00 DXY y pares correlacionados; 06:00–11:00 NQ/ES y ejemplos; 11:00–14:00 vigencia y contexto HTF; 15:00–18:00 protected high/low y salida |
+| IFVG — Día 28 | 2025-03-16 | https://www.youtube.com/watch?v=NTnjdu_rwWI | 01:28–04:34 definición y contexto; 06:16–08:18 entrada/SL/target; 09:29–10:37 FVG único y cambio de timeframe; 11:08–14:44 cierre del cuerpo y claridad |
+| CISD — Día 34 | 2025-03-22 | https://www.youtube.com/watch?v=9p50OI_ZkOQ | 00:00–06:00 definición, sweep y cierre; 08:00–11:00 ejemplo con SMT/IFVG; 13:00–16:00 CISD de 5m y confirmaciones; 16:00–20:00 respeto/retesteo |
+| Cuándo NO operar — Día 37 | 2025-03-25 | https://www.youtube.com/watch?v=nc1xNRpbQqk | 00:00–02:00 cinco preguntas; 04:00–10:00 tres pilares y sobrecompra/sobreventa; 11:00–16:00 bias partido y estructura interna; 26:00–30:00 lateralidad/no-trade |
+| Mi estrategia — Día 38 | 2025-03-26 | https://www.youtube.com/watch?v=VYPi2B-B7aw | 02:00–06:00 modelo inicial; 06:00–10:00 plan y setup A+; 12:00–18:00 SMT/CISD/IFVG y gestión; 28:00–38:00 matices y ejemplos |
+| Top-down — Día 47 | 2025-04-04 (según orden de playlist; verificar metadatos) | https://www.youtube.com/watch?v=IBQs-wdBQ6g | 00:00–08:00 contexto HTF y ejecución; 08:00–14:00 sweep + POI + entrada; 20:00–28:00 no forzar SMT y no bajar timeframe sin claridad |
+| Estrategia definitiva 2026 | 2026-08-27 | https://www.youtube.com/watch?v=IzV6U0RjU7k | 06:00–14:00 sesiones y tres variables; 14:00–20:00 ejemplos y BE; 20:00–22:00 plan de riesgo |
+
+## 1. Estrategia más reciente: video definitivo 2026
+
+### Horarios
+- Dos ventanas operativas que presenta como válidas, hora de Nueva York: Asia 08:00–09:30 y New York AM 09:30–11:00.
+- Recomienda entrar a los gráficos 15 minutos antes de la sesión y cerrarlos al terminar la ventana elegida.
+- Esta regla sustituye el horario exclusivo NY AM del plan del Bootcamp 2025 cuando se esté reconstruyendo su versión 2026.
+
+### Tres componentes esenciales
+Fede resume la estrategia en tres elementos: **toma de liquidez, IFVG y objetivo claro**. El contexto de temporalidades superiores sigue siendo necesario; no es una señal mecánica aislada.
+
+### Tres variables/modelos de oportunidad
+1. **Manipulación en la apertura:** la sesión toma liquidez, reacciona en un punto de interés y genera IFVG para incorporarse al movimiento hacia un objetivo claro.
+2. **Continuación:** si no aparece una manipulación/entrada temprana, la apertura puede expandir; se espera retroceso a un punto de interés y una continuación con IFVG.
+3. **Retroceso:** si no aparece una oportunidad válida ni en manipulación ni en continuación, espera un retroceso a una zona con sentido y busca el modelo correspondiente.
+
+La explicación de la tercera variable es menos mecánica que las dos primeras en los subtítulos disponibles. No se debe codificar como «operar siempre un retroceso»: requiere contexto, zona y confirmación. El creador dice que si las condiciones generales del día son malas, no opera.
+
+### Gestión y límite diario 2026
+- Riesgo indicado: 0,5 %–0,7 % por operación.
+- Un trade por sesión; un take profit y salir, o un stop loss y salir.
+- Si se operan ambas ventanas, máximo un trade en cada sesión.
+- En ejemplos menciona mover a break-even al alcanzar un primer swing que no es el objetivo; no define una regla universal única para todos los escenarios.
+
+Estos parámetros 2026 prevalecen sobre el plan del Bootcamp 2025. Las cifras de retiros/efectividad mencionadas por el creador en el video no se toman como evidencia auditada de rentabilidad.
+
+## 2. Daily Bias y análisis top-down
+
+### Secuencia de contexto (Día 22, 38 y 47)
+- Revisar semanal para panorama general; luego diario; después 4H y 1H para estructura y niveles relevantes.
+- Priorizar la dirección de temporalidades superiores. El marco semanal es contexto; si discrepa, Fede dice que suele dar mayor peso al diario y 4H.
+- Alinear, cuando exista claridad, 4H → 1H → 15m → 5m; 1m/2m/3m pueden servir para la ejecución.
+- Si 4H/1H no tienen estructura clara, no seguir bajando a temporalidades inferiores solo para fabricar una entrada.
+- Daily Bias no se obtiene solo del Previous Day Candle Close (PDCC): combina estructura, puntos de liquidez, FVG/Order Blocks, reacción y Order Flow.
+- Marcar Previous Day High (PDH), Previous Day Low (PDL) y cómo cerró la vela diaria anterior (PDCC). Preguntarse a cuál zona de liquidez es más probable que se dirija el precio, pero reaccionar a lo que hace el mercado, no predecir por obligación.
+- Preferir continuación de la estructura principal. Una señal de timeframe bajo contra 4H/1H puede ser solo un retroceso para rellenar una ineficiencia superior.
+- Distinguir liquidez externa (swing relevante que define el rango) de liquidez interna (movimientos y swings dentro de ese rango). Fede busca claridad en la externa, no operar indiscriminadamente cada oscilación interna.
+
+### Cinco preguntas del Día 37
+1. ¿Cuál es el Daily Bias?
+2. ¿Busco continuación o retroceso?
+3. ¿Qué muestran las temporalidades superiores?
+4. ¿Estoy en un punto de interés o equilibrio relevante?
+5. ¿Qué está mostrando el Order Flow?
+
+Tres pilares de lectura: altas (D/4H/1H), medias (15m/30m) y bajas (5m/3m/1m). Si no hay claridad arriba y en marcos medios, no bajar a buscar entrada abajo.
+
+### Condiciones explícitas de no-operación
+- No aparece una entrada válida a favor de la dirección: cerrar gráficos y aceptar el día sin trade.
+- Mercado lateral/acumulando, estructura interna confusa o «bias partido» sin confluencias suficientes.
+- No comprar estando sobrecomprado ni vender estando sobrevendido sin una confirmación/contexto que lo justifique.
+- No operar por FOMO ni forzar una SMT o un setup contra el contexto superior.
+- En días de bias partido se requieren más confirmaciones; el ejemplo de Fede evita entrar cerca de una noticia relevante.
+
+## 3. SMT — divergencia entre mercados correlacionados (Día 26)
+- SMT es divergencia entre activos correlacionados: por ejemplo NQ y ES; en FX menciona EURUSD/GBPUSD.
+- Para operar Nasdaq, Fede dice que se centra en NQ y usa S&P 500 como confirmación, no que tenga que operar ambos.
+- DXY puede aportar contexto, especialmente para EURUSD/oro, pero Fede dice que no suele darle tanto peso para Nasdaq.
+- Las SMT son fractales: se pueden observar desde segundos/minutos hasta temporalidades superiores. Las SMT de marcos altos aportan más al bias; las bajas ayudan a ejecutar.
+- Buscar SMT a favor de la tendencia superior y como continuación; no forzar divergencias contratendencia.
+- Ambas direcciones entre NQ y ES pueden aportar confirmación. En el video señala que le interesa especialmente la lectura de ES hacia NQ, pero también observar NQ hacia ES. La asignación exacta del lado alcista/bajista debe verificarse con los ejemplos gráficos antes de fijar una convención de código.
+- Una SMT protege el swing relevante (protected high/low) en el movimiento que se está buscando; el stop puede quedar más allá de ese swing.
+- Su vigencia no es indefinida: una vez alcanzado el movimiento objetivo, deja de tratarla como SMT activa; después el nivel puede convertirse en liquidez y ser barrido.
+- Excepción de gestión: si el mercado correlacionado barre un mínimo/máximo verdaderamente relevante antes de que el activo operado alcance su TP, puede ser motivo para cerrar antes; dice que no lo hace con frecuencia.
+
+## 4. IFVG — reglas de la lección 28
+- FVG de tres velas: las mechas de la primera y tercera dejan un vacío.
+- Se invierte cuando una vela posterior atraviesa la zona y el **cuerpo cierra más allá del gap**; un toque/llenado por mecha no basta.
+- En el modelo que describe, quiere un solo FVG claro en el camino hacia la liquidez objetivo. Si hay varios, cambia de timeframe para buscar una lectura limpia. Si no aparece un IFVG claro, no forzarlo.
+- La toma de liquidez y el contexto de temporalidades superiores son necesarios; el IFVG no es señal aislada.
+- Entrada puede considerarse al cierre que invalida el gap; en otros ejemplos contempla retesteo.
+- Stop de referencia: extremo de la vela que crea el IFVG o swing relevante. Objetivo: máximo/mínimo o zona de liquidez más cercana y relevante; no un número fijo universal.
+
+## 5. CISD — reglas de la lección 34
+- Change in State of Delivery: cambio en el flujo/estado de entrega del precio.
+- Fede lo explica después de barrer liquidez en un nivel clave y revertirse con rapidez.
+- El ancla se relaciona con la última vela/serie opuesta previa al desplazamiento (ejemplo: última vela alcista antes del tramo bajista, o viceversa), que denomina Order Block. Menciona marcar el cierre de esa zona o la apertura de la vela siguiente; esa elección no queda totalmente uniforme en la transcripción.
+- Confirmación: el cuerpo de la vela debe cerrar más allá del nivel CISD; alcanzar el nivel solo con mecha no basta.
+- Puede aparecer antes de un CHOCH/BOS completo; no requiere necesariamente la ruptura de un swing externo para ser una señal temprana.
+- Le da importancia especial al CISD de 5m como confirmación/contexto. Baja a 1m/2m/3m para buscar la ejecución.
+- Puede esperar retroceso a FVG o al propio CISD; combina con IFVG, sweep y SMT.
+- La lección 47 aclara que CISD/IFVG/retest/BOS son posibles confirmaciones de entrada, no que una sola deba estar obligatoriamente presente en todos los trades.
+
+**Ambigüedad abierta:** no automatizar todavía la detección del ancla CISD. Hay que verificar con ejemplos del video si el precio exacto es el cierre de la última vela opuesta, su apertura, o una zona de varias velas.
+
+## 6. Variantes de entrada y relación 2025–2026
+
+### Bootcamp 2025 (Día 38, estrategia de esa etapa)
+El Día 38 enumera un setup A+ con: Daily Bias/PDCC, sweep relevante, reacción a POI (FVG/OB/Breaker), continuación de estructura, liquidez contraria generada, IFVG, CISD, retesteo de FVG y SMT. El creador lo llama «ocho pasos», aunque la transcripción parece enumerar nueve elementos; conservar la lista y verificar el conteo en el video.
+
+Plan de esa etapa: premarket 08:45–09:30 ET; operar 09:30–11:00; evitar lunch 11:00–13:30 salvo acumulación; no PM; 0,5 % por trade; máximo dos trades/día y 1 % total; journal de cada trade; evitar operar antes de noticias rojas y nunca entrar contra el bias.
+
+### Top-down Día 47
+- La clave que repite es unir sweep de liquidez con reacción a un POI relevante, en contexto de estructura HTF, y ejecutar en marcos bajos.
+- Antes del trade, revisar obstáculos entre entrada y TP.
+- No exige IFVG, CISD, SMT o BOS como confirmación universal única; son posibilidades adicionales según lo que el mercado entregue.
+- Puede ejecutar con IFVG, CISD, retesteo de FVG/estructura o sweep/ruptura, siempre que el contexto superior sea claro.
+
+### Prioridad para el código
+El video de agosto de 2026 es la especificación de estrategia más reciente. Los pasos más detallados del Bootcamp 2025 sirven para explicar y enriquecer contexto, pero no se deben imponer como filtros obligatorios si la estrategia 2026 no los exige.
+
+## 7. Brechas de los prototipos actuales
+- El proxy B de 132 sesiones no implementa Daily Bias semanal/diario/4H/1H real ni PDCC/PDH/PDL.
+- Su SMT usa un lookback fijo de diez barras y una ventana de cinco; no modela pivotes relevantes, jerarquía de temporalidades, dirección de continuación ni expiración al llegar al objetivo. Es una hipótesis de ingeniería, no la regla oficial.
+- Su IFVG proxy no exige el filtro de un solo FVG claro en el camino a liquidez.
+- No existe detección CISD validada por ancla/sweep ni la secuencia de retesteo de la estrategia 2026.
+- No modela las tres variables/ventanas de la estrategia 2026 ni el límite de una operación por sesión.
+- Las barras históricas de 1m disponibles cubren solo 09:30–11:30 ET en 132 sesiones; no bastan para reconstruir fielmente Asia, premarket, sesiones completas, PDCC, diario, semanal y 4H. El dataset tick disponible cubre un solo día y dos horas.
+
+## 8. Decisión de investigación
+1. Congelar los proxies actuales como baselines; no optimizarlos para perseguir rentabilidad sobre la misma muestra.
+2. Implementar componentes aislados y testeables: filtro SMT a favor de HTF y con expiración por objetivo; confirmación CISD por cierre del cuerpo una vez suministrados sweep y nivel ancla.
+3. No automatizar la detección de swings/ancla CISD hasta resolver las ambigüedades con ejemplos visuales del video.
+4. Conseguir histórico sincronizado ES/NQ que incluya sesión Asia, premarket, sesión completa y barras para D/4H/1H/15m; no comprar datos sin autorización.
+5. Construir candidato B-2026 separado, con los tres modelos y riesgo 0,5–0,7 % / una operación por sesión; mantener B-2025 solo como referencia histórica.
+6. Reservar un holdout cronológico intacto y luego hacer paper trading prospectivo antes de considerar cualquier dinero real.
+
+## Estado
+- Días 22, 26, 28, 34, 37, 38, 47 y video definitivo 2026 revisados mediante subtítulos automáticos.
+- Reglas principales y diferencias documentadas; falta revisión visual de los anclajes CISD, definición de swings SMT y mecánica completa de la tercera variable 2026.
+- No se ejecutaron órdenes ni se conectó un broker.

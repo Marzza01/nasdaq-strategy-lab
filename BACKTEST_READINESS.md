@@ -1,6 +1,6 @@
-﻿# Backtest readiness — 2026-11-28
+# Backtest readiness — 2026-11-28
 
-Progreso de ingeniería: **6/10 hitos completos a nivel de prototipo (60 % por conteo)**. Este porcentaje no representa rentabilidad, precisión de señales ni probabilidad de éxito.
+Progreso de ingenieria: **6/10 hitos tecnicos completos a nivel de prototipo (60 % por conteo)**. La reconstruccion de reglas primarias de Fede esta avanzada, pero el candidato B-2026 todavia no esta implementado ni validado. Este porcentaje no representa rentabilidad, precision de senales ni probabilidad de exito.
 
 ## Cobertura exploratoria de los modelos
 **3/3 modelos (100 %) ya tienen una primera evaluación sobre la muestra común de 132 sesiones.** Esto solo mide cobertura del primer pase OHLCV; no significa que las reglas auténticas de Fabio/Fede estén reconstruidas ni que las estrategias estén validadas.
@@ -9,7 +9,7 @@ Progreso de ingeniería: **6/10 hitos completos a nivel de prototipo (60 % por c
 |---|---|---|
 | Ingesta histórica e integridad básica | Completo en muestra | MNQ 10s y ES/NQ/MNQ 1m; auditoría de 132 sesiones con timestamps, OHLCV y tick grid. |
 | Prototipo independiente A (Fabio/AMT) | Completo, experimental | Primera evaluación 132 sesiones con perfil OHLCV aproximado. Migración: 827 trades, PF 0,788, -$4.526. Rechazo: 699 trades, PF 0,834, -$2.929. No contiene delta real, footprint ni profundidad; no es una reproducción de Fabio. |
-| Prototipo independiente B (Fede) | Completo, experimental | IFVG/invalidation y SMT; cuatro variantes probadas en 132 sesiones, todas deficitarias. Dos interpretaciones SMT candidatas muestran sensibilidad a la direcci?n. D?a 28 transcrito: el motor pasa 7 pruebas del criterio de cuerpo-cierre; faltan FVG ?nico, sweep/HTF, CISD y estrategia completa. |
+| Prototipo independiente B (Fede) | Completo, experimental | IFVG/invalidation y SMT; cuatro variantes probadas en 132 sesiones, todas deficitarias. Prototipo historico congelado. Se extrajeron subtitulos de Dias 22, 26, 28, 34, 37, 38 y 47, mas la estrategia definitiva 2026. Rulebook primario y guards aislados (CISD, SMT alineada a HTF y claridad HTF/medio) creados; B-2026 aun no backtesteado. |
 | Prototipo independiente C (híbrido) | Completo, experimental | 132 sesiones: migración+B 61 trades, PF 0,704, -$485,50; rechazo+B en misma barra 21 trades, PF 1,036, +$18. Este último resultado es muy pequeño y se vuelve negativo con $1 adicional por trade; no demuestra ventaja. |
 | Replay cronológico y costes estimados | Completo en muestra | Replay OHLCV 132 sesiones y replay de ticks de una sesión; falta ejecución quote-aware. |
 | Riesgo y estrés virtual | Completo como prototipo | Límites, persistencia y stress de operaciones cerradas; falta stress intradía multisesión con feed real. |
@@ -33,8 +33,10 @@ El filtro SMT original reduce frecuencia y pérdida agregada, pero el PF de base
 ## Evidencia de A/C — 132 sesiones OHLCV
 La aproximación de perfil asigna todo el volumen de cada vela al precio típico `(H+L+C)/3`, en bins de 2 puntos. No es volumen real por precio ni order flow. Resultados, costes, bootstrap y limitaciones en `RESEARCH_AMT_HYBRID_132_SESSIONS_2026-11-28.md`.
 
-## Fuentes y reglas de Fede
-El canal oficial identifica IFVG como el descubrimiento central, pero las reglas completas de DOL, CISD, sesgo superior y gestión no se han extraído de los videos originales. Hay resúmenes de terceros en Scribd/Studocu con detalles operativos, pero su autenticidad no está confirmada. No tratarlos como reglas oficiales. Ver `FEDE_RULES_SOURCE_AUDIT_2026-11-28.md`.
+## Fuentes y reglas primarias de Fede
+`FEDE_PRIMARY_RULEBOOK_2026-11-28.md` consolida subtitulos automaticos de los Dias 22, 26, 28, 34, 37, 38 y 47, y del video oficial de estrategia definitiva publicado el 2026-08-27. La estrategia 2026 tiene prioridad para horario y riesgo: Asia 08:00-09:30 ET o NY AM 09:30-11:00 ET; 0.5-0.7 % de riesgo y un trade por sesion. La estrategia incluye tres variables (manipulacion, continuacion y retroceso) con sweep, IFVG y objetivo claro. Las reglas 2025 se conservan como historico, no se mezclan automaticamente con las de 2026.
+
+Los subtitulos son automaticos y pueden contener errores. La seleccion exacta del ancla CISD, el pivote/swing de SMT y la mecanica completa de la tercera variable 2026 siguen abiertos. `fede_context_rules.py` contiene solo guardas aisladas, no un sistema de entradas ni una reproduccion completa.
 
 ## Datos y limitaciones
 - MultiAlphas sample 1m: ES 181.433 filas; NQ 181.439; MNQ 181.440. 132 sesiones completas (2026-05-26 a 2026-11-25), 120 barras RTH por sesión y timestamps alineados.
@@ -45,13 +47,13 @@ El canal oficial identifica IFVG como el descubrimiento central, pero las reglas
 - El tramo septiembre-noviembre se había examinado antes con un proxy MNQ sin SMT; no llamarlo holdout independiente. El tramo mayo-agosto tampoco es forward testing.
 
 ## Siguiente trabajo
-1. Obtener/revisar material primario del Bootcamp de Fede para verificar DOL, SMT, IFVG, CISD, sesgo HTF, horarios y gestión. No comprar cursos ni servicios.
-2. Conseguir para Fabio trades con lado agresor y, si se investigará absorción pasiva, BBO/profundidad; el OHLCV no es suficiente.
-3. Verificar rollover/procedencia de la muestra y mantener un holdout cronológico futuro sin tocar.
-4. Congelar especificaciones antes de iniciar paper trading prospectivo solo con fuente autorizada.
+1. Revisar visualmente ejemplos primarios para fijar swings SMT y el nivel ancla CISD; no inferir una regla mecanica donde la fuente es ambigua.
+2. Conseguir datos ES/NQ/MNQ sincronizados que incluyan Asia, premarket, sesion completa y contexto D/4H/1H; la muestra actual de 09:30-11:30 ET no puede validar el plan completo 2026.
+3. Construir B-2026 como candidato separado con tres variables, horarios y riesgo de la fuente de agosto 2026; mantener intactos los baselines 2025.
+4. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
+5. Verificar rollover/procedencia, congelar reglas y reservar un holdout cronologico intacto antes de paper trading prospectivo.
 
 ## Estado operativo
-- Pruebas tecnicas anteriores: 104/104.
-- Pruebas nuevas de IFVG Day 28: 7; total esperado: 111.
+- Suite completa tras anadir guards de contexto Fede: 126/126 pruebas tecnicas.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.

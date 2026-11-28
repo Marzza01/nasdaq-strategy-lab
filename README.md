@@ -1,4 +1,4 @@
-﻿# Nasdaq Strategy Lab
+# Nasdaq Strategy Lab
 
 Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B (Fede / IFVG e invalidación con filtro SMT) y C (híbrido). Los modelos actuales son proxies experimentales, no reproducciones verificadas de las reglas de sus autores.
 
@@ -8,8 +8,9 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - B refinado: 518 trades, PF 0,639, -$5.145,50.
 - C migración+B: 61 trades, PF 0,704, -$485,50. C rechazo+B: 21 trades, PF 1,036, +$18; el resultado se vuelve negativo con $1 adicional por operación y no demuestra ventaja.
 - La aproximación A asigna el volumen de cada barra al precio típico; no hay delta, footprint ni profundidad. No es la estrategia privada de Fabio.
-- Fede: Bootcamp de 50 lecciones mapeado; Day 28 transcript and 7 body-close regression tests. See `FEDE_IFVG_DAY28_EXTRACTION_2026-11-28.md`.
-- 111 technical tests; test count does not measure profitability.
+- Fede: subtitulos primarios de Dias 22/26/28/34/37/38/47 y estrategia definitiva 2026 consolidados en `FEDE_PRIMARY_RULEBOOK_2026-11-28.md`.
+- Guards aislados para CISD, SMT a favor del HTF y claridad de temporalidades: `fede_context_rules.py`. No son un modelo de entradas completo.
+- 126 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -19,6 +20,7 @@ py -3 fede_smt_full_sample.py
 py -3 smt_marginal_value.py
 py -3 smt_direction_candidate.py
 py -3 amt_ohlcv_multiday.py
+py -3 -m unittest test_fede_context_rules.py -v
 py -3 -m unittest discover -q
 ```
 
