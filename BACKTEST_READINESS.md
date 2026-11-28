@@ -13,7 +13,7 @@ Progreso de ingenieria: **6/10 hitos tecnicos completos a nivel de prototipo (60
 | Prototipo independiente C (híbrido) | Completo, experimental | 132 sesiones: migración+B 61 trades, PF 0,704, -$485,50; rechazo+B en misma barra 21 trades, PF 1,036, +$18. Este último resultado es muy pequeño y se vuelve negativo con $1 adicional por trade; no demuestra ventaja. |
 | Replay cronológico y costes estimados | Completo en muestra | Replay OHLCV 132 sesiones y replay de ticks de una sesión; falta ejecución quote-aware. |
 | Riesgo y estrés virtual | Completo como prototipo | Límites, persistencia y stress de operaciones cerradas; falta stress intradía multisesión con feed real. |
-| Cobertura histórica sincronizada | Parcial | 132 sesiones completas ES/NQ/MNQ, 15.840 barras RTH alineadas por símbolo. El proveedor no documenta contratos fechados ni rollover. No hay datos de profundidad/agresor para A. |
+| Cobertura historica sincronizada | Parcial, ampliada a sesion completa | CSV 1m ES/NQ/MNQ: 132 trading dates; 129 sesiones de 1.380 min y 3 observadas de 1.140 min; 181.432 timestamps comunes. Barras 5m/15m/1h/4h/diario derivadas. Hay minutos faltantes/desalineados identificados y no interpolados. Contratos fechados/rollover siguen sin documentarse. |
 | Holdout cronológico intacto | Abierto | Muestra actual es exploratoria y compartida por los modelos; congelar reglas y conseguir un tramo futuro no usado. |
 | Sensibilidad de ejecución basada en cotizaciones | Abierto | OHLCV de 1m; falta BBO/TBBO, latencia, fills y cola. |
 | Continuidad de riesgo en múltiples sesiones | Parcial | Persistencia implementada; falta validar huecos, reconexiones, reinicios, sesión y rollover en un feed prospectivo. |
@@ -55,7 +55,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 
 ## Siguiente trabajo
 1. Revisar visualmente ejemplos primarios para fijar swings SMT y el nivel ancla CISD; no inferir una regla mecanica donde la fuente es ambigua.
-2. Conseguir datos ES/NQ/MNQ sincronizados que incluyan Asia, premarket, sesion completa y contexto D/4H/1H; la muestra actual de 09:30-11:30 ET no puede validar el plan completo 2026.
+2. Validar el anclaje de barras 4H contra la plataforma y aclarar contrato/rollover; el historico de sesion completa ya esta procesado, pero su procedencia contractual sigue incompleta.
 3. Construir B-2026 como candidato separado con tres variables, horarios y riesgo de la fuente de agosto 2026; mantener intactos los baselines 2025.
 4. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 5. Verificar rollover/procedencia, congelar reglas y reservar un holdout cronologico intacto antes de paper trading prospectivo.
