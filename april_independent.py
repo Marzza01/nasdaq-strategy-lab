@@ -7,6 +7,7 @@ import backtest as e
 ROOT=pathlib.Path(__file__).resolve().parent
 
 def main():
+    e.POINT=2.0; e.COST=1.50; e.SLIP=.25
     path=ROOT/'data'/'marketparquet'/'sample.zip'
     rows={k:[] for k in ('baseline','sweep_inversion_retest')}
     with zipfile.ZipFile(path) as z:
@@ -28,4 +29,5 @@ def main():
     (ROOT/'reports'/'april_independent.json').write_text(json.dumps(out,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in out.items() if k!='details'},indent=2))
 if __name__=='__main__': main()
+
 

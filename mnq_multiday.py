@@ -7,9 +7,6 @@ import pyarrow.parquet as pq
 import backtest as engine
 
 ROOT=pathlib.Path(__file__).resolve().parent
-engine.POINT=2.0
-engine.COST=1.50
-engine.SLIP=.25
 
 def load():
     days={}; total=0
@@ -76,6 +73,7 @@ def summarize(rows):
     return dict(sessions=len(rows),trades=trades,wins=wins,net_usd=round(pnl,2),drawdown_closed_usd=round(draw,2))
 
 def main():
+    engine.POINT=2.0; engine.COST=1.50; engine.SLIP=.25
     days,total,excluded=load()
     results={k:[] for k in ('baseline','sweep_inversion_retest')}
     for day,bars in sorted(days.items()):
@@ -88,4 +86,5 @@ def main():
     (ROOT/'reports'/'mnq_multiday.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in report.items() if k!='details'},indent=2))
 if __name__=='__main__': main()
+
 
