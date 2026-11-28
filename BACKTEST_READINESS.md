@@ -9,7 +9,7 @@ Progreso de ingeniería: **6/10 hitos completos a nivel de prototipo (60 % por c
 |---|---|---|
 | Ingesta histórica e integridad básica | Completo en muestra | MNQ 10s y ES/NQ/MNQ 1m; auditoría de 132 sesiones con timestamps, OHLCV y tick grid. |
 | Prototipo independiente A (Fabio/AMT) | Completo, experimental | Primera evaluación 132 sesiones con perfil OHLCV aproximado. Migración: 827 trades, PF 0,788, -$4.526. Rechazo: 699 trades, PF 0,834, -$2.929. No contiene delta real, footprint ni profundidad; no es una reproducción de Fabio. |
-| Prototipo independiente B (Fede) | Completo, experimental | IFVG/invalidation y SMT; cuatro variantes probadas en 132 sesiones, todas deficitarias. Dos interpretaciones SMT candidatas muestran sensibilidad a la dirección; reglas originales sin verificar. |
+| Prototipo independiente B (Fede) | Completo, experimental | IFVG/invalidation y SMT; cuatro variantes probadas en 132 sesiones, todas deficitarias. Dos interpretaciones SMT candidatas muestran sensibilidad a la direcci?n. D?a 28 transcrito: el motor pasa 7 pruebas del criterio de cuerpo-cierre; faltan FVG ?nico, sweep/HTF, CISD y estrategia completa. |
 | Prototipo independiente C (híbrido) | Completo, experimental | 132 sesiones: migración+B 61 trades, PF 0,704, -$485,50; rechazo+B en misma barra 21 trades, PF 1,036, +$18. Este último resultado es muy pequeño y se vuelve negativo con $1 adicional por trade; no demuestra ventaja. |
 | Replay cronológico y costes estimados | Completo en muestra | Replay OHLCV 132 sesiones y replay de ticks de una sesión; falta ejecución quote-aware. |
 | Riesgo y estrés virtual | Completo como prototipo | Límites, persistencia y stress de operaciones cerradas; falta stress intradía multisesión con feed real. |
