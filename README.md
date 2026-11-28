@@ -3,12 +3,12 @@
 Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B (Fede / IFVG e invalidación con filtro SMT) y C (híbrido). Los modelos actuales son proxies experimentales, no reproducciones verificadas de las reglas de sus autores.
 
 ## Estado al 2026-11-28
-- 132 sesiones sincronizadas ES/NQ/MNQ de 09:30 a 11:30 ET, con 120 barras de un minuto por instrumento y sesión.
-- Validador de integridad: cero duplicados, nulos, OHLCV inválidas y precios fuera de tick; metodología de rollover del proveedor aún no documentada.
-- Evaluación de cuatro variantes B: ninguna rentable en la muestra completa. B base + SMT original: 349 operaciones, PF 0,792, neto simulado -$1.872,50.
-- Diagnóstico marginal: el SMT original no muestra mejora predictiva; una convención alternativa de un resumen no oficial muestra resultados mixtos y queda aislada, no promovida.
-- Fuentes de Fede: IFVG aparece como concepto central en su canal oficial; reglas completas aún pendientes de revisar en material primario.
-- 95 pruebas técnicas; el número de pruebas no mide rentabilidad.
+- Primera evaluación común de los tres modelos sobre 132 sesiones ES/NQ/MNQ de 09:30 a 11:30 ET, 120 barras de un minuto por sesión.
+- A (perfil OHLCV aproximado): migración 827 trades, PF 0,788, -$4.526; rechazo 699 trades, PF 0,834, -$2.929.
+- B refinado: 518 trades, PF 0,639, -$5.145,50.
+- C migración+B: 61 trades, PF 0,704, -$485,50. C rechazo+B: 21 trades, PF 1,036, +$18; el resultado se vuelve negativo con $1 adicional por operación y no demuestra ventaja.
+- La aproximación A asigna el volumen de cada barra al precio típico; no hay delta, footprint ni profundidad. No es la estrategia privada de Fabio.
+- 104 pruebas técnicas tras ampliar AMT; el número de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -17,6 +17,7 @@ py -3 market_data_audit.py
 py -3 fede_smt_full_sample.py
 py -3 smt_marginal_value.py
 py -3 smt_direction_candidate.py
+py -3 amt_ohlcv_multiday.py
 py -3 -m unittest discover -q
 ```
 
