@@ -1,0 +1,56 @@
+{
+  "status": "exploratory_seen_session",
+  "date": "2026-11-09",
+  "instrument": "NQZ6",
+  "parameters": {
+    "windows_minutes": 10,
+    "comparison": "strict shift of POC VAH VAL"
+  },
+  "regimes": {
+    "up": 64,
+    "down": 24,
+    "neutral": 32
+  },
+  "models": {
+    "original": {
+      "trades": 2,
+      "net_usd": 180.0,
+      "max_drawdown_usd": 410.0,
+      "wins": 1,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:10:00+00:00",
+          "entry": "2026-11-09T15:11:00+00:00",
+          "exit": "2026-11-09T15:11:00+00:00",
+          "side": 1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "signal": "2026-11-09T15:51:00+00:00",
+          "entry": "2026-11-09T15:52:00+00:00",
+          "exit": "2026-11-09T15:56:00+00:00",
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ]
+    },
+    "migration_filtered": {
+      "trades": 1,
+      "net_usd": 590.0,
+      "max_drawdown_usd": 0,
+      "wins": 1,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:51:00+00:00",
+          "entry": "2026-11-09T15:52:00+00:00",
+          "exit": "2026-11-09T15:56:00+00:00",
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ]
+    }
+  }
+}
