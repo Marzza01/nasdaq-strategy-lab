@@ -1,0 +1,63 @@
+{
+  "status": "one_seen_session_not_validation",
+  "instrument": "NQZ6",
+  "date": "2026-11-09",
+  "parameters": {
+    "window": 20,
+    "delta": 0.15,
+    "relative_volume": "prior_median",
+    "value_area": 0.7
+  },
+  "funnel": {
+    "reentry": 18
+  },
+  "models": {
+    "A_original": {
+      "trades": 2,
+      "net_usd": 180.0,
+      "max_drawdown_usd": 410.0,
+      "wins": 1,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:10:00+00:00",
+          "entry": "2026-11-09T15:11:00+00:00",
+          "exit": "2026-11-09T15:11:00+00:00",
+          "side": 1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "signal": "2026-11-09T15:51:00+00:00",
+          "entry": "2026-11-09T15:52:00+00:00",
+          "exit": "2026-11-09T15:56:00+00:00",
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ]
+    },
+    "A_continuation": {
+      "trades": 1,
+      "net_usd": -410.0,
+      "max_drawdown_usd": 410.0,
+      "wins": 0,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:10:00+00:00",
+          "entry": "2026-11-09T15:11:00+00:00",
+          "exit": "2026-11-09T15:11:00+00:00",
+          "side": 1,
+          "net": -410.0,
+          "reason": "stop"
+        }
+      ]
+    },
+    "A_rejection": {
+      "trades": 0,
+      "net_usd": 0,
+      "max_drawdown_usd": 0,
+      "wins": 0,
+      "ledger": []
+    }
+  }
+}
