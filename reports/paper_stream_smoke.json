@@ -1,0 +1,106 @@
+{
+  "status": "offline_stream_smoke_test_not_live",
+  "instrument": "NQZ6",
+  "date": "2026-11-09",
+  "ticks_processed": 244911,
+  "signals": 10,
+  "models": {
+    "A": {
+      "trades": 2,
+      "net_usd": 180.0,
+      "ledger": [
+        {
+          "entry_ns": 1794237060081000000,
+          "exit_ns": 1794237078924011000,
+          "signal_minute": 29903950,
+          "side": 1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "entry_ns": 1794239520009000000,
+          "exit_ns": 1794239764857016000,
+          "signal_minute": 29903991,
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ]
+    },
+    "B": {
+      "trades": 8,
+      "net_usd": -1325.0,
+      "ledger": [
+        {
+          "entry_ns": 1794236460012000000,
+          "exit_ns": 1794236514817000000,
+          "signal_minute": 29903940,
+          "side": -1,
+          "net": -425.0,
+          "reason": "stop"
+        },
+        {
+          "entry_ns": 1794236880003000000,
+          "exit_ns": 1794236918607000000,
+          "signal_minute": 29903947,
+          "side": -1,
+          "net": -415.0,
+          "reason": "stop"
+        },
+        {
+          "entry_ns": 1794236940007000000,
+          "exit_ns": 1794237016557000000,
+          "signal_minute": 29903948,
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        },
+        {
+          "entry_ns": 1794238800007000000,
+          "exit_ns": 1794238835943000000,
+          "signal_minute": 29903979,
+          "side": -1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "entry_ns": 1794240060001000000,
+          "exit_ns": 1794240075350000000,
+          "signal_minute": 29904000,
+          "side": -1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "entry_ns": 1794240300002000000,
+          "exit_ns": 1794240561278060000,
+          "signal_minute": 29904004,
+          "side": -1,
+          "net": 590.0,
+          "reason": "target"
+        },
+        {
+          "entry_ns": 1794240840020000000,
+          "exit_ns": 1794241031162000000,
+          "signal_minute": 29904013,
+          "side": -1,
+          "net": -415.0,
+          "reason": "stop"
+        },
+        {
+          "entry_ns": 1794241260020000000,
+          "exit_ns": 1794241271200000000,
+          "signal_minute": 29904020,
+          "side": -1,
+          "net": -430.0,
+          "reason": "stop"
+        }
+      ]
+    },
+    "C": {
+      "trades": 0,
+      "net_usd": 0,
+      "ledger": []
+    }
+  }
+}
