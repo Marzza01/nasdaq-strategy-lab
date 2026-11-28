@@ -1,0 +1,74 @@
+{
+  "status": "offline_risk_replay_seen_session",
+  "instrument": "NQZ6",
+  "date": "2026-11-09",
+  "ticks": 244911,
+  "rules": {
+    "balance": 25000,
+    "daily_loss": 500,
+    "trailing_loss": 1000
+  },
+  "limitations": [
+    "single session",
+    "estimated liquidation using trade prices, not actual quotes",
+    "gap can overshoot limits",
+    "not provider compliance",
+    "no live feed"
+  ],
+  "models": {
+    "A": {
+      "trades": 1,
+      "net_usd": 590.0,
+      "ledger": [
+        {
+          "entry_ns": 1794239520009000000,
+          "exit_ns": 1794239764857016000,
+          "signal_minute": 29903991,
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ],
+      "opening_virtual_balance": 25000,
+      "closing_virtual_balance": 25590.0,
+      "max_estimated_equity_drawdown": 325.0,
+      "risk_halt": null
+    },
+    "B": {
+      "trades": 1,
+      "net_usd": -425.0,
+      "ledger": [
+        {
+          "entry_ns": 1794236460012000000,
+          "exit_ns": 1794236514817000000,
+          "signal_minute": 29903940,
+          "side": -1,
+          "net": -425.0,
+          "reason": "stop"
+        }
+      ],
+      "opening_virtual_balance": 25000,
+      "closing_virtual_balance": 24575.0,
+      "max_estimated_equity_drawdown": 705.0,
+      "risk_halt": null
+    },
+    "C": {
+      "trades": 1,
+      "net_usd": 590.0,
+      "ledger": [
+        {
+          "entry_ns": 1794236940007000000,
+          "exit_ns": 1794237016557000000,
+          "signal_minute": 29903948,
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ],
+      "opening_virtual_balance": 25000,
+      "closing_virtual_balance": 25590.0,
+      "max_estimated_equity_drawdown": 455.0,
+      "risk_halt": null
+    }
+  }
+}
