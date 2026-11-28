@@ -1,0 +1,30 @@
+{
+  "status": "seen_session_exploration_not_book_absorption",
+  "instrument": "NQZ6",
+  "date": "2026-11-09",
+  "parameters": {
+    "volume_window": 20,
+    "extreme_window": 10,
+    "min_delta_fraction": 0.15,
+    "close_recovery": 0.75
+  },
+  "funnel": {
+    "high_aggression": 5
+  },
+  "models": {
+    "absorption_candidate": {
+      "trades": 0,
+      "net_usd": 0,
+      "max_drawdown_usd": 0,
+      "wins": 0,
+      "ledger": []
+    },
+    "with_migration": {
+      "trades": 0,
+      "net_usd": 0,
+      "max_drawdown_usd": 0,
+      "wins": 0,
+      "ledger": []
+    }
+  }
+}
