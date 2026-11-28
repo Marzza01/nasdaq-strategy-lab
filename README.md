@@ -8,8 +8,8 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - B refinado: 518 trades, PF 0,639, -$5.145,50.
 - C migración+B: 61 trades, PF 0,704, -$485,50. C rechazo+B: 21 trades, PF 1,036, +$18; el resultado se vuelve negativo con $1 adicional por operación y no demuestra ventaja.
 - La aproximación A asigna el volumen de cada barra al precio típico; no hay delta, footprint ni profundidad. No es la estrategia privada de Fabio.
-- La investigación de Fede ya tiene un mapa de las 50 lecciones y videos primarios clave; falta extraer las reglas exactas de los videos. Ver `FEDE_BOOTCAMP_SOURCE_MAP_2026-11-28.md`.
-- 104 pruebas técnicas; el número de pruebas no mide rentabilidad.
+- Fede: Bootcamp de 50 lecciones mapeado; Day 28 transcript and 7 body-close regression tests. See `FEDE_IFVG_DAY28_EXTRACTION_2026-11-28.md`.
+- 111 technical tests; test count does not measure profitability.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos

@@ -51,7 +51,7 @@ El canal oficial identifica IFVG como el descubrimiento central, pero las reglas
 4. Congelar especificaciones antes de iniciar paper trading prospectivo solo con fuente autorizada.
 
 ## Estado operativo
-- Pruebas técnicas anteriores: 95/95.
-- Pruebas nuevas de AMT OHLCV: 9; total esperado: 104.
+- Pruebas tecnicas anteriores: 104/104.
+- Pruebas nuevas de IFVG Day 28: 7; total esperado: 111.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
