@@ -11,7 +11,7 @@ Crear una lista verificable de fuentes para reconstruir el modelo B. Separar lo 
 | Canal oficial Fede Esses | https://www.youtube.com/channel/UCHy4HPyx9VoLHNWGlCKj0Xw | Fuente principal de videos, directos, explicaciones y actualizaciones. El canal se presenta como una capacitación gratuita de 50 videos. |
 | Playlist oficial Esses Bootcamp | https://www.youtube.com/watch?v=CSPhJll-ovE&list=PL4hId-DTkHg50047_yeFJOvPK1rOCrSoR | Currículo base de 50 lecciones; revisar reglas en los videos, no solo en los títulos. |
 | SMT — Día 26 | https://www.youtube.com/watch?v=l568b_-taTY | Video del canal Fede Esses, publicado 2025-03-14; 19:06. Fuente primaria para la definición, temporalidad y papel de SMT. |
-| IFVG — Día 28 | Incluido en la playlist del Bootcamp | Video listado con duración 15:54; falta extraer su contenido completo. |
+| IFVG — Día 28 | https://www.youtube.com/watch?v=NTnjdu_rwWI | Video del canal Fede Esses, publicado 2025-03-16; 15:54. Transcripción de subtítulos obtenida y extracción de reglas con timestamps en `FEDE_IFVG_DAY28_EXTRACTION_2026-11-28.md`. |
 | CISD — Día 34 | https://www.youtube.com/watch?v=9p50OI_ZkOQ | Video del canal Fede Esses, publicado 2025-03-22; 20:08. Fuente primaria para la definición y validación de CISD. |
 | Estrategia definitiva 2026 | https://www.youtube.com/watch?v=IzV6U0RjU7k | Video del canal principal, publicado 2026-08-27; 22:26. Prioridad alta para detectar cambios respecto al Bootcamp 2025. |
 | Canal de operativa Fede Esses Trades | https://www.youtube.com/@FedeEssesTrades | Canal secundario de videos de operativa; identificar ejemplos ganadores y perdedores. |
@@ -75,5 +75,6 @@ Por tanto, las pérdidas del proxy B en 132 sesiones no demuestran que la estrat
 ## Estado
 - Canal, playlist, bootcamp y videos clave localizados.
 - Títulos y duraciones de las 50 clases mapeados mediante índice secundario; no se ha obtenido una transcripción íntegra de las lecciones.
-- Las reglas mecánicas exactas siguen pendientes de extracción primaria.
+- La lección Día 28 ya cuenta con extracción de subtítulos, timestamps y matriz de diferencias frente al código; falta revisar otros videos clave.
+- Las reglas mecánicas completas siguen pendientes de extracción primaria.
 - No se ha iniciado registro privado, compra, broker ni ejecución real.
