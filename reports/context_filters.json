@@ -1,0 +1,89 @@
+{
+  "status": "exploratory_seen_session_not_validation",
+  "date": "2026-11-09",
+  "instrument": "NQZ6",
+  "parameters": {
+    "efficiency_window": 20,
+    "efficiency_min": 0.3,
+    "higher_context": "three completed 5-minute closes"
+  },
+  "counts": {
+    "efficiency_blocked": 51,
+    "higher_bull": 45,
+    "higher_bear": 25,
+    "higher_neutral": 50
+  },
+  "models": {
+    "A_migration": {
+      "trades": 1,
+      "net_usd": 590.0,
+      "max_drawdown_usd": 0,
+      "wins": 1,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:51:00+00:00",
+          "entry": "2026-11-09T15:52:00+00:00",
+          "exit": "2026-11-09T15:56:00+00:00",
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ]
+    },
+    "A_migration_efficiency": {
+      "trades": 1,
+      "net_usd": 590.0,
+      "max_drawdown_usd": 0,
+      "wins": 1,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:51:00+00:00",
+          "entry": "2026-11-09T15:52:00+00:00",
+          "exit": "2026-11-09T15:56:00+00:00",
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ]
+    },
+    "B_SMT": {
+      "trades": 3,
+      "net_usd": 770.0,
+      "max_drawdown_usd": 410.0,
+      "wins": 2,
+      "ledger": [
+        {
+          "signal": "2026-11-09T15:00:00+00:00",
+          "entry": "2026-11-09T15:01:00+00:00",
+          "exit": "2026-11-09T15:01:00+00:00",
+          "side": -1,
+          "net": -410.0,
+          "reason": "stop"
+        },
+        {
+          "signal": "2026-11-09T15:08:00+00:00",
+          "entry": "2026-11-09T15:09:00+00:00",
+          "exit": "2026-11-09T15:10:00+00:00",
+          "side": 1,
+          "net": 590.0,
+          "reason": "target"
+        },
+        {
+          "signal": "2026-11-09T16:04:00+00:00",
+          "entry": "2026-11-09T16:05:00+00:00",
+          "exit": "2026-11-09T16:09:00+00:00",
+          "side": -1,
+          "net": 590.0,
+          "reason": "target"
+        }
+      ]
+    },
+    "B_SMT_higher_context": {
+      "trades": 0,
+      "net_usd": 0,
+      "max_drawdown_usd": 0,
+      "wins": 0,
+      "ledger": []
+    }
+  }
+}
