@@ -1,25 +1,48 @@
-﻿# Backtest readiness checkpoint — 2026-11-28 (updated)
-Rubric: ten equally weighted milestones. Six are completed at prototype level (60% by milestone count only; not effort, accuracy, strategy profitability or probability of success).
+﻿# Backtest readiness — 2026-11-28
 
-| Milestone | Status | Evidence / remaining acceptance gate |
+Progreso de ingeniería: **6/10 hitos completos a nivel de prototipo (60 % por conteo)**. Este porcentaje no representa rentabilidad, precisión de señales ni probabilidad de éxito.
+
+| Hito | Estado | Evidencia / puerta pendiente |
 |---|---|---|
-| Local historical ingestion and basic integrity | Done, sample scope | Local MNQ 10s bars and ES/NQ/MNQ 1m sample validated for duplicates, alignment and 120-minute window completeness. Data-source roll metadata still needs verification. |
-| A independent signal prototype | Done, experimental | Value migration, rejection and absorption candidates; only one NQ tick session for flow tests. |
-| B independent signal prototype | Done, experimental | IFVG/invalidation and SMT variants; 70-session 1m OHLCV proxy test completed, not a faithful reproduction of Fede's proprietary rules. |
-| C independent signal prototype | Done, experimental | Hybrid prototype; only one NQ tick session and insufficient matched order-flow/profile data. |
-| Chronological replay and estimated fees/slippage | Done, sample scope | Tick execution on one NQ session and OHLCV replay on 70 sessions; actual quote-aware fills still absent. |
-| Risk and closed-trade stress prototypes | Done, sample scope | Funding screen, cost sensitivity, intratrade risk and persistent virtual books implemented; broad multi-session stress still pending. |
-| Broad synchronized market coverage | Partial, still open | 132 common ES/NQ/MNQ 1m sessions from 2026-05-25 to 2026-11-25; 70 sessions used for Fede SMT proxy. Contract IDs/roll adjustment not disclosed by sample; no aggressor side/depth for Fabio. Need verified dated contracts and order-flow data. |
-| Untouched chronological holdout | Open | May-Aug 70-session test was previously unseen but precedes later development data; not a strict forward holdout. Freeze rules and obtain a later untouched period. |
-| Quote-aware execution sensitivity | Open | 1m OHLCV only; need BBO/TBBO or depth, fill latency/availability and realistic queue/fill assumptions. |
-| Multi-session risk continuity | Partial, still open | Persistence across sessions implemented; validate with a longer chronological run, gaps, restarts, session resets and trailing risk reconciliation. |
+| Ingesta histórica e integridad básica | Completo en muestra | MNQ 10s y ES/NQ/MNQ 1m; auditoría de 132 sesiones con timestamps, OHLCV y tick grid. |
+| Prototipo independiente A (Fabio) | Completo, experimental | Migración/rechazo/absorción proxy; solo una sesión NQ con datos de flujo. |
+| Prototipo independiente B (Fede) | Completo, experimental | IFVG/invalidation y SMT; cuatro variantes probadas en 132 sesiones, todas deficitarias. Diagnóstico marginal SMT sin evidencia de ventaja predictiva. |
+| Prototipo independiente C (híbrido) | Completo, experimental | Híbrido de perfil + IFVG; solo una sesión NQ conocida. |
+| Replay cronológico y costes estimados | Completo en muestra | Replay OHLCV 132 sesiones y replay de ticks de una sesión; falta ejecución quote-aware. |
+| Riesgo y estrés virtual | Completo como prototipo | Límites, persistencia y stress de operaciones cerradas; falta stress intradía multisesión con feed real. |
+| Cobertura histórica sincronizada | Parcial | 132 sesiones completas ES/NQ/MNQ, 15.840 barras RTH alineadas por símbolo; el proveedor no documenta contratos fechados ni rollover. No hay datos de profundidad/agresor para A. |
+| Holdout cronológico intacto | Abierto | Muestra actual no es forward test ni holdout limpio; congelar reglas y conseguir un tramo futuro no usado. |
+| Sensibilidad de ejecución basada en cotizaciones | Abierto | OHLCV de 1m; falta BBO/TBBO, latencia, fills y cola. |
+| Continuidad de riesgo en múltiples sesiones | Parcial | Persistencia implementada; falta validar huecos, reconexiones, reinicios, sesión y rollover en un feed prospectivo. |
 
-## Current evidence
-- Local MNQ 10s dataset: 63 sessions, 519,825 bars. Without SMT, two simplified proxies lost $4,183.50 and $2,705.00 respectively. This dataset has MNQ only and cannot test NQ/ES SMT.
-- New MultiAlphas sample: 132 common 09:30–11:30 ET sessions with 120 1m bars each for ES/NQ/MNQ. A 70-session May-Aug Fede proxy test: base+SMT 192 trades, 40.62% wins, PF 0.902, net -$456 (-$6.51/session). Refined+SMT 55 trades, 30.91% wins, PF 0.618, net -$580.50. No variant was profitable across those 70 sessions.
-- The earlier April sample had only five sessions and seven base+SMT trades (+$184.80). That small result and the derived +$22.96/day cost sensitivity are not a reliable daily expectation and are not supported by the 70-session extension.
-- Fabio and hybrid: one known NQ tick session each; not enough to infer a daily return or consistency. Existing tick fields represent executed volume classification, not passive resting depth.
-- Data limitations: the free 1m sample does not clearly state dated contract and roll-adjustment method. NQ/ES bars on 2026-11-09 matched the dated-tick sample OHLC; MNQ series comparisons across September rolls show differing price adjustment. Do not merge series without reconciliation.
-- No verified profitability. No live feed connected. No prospective paper-trading sessions. No broker orders or real money.
+## Evidencia de B — 132 sesiones
+1 MNQ, $2/punto, comisión $1,50 round-trip, deslizamiento 0,25 puntos por lado, stop 20 puntos y objetivo 30 puntos. Filtro SMT: lookback 10, ventana de confirmación 5. Reglas congeladas; no se optimizaron.
 
-Progress remains 6/10 milestones = 60% by the defined milestone count. Milestone 7 is partial, not complete. This percentage is an engineering coverage measure only.
+| Variante | Operaciones | Win rate | PF | Neto simulado |
+|---|---:|---:|---:|---:|
+| Base B | 1.383 | 38,03 % | 0,833 | -$5.905,50 |
+| Base B + SMT | 349 | 36,96 % | 0,792 | -$1.872,50 |
+| Barrido + inversión + retesteo | 518 | 32,82 % | 0,639 | -$5.145,50 |
+| Refinada + SMT | 92 | 31,52 % | 0,603 | -$1.003,50 |
+
+El filtro SMT reduce frecuencia y pérdida agregada, pero el PF de base baja de 0,833 a 0,792. En el diagnóstico evento por evento, las señales aceptadas tampoco mostraron mejor expectativa que las rechazadas; los intervalos de incertidumbre incluyen cero. No se ha demostrado valor predictivo marginal. Ver `RESEARCH_FEDESMT_132_SESSIONS_2026-11-28.md` y `RESEARCH_SMT_MARGINAL_VALUE_2026-11-28.md`.
+
+## Datos y limitaciones
+- MultiAlphas sample 1m: ES 181.433 filas; NQ 181.439; MNQ 181.440. 132 sesiones completas (2026-05-26 a 2026-11-25), 120 barras RTH por sesión y timestamps alineados.
+- Cero duplicados, celdas nulas, OHLCV inválidas o precios fuera de tick.
+- La página pública declara UTC/bar-start y especificaciones de contrato, pero no identifica los contratos fechados ni documenta el método de rollover/ajuste.
+- OHLCV no proporciona lado agresor, BBO ni profundidad; no valida absorción pasiva.
+- Las operaciones simuladas se infieren de barras de 1 minuto; stop-first si stop y objetivo aparecen en la misma barra.
+- El tramo septiembre-noviembre se había examinado antes con un proxy MNQ sin SMT; no llamarlo holdout independiente. El tramo mayo-agosto tampoco es forward testing.
+
+## Siguiente trabajo
+1. Desglosar el diagnóstico SMT por dirección, mes y tipo de divergencia, sin modificar la regla vigente.
+2. Verificar las reglas reales de Fede y la correspondencia de la señal proxy antes de proponer cambios.
+3. Resolver rollover/procedencia y buscar datos de flujo autorizados para Fabio.
+4. Congelar reglas y obtener un tramo cronológico futuro no usado; luego iniciar paper trading prospectivo solo con fuente autorizada.
+
+## Estado operativo
+- Pruebas técnicas anteriores: 73/73.
+- Auditoría de datos: 12 pruebas; diagnóstico marginal SMT: 6 pruebas; total esperado: 91.
+- Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
+- No contratar datos ni servicios sin autorización expresa.

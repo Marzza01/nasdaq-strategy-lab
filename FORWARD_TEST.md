@@ -1,2 +1,14 @@
 ﻿# Forward testing
-Two parallel research lanes: fixed-parameter historical backtest and prospective paper trading. No broker orders or money. The paper stream engine is tested on a previously seen historical NQ session, not a live feed or an independent holdout. A/B use original proxies; C combines profile and IFVG agreement. Execution is estimated from trade prints; quote-aware fills, session/roll scheduling, feed reconnect and persistent ledgers remain prerequisites for live unattended use. Obtain authorized CME live or delayed trade data before enabling a feed, and identify fees/licensing separately from historical credits. Keep separate virtual books and lock model versions before prospective sessions. MetaTrader is deferred.
+
+## Estado actual (2026-11-28)
+No hay feed en vivo autorizado ni campañas prospectivas activas. Los scripts de paper trading se han probado en replay/smoke tests con sesiones históricas ya conocidas; esto no equivale a paper trading en tiempo real.
+
+## Requisitos antes de iniciar una campaña
+1. Seleccionar una fuente de datos autorizada y confirmar su licencia, retraso, cobertura y coste. No comprar ni contratar sin autorización expresa.
+2. Identificar contratos fechados y reglas de rollover; validar timestamps, zonas horarias, sesiones y continuidad.
+3. Obtener para Fabio datos de operaciones con lado agresor y, si se pretende medir absorción pasiva, BBO/profundidad.
+4. Congelar por separado versiones de A, B y C y sus libros virtuales; no mezclar NQ y MNQ.
+5. Añadir reconciliación de huecos, reconexión, duplicados, reinicios, sesión/roll y persistencia del libro.
+6. Completar al menos 30 sesiones prospectivas de paper trading y una muestra suficiente de operaciones en distintos regímenes. Treinta sesiones son un mínimo de observación, no una garantía.
+
+Los resultados históricos de 132 sesiones son exploratorios y no sustituyen una prueba prospectiva. No se habilitan órdenes de broker ni dinero real.
