@@ -1,0 +1,27 @@
+{
+  "status": "exploratory_target_reachability_not_backtest",
+  "events": 41,
+  "candidate_level_rows": 638,
+  "target_families": [
+    "session_pivot_low",
+    "session_pivot_high",
+    "prev_day_low",
+    "prev_week_high",
+    "prev_week_low",
+    "prev_day_high",
+    "unswept_15m_opening_range_low",
+    "unswept_5m_opening_range_high",
+    "unswept_5m_opening_range_low"
+  ],
+  "horizons_minutes": {
+    "5m": 5,
+    "15m": 15,
+    "30m": 30,
+    "window_close": "strategy window end"
+  },
+  "warning": "Each row is a candidate target level, not an independent trade. A touch is not a win, fill, or PnL. Candidate events overlap. Target families are exploratory proxies, not verified Fede rules.",
+  "outputs": [
+    "reports\\fede_b2026_target_family_horizons_132.csv",
+    "reports\\fede_b2026_target_family_horizons_summary_132.csv"
+  ]
+}

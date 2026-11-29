@@ -78,3 +78,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 ## Objetivos B-2026 con sesi?n completa ? 2026-11-28
 
 `fede_b2026_full_session_targets.py` supera la limitaci?n de la primera prueba por ventanas: usa las 181.440 barras MNQ 1m de las 132 sesiones auditadas para verificar PDH/PDL/PWH/PWL y pivotes no barridos antes del IFVG. Los objetivos se siguen solo hasta el cierre de la ventana operativa. 2x2: 16/41 toques (39,0 %); 1x1: 24/41 (58,5 %). Son toques, no win rate ni PnL; los proxies siguen sin ser reglas verificadas de Fede. Cuatro pruebas nuevas cubren causalidad y niveles previos. Detalle: `FEDE_B2026_FULL_SESSION_TARGETS_2026-11-28.md`.
+
+## Alcance temporal de objetivos B-2026 ? 2026-11-28
+
+Se gener? un diagn?stico de 638 niveles candidatos en 41 eventos a horizontes de 5/15/30 minutos y cierre de ventana. Los PDH/PDL/PWH/PWL direccionales no se tocaron en esta muestra; al menos un pivote intrasesi?n bajo se toc? en 10/21 eventos y uno alto en 6/20. Son toques de niveles geom?tricos, no operaciones ni rentabilidad. Los pivotes intrasesi?n a?n deben verificarse como liquidez externa/relevante en los siete gr?ficos. Ver `FEDE_B2026_TARGET_HORIZON_DIAGNOSTICS_2026-11-28.md`.

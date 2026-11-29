@@ -14,6 +14,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Candidato Fede B-2026: `FEDE_B2026_CANDIDATE_ENGINE_2026-11-28.md` (motor secuencial y manifiestos; no backtest).
 - Objetivos B-2026: `FEDE_B2026_TARGET_RESEARCH_2026-11-28.md`; proxies 2x2/1x1, sensibilidad y siete graficos SVG; no son trades ni reglas verificadas de Fede.
 - Objetivos B-2026 con Globex completo: `FEDE_B2026_FULL_SESSION_TARGETS_2026-11-28.md`; PDH/PDL/PWH/PWL y pivotes con 181.440 barras MNQ 1m; 2x2 16/41 toques y 1x1 24/41 (no win rate).
+- Alcance temporal/familias B-2026: `FEDE_B2026_TARGET_HORIZON_DIAGNOSTICS_2026-11-28.md`; 638 niveles en 41 eventos, horizontes 5/15/30m y cierre de ventana; los PDH/PDL/PWH/PWL candidatos no se tocaron en las ventanas de esta muestra (no es backtest).
 - Auditoria Fede sweep/IFVG/target: `FEDE_SWEEP_IFVG_TARGET_AUDIT_2026-11-28.md`.
 - Fabio: `effort_result()` separa delta alineado, agresion rechazada y no-progreso sin etiquetar absorcion.
 - Features causales Fede 2026: `fede_context_features.py` y `FEDE_CONTEXT_FEATURES_2026-11-28.md`; no generan senales.
