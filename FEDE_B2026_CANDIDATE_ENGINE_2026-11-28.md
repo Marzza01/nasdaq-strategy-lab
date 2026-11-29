@@ -97,3 +97,18 @@ py -3 -m unittest test_fede_b2026_candidate.py -v
 5. Solo despues generar trades historicos, stops/targets basados en estructura, costes y replay quote-aware. Mantener holdout cronologico intacto.
 
 Sin broker, sin ordenes y sin dinero real.
+
+
+## Revision visual y antiguedad IFVG - avance 2026-11-28
+
+Se creo `fede_b2026_visual_review.py` y el paquete `reports/fede_b2026_visual_review/`.
+
+- Se resolvio el timestamp real de creacion y el cierre de inversion para los 41 pares sweep/IFVG; se comprobo que la disponibilidad IFVG coincide con el cierre de la barra invertida.
+- Distribucion de edad del FVG al cierre del sweep: 16 creados despues del sweep; 14 creados entre 0 y 15 minutos antes; 3 entre 15 y 60 minutos antes; 8 mas de 60 minutos antes.
+- Los ocho casos antiguos incluyen tres del 2026-09-25 (1m, 5m y 15m, entre 465 y 479 minutos), tres del 2026-08-07 (1m, 5m y 15m, entre 73 y 117 minutos), uno del 2026-06-18 (15m, 61 minutos) y uno del 2026-08-14 (15m, 65 minutos).
+- Se prepararon 12 graficos SVG: los 7 candidatos con prioridad geometrica y los 8 casos con IFVG de mas de 60 minutos (3 se superponen). Cada grafico incluye timeframe candidato, detalle 1m, niveles previos, target proxy y paneles 4H/1H/15m con velas completas disponibles al IFVG. La matriz `fede_b2026_htf_context_matrix_12.csv` agrega las ultimas tres velas completas de cada temporalidad y OHLC del dia/semana previos; direccion y posicion de cierre son descriptores, no Daily Bias.
+- El HTML `reports/fede_b2026_visual_review/index.html` organiza la galeria; `fede_b2026_event_temporal_audit_41.csv` conserva los 41 casos y `fede_b2026_visual_annotations_template.csv` mantiene vacias las etiquetas manuales.
+- No se impuso un maximo de edad: la fuente revisada no define un limite universal. Los IFVG antiguos quedan marcados para revision, no descartados.
+- No se anoto Daily Bias ni se generaron senales. Las barras posteriores al evento se muestran solo como inspeccion historica y no son evidencia previa a la entrada.
+
+La revision visual aun no equivale a validacion manual de los graficos ni a un backtest. Las 11 pruebas nuevas del paquete visual comprueban timestamps, causalidad HTF, graficos SVG y que no se rellenen etiquetas de bias.

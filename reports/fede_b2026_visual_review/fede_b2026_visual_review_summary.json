@@ -1,0 +1,43 @@
+{
+  "status": "visual_review_pack_only_no_signal_or_backtest",
+  "all_structural_pairs": 41,
+  "unique_dates": 24,
+  "review_events": 12,
+  "over_60m_before_sweep": 8,
+  "created_after_sweep": 16,
+  "age_bucket_counts": {
+    "0_to_15m_before_sweep": 14,
+    "15_to_60m_before_sweep": 3,
+    "created_after_sweep": 16,
+    "over_60m_before_sweep": 8
+  },
+  "review_selection_rule": "all geometry-priority candidates plus all candidates whose IFVG was created more than 60 minutes before the sweep; diagnostic only, not an exclusion rule",
+  "daily_bias_annotations": 0,
+  "automated_trade_signals": 0,
+  "htf_future_bars_selected": 0,
+  "chart_files": [
+    "charts\\2026-06-03__ny_am_0930_1100__prev_week_high__1m__954.svg",
+    "charts\\2026-06-18__ny_am_0930_1100__prev_day_high__15m__62.svg",
+    "charts\\2026-07-31__ny_am_0930_1100__prev_week_low__5m__197.svg",
+    "charts\\2026-08-07__ny_am_0930_1100__prev_day_high__1m__964.svg",
+    "charts\\2026-08-07__ny_am_0930_1100__prev_day_high__5m__191.svg",
+    "charts\\2026-08-07__ny_am_0930_1100__prev_day_high__15m__63.svg",
+    "charts\\2026-08-14__asia_0800_0930__prev_day_high__15m__56.svg",
+    "charts\\2026-09-25__ny_am_0930_1100__prev_day_high__1m__930.svg",
+    "charts\\2026-09-25__ny_am_0930_1100__prev_day_high__5m__192.svg",
+    "charts\\2026-09-25__ny_am_0930_1100__prev_day_high__15m__64.svg",
+    "charts\\2026-10-07__ny_am_0930_1100__prev_week_high__1m__987.svg",
+    "charts\\2026-10-14__asia_0800_0930__prev_day_low__1m__886.svg"
+  ],
+  "timing_csv": "reports\\fede_b2026_visual_review\\fede_b2026_event_temporal_audit_41.csv",
+  "annotation_template": "reports\\fede_b2026_visual_review\\fede_b2026_visual_annotations_template.csv",
+  "htf_context_matrix": "reports\\fede_b2026_visual_review\\fede_b2026_htf_context_matrix_12.csv",
+  "limitations": [
+    "A sweep/IFVG pair is a structural candidate, not a validated Fede setup.",
+    "Daily Bias, day quality, POI relevance, visual FVG clarity and model classification remain manual.",
+    "Prior-day/prior-week levels are candidate target proxies, not a complete liquidity map.",
+    "No source-defined universal maximum age exists in the reviewed strategy material; old IFVGs are flagged, not rejected.",
+    "Charts show post-event price bars for inspection; these must not be used as pre-entry evidence.",
+    "No entry, stop, target execution, costs, P&L, broker or live order is simulated."
+  ]
+}

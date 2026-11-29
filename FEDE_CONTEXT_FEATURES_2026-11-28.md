@@ -45,3 +45,11 @@ Validar visualmente en ejemplos oficiales el swing que se compara en SMT y el ni
 - `reports/fede_b2026_candidate_review_manifest_132.csv`: 264 filas de contexto, 256 completas y 8 con contexto diario/semanal previo incompleto. Etiquetas estrategicas vacias.
 - `reports/fede_b2026_event_review_candidates_132.csv`: 41 pares estructurales sweep/IFVG; 24 fechas; contexto HTF event-time completo en las 41 filas. No son senales ni trades.
 - `FEDE_B2026_CANDIDATE_ENGINE_2026-11-28.md`: reglas, limitaciones, candidatos prioritarios y puertas pendientes.
+
+
+## Revision visual B-2026
+- `fede_b2026_visual_review.py` crea 12 graficos SVG de casos seleccionados y paneles 4H/1H/15m causales al IFVG.
+- `reports/fede_b2026_visual_review/fede_b2026_event_temporal_audit_41.csv` documenta la edad del IFVG al sweep para los 41 pares: 16 posteriores, 14 con 0-15m, 3 con 15-60m y 8 con mas de 60m.
+- `reports/fede_b2026_visual_review/fede_b2026_visual_annotations_template.csv` conserva vacias las etiquetas Daily Bias, dia apto, POI, target, FVG claro y modelo. No se infiere una clasificacion automatica.
+- `reports/fede_b2026_visual_review/fede_b2026_htf_context_matrix_12.csv` exporta OHLC de las ultimas tres velas completas de 4H/1H/15m y PDH/PDL/PDCC/PWH/PWL/prev-week close por caso. Direccion y close-position son descriptores, no bias.
+- `reports/fede_b2026_visual_review/index.html` es la galeria local. Los casos con IFVG antiguo se revisan, no se descartan, porque la fuente no establece una edad maxima universal.
