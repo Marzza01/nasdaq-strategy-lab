@@ -5,6 +5,7 @@ import csv
 import html
 import json
 import os
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -32,6 +33,141 @@ def load_template(path: Path = TEMPLATE) -> tuple[list[dict[str, str]], list[str
     if len(ids) != len(set(ids)):
         raise ValueError("manual review event_id values must be unique")
     return rows, headers
+
+
+CONTEXT_MATRIX = Path("reports") / "fede_b2026_visual_review" / "fede_b2026_htf_context_matrix_25.csv"
+CONTEXT_SUMMARY = Path("reports") / "fede_b2026_visual_review" / "fede_b2026_visual_review_summary.json"
+
+
+def _aware_timestamp(value: str, label: str) -> datetime:
+    try:
+        parsed = datetime.fromisoformat(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{label} must be a valid ISO-8601 timestamp") from exc
+    if parsed.tzinfo is None:
+        raise ValueError(f"{label} must include a timezone offset")
+    return parsed
+
+
+def validate_context_row(context: dict[str, str], template_row: dict[str, str]) -> None:
+    event_id = template_row["event_id"]
+    if context.get("event_id") != event_id:
+        raise ValueError(f"{event_id}: HTF context event_id mismatch")
+    event_time = _aware_timestamp(template_row.get("candidate_timestamp", ""), f"{event_id} candidate_timestamp")
+    context_raw = context.get("context_as_of_ifvg_available_at", "")
+    context_time = _aware_timestamp(context_raw, f"{event_id} context_as_of_ifvg_available_at")
+    if context_time != event_time or context_raw != template_row.get("candidate_timestamp", ""):
+        raise ValueError(f"{event_id}: HTF context timestamp differs from exact IFVG availability")
+    for timeframe in ("4h", "1h", "15m"):
+        try:
+            count = int(context.get(f"{timeframe}_completed_bars_available", "0") or 0)
+        except ValueError as exc:
+            raise ValueError(f"{event_id}: invalid {timeframe} completed bar count") from exc
+        if count < 0 or count > 3:
+            raise ValueError(f"{event_id}: unsupported {timeframe} completed bar count {count}")
+        for index in range(1, count + 1):
+            raw_end = context.get(f"{timeframe}_bar_{index}_end", "")
+            if not raw_end:
+                raise ValueError(f"{event_id}: missing {timeframe} bar {index} close timestamp")
+            if _aware_timestamp(raw_end, f"{event_id} {timeframe} bar {index} end") > event_time:
+                raise ValueError(f"{event_id}: future {timeframe} bar {index} exceeds candidate timestamp")
+
+
+def load_context_assets(root: Path, rows: list[dict[str, str]]) -> tuple[dict[str, dict[str, str]], dict[str, Path]]:
+    matrix_path = root / CONTEXT_MATRIX
+    summary_path = root / CONTEXT_SUMMARY
+    if not matrix_path.is_file():
+        raise FileNotFoundError(f"HTF context matrix not found: {matrix_path}")
+    if not summary_path.is_file():
+        raise FileNotFoundError(f"HTF visual review summary not found: {summary_path}")
+    with matrix_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        matrix_rows = list(csv.DictReader(handle))
+    context_by_id = {row.get("event_id", ""): row for row in matrix_rows}
+    if len(context_by_id) != len(matrix_rows):
+        raise ValueError("HTF context matrix contains duplicate event_id values")
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    chart_by_id: dict[str, Path] = {}
+    for relative in summary.get("chart_files", []):
+        parts = Path(relative).stem.split("__")
+        if len(parts) == 5:
+            chart_by_id["|".join(parts)] = root / "reports" / "fede_b2026_visual_review" / relative
+    selected_context: dict[str, dict[str, str]] = {}
+    selected_charts: dict[str, Path] = {}
+    for template_row in rows:
+        event_id = template_row["event_id"]
+        context = context_by_id.get(event_id)
+        if context is None:
+            raise ValueError(f"{event_id}: no matching causal HTF context row")
+        validate_context_row(context, template_row)
+        chart = chart_by_id.get(event_id)
+        if chart is None or not chart.is_file():
+            raise FileNotFoundError(f"{event_id}: matching top-down HTF chart is missing: {chart}")
+        selected_context[event_id] = context
+        selected_charts[event_id] = chart
+    return selected_context, selected_charts
+
+
+def _fmt_number(value: str, decimals: int = 2) -> str:
+    if value is None or str(value).strip() == "":
+        return "?"
+    try:
+        return f"{float(value):,.{decimals}f}"
+    except (TypeError, ValueError):
+        return "?"
+
+
+def _fmt_direction(value: str) -> str:
+    try:
+        direction = int(float(value))
+    except (TypeError, ValueError):
+        return "?"
+    return {1: "Alcista (+1)", -1: "Bajista (-1)", 0: "Neutra (0)"}.get(direction, "?")
+
+
+def _context_html(context: dict[str, str], chart: Path, event_id: str, output_dir: Path) -> str:
+    src = os.path.relpath(chart.resolve(), output_dir.resolve()).replace("\\", "/")
+    as_of = html.escape(context.get("context_as_of_ifvg_available_at", ""))
+    day_state = "completo" if context.get("prev_day_complete", "").lower() == "true" else "incompleto"
+    week_state = "completa" if context.get("prev_week_complete", "").lower() == "true" else "incompleta"
+    levels = (
+        f'<div class="context-levels"><div><b>Dia anterior ({day_state})</b>'
+        f'<span>O {_fmt_number(context.get("prev_day_open", ""))} | H {_fmt_number(context.get("prev_day_high", ""))} | L {_fmt_number(context.get("prev_day_low", ""))} | C {_fmt_number(context.get("prev_day_close", ""))}</span>'
+        f'<span>Direccion OHLC descriptiva: {html.escape(_fmt_direction(context.get("prev_day_direction_ohlc_only", "")))}</span></div>'
+        f'<div><b>Semana anterior ({week_state})</b>'
+        f'<span>O {_fmt_number(context.get("prev_week_open", ""))} | H {_fmt_number(context.get("prev_week_high", ""))} | L {_fmt_number(context.get("prev_week_low", ""))} | C {_fmt_number(context.get("prev_week_close", ""))}</span>'
+        f'<span>Direccion OHLC descriptiva: {html.escape(_fmt_direction(context.get("prev_week_direction_ohlc_only", "")))}</span></div></div>'
+    )
+    rows_html = []
+    for tf, label in (("4h", "4H"), ("1h", "1H"), ("15m", "15m")):
+        count = int(context.get(f"{tf}_completed_bars_available", "0") or 0)
+        if count:
+            i = count
+            rows_html.append(
+                f'<tr><th>{label}</th><td>{html.escape(context.get(f"{tf}_bar_{i}_end", ""))}</td>'
+                f'<td>{_fmt_number(context.get(f"{tf}_bar_{i}_open", ""))}</td>'
+                f'<td>{_fmt_number(context.get(f"{tf}_bar_{i}_high", ""))}</td>'
+                f'<td>{_fmt_number(context.get(f"{tf}_bar_{i}_low", ""))}</td>'
+                f'<td>{_fmt_number(context.get(f"{tf}_bar_{i}_close", ""))}</td>'
+                f'<td>{html.escape(_fmt_direction(context.get(f"{tf}_bar_{i}_direction", "")))}</td>'
+                f'<td>{_fmt_number(context.get(f"{tf}_bar_{i}_close_position", ""), 3)}</td></tr>'
+            )
+        else:
+            rows_html.append(f'<tr><th>{label}</th><td colspan="7">Sin velas completas disponibles</td></tr>')
+    mtf = html.escape(context.get("multi_timeframe_confirmation_count", "0"))
+    reason = html.escape(context.get("review_reason", ""))
+    return (
+        '<details class="context-details"><summary>Ver contexto top-down causal (semanal, diario, 4H, 1H y 15m)</summary><div class="context-body">'
+        f'<p class="context-asof">Snapshot disponible a: <b>{as_of}</b> | Coincidencias del mismo barrido entre temporalidades IFVG: {mtf}</p>'
+        f'{levels}'
+        '<div class="table-wrap"><table class="context-table"><thead><tr><th>TF</th><th>Cierre de ultima vela completa (ET)</th><th>O</th><th>H</th><th>L</th><th>C</th><th>Direccion OHLC</th><th>Posicion cierre (0-1)</th></tr></thead>'
+        f'<tbody>{"".join(rows_html)}</tbody></table></div>'
+        '<p class="context-caveat">OHLC descriptivo; no es una clasificacion automatica de Daily Bias ni una regla de entrada. Daily Bias y claridad HTF siguen sin adjudicar.</p>'
+        f'<p class="context-selection">Motivo de inclusion (priorizacion geometrica, no regla de Fede): {reason}</p>'
+        f'<a class="chart-link" href="{html.escape(src, quote=True)}" target="_blank" rel="noopener">Abrir grafico completo con paneles semanales, diarios, 4H, 1H y 15m</a>'
+        f'<img class="context-chart" src="{html.escape(src, quote=True)}" alt="Contexto top-down causal para {html.escape(event_id)}">'
+        '<p class="context-caveat">Los paneles HTF usan velas completas cerradas hasta el timestamp del evento. El panel de ejecucion muestra tambien velas posteriores para inspeccion retrospectiva: no utilizarlas como evidencia previa a la entrada.</p>'
+        '</div></details>'
+    )
 
 
 def _control(field: str, value: str, event_index: int) -> str:
@@ -67,14 +203,21 @@ def build_console_html(
     if any(not value for value in ids) or len(ids) != len(set(ids)):
         raise ValueError("event IDs must be present and unique")
 
+    local_charts: dict[str, Path] = {}
+    for row in rows:
+        chart = (root / row["chart_path"]).resolve()
+        if not chart.is_file():
+            raise FileNotFoundError(f"chart not found for {row['event_id']}: {chart}")
+        local_charts[row["event_id"]] = chart
+    context_by_id, context_charts = load_context_assets(root, rows)
+
     nav_items = []
     cards = []
     for index, row in enumerate(rows):
         event_id = row["event_id"]
-        chart = (root / row["chart_path"]).resolve()
-        if not chart.is_file():
-            raise FileNotFoundError(f"chart not found for {event_id}: {chart}")
+        chart = local_charts[event_id]
         image_src = os.path.relpath(chart, output_dir.resolve()).replace("\\", "/")
+        context_html = _context_html(context_by_id[event_id], context_charts[event_id], event_id, output_dir)
         safe_event = html.escape(event_id)
         parts = event_id.split("|")
         date = parts[0] if parts else event_id
@@ -108,6 +251,7 @@ def build_console_html(
             f'<p class="event-id">{safe_event}</p>'
             f'<a class="chart-link" href="{html.escape(image_src, quote=True)}" target="_blank" rel="noopener">Abrir gráfico SVG a tamaño completo</a>'
             f'<img class="chart" src="{html.escape(image_src, quote=True)}" alt="Gráfico de {safe_event}">'
+            f'{context_html}'
             f'<p class="warning">La geometría del gráfico y los niveles candidatos son evidencia de investigación, no etiquetas oficiales. No rellenar por intuición.</p>'
             f'{"".join(groups_html)}</div></details></article>'
         )
@@ -145,6 +289,15 @@ summary{display:flex;justify-content:space-between;gap:10px;align-items:center;p
 .event-id{font:11px Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
 .chart-link{display:inline-block;margin:3px 0 10px;color:var(--accent);font-weight:600}.chart{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:7px;background:#fff}
 .warning{background:var(--warn);border:1px solid #f1dfaa;border-radius:7px;padding:9px 11px;font-size:12px}
+.context-details{margin:14px 0;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc}
+.context-details>summary{background:#eef3fa;color:#1e3a5f;font-weight:700;border-radius:8px}
+.context-body{padding:12px}.context-asof,.context-selection,.context-caveat{font-size:12px;color:#475569}
+.context-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.context-levels>div{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:10px;font-size:12px}
+.table-wrap{overflow-x:auto}.context-table{border-collapse:collapse;width:100%;background:#fff;font-size:11px;min-width:780px}
+.context-table th,.context-table td{border:1px solid var(--line);padding:6px;text-align:right;white-space:nowrap}
+.context-table th:first-child,.context-table td:first-child{text-align:left}
+.context-chart{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:7px;margin-top:8px}
 fieldset{border:1px solid var(--line);border-radius:8px;margin:14px 0;padding:12px}legend{font-weight:700;padding:0 6px}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .field{display:flex;flex-direction:column;gap:4px}.field label{font-size:12px;font-weight:600;color:#3c4658}
@@ -158,7 +311,7 @@ footer{max-width:1600px;margin:10px auto 28px;padding:0 18px;color:var(--muted);
 <body>
 <header>
   <h1>Fede B-2026 · Consola de adjudicación manual</h1>
-  <div class="sub">Modo local sin conexión · 7 casos prioritarios · 35 campos manuales · No se generan etiquetas automáticas</div>
+  <div class="sub">Modo local offline | 7 casos prioritarios | 35 campos manuales | contexto HTF causal integrado | Sin etiquetas automaticas</div>
   <div class="toolbar">
     <button class="primary" id="save-btn">Guardar borrador</button>
     <button id="csv-btn">Exportar CSV completado</button>
@@ -189,7 +342,7 @@ const headers=initial.headers;
 const originalRows=initial.rows.map(function(row){return Object.assign({},row);});
 const fields=__FIELDS_JSON__;
 const finalStatuses=["adjudicated_valid","adjudicated_invalid"];
-const storageKey="fede-b2026-review-console-v2";
+const storageKey="fede-b2026-review-console-v3";
 let rows=originalRows.map(function(row){return Object.assign({},row);});
 function rowByIndex(index){return rows[index];}
 function syncControls(){

@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 363/363 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 367/367 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -176,3 +176,12 @@ Abrir con ABRIR_REVISION_FEDE_B2026.cmd; exportar CSV y validar con VALIDAR_REVI
 Se recuperaron 721 segmentos de subtitulos automaticos del video oficial del 27-08-2026 y se extrajeron timestamps sobre ventanas, secuencia, sweep, FVG/IFVG, gestion y riesgo. El transcript completo no se conserva; el hash y metadatos quedan en data/source_transcripts/fede_ultimate_2026_es_auto_metadata.json y la auditoria timestamped en FEDE_PRIMARY_VIDEO_RULE_AUDIT_2026-11-29.md.
 
 Se confirma un trade por ventana y salida de la sesion despues de TP o SL; en un ejemplo, POI FVG de 5m y IFVG de entrada de 1m; break-even como practica condicional, no regla universal. El video recomienda direccion a favor de tendencia para modelos 1/2, pero no define igual el modelo 3. El motor mantiene alineacion conservadora en modelos 1/2 y modelo 3 en manual_review_required, sin backtest.
+
+
+## Consola manual B-2026 v3 con contexto top-down causal - 2026-11-29
+
+La consola integra los siete graficos top-down correspondientes a los casos prioritarios, con paneles semanal, diario, 4H, 1H y 15m, ademas de un resumen OHLC de dia/semana previos y la ultima vela completa de 4H/1H/15m. La generacion valida el event_id, el timestamp exacto de disponibilidad IFVG y que todas las velas HTF hayan cerrado no despues del evento. Los siete snapshots tienen dia y semana previos completos; se verificaron 63 cierres HTF sin fuga temporal.
+
+La direccion OHLC es descriptiva, no una etiqueta Daily Bias. La coincidencia del barrido entre temporalidades IFVG es un metadato de seleccion para revision, no una regla de Fede. Las velas posteriores en el panel de ejecucion son retrospectivas y no se usan como evidencia preentrada. Los siete casos siguen sin adjudicar y no existe backtest B-2026.
+
+La consola ahora usa schema v3. Suite completa: 367/367 pruebas aprobadas. El numero de pruebas de software no mide rentabilidad.

@@ -1,8 +1,9 @@
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 
-from fede_b2026_review_console import FIELDS, GROUPS, SCHEMA, build_console_html, load_template
+from fede_b2026_review_console import FIELDS, GROUPS, SCHEMA, build_console_html, load_context_assets, load_template, validate_context_row
 
 
 class FedeB2026ReviewConsoleTests(unittest.TestCase):
@@ -31,13 +32,57 @@ class FedeB2026ReviewConsoleTests(unittest.TestCase):
             self.assertIn(row["candidate_timestamp"], page)
         self.assertIn(SCHEMA, page)
 
+    def test_priority_context_assets_match_exact_timestamp_and_are_causal(self):
+        rows, _ = load_template()
+        contexts, charts = load_context_assets(Path(__file__).resolve().parent, rows)
+        self.assertEqual(len(contexts), 7)
+        self.assertEqual(len(charts), 7)
+        for row in rows:
+            context = contexts[row["event_id"]]
+            self.assertEqual(context["context_as_of_ifvg_available_at"], row["candidate_timestamp"])
+            self.assertTrue(charts[row["event_id"]].is_file())
+            event_time = datetime.fromisoformat(row["candidate_timestamp"])
+            for tf in ("4h", "1h", "15m"):
+                count = int(context[f"{tf}_completed_bars_available"])
+                for index in range(1, count + 1):
+                    close_time = datetime.fromisoformat(context[f"{tf}_bar_{index}_end"])
+                    self.assertLessEqual(close_time, event_time)
+
+    def test_context_validator_rejects_future_higher_timeframe_bar(self):
+        rows, _ = load_template()
+        contexts, _ = load_context_assets(Path(__file__).resolve().parent, rows)
+        context = dict(contexts[rows[0]["event_id"]])
+        context["15m_bar_3_end"] = "2026-06-03T10:00:00-04:00"
+        with self.assertRaisesRegex(ValueError, "future 15m bar"):
+            validate_context_row(context, rows[0])
+
+    def test_context_validator_rejects_mismatched_snapshot_timestamp(self):
+        rows, _ = load_template()
+        contexts, _ = load_context_assets(Path(__file__).resolve().parent, rows)
+        context = dict(contexts[rows[0]["event_id"]])
+        context["context_as_of_ifvg_available_at"] = "2026-06-03T09:56:00-04:00"
+        with self.assertRaisesRegex(ValueError, "timestamp differs"):
+            validate_context_row(context, rows[0])
+
+    def test_console_embeds_all_seven_topdown_charts_and_readonly_context(self):
+        rows, headers = load_template()
+        page = build_console_html(rows, headers)
+        self.assertEqual(page.count('class="context-details"'), 7)
+        self.assertEqual(page.count('class="context-chart"'), 7)
+        self.assertIn("../fede_b2026_visual_review/charts/", page)
+        self.assertIn("Daily Bias y claridad HTF siguen sin adjudicar", page)
+        self.assertIn("Coincidencias del mismo barrido entre temporalidades IFVG", page)
+        self.assertIn("contexto HTF causal integrado", page)
+        self.assertIn("Motivo de inclusion", page)
+        self.assertIn("no es una clasificacion automatica de Daily Bias", page)
+
     def test_console_contains_all_manual_fields_without_prefilled_decisions(self):
         rows, headers = load_template()
         page = build_console_html(rows, headers)
         for field in FIELDS:
             self.assertIn('data-field="' + field + '"', page)
         self.assertIn("— Sin decidir —", page)
-        self.assertIn("No se generan etiquetas automáticas", page)
+        self.assertIn("Sin etiquetas automaticas", page)
 
     def test_console_uses_relative_svg_paths(self):
         rows, headers = load_template()

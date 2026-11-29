@@ -1,4 +1,4 @@
-# Offline Fede B-2026 manual review console - schema v2
+# Offline Fede B-2026 manual review console - schema v3
 Fecha: 2026-11-29
 
 ## Purpose and scope
@@ -70,9 +70,40 @@ The seven cases remain unadjudicated. The seven SVGs and 35 fields are still bla
 - Active template: 7 events, 35 manual fields per event, 7 exact source timestamps.
 - All 35 manual fields remain blank for all seven events.
 - All 17 candidate-engine review dimensions are represented in the form and covered by a schema test.
-- 27 focused tests pass across template generation, console generation and validation.
+- 31 focused tests pass across template generation, console generation and validation.
 - Full repository suite: 363/363 tests pass.
 - The blank-template gate correctly reports 0 adjudicated, 7 pending, incomplete and blocked.
 
 
 The 2026 primary video also says to leave the session after the first TP or SL; a second variable is not a second trade opportunity in the same session. The validator's one-valid-candidate-per-window rule is consistent with this. The source's trend-alignment recommendation explicitly mentions Models 1 and 2; Model 3 direction remains unresolved and manual.
+
+
+## Revision v3: causal top-down context integrated
+
+The review console now embeds the matching full-context visual chart for each of the seven priority events. These are the exact seven corresponding charts from reports/fede_b2026_visual_review/charts, not a nearest-date substitute. Each chart includes weekly, daily, 4H, 1H and 15m context.
+
+A read-only context panel is included under each local execution chart:
+- Previous completed day and week OHLC, with completeness state.
+- The last completed 4H, 1H and 15m OHLC bar, close timestamp, raw candle direction and close position.
+- Exact context-as-of timestamp, matched to the candidate's IFVG availability timestamp.
+- A separate review-priority note explaining the geometric/multi-timeframe reason the event was selected.
+
+Causal controls now run before the console is generated:
+- Each of the seven context rows must match the exact event ID and IFVG timestamp.
+- All 4H, 1H and 15m completed-bar close timestamps must be at or before the candidate timestamp. A future bar or mismatched snapshot blocks generation.
+- The seven selected cases have complete previous-day and previous-week context.
+- The seven events each have three completed bars available in 4H, 1H and 15m: 63/63 checked bar closes are no later than the event timestamp.
+- The full-context chart paths must exist; missing context or chart assets fail closed.
+
+Interpretation limits:
+- OHLC candle direction is descriptive only; it is not a Daily Bias label or an entry rule.
+- The IFVG multi-timeframe match count is a review-priority descriptor, not a Fede rule and not HTF trend confirmation.
+- The execution panel shows some post-event bars for retrospective inspection. Those bars must not be used as evidence available before entry. The higher-timeframe panels use completed bars available by the event time.
+- No Daily Bias, POI, model or trade outcome is auto-classified. All 35 fields for all seven cases remain blank.
+
+The UI schema is now fede-b2026-review-console/v3; local draft storage uses a new v3 key so stale v2 drafts are not silently mixed with the expanded review interface.
+
+Verification after this change:
+- 12 focused console tests pass, including exact timestamp mapping, all seven full-context charts, future-HTF-bar rejection and snapshot-mismatch rejection.
+- 367/367 full repository tests pass.
+- Blank-template gate remains 0 adjudicated / 7 pending / incomplete / blocked.

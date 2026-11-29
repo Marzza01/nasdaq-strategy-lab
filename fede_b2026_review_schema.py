@@ -1,5 +1,5 @@
 """Single source of truth for human adjudication of Fede B-2026 candidates."""
-SCHEMA = "fede-b2026-review-console/v2"
+SCHEMA = "fede-b2026-review-console/v3"
 
 FIELDS = [
     "daily_bias", "trade_direction", "day_conditions_good", "htf_clarity",

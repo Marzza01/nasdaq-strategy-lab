@@ -38,3 +38,12 @@ La diferencia principal es que ahora el formulario cubre todas las 17 dimensione
 El validador comprueba que el timestamp sea timezone-aware y coincida con el manifiesto y la ventana del evento; exige evidencia comun y secuencia completa para un setup valido; ejecuta el motor fail-closed para manipulacion/continuacion; verifica que el riesgo este entre 0,5%-0,7%; y bloquea mas de una oportunidad valida por fecha/ventana. El tercer modelo puede documentarse, pero mantiene backtest_gate=blocked_underdefined_pullback_model hasta que su definicion quede confirmada en la fuente primaria.
 
 Abrir con ABRIR_REVISION_FEDE_B2026.cmd; exportar el CSV completado y validar con VALIDAR_REVISION_FEDE_B2026.cmd. Las 35 etiquetas de los siete casos permanecen pendientes de revision humana. Ningun resultado de esta mejora se interpreta como senal o rentabilidad.
+
+
+## Consola v3: contexto top-down causal - 2026-11-29
+
+La consola offline integra ahora el grafico top-down exacto de cada uno de los siete casos, con paneles semanal, diario, 4H, 1H y 15m. Tambien presenta un resumen de OHLC del dia/semana previos y de la ultima vela completa de 4H/1H/15m.
+
+El constructor exige que el snapshot coincida exactamente con el timestamp de disponibilidad del IFVG y comprueba que el cierre de cada vela HTF sea <= al timestamp del evento. En los siete casos, los contextos de dia/semana anteriores estan completos y se verificaron 63 cierres HTF (21 por temporalidad) sin datos futuros. Si falta el grafico o el contexto, la generacion falla.
+
+La direccion OHLC se muestra solo como descripcion; no se convierte en Daily Bias. El conteo de coincidencias IFVG entre temporalidades solo explica la prioridad de revision, no es una regla de Fede. Las velas posteriores del panel de ejecucion son retrospectivas y no deben usarse como evidencia preentrada. Los 35 campos siguen en blanco y requieren adjudicacion humana.
