@@ -116,3 +116,12 @@ La revision visual aun no equivale a validacion manual de los graficos ni a un b
 ## Investigacion de objetivos candidatos - 2026-11-28
 
 Se anadio una investigacion separada de objetivos proxy. `fede_b2026_alternative_targets.py` usa pivotes 2x2, micro-pivotes 1x1 y extremos de apertura 5m/15m confirmados antes del IFVG. Los proxies PDH/PDL/PWH/PWL se excluyen por falta de barras MNQ 1m de Globex completo. La sensibilidad fue alta: 2x2 toco 8/30 niveles elegibles (26,7 %) y 1x1 toco 18/34 (52,9 %) hasta el cierre de la ventana. No son win rates ni reglas de Fede. Siete graficos SVG comparan ambos niveles. Ver `FEDE_B2026_TARGET_RESEARCH_2026-11-28.md`.
+
+
+## Consola manual integrada con el motor - 2026-11-29
+
+La primera consola de 24 campos no cubria toda la estructura REVIEW_FIELDS del motor. Se creo el esquema centralizado fede_b2026_review_schema.py y la plantilla v3 con 35 campos, que cubre las 17 dimensiones del motor y conserva 7 candidatos sin etiquetas. Cada fila incluye candidate_timestamp copiado del ifvg_available_at del manifiesto original; el validador confirma zona horaria, fecha y ventana.
+
+fede_b2026_review_validation.py traduce las anotaciones a B2026Evidence y ejecuta evaluate_b2026_candidate() para validar setups de manipulacion y continuacion. Exige que los modelos previos esten explicitamente ausentes antes de avanzar en la secuencia, que la direccion coincida con Daily Bias, riesgo de 0,5%-0,7%, una sola oportunidad valida por fecha/ventana y evidencia de entrada/stop/BE/TP. El tercer modelo puede quedar documentado, pero el backtest gate permanece bloqueado porque su definicion sigue incompleta en la fuente 2026.
+
+No se rellenan automaticamente Daily Bias, sweep, POI, IFVG visual ni seleccion de modelo. Los 7 casos siguen pendientes de adjudicacion humana. Esto mejora la calidad de la puerta de evidencia, no demuestra rentabilidad ni constituye un backtest.

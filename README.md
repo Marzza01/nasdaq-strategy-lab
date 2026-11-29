@@ -21,7 +21,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Componentes IFVG/sesiones B-2026: `fede_2026_ifvg.py`, `fede_2026_rules.py`, `fede_ifvg_frequency.py`; no son una estrategia completa.
 - Features de order flow Fabio desde trades NQ: `fabio_orderflow_features.py`; un d?a de features, no backtest.
 - Diseno del hibrido C sin sobre-filtrado: `HYBRID_MODEL_DESIGN_2026-11-28.md`; pendiente hasta validar A/B.
-- 352 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
+- 361 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -38,6 +38,7 @@ py -3 fede_b2026_alternative_targets.py
 py -3 fede_b2026_target_sensitivity.py
 py -3 fede_b2026_chart_review.py
 py -3 fede_b2026_visual_review.py
+py -3 fede_b2026_manual_review_template.py
 py -3 fede_b2026_review_console.py
 py -3 fede_b2026_review_validation.py reports/fede_b2026_manual_adjudication_completed.csv
 py -3 fede_ifvg_frequency.py
@@ -58,7 +59,7 @@ py -3 -m unittest discover -q
 ## Límites
 OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximados y el proveedor no identifica en la página pública los contratos fechados ni el ajuste de rollover del sample. Los resultados no son expectativas de ingresos ni garantías futuras. No comprar datos ni conectar ejecución real sin autorización expresa.
 
-- Revision humana Fede B-2026: FEDE_B2026_MANUAL_REVIEW_WORKFLOW_2026-11-28.md; consola offline reports/fede_b2026_review_console/index.html, siete casos y 24 campos manuales; no rellena etiquetas. Exporta CSV/JSON y valida con fede_b2026_review_validation.py.
+- Revision humana Fede B-2026: FEDE_B2026_MANUAL_REVIEW_WORKFLOW_2026-11-28.md; consola offline reports/fede_b2026_review_console/index.html, siete casos, timestamp de evento y 35 campos manuales; mapea toda la evidencia del motor sin autoetiquetar. Exporta CSV/JSON y valida con fede_b2026_review_validation.py.
 - Integridad de datos de Fabio: `tick_bar_reconciliation.py` reconstruye velas 1m desde 710.815 ticks NQ y 1.481.669 ticks ES; 1.380 minutos por mercado, seis campos OHLCV/trade_count con coincidencia exacta. Reporte `reports/tick_bar_reconciliation_2026-11-09.json`; no valida completitud del proveedor ni rentabilidad.
 - Fede B-2026: galeria visual v2 `reports/fede_b2026_chart_review_v2/index.html` con siete gr?ficos en zoom local y objetivos fuera de escala etiquetados; los campos discrecionales siguen pendientes de revisi?n humana. Los tiempos de toque de objetivos se reportan como intervalos de una vela OHLC de 1m, no como timestamps intrabar exactos.
 - Fabio: `FABIO_EFFORT_FORWARD_STUDY_2026-11-28.md` compara la respuesta posterior a 208 velas Order Flow de 3m/5m en cinco horizontes; estudio de un d?a, no backtest ni se?al.
@@ -69,7 +70,7 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 
 - Sensibilidad de shorts C rechazo: junio (+$116) y agosto (+$232) son sus dos meses short mas rentables; al excluirlos juntos, los shorts restantes suman -$220. No hay evidencia suficiente para activar una regla short-only.
 
-- Consola de adjudicacion manual Fede B-2026 (2026-11-29): ABRIR_REVISION_FEDE_B2026.cmd genera y abre la pagina local con siete SVG y 24 campos manuales, sin autoetiquetado; VALIDAR_REVISION_FEDE_B2026.cmd comprueba el CSV exportado. Guia: FEDE_B2026_REVIEW_CONSOLE_2026-11-29.md. La adjudicacion humana sigue pendiente.
+- Consola de adjudicacion manual Fede B-2026 (2026-11-29): ABRIR_REVISION_FEDE_B2026.cmd genera y abre la pagina local con siete SVG, timestamp de evento y 35 campos manuales, sin autoetiquetado; VALIDAR_REVISION_FEDE_B2026.cmd comprueba el CSV exportado. Guia: FEDE_B2026_REVIEW_CONSOLE_2026-11-29.md. La adjudicacion humana sigue pendiente.
 
 - Inventario de cobertura Fabio (2026-11-29): FABIO_DATA_COVERAGE_INVENTORY_2026-11-29.md confirma que solo hay un dia de ticks NQ/ES; el ZIP MarketParquet aporta cinco dias de OHLCV continuo ratio-ajustado, no order flow multi-dia.
 
@@ -78,3 +79,6 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 - Auditoria externa de abril (2026-11-29): APRIL_B_PROXY_EXTERNAL_AUDIT_2026-11-29.md y reports/april_independent_audit.json. Son dos proxies B de OHLCV, no Fede completo; A/Fabio y C/hibrido no se evaluan. Cinco sesiones ya consumidas y anteriores al periodo de desarrollo, no holdout. El mismo proxy sweep/inversion pasa de +USD 160.38 en abril a -USD 5,145.50 en las 132 sesiones posteriores; la diferencia no prueba edge. Con 1,5 puntos de slippage por lado ambos proxies de abril quedan negativos.
 
 - Auditoria direccional y mensual A/B (2026-11-29): AB_STABILITY_AUDIT_2026-11-29.md y reports/ab_stability_audit.json. Los dos proxies A y el baseline B pierden en el agregado; A migracion y B pierden en los siete meses, A rechazo solo gana octubre (+USD 50); ambos sentidos son negativos. No se promueven filtros direccionales.
+
+
+- Integracion de revision manual Fede B-2026 v2 (2026-11-29): fede_b2026_review_schema.py centraliza 35 campos y mapea las 17 dimensiones de B2026Evidence; reports/fede_b2026_manual_adjudication_template_7_v3.csv incluye timestamps IFVG exactos del manifiesto. El validador ejecuta el gate fail-closed, exige la secuencia de modelos, alineacion Daily Bias/direccion, riesgo 0,5%-0,7% y una oportunidad valida por ventana. Pullback sigue bloqueado por definicion fuente incompleta. Los siete casos siguen en blanco, pendientes de revision humana.

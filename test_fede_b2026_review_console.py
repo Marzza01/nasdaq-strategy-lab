@@ -1,28 +1,35 @@
-import csv
 import tempfile
 import unittest
 from pathlib import Path
 
-from fede_b2026_review_console import FIELDS, SCHEMA, build_console_html, load_template
+from fede_b2026_review_console import FIELDS, GROUPS, SCHEMA, build_console_html, load_template
 
 
 class FedeB2026ReviewConsoleTests(unittest.TestCase):
-    def test_real_template_has_seven_unique_events_and_24_blank_fields(self):
+    def test_real_template_has_seven_unique_events_and_35_blank_fields(self):
         rows, headers = load_template()
         self.assertEqual(len(rows), 7)
         self.assertEqual(len({row["event_id"] for row in rows}), 7)
-        self.assertEqual(len(FIELDS), 24)
+        self.assertEqual(len(FIELDS), 35)
         self.assertTrue(all(not (row.get(field) or "").strip() for row in rows for field in FIELDS))
+        self.assertTrue(all(row.get("candidate_timestamp") for row in rows))
         self.assertIn("review_status", headers)
+
+    def test_review_groups_cover_every_field_exactly_once(self):
+        grouped = [field for _, group_fields in GROUPS for field in group_fields]
+        self.assertEqual(len(grouped), len(FIELDS))
+        self.assertEqual(set(grouped), set(FIELDS))
+        self.assertEqual(len(grouped), len(set(grouped)))
 
     def test_console_embeds_every_case_and_chart(self):
         rows, headers = load_template()
-        html = build_console_html(rows, headers)
-        self.assertEqual(html.count('class="case"'), 7)
-        self.assertEqual(html.count('class="chart"'), 7)
+        page = build_console_html(rows, headers)
+        self.assertEqual(page.count('class="case"'), 7)
+        self.assertEqual(page.count('class="chart"'), 7)
         for row in rows:
-            self.assertIn(row["event_id"], html)
-        self.assertIn(SCHEMA, html)
+            self.assertIn(row["event_id"], page)
+            self.assertIn(row["candidate_timestamp"], page)
+        self.assertIn(SCHEMA, page)
 
     def test_console_contains_all_manual_fields_without_prefilled_decisions(self):
         rows, headers = load_template()
@@ -36,7 +43,7 @@ class FedeB2026ReviewConsoleTests(unittest.TestCase):
         rows, headers = load_template()
         page = build_console_html(rows, headers)
         self.assertIn("../fede_b2026_chart_review_v2/", page)
-        self.assertNotIn('src="C:\\\\Users', page)
+        self.assertNotIn('src="C:\\\\\\\\Users', page)
 
     def test_missing_chart_fails_closed(self):
         rows, headers = load_template()
@@ -55,7 +62,7 @@ class FedeB2026ReviewConsoleTests(unittest.TestCase):
         rows[0]["reviewer_notes"] = "</script><script>alert(1)</script>"
         page = build_console_html(rows, headers)
         self.assertNotIn("</script><script>alert(1)</script>", page)
-        self.assertIn("\\u003c/script\\u003e", page)
+        self.assertIn(r"\u003c/script\u003e", page)
 
 
 if __name__ == "__main__":

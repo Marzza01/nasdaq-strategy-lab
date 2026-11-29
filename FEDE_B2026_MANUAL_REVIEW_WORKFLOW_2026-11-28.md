@@ -27,3 +27,14 @@ Uso:
 - Validar con py -3 fede_b2026_review_validation.py reports/fede_b2026_manual_adjudication_completed.csv
 
 La validacion bloquea IDs faltantes/duplicados, valores categoricos invalidos, referencias de grafico alteradas, adjudicaciones finales sin timestamp de fuente/confianza/notas y setups aceptados sin entrada/stop/TP. Los estados pending, needs_source e inconclusive no pasan. La consola no reemplaza el juicio humano ni valida rentabilidad.
+
+
+## Revision de schema v3 / consola v2 - 2026-11-29
+
+La plantilla activa es reports/fede_b2026_manual_adjudication_template_7_v3.csv. Mantiene los siete eventos y las referencias SVG v2, agrega el timestamp exacto ifvg_available_at desde el manifiesto de eventos y ampl?a la adjudicacion a 35 campos manuales. La plantilla anterior v2 se conserva sin sobrescribir.
+
+La diferencia principal es que ahora el formulario cubre todas las 17 dimensiones de evidencia que consume B2026Evidence: direccion, contexto comun, IFVG, y secuencia de manipulacion/continuacion/retroceso. El esquema compartido vive en fede_b2026_review_schema.py; los campos siguen vacios y no se autogeneran etiquetas.
+
+El validador comprueba que el timestamp sea timezone-aware y coincida con el manifiesto y la ventana del evento; exige evidencia comun y secuencia completa para un setup valido; ejecuta el motor fail-closed para manipulacion/continuacion; verifica que el riesgo este entre 0,5%-0,7%; y bloquea mas de una oportunidad valida por fecha/ventana. El tercer modelo puede documentarse, pero mantiene backtest_gate=blocked_underdefined_pullback_model hasta que su definicion quede confirmada en la fuente primaria.
+
+Abrir con ABRIR_REVISION_FEDE_B2026.cmd; exportar el CSV completado y validar con VALIDAR_REVISION_FEDE_B2026.cmd. Las 35 etiquetas de los siete casos permanecen pendientes de revision humana. Ningun resultado de esta mejora se interpreta como senal o rentabilidad.

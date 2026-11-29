@@ -9,85 +9,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "reports"
-TEMPLATE = REPORTS / "fede_b2026_manual_adjudication_template_7_v2.csv"
+TEMPLATE = REPORTS / "fede_b2026_manual_adjudication_template_7_v3.csv"
 OUTPUT_DIR = REPORTS / "fede_b2026_review_console"
 OUTPUT_HTML = OUTPUT_DIR / "index.html"
-SCHEMA = "fede-b2026-review-console/v1"
-
-FIELDS = [
-    "daily_bias", "day_conditions_good", "htf_clarity", "external_liquidity_side",
-    "external_liquidity_level", "internal_or_external", "poi_type", "poi_reaction_confirmed",
-    "opportunity_model", "single_clear_fvg_on_path", "ifvg_body_close_confirmed",
-    "ifvg_timeframe_minutes_verified", "clear_liquidity_target", "target_type_verified",
-    "entry_trigger", "entry_timestamp_verified", "stop_reference", "break_even_rule",
-    "take_profit_rule", "no_trade_reason", "source_video_timestamp", "reviewer_confidence",
-    "reviewer_notes", "review_status"
-]
-
-GROUPS = [
-    ("Contexto del día y HTF", ["daily_bias", "day_conditions_good", "htf_clarity"]),
-    ("Liquidez y POI", ["external_liquidity_side", "external_liquidity_level", "internal_or_external",
-                        "poi_type", "poi_reaction_confirmed"]),
-    ("Modelo de oportunidad e IFVG", ["opportunity_model", "single_clear_fvg_on_path",
-                                       "ifvg_body_close_confirmed", "ifvg_timeframe_minutes_verified",
-                                       "clear_liquidity_target", "target_type_verified"]),
-    ("Entrada y gestión", ["entry_trigger", "entry_timestamp_verified", "stop_reference",
-                           "break_even_rule", "take_profit_rule", "no_trade_reason"]),
-    ("Fuente y adjudicación", ["source_video_timestamp", "reviewer_confidence",
-                               "reviewer_notes", "review_status"]),
-]
-
-LABELS = {
-    "daily_bias": "Daily Bias",
-    "day_conditions_good": "¿Condiciones del día favorables?",
-    "htf_clarity": "Claridad del contexto HTF",
-    "external_liquidity_side": "Lado de liquidez externa",
-    "external_liquidity_level": "Nivel de liquidez observado",
-    "internal_or_external": "Liquidez interna o externa",
-    "poi_type": "Tipo de POI",
-    "poi_reaction_confirmed": "¿Reacción en POI confirmada?",
-    "opportunity_model": "Modelo de oportunidad",
-    "single_clear_fvg_on_path": "¿Un único FVG claro en el recorrido?",
-    "ifvg_body_close_confirmed": "¿Inversión IFVG confirmada por cierre de cuerpo?",
-    "ifvg_timeframe_minutes_verified": "Temporalidad IFVG verificada (minutos)",
-    "clear_liquidity_target": "¿Existe objetivo de liquidez claro?",
-    "target_type_verified": "Tipo de objetivo verificado",
-    "entry_trigger": "Disparador de entrada",
-    "entry_timestamp_verified": "¿Timestamp de entrada verificado?",
-    "stop_reference": "Referencia del stop",
-    "break_even_rule": "Regla de break-even",
-    "take_profit_rule": "Regla de take-profit",
-    "no_trade_reason": "Motivo de no operar",
-    "source_video_timestamp": "Timestamp del video/fuente primaria",
-    "reviewer_confidence": "Confianza del revisor",
-    "reviewer_notes": "Notas y evidencia visual",
-    "review_status": "Estado de adjudicación",
-}
-
-CHOICES = {
-    "daily_bias": ["bullish", "bearish", "neutral", "unclear"],
-    "day_conditions_good": ["yes", "no", "unclear"],
-    "htf_clarity": ["clear", "mixed", "unclear"],
-    "external_liquidity_side": ["buy_side", "sell_side", "both", "none", "unclear"],
-    "internal_or_external": ["internal", "external", "both", "unclear", "not_applicable"],
-    "poi_type": ["FVG", "IFVG", "order_block", "breaker", "other", "none", "unclear"],
-    "poi_reaction_confirmed": ["yes", "no", "unclear", "not_applicable"],
-    "opportunity_model": ["manipulation", "continuation", "pullback", "no_trade", "unclear"],
-    "single_clear_fvg_on_path": ["yes", "no", "unclear", "not_applicable"],
-    "ifvg_body_close_confirmed": ["yes", "no", "unclear", "not_applicable"],
-    "ifvg_timeframe_minutes_verified": ["1", "5", "15", "60", "other", "unclear"],
-    "clear_liquidity_target": ["yes", "no", "unclear"],
-    "target_type_verified": ["PDH", "PDL", "PWH", "PWL", "Asia_High", "Asia_Low",
-                             "London_High", "London_Low", "Session_Pivot", "Other", "Unclear"],
-    "entry_timestamp_verified": ["yes", "no", "unclear", "not_applicable"],
-    "reviewer_confidence": ["high", "medium", "low", "unclear"],
-    "review_status": ["pending", "adjudicated_valid", "adjudicated_invalid", "needs_source", "inconclusive"],
-}
-
-TEXTAREA_FIELDS = {
-    "external_liquidity_level", "target_type_verified", "entry_trigger", "stop_reference",
-    "break_even_rule", "take_profit_rule", "no_trade_reason", "source_video_timestamp", "reviewer_notes",
-}
+from fede_b2026_review_schema import (
+    SCHEMA, FIELDS, GROUPS, LABELS, CHOICES, TEXTAREA_FIELDS,
+)
 
 
 def load_template(path: Path = TEMPLATE) -> tuple[list[dict[str, str]], list[str]]:
@@ -95,7 +22,7 @@ def load_template(path: Path = TEMPLATE) -> tuple[list[dict[str, str]], list[str
         reader = csv.DictReader(handle)
         headers = list(reader.fieldnames or [])
         rows = list(reader)
-    required = {"event_id", "chart_path", "status", "bar_count", *FIELDS}
+    required = {"event_id", "candidate_timestamp", "chart_path", "status", "bar_count", *FIELDS}
     missing = required - set(headers)
     if missing:
         raise ValueError(f"manual review template missing columns: {sorted(missing)}")
@@ -163,7 +90,9 @@ def build_console_html(
         for group_title, group_fields in GROUPS:
             controls = "".join(_control(field, row.get(field, ""), index) for field in group_fields)
             groups_html.append(f'<fieldset><legend>{html.escape(group_title)}</legend><div class="fields">{controls}</div></fieldset>')
+        candidate_timestamp = html.escape(str(row.get("candidate_timestamp", "")))
         metadata = (
+            f'<span>IFVG disponible (timestamp de datos): {candidate_timestamp}</span>'
             f'<span>Ventana: {html.escape(window)}</span>'
             f'<span>Nivel candidato: {html.escape(level)}</span>'
             f'<span>Temporalidad: {html.escape(timeframe)}</span>'
@@ -229,7 +158,7 @@ footer{max-width:1600px;margin:10px auto 28px;padding:0 18px;color:var(--muted);
 <body>
 <header>
   <h1>Fede B-2026 · Consola de adjudicación manual</h1>
-  <div class="sub">Modo local sin conexión · 7 casos prioritarios · 24 campos manuales · No se generan etiquetas automáticas</div>
+  <div class="sub">Modo local sin conexión · 7 casos prioritarios · 35 campos manuales · No se generan etiquetas automáticas</div>
   <div class="toolbar">
     <button class="primary" id="save-btn">Guardar borrador</button>
     <button id="csv-btn">Exportar CSV completado</button>
@@ -260,7 +189,7 @@ const headers=initial.headers;
 const originalRows=initial.rows.map(function(row){return Object.assign({},row);});
 const fields=__FIELDS_JSON__;
 const finalStatuses=["adjudicated_valid","adjudicated_invalid"];
-const storageKey="fede-b2026-review-console-v1";
+const storageKey="fede-b2026-review-console-v2";
 let rows=originalRows.map(function(row){return Object.assign({},row);});
 function rowByIndex(index){return rows[index];}
 function syncControls(){

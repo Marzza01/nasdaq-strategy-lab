@@ -64,14 +64,14 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 - Auditoria y comandos: `FULL_SESSION_DATA_AUDIT_2026-11-28.md`, `fede_full_session_data.py`.
 
 ## Siguiente trabajo
-1. Adjudicar manualmente los siete graficos prioritarios desde reports/fede_b2026_review_console/index.html (24 campos por evento; exportar JSON de respaldo y CSV final; validar con fede_b2026_review_validation.py) y revisar los 25 graficos de contexto y los 25 graficos de contexto ya existentes: prioridad geometrica, IFVG >60m y todos los eventos de los 9 sweeps con confirmacion multi-TF. Confirmar sweep, POI, IFVG, target y FVG claro con ejemplos oficiales.
+1. Adjudicar manualmente los siete graficos prioritarios desde reports/fede_b2026_review_console/index.html (35 campos por evento; exportar JSON de respaldo y CSV final; validar con fede_b2026_review_validation.py) y revisar los 25 graficos de contexto y los 25 graficos de contexto ya existentes: prioridad geometrica, IFVG >60m y todos los eventos de los 9 sweeps con confirmacion multi-TF. Confirmar sweep, POI, IFVG, target y FVG claro con ejemplos oficiales.
 2. Anotar Daily Bias, calidad del dia, claridad HTF y mapa de liquidez; no inferirlos desde PDCC ni usar PDH/PDL/PWH/PWL como mapa completo.
 3. Resolver con la fuente la mecanica de la tercera variable 2026 y las ambiguedades CISD/SMT; mantener los modelos no definidos en revision manual.
 4. Construir el backtest B-2026 solo despues de cerrar las etiquetas; costes quote-aware y holdout intacto siguen siendo puertas obligatorias.
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 352/352 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 361/361 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -160,3 +160,12 @@ Hallazgos:
 - B_refined_baseline: 518 trades, PF 0.6385, -USD 5,145.50; los siete meses negativos. Long -USD 2,979 y short -USD 2,166.50.
 
 No hay respaldo para promover una variante long-only o short-only. A sigue siendo un proxy de perfil OHLCV, no el order flow propietario de Fabio; B_refined_baseline es un proxy mecanico IFVG/invalidation, no la estrategia completa B-2026 de Fede. Los 132 dias ya fueron usados durante desarrollo y no son holdout. Informe: AB_STABILITY_AUDIT_2026-11-29.md; tablas: reports/ab_stability_monthly.csv, reports/ab_stability_direction.csv, reports/ab_stability_monthly_direction.csv, reports/ab_stability_leave_one_month_out.csv y reports/ab_stability_cost_stress.csv.
+
+
+## Revision manual Fede B-2026 schema v2 - 2026-11-29
+
+Se detecto que el formulario anterior de 24 campos no cubria todas las 17 dimensiones REVIEW_FIELDS del motor. La plantilla activa v3 ahora contiene 35 campos manuales, el timestamp IFVG original con zona horaria y la secuencia completa de manipulacion, continuacion y retroceso. El esquema compartido esta en fede_b2026_review_schema.py; los siete eventos conservan sus SVG y todas las etiquetas permanecen en blanco.
+
+El validador convierte las etiquetas a B2026Evidence, ejecuta el gate fail-closed para manipulacion/continuacion y exige: direccion alineada con Daily Bias, dia apto, HTF claro, contexto de liquidez, IFVG confirmado por cuerpo, FVG visual unico, objetivo, entrada, stop, break-even, TP y riesgo 0,5%-0,7%. Tambien verifica que continuacion requiera ausencia explicita de manipulacion, que pullback requiera ausencia de los dos modelos anteriores, y que no haya mas de una oportunidad valida por fecha/ventana. El tercer modelo permanece bloqueado para backtest por falta de definicion mecanica primaria.
+
+Abrir con ABRIR_REVISION_FEDE_B2026.cmd; exportar CSV y validar con VALIDAR_REVISION_FEDE_B2026.cmd. No se han adjudicado los siete casos, no se ha creado un backtest B-2026 y no se han habilitado operaciones reales.

@@ -7,7 +7,7 @@ echo.
 if not "%RESULT%"=="0" (
   echo La adjudicacion aun no pasa la puerta de validacion.
 ) else (
-  echo Las siete adjudicaciones pasan la validacion documental.
+  echo Las siete adjudicaciones pasan la validacion de evidencia y reglas del motor.
 )
 pause
 exit /b %RESULT%

@@ -1,26 +1,45 @@
-# Offline Fede B-2026 manual review console - 2026-11-29
+# Offline Fede B-2026 manual review console - schema v2
+Fecha: 2026-11-29
 
-## What was added
+## Purpose and scope
 
-A local human-review console for the seven priority cases. It displays each v2 SVG and the 24 manual adjudication fields, grouped by day/HTF context, liquidity/POI, setup/IFVG, execution/risk, and source evidence. It does not calculate or prefill any decision labels.
+The local console reviews the seven priority structural candidates. It is an annotation tool, not a classifier. No discretionary label is generated or prefilled. The original v2 template is preserved; the active template is now:
+
+    reports/fede_b2026_manual_adjudication_template_7_v3.csv
+
+The v3 template contains 35 blank manual fields plus the exact source candidate_timestamp (ifvg_available_at) for each event. The timestamp is copied from the structural event manifest, is timezone-aware, and is checked against the date and strategy window embedded in the event ID.
+
+## What changed
+
+The former 24-field form did not explicitly cover all 17 evidence dimensions consumed by B2026Evidence / REVIEW_FIELDS. The new schema maps every engine evidence dimension:
+- Daily Bias and trade direction.
+- Day suitability, HTF clarity and liquidity context.
+- IFVG body-close confirmation, clear liquidity target and one visually clear FVG on the path.
+- Manipulation: opportunity present, sweep confirmed and POI reaction confirmed.
+- Continuation: explicit absence of manipulation, opening expansion and pullback to POI.
+- Third model: explicit absence of manipulation and continuation, meaningful pullback zone and model confirmation.
+- Risk percent, entry trigger/timestamp, stop, break-even, take-profit and source traceability.
+
+The schema is centralized in fede_b2026_review_schema.py so the template builder, console and validator share the same field definitions and allowed values.
 
 ## Open
 
-The easiest way is to double-click ABRIR_REVISION_FEDE_B2026.cmd in the project folder. It regenerates the page and opens it in the default browser.
-
-The generated page is:
+Double-click ABRIR_REVISION_FEDE_B2026.cmd. It regenerates and opens:
 
     reports/fede_b2026_review_console/index.html
 
-It works locally without internet, a server, API access, or credentials. Keep the reports folder structure intact so the relative SVG paths continue to work.
+The page works locally without internet, a server, API access or credentials. Keep the reports folder structure intact so relative SVG paths continue to work.
 
 ## Review workflow
 
-1. Review each chart against Fede's definitive 2026 strategy dated 2026-08-27. The 2025 material is secondary.
-2. Complete only fields supported by evidence. Use unclear, not_applicable, needs_source, or inconclusive when appropriate. Do not guess.
-3. Record the primary source video timestamp and reviewer notes for every final adjudication.
-4. A draft is saved in browser local storage when available. Download the JSON backup periodically so progress does not depend on browser storage.
-5. Export the CSV and save it as reports/fede_b2026_manual_adjudication_completed.csv.
+1. Review each SVG against Fede's definitive 2026 strategy video dated 2026-08-27. The 2025 material is secondary.
+2. Use the displayed IFVG availability timestamp as the event-data timestamp; do not confuse it with the source-video timestamp field.
+3. Complete only fields supported by evidence. Use unclear when evidence is insufficient. Do not guess.
+4. For continuation, explicitly mark manipulation as absent before continuation can be considered.
+5. For pullback, explicitly mark manipulation and continuation absent. The third model remains source-underdefined and cannot pass the backtest gate yet.
+6. Record the primary source video timestamp, reviewer confidence and notes for every final adjudication.
+7. A draft is saved in browser local storage when available. Download the JSON backup periodically.
+8. Export the CSV to reports/fede_b2026_manual_adjudication_completed.csv.
 
 ## Validation
 
@@ -28,16 +47,29 @@ Double-click VALIDAR_REVISION_FEDE_B2026.cmd, or run:
 
     py -3 fede_b2026_review_validation.py reports/fede_b2026_manual_adjudication_completed.csv
 
-Validation rules:
+The validator now:
+- Checks all 35 categorical fields against the shared schema, including pending rows.
+- Requires timezone-aware candidate timestamps to match the immutable source manifest, event date and strategy window.
+- Maps the 17 engine evidence dimensions into B2026Evidence and executes the fail-closed candidate gate for accepted manipulation/continuation candidates.
+- Requires all common context, direction, entry, stop, break-even, take-profit and risk evidence for adjudicated_valid.
+- Requires the model-specific sequence and explicit absence of all higher-priority opportunities before continuation/pullback.
+- Rejects more than one adjudicated_valid candidate for the same trading date and strategy window.
+- Requires no_trade to be adjudicated_invalid with a reason.
+- Keeps the pullback model blocked even when fully documented, because the source does not yet mechanically define it.
+- Rejects duplicate/missing/extra events, changed/missing chart references, unresolved statuses and final adjudications without source traceability.
 
-- adjudicated_valid requires a source timestamp, confidence, notes, opportunity model, entry trigger, stop reference, and take-profit rule.
-- adjudicated_invalid requires a source timestamp, confidence, and notes.
-- opportunity_model=no_trade requires no_trade_reason.
-- pending, needs_source, and inconclusive do not pass the gate.
-- Duplicate IDs, missing/extra events, invalid categorical values, and changed/missing chart paths are rejected.
-
-A complete validation only means the seven cases have documented adjudications consistent with the template. It does not demonstrate profitability or authorize live trading. Rules, fills/costs, and an untouched chronological holdout still need validation.
+A complete review does not demonstrate profitability or authorize live trading. A backtest_gate=pass means only that the reviewed manipulation/continuation cases meet the evidence gate; causal fills, costs, target/stop realism and a future chronological holdout remain separate gates.
 
 ## Methodological safety
 
-The console is an annotation tool, not a classifier. The seven cases remain unadjudicated until a reviewer completes and exports the form. No B-2026 backtest has been created and no strategy status has been changed.
+The seven cases remain unadjudicated. The seven SVGs and 35 fields are still blank. The console does not alter strategy parameters, does not create trades, does not run a backtest and does not enable broker access or live money.
+
+
+## Verification
+
+- Active template: 7 events, 35 manual fields per event, 7 exact source timestamps.
+- All 35 manual fields remain blank for all seven events.
+- All 17 candidate-engine review dimensions are represented in the form and covered by a schema test.
+- 27 focused tests pass across template generation, console generation and validation.
+- Full repository suite: 361/361 tests pass.
+- The blank-template gate correctly reports 0 adjudicated, 7 pending, incomplete and blocked.
