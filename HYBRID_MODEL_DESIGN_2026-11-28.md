@@ -67,3 +67,8 @@ Artefactos: `HYBRID_C_STABILITY_AUDIT_2026-11-29.md`, `reports/hybrid_c_stabilit
 En `C_rejection_context`, 16 operaciones short suman +$128 (PF 1,381) y cinco operaciones long suman -$110 (PF 0,345). La muestra es demasiado pequena y procede del mismo periodo exploratorio; no se debe convertir en un filtro short-only ni ajustar el modelo a esta diferencia. Se conserva como hipotesis para una prueba pre-registrada en datos cronologicos no usados.
 
 La prueba conjunta de concentracion confirma que junio (+$116 short) y agosto (+$232 short) son los dos meses short positivos principales; al excluirlos, el resultado short restante es -$220. No se infiere ventaja direccional estable.
+
+
+## Auditoria separada A/B - 2026-11-29
+
+La auditoria AB_STABILITY_AUDIT_2026-11-29.md confirma que los proxies historicos A_migration_breakout, A_value_rejection y B_refined_baseline son negativos en la muestra de 132 sesiones. A migracion y B pierden en los siete meses; A rechazo solo registra octubre positivo (+USD 50). Las divisiones long/short tambien son negativas. Esto refuerza la decision de no construir C2/C3 sobre senales provisionales ni seleccionar una direccion a partir de esta misma muestra. Las tres variantes siguen congeladas como baselines experimentales, no como reproducciones autenticas de Fabio o Fede.

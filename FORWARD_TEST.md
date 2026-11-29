@@ -1,4 +1,4 @@
-﻿# Forward testing
+# Forward testing
 
 ## Estado actual (2026-11-28)
 No hay feed en vivo autorizado ni campañas prospectivas activas. Los scripts de paper trading se han probado en replay/smoke tests con sesiones históricas ya conocidas; esto no equivale a paper trading en tiempo real.
@@ -12,3 +12,8 @@ No hay feed en vivo autorizado ni campañas prospectivas activas. Los scripts de
 6. Completar al menos 30 sesiones prospectivas de paper trading y una muestra suficiente de operaciones en distintos regímenes. Treinta sesiones son un mínimo de observación, no una garantía.
 
 Los resultados históricos de 132 sesiones son exploratorios y no sustituyen una prueba prospectiva. No se habilitan órdenes de broker ni dinero real.
+
+
+## Sample externo de abril ya consumido - 2026-11-29
+
+El sample publico MarketParquet del 6 al 10 de abril se utilizo para auditar dos proxies B sobre MNQ OHLCV. No contiene delta ni contratos fechados, no prueba el modelo A ni el hibrido C y no es la estrategia completa de Fede. Al haberse inspeccionado, no debe reutilizarse como holdout intacto. Ver APRIL_B_PROXY_EXTERNAL_AUDIT_2026-11-29.md.

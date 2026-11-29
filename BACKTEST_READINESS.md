@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 331/331 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 351/351 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -137,3 +137,26 @@ El inventario FABIO_DATA_COVERAGE_INVENTORY_2026-11-29.md confirma que el reposi
 fabio_cross_market_study.py extiende el estudio de un dia con ticks NQZ6 y ESZ6, alinea velas completas de 3m/5m y mide la respuesta posterior del NQ a 1/3/5/10/15m. Se obtuvieron 130 eventos comunes de 3m y 78 de 5m; delta con el mismo signo en 87/130 y 48/78, respectivamente. Ambos mercados rechazaron agresion en solo 10 eventos de 3m y 6 de 5m. Las respuestas posteriores son mixtas y las observaciones se solapan; no se promueve filtro ni regla. Informe: FABIO_CROSS_MARKET_STUDY_2026-11-29.md; eventos y resumenes en reports/fabio_cross_market_*_2026-11-09.*.
 
 La extension no cambia la cobertura de A-2026: sigue siendo un solo dia de datos de ticks. El siguiente paso para una conclusion es disponer de multiples contratos/dias y datos de cotizacion.
+
+
+## Auditoria del sample externo de abril - 2026-11-29
+
+april_independent.py ahora verifica la zona horaria IANA America/New_York, cobertura exacta de 120 barras MNQ por sesion, causalidad de todos los prefijos, entrada en la siguiente barra y ausencia de operaciones solapadas. Se auditaron las cinco sesiones 2026-04-06 a 2026-04-10 del sample MarketParquet.
+
+Importante: el sample solo contiene OHLCV de MNQ continuo ratio-ajustado. La primera variante es una proxy de invalidacion de FVG y la segunda una proxy de sweep + inversion/retest; ninguna reproduce la estrategia completa B-2026 de Fede. El componente de order flow A queda en cero y no se evalua; tampoco se prueba el hibrido C.
+
+Resultados bajo supuestos heredados: baseline B-proxy 44 trades, +USD 185.52, PF 1.1998, DD cerrado USD 210.32; sweep/inversion B-proxy 17 trades, +USD 160.38, PF 1.4773, DD USD 126.00. Al estresar el deslizamiento a 1.5 puntos por lado, los resultados se vuelven -USD 12.42 y -USD 75.14. El stress es hipotetico, no una estimacion del slippage real.
+
+Los cinco dias son insuficientes para una conclusion estadistica, los contratos fechados no estan identificados y OHLC no permite reconstruir fills intrabar. El sample ya fue inspeccionado y se considera consumido: no puede reservarse como holdout intacto. Detalle y artefactos: APRIL_B_PROXY_EXTERNAL_AUDIT_2026-11-29.md, reports/april_independent_daily_metrics.csv, reports/april_independent_sensitivity.csv y reports/april_independent_audit.json.
+
+
+## Auditoria de estabilidad direccional A/B - 2026-11-29
+
+ab_stability_audit.py reconcilia los ledgers congelados de A_migration_breakout, A_value_rejection y B_refined_baseline contra el resumen mensual original y calcula metricas acumuladas, mensuales, long/short, rachas, drawdown cerrado, exclusion de un mes y sensibilidad a costes adicionales. No genera nuevas senales ni cambia parametros.
+
+Hallazgos:
+- A_migration_breakout: 827 trades, PF 0.7879, -USD 4,526; todos los siete meses negativos. Long -USD 1,879.50 y short -USD 2,646.50.
+- A_value_rejection: 699 trades, PF 0.8337, -USD 2,929; solo octubre fue positivo (+USD 50), los otros seis meses fueron negativos. Long -USD 2,348 y short -USD 581.
+- B_refined_baseline: 518 trades, PF 0.6385, -USD 5,145.50; los siete meses negativos. Long -USD 2,979 y short -USD 2,166.50.
+
+No hay respaldo para promover una variante long-only o short-only. A sigue siendo un proxy de perfil OHLCV, no el order flow propietario de Fabio; B_refined_baseline es un proxy mecanico IFVG/invalidation, no la estrategia completa B-2026 de Fede. Los 132 dias ya fueron usados durante desarrollo y no son holdout. Informe: AB_STABILITY_AUDIT_2026-11-29.md; tablas: reports/ab_stability_monthly.csv, reports/ab_stability_direction.csv, reports/ab_stability_monthly_direction.csv, reports/ab_stability_leave_one_month_out.csv y reports/ab_stability_cost_stress.csv.

@@ -21,7 +21,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Componentes IFVG/sesiones B-2026: `fede_2026_ifvg.py`, `fede_2026_rules.py`, `fede_ifvg_frequency.py`; no son una estrategia completa.
 - Features de order flow Fabio desde trades NQ: `fabio_orderflow_features.py`; un d?a de features, no backtest.
 - Diseno del hibrido C sin sobre-filtrado: `HYBRID_MODEL_DESIGN_2026-11-28.md`; pendiente hasta validar A/B.
-- 331 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
+- 351 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -43,6 +43,10 @@ py -3 fede_b2026_review_validation.py reports/fede_b2026_manual_adjudication_com
 py -3 fede_ifvg_frequency.py
 py -3 fabio_orderflow_features.py
 py -3 fabio_cross_market_study.py
+py -3 april_independent.py
+py -3 ab_stability_audit.py
+py -3 -m unittest test_ab_stability_audit.py -v
+py -3 -m unittest test_april_independent.py -v
 py -3 -m unittest test_fabio_cross_market_study.py -v
 py -3 -m unittest test_fede_context_rules.py -v
 py -3 -m unittest test_fede_b2026_candidate.py -v
@@ -70,3 +74,7 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 - Inventario de cobertura Fabio (2026-11-29): FABIO_DATA_COVERAGE_INVENTORY_2026-11-29.md confirma que solo hay un dia de ticks NQ/ES; el ZIP MarketParquet aporta cinco dias de OHLCV continuo ratio-ajustado, no order flow multi-dia.
 
 - Fabio ES/NQ cross-market (2026-11-29): fabio_cross_market_study.py compara delta y rechazo entre NQZ6/ESZ6 en 130 velas comunes de 3m y 78 de 5m, con horizontes futuros de 1/3/5/10/15m. Es una extension descriptiva de un solo dia, sin senales ni P&L; informe FABIO_CROSS_MARKET_STUDY_2026-11-29.md.
+
+- Auditoria externa de abril (2026-11-29): APRIL_B_PROXY_EXTERNAL_AUDIT_2026-11-29.md y reports/april_independent_audit.json. Son dos proxies B de OHLCV, no Fede completo; A/Fabio y C/hibrido no se evaluan. Cinco sesiones ya consumidas, no holdout. Con 1,5 puntos de slippage por lado ambos proxies quedan negativos.
+
+- Auditoria direccional y mensual A/B (2026-11-29): AB_STABILITY_AUDIT_2026-11-29.md y reports/ab_stability_audit.json. Los dos proxies A y el baseline B pierden en el agregado; A migracion y B pierden en los siete meses, A rechazo solo gana octubre (+USD 50); ambos sentidos son negativos. No se promueven filtros direccionales.
