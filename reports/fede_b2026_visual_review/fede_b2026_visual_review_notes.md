@@ -24,6 +24,20 @@ Estas categorias son diagnosticas, no reglas de la estrategia. La fuente revisad
 
 Se incluyen todos los candidatos con prioridad geometrica de FVG en el camino, todos los IFVG creados mas de 60 minutos antes del sweep y todos los pares de los sweeps confirmados en mas de un timeframe. La confluencia multi-TF es un criterio de revision, no una regla de entrada de Fede.
 
+## Perfil temporal de los sweeps multi-TF
+
+| Fecha | TF | Edad IFVG min-max (min) | Perfil temporal |
+|---|---|---:|---|
+| 2026-06-18 | 1,5,15 | 5 to 61 | mixed_fresh_and_old |
+| 2026-06-24 | 1,5 | 4 to 8 | all_created_after_or_within_15m |
+| 2026-07-27 | 1,5 | -20 to -13 | all_created_after_or_within_15m |
+| 2026-07-30 | 1,5 | 3 to 3 | all_created_after_or_within_15m |
+| 2026-07-31 | 1,5 | 11 to 16 | all_created_within_60m |
+| 2026-08-07 | 1,5,15 | 73 to 117 | all_ifvg_older_than_60m |
+| 2026-08-14 | 1,5,15 | 15 to 65 | mixed_fresh_and_old |
+| 2026-09-23 | 1,5 | 1 to 3 | all_created_after_or_within_15m |
+| 2026-09-25 | 1,5,15 | 465 to 479 | all_ifvg_older_than_60m |
+
 ## Casos seleccionados para revision
 
 | Fecha | TF | Sweep ET | IFVG ET | Antiguedad al sweep (min) | Confirmaciones TF | Motivo |

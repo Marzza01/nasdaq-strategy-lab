@@ -184,6 +184,16 @@ def build_multitimeframe_clusters(enriched: pd.DataFrame) -> pd.DataFrame:
             f"{name}:{float(price):.2f}" for name, price in targets.itertuples(index=False)
             if pd.notna(name) and pd.notna(price)
         )
+        min_age = float(group['minutes_ifvg_created_before_sweep'].min())
+        max_age = float(group['minutes_ifvg_created_before_sweep'].max())
+        if min_age > 60:
+            age_profile = 'all_ifvg_older_than_60m'
+        elif max_age <= 15:
+            age_profile = 'all_created_after_or_within_15m'
+        elif min_age >= 0 and max_age <= 60:
+            age_profile = 'all_created_within_60m'
+        else:
+            age_profile = 'mixed_fresh_and_old'
         rows.append({
             **dict(zip(keys, key, strict=True)),
             'timeframe_count': len(timeframes),
@@ -191,13 +201,14 @@ def build_multitimeframe_clusters(enriched: pd.DataFrame) -> pd.DataFrame:
             'ifvg_event_count': int(len(group)),
             'earliest_ifvg_available_at': group['ifvg_available_at'].min(),
             'latest_ifvg_available_at': group['ifvg_available_at'].max(),
-            'min_ifvg_age_minutes_at_sweep': float(group['minutes_ifvg_created_before_sweep'].min()),
-            'max_ifvg_age_minutes_at_sweep': float(group['minutes_ifvg_created_before_sweep'].max()),
+            'min_ifvg_age_minutes_at_sweep': min_age,
+            'max_ifvg_age_minutes_at_sweep': max_age,
             'ifvg_created_after_sweep_count': int(group['ifvg_created_after_sweep'].sum()),
             'ifvg_over_60m_before_sweep_count': int(group['ifvg_created_more_than_60m_before_sweep'].sum()),
             'geometry_priority_event_count': int((group['visual_review_priority'] != 'standard_review').sum()),
             'candidate_target_proxies': target_text,
             'multi_timeframe_confirmation': bool(len(timeframes) > 1),
+            'multi_timeframe_age_profile': age_profile,
             'interpretation': 'descriptive_cross_timeframe_cluster_not_source_required_confirmation',
         })
     return pd.DataFrame(rows).sort_values(['trading_date', 'sweep_available_at']).reset_index(drop=True)
@@ -644,13 +655,15 @@ def _write_html(selected: pd.DataFrame, summary: dict[str, Any]) -> None:
     for event in selected.to_dict("records"):
         filename = event["event_id"].replace("|", "__").replace(":", "-") + ".svg"
         age = float(event["minutes_ifvg_created_before_sweep"])
-        age_text = f"{abs(age):.0f} min after sweep" if age < 0 else f"{age:.0f} min before sweep"
+        age_text = f"{abs(age):.0f} min despues del sweep" if age < 0 else f"{age:.0f} min antes del sweep"
         cards.append(
             f'<section class="card"><h2>{escape(event["trading_date"])} - '
             f'{escape(str(event["candidate_timeframe_minutes"]))}m - {escape(event["window"])}</h2>'
             f'<p><b>{escape(event["event_id"])}</b></p>'
-            f'<p>IFVG age at sweep: {escape(age_text)} | '
-            f'Priority: {escape(str(event["visual_review_priority"]))}</p>'
+            f'<p>Antiguedad IFVG al sweep: {escape(age_text)} | '
+            f'Prioridad geometrica: {escape(str(event["visual_review_priority"]))}</p>'
+            f'<p>Motivo de revision: {escape(str(event.get("review_reason", "")))} | '
+            f'Confirmaciones IFVG multi-TF: {int(event.get("multi_timeframe_confirmation_count", 1))}</p>'
             f'<img loading="lazy" src="charts/{escape(filename)}" alt="Grafico candidato {escape(event["event_id"])}">'
             f'</section>'
         )
@@ -668,6 +681,7 @@ a{{color:#1d4ed8}} table{{border-collapse:collapse}} td,th{{padding:6px 10px;bor
 <p><b>Casos para revisar:</b> {summary["review_events"]} | <b>Pares estructurales:</b> {summary["all_structural_pairs"]} | <b>FVG creados mas de 60m antes del sweep:</b> {summary["over_60m_before_sweep"]}</p>
 <p><b>Sweeps con confirmacion multi-TF:</b> {summary["multi_timeframe_sweep_groups"]} ({summary["multi_timeframe_event_pairs"]} pares en 2-3 TF)</p>
 <p><b>Distribucion temporal:</b> {escape(json.dumps(summary["age_bucket_counts"], sort_keys=True))}</p>
+<p><b>Perfil de los 9 clusters multi-TF:</b> 4 frescos (despues o hasta 15m antes), 1 dentro de 60m, 2 mixtos y 2 antiguos (todos >60m). Es un descriptor, no un filtro.</p>
 <p><a href="fede_b2026_event_temporal_audit_41.csv">Descargar diagnostico temporal de los 41 casos</a> |
 <a href="fede_b2026_visual_annotations_template.csv">Descargar plantilla de anotacion manual</a> |
 <a href="fede_b2026_htf_context_matrix_25.csv">Descargar matriz HTF</a> |
@@ -720,6 +734,7 @@ def build_visual_review_pack() -> dict[str, Any]:
         "multi_timeframe_sweep_groups": int(clusters["multi_timeframe_confirmation"].sum()),
         "multi_timeframe_event_pairs": int(clusters.loc[clusters["multi_timeframe_confirmation"], "ifvg_event_count"].sum()),
         "multi_timeframe_group_distribution": {str(k): int(v) for k, v in clusters.loc[clusters["multi_timeframe_confirmation"], "timeframe_count"].value_counts().sort_index().items()},
+        "multi_timeframe_age_profile_counts": {str(k): int(v) for k, v in clusters.loc[clusters["multi_timeframe_confirmation"], "multi_timeframe_age_profile"].value_counts().sort_index().items()},
         "over_60m_before_sweep": int(enriched["ifvg_created_more_than_60m_before_sweep"].sum()),
         "created_after_sweep": int(enriched["ifvg_created_after_sweep"].sum()),
         "age_bucket_counts": age_counts,
@@ -791,6 +806,22 @@ def build_visual_review_pack() -> dict[str, Any]:
         "- fede_b2026_multitimeframe_sweep_clusters_28.csv: 28 sweeps unicos agrupados por las temporalidades IFVG que los corroboran; descriptivo, no requisito de estrategia.",
         "- No se producen estadisticas de operaciones ni afirmaciones de rendimiento.",
     ])
+    multi_groups = clusters.loc[clusters['multi_timeframe_confirmation']]
+    multi_table_at = notes.index("## Revision manual requerida")
+    multi_table = [
+        "## Perfil temporal de los sweeps multi-TF",
+        "",
+        "| Fecha | TF | Edad IFVG min-max (min) | Perfil temporal |",
+        "|---|---|---:|---|",
+    ]
+    for _, group in multi_groups.iterrows():
+        multi_table.append(
+            f"| {group['trading_date']} | {group['timeframes']} | "
+            f"{float(group['min_ifvg_age_minutes_at_sweep']):.0f} to {float(group['max_ifvg_age_minutes_at_sweep']):.0f} | "
+            f"{group['multi_timeframe_age_profile']} |"
+        )
+    multi_table.append("")
+    notes[multi_table_at:multi_table_at] = multi_table
     table_at = notes.index("## Revision manual requerida")
     case_table = [
         "## Casos seleccionados para revision",

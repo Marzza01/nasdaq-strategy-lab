@@ -57,6 +57,12 @@ class FedeB2026VisualReviewTests(unittest.TestCase):
         self.assertEqual(len(multi), 9)
         self.assertEqual(int(multi['ifvg_event_count'].sum()), 22)
         self.assertEqual(multi['timeframe_count'].value_counts().to_dict(), {2: 5, 3: 4})
+        self.assertEqual(multi['multi_timeframe_age_profile'].value_counts().to_dict(), {
+            'all_created_after_or_within_15m': 4,
+            'mixed_fresh_and_old': 2,
+            'all_ifvg_older_than_60m': 2,
+            'all_created_within_60m': 1,
+        })
 
     def test_all_events_in_multitimeframe_groups_are_selected(self):
         multi_ids = set(self.enriched.loc[self.enriched['multi_timeframe_sweep_confirmed'], 'event_id'])
@@ -96,10 +102,13 @@ class FedeB2026VisualReviewTests(unittest.TestCase):
     def test_generated_gallery_contains_every_selected_chart(self):
         gallery = OUT / "index.html"
         self.assertTrue(gallery.is_file())
+        html = gallery.read_text(encoding="utf-8")
+        self.assertIn("Motivo de revision", html)
+        self.assertIn("Confirmaciones IFVG multi-TF", html)
         for _, event in self.selected.iterrows():
             filename = str(event["event_id"]).replace("|", "__").replace(":", "-") + ".svg"
             self.assertTrue((OUT / "charts" / filename).is_file(), filename)
-            self.assertIn(filename, gallery.read_text(encoding="utf-8"))
+            self.assertIn(filename, html)
 
     def test_htf_context_matrix_contains_three_completed_bars_per_timeframe(self):
         matrix = build_htf_context_matrix(self.selected, self.htf_frames, self.daily)
