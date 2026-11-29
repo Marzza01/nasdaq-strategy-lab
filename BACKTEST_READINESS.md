@@ -8,7 +8,8 @@ Progreso de ingenieria: **6/10 hitos tecnicos completos a nivel de prototipo (60
 | Hito | Estado | Evidencia / puerta pendiente |
 |---|---|---|
 | Ingesta histórica e integridad básica | Completo en muestra | MNQ 10s y ES/NQ/MNQ 1m; auditoría de 132 sesiones con timestamps, OHLCV y tick grid. |
-| Prototipo independiente A (Fabio/AMT) | Completo, experimental | Primera evaluación 132 sesiones con perfil OHLCV aproximado. Migración: 827 trades, PF 0,788, -$4.526. Rechazo: 699 trades, PF 0,834, -$2.929. No contiene delta real, footprint ni profundidad; no es una reproducción de Fabio. |
+| Prototipo A (AMT/OHLCV proxy, no reproducci?n de Fabio) | Completo, experimental | 132 sesiones: migraci?n -$4.526 (PF 0,788); rechazo -$2.929 (PF 0,834). Son resultados de hip?tesis OHLCV, no del m?todo real de Fabio. |
+| Pipeline A-2026 de order flow Fabio | Parcial, un d?a | NQZ6 2026-11-09: 710.815 registros/766.017 contratos, bid+ask reconcilia; features delta y perfil POC/VAL/VAH en 130 velas 3m y 78 velas 5m. Sin MBO/BBO, sin NASDAQ Effort propietario, sin reglas completas ni backtest. Ver `FABIO_2026_ORDERFLOW_RESEARCH_2026-11-28.md`. |
 | Prototipo independiente B (Fede) | Completo, experimental | IFVG/invalidation y SMT; cuatro variantes probadas en 132 sesiones, todas deficitarias. Prototipo historico congelado. Se extrajeron subtitulos de Dias 22, 26, 28, 34, 37, 38 y 47, mas la estrategia definitiva 2026. Rulebook primario y guards aislados (CISD, SMT alineada a HTF y claridad HTF/medio) creados; B-2026 aun no backtesteado. |
 | Prototipo independiente C (híbrido) | Completo, experimental | 132 sesiones: migración+B 61 trades, PF 0,704, -$485,50; rechazo+B en misma barra 21 trades, PF 1,036, +$18. Este último resultado es muy pequeño y se vuelve negativo con $1 adicional por trade; no demuestra ventaja. |
 | Replay cronológico y costes estimados | Completo en muestra | Replay OHLCV 132 sesiones y replay de ticks de una sesión; falta ejecución quote-aware. |
@@ -64,6 +65,6 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Verificar rollover/procedencia, congelar reglas y reservar un holdout cronologico intacto antes de paper trading prospectivo.
 
 ## Estado operativo
-- Suite completa tras anadir guards, auditoria de sesion, features causales y componentes B-2026: 170/170 pruebas tecnicas (incluye la prueba historica Day 28).
+- Suite completa tras anadir guards, auditoria de sesion, features causales, componentes B-2026 y features order flow Fabio: 178/178 pruebas tecnicas (incluye prueba historica Day 28).
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.

@@ -1,0 +1,86 @@
+{
+  "status": "one_day_orderflow_features_only_not_backtest",
+  "source": "Historical Futures Data per-contract NQZ6 trade sample",
+  "source_url": "https://historicalfuturesdata.com/en/docs",
+  "date": "2026-11-09",
+  "contract": "NQZ6",
+  "session_scope": "09:30-16:00 America/New_York; this is a feature audit window, not a confirmed Fabio-only time filter",
+  "tick_validation": {
+    "rows": 710815,
+    "contracts": 766017,
+    "bid_executed_volume": 381309,
+    "ask_executed_volume": 384708,
+    "unclassified_volume": 0,
+    "trade_count": 710815,
+    "symbols": [
+      "NQZ6"
+    ],
+    "first_utc": "2026-11-09T00:00:00.035000+00:00",
+    "last_utc": "2026-11-09T23:59:58.470000+00:00"
+  },
+  "rth_rows": 488749,
+  "rth_contracts": 526348,
+  "rth_bid_executed_volume": 263825,
+  "rth_ask_executed_volume": 262523,
+  "rth_delta": -1302,
+  "outputs": {
+    "3m": {
+      "summary": {
+        "bars": 130,
+        "complete_bars": 130,
+        "incomplete_bars": 0,
+        "contracts": 526348,
+        "bid_executed_volume": 263825,
+        "ask_executed_volume": 262523,
+        "net_delta": -1302,
+        "positive_delta_bars": 52,
+        "negative_delta_bars": 78,
+        "delta_price_disagreement_bars": 31,
+        "value_area_up_bars": 56,
+        "value_area_down_bars": 52,
+        "delta_value_aligned_bars": 73,
+        "mean_abs_delta_ratio": 0.0569,
+        "complete_bar_contracts": 526348
+      },
+      "path": "data\\derived\\fabio_orderflow\\NQZ6_2026-11-09_3m_orderflow.parquet",
+      "bytes": 36087
+    },
+    "5m": {
+      "summary": {
+        "bars": 78,
+        "complete_bars": 78,
+        "incomplete_bars": 0,
+        "contracts": 526348,
+        "bid_executed_volume": 263825,
+        "ask_executed_volume": 262523,
+        "net_delta": -1302,
+        "positive_delta_bars": 35,
+        "negative_delta_bars": 43,
+        "delta_price_disagreement_bars": 19,
+        "value_area_up_bars": 36,
+        "value_area_down_bars": 30,
+        "delta_value_aligned_bars": 44,
+        "mean_abs_delta_ratio": 0.0417,
+        "complete_bar_contracts": 526348
+      },
+      "path": "data\\derived\\fabio_orderflow\\NQZ6_2026-11-09_5m_orderflow.parquet",
+      "bytes": 29792
+    }
+  },
+  "method": {
+    "delta": "ask_sz (executed at ask) minus bid_sz (executed at bid); validated bid_sz + ask_sz == volume",
+    "volume_profile": "executed contracts grouped at exact 0.25-point price levels per 3m/5m candle",
+    "value_area": "70% of candle volume expanded outward from POC; ties expand lower first",
+    "migration": "raw shifts of POC, VAL and VAH vs previous candle; consensus flag is an engineering diagnostic, not an official Fabio threshold",
+    "absorption_proxy": "delta-price disagreement flag only; not proof of passive absorption",
+    "large_order_proxy": "largest trade-record volume only; not participant identity or MBO"
+  },
+  "limitations": [
+    "Only one dated-contract day; not enough for statistical validation or a profitable backtest.",
+    "Trade prints include executed bid/ask volume but no quote prices, BBO, resting depth, queue position, or market-by-order participant IDs.",
+    "The proprietary NASDAQ Effort indicator cannot be reconstructed from these public fields.",
+    "No entries, exits, stop trailing, scaling, partial fills, fees, slippage, or P&L are modeled.",
+    "Timestamps are feed-receipt timestamps, not independently verified exchange-event latency.",
+    "3m/5m candles are derived from raw trades; this feature audit is not a claim that Fabio uses these exact aggregation boundaries in every setup."
+  ]
+}
