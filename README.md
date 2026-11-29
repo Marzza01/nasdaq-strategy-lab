@@ -21,7 +21,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Componentes IFVG/sesiones B-2026: `fede_2026_ifvg.py`, `fede_2026_rules.py`, `fede_ifvg_frequency.py`; no son una estrategia completa.
 - Features de order flow Fabio desde trades NQ: `fabio_orderflow_features.py`; un d?a de features, no backtest.
 - Diseno del hibrido C sin sobre-filtrado: `HYBRID_MODEL_DESIGN_2026-11-28.md`; pendiente hasta validar A/B.
-- 361 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
+- 363 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -81,4 +81,7 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 - Auditoria direccional y mensual A/B (2026-11-29): AB_STABILITY_AUDIT_2026-11-29.md y reports/ab_stability_audit.json. Los dos proxies A y el baseline B pierden en el agregado; A migracion y B pierden en los siete meses, A rechazo solo gana octubre (+USD 50); ambos sentidos son negativos. No se promueven filtros direccionales.
 
 
-- Integracion de revision manual Fede B-2026 v2 (2026-11-29): fede_b2026_review_schema.py centraliza 35 campos y mapea las 17 dimensiones de B2026Evidence; reports/fede_b2026_manual_adjudication_template_7_v3.csv incluye timestamps IFVG exactos del manifiesto. El validador ejecuta el gate fail-closed, exige la secuencia de modelos, alineacion Daily Bias/direccion, riesgo 0,5%-0,7% y una oportunidad valida por ventana. Pullback sigue bloqueado por definicion fuente incompleta. Los siete casos siguen en blanco, pendientes de revision humana.
+- Integracion de revision manual Fede B-2026 v2 (2026-11-29): fede_b2026_review_schema.py centraliza 35 campos y mapea las 17 dimensiones de B2026Evidence; reports/fede_b2026_manual_adjudication_template_7_v3.csv incluye timestamps IFVG exactos del manifiesto. El validador ejecuta el gate fail-closed, exige la secuencia de modelos, alineacion Daily Bias/direccion para modelos 1/2, direccion manual para modelo 3, riesgo 0,5%-0,7% y una oportunidad valida por ventana. Pullback sigue bloqueado por definicion fuente incompleta. Los siete casos siguen en blanco, pendientes de revision humana.
+
+
+- Auditoria ampliada del video primario Fede 2026 (2026-11-29): FEDE_PRIMARY_VIDEO_RULE_AUDIT_2026-11-29.md registra 721 segmentos de subtitulos auto-generados y hallazgos con timestamps. Se precisa un trade por ventana tras TP/SL, POI 5m con IFVG 1m en un ejemplo de continuacion, BE no universal y alineacion de tendencia recomendada para modelos 1/2, no confirmada para modelo 3. El transcript completo no se retiene; solo metadatos/hash.

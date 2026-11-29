@@ -128,6 +128,22 @@ class B2026CandidateGateTests(unittest.TestCase):
         self.assertEqual(evaluate_b2026_candidate(base(trade_direction=-1)).reason,
                          'candidate_countertrend_to_daily_bias')
 
+    def test_pullback_direction_mismatch_stays_manual_not_automatically_blocked(self):
+        decision = evaluate_b2026_candidate(base(
+            trade_direction=-1,
+            manipulation_opportunity_present=False,
+            manipulation_sweep_confirmed=None,
+            manipulation_poi_reaction_confirmed=None,
+            continuation_opportunity_present=False,
+            opening_expansion_confirmed=None,
+            continuation_pullback_to_poi_confirmed=None,
+            pullback_opportunity_present=True,
+            pullback_meaningful_zone_confirmed=True,
+            pullback_model_confirmation=True,
+        ))
+        self.assertEqual(decision.status, 'manual_review_required')
+        self.assertIn('pullback_directional_alignment_not_defined_by_source', decision.blockers)
+
     def test_common_context_is_fail_closed(self):
         decision = evaluate_b2026_candidate(base(single_clear_fvg_on_path=None))
         self.assertEqual(decision.status, 'needs_manual_evidence')

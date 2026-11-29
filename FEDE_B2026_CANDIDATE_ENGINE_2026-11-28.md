@@ -38,7 +38,7 @@ Archivo: `fede_b2026_candidate.py`.
 ### Decisiones de ingenieria, no afirmaciones textuales de Fede
 
 1. Gate fail-closed: evidencia desconocida produce revision manual.
-2. El sentido de la entrada debe alinearse con el Daily Bias anotado. La fuente recomienda continuidad de la estructura y no forzar entradas contra el contexto; el sesgo no se calcula desde PDCC solamente.
+2. El motor mantiene como gate conservador la alineacion de direccion con Daily Bias para manipulacion y continuacion. El video 2026 dice que los modelos 1 y 2 idealmente vayan a favor de tendencia; no establece la misma regla para modelo 3. Un posible desacuerdo direccional en pullback devuelve manual_review_required y nunca habilita backtest.
 3. `single_clear_fvg_on_path` es una etiqueta manual. No se aprueba por el numero de zonas que devuelve el detector.
 4. PDH/PDL/PWH/PWL se usan solo como targets candidatos de investigacion. No equivalen a un mapa completo de liquidez externa ni a un target oficial confirmado.
 5. El tercer modelo no se automatiza hasta resolver su definicion con la fuente.
@@ -125,3 +125,12 @@ La primera consola de 24 campos no cubria toda la estructura REVIEW_FIELDS del m
 fede_b2026_review_validation.py traduce las anotaciones a B2026Evidence y ejecuta evaluate_b2026_candidate() para validar setups de manipulacion y continuacion. Exige que los modelos previos esten explicitamente ausentes antes de avanzar en la secuencia, que la direccion coincida con Daily Bias, riesgo de 0,5%-0,7%, una sola oportunidad valida por fecha/ventana y evidencia de entrada/stop/BE/TP. El tercer modelo puede quedar documentado, pero el backtest gate permanece bloqueado porque su definicion sigue incompleta en la fuente 2026.
 
 No se rellenan automaticamente Daily Bias, sweep, POI, IFVG visual ni seleccion de modelo. Los 7 casos siguen pendientes de adjudicacion humana. Esto mejora la calidad de la puerta de evidencia, no demuestra rentabilidad ni constituye un backtest.
+
+
+## Reconciliacion de direccion y gestion por sesion - 2026-11-29
+
+El video primario 2026 (00:56-02:07, 18:32-18:56, 19:20-19:54 y 20:05-20:30) confirma que psicologia/plan de riesgo son esenciales, que tras un TP o SL se termina la sesion y no se busca otro modelo, y que si se operan ambas ventanas se limita a un trade por ventana. El motor conserva el limite de una operacion por ventana.
+
+La fuente recomienda que los modelos 1 y 2 sean idealmente a favor de tendencia. Por eso el motor conserva su filtro conservador de direccion para manipulacion/continuacion. No se debe extender esa afirmacion al modelo 3: una direccion distinta al Daily Bias en pullback ahora se devuelve como manual_review_required con blocker de direccion no definida por la fuente, y el modelo sigue no elegible para backtest. La evidencia primaria y sus limites estan en FEDE_PRIMARY_VIDEO_RULE_AUDIT_2026-11-29.md.
+
+La gestion de break-even aparece como ejemplo frecuente al llegar a un primer swing intermedio que no es el TP (17:52-18:23), pero no define una regla universal. La consola registra la regla manualmente; el simulador aun no implementa movimiento automatico de stop. No se fijan R:R universales a partir de ejemplos 1:1 o 1:1.3.

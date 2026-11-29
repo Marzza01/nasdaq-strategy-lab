@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 361/361 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 363/363 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -166,6 +166,13 @@ No hay respaldo para promover una variante long-only o short-only. A sigue siend
 
 Se detecto que el formulario anterior de 24 campos no cubria todas las 17 dimensiones REVIEW_FIELDS del motor. La plantilla activa v3 ahora contiene 35 campos manuales, el timestamp IFVG original con zona horaria y la secuencia completa de manipulacion, continuacion y retroceso. El esquema compartido esta en fede_b2026_review_schema.py; los siete eventos conservan sus SVG y todas las etiquetas permanecen en blanco.
 
-El validador convierte las etiquetas a B2026Evidence, ejecuta el gate fail-closed para manipulacion/continuacion y exige: direccion alineada con Daily Bias, dia apto, HTF claro, contexto de liquidez, IFVG confirmado por cuerpo, FVG visual unico, objetivo, entrada, stop, break-even, TP y riesgo 0,5%-0,7%. Tambien verifica que continuacion requiera ausencia explicita de manipulacion, que pullback requiera ausencia de los dos modelos anteriores, y que no haya mas de una oportunidad valida por fecha/ventana. El tercer modelo permanece bloqueado para backtest por falta de definicion mecanica primaria.
+El validador convierte las etiquetas a B2026Evidence, ejecuta el gate fail-closed para manipulacion/continuacion y exige: direccion alineada con Daily Bias para modelos 1/2; modelo 3 permanece manual, dia apto, HTF claro, contexto de liquidez, IFVG confirmado por cuerpo, FVG visual unico, objetivo, entrada, stop, break-even, TP y riesgo 0,5%-0,7%. Tambien verifica que continuacion requiera ausencia explicita de manipulacion, que pullback requiera ausencia de los dos modelos anteriores, y que no haya mas de una oportunidad valida por fecha/ventana. El tercer modelo permanece bloqueado para backtest por falta de definicion mecanica primaria.
 
 Abrir con ABRIR_REVISION_FEDE_B2026.cmd; exportar CSV y validar con VALIDAR_REVISION_FEDE_B2026.cmd. No se han adjudicado los siete casos, no se ha creado un backtest B-2026 y no se han habilitado operaciones reales.
+
+
+## Video primario Fede 2026: reconciliacion final - 2026-11-29
+
+Se recuperaron 721 segmentos de subtitulos automaticos del video oficial del 27-08-2026 y se extrajeron timestamps sobre ventanas, secuencia, sweep, FVG/IFVG, gestion y riesgo. El transcript completo no se conserva; el hash y metadatos quedan en data/source_transcripts/fede_ultimate_2026_es_auto_metadata.json y la auditoria timestamped en FEDE_PRIMARY_VIDEO_RULE_AUDIT_2026-11-29.md.
+
+Se confirma un trade por ventana y salida de la sesion despues de TP o SL; en un ejemplo, POI FVG de 5m y IFVG de entrada de 1m; break-even como practica condicional, no regla universal. El video recomienda direccion a favor de tendencia para modelos 1/2, pero no define igual el modelo 3. El motor mantiene alineacion conservadora en modelos 1/2 y modelo 3 en manual_review_required, sin backtest.

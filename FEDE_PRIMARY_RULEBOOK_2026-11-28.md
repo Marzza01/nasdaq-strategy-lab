@@ -139,3 +139,18 @@ El video de agosto de 2026 es la especificación de estrategia más reciente. Lo
 - Días 22, 26, 28, 34, 37, 38, 47 y video definitivo 2026 revisados mediante subtítulos automáticos.
 - Reglas principales y diferencias documentadas; falta revisión visual de los anclajes CISD, definición de swings SMT y mecánica completa de la tercera variable 2026.
 - No se ejecutaron órdenes ni se conectó un broker.
+
+
+## Reconciliacion ampliada de la estrategia definitiva 2026 - 2026-11-29
+
+Se recupero la pista publica de subtitulos automaticos en espanol del video oficial https://www.youtube.com/watch?v=IzV6U0RjU7k (721 segmentos, 22:27.84). Los subtitulos no fueron revisados manualmente y pueden confundir IFVG/IFBG u otros terminos. Los hallazgos y sus timestamps estan en FEDE_PRIMARY_VIDEO_RULE_AUDIT_2026-11-29.md; el repositorio conserva solo metadatos/hash, no una copia completa del transcript.
+
+Detalles reforzados:
+- La preparacion comienza 15 minutos antes de la ventana; al terminar la ventana elegida, cerrar graficos.
+- Los tres modelos siguen una prioridad secuencial. Una vez que un modelo produce una operacion, salir tras TP o SL y no buscar otra variable dentro de esa misma sesion.
+- La toma de liquidez ilustrada incluye una penetracion de un minimo sin cierre por debajo y recuperacion del nivel. El swing exacto debe revisarse visualmente.
+- En un ejemplo de continuacion, el POI es un FVG de 5m y el IFVG de entrada aparece en 1m; no se debe exigir que ambos tengan el mismo timeframe.
+- El break-even aparece como una practica frecuente despues de alcanzar un primer swing intermedio que no es el TP, pero no como regla universal con trigger mecanico definido.
+- El creador dice que los modelos 1 y 2 idealmente vayan a favor de la tendencia. No extiende esa frase con la misma claridad al modelo 3. La direccion del modelo 3 sigue manual hasta confirmar sus ejemplos.
+
+El motor mantiene el filtro direccional conservador para modelos 1 y 2. Para modelo 3, un posible desacuerdo de direccion ya no produce rechazo automatico: el resultado permanece manual_review_required y no es elegible para backtest porque la tercera variable sigue subdefinida. Riesgo 0,5%-0,7% y maximo un trade por ventana se confirman en 20:05-20:30.

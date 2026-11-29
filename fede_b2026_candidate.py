@@ -159,8 +159,7 @@ def evaluate_b2026_candidate(evidence: B2026Evidence) -> B2026Decision:
         return _decision('blocked', 'daily_bias_unclear', window)
     if evidence.trade_direction == 0:
         return _decision('blocked', 'trade_direction_unclear', window)
-    if evidence.trade_direction != evidence.daily_bias_direction:
-        return _decision('blocked', 'candidate_countertrend_to_daily_bias', window)
+    direction_mismatch = evidence.trade_direction != evidence.daily_bias_direction
 
     unknown_common = _unknown_fields(evidence, COMMON_FIELDS)
     if unknown_common:
@@ -185,6 +184,9 @@ def evaluate_b2026_candidate(evidence: B2026Evidence) -> B2026Decision:
         if failed:
             return _decision('blocked', 'manipulation_sequence_not_confirmed', window,
                              'manipulation', failed)
+        if direction_mismatch:
+            return _decision('blocked', 'candidate_countertrend_to_daily_bias', window,
+                             'manipulation', ('conservative_direction_alignment_gate',))
         return _decision('eligible_for_backtest_only', 'manipulation_candidate_complete',
                          window, 'manipulation')
 
@@ -201,6 +203,9 @@ def evaluate_b2026_candidate(evidence: B2026Evidence) -> B2026Decision:
         if failed:
             return _decision('blocked', 'continuation_sequence_not_confirmed', window,
                              'continuation', failed)
+        if direction_mismatch:
+            return _decision('blocked', 'candidate_countertrend_to_daily_bias', window,
+                             'continuation', ('conservative_direction_alignment_gate',))
         return _decision('eligible_for_backtest_only', 'continuation_candidate_complete',
                          window, 'continuation')
 
@@ -218,8 +223,11 @@ def evaluate_b2026_candidate(evidence: B2026Evidence) -> B2026Decision:
     if failed:
         return _decision('blocked', 'pullback_sequence_not_confirmed', window,
                          'pullback', failed)
+    blockers = ['manual_source_visual_confirmation']
+    if direction_mismatch:
+        blockers.append('pullback_directional_alignment_not_defined_by_source')
     return _decision('manual_review_required', 'third_2026_model_not_fully_specified_by_source',
-                     window, 'pullback', ('manual_source_visual_confirmation',))
+                     window, 'pullback', tuple(blockers))
 
 
 def build_candidate_review_manifest(snapshots: pd.DataFrame) -> pd.DataFrame:

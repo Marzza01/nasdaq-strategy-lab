@@ -5,7 +5,7 @@ import tempfile
 from fede_b2026_review_validation import (
     validate_rows, review_row_to_evidence,
 )
-from fede_b2026_candidate import REVIEW_FIELDS
+from fede_b2026_candidate import REVIEW_FIELDS, evaluate_b2026_candidate
 from fede_b2026_review_schema import FIELDS
 
 
@@ -191,6 +191,30 @@ class FedeB2026ReviewValidationTests(unittest.TestCase):
         self.assertEqual(result["status"], "complete", result["errors"])
         self.assertEqual(result["backtest_gate"], "blocked_underdefined_pullback_model")
         self.assertEqual(result["underdefined_pullback_candidates"], [self.event_a])
+
+    def test_countertrend_pullback_can_be_documented_but_never_passes_backtest_gate(self):
+        row = self.valid_manipulation(self.rows[0])
+        row.update({
+            "opportunity_model": "pullback",
+            "daily_bias": "bullish",
+            "trade_direction": "short",
+            "manipulation_opportunity_present": "no",
+            "manipulation_sweep_confirmed": "",
+            "manipulation_poi_reaction_confirmed": "",
+            "continuation_opportunity_present": "no",
+            "opening_expansion_confirmed": "",
+            "continuation_pullback_to_poi_confirmed": "",
+            "pullback_opportunity_present": "yes",
+            "pullback_meaningful_zone_confirmed": "yes",
+            "pullback_model_confirmation": "yes",
+        })
+        self.invalid_no_trade(self.rows[1])
+        result = validate_rows(self.rows, self.template, self.root)
+        self.assertEqual(result["status"], "complete", result["errors"])
+        self.assertEqual(result["backtest_gate"], "blocked_underdefined_pullback_model")
+        decision = evaluate_b2026_candidate(review_row_to_evidence(row))
+        self.assertEqual(decision.status, "manual_review_required")
+        self.assertIn("pullback_directional_alignment_not_defined_by_source", decision.blockers)
 
     def test_only_one_valid_candidate_per_date_and_window(self):
         self.valid_manipulation(self.rows[0])

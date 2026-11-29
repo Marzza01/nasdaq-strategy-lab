@@ -52,7 +52,7 @@ The validator now:
 - Requires timezone-aware candidate timestamps to match the immutable source manifest, event date and strategy window.
 - Maps the 17 engine evidence dimensions into B2026Evidence and executes the fail-closed candidate gate for accepted manipulation/continuation candidates.
 - Requires all common context, direction, entry, stop, break-even, take-profit and risk evidence for adjudicated_valid.
-- Requires the model-specific sequence and explicit absence of all higher-priority opportunities before continuation/pullback.
+- Requires the model-specific sequence and explicit absence of all higher-priority opportunities before continuation/pullback. Daily Bias alignment is enforced conservatively for manipulation/continuation; pullback direction remains manual and cannot pass the backtest gate.
 - Rejects more than one adjudicated_valid candidate for the same trading date and strategy window.
 - Requires no_trade to be adjudicated_invalid with a reason.
 - Keeps the pullback model blocked even when fully documented, because the source does not yet mechanically define it.
@@ -71,5 +71,8 @@ The seven cases remain unadjudicated. The seven SVGs and 35 fields are still bla
 - All 35 manual fields remain blank for all seven events.
 - All 17 candidate-engine review dimensions are represented in the form and covered by a schema test.
 - 27 focused tests pass across template generation, console generation and validation.
-- Full repository suite: 361/361 tests pass.
+- Full repository suite: 363/363 tests pass.
 - The blank-template gate correctly reports 0 adjudicated, 7 pending, incomplete and blocked.
+
+
+The 2026 primary video also says to leave the session after the first TP or SL; a second variable is not a second trade opportunity in the same session. The validator's one-valid-candidate-per-window rule is consistent with this. The source's trend-alignment recommendation explicitly mentions Models 1 and 2; Model 3 direction remains unresolved and manual.

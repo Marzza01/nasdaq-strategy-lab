@@ -24,3 +24,10 @@ Our current B proxy is materially simpler than the Day 28 explanation: it lacks 
 
 ## Decision
 Do not optimize the existing proxy into profitability. Extract the original rules from primary videos first, record timestamps and examples, then implement a separate faithful candidate while preserving the current proxy as baseline. Keep a future chronological holdout untouched.
+
+
+## Recuperacion de subtitulos del video definitivo 2026 - 2026-11-29
+
+Se obtuvo la pista de subtitulos automaticos en espanol del video oficial https://www.youtube.com/watch?v=IzV6U0RjU7k: 721 segmentos, duracion 22:27.84, SHA-256 del payload ce6135c0d2de128162fd91728a05a168ea5a3cf9dcb8a801cc3dc0318029f3b7. Los subtitulos no se consideran transcripcion humana verificada. Por proteccion de la fuente, el transcript completo no se conserva; solo metadatos/hash y hallazgos timestamped en FEDE_PRIMARY_VIDEO_RULE_AUDIT_2026-11-29.md.
+
+Nuevas precisiones: (1) una vez que se toma una variable y se obtiene TP o SL, se cierra esa sesion y no se busca otro modelo; (2) el ejemplo de continuacion usa POI FVG de 5m e IFVG de entrada de 1m; (3) break-even se mueve a una zona protectora despues de un primer swing intermedio no objetivo, pero el trigger no es universal; (4) la alineacion con tendencia se recomienda para modelos 1 y 2, mientras que la direccion del modelo 3 no queda resuelta por la transcripcion. El motor mantiene modelo 3 en revision manual y bloqueado para backtest.

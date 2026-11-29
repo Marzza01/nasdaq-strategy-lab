@@ -194,8 +194,8 @@ def validate_rows(
                 if _text(row, "trade_direction") not in {"long", "short"}:
                     errors.append(f"{event_id}: trade_direction must be long or short for adjudicated_valid")
                 expected_direction = {"bullish": "long", "bearish": "short"}.get(_text(row, "daily_bias"))
-                if expected_direction and _text(row, "trade_direction") != expected_direction:
-                    errors.append(f"{event_id}: trade_direction must align with daily_bias")
+                if model in {"manipulation", "continuation"} and expected_direction and _text(row, "trade_direction") != expected_direction:
+                    errors.append(f"{event_id}: trade_direction must align with daily_bias for model={model}")
                 if _text(row, "external_liquidity_side") in {"", "none", "unclear"}:
                     errors.append(f"{event_id}: external_liquidity_side must identify a verified side")
                 if _text(row, "internal_or_external") in {"", "unclear", "not_applicable"}:
