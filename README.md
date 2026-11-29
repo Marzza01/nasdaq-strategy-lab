@@ -13,13 +13,14 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Revision visual B-2026: `fede_b2026_visual_review.py` y `reports/fede_b2026_visual_review/index.html`; 25 graficos con contexto semanal/diario/4H/1H/15m, edad IFVG auditada en 41 pares, 9 clusters multi-TF (22 pares) con perfil de antiguedad y matriz HTF causal; sin etiquetas automaticas ni backtest.
 - Candidato Fede B-2026: `FEDE_B2026_CANDIDATE_ENGINE_2026-11-28.md` (motor secuencial y manifiestos; no backtest).
 - Objetivos B-2026: `FEDE_B2026_TARGET_RESEARCH_2026-11-28.md`; proxies 2x2/1x1, sensibilidad y siete graficos SVG; no son trades ni reglas verificadas de Fede.
+- Objetivos B-2026 con Globex completo: `FEDE_B2026_FULL_SESSION_TARGETS_2026-11-28.md`; PDH/PDL/PWH/PWL y pivotes con 181.440 barras MNQ 1m; 2x2 16/41 toques y 1x1 24/41 (no win rate).
 - Auditoria Fede sweep/IFVG/target: `FEDE_SWEEP_IFVG_TARGET_AUDIT_2026-11-28.md`.
 - Fabio: `effort_result()` separa delta alineado, agresion rechazada y no-progreso sin etiquetar absorcion.
 - Features causales Fede 2026: `fede_context_features.py` y `FEDE_CONTEXT_FEATURES_2026-11-28.md`; no generan senales.
 - Componentes IFVG/sesiones B-2026: `fede_2026_ifvg.py`, `fede_2026_rules.py`, `fede_ifvg_frequency.py`; no son una estrategia completa.
 - Features de order flow Fabio desde trades NQ: `fabio_orderflow_features.py`; un d?a de features, no backtest.
 - Diseno del hibrido C sin sobre-filtrado: `HYBRID_MODEL_DESIGN_2026-11-28.md`; pendiente hasta validar A/B.
-- 264 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
+- 268 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos

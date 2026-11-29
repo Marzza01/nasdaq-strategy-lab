@@ -1,0 +1,25 @@
+{
+  "status": "exploratory_full_globex_target_research_not_backtest",
+  "events": 41,
+  "eligible": 41,
+  "targets_touched_in_strategy_window": 16,
+  "touch_fraction_not_win_rate": 0.3902439024390244,
+  "median_target_distance_points": 65.5,
+  "target_types": [
+    "session_pivot_high",
+    "session_pivot_low",
+    "unswept_15m_opening_range_low",
+    "unswept_5m_opening_range_high",
+    "unswept_5m_opening_range_low"
+  ],
+  "source_rows": 181440,
+  "source_trading_dates": 132,
+  "limitations": [
+    "targets are exploratory proxies, not verified Fede rules",
+    "touches are not trades or wins",
+    "no entry fills, stop, spread, commissions, slippage or R multiple",
+    "OHLCV has no aggressor side, BBO or depth",
+    "events may overlap and are not independent"
+  ],
+  "output": "reports\\fede_b2026_full_session_target_research_132.csv"
+}

@@ -71,6 +71,10 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 264/264 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 268/268 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
+
+## Objetivos B-2026 con sesi?n completa ? 2026-11-28
+
+`fede_b2026_full_session_targets.py` supera la limitaci?n de la primera prueba por ventanas: usa las 181.440 barras MNQ 1m de las 132 sesiones auditadas para verificar PDH/PDL/PWH/PWL y pivotes no barridos antes del IFVG. Los objetivos se siguen solo hasta el cierre de la ventana operativa. 2x2: 16/41 toques (39,0 %); 1x1: 24/41 (58,5 %). Son toques, no win rate ni PnL; los proxies siguen sin ser reglas verificadas de Fede. Cuatro pruebas nuevas cubren causalidad y niveles previos. Detalle: `FEDE_B2026_FULL_SESSION_TARGETS_2026-11-28.md`.
