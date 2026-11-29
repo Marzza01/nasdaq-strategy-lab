@@ -72,3 +72,8 @@ La prueba conjunta de concentracion confirma que junio (+$116 short) y agosto (+
 ## Auditoria separada A/B - 2026-11-29
 
 La auditoria AB_STABILITY_AUDIT_2026-11-29.md confirma que los proxies historicos A_migration_breakout, A_value_rejection y B_refined_baseline son negativos en la muestra de 132 sesiones. A migracion y B pierden en los siete meses; A rechazo solo registra octubre positivo (+USD 50). Las divisiones long/short tambien son negativas. Esto refuerza la decision de no construir C2/C3 sobre senales provisionales ni seleccionar una direccion a partir de esta misma muestra. Las tres variantes siguen congeladas como baselines experimentales, no como reproducciones autenticas de Fabio o Fede.
+
+
+## Discrepancia del proxy sweep/inversion entre datasets - 2026-11-29
+
+El mismo codigo mnq_multiday.refined, con el mismo simulador y supuestos, arrojo +USD 160.38 en 17 trades sobre cinco sesiones MarketParquet del 6-10 de abril, pero -USD 5,145.50 en 518 trades sobre 132 sesiones MultiAlphas del 26 de mayo al 25 de noviembre. Abril es una muestra anterior, diminuta y de otro archivo continuo; no es un holdout futuro. La discrepancia no autoriza seleccionar abril como resultado ni modificar el modelo. Ver APRIL_B_PROXY_EXTERNAL_AUDIT_2026-11-29.md.

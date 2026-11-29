@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 351/351 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 352/352 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -147,7 +147,7 @@ Importante: el sample solo contiene OHLCV de MNQ continuo ratio-ajustado. La pri
 
 Resultados bajo supuestos heredados: baseline B-proxy 44 trades, +USD 185.52, PF 1.1998, DD cerrado USD 210.32; sweep/inversion B-proxy 17 trades, +USD 160.38, PF 1.4773, DD USD 126.00. Al estresar el deslizamiento a 1.5 puntos por lado, los resultados se vuelven -USD 12.42 y -USD 75.14. El stress es hipotetico, no una estimacion del slippage real.
 
-Los cinco dias son insuficientes para una conclusion estadistica, los contratos fechados no estan identificados y OHLC no permite reconstruir fills intrabar. El sample ya fue inspeccionado y se considera consumido: no puede reservarse como holdout intacto. Detalle y artefactos: APRIL_B_PROXY_EXTERNAL_AUDIT_2026-11-29.md, reports/april_independent_daily_metrics.csv, reports/april_independent_sensitivity.csv y reports/april_independent_audit.json.
+El proxy sweep/inversion es la misma funcion mnq_multiday.refined que B_refined_baseline: abril produjo +USD 160.38 en 17 trades, frente a -USD 5,145.50 en 518 trades de las 132 sesiones posteriores. Abril solo tiene cinco dias, es anterior al periodo de desarrollo y procede de otro archivo continuo; la diferencia es una advertencia de regimen/proveedor, no validacion. Los contratos fechados no estan identificados y OHLC no permite reconstruir fills intrabar. El sample ya fue inspeccionado y se considera consumido: no puede reservarse como holdout intacto. Detalle y artefactos: APRIL_B_PROXY_EXTERNAL_AUDIT_2026-11-29.md, reports/april_independent_daily_metrics.csv, reports/april_independent_sensitivity.csv y reports/april_independent_audit.json.
 
 
 ## Auditoria de estabilidad direccional A/B - 2026-11-29

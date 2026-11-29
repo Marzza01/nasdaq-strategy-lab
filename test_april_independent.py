@@ -75,6 +75,20 @@ class AprilIndependentAuditTests(unittest.TestCase):
             self.assertEqual(sum(x["wins"] for x in actual), original["summary"][old]["wins"])
             self.assertAlmostEqual(sum(x["net_usd"] for x in actual), original["summary"][old]["net_usd"], places=2)
 
+    def test_refined_proxy_comparison_matches_132_session_source_report(self):
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parent
+        audit = json.loads((root / "reports" / "april_independent_audit.json").read_text(encoding="utf-8"))
+        development = json.loads((root / "reports" / "amt_ohlcv_multiday_132.json").read_text(encoding="utf-8"))
+        comparison = audit["cross_sample_comparison_same_refined_proxy"]
+        april = comparison["april_2026_04_06_to_10"]
+        later = comparison["development_2026_05_26_to_11_25"]
+        self.assertEqual(april["trades"], sum(row["trades"] for row in self.results["sweep_inversion_retest"]))
+        self.assertEqual(later["trades"], development["summary"]["B_refined_baseline"]["trades"])
+        self.assertEqual(later["net_usd"], development["summary"]["B_refined_baseline"]["net_usd"])
+        self.assertIn("not out-of-sample", comparison["interpretation"])
+
     def test_result_models_are_b_proxy_not_complete_fede(self):
         self.assertEqual(set(self.results), {"baseline_ifvg_invalidation", "sweep_inversion_retest"})
 

@@ -225,7 +225,18 @@ def _write_markdown(path, digest, campaign, daily, sensitivity):
                 f"| {row['model']} | {row['stress_value']:.2f} | {row['trades']} | "
                 f"USD {row['net_usd']:.2f} | {row['profit_factor']} |"
             )
-    lines += ["", "## Execution and causality checks", "",
+    development = json.loads((ROOT / "reports" / "amt_ohlcv_multiday_132.json").read_text(encoding="utf-8"))
+    same_proxy = development["summary"]["B_refined_baseline"]
+    april_proxy = campaign["sweep_inversion_retest"]
+    lines += [
+        "", "## Same sweep/inversion proxy across the two datasets", "",
+        "| Dataset | Sessions | Trades | PF | Net |",
+        "|---|---:|---:|---:|---:|",
+        f"| MarketParquet April 6-10 | 5 | {april_proxy['trades']} | {april_proxy['profit_factor']} | USD {april_proxy['net_usd']:.2f} |",
+        f"| MultiAlphas May 26-Nov 25 | {development['sessions']} | {same_proxy['trades']} | {same_proxy['profit_factor']} | USD {same_proxy['net_usd']:.2f} |",
+        "",
+        "The sweep/inversion variant calls the same mnq_multiday.refined function and uses the same backtest simulator and fee/slippage/stop/target assumptions in both runs. The April sample is only five sessions, predates the later development window, and comes from a different continuous futures archive. This disagreement is a warning about sample size, regime and source comparability; it is not evidence of a robust edge or a valid forward holdout.",
+        "", "## Execution and causality checks", "",
               "- All five sessions contain 120 contiguous MNQ one-minute bars, from 09:30 through 11:29 ET.",
               "- Source timestamps are documented as naive US/Eastern bar opens; conversion uses the America/New_York timezone database, not a hard-coded UTC offset.",
               "- Every prefix of every session was replayed for both variants; earlier signals remained unchanged when later bars were appended.",
@@ -238,7 +249,7 @@ def _write_markdown(path, digest, campaign, daily, sensitivity):
         "No Fabio A model is evaluated because OHLCV contains no aggressor-side delta; the A signal component is zero.",
         "Continuous ratio-adjusted futures prices are not verified dated-contract fills.",
         "OHLC bars cannot resolve intrabar path, queue priority, bid/ask spread or latency.",
-        "The sample has already been inspected and must not be treated as an untouched holdout.",
+        "The sample has already been inspected, predates the May-November development period, and must not be treated as a future untouched holdout.",
     ])
     lines += ["", "The April sample is now considered consumed for research and must not be reused as an untouched holdout. A larger, dated-contract sample and a separately reserved chronological holdout are still required.", ""]
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -250,6 +261,9 @@ def main():
     campaign = {model: trade_metrics(flatten_trades(rows)) for model, rows in results.items()}
     daily = build_daily_rows(results)
     sensitivity = build_sensitivity(sessions)
+    development = json.loads((ROOT / "reports" / "amt_ohlcv_multiday_132.json").read_text(encoding="utf-8"))
+    same_proxy = development["summary"]["B_refined_baseline"]
+    april_refined = campaign["sweep_inversion_retest"]
     report = {
         "status": "five_session_external_ohlcv_diagnostic_not_validated",
         "source": "MarketParquet fixed sample",
@@ -262,6 +276,21 @@ def main():
         "assumptions": {"point_value_usd": 2.0, "round_trip_cost_usd": 1.50,
                         "slippage_points_per_side": 0.25, "stop_points": 20, "target_points": 30},
         "order_flow_a_component": "not_evaluated; d=0 in OHLCV sample",
+        "model_definitions": {
+            "baseline_ifvg_invalidation": "backtest.signals(bars)[1]; three-bar gap invalidation proxy without sweep, POI or Daily Bias.",
+            "sweep_inversion_retest": "mnq_multiday.refined(bars)[1]; same function and execution assumptions as B_refined_baseline in the 132-session report.",
+        },
+        "cross_sample_comparison_same_refined_proxy": {
+            "april_2026_04_06_to_10": {
+                "sessions": 5, "trades": april_refined["trades"],
+                "profit_factor": april_refined["profit_factor"], "net_usd": april_refined["net_usd"],
+            },
+            "development_2026_05_26_to_11_25": {
+                "sessions": development["sessions"], "trades": same_proxy["trades"],
+                "profit_factor": same_proxy["profit_factor"], "net_usd": same_proxy["net_usd"],
+            },
+            "interpretation": "The same sweep/inversion code was positive in five earlier sessions and negative across the later 132-session development sample. The five-session week is too small, chronologically earlier, and sourced from a different continuous futures archive; this is a regime/data-source discrepancy, not out-of-sample validation.",
+        },
         "models": campaign,
         "daily": daily,
         "sensitivity": sensitivity,
@@ -271,7 +300,7 @@ def main():
             "No Fabio A model is evaluated because OHLCV contains no aggressor-side delta; the A signal component is zero.",
             "Continuous ratio-adjusted futures prices are not verified dated-contract fills.",
             "OHLC bars cannot resolve intrabar path, queue priority, bid/ask spread or latency.",
-            "The sample has already been inspected and must not be treated as an untouched holdout.",
+            "The sample has already been inspected, predates the May-November development period, and must not be treated as a future untouched holdout.",
         ],
     }
     reports = ROOT / "reports"

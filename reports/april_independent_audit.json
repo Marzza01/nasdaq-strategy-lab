@@ -21,6 +21,25 @@
     "target_points": 30
   },
   "order_flow_a_component": "not_evaluated; d=0 in OHLCV sample",
+  "model_definitions": {
+    "baseline_ifvg_invalidation": "backtest.signals(bars)[1]; three-bar gap invalidation proxy without sweep, POI or Daily Bias.",
+    "sweep_inversion_retest": "mnq_multiday.refined(bars)[1]; same function and execution assumptions as B_refined_baseline in the 132-session report."
+  },
+  "cross_sample_comparison_same_refined_proxy": {
+    "april_2026_04_06_to_10": {
+      "sessions": 5,
+      "trades": 17,
+      "profit_factor": 1.4773,
+      "net_usd": 160.38
+    },
+    "development_2026_05_26_to_11_25": {
+      "sessions": 132,
+      "trades": 518,
+      "profit_factor": 0.639,
+      "net_usd": -5145.5
+    },
+    "interpretation": "The same sweep/inversion code was positive in five earlier sessions and negative across the later 132-session development sample. The five-session week is too small, chronologically earlier, and sourced from a different continuous futures archive; this is a regime/data-source discrepancy, not out-of-sample validation."
+  },
   "models": {
     "baseline_ifvg_invalidation": {
       "trades": 44,
@@ -793,6 +812,6 @@
     "No Fabio A model is evaluated because OHLCV contains no aggressor-side delta; the A signal component is zero.",
     "Continuous ratio-adjusted futures prices are not verified dated-contract fills.",
     "OHLC bars cannot resolve intrabar path, queue priority, bid/ask spread or latency.",
-    "The sample has already been inspected and must not be treated as an untouched holdout."
+    "The sample has already been inspected, predates the May-November development period, and must not be treated as a future untouched holdout."
   ]
 }

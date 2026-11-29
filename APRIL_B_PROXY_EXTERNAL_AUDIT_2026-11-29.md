@@ -58,6 +58,15 @@ Source SHA-256: f2519651e953edaf543e5dfdcabb4d3d749e46ca7d329e8f3856565902825f6b
 | baseline_ifvg_invalidation | 1.50 | 43 | USD -12.42 | 0.9874 |
 | sweep_inversion_retest | 1.50 | 17 | USD -75.14 | 0.8227 |
 
+## Same sweep/inversion proxy across the two datasets
+
+| Dataset | Sessions | Trades | PF | Net |
+|---|---:|---:|---:|---:|
+| MarketParquet April 6-10 | 5 | 17 | 1.4773 | USD 160.38 |
+| MultiAlphas May 26-Nov 25 | 132 | 518 | 0.639 | USD -5145.50 |
+
+The sweep/inversion variant calls the same mnq_multiday.refined function and uses the same backtest simulator and fee/slippage/stop/target assumptions in both runs. The April sample is only five sessions, predates the later development window, and comes from a different continuous futures archive. This disagreement is a warning about sample size, regime and source comparability; it is not evidence of a robust edge or a valid forward holdout.
+
 ## Execution and causality checks
 
 - All five sessions contain 120 contiguous MNQ one-minute bars, from 09:30 through 11:29 ET.
@@ -73,6 +82,6 @@ Source SHA-256: f2519651e953edaf543e5dfdcabb4d3d749e46ca7d329e8f3856565902825f6b
 - No Fabio A model is evaluated because OHLCV contains no aggressor-side delta; the A signal component is zero.
 - Continuous ratio-adjusted futures prices are not verified dated-contract fills.
 - OHLC bars cannot resolve intrabar path, queue priority, bid/ask spread or latency.
-- The sample has already been inspected and must not be treated as an untouched holdout.
+- The sample has already been inspected, predates the May-November development period, and must not be treated as a future untouched holdout.
 
 The April sample is now considered consumed for research and must not be reused as an untouched holdout. A larger, dated-contract sample and a separately reserved chronological holdout are still required.
