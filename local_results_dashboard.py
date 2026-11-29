@@ -74,7 +74,7 @@ def chart(daily):
         f'<line x1="12" x2="708" y1="{y(0):.2f}" y2="{y(0):.2f}" stroke="#64748b" stroke-dasharray="4 4"/>'
         f'<polyline points="{points}" fill="none" stroke="#2563eb" stroke-width="2.5"/></svg>'
         f'<small>Escala propia: {money(low)} a {money(high)} | {daily[0]["date"]} a {daily[-1]["date"]}</small>')
-def render(models,runs,gate):
+def render(models,runs,gate,tail=None):
     h=['<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
        '<title>NASDAQ Strategy Lab - Panel local</title><style>body{font:15px system-ui;background:#f1f5f9;color:#172033;margin:0}main{max-width:1150px;margin:auto;padding:24px}section{background:white;border:1px solid #cbd5e1;border-radius:12px;padding:18px;margin:16px 0}h1,h2{margin-top:0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px;text-align:right;border-bottom:1px solid #e2e8f0}td:first-child,th:first-child{text-align:left}th{background:#e2e8f0}small{color:#475569}.scroll{overflow:auto}.neg{color:#b91c1c}.pos{color:#166534}svg{width:100%;max-width:720px}summary{cursor:pointer;font-weight:600;padding:12px 0}</style><main>',
        '<h1>NASDAQ Strategy Lab</h1><p><b>Solo investigacion historica. Sin feed en vivo ni dinero real.</b> Proxies experimentales, no estrategias verificadas.</p>',
@@ -88,6 +88,14 @@ def render(models,runs,gate):
         h.append(f'<section><h2>{NAMES[k]}</h2><p>Sesiones positivas: {m["profitable"]} | negativas: {m["losing"]} | neutras: {m["flat"]} | sin trades: {m["inactive"]}</p>{chart(m["daily"])}<details><summary>Resultados por fecha</summary><div class="scroll"><table><tr><th>Fecha</th><th>Trades</th><th>Neto</th><th>Acumulado</th></tr>')
         h.extend(f'<tr><td>{escape(d["date"])}</td><td>{d["trades"]}</td><td>{money(d["net"])}</td><td>{money(d["cumulative"])}</td></tr>' for d in m["daily"])
         h.append('</table></div></details></section>')
+    if tail:
+        h.append('<section><h2>Diagnostico cronologico: tramo inicial vs tramo final</h2>')
+        h.append(f'<p>{tail["train_sessions"]} sesiones iniciales frente a {tail["tail_sessions"]} sesiones finales. No es un holdout intacto: los datos y variantes ya fueron examinados.</p><div class="scroll"><table><tr><th>Variante</th><th>Inicial neto</th><th>Final neto</th><th>Media final/dia</th><th>PF final</th><th>Final +$1/trade</th></tr>')
+        for k,v in tail["results"].items():
+            pf=v["tail"]["profit_factor"]
+            pf_text=f"{pf:.3f}" if pf is not None else "N/D"
+            h.append(f'<tr><td>{escape(v["name"])}</td><td>{money(v["train"]["net_usd"])}</td><td>{money(v["tail"]["net_usd"])}</td><td>{money(v["tail"]["mean_session_usd"])}</td><td>{pf_text}</td><td>{money(v["tail_plus_1_usd_per_trade"]["net_usd"])}</td></tr>')
+        h.append('</table></div><p>Diagnostico historico, no evidencia de rentabilidad futura. No se ajustaron reglas.</p></section>')
     h.append('<section><h2>Replays locales NQ (separados del MNQ)</h2><p>Sesiones conocidas, repetibles. No se suman ejecuciones repetidas ni libros independientes. DD estimado intratrade, no comparable directamente con DD cerrado anterior.</p>')
     if not runs: h.append('<p>Sin ejecuciones locales.</p>')
     for name,d in runs:
@@ -99,7 +107,10 @@ def render(models,runs,gate):
     return "\n".join(h)
 def main():
     source=json.loads(SOURCE.read_text(encoding="utf-8"))
-    models=build_baselines(source); runs=local_runs(OUT); page=render(models,runs,readiness())
+    models=build_baselines(source); runs=local_runs(OUT)
+    tail_path=ROOT/"reports/chronological_tail_diagnostic_2026-11-29.json"
+    tail=json.loads(tail_path.read_text(encoding="utf-8")) if tail_path.exists() else None
+    page=render(models,runs,readiness(),tail)
     OUT.mkdir(exist_ok=True)
     with (OUT/"baseline_daily.csv").open("w",encoding="utf-8-sig",newline="") as f:
         w=csv.DictWriter(f,fieldnames=["model","date","trades","net","cumulative"]);w.writeheader()

@@ -1,5 +1,6 @@
 import unittest,json
 from local_results_dashboard import summarize,build_baselines,render,SOURCE
+from chronological_tail_diagnostic import analyze
 class DashboardTests(unittest.TestCase):
     def test_inactive_sessions_in_daily_denominator(self):
         a=summarize([dict(date="2026-01-02",trades=1,net_usd=10,ledger=[dict(net=10)]),
@@ -20,4 +21,9 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("blocked_missing_review",page)
         self.assertIn("MNQ",page); self.assertIn("NQ (separados",page)
         self.assertEqual(page.count("<svg"),5)
+        tail=analyze(json.loads(SOURCE.read_text(encoding="utf-8")))
+        page=render(m,[],{"status":"blocked_missing_review"},tail)
+        self.assertIn("Diagnostico cronologico",page)
+        self.assertIn("27 sesiones finales",page)
+        self.assertIn("-$210.00",page)
 if __name__=="__main__": unittest.main()
