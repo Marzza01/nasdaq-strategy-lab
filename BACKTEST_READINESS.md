@@ -38,6 +38,9 @@ La aproximación de perfil asigna todo el volumen de cada vela al precio típico
 
 Los subtitulos son automaticos y pueden contener errores. La seleccion exacta del ancla CISD, el pivote/swing de SMT y la mecanica completa de la tercera variable 2026 siguen abiertos. `fede_context_rules.py` contiene solo guardas aisladas, no un sistema de entradas ni una reproduccion completa.
 
+## Componentes de entrada y sesiones B-2026
+`fede_2026_ifvg.py` implementa FVG de tres velas, inversi?n por cierre estricto del cuerpo y conteo geom?trico de zonas en el camino al target. `fede_2026_rules.py` implementa las ventanas ET, la secuencia manipulaci?n -> continuaci?n -> retroceso, riesgo 0,5-0,7 % y l?mite de una operaci?n por ventana. SMT/CISD no son gates universales. No hay detector de sweep, selecci?n de target, validaci?n visual de FVG claro ni motor B-2026 completo. La auditor?a raw de IFVG es disponibilidad estructural, no P&L ni cantidad de trades. Ver `FEDE_2026_COMPONENTS_AND_IFVG_AUDIT_2026-11-28.md`.
+
 ## Insumos causales Fede 2026
 `fede_context_features.py` ya genera 132 filas de contexto diario (PDH/PDL/PDCC y semana previa), 264 snapshots HTF a las 08:00/09:30 ET, 23.760 barras MNQ para las dos ventanas y 181.432 pares NQ/ES sincronizados. Los snapshots solo incluyen barras 4H/1H/15M completas que ya cerraron al momento de consulta. No se etiqueta Daily Bias ni se generan se?ales todav?a. Ver `FEDE_CONTEXT_FEATURES_2026-11-28.md`.
 
@@ -61,6 +64,6 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Verificar rollover/procedencia, congelar reglas y reservar un holdout cronologico intacto antes de paper trading prospectivo.
 
 ## Estado operativo
-- Suite completa tras anadir guards, auditoria de sesion y features causales: 143/143 pruebas tecnicas.
+- Suite completa tras anadir guards, auditoria de sesion, features causales y componentes B-2026: 170/170 pruebas tecnicas (incluye la prueba historica Day 28).
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.

@@ -1,0 +1,168 @@
+"""Source-traceable IFVG geometry for Fede's Day-28 lesson.
+
+This module detects three-candle FVG zones and their first body-close inversion.
+It deliberately does not infer liquidity targets, swing importance, higher-timeframe
+bias, or whether an FVG is visually clear. Those remain separate strategy inputs.
+"""
+from __future__ import annotations
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+import heapq
+from math import isfinite
+from typing import Iterable, Mapping, Any
+
+
+@dataclass(frozen=True)
+class FVG:
+    created_index: int
+    direction: int  # +1 bullish FVG, -1 bearish FVG
+    lower: float
+    upper: float
+    timeframe_minutes: int | None = None
+
+
+@dataclass(frozen=True)
+class IFVGEvent:
+    created_index: int
+    inverted_index: int
+    original_direction: int
+    signal_direction: int  # -1 bearish inversion, +1 bullish inversion
+    lower: float
+    upper: float
+
+
+def _value(bar: Mapping[str, Any], short: str, long: str) -> float:
+    if short in bar:
+        value = float(bar[short])
+    elif long in bar:
+        value = float(bar[long])
+    else:
+        raise ValueError(f"bar missing {short}/{long}")
+    if not isfinite(value):
+        raise ValueError(f"bar field {short}/{long} must be finite")
+    return value
+
+
+def _ohlc(bar: Mapping[str, Any]) -> tuple[float, float, float, float]:
+    o = _value(bar, 'o', 'open')
+    h = _value(bar, 'h', 'high')
+    l = _value(bar, 'l', 'low')
+    c = _value(bar, 'c', 'close')
+    if h < max(o, c) or l > min(o, c) or h < l:
+        raise ValueError('invalid OHLC relationship')
+    return o, h, l, c
+
+
+def _timestamp(bar: Mapping[str, Any]) -> datetime | None:
+    value = bar.get('timestamp', bar.get('t'))
+    if value is None:
+        return None
+    if not isinstance(value, datetime):
+        if hasattr(value, 'to_pydatetime'):
+            value = value.to_pydatetime()
+        else:
+            raise TypeError('timestamp must be a datetime when continuity is checked')
+    return value
+
+
+def _consecutive_triplet(bars: list[Mapping[str, Any]], index: int, timeframe_minutes: int) -> bool:
+    expected = timedelta(minutes=timeframe_minutes)
+    times = [_timestamp(bars[j]) for j in (index - 2, index - 1, index)]
+    if any(value is None for value in times):
+        raise ValueError('timeframe continuity requires timestamps on every bar')
+    return times[1] - times[0] == expected and times[2] - times[1] == expected
+
+
+def detect_fvgs(
+    bars: Iterable[Mapping[str, Any]], timeframe_minutes: int | None = None
+) -> list[FVG]:
+    """Detect non-overlapping three-candle FVGs; optionally enforce time continuity."""
+    rows = list(bars)
+    if timeframe_minutes is not None and timeframe_minutes <= 0:
+        raise ValueError('timeframe_minutes must be positive')
+    parsed = [_ohlc(row) for row in rows]
+    result: list[FVG] = []
+    for index in range(2, len(rows)):
+        if timeframe_minutes is not None and not _consecutive_triplet(rows, index, timeframe_minutes):
+            continue
+        _, first_high, first_low, _ = parsed[index - 2]
+        _, _, _, _ = parsed[index - 1]
+        _, third_high, third_low, _ = parsed[index]
+        if first_high < third_low:
+            result.append(FVG(index, 1, first_high, third_low, timeframe_minutes))
+        elif third_high < first_low:
+            result.append(FVG(index, -1, third_high, first_low, timeframe_minutes))
+    return result
+
+
+def detect_ifvg_events(
+    bars: Iterable[Mapping[str, Any]], timeframe_minutes: int | None = None
+) -> list[IFVGEvent]:
+    """Return the first strict body-close inversion of each FVG in O(n log n).
+
+    Two heaps track active bullish and bearish gaps. This avoids scanning every
+    future candle for every FVG, which becomes quadratic on full-session history.
+    """
+    rows = list(bars)
+    if timeframe_minutes is not None and timeframe_minutes <= 0:
+        raise ValueError('timeframe_minutes must be positive')
+    parsed = [_ohlc(row) for row in rows]
+    bullish_active: list[tuple[float, int, FVG]] = []  # largest lower edge first
+    bearish_active: list[tuple[float, int, FVG]] = []  # smallest upper edge first
+    events: list[IFVGEvent] = []
+    for index, (_, _, _, close) in enumerate(parsed):
+        # Only gaps created on earlier bars are eligible for inversion.
+        while bullish_active and -bullish_active[0][0] > close:
+            _, _, fvg = heapq.heappop(bullish_active)
+            events.append(IFVGEvent(fvg.created_index, index, 1, -1, fvg.lower, fvg.upper))
+        while bearish_active and bearish_active[0][0] < close:
+            _, _, fvg = heapq.heappop(bearish_active)
+            events.append(IFVGEvent(fvg.created_index, index, -1, 1, fvg.lower, fvg.upper))
+        if index < 2:
+            continue
+        if timeframe_minutes is not None and not _consecutive_triplet(rows, index, timeframe_minutes):
+            continue
+        _, first_high, first_low, _ = parsed[index - 2]
+        _, _, _, _ = parsed[index - 1]
+        _, third_high, third_low, _ = parsed[index]
+        if first_high < third_low:
+            fvg = FVG(index, 1, first_high, third_low, timeframe_minutes)
+            heapq.heappush(bullish_active, (-fvg.lower, index, fvg))
+        elif third_high < first_low:
+            fvg = FVG(index, -1, third_high, first_low, timeframe_minutes)
+            heapq.heappush(bearish_active, (fvg.upper, index, fvg))
+    return sorted(events, key=lambda event: (event.inverted_index, event.created_index))
+
+
+def fvgs_on_path(
+    fvgs: Iterable[FVG], current_price: float, liquidity_target: float, *, as_of_index: int
+) -> list[FVG]:
+    """Return zones intersecting the open price segment toward the supplied target.
+
+    Only FVGs already created at or before `as_of_index` are considered, preventing
+    future gaps from leaking into a historical decision. The caller must still
+    provide only zones considered active at that time.
+
+    This counts geometric intersections only. It does not decide whether a gap is
+    visually clear, relevant, unmitigated, or the correct POI for the strategy.
+    """
+    if isinstance(as_of_index, bool) or not isinstance(as_of_index, int) or as_of_index < 0:
+        raise ValueError('as_of_index must be a non-negative integer')
+    current_price = float(current_price)
+    liquidity_target = float(liquidity_target)
+    if not isfinite(current_price) or not isfinite(liquidity_target):
+        raise ValueError('prices must be finite')
+    if current_price == liquidity_target:
+        return []
+    path_low, path_high = sorted((current_price, liquidity_target))
+    return [
+        fvg for fvg in fvgs
+        if fvg.created_index <= as_of_index and fvg.lower < path_high and fvg.upper > path_low
+    ]
+
+
+def has_single_fvg_on_path(
+    fvgs: Iterable[FVG], current_price: float, liquidity_target: float, *, as_of_index: int
+) -> bool:
+    """Mechanical count gate only; visual clarity must be reviewed separately."""
+    return len(fvgs_on_path(fvgs, current_price, liquidity_target, as_of_index=as_of_index)) == 1

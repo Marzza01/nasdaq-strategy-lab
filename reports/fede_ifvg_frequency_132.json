@@ -1,0 +1,102 @@
+{
+  "status": "raw_structure_frequency_only_not_strategy_backtest",
+  "instrument": "MNQ",
+  "sessions": 132,
+  "date_range": [
+    "2026-05-26",
+    "2026-11-25"
+  ],
+  "windows_et": {
+    "asia_0800_0930": [
+      "08:00:00",
+      "09:30:00"
+    ],
+    "ny_am_0930_1100": [
+      "09:30:00",
+      "11:00:00"
+    ]
+  },
+  "results": {
+    "1m": {
+      "sessions": 132,
+      "bars": 181440,
+      "fvg_created": 36147,
+      "ifvg_inversions": 32856,
+      "sessions_with_fvg": 132,
+      "sessions_with_ifvg": 132,
+      "by_window": {
+        "asia_0800_0930": {
+          "fvg_created": 2379,
+          "ifvg_inversions": 2401,
+          "sessions_with_ifvg": 132,
+          "mean_ifvg_per_session": 18.19
+        },
+        "ny_am_0930_1100": {
+          "fvg_created": 2495,
+          "ifvg_inversions": 2797,
+          "sessions_with_ifvg": 132,
+          "mean_ifvg_per_session": 21.19
+        }
+      },
+      "mean_fvg_per_session": 273.84,
+      "mean_ifvg_per_session": 248.91,
+      "inversion_per_fvg_pct": 90.9
+    },
+    "5m": {
+      "sessions": 132,
+      "bars": 36288,
+      "fvg_created": 7444,
+      "ifvg_inversions": 6016,
+      "sessions_with_fvg": 132,
+      "sessions_with_ifvg": 132,
+      "by_window": {
+        "asia_0800_0930": {
+          "fvg_created": 513,
+          "ifvg_inversions": 481,
+          "sessions_with_ifvg": 128,
+          "mean_ifvg_per_session": 3.64
+        },
+        "ny_am_0930_1100": {
+          "fvg_created": 550,
+          "ifvg_inversions": 667,
+          "sessions_with_ifvg": 126,
+          "mean_ifvg_per_session": 5.05
+        }
+      },
+      "mean_fvg_per_session": 56.39,
+      "mean_ifvg_per_session": 45.58,
+      "inversion_per_fvg_pct": 80.82
+    },
+    "15m": {
+      "sessions": 132,
+      "bars": 12096,
+      "fvg_created": 2399,
+      "ifvg_inversions": 1628,
+      "sessions_with_fvg": 132,
+      "sessions_with_ifvg": 132,
+      "by_window": {
+        "asia_0800_0930": {
+          "fvg_created": 176,
+          "ifvg_inversions": 163,
+          "sessions_with_ifvg": 86,
+          "mean_ifvg_per_session": 1.23
+        },
+        "ny_am_0930_1100": {
+          "fvg_created": 188,
+          "ifvg_inversions": 224,
+          "sessions_with_ifvg": 101,
+          "mean_ifvg_per_session": 1.7
+        }
+      },
+      "mean_fvg_per_session": 18.17,
+      "mean_ifvg_per_session": 12.33,
+      "inversion_per_fvg_pct": 67.86
+    }
+  },
+  "limitations": [
+    "Counts three-candle OHLC gaps and the first strict close-through inversion only.",
+    "No liquidity sweep, Daily Bias, target path, single-clear-FVG visual check, stop, target, fill, cost or trade is modeled.",
+    "This measures raw structure availability and cannot be interpreted as win rate, expectancy, profitability or signal frequency.",
+    "Only complete 5m/15m bars are considered; continuity checks prevent gaps across missing buckets."
+  ]
+}

@@ -1,0 +1,58 @@
+# Fede 2026 — componentes aislados y auditoría de IFVG
+
+Fecha: 2026-11-28
+
+## Alcance
+Se implementaron componentes técnicos que reflejan reglas explícitas de las fuentes de Fede, pero **no constituyen todavía una estrategia completa ni producen órdenes**. Los prototipos B-2025 y sus resultados permanecen congelados.
+
+## Componentes implementados
+
+### IFVG — `fede_2026_ifvg.py`
+- Detecta FVG de tres velas: bullish cuando `high[1] < low[3]`; bearish cuando `high[1] > low[3]`.
+- Solo confirma inversión cuando el cierre de una vela posterior queda estrictamente más allá del borde opuesto de la zona. La mecha por sí sola y un cierre exactamente en el borde no confirman.
+- Emite como máximo un evento de inversión por cada FVG original.
+- Puede exigir continuidad temporal entre las tres velas; si falta una barra de 1m/5m/15m, no conecta velas separadas como si fueran consecutivas.
+- El detector de inversiones usa heaps para evitar una búsqueda cuadrática en las sesiones completas.
+- `fvgs_on_path()` cuenta zonas que intersectan el segmento de precio hacia un target proporcionado. `has_single_fvg_on_path()` verifica que haya exactamente una zona geométrica.
+- **Límite:** el código no determina si el FVG es visualmente claro, relevante, no mitigado ni si el target es el correcto. El target y la selección de temporalidad deben venir de contexto validado.
+
+### Reglas de sesión y secuencia — `fede_2026_rules.py`
+- Ventanas Nueva York: Asia 08:00–09:30 ET y NY AM 09:30–11:00 ET; conversión horaria con `America/New_York` para respetar DST.
+- Orden de oportunidad: manipulación; si no está lista, continuación; si tampoco, retroceso.
+- Gate de riesgo: 0,5–0,7 % y máximo una operación por ventana.
+- Gate de contexto: día apto, contexto HTF claro, toma de liquidez, IFVG y objetivo claro.
+- SMT y CISD no se exigen como filtros universales; pueden añadirse como confluencias cuando la regla específica y el ejemplo lo justifiquen.
+- La salida `eligible_for_backtest_only` no habilita broker ni ejecución real.
+
+## Auditoría de estructuras IFVG — 132 sesiones MNQ
+
+Fuente de barras: los CSV locales de 1m y los Parquet derivados de 5m/15m, 2026-05-26 a 2026-11-25. Se cuentan FVG de tres velas y la primera inversión por cierre estricto. No se aplican sweep, bias, target, claridad visual, stops, objetivos, costes ni ejecución.
+
+| Temporalidad | FVG formados | Inversiones IFVG | Media IFVG/sesión | IFVG Asia/sesión | IFVG NY/sesión |
+|---|---:|---:|---:|---:|---:|
+| 1m | 36.147 | 32.856 | 248,91 | 18,19 | 21,19 |
+| 5m | 7.444 | 6.016 | 45,58 | 3,64 | 5,05 |
+| 15m | 2.399 | 1.628 | 12,33 | 1,23 | 1,70 |
+
+La cifra 1m incluye todas las inversiones a lo largo de la sesión; las columnas Asia/NY cuentan el momento de inversión dentro de cada ventana. Los eventos pueden solaparse, aparecer varios en una vela y no equivalen a entradas.
+
+**Interpretación válida:** hay disponibilidad frecuente de estructuras IFVG en el histórico; no existe riesgo de cero eventos por ausencia absoluta de gaps/inversiones. Esto no dice cuántos cumplen simultáneamente sweep, HTF, target claro, único FVG en el camino y reglas de entrada/salida.
+
+**Interpretación no válida:** no usar estos conteos como cantidad de trades, porcentaje de acierto, expectativa, rentabilidad ni prueba de la estrategia de Fede.
+
+Reporte reproducible: `reports/fede_ifvg_frequency_132.json`.
+
+## Validación de software
+- 24 pruebas nuevas para geometría IFVG, cierre estricto, mechas, continuidad temporal, causalidad por prefijos, equivalencia del detector optimizado frente a referencia exhaustiva, ventanas, secuencia de modelos, riesgo y límite de operaciones.
+- También pasan las 7 pruebas históricas del componente IFVG Day 28.
+- Las pruebas verifican el código, no la rentabilidad ni la fidelidad visual del método.
+
+## Próximas brechas
+1. Revisar ejemplos visuales de Fede para confirmar swings SMT y la asignación direccional NQ/ES.
+2. Confirmar el ancla CISD: cierre de la última vela opuesta, apertura siguiente o zona de varias velas.
+3. Formalizar la tercera variable de retroceso y las reglas visuales de «un único FVG claro en el camino».
+4. Formalizar target de liquidez y sweep de niveles (PDH/PDL, swings externos, EQH/EQL) sin inventar tolerancias.
+5. Integrar estos componentes en un candidato B-2026 separado y backtestearlo en las 132 sesiones sin modificar los baselines anteriores.
+6. Mantener holdout cronológico y paper trading prospectivo como puertas obligatorias.
+
+Sin broker, órdenes ni dinero real.
