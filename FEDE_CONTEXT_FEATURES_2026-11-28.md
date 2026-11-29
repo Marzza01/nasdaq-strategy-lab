@@ -48,7 +48,7 @@ Validar visualmente en ejemplos oficiales el swing que se compara en SMT y el ni
 
 
 ## Revision visual B-2026
-- `fede_b2026_visual_review.py` crea 25 graficos SVG de casos seleccionados y paneles 4H/1H/15m causales al IFVG.
+- `fede_b2026_visual_review.py` crea 25 graficos SVG de casos seleccionados con seis semanas, doce sesiones diarias previas y paneles 4H/1H/15m causales al IFVG.
 - `reports/fede_b2026_visual_review/fede_b2026_event_temporal_audit_41.csv` documenta la edad del IFVG al sweep para los 41 pares: 16 posteriores, 14 con 0-15m, 3 con 15-60m y 8 con mas de 60m.
 - `reports/fede_b2026_visual_review/fede_b2026_visual_annotations_template.csv` conserva vacias las etiquetas Daily Bias, dia apto, POI, target, FVG claro y modelo. No se infiere una clasificacion automatica.
 - `reports/fede_b2026_visual_review/fede_b2026_multitimeframe_sweep_clusters_28.csv` agrupa 28 sweeps unicos; 9 muestran IFVG en mas de una temporalidad (22 pares): 4 grupos frescos, 1 dentro de 60m, 2 mixtos y 2 antiguos (>60m). Es un descriptor, no un filtro obligatorio.

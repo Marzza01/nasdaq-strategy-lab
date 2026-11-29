@@ -8,6 +8,7 @@ from fede_b2026_visual_review import (
     build_annotation_template,
     build_htf_context_matrix,
     build_multitimeframe_clusters,
+    _daily_weekly_bars_as_of,
     build_event_svg,
     enrich_event_timing,
     load_source_frames,
@@ -97,7 +98,10 @@ class FedeB2026VisualReviewTests(unittest.TestCase):
             svg = build_event_svg(event, self.candidate_frames, self.htf_frames, self.daily)
             root = ET.fromstring(svg)
             self.assertTrue(root.tag.endswith("svg"))
-            self.assertIn("Daily Bias: SIN ANOTAR", "".join(root.itertext()))
+            chart_text = "".join(root.itertext())
+            self.assertIn("Daily Bias: SIN ANOTAR", chart_text)
+            self.assertIn("Contexto Semanal", chart_text)
+            self.assertIn("Contexto Diario", chart_text)
 
     def test_generated_gallery_contains_every_selected_chart(self):
         gallery = OUT / "index.html"
@@ -109,6 +113,20 @@ class FedeB2026VisualReviewTests(unittest.TestCase):
             filename = str(event["event_id"]).replace("|", "__").replace(":", "-") + ".svg"
             self.assertTrue((OUT / "charts" / filename).is_file(), filename)
             self.assertIn(filename, html)
+
+    def test_weekly_and_daily_context_panels_are_completed_and_pre_event(self):
+        for _, event in self.selected.iterrows():
+            context = _daily_weekly_bars_as_of(event, self.daily)
+            as_of = pd.Timestamp(event['ifvg_available_at'])
+            event_date = pd.Timestamp(str(event['trading_date'])).date()
+            self.assertLessEqual(len(context['weekly']), 6)
+            self.assertLessEqual(len(context['daily']), 12)
+            self.assertTrue(all(bar['bucket_end'] <= as_of for bar in context['weekly'] + context['daily']))
+            self.assertTrue(all(bar['bucket_end'].date() < event_date for bar in context['daily']))
+            current_week = self.daily.loc[
+                self.daily['trading_date'].astype(str) == str(event['trading_date']), 'week_key'
+            ].iloc[0]
+            self.assertTrue(all(bar['week_key'] < current_week for bar in context['weekly']))
 
     def test_htf_context_matrix_contains_three_completed_bars_per_timeframe(self):
         matrix = build_htf_context_matrix(self.selected, self.htf_frames, self.daily)
@@ -133,6 +151,7 @@ class FedeB2026VisualReviewTests(unittest.TestCase):
         self.assertEqual(summary["automated_trade_signals"], 0)
         self.assertEqual(summary["daily_bias_annotations"], 0)
         self.assertEqual(summary["htf_future_bars_selected"], 0)
+        self.assertEqual(summary["topdown_context_panels"], ["weekly", "daily", "4h", "1h", "15m"])
         self.assertTrue((OUT / "fede_b2026_htf_context_matrix_25.csv").is_file())
         self.assertTrue((OUT / "fede_b2026_multitimeframe_sweep_clusters_28.csv").is_file())
 

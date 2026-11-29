@@ -84,6 +84,6 @@ Se incluyen todos los candidatos con prioridad geometrica de FVG en el camino, t
 - charts/: graficos SVG de cada candidato seleccionado.
 - fede_b2026_event_temporal_audit_41.csv: timestamps de creacion, sweep e inversion de los 41 pares.
 - fede_b2026_visual_annotations_template.csv: plantilla vacia para etiquetas manuales.
-- fede_b2026_htf_context_matrix_25.csv: OHLC de las ultimas tres velas 4H/1H/15m completas disponibles al IFVG; descriptores, no clasificacion de bias.
+- fede_b2026_htf_context_matrix_25.csv: OHLC de las ultimas tres velas 4H/1H/15m completas disponibles al IFVG; descriptores, no clasificacion de bias. Los graficos agregan seis semanas y doce sesiones diarias previas completas.
 - fede_b2026_multitimeframe_sweep_clusters_28.csv: 28 sweeps unicos agrupados por las temporalidades IFVG que los corroboran; descriptivo, no requisito de estrategia.
 - No se producen estadisticas de operaciones ni afirmaciones de rendimiento.

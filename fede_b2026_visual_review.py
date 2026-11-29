@@ -262,8 +262,7 @@ def _htf_bars_as_of(
     as_of = _local(event["ifvg_available_at"])
     frame = htf_frames[timeframe]
     group = frame.loc[
-        (frame["trading_date"] == str(event["trading_date"]))
-        & (frame["bucket_end_local"] <= as_of)
+        (frame["bucket_end_local"] <= as_of)
         & frame["complete"].fillna(False).astype(bool)
     ].sort_values("bucket_end_local").tail(count)
     result = []
@@ -279,6 +278,55 @@ def _htf_bars_as_of(
             "close": float(row.close),
         })
     return result
+
+
+def _daily_weekly_bars_as_of(
+    event: pd.Series, daily: pd.DataFrame, daily_count: int = 12, weekly_count: int = 6
+) -> dict[str, list[dict[str, Any]]]:
+    """Return prior completed daily and weekly candles available at the event."""
+    as_of = _local(event['ifvg_available_at'])
+    event_date = str(event['trading_date'])
+    current_rows = daily.loc[daily['trading_date'].astype(str) == event_date]
+    if current_rows.empty:
+        raise ValueError(f'Missing daily context for {event_date}')
+    current_week = str(current_rows.iloc[0]['week_key'])
+    frame = daily.copy()
+    frame['trading_date'] = frame['trading_date'].astype(str)
+    frame['timestamp_local'] = pd.to_datetime(frame['timestamp'], utc=True).dt.tz_convert(NY)
+    frame['bucket_end_local'] = pd.to_datetime(frame['bucket_end'], utc=True).dt.tz_convert(NY)
+    frame = frame.loc[
+        frame['complete'].fillna(False).astype(bool)
+        & (frame['bucket_end_local'] <= as_of)
+    ].sort_values('trading_date')
+
+    previous_daily = frame.loc[frame['trading_date'] < event_date].tail(daily_count)
+    daily_bars = [{
+        'timestamp': pd.Timestamp(row.timestamp_local),
+        'bucket_end': pd.Timestamp(row.bucket_end_local),
+        'open': float(row.open), 'high': float(row.high),
+        'low': float(row.low), 'close': float(row.close),
+    } for row in previous_daily.itertuples(index=False)]
+
+    previous_weeks = frame.loc[frame['week_key'].astype(str) < current_week]
+    weekly_bars = []
+    for week_key, group in previous_weeks.groupby('week_key', sort=True):
+        group = group.sort_values('trading_date')
+        # The source sample includes 4-session holiday weeks and 5-session normal weeks.
+        if len(group) < 4:
+            continue
+        weekly_bars.append({
+            'timestamp': pd.Timestamp(group.iloc[0]['timestamp_local']),
+            'bucket_end': pd.Timestamp(group.iloc[-1]['bucket_end_local']),
+            'open': float(group.iloc[0]['open']),
+            'high': float(group['high'].max()),
+            'low': float(group['low'].min()),
+            'close': float(group.iloc[-1]['close']),
+            'week_key': str(week_key),
+        })
+    weekly_bars = weekly_bars[-weekly_count:]
+    if any(bar['bucket_end'] > as_of for bar in daily_bars + weekly_bars):
+        raise ValueError(f'Future daily/weekly bar selected for {event["event_id"]}')
+    return {'daily': daily_bars, 'weekly': weekly_bars}
 
 
 def _daily_context(event: pd.Series, daily: pd.DataFrame) -> dict[str, Any]:
@@ -487,13 +535,18 @@ def build_event_svg(
     )
 
     htf_panels = []
-    panel_specs = [(240, "4H", 7), (60, "1H", 8), (15, "15m", 10)]
-    panel_width = 450
-    for i, (tf, label, count) in enumerate(panel_specs):
-        bars = _htf_bars_as_of(event, htf_frames, tf, count)
+    higher_context = _daily_weekly_bars_as_of(event, daily)
+    panel_specs = [
+        ("Semanal", higher_context['weekly'], 45, 812, 450, 220),
+        ("Diario", higher_context['daily'], 515, 812, 450, 220),
+        ("4H", _htf_bars_as_of(event, htf_frames, 240, 12), 985, 812, 450, 220),
+        ("1H", _htf_bars_as_of(event, htf_frames, 60, 12), 280, 1050, 450, 220),
+        ("15m", _htf_bars_as_of(event, htf_frames, 15, 12), 750, 1050, 450, 220),
+    ]
+    for label, bars, panel_x, panel_y, panel_width, panel_height in panel_specs:
         panel, _ = _draw_candle_panel(
-            bars, 45 + i * 470, 812, panel_width, 220,
-            f"Contexto {label} (velas cerradas hasta el IFVG)",
+            bars, panel_x, panel_y, panel_width, panel_height,
+            f"Contexto {label} (velas completas hasta el IFVG)",
             show_time_labels=True,
         )
         htf_panels.append(panel)
@@ -527,16 +580,16 @@ def build_event_svg(
         _svg_text(48, 106, f"FVG zone {float(event['fvg_lower']):.2f}-{float(event['fvg_upper']):.2f} | inversion close {float(event['inversion_close']):.2f} | {target[0] + ' ' + str(target[1]) if target else 'no target proxy'}", 12, "#374151"),
     ]
     footer = [
-        _svg_text(48, 1070, pd_text, 12, "#374151"),
-        _svg_text(48, 1093, pw_text, 12, "#374151"),
-        _svg_text(48, 1116, fvg_path, 12, "#374151"),
-        _svg_text(48, 1141, "Daily Bias: SIN ANOTAR. No se infiere automaticamente desde PDCC u OHLCV.", 13, "#9a3412", "bold"),
-        _svg_text(48, 1164, "Las velas posteriores al evento se muestran solo para inspeccion; no son evidencia previa a la entrada. Los targets son proxies, no objetivos confirmados.", 11, "#6b7280"),
-        _svg_text(48, 1186, "La antiguedad IFVG es solo diagnostica. La fuente no fija una edad maxima universal; ningun candidato se descarta por esta metrica.", 11, "#6b7280"),
+        _svg_text(48, 1294, pd_text, 12, "#374151"),
+        _svg_text(48, 1317, pw_text, 12, "#374151"),
+        _svg_text(48, 1340, fvg_path, 12, "#374151"),
+        _svg_text(48, 1365, "Daily Bias: SIN ANOTAR. La estructura semanal, diaria, 4H y 1H queda visible para revision manual.", 13, "#9a3412", "bold"),
+        _svg_text(48, 1388, "Las velas posteriores al evento se muestran solo para inspeccion; no son evidencia previa a la entrada. Los targets son proxies, no objetivos confirmados.", 11, "#6b7280"),
+        _svg_text(48, 1410, "La antiguedad IFVG es solo diagnostica. La fuente no fija una edad maxima universal; ningun candidato se descarta por esta metrica.", 11, "#6b7280"),
     ]
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1210" viewBox="0 0 1500 1210">'
-        '<rect width="1500" height="1210" fill="#f8fafc"/>'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1440" viewBox="0 0 1500 1440">'
+        '<rect width="1500" height="1440" fill="#f8fafc"/>'
         + "".join(header) + main_svg + detail_svg + "".join(htf_panels) + "".join(footer)
         + "</svg>"
     )
@@ -742,6 +795,7 @@ def build_visual_review_pack() -> dict[str, Any]:
         "daily_bias_annotations": 0,
         "automated_trade_signals": 0,
         "htf_future_bars_selected": 0,
+        "topdown_context_panels": ["weekly", "daily", "4h", "1h", "15m"],
         "chart_files": chart_files,
         "timing_csv": str(timing_csv.relative_to(ROOT)),
         "annotation_template": str(annotation_path.relative_to(ROOT)),
@@ -802,7 +856,7 @@ def build_visual_review_pack() -> dict[str, Any]:
         "- charts/: graficos SVG de cada candidato seleccionado.",
         "- fede_b2026_event_temporal_audit_41.csv: timestamps de creacion, sweep e inversion de los 41 pares.",
         "- fede_b2026_visual_annotations_template.csv: plantilla vacia para etiquetas manuales.",
-        "- fede_b2026_htf_context_matrix_25.csv: OHLC de las ultimas tres velas 4H/1H/15m completas disponibles al IFVG; descriptores, no clasificacion de bias.",
+        "- fede_b2026_htf_context_matrix_25.csv: OHLC de las ultimas tres velas 4H/1H/15m completas disponibles al IFVG; descriptores, no clasificacion de bias. Los graficos agregan seis semanas y doce sesiones diarias previas completas.",
         "- fede_b2026_multitimeframe_sweep_clusters_28.csv: 28 sweeps unicos agrupados por las temporalidades IFVG que los corroboran; descriptivo, no requisito de estrategia.",
         "- No se producen estadisticas de operaciones ni afirmaciones de rendimiento.",
     ])
