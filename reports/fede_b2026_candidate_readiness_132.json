@@ -1,0 +1,69 @@
+{
+  "status": "review_manifest_only_no_signals_or_backtest",
+  "rows": 264,
+  "unique_trading_dates": 132,
+  "windows": {
+    "asia_0800_0930": 132,
+    "ny_am_0930_1100": 132
+  },
+  "complete_prewindow_context_rows": 256,
+  "incomplete_prewindow_context_rows": 8,
+  "manual_annotations_completed": 0,
+  "automated_trade_signals": 0,
+  "rules_not_inferred": [
+    "Daily Bias direction and day suitability",
+    "HTF clarity, external liquidity and POI relevance",
+    "visually clear single FVG on path to target",
+    "manipulation / continuation / pullback opportunity labels",
+    "the complete third 2026 model definition"
+  ],
+  "prewindow_context_missing_field_counts": {
+    "previous_day_context": 2,
+    "previous_week_context": 8
+  },
+  "all_strategy_annotation_fields_null": true,
+  "outputs": [
+    "data\\derived\\fede_full_session\\MNQ_B2026_candidate_review_manifest.parquet",
+    "reports\\fede_b2026_candidate_review_manifest_132.csv",
+    "reports\\fede_b2026_candidate_readiness_132.json"
+  ],
+  "event_review_candidates": {
+    "status": "structural_event_review_only_no_signals_or_backtest",
+    "rows": 41,
+    "unique_trading_dates": 24,
+    "candidate_timeframes": {
+      "1": 28,
+      "5": 9,
+      "15": 4
+    },
+    "windows": {
+      "asia_0800_0930": 10,
+      "ny_am_0930_1100": 31
+    },
+    "candidate_target_proxy_present": 41,
+    "prewindow_context_complete": 41,
+    "prewindow_context_incomplete": 0,
+    "event_time_htf_context_complete": 41,
+    "event_time_htf_context_incomplete": 0,
+    "daily_bias_labels_missing": 41,
+    "visual_single_clear_fvg_labels_missing": 41,
+    "model_labels_missing": 41,
+    "automated_trade_signals": 0,
+    "priority_for_chart_review": 7,
+    "visual_review_priority_counts": {
+      "priority_1_single_untouched_geometric_zone": 6,
+      "priority_2_single_not_fully_filled_geometric_zone": 1,
+      "standard_review": 34
+    },
+    "limitations": [
+      "sweep and IFVG are structural candidates, not validated entries",
+      "target is a prior-day/prior-week level proxy, not a confirmed liquidity objective",
+      "Daily Bias, POI relevance, day quality and visual FVG clarity remain unannotated",
+      "third 2026 model remains source-underdefined"
+    ],
+    "outputs": [
+      "data\\derived\\fede_full_session\\MNQ_B2026_event_review_candidates.parquet",
+      "reports\\fede_b2026_event_review_candidates_132.csv"
+    ]
+  }
+}

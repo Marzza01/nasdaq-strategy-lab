@@ -1,6 +1,6 @@
 # Backtest readiness — 2026-11-28
 
-Progreso de ingenieria: **6/10 hitos tecnicos completos a nivel de prototipo (60 % por conteo)**. La reconstruccion de reglas primarias de Fede esta avanzada, pero el candidato B-2026 todavia no esta implementado ni validado. Este porcentaje no representa rentabilidad, precision de senales ni probabilidad de exito.
+Progreso de ingenieria: **6/10 hitos tecnicos completos a nivel de prototipo (60 % por conteo)**. El motor candidato B-2026 ya existe con gates y manifiestos de revision, pero aun no tiene etiquetas visuales validadas ni backtest; el porcentaje no representa rentabilidad ni probabilidad de exito.
 
 ## Cobertura exploratoria de los modelos
 **3/3 modelos (100 %) ya tienen una primera evaluación sobre la muestra común de 132 sesiones.** Esto solo mide cobertura del primer pase OHLCV; no significa que las reglas auténticas de Fabio/Fede estén reconstruidas ni que las estrategias estén validadas.
@@ -10,7 +10,7 @@ Progreso de ingenieria: **6/10 hitos tecnicos completos a nivel de prototipo (60
 | Ingesta histórica e integridad básica | Completo en muestra | MNQ 10s y ES/NQ/MNQ 1m; auditoría de 132 sesiones con timestamps, OHLCV y tick grid. |
 | Prototipo A (AMT/OHLCV proxy, no reproducci?n de Fabio) | Completo, experimental | 132 sesiones: migraci?n -$4.526 (PF 0,788); rechazo -$2.929 (PF 0,834). Son resultados de hip?tesis OHLCV, no del m?todo real de Fabio. |
 | Pipeline A-2026 de order flow Fabio | Parcial, un d?a | NQZ6 2026-11-09: 710.815 registros/766.017 contratos, bid+ask reconcilia; features delta y perfil POC/VAL/VAH en 130 velas 3m y 78 velas 5m. Sin MBO/BBO, sin NASDAQ Effort propietario, sin reglas completas ni backtest. Ver `FABIO_2026_ORDERFLOW_RESEARCH_2026-11-28.md`. |
-| Prototipo independiente B (Fede) | Completo, experimental | IFVG/invalidation y SMT; cuatro variantes probadas en 132 sesiones, todas deficitarias. Prototipo historico congelado. Se extrajeron subtitulos de Dias 22, 26, 28, 34, 37, 38 y 47, mas la estrategia definitiva 2026. Rulebook primario y guards aislados (CISD, SMT alineada a HTF y claridad HTF/medio) creados; B-2026 aun no backtesteado. |
+| Prototipo independiente B (Fede) | Baseline 2025 congelado; B-2026 candidato parcial | Motor fail-closed de tres modelos; 264 ventanas de contexto y 41 candidatos estructurales con HTF al momento del evento. Falta revision visual, Daily Bias, target/POI confirmado y backtest. Ver `FEDE_B2026_CANDIDATE_ENGINE_2026-11-28.md`. |
 | Prototipo C (hibrido de proxies A/B) | Completo, experimental | 132 sesiones: migracion+B 61 trades, PF 0,704, -$485,50; rechazo+B 21 trades, PF 1,036, +$18. Resultado fragil y no fuera de muestra. C1 consenso queda congelado; C2 router por regimen/C3 portafolio se evaluaran solo despues de validar A-2026 y B-2026. Ver `HYBRID_MODEL_DESIGN_2026-11-28.md`. |
 | Replay cronológico y costes estimados | Completo en muestra | Replay OHLCV 132 sesiones y replay de ticks de una sesión; falta ejecución quote-aware. |
 | Riesgo y estrés virtual | Completo como prototipo | Límites, persistencia y stress de operaciones cerradas; falta stress intradía multisesión con feed real. |
@@ -40,13 +40,14 @@ La aproximación de perfil asigna todo el volumen de cada vela al precio típico
 Los subtitulos son automaticos y pueden contener errores. La seleccion exacta del ancla CISD, el pivote/swing de SMT y la mecanica completa de la tercera variable 2026 siguen abiertos. `fede_context_rules.py` contiene solo guardas aisladas, no un sistema de entradas ni una reproduccion completa.
 
 ## Componentes de entrada y sesiones B-2026
-`fede_2026_ifvg.py` implementa FVG de tres velas, inversi?n por cierre estricto del cuerpo y conteo geom?trico de zonas en el camino al target. `fede_2026_rules.py` implementa las ventanas ET, la secuencia manipulaci?n -> continuaci?n -> retroceso, riesgo 0,5-0,7 % y l?mite de una operaci?n por ventana. SMT/CISD no son gates universales. No hay detector de sweep, selecci?n de target, validaci?n visual de FVG claro ni motor B-2026 completo. La auditor?a raw de IFVG es disponibilidad estructural, no P&L ni cantidad de trades. Ver `FEDE_2026_COMPONENTS_AND_IFVG_AUDIT_2026-11-28.md`.
+`fede_b2026_candidate.py` anade un gate independiente para manipulacion, continuacion y retroceso, con evidencia tri-state, prioridad secuencial y revision manual del tercer modelo. Produce 264 ventanas de contexto y 41 eventos sweep/IFVG para inspeccion, adjuntando HTF completo al momento del IFVG sin fuga futura. No genera trades. Ver `FEDE_B2026_CANDIDATE_ENGINE_2026-11-28.md`.
+`fede_2026_ifvg.py` implementa FVG de tres velas e inversion por cierre estricto del cuerpo. El detector de sweep actual solo cubre candidatos PDH/PDL/PWH/PWL; el target es un proxy, no el mapa completo de liquidez. La claridad visual del FVG y el ancla CISD siguen manuales. B-2026 aun no tiene backtest. Ver `FEDE_2026_COMPONENTS_AND_IFVG_AUDIT_2026-11-28.md`.
 
 ## Auditoria causal Fede: sweep -> IFVG -> target candidato
 `fede_liquidity_events.py` y `fede_sweep_ifvg_confluence_audit.py` registran penetracion/reclaim de PDH/PDL/PWH/PWL, emparejan IFVG direccional solo si cierra estrictamente despues del sweep, evitan reutilizar un IFVG dentro de cada timeframe y separan solapamientos del mismo cierre como ambiguos. Se anadieron targets candidatos del nivel opuesto mas cercano y sensibilidad geometrica de FVG en el camino (total/no tocado/no totalmente llenado). Hubo matches estrictamente posteriores en 24 sesiones unicas al combinar timeframes; los matches 5m/15m son subconjuntos de las sesiones 1m. Resultados, candidatos y limitaciones: `FEDE_SWEEP_IFVG_TARGET_AUDIT_2026-11-28.md`. No son trades ni P&L.
 
 ## Insumos causales Fede 2026
-`fede_context_features.py` ya genera 132 filas de contexto diario (PDH/PDL/PDCC y semana previa), 264 snapshots HTF a las 08:00/09:30 ET, 23.760 barras MNQ para las dos ventanas y 181.432 pares NQ/ES sincronizados. Los snapshots solo incluyen barras 4H/1H/15M completas que ya cerraron al momento de consulta. No se etiqueta Daily Bias ni se generan se?ales todav?a. Ver `FEDE_CONTEXT_FEATURES_2026-11-28.md`.
+`fede_context_features.py` genera 132 filas de contexto diario, 264 snapshots HTF a las 08:00/09:30 ET, 23.760 barras MNQ para las dos ventanas y 181.432 pares NQ/ES sincronizados. Los snapshots solo incluyen barras 4H/1H/15M completas que ya cerraron al momento de consulta. No se etiqueta Daily Bias ni se generan senales todavia. Ver `FEDE_CONTEXT_FEATURES_2026-11-28.md`.
 
 ## Datos y limitaciones
 - CSV bruto 1m MultiAlphas: ES 181.433 filas; NQ 181.439; MNQ 181.440. 132 trading dates (2026-05-26 a 2026-11-25), sesion CME 18:00-17:00 ET con pausa 17:00-18:00.
@@ -61,13 +62,13 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 - Auditoria y comandos: `FULL_SESSION_DATA_AUDIT_2026-11-28.md`, `fede_full_session_data.py`.
 
 ## Siguiente trabajo
-1. Revisar visualmente ejemplos primarios para fijar swings SMT y el nivel ancla CISD; no inferir una regla mecanica donde la fuente es ambigua.
-2. Validar el anclaje de barras 4H contra la plataforma y aclarar contrato/rollover; el historico de sesion completa ya esta procesado, pero su procedencia contractual sigue incompleta.
-3. Construir B-2026 como candidato separado con tres variables, horarios y riesgo de la fuente de agosto 2026; mantener intactos los baselines 2025.
-4. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
-5. Verificar rollover/procedencia, congelar reglas y reservar un holdout cronologico intacto antes de paper trading prospectivo.
-
+1. Revisar visualmente los 7 candidatos prioritarios del manifiesto B-2026; confirmar sweep, POI, IFVG, target y FVG claro con ejemplos oficiales.
+2. Anotar Daily Bias, calidad del dia, claridad HTF y mapa de liquidez; no inferirlos desde PDCC ni usar PDH/PDL/PWH/PWL como mapa completo.
+3. Resolver con la fuente la mecanica de la tercera variable 2026 y las ambiguedades CISD/SMT; mantener los modelos no definidos en revision manual.
+4. Construir el backtest B-2026 solo despues de cerrar las etiquetas; costes quote-aware y holdout intacto siguen siendo puertas obligatorias.
+5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
+6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa tras anadir guards, auditoria de sesion, features causales, componentes B-2026, order flow Fabio, sweep/IFVG causal y sensibilidad de mitigacion FVG: 206/206 pruebas tecnicas (incluye prueba historica Day 28).
+- Suite completa: 241/241 pruebas tecnicas tras incorporar el gate y los manifiestos B-2026; incluye controles de timestamps y fuga de barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.

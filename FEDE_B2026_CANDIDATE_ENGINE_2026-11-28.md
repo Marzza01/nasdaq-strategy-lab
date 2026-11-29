@@ -1,0 +1,99 @@
+# Fede 2026 - candidato independiente B-2026
+
+Fecha: 2026-11-28
+
+## Estado y alcance
+
+Se implemento un primer motor de evaluacion de evidencia y dos manifiestos de revision. **No es todavia una reproduccion completa de la estrategia, no es un backtest y no genera ordenes.** El motor solo acepta evidencia anotada; no convierte automaticamente OHLCV en Daily Bias, claridad visual, POI ni seleccion discrecional de liquidez.
+
+B-2025 y los resultados historicos permanecen congelados. El hibrido tampoco se modifica.
+
+## Reglas derivadas de las fuentes
+
+La fuente de mayor prioridad es el video oficial de estrategia definitiva de Fede, publicado el 2026-08-27, especialmente 06:00-14:00 (ventanas y tres modelos), 14:00-20:00 (ejemplos y break-even) y 20:00-22:00 (riesgo). El Rulebook conserva los enlaces y marcas de tiempo.
+
+- Ventanas ET: Asia 08:00-09:30 y NY AM 09:30-11:00.
+- Orden de oportunidad: manipulacion; si no aparece, continuacion; si tampoco, retroceso.
+- Manipulacion: toma de liquidez en la apertura, reaccion en POI e IFVG para dirigirse a un objetivo claro.
+- Continuacion: si no aparece manipulacion/entrada temprana, la apertura puede expandir; esperar retroceso a POI y continuacion con IFVG.
+- Retroceso: solo despues de no encontrar oportunidad valida en las dos primeras; esperar zona significativa y el modelo correspondiente. La transcripcion no formaliza completamente este tercer caso.
+- Riesgo de la version 2026: 0,5%-0,7%; maximo un trade por sesion/ventana elegida.
+- El contexto HTF/Daily Bias y las condiciones generales del dia siguen siendo necesarios. No forzar entradas cuando no hay claridad.
+- Dia 28: IFVG requiere cierre del cuerpo mas alla del gap; la mecha sola no basta. El creador describe un unico FVG claro en el camino a la liquidez objetivo y propone cambiar de temporalidad si hay varios. Esta claridad debe revisarse visualmente; un conteo geometrico no la demuestra.
+
+El detalle del Bootcamp 2025 se conserva como explicacion historica, pero no se impone como requisito nuevo cuando la estrategia 2026 no lo exige. SMT y CISD no se convirtieron en gates universales.
+
+## Motor implementado
+
+Archivo: `fede_b2026_candidate.py`.
+
+- `B2026Evidence` representa cada condicion como `True`, `False` o `None`. `None` significa desconocido y no se convierte silenciosamente en ausencia de oportunidad.
+- `evaluate_b2026_candidate()` aplica ventanas, riesgo, limite de una operacion, direccion del Daily Bias y evidencia comun: dia apto, HTF claro, contexto de liquidez, IFVG, objetivo claro y un FVG visualmente claro en el camino.
+- Manipulacion tiene prioridad y requiere sweep y reaccion en POI.
+- Continuacion solo se evalua cuando la ausencia de manipulacion esta explicitamente anotada; requiere expansion de apertura y retroceso a POI.
+- El tercer modelo solo se evalua cuando las dos oportunidades anteriores estan explicitamente ausentes. Incluso con evidencia positiva devuelve `manual_review_required`, porque la fuente no define mecanicamente el modelo completo.
+- Una oportunidad anterior desconocida o incompleta no permite saltar al siguiente modelo.
+- Un resultado aceptado significa `eligible_for_backtest_only`; no habilita broker, ejecucion ni dinero real.
+
+### Decisiones de ingenieria, no afirmaciones textuales de Fede
+
+1. Gate fail-closed: evidencia desconocida produce revision manual.
+2. El sentido de la entrada debe alinearse con el Daily Bias anotado. La fuente recomienda continuidad de la estructura y no forzar entradas contra el contexto; el sesgo no se calcula desde PDCC solamente.
+3. `single_clear_fvg_on_path` es una etiqueta manual. No se aprueba por el numero de zonas que devuelve el detector.
+4. PDH/PDL/PWH/PWL se usan solo como targets candidatos de investigacion. No equivalen a un mapa completo de liquidez externa ni a un target oficial confirmado.
+5. El tercer modelo no se automatiza hasta resolver su definicion con la fuente.
+
+## Manifiestos historicos generados
+
+### Ventanas de contexto
+
+`reports/fede_b2026_candidate_review_manifest_132.csv` contiene 264 filas: 132 fechas por dos ventanas. Hay 256 filas con contexto previo completo y 8 incompletas; faltan 2 contextos de dia anterior y 8 contextos de semana anterior (pueden solaparse). No se hace forward-fill ni se inventan etiquetas. Las columnas de estrategia siguen vacias.
+
+### Eventos para revision visual
+
+`reports/fede_b2026_event_review_candidates_132.csv` contiene 41 pares estructurales sweep/IFVG de la auditoria anterior:
+
+| Timeframe del IFVG | Candidatos | Sesiones con candidato |
+|---|---:|---:|
+| 1m | 28 | 24 |
+| 5m | 9 | 9 |
+| 15m | 4 | 4 |
+
+Los eventos pertenecen a 24 fechas unicas; 10 son de Asia y 31 de NY AM. Los 41 tienen contexto pre-ventana y contexto HTF al momento del IFVG disponible, usando solo barras completas con `bucket_end <= ifvg_available_at`. Esto evita que una barra HTF futura entre en la revision.
+
+Siete candidatos se priorizan unicamente para inspeccion grafica por sensibilidad geometrica de mitigacion; **no pasan automaticamente la regla de "un FVG claro"**:
+
+| TF | Fecha | Nivel candidato barrido | Sweep ET | IFVG ET | Target proxy |
+|---|---|---|---|---|---|
+| 1m | 2026-06-03 | PWH | 09:50 | 09:55 | PDL 30317.75 |
+| 5m | 2026-07-31 | PWL | 10:21 | 10:30 | PDH 28410.00 |
+| 5m | 2026-08-07 | PDH | 09:58 | 10:00 | PDL 29241.00 |
+| 5m | 2026-09-25 | PDH | 09:30 | 10:05 | PDL 30370.75 |
+| 15m | 2026-09-25 | PDH | 09:30 | 10:15 | PDL 30370.75 |
+| 1m | 2026-10-07 | PWH | 10:26 | 10:28 | PWL 30356.50 |
+| 1m | 2026-10-14 | PDL | 08:36 | 08:47 | PDH 30905.50 |
+
+PWH/PWL = maximo/minimo de la semana anterior; PDH/PDL = maximo/minimo del dia anterior. Los horarios de la tabla son hora de Nueva York. Los targets son proxies del analisis anterior.
+
+En las 41 filas, Daily Bias, calidad del dia, relevancia del POI, claridad HTF, objetivo confirmado, claridad visual del FVG y clasificacion de los tres modelos siguen sin anotar. El CSV sirve para revision manual; no representa 41 operaciones ni 41 senales.
+
+## Pruebas
+
+`test_fede_b2026_candidate.py`: 35 pruebas que cubren prioridad de modelos, ausencia explicita, estados desconocidos, requisitos de cada secuencia, riesgo, ventanas y DST, limite de un trade, datos faltantes, timestamps sin zona horaria, duplicados, target al lado incorrecto y prevencion de fuga de barras HTF futuras.
+
+Comandos:
+
+```powershell
+py -3 fede_b2026_candidate.py
+py -3 -m unittest test_fede_b2026_candidate.py -v
+```
+
+## Proximas puertas antes de un backtest
+
+1. Abrir los 7 candidatos prioritarios y contrastar sweep, POI, IFVG, objetivo y claridad de FVG con ejemplos visuales de las fuentes de Fede. El manifiesto aporta horas y contexto; aun no se ha hecho esa validacion visual.
+2. Anotar Daily Bias manualmente desde estructura semanal/diaria/4H/1H, no desde PDCC aislado; marcar dias de no-operacion y claridad HTF.
+3. Confirmar el objetivo de liquidez real y el POI; los niveles diarios/semanales son proxies incompletos.
+4. Resolver con la fuente el tercer modelo 2026 y cualquier ambiguedad de la secuencia antes de automatizarlo.
+5. Solo despues generar trades historicos, stops/targets basados en estructura, costes y replay quote-aware. Mantener holdout cronologico intacto.
+
+Sin broker, sin ordenes y sin dinero real.

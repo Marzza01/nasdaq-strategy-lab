@@ -52,7 +52,11 @@ Reporte reproducible: `reports/fede_ifvg_frequency_132.json`.
 2. Confirmar el ancla CISD: cierre de la última vela opuesta, apertura siguiente o zona de varias velas.
 3. Formalizar la tercera variable de retroceso y las reglas visuales de «un único FVG claro en el camino».
 4. Formalizar target de liquidez y sweep de niveles (PDH/PDL, swings externos, EQH/EQL) sin inventar tolerancias.
-5. Integrar estos componentes en un candidato B-2026 separado y backtestearlo en las 132 sesiones sin modificar los baselines anteriores.
+5. Motor B-2026 parcial implementado en `fede_b2026_candidate.py`; 264 ventanas y 41 candidatos de eventos preparados. Falta revision visual, anotacion del contexto y backtest independiente.
 6. Mantener holdout cronológico y paper trading prospectivo como puertas obligatorias.
 
 Sin broker, órdenes ni dinero real.
+
+## Candidato B-2026 - avance 2026-11-28
+
+Se creo `FEDE_B2026_CANDIDATE_ENGINE_2026-11-28.md`: gate fail-closed de los tres modelos, prioridad secuencial y revision manual obligatoria del tercer modelo. El motor no infiere Daily Bias ni claridad visual. Se generaron manifiestos de 264 ventanas y 41 candidatos con contexto HTF disponible al momento del IFVG, sin barras futuras. 35 pruebas especificas aprobadas. No hay trades ni P&L.

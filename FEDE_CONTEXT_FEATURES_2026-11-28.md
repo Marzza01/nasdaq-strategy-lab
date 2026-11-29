@@ -1,4 +1,4 @@
-﻿# Insumos de contexto Fede 2026 — 2026-11-28
+# Insumos de contexto Fede 2026 — 2026-11-28
 
 ## Objetivo
 Preparar datos causales para el candidato B-2026 sin inventar una etiqueta alcista/bajista ni generar entradas antes de cerrar las reglas ambiguas.
@@ -40,3 +40,8 @@ py -3 -m unittest test_fede_context_features.py -v
 
 ## Siguiente paso
 Validar visualmente en ejemplos oficiales el swing que se compara en SMT y el nivel exacto del ancla CISD. Después implementar B-2026 como candidato separado, usando los snapshots como contexto y los dos conjuntos de ventanas como marcos de ejecución. Mantener B-2025 congelado como baseline.
+
+## Manifiestos B-2026 (2026-11-28)
+- `reports/fede_b2026_candidate_review_manifest_132.csv`: 264 filas de contexto, 256 completas y 8 con contexto diario/semanal previo incompleto. Etiquetas estrategicas vacias.
+- `reports/fede_b2026_event_review_candidates_132.csv`: 41 pares estructurales sweep/IFVG; 24 fechas; contexto HTF event-time completo en las 41 filas. No son senales ni trades.
+- `FEDE_B2026_CANDIDATE_ENGINE_2026-11-28.md`: reglas, limitaciones, candidatos prioritarios y puertas pendientes.
