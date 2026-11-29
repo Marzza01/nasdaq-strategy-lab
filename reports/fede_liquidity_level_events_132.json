@@ -1,0 +1,62 @@
+{
+  "status": "prior_day_week_level_event_audit_not_trade_signals",
+  "instrument": "MNQ",
+  "sessions": 132,
+  "date_range": [
+    "2026-05-26",
+    "2026-11-25"
+  ],
+  "levels": [
+    "prev_day_high",
+    "prev_day_low",
+    "prev_week_high",
+    "prev_week_low"
+  ],
+  "events_total": 694,
+  "event_counts": {
+    "prev_day_high|close_outside_level": 63,
+    "prev_day_high|penetration": 63,
+    "prev_day_high|reclaim_candidate": 59,
+    "prev_day_high|touch": 63,
+    "prev_day_low|close_outside_level": 61,
+    "prev_day_low|penetration": 62,
+    "prev_day_low|reclaim_candidate": 62,
+    "prev_day_low|touch": 63,
+    "prev_week_high|close_outside_level": 18,
+    "prev_week_high|penetration": 18,
+    "prev_week_high|reclaim_candidate": 17,
+    "prev_week_high|touch": 18,
+    "prev_week_low|close_outside_level": 31,
+    "prev_week_low|penetration": 31,
+    "prev_week_low|reclaim_candidate": 30,
+    "prev_week_low|touch": 35
+  },
+  "window_counts": {
+    "asia_0800_0930|close_outside_level": 9,
+    "asia_0800_0930|penetration": 9,
+    "asia_0800_0930|reclaim_candidate": 8,
+    "asia_0800_0930|touch": 9,
+    "ny_am_0930_1100|close_outside_level": 25,
+    "ny_am_0930_1100|penetration": 25,
+    "ny_am_0930_1100|reclaim_candidate": 23,
+    "ny_am_0930_1100|touch": 24,
+    "outside_strategy_windows|close_outside_level": 139,
+    "outside_strategy_windows|penetration": 140,
+    "outside_strategy_windows|reclaim_candidate": 137,
+    "outside_strategy_windows|touch": 146
+  },
+  "sessions_with_reclaim_candidate_by_level": {
+    "prev_day_high": 59,
+    "prev_day_low": 62,
+    "prev_week_high": 17,
+    "prev_week_low": 30
+  },
+  "output": "data\\derived\\fede_full_session\\MNQ_liquidity_level_events.parquet",
+  "limitations": [
+    "PDH/PDL and prior-week high/low are candidate reference levels, not a complete external-liquidity/swing map.",
+    "A reclaim after penetration is logged as a candidate event only; Fede may use other sweep/reversal definitions.",
+    "No inducement, protected swing, SMT direction, HTF Daily Bias, target selection, IFVG sequence, CISD, stop, fill, cost or P&L is applied.",
+    "A 1-minute OHLC bar does not expose the exact intrabar event sequence; timestamps refer to bar start.",
+    "No event count should be interpreted as a trade count or evidence of profitability."
+  ]
+}

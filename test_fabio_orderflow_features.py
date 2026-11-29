@@ -1,6 +1,6 @@
 import unittest
 import pandas as pd
-from fabio_orderflow_features import build_orderflow_candles, signed_delta, validate_ticks, value_area
+from fabio_orderflow_features import build_orderflow_candles, effort_result, signed_delta, validate_ticks, value_area
 
 
 class FabioOrderflowFeatureTests(unittest.TestCase):
@@ -17,6 +17,18 @@ class FabioOrderflowFeatureTests(unittest.TestCase):
     def test_signed_delta_preserves_negative_net_flow(self):
         self.assertEqual(signed_delta(263825, 262523), -1302)
         self.assertEqual(signed_delta(10, 15), 5)
+
+    def test_effort_result_distinguishes_progress_rejection_and_no_progress(self):
+        aligned = effort_result(100, 4)
+        self.assertEqual(aligned['aggression_progress_alignment'], 1)
+        self.assertFalse(aligned['aggression_without_progress'])
+        rejected = effort_result(100, -2)
+        self.assertEqual(rejected['aggression_progress_alignment'], -1)
+        self.assertTrue(rejected['aggression_rejected'])
+        flat = effort_result(-50, 0)
+        self.assertEqual(flat['aggression_progress_alignment'], 0)
+        self.assertTrue(flat['aggression_without_progress'])
+        self.assertIsNone(flat['delta_per_abs_price_tick'])
 
     def test_bid_ask_volume_must_reconcile(self):
         frame = self.tick_frame()

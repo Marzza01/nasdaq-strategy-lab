@@ -75,6 +75,14 @@ Cada vela incluye OHLC, contratos, bid/ask ejecutado, delta y delta ratio, volum
 
 Estas cifras describen un único día. La divergencia delta/precio no prueba absorción pasiva; el consenso de migración es una variable de ingeniería, no una regla/umbral oficial de Fabio. El volumen máximo de un registro no identifica a un participante.
 
+### Effort versus result (extension 2026-11-28)
+New separate measures distinguish delta aligned with net price change, net aggressive flow rejected (delta and close-open price change in opposite directions), and delta with zero close progress. In the Nov 9 sample: 3m has 31 rejected-aggression bars and 0 bars with nonzero delta plus exactly zero close-open change; 5m has 19 and 0, respectively. These labels describe bar-level outcomes; they do not identify passive absorption intrabar or replace footprint/BBO.
+
+The new `effort_result()` function returns delta/price directions, alignment (-1/0/+1), no-progress and rejection flags, and delta per absolute price tick. It applies no arbitrary thresholds and generates no signals.
+Se a?adieron medidas separadas para distinguir delta alineado con el cambio neto de precio, agresion neta rechazada (delta y cambio close-open en direcciones opuestas) y delta sin progreso de cierre. En el sample del 9 de noviembre: 3m registra 31 velas con agresion rechazada, 0 con delta distinto de cero y cambio close-open exactamente cero; 5m registra 19 y 0, respectivamente. Estas etiquetas describen el resultado de la vela, no identifican absorcion pasiva intrabar ni sustituyen footprint/BBO.
+
+La nueva funcion `effort_result()` devuelve las direcciones de delta/precio, alineacion (-1/0/+1), bandera de no-progreso, bandera de rechazo y delta por tick de desplazamiento. No aplica umbrales arbitrarios ni genera se?ales.
+
 Reporte: `reports/fabio_orderflow_features_2026-11-28.json`.
 
 ## 5. Lo que los datos permiten y lo que no

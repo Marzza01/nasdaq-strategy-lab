@@ -61,6 +61,28 @@ def signed_delta(bid_executed_volume: int, ask_executed_volume: int) -> int:
     return int(ask_executed_volume) - int(bid_executed_volume)
 
 
+def effort_result(delta: int, price_change_ticks: float) -> dict:
+    """Describe executed aggression vs price response without labeling absorption.
+
+    Alignment is +1 when price progresses with net aggressive flow, -1 when it
+    moves against it, and 0 when delta or price progress is zero.
+    """
+    delta = int(delta)
+    progress = float(price_change_ticks)
+    delta_direction = 1 if delta > 0 else (-1 if delta < 0 else 0)
+    price_direction = 1 if progress > 0 else (-1 if progress < 0 else 0)
+    alignment = delta_direction * price_direction
+    return {
+        'delta_direction': delta_direction,
+        'price_direction': price_direction,
+        'aggression_progress_alignment': alignment,
+        'aggression_without_progress': bool(delta_direction != 0 and price_direction == 0),
+        'aggression_rejected': bool(alignment == -1),
+        'delta_per_abs_price_tick': (delta / abs(progress)) if progress != 0 else None,
+        'price_progress_in_delta_direction_ticks': delta_direction * progress,
+    }
+
+
 def value_area(hist: dict[float, int], fraction: float = VALUE_AREA_FRACTION) -> tuple[float, float, float]:
     if not hist or not 0 < fraction <= 1:
         raise ValueError('non-empty profile and fraction in (0,1] required')
@@ -122,6 +144,7 @@ def build_orderflow_candles(frame: pd.DataFrame, timeframe_minutes: int) -> pd.D
         delta = signed_delta(bid_volume, ask_volume)
         open_price = float(group.iloc[0]['price'])
         close_price = float(group.iloc[-1]['price'])
+        effort = effort_result(delta, (close_price - open_price) / TICK_SIZE)
         records.append({
             'bucket_start_et': bucket_start.isoformat(),
             'bucket_end_et': bucket_end.isoformat(),
@@ -149,6 +172,7 @@ def build_orderflow_candles(frame: pd.DataFrame, timeframe_minutes: int) -> pd.D
             'value_area_fraction': VALUE_AREA_FRACTION,
             'profile_volume': sum(hist.values()),
             'delta_price_disagreement': bool((delta > 0 and close_price <= open_price) or (delta < 0 and close_price >= open_price)),
+            **effort,
         })
     out = pd.DataFrame(records)
     for col in ('poc', 'val', 'vah'):
@@ -180,6 +204,10 @@ def summarize_candles(candles: pd.DataFrame) -> dict:
         'positive_delta_bars': int((candles['delta'] > 0).sum()),
         'negative_delta_bars': int((candles['delta'] < 0).sum()),
         'delta_price_disagreement_bars': int(candles['delta_price_disagreement'].sum()),
+        'aggression_without_price_progress_bars': int(candles['aggression_without_progress'].sum()),
+        'aggression_rejected_bars': int(candles['aggression_rejected'].sum()),
+        'aggression_progress_aligned_bars': int((candles['aggression_progress_alignment'] > 0).sum()),
+        'mean_abs_delta_per_price_tick': round(float(candles['delta_per_abs_price_tick'].abs().dropna().mean()), 4) if candles['delta_per_abs_price_tick'].notna().any() else None,
         'value_area_up_bars': int((candles['value_area_shift_consensus'] > 0).sum()),
         'value_area_down_bars': int((candles['value_area_shift_consensus'] < 0).sum()),
         'delta_value_aligned_bars': int(candles['delta_and_value_aligned'].sum()),
@@ -227,6 +255,7 @@ def main() -> None:
             'volume_profile': 'executed contracts grouped at exact 0.25-point price levels per 3m/5m candle',
             'value_area': '70% of candle volume expanded outward from POC; ties expand lower first',
             'migration': 'raw shifts of POC, VAL and VAH vs previous candle; consensus flag is an engineering diagnostic, not an official Fabio threshold',
+            'effort_vs_result': 'signed delta direction compared with signed close-open price progress; separate no-progress and rejected-aggression flags; neither proves passive absorption',
             'absorption_proxy': 'delta-price disagreement flag only; not proof of passive absorption',
             'large_order_proxy': 'largest trade-record volume only; not participant identity or MBO',
         },

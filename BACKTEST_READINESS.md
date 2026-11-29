@@ -42,6 +42,9 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 ## Componentes de entrada y sesiones B-2026
 `fede_2026_ifvg.py` implementa FVG de tres velas, inversi?n por cierre estricto del cuerpo y conteo geom?trico de zonas en el camino al target. `fede_2026_rules.py` implementa las ventanas ET, la secuencia manipulaci?n -> continuaci?n -> retroceso, riesgo 0,5-0,7 % y l?mite de una operaci?n por ventana. SMT/CISD no son gates universales. No hay detector de sweep, selecci?n de target, validaci?n visual de FVG claro ni motor B-2026 completo. La auditor?a raw de IFVG es disponibilidad estructural, no P&L ni cantidad de trades. Ver `FEDE_2026_COMPONENTS_AND_IFVG_AUDIT_2026-11-28.md`.
 
+## Auditoria causal Fede: sweep -> IFVG -> target candidato
+`fede_liquidity_events.py` y `fede_sweep_ifvg_confluence_audit.py` registran penetracion/reclaim de PDH/PDL/PWH/PWL, emparejan IFVG direccional solo si cierra estrictamente despues del sweep, evitan reutilizar un IFVG dentro de cada timeframe y separan solapamientos del mismo cierre como ambiguos. Se anadieron targets candidatos del nivel opuesto mas cercano y sensibilidad geometrica de FVG en el camino (total/no tocado/no totalmente llenado). Hubo matches estrictamente posteriores en 24 sesiones unicas al combinar timeframes; los matches 5m/15m son subconjuntos de las sesiones 1m. Resultados, candidatos y limitaciones: `FEDE_SWEEP_IFVG_TARGET_AUDIT_2026-11-28.md`. No son trades ni P&L.
+
 ## Insumos causales Fede 2026
 `fede_context_features.py` ya genera 132 filas de contexto diario (PDH/PDL/PDCC y semana previa), 264 snapshots HTF a las 08:00/09:30 ET, 23.760 barras MNQ para las dos ventanas y 181.432 pares NQ/ES sincronizados. Los snapshots solo incluyen barras 4H/1H/15M completas que ya cerraron al momento de consulta. No se etiqueta Daily Bias ni se generan se?ales todav?a. Ver `FEDE_CONTEXT_FEATURES_2026-11-28.md`.
 
@@ -65,6 +68,6 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Verificar rollover/procedencia, congelar reglas y reservar un holdout cronologico intacto antes de paper trading prospectivo.
 
 ## Estado operativo
-- Suite completa tras anadir guards, auditoria de sesion, features causales, componentes B-2026 y features order flow Fabio: 178/178 pruebas tecnicas (incluye prueba historica Day 28).
+- Suite completa tras anadir guards, auditoria de sesion, features causales, componentes B-2026, order flow Fabio, sweep/IFVG causal y sensibilidad de mitigacion FVG: 206/206 pruebas tecnicas (incluye prueba historica Day 28).
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.

@@ -1,0 +1,96 @@
+{
+  "status": "causal_candidate_event_matching_not_strategy_backtest",
+  "unique_sessions_with_strict_match_any_timeframe": 24,
+  "matched_sessions_by_timeframe": {
+    "1": 24,
+    "5": 9,
+    "15": 4
+  },
+  "instrument": "MNQ",
+  "sessions": 132,
+  "sweep_reference_levels": [
+    "prev_day_high",
+    "prev_day_low",
+    "prev_week_high",
+    "prev_week_low"
+  ],
+  "sweep_definition_used_for_audit": "first 1m range penetration from the inside followed by a close back inside; reclaim is a candidate only, not a source-confirmed universal sweep definition",
+  "matching_rule": "same trading date and window, directionally aligned IFVG, strict IFVG close after sweep reclaim close; one-to-one within each timeframe",
+  "candidate_target_rule": "nearest prior-day/prior-week opposing high or low beyond the IFVG inversion close; a research proxy, not a source-confirmed universal target rule",
+  "fvg_path_rule": "count same-day timeframe FVG zones created by the inversion index whose geometry intersects the open segment to the candidate target; report all zones, untouched zones, and zones not fully filled as separate engineering sensitivities",
+  "results": {
+    "1m": {
+      "ifvg_events_in_windows": 5202,
+      "sweep_reclaim_candidates_in_windows": 31,
+      "strictly_later_directionally_aligned_pairs": 28,
+      "unique_sweep_sessions_matched": 24,
+      "unique_ifvg_events_used": 28,
+      "same_bar_ambiguous_pairs_excluded": 9,
+      "sweep_reclaim_candidates_unmatched": 3,
+      "matches_with_candidate_target": 28,
+      "matches_with_exactly_one_geometric_fvg_on_path": 0,
+      "matches_with_exactly_one_untouched_fvg_on_path": 3,
+      "matches_with_exactly_one_not_fully_filled_fvg_on_path": 0,
+      "matches_with_zero_geometric_fvgs_on_path": 1,
+      "matches_with_multiple_geometric_fvgs_on_path": 27,
+      "median_minutes_after_sweep": 9.0,
+      "matches_by_window": {
+        "ny_am_0930_1100": 20,
+        "asia_0800_0930": 8
+      },
+      "path": "data\\derived\\fede_full_session\\MNQ_sweep_ifvg_matches_1m.parquet"
+    },
+    "5m": {
+      "ifvg_events_in_windows": 1149,
+      "sweep_reclaim_candidates_in_windows": 31,
+      "strictly_later_directionally_aligned_pairs": 9,
+      "unique_sweep_sessions_matched": 9,
+      "unique_ifvg_events_used": 9,
+      "same_bar_ambiguous_pairs_excluded": 1,
+      "sweep_reclaim_candidates_unmatched": 22,
+      "matches_with_candidate_target": 9,
+      "matches_with_exactly_one_geometric_fvg_on_path": 0,
+      "matches_with_exactly_one_untouched_fvg_on_path": 3,
+      "matches_with_exactly_one_not_fully_filled_fvg_on_path": 1,
+      "matches_with_zero_geometric_fvgs_on_path": 0,
+      "matches_with_multiple_geometric_fvgs_on_path": 9,
+      "median_minutes_after_sweep": 9.0,
+      "matches_by_window": {
+        "ny_am_0930_1100": 8,
+        "asia_0800_0930": 1
+      },
+      "path": "data\\derived\\fede_full_session\\MNQ_sweep_ifvg_matches_5m.parquet"
+    },
+    "15m": {
+      "ifvg_events_in_windows": 380,
+      "sweep_reclaim_candidates_in_windows": 31,
+      "strictly_later_directionally_aligned_pairs": 4,
+      "unique_sweep_sessions_matched": 4,
+      "unique_ifvg_events_used": 4,
+      "same_bar_ambiguous_pairs_excluded": 0,
+      "sweep_reclaim_candidates_unmatched": 27,
+      "matches_with_candidate_target": 4,
+      "matches_with_exactly_one_geometric_fvg_on_path": 1,
+      "matches_with_exactly_one_untouched_fvg_on_path": 0,
+      "matches_with_exactly_one_not_fully_filled_fvg_on_path": 1,
+      "matches_with_zero_geometric_fvgs_on_path": 0,
+      "matches_with_multiple_geometric_fvgs_on_path": 3,
+      "median_minutes_after_sweep": 12.0,
+      "matches_by_window": {
+        "ny_am_0930_1100": 3,
+        "asia_0800_0930": 1
+      },
+      "path": "data\\derived\\fede_full_session\\MNQ_sweep_ifvg_matches_15m.parquet"
+    }
+  },
+  "limitations": [
+    "Only PDH/PDL/PWH/PWL are scanned; no protected swing, EQH/EQL, inducement, Asia/London liquidity or manually selected external swing.",
+    "A reclaim is a research candidate, not an official universal Fede sweep rule.",
+    "Matching IFVG does not validate Daily Bias, HTF clarity, candidate target correctness, source-specific clear-FVG interpretation, or the three 2026 model-specific rules.",
+    "Matching is greedy and one-to-one within each timeframe; the same market move may still appear at multiple timeframes.",
+    "Candidate targets use only prior-day/prior-week extremes and are not a complete external-liquidity map.",
+    "FVG path counts include separate all/untouched/not-fully-filled sensitivities; touch/full-fill definitions are engineering proxies, not confirmed source rules, and visual clarity is not assessed.",
+    "Same-close sweep/IFVG overlaps are excluded because 1m OHLC cannot establish their intrabar order.",
+    "No entry, stop, target, costs, execution or P&L are simulated."
+  ]
+}

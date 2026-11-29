@@ -166,3 +166,43 @@ def has_single_fvg_on_path(
 ) -> bool:
     """Mechanical count gate only; visual clarity must be reviewed separately."""
     return len(fvgs_on_path(fvgs, current_price, liquidity_target, as_of_index=as_of_index)) == 1
+
+
+def fvg_mitigation_status(
+    fvg: FVG, bars: Iterable[Mapping[str, Any]], *, as_of_index: int
+) -> dict[str, Any]:
+    """Report whether a gap was touched or fully filled by a causal cutoff.
+
+    Touch means a later bar range intersects any part of the gap. Full fill means
+    price reaches the far edge: low <= lower for bullish gaps, high >= upper for
+    bearish gaps. These are explicit engineering definitions, not source-verified
+    definitions of Fede's phrase "clear FVG".
+    """
+    rows = list(bars)
+    if isinstance(as_of_index, bool) or not isinstance(as_of_index, int) or as_of_index < 0:
+        raise ValueError('as_of_index must be a non-negative integer')
+    if as_of_index >= len(rows):
+        raise ValueError('as_of_index must refer to an existing bar')
+    if fvg.created_index < 0 or fvg.created_index >= len(rows):
+        raise ValueError('FVG created_index must refer to an existing bar')
+    if fvg.created_index > as_of_index:
+        return {'known_at_asof': False, 'touched': False, 'fully_filled': False,
+                'first_touch_index': None, 'first_full_fill_index': None}
+    touched_at = None
+    filled_at = None
+    for index in range(fvg.created_index + 1, as_of_index + 1):
+        _, high, low, _ = _ohlc(rows[index])
+        intersects = high >= fvg.lower and low <= fvg.upper
+        if intersects and touched_at is None:
+            touched_at = index
+        fully_filled = (low <= fvg.lower) if fvg.direction > 0 else (high >= fvg.upper)
+        if fully_filled and filled_at is None:
+            filled_at = index
+            break
+    return {
+        'known_at_asof': True,
+        'touched': touched_at is not None,
+        'fully_filled': filled_at is not None,
+        'first_touch_index': touched_at,
+        'first_full_fill_index': filled_at,
+    }
