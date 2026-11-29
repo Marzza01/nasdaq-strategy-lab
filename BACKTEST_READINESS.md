@@ -64,14 +64,14 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 - Auditoria y comandos: `FULL_SESSION_DATA_AUDIT_2026-11-28.md`, `fede_full_session_data.py`.
 
 ## Siguiente trabajo
-1. Revisar manualmente los siete graficos prioritarios del paquete B-2026 y los 25 graficos de contexto ya existentes: prioridad geometrica, IFVG >60m y todos los eventos de los 9 sweeps con confirmacion multi-TF. Confirmar sweep, POI, IFVG, target y FVG claro con ejemplos oficiales.
+1. Adjudicar manualmente los siete graficos prioritarios desde reports/fede_b2026_review_console/index.html (24 campos por evento; exportar JSON de respaldo y CSV final; validar con fede_b2026_review_validation.py) y revisar los 25 graficos de contexto y los 25 graficos de contexto ya existentes: prioridad geometrica, IFVG >60m y todos los eventos de los 9 sweeps con confirmacion multi-TF. Confirmar sweep, POI, IFVG, target y FVG claro con ejemplos oficiales.
 2. Anotar Daily Bias, calidad del dia, claridad HTF y mapa de liquidez; no inferirlos desde PDCC ni usar PDH/PDL/PWH/PWL como mapa completo.
 3. Resolver con la fuente la mecanica de la tercera variable 2026 y las ambiguedades CISD/SMT; mantener los modelos no definidos en revision manual.
 4. Construir el backtest B-2026 solo despues de cerrar las etiquetas; costes quote-aware y holdout intacto siguen siendo puertas obligatorias.
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 305/305 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 320/320 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -116,3 +116,17 @@ Las pruebas automatizadas verifican el c?digo y la auditor?a, no la rentabilidad
 - Diagnostico direccional C rechazo: shorts 16 trades / +$128 (PF 1,381); longs 5 trades / -$110 (PF 0,345). Es una asimetria exploratoria con n pequeno, no una regla de direccion validada.
 
 - Sensibilidad short del C rechazo: los dos meses short positivos mas rentables son junio (+$116) y agosto (+$232); al excluirlos juntos, el resultado short restante es -$220. La asimetria direccional depende de esos meses y no debe convertirse en regla short-only.
+
+
+## Consola offline de adjudicacion humana B-2026 ? 2026-11-29
+
+fede_b2026_review_console.py genera reports/fede_b2026_review_console/index.html, una interfaz local sin dependencias externas con los siete SVG prioritarios y los 24 campos de adjudicacion manual. Incluye borrador local del navegador cuando el almacenamiento esta disponible, exportacion CSV/JSON, importacion de respaldo y progreso por caso. Se puede abrir con ABRIR_REVISION_FEDE_B2026.cmd y validar con VALIDAR_REVISION_FEDE_B2026.cmd. Los campos permanecen sin decidir; no se infieren Daily Bias, POI, modelo, entrada, stop ni target.
+
+fede_b2026_review_validation.py valida el CSV exportado contra los siete IDs y sus rutas de grafico originales. Exige fuente primaria, confianza y notas en cada adjudicacion final; para un setup aceptado exige modelo, entrada, stop y take-profit; si el modelo es no_trade exige motivo. Cualquier caso pendiente, inconcluso o que requiera fuente bloquea el pase.
+
+La consola solo resuelve el flujo de captura y control de calidad de etiquetas. No adjudica eventos, no crea trades y no cambia el estado del backtest. Guia: FEDE_B2026_REVIEW_CONSOLE_2026-11-29.md.
+
+
+## Inventario de cobertura de datos Fabio - 2026-11-29
+
+El inventario FABIO_DATA_COVERAGE_INVENTORY_2026-11-29.md confirma que el repositorio solo tiene un dia de ticks NQZ6/ESZ6 con clasificacion de volumen ejecutado bid/ask. El ZIP MarketParquet cubre cinco dias de abril, pero solo OHLCV de futuros continuos ratio-ajustados; no contiene bid/ask ejecutado, BBO, profundidad ni MBO y no puede ampliar el estudio de delta/effort. No se compraran datos ni servicios sin autorizacion expresa.
