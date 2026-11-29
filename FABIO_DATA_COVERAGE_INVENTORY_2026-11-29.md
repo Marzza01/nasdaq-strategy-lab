@@ -48,3 +48,14 @@ En 23 de las 80 combinaciones de familia/temporalidad/horizonte/grupo, al menos 
 La reduccion por no-solapamiento cambia algunas medianas y reduce notablemente el n efectivo descriptivo. En NQ 3m rejected_aggression a 15m, la mediana pasa de -1,75 puntos en 29 eventos a +11,50 en 15 eventos no solapados; la sensibilidad de signo demuestra que no hay una regla estable.
 
 Artefactos: FABIO_EVENT_DEPENDENCE_AUDIT_2026-11-29.md, reports/fabio_event_dependence_audit_2026-11-09.csv y .json. Sigue siendo una auditoria de un dia, no un backtest ni evidencia de edge. No se cambiaron senales ni parametros.
+## Puerta de ingesta multi-dia - 2026-11-29
+
+Se agrego fabio_multiday_intake.py para validar archivos de prints fechados por contrato antes de ampliar la investigacion. Comprueba timestamps timezone-aware, orden monotono, symbol/contrato, tick size, no negatividad, reconciliacion bid/ask con volumen, fecha RTH y emparejamiento NQ/ES por codigo de contrato. Tambien calcula cobertura de minutos RTH con prints; un minuto sin trades no se interpreta automaticamente como gap de feed.
+
+Ejecucion sobre los archivos actuales:
+- 2 archivos validados, 1 fecha (2026-11-09), 1 semana ISO y 1 par NQZ6/ESZ6.
+- NQ RTH: 488.749 prints, 526.348 contratos, delta ejecutado -1.302; 390/390 minutos con prints.
+- ES RTH: 1.141.432 prints, 1.444.967 contratos, delta ejecutado -15.579; 390/390 minutos con prints.
+- Estado: one_session_only_descriptive; la puerta multiweek permanece cerrada.
+
+La presencia de 132 dias de OHLCV no amplia la muestra de delta ejecutado: el validador solo cuenta ticks fechados por contrato. Artefactos: FABIO_MULTIDAY_DATA_INTAKE_2026-11-29.md, reports/fabio_multiday_intake_2026-11-29.csv y .json. Ocho pruebas enfocadas cubren timestamps, symbol, reconciliacion, contratos emparejados, muestra de un dia y delta negativo.

@@ -1,0 +1,117 @@
+{
+  "status": "one_session_only_descriptive",
+  "directory": "data\\sample\\es-nq-tick-sample-2026-11-09",
+  "files_scanned": 2,
+  "ignored_tick_files": [],
+  "files": [
+    {
+      "file": "ESZ6_2026-11-09_ticks.parquet",
+      "instrument": "ES",
+      "contract": "Z6",
+      "filename_date": "2026-11-09",
+      "rows": 1481669,
+      "contracts": 1861062,
+      "bid_executed_volume": 935562,
+      "ask_executed_volume": 925500,
+      "trade_count": 1481669,
+      "first_utc": "2026-11-09T00:00:00.008000+00:00",
+      "last_utc": "2026-11-09T23:59:57.434000+00:00",
+      "symbols": [
+        "ESZ6"
+      ],
+      "rth_rows": 1141432,
+      "rth_contracts": 1444967,
+      "rth_bid_executed_volume": 730273,
+      "rth_ask_executed_volume": 714694,
+      "rth_delta": -15579,
+      "rth_first_et": "2026-11-09T09:30:00-05:00",
+      "rth_last_et": "2026-11-09T15:59:59.999003-05:00",
+      "rth_dates": [
+        "2026-11-09"
+      ],
+      "rth_date_matches_filename": true,
+      "rth_minutes_with_prints": 390,
+      "rth_minutes_without_prints": 0,
+      "rth_minute_print_coverage_pct": 100.0,
+      "sha256": "3621f1d2adea0ac866674b21769387ac7dbc00c7619dbfe7700a1bda0ffeeba9",
+      "validation": "pass"
+    },
+    {
+      "file": "NQZ6_2026-11-09_ticks.parquet",
+      "instrument": "NQ",
+      "contract": "Z6",
+      "filename_date": "2026-11-09",
+      "rows": 710815,
+      "contracts": 766017,
+      "bid_executed_volume": 381309,
+      "ask_executed_volume": 384708,
+      "trade_count": 710815,
+      "first_utc": "2026-11-09T00:00:00.035000+00:00",
+      "last_utc": "2026-11-09T23:59:58.470000+00:00",
+      "symbols": [
+        "NQZ6"
+      ],
+      "rth_rows": 488749,
+      "rth_contracts": 526348,
+      "rth_bid_executed_volume": 263825,
+      "rth_ask_executed_volume": 262523,
+      "rth_delta": -1302,
+      "rth_first_et": "2026-11-09T09:30:00-05:00",
+      "rth_last_et": "2026-11-09T15:59:59.999006-05:00",
+      "rth_dates": [
+        "2026-11-09"
+      ],
+      "rth_date_matches_filename": true,
+      "rth_minutes_with_prints": 390,
+      "rth_minutes_without_prints": 0,
+      "rth_minute_print_coverage_pct": 100.0,
+      "sha256": "89a50dc88c4beacafd95b8cc4e2f7ee9000af498549dcb0910aa08feed82dba0",
+      "validation": "pass"
+    }
+  ],
+  "valid_filename_dates": [
+    "2026-11-09"
+  ],
+  "distinct_iso_weeks": [
+    "202646"
+  ],
+  "nq_es_pairs": 1,
+  "valid_same_contract_pairs": 1,
+  "pairs": [
+    {
+      "date": "2026-11-09",
+      "nq_file": "NQZ6_2026-11-09_ticks.parquet",
+      "es_file": "ESZ6_2026-11-09_ticks.parquet",
+      "same_contract_code": true,
+      "both_valid": true
+    }
+  ],
+  "multiple_sessions_present": false,
+  "multiple_iso_weeks_present": false,
+  "multiweek_orderflow_research_ready": false,
+  "readiness_note": "Multiple ISO weeks and paired dated-contract files are a minimum intake condition, not proof of sufficient statistical power or profitability.",
+  "required_trade_fields": [
+    "timezone-aware ts",
+    "price",
+    "volume",
+    "bid_sz",
+    "ask_sz",
+    "trade_count",
+    "symbol/contract"
+  ],
+  "additional_quote_fields_for_BBO_MBP": [
+    "ts",
+    "bid_price",
+    "ask_price",
+    "bid_size",
+    "ask_size",
+    "symbol/contract",
+    "sequence_number"
+  ],
+  "data_use_limits": [
+    "Do not merge continuous ratio-adjusted OHLCV into executed-delta research.",
+    "Executed bid/ask volume is not resting depth or proof of passive absorption.",
+    "Keep source license, timezone semantics, exchange/feed timestamp meaning and rollover metadata with each batch.",
+    "Do not purchase data or subscriptions without explicit user authorization."
+  ]
+}

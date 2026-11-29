@@ -21,7 +21,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Componentes IFVG/sesiones B-2026: `fede_2026_ifvg.py`, `fede_2026_rules.py`, `fede_ifvg_frequency.py`; no son una estrategia completa.
 - Features de order flow Fabio desde trades NQ: `fabio_orderflow_features.py`; un d?a de features, no backtest.
 - Diseno del hibrido C sin sobre-filtrado: `HYBRID_MODEL_DESIGN_2026-11-28.md`; pendiente hasta validar A/B.
-- 404 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
+- 412 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -95,3 +95,4 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 
 - Atribucion causal de regimenes A/B/C (2026-11-29): 2.126 operaciones de cinco ledgers se cruzan con contexto previo a la se?al (direccion/ubicacion/rango de dia anterior y velas HTF completas). 0 violaciones temporales; las cantidades/netos congelados reconcilian exactamente. Solo diagnostico, no filtro ni validacion OOS. Informe HYBRID_REGIME_ATTRIBUTION_2026-11-29.md; CSV y JSON en reports/hybrid_regime_attribution_132.*.
 - Fabio dependence/impulse audit (2026-11-29): non-overlap event subsets, robust medians/trimmed means, 30-minute block sensitivity, and exclusion of outcome windows crossing robust extreme minute bars. The 14:38 ET NQ/ES impulse reconciles exactly to source ticks; it is retained in the original sample. Descriptive one-day audit only; no signal or rule changes. See FABIO_EVENT_DEPENDENCE_AUDIT_2026-11-29.md.
+- Fabio multi-day tick intake gate (2026-11-29): offline validator for timezone-aware dated-contract NQ/ES prints, bid/ask-volume reconciliation, tick size, RTH date, minute print coverage and matching expiries. Current inventory remains one NQZ6/ESZ6 session only; multiweek order-flow research gate is closed. No data purchased and no strategy changes. See FABIO_MULTIDAY_DATA_INTAKE_2026-11-29.md.
