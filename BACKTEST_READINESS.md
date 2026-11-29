@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 268/280 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 288/288 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -92,3 +92,8 @@ Se cre? una plantilla de revisi?n manual para los siete SVG prioritarios: `repor
 ## Auditor?a de integridad ticks/velas para Fabio
 
 Se reconstruyeron 1.380 velas 1m desde 710.815 trades NQ y 1.481.669 trades ES. OHLC, volumen y trade_count coinciden exactamente con las barras distribuidas para ambos mercados; sin minutos ausentes/adicionales. Ver `tick_bar_reconciliation.py` y `reports/tick_bar_reconciliation_2026-11-09.json`. Es consistencia interna de la muestra de un d?a, no validaci?n del proveedor ni backtest.
+
+
+## Paquete visual v2 y precisi?n temporal - 2026-11-28
+
+`fede_b2026_chart_review_v2.py` crea siete gr?ficos con zoom local; los objetivos fuera de escala se etiquetan con distancia al cierre IFVG y no alteran el eje de precio. Galer?a: `reports/fede_b2026_chart_review_v2/index.html`. No se rellenan etiquetas discrecionales. Los diagn?sticos de objetivos ahora conservan el intervalo de la primera barra de 1m que toca el nivel (`[lower, upper)`), porque OHLC no revela el instante intrabar. Los totales de toques no cambian.

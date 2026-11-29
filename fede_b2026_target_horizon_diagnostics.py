@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 import pandas as pd
-from fede_b2026_full_session_targets import load_full_session_bars, candidate_levels, aware
+from fede_b2026_full_session_targets import load_full_session_bars, candidate_levels, aware, touch_latency_interval
 
 ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "reports"
@@ -26,15 +26,26 @@ def build_diagnostics(events, bars):
                 if horizon.empty:
                     row[f"touch_{name}"] = False
                     row[f"minutes_to_touch_{name}"] = None
+                    row[f"minutes_to_touch_{name}_upper_bound_exclusive"] = None
+                    row[f"first_touch_bar_start_{name}"] = None
+                    row[f"first_touch_bar_end_{name}"] = None
                     continue
                 hit_mask = (pd.to_numeric(horizon.high) >= price if direction == 1
                             else pd.to_numeric(horizon.low) <= price)
                 hit = bool(hit_mask.any())
                 row[f"touch_{name}"] = hit
                 first = horizon.loc[hit_mask].iloc[0] if hit else None
-                row[f"minutes_to_touch_{name}"] = (
-                    (pd.Timestamp(first.timestamp_local).tz_convert("UTC") - event_time).total_seconds() / 60
-                    if first is not None else None)
+                if first is not None:
+                    lower, upper = touch_latency_interval(event_time, first.timestamp_local, bar_minutes=1)
+                    row[f"minutes_to_touch_{name}"] = lower
+                    row[f"minutes_to_touch_{name}_upper_bound_exclusive"] = upper
+                    row[f"first_touch_bar_start_{name}"] = pd.Timestamp(first.timestamp_local).isoformat()
+                    row[f"first_touch_bar_end_{name}"] = (pd.Timestamp(first.timestamp_local) + pd.Timedelta(minutes=1)).isoformat()
+                else:
+                    row[f"minutes_to_touch_{name}"] = None
+                    row[f"minutes_to_touch_{name}_upper_bound_exclusive"] = None
+                    row[f"first_touch_bar_start_{name}"] = None
+                    row[f"first_touch_bar_end_{name}"] = None
             rows.append(row)
     return pd.DataFrame(rows)
 
@@ -71,6 +82,7 @@ def main():
             "events": int(events.event_id.nunique()), "candidate_level_rows": int(len(levels)),
             "target_families": summary.target_type.tolist(),
             "horizons_minutes": {"5m": 5, "15m": 15, "30m": 30, "window_close": "strategy window end"},
+            "touch_time_precision": "first touch is localized to a 1m OHLC bar interval [lower, upper); exact intrabar timestamp is unavailable",
             "warning": "Each row is a candidate target level, not an independent trade. A touch is not a win, fill, or PnL. Candidate events overlap. Target families are exploratory proxies, not verified Fede rules.",
             "outputs": [str(levels_path.relative_to(ROOT)), str(summary_path.relative_to(ROOT))]}
     meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")

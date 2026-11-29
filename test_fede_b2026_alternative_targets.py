@@ -53,6 +53,14 @@ class AlternativeTargetTests(unittest.TestCase):
         self.assertTrue(result['target_proxy_touched_after_ifvg'])
         self.assertEqual(result["status"], "research_proxy_only_not_trade")
 
+    def test_first_touch_time_is_an_interval_not_an_exact_intrabar_minute(self):
+        event, bars = fixture()
+        result = build_target_research(pd.DataFrame([event]), bars).iloc[0]
+        self.assertEqual(result["minutes_to_target_proxy_touch_lower_bound"], 0.0)
+        self.assertEqual(result["minutes_to_target_proxy_touch_upper_bound_exclusive"], 1.0)
+        self.assertEqual(result["target_touch_time_precision"], "1m_bar_interval_not_intrabar_timestamp")
+        self.assertTrue(str(result["first_target_touch_bar_end"]).endswith("09:11:00-04:00"))
+
     def test_prior_day_week_targets_are_excluded_without_overnight_mnq_history(self):
         event, bars = fixture()
         event["prev_day_low"] = 94.0

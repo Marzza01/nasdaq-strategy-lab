@@ -8,3 +8,10 @@ La plantilla permite revisar cada caso contra la jerarqu?a de fuentes: estrategi
 Validaciones: 7 eventos ?nicos, referencias de gr?fico preservadas, 31 columnas y todos los campos manuales en blanco. Tres pruebas verifican IDs duplicados, referencias faltantes y que no se simulen anotaciones.
 
 El CSV es una hoja de trabajo para revisi?n, no una se?al ni un backtest. Los siete gr?ficos siguen pendientes de adjudicaci?n visual.
+
+
+## Revisi?n visual v2 - escala legible
+
+Se gener? `reports/fede_b2026_chart_review_v2/index.html` con los mismos siete eventos prioritarios y un SVG por caso. La escala del precio se limita a la estructura local, el sweep y la zona FVG; los objetivos lejanos se conservan como anotaciones fuera de escala con distancia al cierre de inversi?n. Las etiquetas de niveles pr?ximos se separan para evitar colisiones. La versi?n v2 mejora la lectura del gr?fico, pero no rellena Daily Bias, POI, claridad visual, objetivo oficial, entrada ni gesti?n. Los siete casos contin?an pendientes de adjudicaci?n humana.
+
+La plantilla manual actualizada con rutas a los SVG v2 se genera como `reports/fede_b2026_manual_adjudication_template_7_v2.csv`; conserva los 24 campos de adjudicacion en blanco y las mismas siete identidades de evento.

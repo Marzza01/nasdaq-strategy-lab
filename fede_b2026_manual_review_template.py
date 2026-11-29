@@ -30,9 +30,14 @@ def build_template(index):
 
 
 def main():
-    index = pd.read_csv(REPORTS / "fede_b2026_priority_chart_index.csv")
+    v2_index = REPORTS / "fede_b2026_priority_chart_index_v2.csv"
+    if v2_index.is_file():
+        index = pd.read_csv(v2_index)
+        path = REPORTS / "fede_b2026_manual_adjudication_template_7_v2.csv"
+    else:
+        index = pd.read_csv(REPORTS / "fede_b2026_priority_chart_index.csv")
+        path = REPORTS / "fede_b2026_manual_adjudication_template_7.csv"
     result = build_template(index)
-    path = REPORTS / "fede_b2026_manual_adjudication_template_7.csv"
     result.to_csv(path, index=False)
     print(f"rows={len(result)} fields={len(result.columns)} output={path.relative_to(ROOT)}")
     print("all_manual_fields_blank=" + str(bool((result[FIELDS] == "").all().all())))

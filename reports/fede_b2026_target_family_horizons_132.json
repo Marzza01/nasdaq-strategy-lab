@@ -19,6 +19,7 @@
     "30m": 30,
     "window_close": "strategy window end"
   },
+  "touch_time_precision": "first touch is localized to a 1m OHLC bar interval [lower, upper); exact intrabar timestamp is unavailable",
   "warning": "Each row is a candidate target level, not an independent trade. A touch is not a win, fill, or PnL. Candidate events overlap. Target families are exploratory proxies, not verified Fede rules.",
   "outputs": [
     "reports\\fede_b2026_target_family_horizons_132.csv",

@@ -14,12 +14,14 @@
   ],
   "source_rows": 181440,
   "source_trading_dates": 132,
+  "touch_time_precision": "first target touch is localized to a 1m OHLC bar interval [lower, upper); exact intrabar timestamp is unavailable",
   "limitations": [
     "targets are exploratory proxies, not verified Fede rules",
     "touches are not trades or wins",
     "no entry fills, stop, spread, commissions, slippage or R multiple",
     "OHLCV has no aggressor side, BBO or depth",
-    "events may overlap and are not independent"
+    "events may overlap and are not independent",
+    "first-touch time is a 1m bar interval, not an exact intrabar timestamp"
   ],
   "output": "reports\\fede_b2026_full_session_target_research_132.csv"
 }

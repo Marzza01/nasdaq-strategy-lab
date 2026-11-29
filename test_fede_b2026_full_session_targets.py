@@ -1,6 +1,6 @@
 import unittest
 import pandas as pd
-from fede_b2026_full_session_targets import candidate_levels
+from fede_b2026_full_session_targets import candidate_levels, touch_latency_interval
 
 
 def fixture():
@@ -42,6 +42,24 @@ class FullSessionTargetTests(unittest.TestCase):
         changed.loc[changed._utc >= pd.Timestamp(event.ifvg_available_at).tz_convert('UTC'), 'high'] = 50000
         after, _, _ = candidate_levels(event, changed)
         self.assertEqual(before, after)
+
+
+    def test_first_touch_is_reported_as_one_minute_interval_not_exact_zero(self):
+        lower, upper = touch_latency_interval('2026-11-02T09:40:00-05:00',
+                                              '2026-11-02T09:40:00-05:00', bar_minutes=1)
+        self.assertEqual(lower, 0.0)
+        self.assertEqual(upper, 1.0)
+
+    def test_touch_interval_reports_upper_exclusive_bound(self):
+        lower, upper = touch_latency_interval('2026-11-02T09:40:00-05:00',
+                                              '2026-11-02T09:42:00-05:00', bar_minutes=1)
+        self.assertEqual(lower, 2.0)
+        self.assertEqual(upper, 3.0)
+
+    def test_touch_interval_rejects_bar_before_signal(self):
+        with self.assertRaisesRegex(ValueError, 'before event availability'):
+            touch_latency_interval('2026-11-02T09:40:00-05:00',
+                                   '2026-11-02T09:39:00-05:00', bar_minutes=1)
 
     def test_naive_timestamp_rejected(self):
         event, bars = fixture()

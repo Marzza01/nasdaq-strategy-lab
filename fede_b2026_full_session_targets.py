@@ -18,6 +18,24 @@ def aware(value, field):
     return stamp.tz_convert("UTC")
 
 
+def touch_latency_interval(event_time, first_bar_start, bar_minutes=1):
+    """Return the observable latency bucket [lower, upper) for OHLC bars.
+
+    A one-minute OHLC bar cannot reveal the exact intrabar touch timestamp.
+    The returned lower bound is the bar-start offset from signal availability;
+    the upper bound is exclusive and one bar duration later.
+    """
+    if isinstance(bar_minutes, bool) or not isinstance(bar_minutes, (int, float)) or bar_minutes <= 0:
+        raise ValueError("bar_minutes must be positive")
+    available = aware(event_time, "event_time")
+    bar_start = aware(first_bar_start, "first_bar_start")
+    lower = (bar_start - available).total_seconds() / 60.0
+    if lower < -1e-9:
+        raise ValueError("first touch bar starts before event availability")
+    lower = max(0.0, lower)
+    return round(lower, 6), round(lower + float(bar_minutes), 6)
+
+
 def load_full_session_bars(path=DATA):
     bars = pd.read_csv(path)
     required = {"timestamp", "open", "high", "low", "close", "volume"}
@@ -164,14 +182,21 @@ def build_target_research(events, bars):
                 else pd.to_numeric(post.low) <= chosen["target_proxy_price"])
         touched = bool(mask.any())
         first = post.loc[mask].iloc[0].timestamp_local if touched else None
-        elapsed = ((pd.Timestamp(first).tz_convert("UTC") - aware(event.ifvg_available_at, "ifvg_available_at")).total_seconds() / 60
-                   if touched else None)
+        if touched:
+            latency_lower, latency_upper = touch_latency_interval(event.ifvg_available_at, first, bar_minutes=1)
+            first_bar_end = (pd.Timestamp(first) + pd.Timedelta(minutes=1)).isoformat()
+        else:
+            latency_lower, latency_upper, first_bar_end = None, None, None
         rows.append({"event_id": event.event_id, "trading_date": event.trading_date,
                      "window": event.window, "direction": direction,
                      "entry_proxy": float(event.inversion_close), **chosen,
                      "eligible_target_count": len(levels),
                      "target_proxy_touched_within_strategy_window": touched,
-                     "first_target_touch": first, "minutes_to_target_touch": elapsed,
+                     "first_target_touch": first, "first_target_touch_bar_end": first_bar_end,
+                     "minutes_to_target_touch": latency_lower,
+                     "minutes_to_target_touch_lower_bound": latency_lower,
+                     "minutes_to_target_touch_upper_bound_exclusive": latency_upper,
+                     "target_touch_time_precision": "1m_bar_interval_not_intrabar_timestamp" if touched else None,
                      "bars_after_ifvg_in_window": len(post),
                      "full_globex_pre_event_bars": len(pre_session),
                      "all_candidate_levels": json.dumps(levels),
@@ -194,9 +219,11 @@ def main():
                "median_target_distance_points": float(measured.target_proxy_distance_points.median()) if len(measured) else None,
                "target_types": sorted(measured.target_proxy_type.unique().tolist()) if len(measured) else [],
                "source_rows": len(bars), "source_trading_dates": int(bars.trading_date.nunique()),
+               "touch_time_precision": "first target touch is localized to a 1m OHLC bar interval [lower, upper); exact intrabar timestamp is unavailable",
                "limitations": ["targets are exploratory proxies, not verified Fede rules", "touches are not trades or wins",
                                "no entry fills, stop, spread, commissions, slippage or R multiple",
-                               "OHLCV has no aggressor side, BBO or depth", "events may overlap and are not independent"],
+                               "OHLCV has no aggressor side, BBO or depth", "events may overlap and are not independent",
+                               "first-touch time is a 1m bar interval, not an exact intrabar timestamp"],
                "output": str(csv_path.relative_to(ROOT))}
     json_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))

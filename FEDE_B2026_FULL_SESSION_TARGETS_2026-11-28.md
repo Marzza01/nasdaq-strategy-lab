@@ -43,3 +43,8 @@ Los porcentajes son frecuencia de toque de un nivel geom?trico seleccionado, **n
 4. Backtest cronol?gico con costes realistas y holdout intacto; luego paper trading prospectivo.
 
 Sin broker, sin ?rdenes y sin dinero real. Los resultados previos B-2025 y los baselines actuales permanecen intactos.
+
+
+## Precision temporal del toque - 2026-11-28
+
+Los timestamps de MNQ 1m identifican el inicio de cada barra. La disponibilidad del IFVG se fija al cierre de la barra de su temporalidad (1m: inicio +1m; 5m/15m: bucket_end). El primer toque posterior se reporta ahora como intervalo `[lower, upper)` de un minuto, con inicio y fin de la barra que contiene el toque. Un valor inferior de 0 minutos significa que el toque ocurri? dentro de la primera vela de un minuto posterior a la disponibilidad, no que ocurri? instant?neamente. No se infiere el segundo exacto a partir de OHLC. Los totales 16/41 y 24/41 no cambian.

@@ -37,3 +37,8 @@ En los pivotes bajos, 6 de 21 eventos ten?an al menos un nivel tocado en 5 minut
 - `reports/fede_b2026_target_family_horizons_132.json`
 
 Estado: diagn?stico exploratorio, no backtest ni estrategia validada. Sin ?rdenes ni dinero real.
+
+
+## Precisi?n de los tiempos de toque
+
+El diagn?stico conserva los horizontes de 5/15/30 minutos y a?ade el inicio/fin de la primera barra de un minuto que toc? el nivel, adem?s de un intervalo `[lower, upper)` de latencia. La hora exacta intrabar no est? disponible en OHLC de un minuto. Los conteos de toques no se modifican.

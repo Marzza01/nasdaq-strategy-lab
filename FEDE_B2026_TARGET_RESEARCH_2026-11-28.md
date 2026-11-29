@@ -73,3 +73,8 @@ El tramo posterior es solo una partición cronológica de esta misma muestra exp
 - Solo después etiquetar eventos, reconstruir trades, aplicar gestión de riesgo/costes y ejecutar un backtest cronológico con holdout intacto.
 
 Sin broker, sin órdenes y sin dinero real.
+
+
+## Precisi?n de latencia de toque - 2026-11-28
+
+Los resultados siguen midiendo toques geom?tricos. El primer toque ahora incluye el inicio y fin de la vela MNQ 1m que lo contiene y un intervalo de latencia `[lower, upper)` de un minuto. Un l?mite inferior de 0 indica toque dentro de la primera vela posterior a la disponibilidad del IFVG, no un tiempo intrabar exacto. No cambia el conteo de 8/30 ni lo convierte en P&L.

@@ -5,6 +5,7 @@ These are exploratory engineering heuristics, not claims about Fede's exact targ
 from pathlib import Path
 import json
 import pandas as pd
+from fede_b2026_full_session_targets import touch_latency_interval
 
 ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "reports"
@@ -136,12 +137,14 @@ def build_target_research(events, bars):
                    (pd.to_numeric(post.low) <= chosen["target_proxy_price"]).any())
         first = None
         elapsed_minutes = None
+        elapsed_upper = None
+        first_bar_end = None
         if touched:
             mask = (pd.to_numeric(post.high) >= chosen["target_proxy_price"] if direction == 1
                     else pd.to_numeric(post.low) <= chosen["target_proxy_price"])
             first = post.loc[mask].iloc[0].timestamp_local
-            first_utc = pd.to_datetime(first, utc=True)
-            elapsed_minutes = max(0.0, (first_utc - aware(event.ifvg_available_at, "ifvg_available_at")).total_seconds() / 60.0)
+            elapsed_minutes, elapsed_upper = touch_latency_interval(event.ifvg_available_at, first, bar_minutes=1)
+            first_bar_end = (pd.Timestamp(first) + pd.Timedelta(minutes=1)).isoformat()
         rows.append({
             "event_id": event.event_id, "trading_date": event.trading_date,
             "window": event.window, "candidate_timeframe_minutes": event.candidate_timeframe_minutes,
@@ -149,7 +152,11 @@ def build_target_research(events, bars):
             **chosen, "eligible_target_count": len(levels),
             "target_proxy_touched_after_ifvg": bool(touched),
             "first_target_touch_after_ifvg": first,
+            "first_target_touch_bar_end": first_bar_end,
             "minutes_to_target_proxy_touch": elapsed_minutes,
+            "minutes_to_target_proxy_touch_lower_bound": elapsed_minutes,
+            "minutes_to_target_proxy_touch_upper_bound_exclusive": elapsed_upper,
+            "target_touch_time_precision": "1m_bar_interval_not_intrabar_timestamp" if touched else None,
             "target_touched_within_5m": bool(touched and elapsed_minutes <= 5),
             "target_touched_within_10m": bool(touched and elapsed_minutes <= 10),
             "target_touched_within_15m": bool(touched and elapsed_minutes <= 15),
@@ -181,6 +188,7 @@ def main():
         "touches_within_30m": int(measured.target_touched_within_30m.sum()) if len(measured) else 0,
         "median_target_distance_points": float(measured.target_proxy_distance_points.median()) if len(measured) else None,
         "median_eligible_targets_per_event": float(measured.eligible_target_count.median()) if len(measured) else None,
+        "touch_time_precision": "first touch is localized to a 1m OHLC bar interval [lower, upper); exact intrabar timestamp is unavailable",
         "heuristics": ["confirmed 2-left/2-right pivots", "equal pivot pools within 0.50 MNQ points",
                        "unswept 5m/15m opening range extremes"],
         "limitations": ["heuristic levels are not confirmed Fede targets",

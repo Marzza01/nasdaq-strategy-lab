@@ -11,6 +11,7 @@
   "touches_within_30m": 5,
   "median_target_distance_points": 75.5,
   "median_eligible_targets_per_event": 3.0,
+  "touch_time_precision": "first touch is localized to a 1m OHLC bar interval [lower, upper); exact intrabar timestamp is unavailable",
   "heuristics": [
     "confirmed 2-left/2-right pivots",
     "equal pivot pools within 0.50 MNQ points",
