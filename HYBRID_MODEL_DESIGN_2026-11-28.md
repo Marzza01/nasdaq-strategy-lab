@@ -1,4 +1,4 @@
-﻿# Modelo C — diseño de integración A/B sin sobre-filtrar
+# Modelo C — diseño de integración A/B sin sobre-filtrar
 
 Fecha: 2026-11-28
 
@@ -52,3 +52,16 @@ https://www.youtube.com/watch?v=HUYBdYnXUNc
 https://prepublish.ai/youtube-transcript/HUYBdYnXUNc
 
 Sin broker, sin órdenes y sin dinero real.
+
+
+## Auditoria de estabilidad C ? 2026-11-29
+
+Se audit? el ledger mensual completo de C1 sobre la muestra congelada de 132 sesiones. `C_rejection_context` obtuvo +$18 en 21 trades (PF 1,036), pero su win rate de 42,86 % apenas supera el 42,00 % de equilibrio, con una racha m?xima de siete p?rdidas y $294 de drawdown por secuencia. El coste adicional de equilibrio es solo $0,857 por trade. Junio (+$174) y agosto (+$190) representan 91,92 % del beneficio bruto de los meses positivos; al excluir junio el neto cae a -$156 y al excluir agosto a -$172.
+
+`C_migration_context` perdi? $485,50 en 61 trades (PF 0,704); su racha m?xima fue de nueve p?rdidas y el total permanece negativo al excluir cualquier mes. La variante de rechazo es una hip?tesis para investigar, no una estrategia rentable confirmada. C1 queda congelado; no ajustar par?metros sobre esta muestra. C2 (router por r?gimen) y C3 (portafolio paralelo) solo se comparar?n despu?s de validar A/B por separado, pre-registrar reglas y obtener un tramo cronol?gico intacto.
+
+Artefactos: `HYBRID_C_STABILITY_AUDIT_2026-11-29.md`, `reports/hybrid_c_stability_audit.json`, `reports/hybrid_c_monthly_stability.csv`.
+
+
+### Asimetria direccional observada
+En `C_rejection_context`, 16 operaciones short suman +$128 (PF 1,381) y cinco operaciones long suman -$110 (PF 0,345). La muestra es demasiado pequena y procede del mismo periodo exploratorio; no se debe convertir en un filtro short-only ni ajustar el modelo a esta diferencia. Se conserva como hipotesis para una prueba pre-registrada en datos cronologicos no usados.

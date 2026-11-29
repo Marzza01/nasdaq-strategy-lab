@@ -1,0 +1,613 @@
+{
+  "status": "diagnostic_of_frozen_exploratory_sample_not_oos_validation",
+  "source_report": "reports/amt_ohlcv_multiday_132.json",
+  "date_range": [
+    "2026-05-26",
+    "2026-11-25"
+  ],
+  "sessions": 132,
+  "instrument": "MNQ",
+  "execution_assumptions": {
+    "instrument": "MNQ",
+    "contracts": 1,
+    "point_value_usd": 2.0,
+    "round_trip_fee_usd": 1.5,
+    "slippage_points_per_side": 0.25,
+    "stop_points": 20.0,
+    "target_points": 30.0,
+    "max_holding_bars": 15,
+    "stop_first_if_both_touched": true
+  },
+  "models": {
+    "C_migration_context": {
+      "metrics": {
+        "trades": 61,
+        "wins": 22,
+        "losses": 39,
+        "flats": 0,
+        "net_usd": -485.5,
+        "win_rate_pct": 36.07,
+        "profit_factor": 0.703602,
+        "avg_win_usd": 52.39,
+        "avg_loss_usd": -42.0,
+        "breakeven_win_rate_pct": 44.5,
+        "win_rate_minus_breakeven_pp": -8.43,
+        "mean_trade_usd": -7.96,
+        "median_trade_usd": -42.0,
+        "best_trade_usd": 58.0,
+        "worst_trade_usd": -42.0,
+        "max_losing_streak": 9,
+        "trade_sequence_max_drawdown_usd": 559.5,
+        "break_even_additional_cost_per_trade_usd": -7.959
+      },
+      "sessions": {
+        "total": 132,
+        "with_trades": 46,
+        "positive": 19,
+        "negative": 27,
+        "flat": 86
+      },
+      "monthly": [
+        {
+          "month": "2026-05",
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0,
+          "win_rate_pct": null,
+          "profit_factor": null,
+          "avg_win_usd": null,
+          "avg_loss_usd": null,
+          "breakeven_win_rate_pct": null,
+          "win_rate_minus_breakeven_pp": null,
+          "mean_trade_usd": null,
+          "median_trade_usd": null,
+          "best_trade_usd": null,
+          "worst_trade_usd": null,
+          "max_losing_streak": 0,
+          "trade_sequence_max_drawdown_usd": 0.0,
+          "break_even_additional_cost_per_trade_usd": null
+        },
+        {
+          "month": "2026-06",
+          "trades": 12,
+          "wins": 2,
+          "losses": 10,
+          "flats": 0,
+          "net_usd": -304.0,
+          "win_rate_pct": 16.67,
+          "profit_factor": 0.27619,
+          "avg_win_usd": 58.0,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 42.0,
+          "win_rate_minus_breakeven_pp": -25.33,
+          "mean_trade_usd": -25.33,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 7,
+          "trade_sequence_max_drawdown_usd": 304.0,
+          "break_even_additional_cost_per_trade_usd": -25.3333
+        },
+        {
+          "month": "2026-07",
+          "trades": 14,
+          "wins": 9,
+          "losses": 5,
+          "flats": 0,
+          "net_usd": 216.5,
+          "win_rate_pct": 64.29,
+          "profit_factor": 2.030952,
+          "avg_win_usd": 47.39,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 46.99,
+          "win_rate_minus_breakeven_pp": 17.3,
+          "mean_trade_usd": 15.46,
+          "median_trade_usd": 36.75,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 2,
+          "trade_sequence_max_drawdown_usd": 84.0,
+          "break_even_additional_cost_per_trade_usd": 15.4643
+        },
+        {
+          "month": "2026-08",
+          "trades": 6,
+          "wins": 2,
+          "losses": 4,
+          "flats": 0,
+          "net_usd": -52.0,
+          "win_rate_pct": 33.33,
+          "profit_factor": 0.690476,
+          "avg_win_usd": 58.0,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 42.0,
+          "win_rate_minus_breakeven_pp": -8.67,
+          "mean_trade_usd": -8.67,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 2,
+          "trade_sequence_max_drawdown_usd": 84.0,
+          "break_even_additional_cost_per_trade_usd": -8.6667
+        },
+        {
+          "month": "2026-09",
+          "trades": 11,
+          "wins": 3,
+          "losses": 8,
+          "flats": 0,
+          "net_usd": -190.0,
+          "win_rate_pct": 27.27,
+          "profit_factor": 0.434524,
+          "avg_win_usd": 48.67,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 46.32,
+          "win_rate_minus_breakeven_pp": -19.05,
+          "mean_trade_usd": -17.27,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 5,
+          "trade_sequence_max_drawdown_usd": 222.0,
+          "break_even_additional_cost_per_trade_usd": -17.2727
+        },
+        {
+          "month": "2026-10",
+          "trades": 7,
+          "wins": 3,
+          "losses": 4,
+          "flats": 0,
+          "net_usd": 6.0,
+          "win_rate_pct": 42.86,
+          "profit_factor": 1.035714,
+          "avg_win_usd": 58.0,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 42.0,
+          "win_rate_minus_breakeven_pp": 0.86,
+          "mean_trade_usd": 0.86,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 4,
+          "trade_sequence_max_drawdown_usd": 168.0,
+          "break_even_additional_cost_per_trade_usd": 0.8571
+        },
+        {
+          "month": "2026-11",
+          "trades": 11,
+          "wins": 3,
+          "losses": 8,
+          "flats": 0,
+          "net_usd": -162.0,
+          "win_rate_pct": 27.27,
+          "profit_factor": 0.517857,
+          "avg_win_usd": 58.0,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 42.0,
+          "win_rate_minus_breakeven_pp": -14.73,
+          "mean_trade_usd": -14.73,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 4,
+          "trade_sequence_max_drawdown_usd": 236.0,
+          "break_even_additional_cost_per_trade_usd": -14.7273
+        }
+      ],
+      "months_with_profit": 2,
+      "months_with_loss": 4,
+      "positive_month_gross_usd": 222.5,
+      "top_two_positive_months_share_pct": 100.0,
+      "leave_one_month_out": [
+        {
+          "excluded_month": "2026-06",
+          "remaining_net_usd": -181.5,
+          "excluded_month_net_usd": -304.0
+        },
+        {
+          "excluded_month": "2026-07",
+          "remaining_net_usd": -702.0,
+          "excluded_month_net_usd": 216.5
+        },
+        {
+          "excluded_month": "2026-08",
+          "remaining_net_usd": -433.5,
+          "excluded_month_net_usd": -52.0
+        },
+        {
+          "excluded_month": "2026-09",
+          "remaining_net_usd": -295.5,
+          "excluded_month_net_usd": -190.0
+        },
+        {
+          "excluded_month": "2026-10",
+          "remaining_net_usd": -491.5,
+          "excluded_month_net_usd": 6.0
+        },
+        {
+          "excluded_month": "2026-11",
+          "remaining_net_usd": -323.5,
+          "excluded_month_net_usd": -162.0
+        }
+      ],
+      "additional_cost_sensitivity": [
+        {
+          "additional_cost_per_trade_usd": 0.0,
+          "net_usd": -485.5,
+          "profit_factor": 0.703602
+        },
+        {
+          "additional_cost_per_trade_usd": 0.5,
+          "net_usd": -516.0,
+          "profit_factor": 0.688688
+        },
+        {
+          "additional_cost_per_trade_usd": 0.8571,
+          "net_usd": -537.79,
+          "profit_factor": 0.678248
+        },
+        {
+          "additional_cost_per_trade_usd": 1.0,
+          "net_usd": -546.5,
+          "profit_factor": 0.67412
+        },
+        {
+          "additional_cost_per_trade_usd": 2.0,
+          "net_usd": -607.5,
+          "profit_factor": 0.645979
+        },
+        {
+          "additional_cost_per_trade_usd": 5.0,
+          "net_usd": -790.5,
+          "profit_factor": 0.56874
+        }
+      ],
+      "by_direction": {
+        "long": {
+          "trades": 35,
+          "wins": 13,
+          "losses": 22,
+          "flats": 0,
+          "net_usd": -198.0,
+          "win_rate_pct": 37.14,
+          "profit_factor": 0.785714,
+          "avg_win_usd": 55.85,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 42.92,
+          "win_rate_minus_breakeven_pp": -5.78,
+          "mean_trade_usd": -5.66,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 5,
+          "trade_sequence_max_drawdown_usd": 272.0,
+          "break_even_additional_cost_per_trade_usd": -5.6571
+        },
+        "short": {
+          "trades": 26,
+          "wins": 9,
+          "losses": 17,
+          "flats": 0,
+          "net_usd": -287.5,
+          "win_rate_pct": 34.62,
+          "profit_factor": 0.597339,
+          "avg_win_usd": 47.39,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 46.99,
+          "win_rate_minus_breakeven_pp": -12.37,
+          "mean_trade_usd": -11.06,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 7,
+          "trade_sequence_max_drawdown_usd": 346.0,
+          "break_even_additional_cost_per_trade_usd": -11.0577
+        }
+      },
+      "source_monthly_reconciliation_errors": []
+    },
+    "C_rejection_context": {
+      "metrics": {
+        "trades": 21,
+        "wins": 9,
+        "losses": 12,
+        "flats": 0,
+        "net_usd": 18.0,
+        "win_rate_pct": 42.86,
+        "profit_factor": 1.035714,
+        "avg_win_usd": 58.0,
+        "avg_loss_usd": -42.0,
+        "breakeven_win_rate_pct": 42.0,
+        "win_rate_minus_breakeven_pp": 0.86,
+        "mean_trade_usd": 0.86,
+        "median_trade_usd": -42.0,
+        "best_trade_usd": 58.0,
+        "worst_trade_usd": -42.0,
+        "max_losing_streak": 7,
+        "trade_sequence_max_drawdown_usd": 294.0,
+        "break_even_additional_cost_per_trade_usd": 0.8571
+      },
+      "sessions": {
+        "total": 132,
+        "with_trades": 19,
+        "positive": 9,
+        "negative": 10,
+        "flat": 113
+      },
+      "monthly": [
+        {
+          "month": "2026-05",
+          "trades": 1,
+          "wins": 0,
+          "losses": 1,
+          "flats": 0,
+          "net_usd": -42.0,
+          "win_rate_pct": 0.0,
+          "profit_factor": 0.0,
+          "avg_win_usd": null,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": null,
+          "win_rate_minus_breakeven_pp": null,
+          "mean_trade_usd": -42.0,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": -42.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 1,
+          "trade_sequence_max_drawdown_usd": 42.0,
+          "break_even_additional_cost_per_trade_usd": -42.0
+        },
+        {
+          "month": "2026-06",
+          "trades": 3,
+          "wins": 3,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 174.0,
+          "win_rate_pct": 100.0,
+          "profit_factor": null,
+          "avg_win_usd": 58.0,
+          "avg_loss_usd": null,
+          "breakeven_win_rate_pct": null,
+          "win_rate_minus_breakeven_pp": null,
+          "mean_trade_usd": 58.0,
+          "median_trade_usd": 58.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": 58.0,
+          "max_losing_streak": 0,
+          "trade_sequence_max_drawdown_usd": 0.0,
+          "break_even_additional_cost_per_trade_usd": 58.0
+        },
+        {
+          "month": "2026-07",
+          "trades": 2,
+          "wins": 0,
+          "losses": 2,
+          "flats": 0,
+          "net_usd": -84.0,
+          "win_rate_pct": 0.0,
+          "profit_factor": 0.0,
+          "avg_win_usd": null,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": null,
+          "win_rate_minus_breakeven_pp": null,
+          "mean_trade_usd": -42.0,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": -42.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 2,
+          "trade_sequence_max_drawdown_usd": 84.0,
+          "break_even_additional_cost_per_trade_usd": -42.0
+        },
+        {
+          "month": "2026-08",
+          "trades": 5,
+          "wins": 4,
+          "losses": 1,
+          "flats": 0,
+          "net_usd": 190.0,
+          "win_rate_pct": 80.0,
+          "profit_factor": 5.52381,
+          "avg_win_usd": 58.0,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 42.0,
+          "win_rate_minus_breakeven_pp": 38.0,
+          "mean_trade_usd": 38.0,
+          "median_trade_usd": 58.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 1,
+          "trade_sequence_max_drawdown_usd": 42.0,
+          "break_even_additional_cost_per_trade_usd": 38.0
+        },
+        {
+          "month": "2026-09",
+          "trades": 4,
+          "wins": 2,
+          "losses": 2,
+          "flats": 0,
+          "net_usd": 32.0,
+          "win_rate_pct": 50.0,
+          "profit_factor": 1.380952,
+          "avg_win_usd": 58.0,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 42.0,
+          "win_rate_minus_breakeven_pp": 8.0,
+          "mean_trade_usd": 8.0,
+          "median_trade_usd": 8.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 1,
+          "trade_sequence_max_drawdown_usd": 42.0,
+          "break_even_additional_cost_per_trade_usd": 8.0
+        },
+        {
+          "month": "2026-10",
+          "trades": 4,
+          "wins": 0,
+          "losses": 4,
+          "flats": 0,
+          "net_usd": -168.0,
+          "win_rate_pct": 0.0,
+          "profit_factor": 0.0,
+          "avg_win_usd": null,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": null,
+          "win_rate_minus_breakeven_pp": null,
+          "mean_trade_usd": -42.0,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": -42.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 4,
+          "trade_sequence_max_drawdown_usd": 168.0,
+          "break_even_additional_cost_per_trade_usd": -42.0
+        },
+        {
+          "month": "2026-11",
+          "trades": 2,
+          "wins": 0,
+          "losses": 2,
+          "flats": 0,
+          "net_usd": -84.0,
+          "win_rate_pct": 0.0,
+          "profit_factor": 0.0,
+          "avg_win_usd": null,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": null,
+          "win_rate_minus_breakeven_pp": null,
+          "mean_trade_usd": -42.0,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": -42.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 2,
+          "trade_sequence_max_drawdown_usd": 84.0,
+          "break_even_additional_cost_per_trade_usd": -42.0
+        }
+      ],
+      "months_with_profit": 3,
+      "months_with_loss": 4,
+      "positive_month_gross_usd": 396.0,
+      "top_two_positive_months_share_pct": 91.92,
+      "leave_one_month_out": [
+        {
+          "excluded_month": "2026-05",
+          "remaining_net_usd": 60.0,
+          "excluded_month_net_usd": -42.0
+        },
+        {
+          "excluded_month": "2026-06",
+          "remaining_net_usd": -156.0,
+          "excluded_month_net_usd": 174.0
+        },
+        {
+          "excluded_month": "2026-07",
+          "remaining_net_usd": 102.0,
+          "excluded_month_net_usd": -84.0
+        },
+        {
+          "excluded_month": "2026-08",
+          "remaining_net_usd": -172.0,
+          "excluded_month_net_usd": 190.0
+        },
+        {
+          "excluded_month": "2026-09",
+          "remaining_net_usd": -14.0,
+          "excluded_month_net_usd": 32.0
+        },
+        {
+          "excluded_month": "2026-10",
+          "remaining_net_usd": 186.0,
+          "excluded_month_net_usd": -168.0
+        },
+        {
+          "excluded_month": "2026-11",
+          "remaining_net_usd": 102.0,
+          "excluded_month_net_usd": -84.0
+        }
+      ],
+      "additional_cost_sensitivity": [
+        {
+          "additional_cost_per_trade_usd": 0.0,
+          "net_usd": 18.0,
+          "profit_factor": 1.035714
+        },
+        {
+          "additional_cost_per_trade_usd": 0.5,
+          "net_usd": 7.5,
+          "profit_factor": 1.014706
+        },
+        {
+          "additional_cost_per_trade_usd": 0.8571,
+          "net_usd": 0.0,
+          "profit_factor": 1.0
+        },
+        {
+          "additional_cost_per_trade_usd": 1.0,
+          "net_usd": -3.0,
+          "profit_factor": 0.994186
+        },
+        {
+          "additional_cost_per_trade_usd": 2.0,
+          "net_usd": -24.0,
+          "profit_factor": 0.954545
+        },
+        {
+          "additional_cost_per_trade_usd": 5.0,
+          "net_usd": -87.0,
+          "profit_factor": 0.845745
+        }
+      ],
+      "by_direction": {
+        "long": {
+          "trades": 5,
+          "wins": 1,
+          "losses": 4,
+          "flats": 0,
+          "net_usd": -110.0,
+          "win_rate_pct": 20.0,
+          "profit_factor": 0.345238,
+          "avg_win_usd": 58.0,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 42.0,
+          "win_rate_minus_breakeven_pp": -22.0,
+          "mean_trade_usd": -22.0,
+          "median_trade_usd": -42.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 4,
+          "trade_sequence_max_drawdown_usd": 168.0,
+          "break_even_additional_cost_per_trade_usd": -22.0
+        },
+        "short": {
+          "trades": 16,
+          "wins": 8,
+          "losses": 8,
+          "flats": 0,
+          "net_usd": 128.0,
+          "win_rate_pct": 50.0,
+          "profit_factor": 1.380952,
+          "avg_win_usd": 58.0,
+          "avg_loss_usd": -42.0,
+          "breakeven_win_rate_pct": 42.0,
+          "win_rate_minus_breakeven_pp": 8.0,
+          "mean_trade_usd": 8.0,
+          "median_trade_usd": 8.0,
+          "best_trade_usd": 58.0,
+          "worst_trade_usd": -42.0,
+          "max_losing_streak": 5,
+          "trade_sequence_max_drawdown_usd": 210.0,
+          "break_even_additional_cost_per_trade_usd": 8.0
+        }
+      },
+      "source_monthly_reconciliation_errors": []
+    }
+  },
+  "limitations": [
+    "The 132 sessions are exploratory and were already used during model development; they are not an untouched holdout.",
+    "A and C are profile/volume-at-typical-price OHLCV proxies, not verified reproductions of Fabio's proprietary order-flow method.",
+    "Fills are inferred from 1-minute OHLC bars; intrabar path, queue, latency and quote-aware slippage are unavailable.",
+    "Month-exclusion results are sensitivity diagnostics, not independent out-of-sample tests.",
+    "The bootstrap in the source report is descriptive and must not be interpreted as a future profitability probability."
+  ]
+}

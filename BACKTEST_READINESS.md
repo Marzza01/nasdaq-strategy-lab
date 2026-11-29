@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 295/295 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 303/303 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -102,3 +102,15 @@ Se reconstruyeron 1.380 velas 1m desde 710.815 trades NQ y 1.481.669 trades ES. 
 ## Estudio descriptivo de Fabio - 2026-11-28
 
 `fabio_effort_forward_study.py` compara la respuesta posterior de MNQ a 208 velas de Order Flow 3m/5m en cinco horizontes. La muestra es un solo d?a y los eventos se solapan; la divergencia 3m/5m no permite afirmar edge. No genera se?ales ni simula fills. Detalle: `FABIO_EFFORT_FORWARD_STUDY_2026-11-28.md`.
+
+## Auditoria de estabilidad del hibrido C ? 2026-11-29
+
+`hybrid_c_stability_audit.py` audita los ledgers congelados de las dos variantes C, reconcilia los resultados mensuales con el reporte fuente, calcula exclusion de un mes, sensibilidad a costes adicionales, win rate de equilibrio, rachas perdedoras y drawdown por secuencia. Reporte: `HYBRID_C_STABILITY_AUDIT_2026-11-29.md`; JSON: `reports/hybrid_c_stability_audit.json`; CSV mensual: `reports/hybrid_c_monthly_stability.csv`.
+
+- C rechazo: 21 operaciones, +$18, PF 1,036; win rate 42,86 % frente a 42,00 % de equilibrio (margen de 0,86 puntos porcentuales), racha m?xima de 7 p?rdidas y drawdown por secuencia de $294. El beneficio bruto de los meses positivos se concentra 91,92 % en junio y agosto; al excluir junio el neto es -$156 y al excluir agosto -$172. Coste adicional tolerable antes de neto cero: $0,857 por operaci?n.
+- C migraci?n: 61 operaciones, -$485,50, PF 0,704, racha m?xima de 9 p?rdidas. Sus dos meses positivos aportan el 100 % del beneficio mensual positivo bruto; el resultado total sigue negativo al excluir cualquier mes.
+- Los 132 d?as son la misma muestra exploratoria usada para desarrollo. La exclusi?n mensual es una prueba de sensibilidad, no holdout. C1 queda congelado; C2 router y C3 portafolio siguen pendientes de validaci?n de A/B y de un tramo cronol?gico intacto.
+
+Las pruebas automatizadas verifican el c?digo y la auditor?a, no la rentabilidad. Sin feed en vivo, broker, ?rdenes ni dinero real.
+
+- Diagnostico direccional C rechazo: shorts 16 trades / +$128 (PF 1,381); longs 5 trades / -$110 (PF 0,345). Es una asimetria exploratoria con n pequeno, no una regla de direccion validada.
