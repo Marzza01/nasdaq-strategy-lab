@@ -21,7 +21,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Componentes IFVG/sesiones B-2026: `fede_2026_ifvg.py`, `fede_2026_rules.py`, `fede_ifvg_frequency.py`; no son una estrategia completa.
 - Features de order flow Fabio desde trades NQ: `fabio_orderflow_features.py`; un d?a de features, no backtest.
 - Diseno del hibrido C sin sobre-filtrado: `HYBRID_MODEL_DESIGN_2026-11-28.md`; pendiente hasta validar A/B.
-- 386 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
+- 398 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -91,3 +91,6 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 
 
 - Auditoria SMT de swings NQ/ES (2026-11-29): escaner causal neutral sobre 132 sesiones, 1m/5m/15m y sensibilidades de pivote L/R 2/3/5. Solo registra breaks unilaterales de swings confirmados, sin asignar long/short. 34 pruebas enfocadas aprobadas y suite global 386/386 aprobada. Informe: FEDE_SMT_PIVOT_AUDIT_2026-11-29.md.
+
+
+- Atribucion causal de regimenes A/B/C (2026-11-29): 2.126 operaciones de cinco ledgers se cruzan con contexto previo a la se?al (direccion/ubicacion/rango de dia anterior y velas HTF completas). 0 violaciones temporales; las cantidades/netos congelados reconcilian exactamente. Solo diagnostico, no filtro ni validacion OOS. Informe HYBRID_REGIME_ATTRIBUTION_2026-11-29.md; CSV y JSON en reports/hybrid_regime_attribution_132.*.

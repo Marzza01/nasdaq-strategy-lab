@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 386/386 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 398/398 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -184,7 +184,7 @@ La consola integra los siete graficos top-down correspondientes a los casos prio
 
 La direccion OHLC es descriptiva, no una etiqueta Daily Bias. La coincidencia del barrido entre temporalidades IFVG es un metadato de seleccion para revision, no una regla de Fede. Las velas posteriores en el panel de ejecucion son retrospectivas y no se usan como evidencia preentrada. Los siete casos siguen sin adjudicar y no existe backtest B-2026.
 
-La consola ahora usa schema v3. Suite completa: 386/386 pruebas aprobadas. El numero de pruebas de software no mide rentabilidad.
+La consola ahora usa schema v3. Suite completa: 398/398 pruebas aprobadas. El numero de pruebas de software no mide rentabilidad.
 
 
 ## Auditoria causal de swings SMT NQ/ES - 2026-11-29
@@ -194,3 +194,10 @@ Se agrego un escaner neutral de pivotes confirmados en 1m/5m/15m para NQ y ES. U
 La comparabilidad temporal de pivotes tambien empeora en marcos mas altos: la separacion entre pivotes de referencia supera 60 minutos en 27,0% de eventos 5m L5/R5 y 37,7% de eventos 15m L5/R5. El mapping NQ/ES a direccion, la definicion oficial de swing protegido y el target siguen pendientes de verificacion visual. No se ha corrido P&L ni se ha modificado el motor B-2026. Ver FEDE_SMT_PIVOT_AUDIT_2026-11-29.md.
 
 Se agrego liquidity_objective_touched() para detectar el toque de un target manualmente seleccionado y una direccion ya revisada; no selecciona objetivo ni infiere direccion SMT.
+
+
+## Atribucion causal de contexto A/B/C - 2026-11-29
+
+Se asociaron 2.126 operaciones de los cinco ledgers congelados a cuatro descriptores ex ante: direccion de la vela diaria anterior, posicion de su cierre en tercios, rango de ayer contra las 20 sesiones completadas anteriores a ayer y direccion OHLC de las ultimas velas completas 4H/1H/15m al abrir la ventana. Los snapshots se validan contra el timestamp de se?al: 0 violaciones temporales. Los cinco modelos reconcilian exactamente cantidad y neto contra los ledgers congelados.
+
+C rechazo muestra +USD 132 en cuatro trades cuyo cierre previo quedo en el tercio medio y +USD 48 en seis trades con las tres velas HTF en la misma direccion; ambos grupos son pequenos y se solapan. No son evidencia para activar filtros. A migracion tiene +USD 251 en 321 trades del tercio superior, pero sigue perdiendo USD 4.526 globalmente. B permanece negativo en todas las categorias revisadas. No se ha creado C2 ni cambiado ninguna se?al. La muestra ya fue utilizada para desarrollo y no es holdout. Informe: HYBRID_REGIME_ATTRIBUTION_2026-11-29.md.

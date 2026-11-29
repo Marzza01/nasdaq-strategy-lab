@@ -77,3 +77,22 @@ La auditoria AB_STABILITY_AUDIT_2026-11-29.md confirma que los proxies historico
 ## Discrepancia del proxy sweep/inversion entre datasets - 2026-11-29
 
 El mismo codigo mnq_multiday.refined, con el mismo simulador y supuestos, arrojo +USD 160.38 en 17 trades sobre cinco sesiones MarketParquet del 6-10 de abril, pero -USD 5,145.50 en 518 trades sobre 132 sesiones MultiAlphas del 26 de mayo al 25 de noviembre. Abril es una muestra anterior, diminuta y de otro archivo continuo; no es un holdout futuro. La discrepancia no autoriza seleccionar abril como resultado ni modificar el modelo. Ver APRIL_B_PROXY_EXTERNAL_AUDIT_2026-11-29.md.
+
+
+## Atribucion causal de regimenes sobre los ledgers congelados - 2026-11-29
+
+Se construyo un atlas descriptivo de contexto para las 2.126 operaciones de los cinco ledgers A/B/C, manteniendo intacto el archivo fuente (SHA-256 39305de94fd39e5cb3e4fbce8991e8cc1911fef3bb8d51a9f1934fdc3427cc9b). Cada trade se asocia con datos disponibles antes de su timestamp de se?al: direccion/ubicacion del cierre de la sesion previa, rango de ayer comparado solo con las 20 sesiones completadas anteriores a ayer, y direccion OHLC de la ultima vela completa 4H/1H/15m disponible al abrir la ventana.
+
+Controles: 0/2.126 se?ales con contexto futuro; 132 fechas; todos los cinco ledgers reconciliados en cantidad y neto con sus baselines. La direccion de las velas HTF es descriptiva, no Daily Bias, y la ubicacion del cierre/rango previo no se convierte en filtro de Fede ni en clasificador de Fabio.
+
+Hallazgos exploratorios de C_rejection_context (21 trades, +USD 18 total):
+- Cierre previo en tercio medio: 4 trades, +USD 132, PF 4,1429; solo 3 ganadores y 1 perdedor.
+- Las tres velas HTF 4H/1H/15m con la misma direccion OHLC: 6 trades, +USD 48, PF 1,381.
+- Cierre previo en tercio inferior: 7 trades, -USD 94.
+- Las observaciones de distintos ejes se solapan; no son muestras independientes. Ninguna se promueve a filtro ni a regla de enrutamiento.
+
+A_migration_breakout tuvo +USD 251 en el subgrupo con cierre previo en tercio superior (321 trades, PF 1,033), pero el modelo completo pierde USD 4.526 y los otros modelos no confirman una ventaja com?n. B_refined_baseline permanece negativo en todas las categorias evaluadas. No hay base para un router C2 entrenado en estas particiones.
+
+Artefactos: hybrid_regime_attribution.py, test_hybrid_regime_attribution.py, HYBRID_REGIME_ATTRIBUTION_2026-11-29.md, reports/hybrid_regime_attribution_132.json y reports/hybrid_regime_attribution_132.csv. Las 12 pruebas especificas incluyen prefijo causal, rechazo de snapshots posteriores al trade, reconciliacion de 2.126 operaciones y comprobacion de 0 fugas temporales.
+
+Conclusi?n: el atlas ayuda a formular hip?tesis para pruebas futuras, pero la muestra de 132 sesiones ya fue usada durante desarrollo y no es holdout. C1 sigue congelado; C2 no se implementa ni se activa hasta validar A/B por separado y pre-registrar reglas sobre datos cronologicos nuevos.
