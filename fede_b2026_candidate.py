@@ -486,6 +486,105 @@ def build_event_review_manifest(
     return joined.sort_values(['trading_date', 'window', 'candidate_timeframe_minutes', 'sweep_available_at']).reset_index(drop=True)
 
 
+def add_post_event_path_metrics(
+    events: pd.DataFrame, one_minute_bars: pd.DataFrame
+) -> pd.DataFrame:
+    """Measure post-IFVG price path, not a simulated trade or strategy return.
+
+    Entry proxy is the IFVG inversion close already present in the structural
+    candidate. Metrics begin at/after IFVG availability and end at the strategy
+    window close. No stop, fill, slippage, commission or trade selection is assumed.
+    """
+    required_events = {'event_id', 'trading_date', 'window', 'ifvg_available_at',
+                       'structural_ifvg_direction', 'inversion_close',
+                       'candidate_target_price'}
+    missing = sorted(required_events - set(events.columns))
+    if missing:
+        raise ValueError(f'events missing path metric fields: {missing}')
+    required_bars = {'trading_date', 'timestamp_local', 'window', 'high', 'low', 'close'}
+    missing = sorted(required_bars - set(one_minute_bars.columns))
+    if missing:
+        raise ValueError(f'one-minute bars missing path metric fields: {missing}')
+    bars = one_minute_bars.copy()
+    parsed = []
+    for value in bars['timestamp_local']:
+        stamp = pd.Timestamp(value)
+        if stamp.tzinfo is None:
+            raise ValueError('one-minute bar timestamps must be timezone-aware')
+        parsed.append(stamp.tz_convert('UTC'))
+    bars['_time_utc'] = parsed
+    out = events.copy()
+    metrics = []
+    for _, event in out.iterrows():
+        event_time = pd.Timestamp(event['ifvg_available_at'])
+        if event_time.tzinfo is None:
+            raise ValueError('IFVG availability timestamp must be timezone-aware')
+        event_time = event_time.tz_convert('UTC')
+        subset = bars.loc[
+            (bars['trading_date'].astype(str) == str(event['trading_date']))
+            & (bars['window'] == event['window'])
+            & (bars['_time_utc'] >= event_time)
+        ].sort_values('_time_utc')
+        if subset.empty:
+            metrics.append({'post_event_bar_count': 0, 'post_event_path_status': 'no_post_event_bars'})
+            continue
+        direction = int(event['structural_ifvg_direction'])
+        entry = float(event['inversion_close'])
+        target = float(event['candidate_target_price'])
+        if direction not in (-1, 1):
+            raise ValueError('structural_ifvg_direction must be -1 or +1')
+        highs = pd.to_numeric(subset['high'], errors='raise')
+        lows = pd.to_numeric(subset['low'], errors='raise')
+        closes = pd.to_numeric(subset['close'], errors='raise')
+        # In signed coordinates, positive movement follows the candidate direction.
+        signed_low = (lows - entry) * direction
+        signed_high = (highs - entry) * direction
+        favorable_side = signed_high if direction == 1 else signed_low
+        adverse_side = signed_low if direction == 1 else signed_high
+        favorable_excursion = max(0.0, float(favorable_side.max()))
+        adverse_excursion = max(0.0, float(-adverse_side.min()))
+        target_mask = (highs >= target) if direction == 1 else (lows <= target)
+        hit = bool(target_mask.any())
+        first_hit = subset.loc[target_mask].iloc[0] if hit else None
+        metrics.append({
+            'post_event_bar_count': int(len(subset)),
+            'post_event_path_status': 'measured_to_window_close',
+            'entry_proxy_inversion_close': entry,
+            'target_proxy_distance_points': abs(target - entry),
+            'max_favorable_excursion_points': favorable_excursion,
+            'max_adverse_excursion_points': adverse_excursion,
+            'target_proxy_touched': hit,
+            'first_target_proxy_touch_at': None if first_hit is None else first_hit['timestamp_local'],
+            'last_post_event_close': float(closes.iloc[-1]),
+            'last_close_signed_points_from_entry_proxy': float((closes.iloc[-1] - entry) * direction),
+            'path_metric_caveat': 'not_a_trade_no_stop_no_fills_no_costs',
+        })
+    metric_frame = pd.DataFrame(metrics, index=out.index)
+    return pd.concat([out, metric_frame], axis=1)
+
+
+def summarize_post_event_paths(events: pd.DataFrame) -> dict[str, Any]:
+    """Summarize price-path diagnostics; never label them win rate or PnL."""
+    measured = events.loc[events['post_event_path_status'] == 'measured_to_window_close']
+    if measured.empty:
+        return {'status': 'no_measurable_post_event_paths', 'candidate_count': int(len(events))}
+    return {
+        'status': 'descriptive_price_path_only_not_backtest',
+        'candidate_count': int(len(events)),
+        'measured_paths': int(len(measured)),
+        'target_proxy_touched_paths': int(measured['target_proxy_touched'].fillna(False).sum()),
+        'target_proxy_touch_fraction_not_win_rate': float(measured['target_proxy_touched'].fillna(False).mean()),
+        'median_max_favorable_excursion_points': float(measured['max_favorable_excursion_points'].median()),
+        'median_max_adverse_excursion_points': float(measured['max_adverse_excursion_points'].median()),
+        'limitations': [
+            'entry is the IFVG inversion close proxy, not an executable fill',
+            'target is a prior-day/prior-week level proxy, not a confirmed Fede target',
+            'no stop, R multiple, fees, slippage, spread, queue position or trade selection',
+            'overlapping candidates may describe the same market move',
+        ],
+    }
+
+
 def summarize_event_manifest(manifest: pd.DataFrame) -> dict[str, Any]:
     """Summarize structural candidates without treating them as trades."""
     if manifest.empty:
@@ -578,6 +677,15 @@ def main() -> None:
     event_manifest.to_parquet(event_parquet, index=False)
     event_manifest.to_csv(event_csv, index=False)
     event_summary = summarize_event_manifest(event_manifest)
+    one_minute = pd.read_parquet(derived / 'MNQ_2026_window_bars.parquet')
+    path_manifest = add_post_event_path_metrics(event_manifest, one_minute)
+    path_csv = reports / 'fede_b2026_post_event_path_diagnostics_132.csv'
+    path_manifest.to_csv(path_csv, index=False)
+    path_summary = summarize_post_event_paths(path_manifest)
+    path_summary['outputs'] = [str(path_csv.relative_to(root))]
+    path_json = reports / 'fede_b2026_post_event_path_diagnostics_132.json'
+    path_json.write_text(json.dumps(path_summary, indent=2), encoding='utf-8')
+    event_summary['post_event_path_diagnostics'] = path_summary
     event_summary['outputs'] = [str(event_parquet.relative_to(root)), str(event_csv.relative_to(root))]
     event_json.write_text(json.dumps(event_summary, indent=2), encoding='utf-8')
     summary['event_review_candidates'] = event_summary

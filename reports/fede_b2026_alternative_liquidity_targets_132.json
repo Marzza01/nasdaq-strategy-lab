@@ -1,0 +1,27 @@
+{
+  "status": "exploratory_target_proxy_research_not_backtest",
+  "candidate_events": 41,
+  "events_with_eligible_targets": 30,
+  "events_without_eligible_targets": 11,
+  "nearest_candidate_target_touched": 8,
+  "touch_fraction_not_win_rate": 0.26666666666666666,
+  "touches_within_5m": 2,
+  "touches_within_10m": 3,
+  "touches_within_15m": 3,
+  "touches_within_30m": 5,
+  "median_target_distance_points": 75.5,
+  "median_eligible_targets_per_event": 3.0,
+  "heuristics": [
+    "confirmed 2-left/2-right pivots",
+    "equal pivot pools within 0.50 MNQ points",
+    "unswept 5m/15m opening range extremes"
+  ],
+  "limitations": [
+    "heuristic levels are not confirmed Fede targets",
+    "pivot confirmation uses only bars closed before IFVG availability",
+    "PDH/PDL/PWH/PWL excluded because full overnight MNQ history is unavailable",
+    "no stop, fills, spread, fees, slippage, R multiple or trade selection",
+    "overlapping candidates may describe the same move"
+  ],
+  "output": "reports\\fede_b2026_alternative_liquidity_targets_132.csv"
+}

@@ -112,3 +112,7 @@ Se creo `fede_b2026_visual_review.py` y el paquete `reports/fede_b2026_visual_re
 - No se anoto Daily Bias ni se generaron senales. Las barras posteriores al evento se muestran solo como inspeccion historica y no son evidencia previa a la entrada.
 
 La revision visual aun no equivale a validacion manual de los graficos ni a un backtest. Las 14 pruebas del paquete visual comprueban timestamps, causalidad HTF, graficos SVG y que no se rellenen etiquetas de bias.
+
+## Investigacion de objetivos candidatos - 2026-11-28
+
+Se anadio una investigacion separada de objetivos proxy. `fede_b2026_alternative_targets.py` usa pivotes 2x2, micro-pivotes 1x1 y extremos de apertura 5m/15m confirmados antes del IFVG. Los proxies PDH/PDL/PWH/PWL se excluyen por falta de barras MNQ 1m de Globex completo. La sensibilidad fue alta: 2x2 toco 8/30 niveles elegibles (26,7 %) y 1x1 toco 18/34 (52,9 %) hasta el cierre de la ventana. No son win rates ni reglas de Fede. Siete graficos SVG comparan ambos niveles. Ver `FEDE_B2026_TARGET_RESEARCH_2026-11-28.md`.

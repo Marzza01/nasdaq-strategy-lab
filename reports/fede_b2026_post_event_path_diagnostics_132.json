@@ -1,0 +1,18 @@
+{
+  "status": "descriptive_price_path_only_not_backtest",
+  "candidate_count": 41,
+  "measured_paths": 41,
+  "target_proxy_touched_paths": 0,
+  "target_proxy_touch_fraction_not_win_rate": 0.0,
+  "median_max_favorable_excursion_points": 63.5,
+  "median_max_adverse_excursion_points": 93.5,
+  "limitations": [
+    "entry is the IFVG inversion close proxy, not an executable fill",
+    "target is a prior-day/prior-week level proxy, not a confirmed Fede target",
+    "no stop, R multiple, fees, slippage, spread, queue position or trade selection",
+    "overlapping candidates may describe the same market move"
+  ],
+  "outputs": [
+    "reports\\fede_b2026_post_event_path_diagnostics_132.csv"
+  ]
+}

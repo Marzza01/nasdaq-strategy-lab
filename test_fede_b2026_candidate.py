@@ -6,7 +6,8 @@ import pandas as pd
 
 from fede_b2026_candidate import (
     B2026Evidence, attach_event_time_htf_context, build_candidate_review_manifest, build_event_review_manifest,
-    evaluate_b2026_candidate, summarize_candidate_manifest, summarize_event_manifest,
+    add_post_event_path_metrics, evaluate_b2026_candidate,
+    summarize_candidate_manifest, summarize_event_manifest, summarize_post_event_paths,
 )
 
 NY = ZoneInfo('America/New_York')
@@ -338,6 +339,75 @@ class B2026ReviewManifestTests(unittest.TestCase):
         matches.loc[0, 'minutes_after_sweep'] = 6.0
         with self.assertRaises(ValueError):
             build_event_review_manifest({1: matches}, self.snapshots())
+
+    def test_post_event_path_metrics_start_after_ifvg_availability(self):
+        events = pd.DataFrame([{
+            'event_id': 'e1', 'trading_date': '2026-11-02',
+            'window': 'ny_am_0930_1100',
+            'ifvg_available_at': '2026-11-02T09:35:00-05:00',
+            'structural_ifvg_direction': 1, 'inversion_close': 100.0,
+            'candidate_target_price': 105.0,
+        }])
+        bars = pd.DataFrame([
+            {'trading_date': '2026-11-02', 'timestamp_local': '2026-11-02T09:34:00-05:00',
+             'window': 'ny_am_0930_1100', 'high': 120.0, 'low': 80.0, 'close': 99.0},
+            {'trading_date': '2026-11-02', 'timestamp_local': '2026-11-02T09:35:00-05:00',
+             'window': 'ny_am_0930_1100', 'high': 103.0, 'low': 98.0, 'close': 102.0},
+            {'trading_date': '2026-11-02', 'timestamp_local': '2026-11-02T09:36:00-05:00',
+             'window': 'ny_am_0930_1100', 'high': 106.0, 'low': 97.0, 'close': 104.0},
+        ])
+        result = add_post_event_path_metrics(events, bars).iloc[0]
+        self.assertEqual(result['post_event_bar_count'], 2)
+        self.assertEqual(result['max_favorable_excursion_points'], 6.0)
+        self.assertEqual(result['max_adverse_excursion_points'], 3.0)
+        self.assertTrue(result['target_proxy_touched'])
+        self.assertEqual(result['path_metric_caveat'], 'not_a_trade_no_stop_no_fills_no_costs')
+
+    def test_post_event_path_metrics_support_short_direction(self):
+        events = pd.DataFrame([{
+            'event_id': 'e2', 'trading_date': '2026-11-02',
+            'window': 'ny_am_0930_1100',
+            'ifvg_available_at': '2026-11-02T09:35:00-05:00',
+            'structural_ifvg_direction': -1, 'inversion_close': 100.0,
+            'candidate_target_price': 95.0,
+        }])
+        bars = pd.DataFrame([
+            {'trading_date': '2026-11-02', 'timestamp_local': '2026-11-02T09:35:00-05:00',
+             'window': 'ny_am_0930_1100', 'high': 102.0, 'low': 97.0, 'close': 98.0},
+            {'trading_date': '2026-11-02', 'timestamp_local': '2026-11-02T09:36:00-05:00',
+             'window': 'ny_am_0930_1100', 'high': 103.0, 'low': 94.0, 'close': 96.0},
+        ])
+        result = add_post_event_path_metrics(events, bars).iloc[0]
+        self.assertEqual(result['max_favorable_excursion_points'], 6.0)
+        self.assertEqual(result['max_adverse_excursion_points'], 3.0)
+        self.assertTrue(result['target_proxy_touched'])
+
+    def test_post_event_path_summary_is_not_win_rate_or_pnl(self):
+        events = pd.DataFrame([{
+            'post_event_path_status': 'measured_to_window_close',
+            'target_proxy_touched': True,
+            'max_favorable_excursion_points': 5.0,
+            'max_adverse_excursion_points': 2.0,
+        }])
+        summary = summarize_post_event_paths(events)
+        self.assertEqual(summary['status'], 'descriptive_price_path_only_not_backtest')
+        self.assertIn('target_proxy_touch_fraction_not_win_rate', summary)
+        self.assertNotIn('win_rate', summary)
+        self.assertNotIn('pnl', summary)
+
+    def test_post_event_path_metrics_reject_naive_timestamps(self):
+        events = pd.DataFrame([{
+            'event_id': 'e3', 'trading_date': '2026-11-02',
+            'window': 'ny_am_0930_1100', 'ifvg_available_at': '2026-11-02 09:35:00',
+            'structural_ifvg_direction': 1, 'inversion_close': 100.0,
+            'candidate_target_price': 105.0,
+        }])
+        bars = pd.DataFrame([{
+            'trading_date': '2026-11-02', 'timestamp_local': '2026-11-02T09:35:00-05:00',
+            'window': 'ny_am_0930_1100', 'high': 101.0, 'low': 99.0, 'close': 100.0,
+        }])
+        with self.assertRaises(ValueError):
+            add_post_event_path_metrics(events, bars)
 
     def test_event_manifest_summary_never_counts_trades(self):
         manifest = build_event_review_manifest({1: self.event_matches()}, self.snapshots())

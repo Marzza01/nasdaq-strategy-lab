@@ -1,0 +1,201 @@
+{
+  "status": "sensitivity_diagnostic_not_strategy_optimization",
+  "cutoff": "2026-09-01",
+  "measurement_horizon": "from IFVG availability to end of the selected strategy window",
+  "configurations": [
+    [
+      1,
+      1,
+      0.5
+    ],
+    [
+      2,
+      2,
+      0.5
+    ],
+    [
+      3,
+      3,
+      0.5
+    ],
+    [
+      2,
+      2,
+      0.25
+    ],
+    [
+      2,
+      2,
+      1.0
+    ]
+  ],
+  "results": [
+    {
+      "pivot_left": 1,
+      "pivot_right": 1,
+      "equal_pool_tolerance_points": 0.5,
+      "period": "all",
+      "events": 41,
+      "eligible": 34,
+      "touches": 18,
+      "touch_fraction_not_win_rate": 0.5294117647058824,
+      "median_distance_points": 35.125
+    },
+    {
+      "pivot_left": 1,
+      "pivot_right": 1,
+      "equal_pool_tolerance_points": 0.5,
+      "period": "development_before_2026-09-01",
+      "events": 22,
+      "eligible": 22,
+      "touches": 12,
+      "touch_fraction_not_win_rate": 0.5454545454545454,
+      "median_distance_points": 34.5
+    },
+    {
+      "pivot_left": 1,
+      "pivot_right": 1,
+      "equal_pool_tolerance_points": 0.5,
+      "period": "later_from_2026-09-01",
+      "events": 12,
+      "eligible": 12,
+      "touches": 6,
+      "touch_fraction_not_win_rate": 0.5,
+      "median_distance_points": 37.625
+    },
+    {
+      "pivot_left": 2,
+      "pivot_right": 2,
+      "equal_pool_tolerance_points": 0.5,
+      "period": "all",
+      "events": 41,
+      "eligible": 30,
+      "touches": 8,
+      "touch_fraction_not_win_rate": 0.26666666666666666,
+      "median_distance_points": 75.5
+    },
+    {
+      "pivot_left": 2,
+      "pivot_right": 2,
+      "equal_pool_tolerance_points": 0.5,
+      "period": "development_before_2026-09-01",
+      "events": 18,
+      "eligible": 18,
+      "touches": 4,
+      "touch_fraction_not_win_rate": 0.2222222222222222,
+      "median_distance_points": 94.125
+    },
+    {
+      "pivot_left": 2,
+      "pivot_right": 2,
+      "equal_pool_tolerance_points": 0.5,
+      "period": "later_from_2026-09-01",
+      "events": 12,
+      "eligible": 12,
+      "touches": 4,
+      "touch_fraction_not_win_rate": 0.3333333333333333,
+      "median_distance_points": 47.25
+    },
+    {
+      "pivot_left": 3,
+      "pivot_right": 3,
+      "equal_pool_tolerance_points": 0.5,
+      "period": "all",
+      "events": 41,
+      "eligible": 30,
+      "touches": 8,
+      "touch_fraction_not_win_rate": 0.26666666666666666,
+      "median_distance_points": 75.5
+    },
+    {
+      "pivot_left": 3,
+      "pivot_right": 3,
+      "equal_pool_tolerance_points": 0.5,
+      "period": "development_before_2026-09-01",
+      "events": 18,
+      "eligible": 18,
+      "touches": 4,
+      "touch_fraction_not_win_rate": 0.2222222222222222,
+      "median_distance_points": 99.0
+    },
+    {
+      "pivot_left": 3,
+      "pivot_right": 3,
+      "equal_pool_tolerance_points": 0.5,
+      "period": "later_from_2026-09-01",
+      "events": 12,
+      "eligible": 12,
+      "touches": 4,
+      "touch_fraction_not_win_rate": 0.3333333333333333,
+      "median_distance_points": 48.0
+    },
+    {
+      "pivot_left": 2,
+      "pivot_right": 2,
+      "equal_pool_tolerance_points": 0.25,
+      "period": "all",
+      "events": 41,
+      "eligible": 30,
+      "touches": 8,
+      "touch_fraction_not_win_rate": 0.26666666666666666,
+      "median_distance_points": 75.5
+    },
+    {
+      "pivot_left": 2,
+      "pivot_right": 2,
+      "equal_pool_tolerance_points": 0.25,
+      "period": "development_before_2026-09-01",
+      "events": 18,
+      "eligible": 18,
+      "touches": 4,
+      "touch_fraction_not_win_rate": 0.2222222222222222,
+      "median_distance_points": 94.125
+    },
+    {
+      "pivot_left": 2,
+      "pivot_right": 2,
+      "equal_pool_tolerance_points": 0.25,
+      "period": "later_from_2026-09-01",
+      "events": 12,
+      "eligible": 12,
+      "touches": 4,
+      "touch_fraction_not_win_rate": 0.3333333333333333,
+      "median_distance_points": 47.25
+    },
+    {
+      "pivot_left": 2,
+      "pivot_right": 2,
+      "equal_pool_tolerance_points": 1.0,
+      "period": "all",
+      "events": 41,
+      "eligible": 30,
+      "touches": 8,
+      "touch_fraction_not_win_rate": 0.26666666666666666,
+      "median_distance_points": 75.5
+    },
+    {
+      "pivot_left": 2,
+      "pivot_right": 2,
+      "equal_pool_tolerance_points": 1.0,
+      "period": "development_before_2026-09-01",
+      "events": 18,
+      "eligible": 18,
+      "touches": 4,
+      "touch_fraction_not_win_rate": 0.2222222222222222,
+      "median_distance_points": 94.125
+    },
+    {
+      "pivot_left": 2,
+      "pivot_right": 2,
+      "equal_pool_tolerance_points": 1.0,
+      "period": "later_from_2026-09-01",
+      "events": 12,
+      "eligible": 12,
+      "touches": 4,
+      "touch_fraction_not_win_rate": 0.3333333333333333,
+      "median_distance_points": 47.25
+    }
+  ],
+  "warning": "Do not select pivot parameters by maximizing target touches on this same exploratory sample. The strong sensitivity itself is evidence that target definition is not yet stable.",
+  "output": "reports\\fede_b2026_target_sensitivity_132.csv"
+}
