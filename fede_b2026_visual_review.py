@@ -143,18 +143,64 @@ def enrich_event_timing(
                 "created_before_sweep_no_source_max_age_defined"
             ),
         })
-    return pd.DataFrame(rows)
+    enriched = pd.DataFrame(rows)
+    sweep_keys = ['trading_date', 'window', 'level_name', 'level_price', 'sweep_available_at', 'sweep_direction']
+    counts = enriched.groupby(sweep_keys, dropna=False)['candidate_timeframe_minutes'].nunique().rename('multi_timeframe_confirmation_count').reset_index()
+    enriched = enriched.merge(counts, on=sweep_keys, how='left', validate='many_to_one')
+    enriched['multi_timeframe_sweep_confirmed'] = enriched['multi_timeframe_confirmation_count'] > 1
+    return enriched
 
 
 def select_visual_review_events(enriched: pd.DataFrame) -> pd.DataFrame:
-    """Review all geometry-priority events plus all IFVGs older than 60m at sweep."""
-    selected = enriched.loc[
-        (enriched["visual_review_priority"] != "standard_review")
-        | enriched["ifvg_created_more_than_60m_before_sweep"]
-    ].copy()
+    """Review geometry-priority, old-IFVG and multi-timeframe sweep candidates."""
+    geometry = enriched['visual_review_priority'] != 'standard_review'
+    old_ifvg = enriched['ifvg_created_more_than_60m_before_sweep']
+    multi_tf = enriched['multi_timeframe_sweep_confirmed']
+    selected = enriched.loc[geometry | old_ifvg | multi_tf].copy()
+    reasons = []
+    for _, row in selected.iterrows():
+        labels = []
+        if row['visual_review_priority'] != 'standard_review':
+            labels.append('geometry_priority')
+        if bool(row['ifvg_created_more_than_60m_before_sweep']):
+            labels.append('ifvg_over_60m_before_sweep')
+        if bool(row['multi_timeframe_sweep_confirmed']):
+            labels.append('multi_timeframe_sweep_confirmation')
+        reasons.append(';'.join(labels))
+    selected['review_reason'] = reasons
     return selected.sort_values(
-        ["trading_date", "window", "candidate_timeframe_minutes", "sweep_available_at"]
+        ['trading_date', 'window', 'candidate_timeframe_minutes', 'sweep_available_at']
     ).reset_index(drop=True)
+
+
+def build_multitimeframe_clusters(enriched: pd.DataFrame) -> pd.DataFrame:
+    """Group same sweep events across candidate IFVG timeframes; no trading gate."""
+    keys = ['trading_date', 'window', 'level_name', 'level_price', 'sweep_available_at', 'sweep_direction']
+    rows = []
+    for key, group in enriched.groupby(keys, dropna=False, sort=True):
+        timeframes = sorted(set(int(x) for x in group['candidate_timeframe_minutes']))
+        targets = group[['candidate_target_name', 'candidate_target_price']].drop_duplicates()
+        target_text = ';'.join(
+            f"{name}:{float(price):.2f}" for name, price in targets.itertuples(index=False)
+            if pd.notna(name) and pd.notna(price)
+        )
+        rows.append({
+            **dict(zip(keys, key, strict=True)),
+            'timeframe_count': len(timeframes),
+            'timeframes': ','.join(map(str, timeframes)),
+            'ifvg_event_count': int(len(group)),
+            'earliest_ifvg_available_at': group['ifvg_available_at'].min(),
+            'latest_ifvg_available_at': group['ifvg_available_at'].max(),
+            'min_ifvg_age_minutes_at_sweep': float(group['minutes_ifvg_created_before_sweep'].min()),
+            'max_ifvg_age_minutes_at_sweep': float(group['minutes_ifvg_created_before_sweep'].max()),
+            'ifvg_created_after_sweep_count': int(group['ifvg_created_after_sweep'].sum()),
+            'ifvg_over_60m_before_sweep_count': int(group['ifvg_created_more_than_60m_before_sweep'].sum()),
+            'geometry_priority_event_count': int((group['visual_review_priority'] != 'standard_review').sum()),
+            'candidate_target_proxies': target_text,
+            'multi_timeframe_confirmation': bool(len(timeframes) > 1),
+            'interpretation': 'descriptive_cross_timeframe_cluster_not_source_required_confirmation',
+        })
+    return pd.DataFrame(rows).sort_values(['trading_date', 'sweep_available_at']).reset_index(drop=True)
 
 
 def _bars_for_candidate(
@@ -517,6 +563,9 @@ def build_htf_context_matrix(
             'window': event['window'],
             'candidate_timeframe_minutes': int(event['candidate_timeframe_minutes']),
             'context_as_of_ifvg_available_at': event['ifvg_available_at'],
+            'multi_timeframe_confirmation_count': event.get('multi_timeframe_confirmation_count', 1),
+            'multi_timeframe_sweep_confirmed': event.get('multi_timeframe_sweep_confirmed', False),
+            'review_reason': event.get('review_reason', ''),
             'prev_day_open': context.get('prev_day_open'),
             'prev_day_high': context.get('prev_day_high'),
             'prev_day_low': context.get('prev_day_low'),
@@ -575,6 +624,8 @@ def build_annotation_template(selected: pd.DataFrame) -> pd.DataFrame:
             "minutes_ifvg_created_before_sweep": event["minutes_ifvg_created_before_sweep"],
             "temporal_review_bucket": event["ifvg_creation_timing_bucket"],
             "visual_review_priority": event["visual_review_priority"],
+            "review_reason": event.get("review_reason", ""),
+            "multi_timeframe_confirmation_count": event.get("multi_timeframe_confirmation_count", 1),
             "candidate_target_name_proxy": event["candidate_target_name"],
             "candidate_target_price_proxy": event["candidate_target_price"],
         }
@@ -615,10 +666,12 @@ a{{color:#1d4ed8}} table{{border-collapse:collapse}} td,th{{padding:6px 10px;bor
 <header><h1>Fede B-2026 - paquete de revision visual</h1>
 <p>Este paquete contiene candidatos estructurales sweep/IFVG para revision manual. No clasifica Daily Bias, valida POI, confirma objetivos ni representa operaciones.</p>
 <p><b>Casos para revisar:</b> {summary["review_events"]} | <b>Pares estructurales:</b> {summary["all_structural_pairs"]} | <b>FVG creados mas de 60m antes del sweep:</b> {summary["over_60m_before_sweep"]}</p>
+<p><b>Sweeps con confirmacion multi-TF:</b> {summary["multi_timeframe_sweep_groups"]} ({summary["multi_timeframe_event_pairs"]} pares en 2-3 TF)</p>
 <p><b>Distribucion temporal:</b> {escape(json.dumps(summary["age_bucket_counts"], sort_keys=True))}</p>
 <p><a href="fede_b2026_event_temporal_audit_41.csv">Descargar diagnostico temporal de los 41 casos</a> |
 <a href="fede_b2026_visual_annotations_template.csv">Descargar plantilla de anotacion manual</a> |
-<a href="fede_b2026_htf_context_matrix_12.csv">Descargar matriz HTF</a> |
+<a href="fede_b2026_htf_context_matrix_25.csv">Descargar matriz HTF</a> |
+<a href="fede_b2026_multitimeframe_sweep_clusters_28.csv">Descargar clusters multi-TF</a> |
 <a href="fede_b2026_visual_review_notes.md">Notas de revision</a></p>
 <p class="muted">Los paneles HTF usan solo velas completas cerradas antes o al momento de confirmacion IFVG. No se impone una edad maxima porque la fuente revisada no la especifica.</p></header>
 {''.join(cards)}
@@ -641,8 +694,12 @@ def build_visual_review_pack() -> dict[str, Any]:
     annotation_path = OUT / "fede_b2026_visual_annotations_template.csv"
     annotations.to_csv(annotation_path, index=False)
     context_matrix = build_htf_context_matrix(selected, htf_frames, daily)
-    context_matrix_path = OUT / "fede_b2026_htf_context_matrix_12.csv"
+    context_matrix_path = OUT / "fede_b2026_htf_context_matrix_25.csv"
     context_matrix.to_csv(context_matrix_path, index=False)
+    (OUT / "fede_b2026_htf_context_matrix_12.csv").unlink(missing_ok=True)
+    clusters = build_multitimeframe_clusters(enriched)
+    cluster_path = OUT / "fede_b2026_multitimeframe_sweep_clusters_28.csv"
+    clusters.to_csv(cluster_path, index=False)
 
     chart_files = []
     for _, event in selected.iterrows():
@@ -659,10 +716,14 @@ def build_visual_review_pack() -> dict[str, Any]:
         "all_structural_pairs": int(len(enriched)),
         "unique_dates": int(enriched["trading_date"].nunique()),
         "review_events": int(len(selected)),
+        "unique_sweep_groups": int(len(clusters)),
+        "multi_timeframe_sweep_groups": int(clusters["multi_timeframe_confirmation"].sum()),
+        "multi_timeframe_event_pairs": int(clusters.loc[clusters["multi_timeframe_confirmation"], "ifvg_event_count"].sum()),
+        "multi_timeframe_group_distribution": {str(k): int(v) for k, v in clusters.loc[clusters["multi_timeframe_confirmation"], "timeframe_count"].value_counts().sort_index().items()},
         "over_60m_before_sweep": int(enriched["ifvg_created_more_than_60m_before_sweep"].sum()),
         "created_after_sweep": int(enriched["ifvg_created_after_sweep"].sum()),
         "age_bucket_counts": age_counts,
-        "review_selection_rule": "all geometry-priority candidates plus all candidates whose IFVG was created more than 60 minutes before the sweep; diagnostic only, not an exclusion rule",
+        "review_selection_rule": "all geometry-priority candidates, all candidates whose IFVG was created more than 60 minutes before the sweep, and every candidate belonging to a sweep confirmed in multiple IFVG timeframes; review priority only, not a source-required entry rule",
         "daily_bias_annotations": 0,
         "automated_trade_signals": 0,
         "htf_future_bars_selected": 0,
@@ -670,6 +731,7 @@ def build_visual_review_pack() -> dict[str, Any]:
         "timing_csv": str(timing_csv.relative_to(ROOT)),
         "annotation_template": str(annotation_path.relative_to(ROOT)),
         "htf_context_matrix": str(context_matrix_path.relative_to(ROOT)),
+        "multitimeframe_clusters": str(cluster_path.relative_to(ROOT)),
         "limitations": [
             "A sweep/IFVG pair is a structural candidate, not a validated Fede setup.",
             "Daily Bias, day quality, POI relevance, visual FVG clarity and model classification remain manual.",
@@ -690,6 +752,7 @@ def build_visual_review_pack() -> dict[str, Any]:
         f"- Pares estructurales sweep/IFVG: {len(enriched)}",
         f"- Fechas de negociacion: {enriched['trading_date'].nunique()}",
         f"- Casos seleccionados para revision: {len(selected)}",
+        f"- Sweeps con confirmacion multi-TF: {int(clusters['multi_timeframe_confirmation'].sum())} ({int(clusters.loc[clusters['multi_timeframe_confirmation'], 'ifvg_event_count'].sum())} pares)",
         f"- IFVG creados mas de 60 minutos antes del sweep: {int(enriched['ifvg_created_more_than_60m_before_sweep'].sum())}",
         f"- IFVG creados despues del sweep: {int(enriched['ifvg_created_after_sweep'].sum())}",
         "",
@@ -706,7 +769,7 @@ def build_visual_review_pack() -> dict[str, Any]:
         "",
         "## Seleccion de casos",
         "",
-        "Se incluyen todos los candidatos con prioridad geometrica de FVG en el camino y todos los IFVG creados mas de 60 minutos antes del sweep. Esto amplia la inspeccion visual sin cambiar las reglas del motor.",
+        "Se incluyen todos los candidatos con prioridad geometrica de FVG en el camino, todos los IFVG creados mas de 60 minutos antes del sweep y todos los pares de los sweeps confirmados en mas de un timeframe. La confluencia multi-TF es un criterio de revision, no una regla de entrada de Fede.",
         "",
         "## Revision manual requerida",
         "",
@@ -724,15 +787,16 @@ def build_visual_review_pack() -> dict[str, Any]:
         "- charts/: graficos SVG de cada candidato seleccionado.",
         "- fede_b2026_event_temporal_audit_41.csv: timestamps de creacion, sweep e inversion de los 41 pares.",
         "- fede_b2026_visual_annotations_template.csv: plantilla vacia para etiquetas manuales.",
-        "- fede_b2026_htf_context_matrix_12.csv: OHLC de las ultimas tres velas 4H/1H/15m completas disponibles al IFVG; descriptores, no clasificacion de bias.",
+        "- fede_b2026_htf_context_matrix_25.csv: OHLC de las ultimas tres velas 4H/1H/15m completas disponibles al IFVG; descriptores, no clasificacion de bias.",
+        "- fede_b2026_multitimeframe_sweep_clusters_28.csv: 28 sweeps unicos agrupados por las temporalidades IFVG que los corroboran; descriptivo, no requisito de estrategia.",
         "- No se producen estadisticas de operaciones ni afirmaciones de rendimiento.",
     ])
     table_at = notes.index("## Revision manual requerida")
     case_table = [
         "## Casos seleccionados para revision",
         "",
-        "| Fecha | TF | Sweep ET | IFVG ET | Antiguedad al sweep (min) | Motivo |",
-        "|---|---:|---|---|---:|---|",
+        "| Fecha | TF | Sweep ET | IFVG ET | Antiguedad al sweep (min) | Confirmaciones TF | Motivo |",
+        "|---|---:|---|---|---:|---:|---|",
     ]
     for _, event in selected.iterrows():
         case_table.append(
@@ -740,7 +804,8 @@ def build_visual_review_pack() -> dict[str, Any]:
             f"{_local(event['sweep_available_at']).strftime('%H:%M')} | "
             f"{_local(event['ifvg_available_at']).strftime('%H:%M')} | "
             f"{float(event['minutes_ifvg_created_before_sweep']):.0f} | "
-            f"{event['visual_review_priority']} |"
+            f"{int(event['multi_timeframe_confirmation_count'])} | "
+            f"{event['review_reason']} |"
         )
     case_table.append("")
     notes[table_at:table_at] = case_table

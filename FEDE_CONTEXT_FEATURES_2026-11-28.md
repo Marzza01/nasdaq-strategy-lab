@@ -48,8 +48,9 @@ Validar visualmente en ejemplos oficiales el swing que se compara en SMT y el ni
 
 
 ## Revision visual B-2026
-- `fede_b2026_visual_review.py` crea 12 graficos SVG de casos seleccionados y paneles 4H/1H/15m causales al IFVG.
+- `fede_b2026_visual_review.py` crea 25 graficos SVG de casos seleccionados y paneles 4H/1H/15m causales al IFVG.
 - `reports/fede_b2026_visual_review/fede_b2026_event_temporal_audit_41.csv` documenta la edad del IFVG al sweep para los 41 pares: 16 posteriores, 14 con 0-15m, 3 con 15-60m y 8 con mas de 60m.
 - `reports/fede_b2026_visual_review/fede_b2026_visual_annotations_template.csv` conserva vacias las etiquetas Daily Bias, dia apto, POI, target, FVG claro y modelo. No se infiere una clasificacion automatica.
-- `reports/fede_b2026_visual_review/fede_b2026_htf_context_matrix_12.csv` exporta OHLC de las ultimas tres velas completas de 4H/1H/15m y PDH/PDL/PDCC/PWH/PWL/prev-week close por caso. Direccion y close-position son descriptores, no bias.
+- `reports/fede_b2026_visual_review/fede_b2026_multitimeframe_sweep_clusters_28.csv` agrupa 28 sweeps unicos; 9 muestran IFVG en mas de una temporalidad (22 pares), solo como descriptor y sin crear un filtro obligatorio.
+- `reports/fede_b2026_visual_review/fede_b2026_htf_context_matrix_25.csv` exporta OHLC de las ultimas tres velas completas de 4H/1H/15m y PDH/PDL/PDCC/PWH/PWL/prev-week close por caso. Direccion y close-position son descriptores, no bias.
 - `reports/fede_b2026_visual_review/index.html` es la galeria local. Los casos con IFVG antiguo se revisan, no se descartan, porque la fuente no establece una edad maxima universal.

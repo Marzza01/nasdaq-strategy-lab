@@ -42,7 +42,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 ## Componentes de entrada y sesiones B-2026
 `fede_b2026_candidate.py` anade un gate independiente para manipulacion, continuacion y retroceso, con evidencia tri-state, prioridad secuencial y revision manual del tercer modelo. Produce 264 ventanas de contexto y 41 eventos sweep/IFVG para inspeccion, adjuntando HTF completo al momento del IFVG sin fuga futura. No genera trades. Ver `FEDE_B2026_CANDIDATE_ENGINE_2026-11-28.md`.
 `fede_2026_ifvg.py` implementa FVG de tres velas e inversion por cierre estricto del cuerpo. El detector de sweep actual solo cubre candidatos PDH/PDL/PWH/PWL; el target es un proxy, no el mapa completo de liquidez. La claridad visual del FVG y el ancla CISD siguen manuales. B-2026 aun no tiene backtest. Ver `FEDE_2026_COMPONENTS_AND_IFVG_AUDIT_2026-11-28.md`.
-`fede_b2026_visual_review.py` resuelve timestamps de creacion/inversion para 41 pares y prepara 12 graficos SVG, una galeria HTML y una matriz con las ultimas tres velas completas 4H/1H/15m por caso. Edad IFVG al sweep: 16 creados despues, 14 entre 0-15m antes, 3 entre 15-60m y 8 mas de 60m antes. No se aplica edad maxima ni se descartan eventos; la fuente no la define. La matriz aporta OHLC descriptivo, no clasifica Daily Bias. Ver `reports/fede_b2026_visual_review/index.html`.
+`fede_b2026_visual_review.py` resuelve timestamps de creacion/inversion para 41 pares y prepara 25 graficos SVG, una galeria HTML, una matriz con las ultimas tres velas completas 4H/1H/15m y 28 clusters de sweep. Edad IFVG al sweep: 16 creados despues, 14 entre 0-15m antes, 3 entre 15-60m y 8 mas de 60m antes. Hay 9 sweeps con confirmacion en varias temporalidades (22 pares IFVG); esta confluencia solo prioriza revision, no es un requisito de Fede. No se aplica edad maxima ni se descartan eventos; la fuente no la define. La matriz aporta OHLC descriptivo, no clasifica Daily Bias. Ver `reports/fede_b2026_visual_review/index.html`.
 
 ## Auditoria causal Fede: sweep -> IFVG -> target candidato
 `fede_liquidity_events.py` y `fede_sweep_ifvg_confluence_audit.py` registran penetracion/reclaim de PDH/PDL/PWH/PWL, emparejan IFVG direccional solo si cierra estrictamente despues del sweep, evitan reutilizar un IFVG dentro de cada timeframe y separan solapamientos del mismo cierre como ambiguos. Se anadieron targets candidatos del nivel opuesto mas cercano y sensibilidad geometrica de FVG en el camino (total/no tocado/no totalmente llenado). Hubo matches estrictamente posteriores en 24 sesiones unicas al combinar timeframes; los matches 5m/15m son subconjuntos de las sesiones 1m. Resultados, candidatos y limitaciones: `FEDE_SWEEP_IFVG_TARGET_AUDIT_2026-11-28.md`. No son trades ni P&L.
@@ -63,13 +63,13 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 - Auditoria y comandos: `FULL_SESSION_DATA_AUDIT_2026-11-28.md`, `fede_full_session_data.py`.
 
 ## Siguiente trabajo
-1. Revisar manualmente los 12 graficos seleccionados: 7 por prioridad geometrica y 8 por antiguedad IFVG >60m (3 se superponen). Confirmar sweep, POI, IFVG, target y FVG claro con ejemplos oficiales.
+1. Revisar manualmente los 25 graficos seleccionados: prioridad geometrica, IFVG >60m y todos los eventos de los 9 sweeps con confirmacion multi-TF. Confirmar sweep, POI, IFVG, target y FVG claro con ejemplos oficiales.
 2. Anotar Daily Bias, calidad del dia, claridad HTF y mapa de liquidez; no inferirlos desde PDCC ni usar PDH/PDL/PWH/PWL como mapa completo.
 3. Resolver con la fuente la mecanica de la tercera variable 2026 y las ambiguedades CISD/SMT; mantener los modelos no definidos en revision manual.
 4. Construir el backtest B-2026 solo despues de cerrar las etiquetas; costes quote-aware y holdout intacto siguen siendo puertas obligatorias.
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 252/252 pruebas tecnicas aprobadas tras incorporar el motor B-2026 y el paquete de revision visual; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 254/254 pruebas tecnicas aprobadas tras incorporar el motor B-2026 y el paquete de revision visual; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.

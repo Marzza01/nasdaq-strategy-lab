@@ -90,7 +90,7 @@ py -3 -m unittest test_fede_b2026_candidate.py -v
 
 ## Proximas puertas antes de un backtest
 
-1. Abrir los 7 candidatos prioritarios y contrastar sweep, POI, IFVG, objetivo y claridad de FVG con ejemplos visuales de las fuentes de Fede. El manifiesto aporta horas y contexto; aun no se ha hecho esa validacion visual.
+1. Abrir los 25 casos del paquete visual y contrastar sweep, POI, IFVG, objetivo y claridad de FVG con ejemplos visuales de las fuentes de Fede. El manifiesto aporta horas y contexto; aun no se ha hecho esa validacion visual.
 2. Anotar Daily Bias manualmente desde estructura semanal/diaria/4H/1H, no desde PDCC aislado; marcar dias de no-operacion y claridad HTF.
 3. Confirmar el objetivo de liquidez real y el POI; los niveles diarios/semanales son proxies incompletos.
 4. Resolver con la fuente el tercer modelo 2026 y cualquier ambiguedad de la secuencia antes de automatizarlo.
@@ -106,7 +106,7 @@ Se creo `fede_b2026_visual_review.py` y el paquete `reports/fede_b2026_visual_re
 - Se resolvio el timestamp real de creacion y el cierre de inversion para los 41 pares sweep/IFVG; se comprobo que la disponibilidad IFVG coincide con el cierre de la barra invertida.
 - Distribucion de edad del FVG al cierre del sweep: 16 creados despues del sweep; 14 creados entre 0 y 15 minutos antes; 3 entre 15 y 60 minutos antes; 8 mas de 60 minutos antes.
 - Los ocho casos antiguos incluyen tres del 2026-09-25 (1m, 5m y 15m, entre 465 y 479 minutos), tres del 2026-08-07 (1m, 5m y 15m, entre 73 y 117 minutos), uno del 2026-06-18 (15m, 61 minutos) y uno del 2026-08-14 (15m, 65 minutos).
-- Se prepararon 12 graficos SVG: los 7 candidatos con prioridad geometrica y los 8 casos con IFVG de mas de 60 minutos (3 se superponen). Cada grafico incluye timeframe candidato, detalle 1m, niveles previos, target proxy y paneles 4H/1H/15m con velas completas disponibles al IFVG. La matriz `fede_b2026_htf_context_matrix_12.csv` agrega las ultimas tres velas completas de cada temporalidad y OHLC del dia/semana previos; direccion y posicion de cierre son descriptores, no Daily Bias.
+- Se prepararon 25 graficos SVG: los candidatos con prioridad geometrica, los 8 casos con IFVG de mas de 60 minutos y todos los pares pertenecientes a 9 sweeps con confirmacion multi-TF (22 pares; 4 grupos en tres TF y 5 grupos en dos TF). Cada grafico incluye timeframe candidato, detalle 1m, niveles previos, target proxy y paneles 4H/1H/15m con velas completas disponibles al IFVG. La matriz `fede_b2026_htf_context_matrix_25.csv` agrega las ultimas tres velas completas de cada temporalidad y OHLC del dia/semana previos; direccion y posicion de cierre son descriptores, no Daily Bias.
 - El HTML `reports/fede_b2026_visual_review/index.html` organiza la galeria; `fede_b2026_event_temporal_audit_41.csv` conserva los 41 casos y `fede_b2026_visual_annotations_template.csv` mantiene vacias las etiquetas manuales.
 - No se impuso un maximo de edad: la fuente revisada no define un limite universal. Los IFVG antiguos quedan marcados para revision, no descartados.
 - No se anoto Daily Bias ni se generaron senales. Las barras posteriores al evento se muestran solo como inspeccion historica y no son evidencia previa a la entrada.

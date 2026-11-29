@@ -7,6 +7,7 @@ from fede_b2026_visual_review import (
     ANNOTATION_FIELDS,
     build_annotation_template,
     build_htf_context_matrix,
+    build_multitimeframe_clusters,
     build_event_svg,
     enrich_event_timing,
     load_source_frames,
@@ -40,13 +41,28 @@ class FedeB2026VisualReviewTests(unittest.TestCase):
         self.assertEqual(sum(counts.values()), 41)
 
     def test_visual_review_selection_includes_geometry_and_all_old_ifvgs(self):
-        self.assertEqual(len(self.selected), 12)
+        self.assertEqual(len(self.selected), 25)
         expected = self.enriched.loc[
             (self.enriched["visual_review_priority"] != "standard_review")
-            | self.enriched["ifvg_created_more_than_60m_before_sweep"],
+            | self.enriched["ifvg_created_more_than_60m_before_sweep"]
+            | self.enriched["multi_timeframe_sweep_confirmed"],
             "event_id",
         ]
         self.assertEqual(set(self.selected["event_id"]), set(expected))
+
+    def test_multitimeframe_sweep_clusters_reconcile(self):
+        clusters = build_multitimeframe_clusters(self.enriched)
+        multi = clusters.loc[clusters['multi_timeframe_confirmation']]
+        self.assertEqual(len(clusters), 28)
+        self.assertEqual(len(multi), 9)
+        self.assertEqual(int(multi['ifvg_event_count'].sum()), 22)
+        self.assertEqual(multi['timeframe_count'].value_counts().to_dict(), {2: 5, 3: 4})
+
+    def test_all_events_in_multitimeframe_groups_are_selected(self):
+        multi_ids = set(self.enriched.loc[self.enriched['multi_timeframe_sweep_confirmed'], 'event_id'])
+        selected_ids = set(self.selected['event_id'])
+        self.assertTrue(multi_ids.issubset(selected_ids))
+        self.assertEqual(len(multi_ids), 22)
 
     def test_no_maximum_ifvg_age_is_used_as_an_exclusion_rule(self):
         old = self.enriched.loc[self.enriched["ifvg_created_more_than_60m_before_sweep"]]
@@ -64,7 +80,7 @@ class FedeB2026VisualReviewTests(unittest.TestCase):
 
     def test_annotation_template_keeps_all_strategy_labels_blank(self):
         template = build_annotation_template(self.selected)
-        self.assertEqual(len(template), 12)
+        self.assertEqual(len(template), 25)
         for field in ANNOTATION_FIELDS:
             self.assertTrue((template[field] == "").all(), field)
         self.assertTrue((template["reviewer"] == "").all())
@@ -87,7 +103,7 @@ class FedeB2026VisualReviewTests(unittest.TestCase):
 
     def test_htf_context_matrix_contains_three_completed_bars_per_timeframe(self):
         matrix = build_htf_context_matrix(self.selected, self.htf_frames, self.daily)
-        self.assertEqual(len(matrix), 12)
+        self.assertEqual(len(matrix), 25)
         for timeframe in ('4h', '1h', '15m'):
             self.assertTrue((matrix[f'{timeframe}_completed_bars_available'] >= 1).all())
             for index in range(1, 4):
@@ -108,7 +124,8 @@ class FedeB2026VisualReviewTests(unittest.TestCase):
         self.assertEqual(summary["automated_trade_signals"], 0)
         self.assertEqual(summary["daily_bias_annotations"], 0)
         self.assertEqual(summary["htf_future_bars_selected"], 0)
-        self.assertTrue((OUT / "fede_b2026_htf_context_matrix_12.csv").is_file())
+        self.assertTrue((OUT / "fede_b2026_htf_context_matrix_25.csv").is_file())
+        self.assertTrue((OUT / "fede_b2026_multitimeframe_sweep_clusters_28.csv").is_file())
 
 
 if __name__ == "__main__":
