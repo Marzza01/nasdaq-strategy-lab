@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 398/398 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 404/404 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -201,3 +201,12 @@ Se agrego liquidity_objective_touched() para detectar el toque de un target manu
 Se asociaron 2.126 operaciones de los cinco ledgers congelados a cuatro descriptores ex ante: direccion de la vela diaria anterior, posicion de su cierre en tercios, rango de ayer contra las 20 sesiones completadas anteriores a ayer y direccion OHLC de las ultimas velas completas 4H/1H/15m al abrir la ventana. Los snapshots se validan contra el timestamp de se?al: 0 violaciones temporales. Los cinco modelos reconcilian exactamente cantidad y neto contra los ledgers congelados.
 
 C rechazo muestra +USD 132 en cuatro trades cuyo cierre previo quedo en el tercio medio y +USD 48 en seis trades con las tres velas HTF en la misma direccion; ambos grupos son pequenos y se solapan. No son evidencia para activar filtros. A migracion tiene +USD 251 en 321 trades del tercio superior, pero sigue perdiendo USD 4.526 globalmente. B permanece negativo en todas las categorias revisadas. No se ha creado C2 ni cambiado ninguna se?al. La muestra ya fue utilizada para desarrollo y no es holdout. Informe: HYBRID_REGIME_ATTRIBUTION_2026-11-29.md.
+## Fabio: auditoria de dependencia y outlier intradia - 2026-11-29
+
+fabio_event_dependence_audit.py compara los estudios de un dia con ventanas futuras no solapadas por grupo, medianas, medias recortadas al 10%, sensibilidad leave-one-30m-block-out y exclusion de ventanas que contienen un minuto extremo (robust z >= 8). No calcula p-values ni intervalos de confianza a partir de una sola sesion.
+
+El 2026-11-09 a las 14:38 ET hubo un impulso de alta volatilidad sincronizado: NQ +87,75 puntos de cierre a cierre y ES +16,75. Sus volumenes fueron 24,90x y 59,93x la mediana de sesion. Los dos minutos coinciden exactamente con los ticks originales (5.895 NQ y 20.102 ES prints). Se conservan en el estudio; la exclusion se usa solo como sensibilidad.
+
+En 23/80 celdas resumen al menos un horizonte cruza el minuto extremo. Para ES/NQ 5m both_rejected, horizonte 15m, la media cae de +34,25 a +16,15 puntos al excluir el evento afectado (n=6 a n=5). NQ 3m rejected_aggression a 15m cambia de mediana -1,75 (29 eventos) a +11,50 en el subconjunto no solapado (15 eventos). La dependencia temporal y un solo impulso hacen que los resultados no soporten una regla de trading.
+
+No se han modificado A/B/C, parametros, entradas, salidas ni P&L. Fabio sigue sin disponer de varias semanas de prints fechados ni BBO/MBP. Informe: FABIO_EVENT_DEPENDENCE_AUDIT_2026-11-29.md.\n\nSuite completa actual: 404/404 pruebas aprobadas. El conteo verifica software, no rentabilidad ni edge.

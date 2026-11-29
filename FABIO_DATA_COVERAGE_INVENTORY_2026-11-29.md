@@ -34,3 +34,17 @@ This inventory changes no strategy parameters and produces no entries, exits, P&
 ## Cross-market check added on 2026-11-29
 
 The one-day ES/NQ confluence study aligned 130 complete 3m candles and 78 complete 5m candles. Delta direction matched in 87/130 and 48/78; both markets rejected aggression in 10 and 6 events. Forward NQ responses at 1/3/5/10/15 minutes were mixed. This is not an independent multi-day sample and does not validate a filter. See FABIO_CROSS_MARKET_STUDY_2026-11-29.md.
+## Auditoria de dependencia y movimiento extremo - 2026-11-29
+
+Se agrego fabio_event_dependence_audit.py para comparar resultados completos con subconjuntos cronologicos de ventanas futuras no solapadas, medianas, medias recortadas al 10%, concentracion por bloques de 30 minutos y sensibilidad leave-one-block-out. Tambien identifica velas minuto extremas con robust z >= 8 y verifica su OHLCV contra los prints originales.
+
+El 2026-11-09 a las 14:38 ET se detecta un impulso comun:
+- NQ: cierre +87,75 puntos, rango 124,75 puntos, volumen 24,90 veces la mediana diaria, 5.895 prints.
+- ES: cierre +16,75 puntos, rango 23,75 puntos, volumen 59,93 veces la mediana diaria, 20.102 prints.
+- OHLCV de ambos minutos coincide exactamente con sus ticks. El evento se conserva; no se etiqueta como error ni se elimina del resultado original.
+
+En 23 de las 80 combinaciones de familia/temporalidad/horizonte/grupo, al menos un outcome futuro cruza el minuto extremo. Ejemplo: ES/NQ 5m both_rejected, horizonte 15m, baja de 6 a 5 eventos al excluir las ventanas que cruzan el impulso; la media NQ baja de +34,25 a +16,15 puntos. El grupo sigue siendo demasiado pequeno para conclusiones.
+
+La reduccion por no-solapamiento cambia algunas medianas y reduce notablemente el n efectivo descriptivo. En NQ 3m rejected_aggression a 15m, la mediana pasa de -1,75 puntos en 29 eventos a +11,50 en 15 eventos no solapados; la sensibilidad de signo demuestra que no hay una regla estable.
+
+Artefactos: FABIO_EVENT_DEPENDENCE_AUDIT_2026-11-29.md, reports/fabio_event_dependence_audit_2026-11-09.csv y .json. Sigue siendo una auditoria de un dia, no un backtest ni evidencia de edge. No se cambiaron senales ni parametros.

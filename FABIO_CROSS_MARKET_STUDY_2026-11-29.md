@@ -48,3 +48,10 @@ Small event counts; included to show the sample size rather than promote a filte
 - The study tests descriptive ES/NQ confluence, not Fabio's proprietary NASDAQ Effort indicator.
 
 The next valid step is to obtain more multi-day dated-contract trade data and quote data before assessing whether cross-market agreement adds predictive information.
+## Sensibilidad de dependencia y movimiento extremo - 2026-11-29
+
+El nuevo informe FABIO_EVENT_DEPENDENCE_AUDIT_2026-11-29.md agrega subconjuntos de ventanas no solapadas, medianas, medias recortadas, leave-one-30m-block-out y exclusion de eventos cuyo horizonte cruza un minuto extremo.
+
+El impulso comun de 14:38 ET en NQ/ES esta confirmado por ticks y coincide exactamente con el OHLCV de ambos minutos. Para ES/NQ 5m con rechazo de agresion en ambos mercados, el horizonte 15m tiene 6 eventos, media NQ +34,25 puntos y mediana +30,125; al excluir el unico evento cuyo horizonte cruza el minuto extremo quedan 5 eventos y la media baja a +16,15. No es una se?al ni un filtro; n=5 no soporta inferencia.
+
+La auditoria tambien confirma que las observaciones solapadas pueden cambiar la lectura de algunos subgrupos. No se promueve confluencia ES/NQ, rechazo de agresion ni alineacion de delta como regla. Se requiere replicacion en multiples semanas de ticks fechados y datos BBO/MBP para evaluar respuesta de cotizaciones.
