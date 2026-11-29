@@ -49,3 +49,5 @@ py -3 -m unittest discover -q
 
 ## Límites
 OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximados y el proveedor no identifica en la página pública los contratos fechados ni el ajuste de rollover del sample. Los resultados no son expectativas de ingresos ni garantías futuras. No comprar datos ni conectar ejecución real sin autorización expresa.
+
+- Revisi?n humana de Fede B-2026: `FEDE_B2026_MANUAL_REVIEW_WORKFLOW_2026-11-28.md` y `reports/fede_b2026_manual_adjudication_template_7.csv`; siete casos, etiquetas sin rellenar hasta validaci?n visual.

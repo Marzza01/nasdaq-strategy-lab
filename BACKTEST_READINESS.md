@@ -82,3 +82,8 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 ## Alcance temporal de objetivos B-2026 ? 2026-11-28
 
 Se gener? un diagn?stico de 638 niveles candidatos en 41 eventos a horizontes de 5/15/30 minutos y cierre de ventana. Los PDH/PDL/PWH/PWL direccionales no se tocaron en esta muestra; al menos un pivote intrasesi?n bajo se toc? en 10/21 eventos y uno alto en 6/20. Son toques de niveles geom?tricos, no operaciones ni rentabilidad. Los pivotes intrasesi?n a?n deben verificarse como liquidez externa/relevante en los siete gr?ficos. Ver `FEDE_B2026_TARGET_HORIZON_DIAGNOSTICS_2026-11-28.md`.
+
+
+## Adjudicaci?n visual pendiente
+
+Se cre? una plantilla de revisi?n manual para los siete SVG prioritarios: `reports/fede_b2026_manual_adjudication_template_7.csv`. Los campos de Daily Bias, d?a apto, HTF, POI, modelo de oportunidad, IFVG, objetivo, entrada y gesti?n quedan vac?os deliberadamente hasta validar los gr?ficos y los ejemplos de las fuentes oficiales. Ver `FEDE_B2026_MANUAL_REVIEW_WORKFLOW_2026-11-28.md`.
