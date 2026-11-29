@@ -1,0 +1,78 @@
+{
+  "status": "pass",
+  "date": "2026-11-09",
+  "method": "rebuild OHLCV and trade_count from ordered raw trade prints grouped by UTC minute; compare exact minute keys and all six fields",
+  "markets": {
+    "NQ": {
+      "status": "pass",
+      "tick_rows": 710815,
+      "reconstructed_minutes": 1380,
+      "supplied_minutes": 1380,
+      "missing_bars": 0,
+      "extra_bars": 0,
+      "field_mismatches": {
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "volume": 0,
+        "trade_count": 0
+      },
+      "max_absolute_difference": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "volume": 0.0,
+        "trade_count": 0.0
+      },
+      "compared_fields": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "trade_count"
+      ],
+      "tolerance": 0.0
+    },
+    "ES": {
+      "status": "pass",
+      "tick_rows": 1481669,
+      "reconstructed_minutes": 1380,
+      "supplied_minutes": 1380,
+      "missing_bars": 0,
+      "extra_bars": 0,
+      "field_mismatches": {
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "volume": 0,
+        "trade_count": 0
+      },
+      "max_absolute_difference": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "volume": 0.0,
+        "trade_count": 0.0
+      },
+      "compared_fields": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "trade_count"
+      ],
+      "tolerance": 0.0
+    }
+  },
+  "limitations": [
+    "This validates internal consistency between the supplied tick and bar files, not exchange completeness or independent vendor accuracy.",
+    "It does not provide BBO, resting depth, queue position, or MBO.",
+    "It is a one-day data-integrity check, not strategy performance validation."
+  ]
+}

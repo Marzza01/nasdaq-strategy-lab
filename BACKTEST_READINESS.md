@@ -87,3 +87,8 @@ Se gener? un diagn?stico de 638 niveles candidatos en 41 eventos a horizontes de
 ## Adjudicaci?n visual pendiente
 
 Se cre? una plantilla de revisi?n manual para los siete SVG prioritarios: `reports/fede_b2026_manual_adjudication_template_7.csv`. Los campos de Daily Bias, d?a apto, HTF, POI, modelo de oportunidad, IFVG, objetivo, entrada y gesti?n quedan vac?os deliberadamente hasta validar los gr?ficos y los ejemplos de las fuentes oficiales. Ver `FEDE_B2026_MANUAL_REVIEW_WORKFLOW_2026-11-28.md`.
+
+
+## Auditor?a de integridad ticks/velas para Fabio
+
+Se reconstruyeron 1.380 velas 1m desde 710.815 trades NQ y 1.481.669 trades ES. OHLC, volumen y trade_count coinciden exactamente con las barras distribuidas para ambos mercados; sin minutos ausentes/adicionales. Ver `tick_bar_reconciliation.py` y `reports/tick_bar_reconciliation_2026-11-09.json`. Es consistencia interna de la muestra de un d?a, no validaci?n del proveedor ni backtest.

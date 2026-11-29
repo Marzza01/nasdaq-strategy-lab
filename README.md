@@ -51,3 +51,4 @@ py -3 -m unittest discover -q
 OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximados y el proveedor no identifica en la página pública los contratos fechados ni el ajuste de rollover del sample. Los resultados no son expectativas de ingresos ni garantías futuras. No comprar datos ni conectar ejecución real sin autorización expresa.
 
 - Revisi?n humana de Fede B-2026: `FEDE_B2026_MANUAL_REVIEW_WORKFLOW_2026-11-28.md` y `reports/fede_b2026_manual_adjudication_template_7.csv`; siete casos, etiquetas sin rellenar hasta validaci?n visual.
+- Integridad de datos de Fabio: `tick_bar_reconciliation.py` reconstruye velas 1m desde 710.815 ticks NQ y 1.481.669 ticks ES; 1.380 minutos por mercado, seis campos OHLCV/trade_count con coincidencia exacta. Reporte `reports/tick_bar_reconciliation_2026-11-09.json`; no valida completitud del proveedor ni rentabilidad.

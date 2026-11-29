@@ -117,3 +117,10 @@ No se ha comprado más información ni se ha configurado una API de pago. El est
 - https://historicalfuturesdata.com/en/guides/tick-data-vs-ohlcv-bars
 - https://databento.com/docs/schemas/trades
 - https://databento.com/docs/conventions/common-fields-enums-types
+
+
+## Reconciliaci?n independiente de ticks a velas ? 2026-11-28
+
+Se reconstruyeron las velas UTC de un minuto directamente desde los trades individuales y se compararon con los archivos 1m incluidos en el paquete fuente. NQ: 710.815 trades, 1.380 minutos; ES: 1.481.669 trades, 1.380 minutos. En ambos contratos coinciden exactamente open, high, low, close, volume y trade_count; cero minutos faltantes/adicionales y cero diferencias en los seis campos. La auditor?a queda reproducible en `tick_bar_reconciliation.py`, con reporte `reports/tick_bar_reconciliation_2026-11-09.json` y cinco pruebas sint?ticas. Esto valida consistencia interna del paquete, no completitud independiente del mercado ni exactitud del proveedor.
+
+Se a?adieron adem?s pruebas de causalidad de las features 3m de Fabio: a?adir ticks futuros no puede reescribir velas cerradas anteriores; y volumen, bid/ask ejecutado y delta deben conservarse al agregar.
