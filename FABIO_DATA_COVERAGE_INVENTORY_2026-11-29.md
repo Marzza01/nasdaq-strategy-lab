@@ -29,3 +29,8 @@ The existing NQZ6/ESZ6 tick sample remains one day only. Its bid/ask executed vo
 Do not purchase or subscribe to additional data without explicit user approval. The existing tick sample license permits private/internal evaluation and research only; it does not include redistribution, resale, commercial use, or shared access.
 
 This inventory changes no strategy parameters and produces no entries, exits, P&L, or live execution.
+
+
+## Cross-market check added on 2026-11-29
+
+The one-day ES/NQ confluence study aligned 130 complete 3m candles and 78 complete 5m candles. Delta direction matched in 87/130 and 48/78; both markets rejected aggression in 10 and 6 events. Forward NQ responses at 1/3/5/10/15 minutes were mixed. This is not an independent multi-day sample and does not validate a filter. See FABIO_CROSS_MARKET_STUDY_2026-11-29.md.

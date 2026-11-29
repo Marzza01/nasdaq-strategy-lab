@@ -1,0 +1,86 @@
+{
+  "status": "one_day_descriptive_cross_market_study_not_backtest",
+  "date": "2026-11-09",
+  "contracts": [
+    "NQZ6",
+    "ESZ6"
+  ],
+  "source_validation": {
+    "NQ": {
+      "rows": 710815,
+      "contracts": 766017,
+      "bid_executed_volume": 381309,
+      "ask_executed_volume": 384708,
+      "unclassified_volume": 0,
+      "trade_count": 710815,
+      "symbols": [
+        "NQZ6"
+      ],
+      "first_utc": "2026-11-09T00:00:00.035000+00:00",
+      "last_utc": "2026-11-09T23:59:58.470000+00:00"
+    },
+    "ES": {
+      "rows": 1481669,
+      "contracts": 1861062,
+      "bid_executed_volume": 935562,
+      "ask_executed_volume": 925500,
+      "unclassified_volume": 0,
+      "trade_count": 1481669,
+      "symbols": [
+        "ESZ6"
+      ],
+      "first_utc": "2026-11-09T00:00:00.008000+00:00",
+      "last_utc": "2026-11-09T23:59:57.434000+00:00"
+    }
+  },
+  "complete_common_event_counts": {
+    "3": {
+      "common_complete_events": 130,
+      "delta_alignment": {
+        "same_direction": 87,
+        "opposed": 43
+      },
+      "rejection_confluence": {
+        "neither_rejected": 74,
+        "es_only_rejected": 25,
+        "nq_only_rejected": 21,
+        "both_rejected": 10
+      }
+    },
+    "5": {
+      "common_complete_events": 78,
+      "delta_alignment": {
+        "same_direction": 48,
+        "opposed": 30
+      },
+      "rejection_confluence": {
+        "neither_rejected": 43,
+        "es_only_rejected": 16,
+        "nq_only_rejected": 13,
+        "both_rejected": 6
+      }
+    }
+  },
+  "horizons_minutes": [
+    1,
+    3,
+    5,
+    10,
+    15
+  ],
+  "outputs": {
+    "events": "fabio_cross_market_events_2026-11-09.csv",
+    "summaries": {
+      "delta_alignment": "fabio_cross_market_delta_alignment_summary_2026-11-09.csv",
+      "price_direction_alignment": "fabio_cross_market_price_direction_alignment_summary_2026-11-09.csv",
+      "rejection_confluence": "fabio_cross_market_rejection_confluence_summary_2026-11-09.csv"
+    }
+  },
+  "limitations": [
+    "Only one trading day and one dated contract per market; no statistical or profitability conclusion.",
+    "Events and forward horizons overlap and are not independent.",
+    "Future minute closes are not executable fills; no spread, latency, queue, commissions or slippage simulation.",
+    "Executed bid/ask volume is not resting depth or proof of passive absorption.",
+    "The study tests descriptive ES/NQ confluence, not Fabio's proprietary NASDAQ Effort indicator."
+  ]
+}

@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 320/320 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 331/331 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -130,3 +130,10 @@ La consola solo resuelve el flujo de captura y control de calidad de etiquetas. 
 ## Inventario de cobertura de datos Fabio - 2026-11-29
 
 El inventario FABIO_DATA_COVERAGE_INVENTORY_2026-11-29.md confirma que el repositorio solo tiene un dia de ticks NQZ6/ESZ6 con clasificacion de volumen ejecutado bid/ask. El ZIP MarketParquet cubre cinco dias de abril, pero solo OHLCV de futuros continuos ratio-ajustados; no contiene bid/ask ejecutado, BBO, profundidad ni MBO y no puede ampliar el estudio de delta/effort. No se compraran datos ni servicios sin autorizacion expresa.
+
+
+## Estudio descriptivo de confluencia ES/NQ para Fabio - 2026-11-29
+
+fabio_cross_market_study.py extiende el estudio de un dia con ticks NQZ6 y ESZ6, alinea velas completas de 3m/5m y mide la respuesta posterior del NQ a 1/3/5/10/15m. Se obtuvieron 130 eventos comunes de 3m y 78 de 5m; delta con el mismo signo en 87/130 y 48/78, respectivamente. Ambos mercados rechazaron agresion en solo 10 eventos de 3m y 6 de 5m. Las respuestas posteriores son mixtas y las observaciones se solapan; no se promueve filtro ni regla. Informe: FABIO_CROSS_MARKET_STUDY_2026-11-29.md; eventos y resumenes en reports/fabio_cross_market_*_2026-11-09.*.
+
+La extension no cambia la cobertura de A-2026: sigue siendo un solo dia de datos de ticks. El siguiente paso para una conclusion es disponer de multiples contratos/dias y datos de cotizacion.

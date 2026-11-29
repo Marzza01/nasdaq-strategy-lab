@@ -35,3 +35,8 @@ En las 18 observaciones 5m de agresi?n rechazada con forward disponible, 77,8% a
 - Metadatos: `reports/fabio_effort_forward_study_2026-11-09.json`
 
 Estado: investigaci?n descriptiva de un d?a; no es backtest ni estrategia.
+
+
+## Complementary ES/NQ confluence study - 2026-11-29
+
+A separate one-day study now aligns NQZ6 and ESZ6 executed-aggression features over 130 common 3m bars and 78 common 5m bars, then tracks NQ response over 1/3/5/10/15 minutes. Delta direction matched in 87/130 and 48/78 bars. Both markets rejected aggression in only 10 and 6 events. Forward response is mixed and sample groups are small/overlapping; no cross-market filter is adopted. See FABIO_CROSS_MARKET_STUDY_2026-11-29.md.
