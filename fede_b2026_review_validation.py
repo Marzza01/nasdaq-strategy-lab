@@ -275,6 +275,17 @@ def validate_rows(
     }
 
 
+def json_report(result: dict) -> dict:
+    """Preserve tuple-key grouping internally; expose JSON-safe records at the CLI."""
+    return {
+        **result,
+        "valid_candidates_by_window": [
+            {"trading_date": date, "window": window, "event_ids": ids}
+            for (date, window), ids in sorted(result["valid_candidates_by_window"].items())
+        ],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv_path", nargs="?", type=Path, default=DEFAULT_INPUT)
@@ -296,7 +307,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"status": "invalid", "errors": [f"missing columns: {missing_headers}"]}, indent=2))
         return 1
     result = validate_rows(rows, template_rows, ROOT)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    print(json.dumps(json_report(result), indent=2, ensure_ascii=False))
     return 0 if result["status"] == "complete" and result["backtest_gate"] == "pass" else 1
 
 

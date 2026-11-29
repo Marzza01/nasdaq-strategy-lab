@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 412/412 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 412/423 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -209,7 +209,9 @@ El 2026-11-09 a las 14:38 ET hubo un impulso de alta volatilidad sincronizado: N
 
 En 23/80 celdas resumen al menos un horizonte cruza el minuto extremo. Para ES/NQ 5m both_rejected, horizonte 15m, la media cae de +34,25 a +16,15 puntos al excluir el evento afectado (n=6 a n=5). NQ 3m rejected_aggression a 15m cambia de mediana -1,75 (29 eventos) a +11,50 en el subconjunto no solapado (15 eventos). La dependencia temporal y un solo impulso hacen que los resultados no soporten una regla de trading.
 
-No se han modificado A/B/C, parametros, entradas, salidas ni P&L. Fabio sigue sin disponer de varias semanas de prints fechados ni BBO/MBP. Informe: FABIO_EVENT_DEPENDENCE_AUDIT_2026-11-29.md.\n\nSuite completa actual: 412/412 pruebas aprobadas. El conteo verifica software, no rentabilidad ni edge.
+No se han modificado A/B/C, parametros, entradas, salidas ni P&L. Fabio sigue sin disponer de varias semanas de prints fechados ni BBO/MBP. Informe: FABIO_EVENT_DEPENDENCE_AUDIT_2026-11-29.md.
+
+Suite completa actual: 412/412 pruebas aprobadas. El conteo verifica software, no rentabilidad ni edge.
 ## Fabio: puerta de ingesta de ticks multi-dia - 2026-11-29
 
 Se construyo fabio_multiday_intake.py para auditar archivos NQ/ES de prints fechados por contrato antes de admitirlos en un estudio multi-dia. Valida timestamp de origen timezone-aware, orden monotono, contrato/symbol, tick size, volumen no negativo, bid_sz + ask_sz = volume, fecha local RTH y emparejamiento NQ/ES por expiry. Reporta cobertura de minutos con prints sin asumir que un minuto sin ejecuciones sea un gap de datos.
@@ -217,3 +219,7 @@ Se construyo fabio_multiday_intake.py para auditar archivos NQ/ES de prints fech
 La ejecucion sobre la muestra actual valida 2 archivos y un solo par NQZ6/ESZ6 del 2026-11-09. NQ RTH: 488.749 prints, 526.348 contratos y delta -1.302; ES RTH: 1.141.432 prints, 1.444.967 contratos y delta -15.579. Ambos tienen 390/390 minutos RTH con prints. La puerta sigue en one_session_only_descriptive y multiweek_orderflow_research_ready=false. Los 132 dias OHLCV no cuentan como dias de delta ejecutado.
 
 No se compro ni se solicito data. No se modificaron estrategias, se?ales ni P&L. Ocho pruebas enfocadas pasan. Informe: FABIO_MULTIDAY_DATA_INTAKE_2026-11-29.md. Suite completa del repositorio: 412/412 pruebas aprobadas; esto verifica software, no rentabilidad.
+
+## Fede B-2026: base de replay numerico - 2026-11-29
+
+Se corrigio la serializacion JSON del validador con candidatos validos. Se incorporo fede_b2026_bracket_replay.py: bracket fijo de un MNQ, entrada en apertura posterior a confirmacion, costes explicitos, gaps conservadores, stop-first en velas ambiguas y cierre de ventana como supuesto de investigacion. Requiere ruta completa y no infiere break-even ni sizing. La CLI solo comprueba readiness: blocked_missing_review, 7 casos esperados, historical_replay_executed=false. Los resultados historicos se mantienen intactos. 28 pruebas enfocadas y 423/423 globales aprobadas. Ver FEDE_B2026_BRACKET_REPLAY_2026-11-29.md.

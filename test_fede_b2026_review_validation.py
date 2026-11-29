@@ -108,6 +108,20 @@ class FedeB2026ReviewValidationTests(unittest.TestCase):
         self.assertEqual(result["backtest_gate"], "pass")
         self.assertEqual(result["valid_candidates_by_window"][( "2026-06-03", "ny_am_0930_1100")], [self.event_a])
 
+    def test_completed_review_serializes_to_json(self):
+        import json
+        from fede_b2026_review_validation import json_report
+        self.valid_manipulation(self.rows[0])
+        self.invalid_no_trade(self.rows[1])
+        result = validate_rows(self.rows, self.template, self.root)
+        payload = json.loads(json.dumps(json_report(result)))
+        self.assertEqual(payload["backtest_gate"], "pass")
+        self.assertEqual(payload["valid_candidates_by_window"], [{
+            "trading_date": "2026-06-03",
+            "window": "ny_am_0930_1100",
+            "event_ids": [self.event_a],
+        }])
+
     def test_valid_setup_requires_all_shared_evidence_and_executable_definition(self):
         self.rows[0]["review_status"] = "adjudicated_valid"
         self.rows[0]["source_video_timestamp"] = "00:12:30"
