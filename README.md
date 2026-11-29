@@ -13,6 +13,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Features causales Fede 2026: `fede_context_features.py` y `FEDE_CONTEXT_FEATURES_2026-11-28.md`; no generan senales.
 - Componentes IFVG/sesiones B-2026: `fede_2026_ifvg.py`, `fede_2026_rules.py`, `fede_ifvg_frequency.py`; no son una estrategia completa.
 - Features de order flow Fabio desde trades NQ: `fabio_orderflow_features.py`; un d?a de features, no backtest.
+- Diseno del hibrido C sin sobre-filtrado: `HYBRID_MODEL_DESIGN_2026-11-28.md`; pendiente hasta validar A/B.
 - 178 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
