@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 288/288 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 295/295 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -97,3 +97,8 @@ Se reconstruyeron 1.380 velas 1m desde 710.815 trades NQ y 1.481.669 trades ES. 
 ## Paquete visual v2 y precisi?n temporal - 2026-11-28
 
 `fede_b2026_chart_review_v2.py` crea siete gr?ficos con zoom local; los objetivos fuera de escala se etiquetan con distancia al cierre IFVG y no alteran el eje de precio. Galer?a: `reports/fede_b2026_chart_review_v2/index.html`. No se rellenan etiquetas discrecionales. Los diagn?sticos de objetivos ahora conservan el intervalo de la primera barra de 1m que toca el nivel (`[lower, upper)`), porque OHLC no revela el instante intrabar. Los totales de toques no cambian.
+
+
+## Estudio descriptivo de Fabio - 2026-11-28
+
+`fabio_effort_forward_study.py` compara la respuesta posterior de MNQ a 208 velas de Order Flow 3m/5m en cinco horizontes. La muestra es un solo d?a y los eventos se solapan; la divergencia 3m/5m no permite afirmar edge. No genera se?ales ni simula fills. Detalle: `FABIO_EFFORT_FORWARD_STUDY_2026-11-28.md`.

@@ -124,3 +124,8 @@ No se ha comprado más información ni se ha configurado una API de pago. El est
 Se reconstruyeron las velas UTC de un minuto directamente desde los trades individuales y se compararon con los archivos 1m incluidos en el paquete fuente. NQ: 710.815 trades, 1.380 minutos; ES: 1.481.669 trades, 1.380 minutos. En ambos contratos coinciden exactamente open, high, low, close, volume y trade_count; cero minutos faltantes/adicionales y cero diferencias en los seis campos. La auditor?a queda reproducible en `tick_bar_reconciliation.py`, con reporte `reports/tick_bar_reconciliation_2026-11-09.json` y cinco pruebas sint?ticas. Esto valida consistencia interna del paquete, no completitud independiente del mercado ni exactitud del proveedor.
 
 Se a?adieron adem?s pruebas de causalidad de las features 3m de Fabio: a?adir ticks futuros no puede reescribir velas cerradas anteriores; y volumen, bid/ask ejecutado y delta deben conservarse al agregar.
+
+
+## Estudio de respuesta posterior al esfuerzo - 2026-11-28
+
+Se a?adi? un estudio descriptivo independiente (`fabio_effort_forward_study.py`) sobre 208 velas Order Flow del 9 de noviembre: 130 de 3m y 78 de 5m. Compara cierres posteriores a 1/3/5/10/15 minutos y separa el retorno en direcci?n del delta del retorno en direcci?n del movimiento close-open original. En 5m, 18 observaciones con forward disponible de agresi?n rechazada mostraron avance en la direcci?n del movimiento de precio previo en 77,8% de casos a 5/10/15m; la agregaci?n 3m no reproduce un patr?n estable. Esto solo justifica ampliar la muestra: un d?a, eventos solapados, sin fills ni costes, no valida absorci?n ni una se?al. Ver `FABIO_EFFORT_FORWARD_STUDY_2026-11-28.md` y `reports/fabio_effort_forward_summary_2026-11-09.csv`.

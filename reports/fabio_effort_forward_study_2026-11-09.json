@@ -1,0 +1,49 @@
+{
+  "status": "one_day_descriptive_event_study_not_backtest",
+  "instrument": "NQZ6",
+  "date": "2026-11-09",
+  "orderflow_candles": 208,
+  "timeframes_minutes": [
+    3,
+    5
+  ],
+  "horizons_minutes": [
+    1,
+    3,
+    5,
+    10,
+    15
+  ],
+  "method": "For each completed 3m/5m order-flow candle, compare its close with the close of the future 1m bar ending at each horizon after the candle availability time.",
+  "groups": [
+    "rejected_aggression",
+    "aligned_progress",
+    "aggression_without_close_progress",
+    "neutral_or_zero_flow"
+  ],
+  "event_counts_by_timeframe_and_group": {
+    "3": {
+      "rejected_aggression": 31,
+      "aligned_progress": 99,
+      "aggression_without_close_progress": 0,
+      "neutral_or_zero_flow": 0
+    },
+    "5": {
+      "rejected_aggression": 19,
+      "aligned_progress": 59,
+      "aggression_without_close_progress": 0,
+      "neutral_or_zero_flow": 0
+    }
+  },
+  "limitations": [
+    "only one trading day and one dated contract",
+    "overlapping events and horizons are not independent",
+    "future 1m closes are not executable fill prices",
+    "no spread, commissions, slippage, BBO, depth, queue position or order simulation",
+    "descriptive associations do not establish causality or predictive edge"
+  ],
+  "outputs": [
+    "reports\\fabio_effort_forward_events_2026-11-09.csv",
+    "reports\\fabio_effort_forward_summary_2026-11-09.csv"
+  ]
+}
