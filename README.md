@@ -21,7 +21,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Componentes IFVG/sesiones B-2026: `fede_2026_ifvg.py`, `fede_2026_rules.py`, `fede_ifvg_frequency.py`; no son una estrategia completa.
 - Features de order flow Fabio desde trades NQ: `fabio_orderflow_features.py`; un d?a de features, no backtest.
 - Diseno del hibrido C sin sobre-filtrado: `HYBRID_MODEL_DESIGN_2026-11-28.md`; pendiente hasta validar A/B.
-- 423 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
+- 427 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -98,3 +98,5 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 - Fabio multi-day tick intake gate (2026-11-29): offline validator for timezone-aware dated-contract NQ/ES prints, bid/ask-volume reconciliation, tick size, RTH date, minute print coverage and matching expiries. Current inventory remains one NQZ6/ESZ6 session only; multiweek order-flow research gate is closed. No data purchased and no strategy changes. See FABIO_MULTIDAY_DATA_INTAKE_2026-11-29.md.
 
 - Fede B-2026: replay numerico de bracket fijo MNQ, con costes explicitos, gaps y stop-first conservador. Solo probado con datos sinteticos; no ejecuta los siete casos historicos. Ver FEDE_B2026_BRACKET_REPLAY_2026-11-29.md.
+
+- Lanzador local SIMULAR_MODELOS_A_B_C.cmd: replay offline de los proxies anteriores sobre una sesion conocida de NQ/ES, con libros independientes y resultados separados en local_replay_runs/. Guia SIMULADOR_LOCAL_ABC.md. No es trading en vivo ni B-2026 completo.
