@@ -60,8 +60,10 @@ Se audit? el ledger mensual completo de C1 sobre la muestra congelada de 132 ses
 
 `C_migration_context` perdi? $485,50 en 61 trades (PF 0,704); su racha m?xima fue de nueve p?rdidas y el total permanece negativo al excluir cualquier mes. La variante de rechazo es una hip?tesis para investigar, no una estrategia rentable confirmada. C1 queda congelado; no ajustar par?metros sobre esta muestra. C2 (router por r?gimen) y C3 (portafolio paralelo) solo se comparar?n despu?s de validar A/B por separado, pre-registrar reglas y obtener un tramo cronol?gico intacto.
 
-Artefactos: `HYBRID_C_STABILITY_AUDIT_2026-11-29.md`, `reports/hybrid_c_stability_audit.json`, `reports/hybrid_c_monthly_stability.csv`.
+Artefactos: `HYBRID_C_STABILITY_AUDIT_2026-11-29.md`, `reports/hybrid_c_stability_audit.json`, `reports/hybrid_c_monthly_stability.csv`, `reports/hybrid_c_monthly_direction.csv`.
 
 
 ### Asimetria direccional observada
 En `C_rejection_context`, 16 operaciones short suman +$128 (PF 1,381) y cinco operaciones long suman -$110 (PF 0,345). La muestra es demasiado pequena y procede del mismo periodo exploratorio; no se debe convertir en un filtro short-only ni ajustar el modelo a esta diferencia. Se conserva como hipotesis para una prueba pre-registrada en datos cronologicos no usados.
+
+La prueba conjunta de concentracion confirma que junio (+$116 short) y agosto (+$232 short) son los dos meses short positivos principales; al excluirlos, el resultado short restante es -$220. No se infiere ventaja direccional estable.

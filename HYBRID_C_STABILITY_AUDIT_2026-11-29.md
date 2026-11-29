@@ -78,4 +78,15 @@ El c?lculo resta cada mes al total completo para medir cu?nto depende el agregad
 - Month-exclusion results are sensitivity diagnostics, not independent out-of-sample tests.
 - The bootstrap in the source report is descriptive and must not be interpreted as a future profitability probability.
 
+### Sensibilidad direccional del C rechazo
+
+- Excluyendo 2026-05 de los shorts: $170.00
+- Excluyendo 2026-06 de los shorts: $12.00
+- Excluyendo 2026-07 de los shorts: $170.00
+- Excluyendo 2026-08 de los shorts: $-104.00
+- Excluyendo 2026-09 de los shorts: $96.00
+- Excluyendo 2026-10 de los shorts: $254.00
+- Excluyendo 2026-11 de los shorts: $170.00
+- Excluyendo juntos los dos meses short m?s rentables (2026-08, 2026-06): $-220.00 en shorts.
+
 No se modifican reglas ni se promueve ninguna variante a dinero real. El siguiente paso es terminar la validaci?n independiente de A y B, definir el router de r?gimen con reglas pre-registradas y comparar C2/C3 con C1 congelado en un tramo cronol?gico intacto.

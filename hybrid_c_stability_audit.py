@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "reports" / "amt_ohlcv_multiday_132.json"
 OUT_JSON = ROOT / "reports" / "hybrid_c_stability_audit.json"
 OUT_CSV = ROOT / "reports" / "hybrid_c_monthly_stability.csv"
+OUT_DIRECTION_CSV = ROOT / "reports" / "hybrid_c_monthly_direction.csv"
 OUT_MD = ROOT / "HYBRID_C_STABILITY_AUDIT_2026-11-29.md"
 MODELS = ("C_migration_context", "C_rejection_context")
 EXTRA_COSTS = (0.0, 0.5, 18.0 / 21.0, 1.0, 2.0, 5.0)
@@ -95,6 +96,16 @@ def monthly_rows(trades):
     return rows
 
 
+def monthly_direction_rows(trades):
+    months = sorted({t["date"][:7] for t in trades})
+    rows = []
+    for month in months:
+        for side, label in ((1, "long"), (-1, "short")):
+            subset = [t for t in trades if t["date"][:7] == month and int(t.get("side", 0)) == side]
+            rows.append({"month": month, "direction": label, **trade_metrics(subset)})
+    return rows
+
+
 def audit_model(sessions, expected_monthly):
     trades = flatten_sessions(sessions)
     months = monthly_rows(trades)
@@ -128,8 +139,30 @@ def audit_model(sessions, expected_monthly):
     positive_month_gross = sum(r["net_usd"] for r in positive_months)
     top_two_positive = sum(sorted((r["net_usd"] for r in positive_months), reverse=True)[:2])
     by_direction = {}
+    direction_leave_one_month_out = {}
+    direction_month_concentration = {}
+    monthly_by_direction = monthly_direction_rows(trades)
     for side, label in ((1, "long"), (-1, "short")):
-        by_direction[label] = trade_metrics([t for t in trades if int(t.get("side", 0)) == side])
+        side_trades = [t for t in trades if int(t.get("side", 0)) == side]
+        by_direction[label] = trade_metrics(side_trades)
+        side_month_net = {}
+        for trade in side_trades:
+            side_month_net.setdefault(trade["date"][:7], 0.0)
+            side_month_net[trade["date"][:7]] += trade["net"]
+        side_total = sum(t["net"] for t in side_trades)
+        direction_leave_one_month_out[label] = [
+            {"excluded_month": month, "remaining_net_usd": round(side_total - net, 2), "excluded_month_net_usd": round(net, 2)}
+            for month, net in sorted(side_month_net.items())
+        ]
+        positive_side_months = sorted(((month, net) for month, net in side_month_net.items() if net > 0), key=lambda x: x[1], reverse=True)
+        top_two_side_months = positive_side_months[:2]
+        top_two_side_net = sum(net for _, net in top_two_side_months)
+        direction_month_concentration[label] = {
+            "positive_months": [{"month": month, "net_usd": round(net, 2)} for month, net in positive_side_months],
+            "top_two_positive_months": [{"month": month, "net_usd": round(net, 2)} for month, net in top_two_side_months],
+            "top_two_positive_months_share_pct": round(100 * top_two_side_net / sum(net for _, net in positive_side_months), 2) if positive_side_months else None,
+            "net_excluding_top_two_positive_months_usd": round(side_total - top_two_side_net, 2),
+        }
     return {
         "metrics": trade_metrics(trades),
         "sessions": {"total": len(sessions), "with_trades": len(sessions_with_trades), "positive": pos_sessions, "negative": neg_sessions, "flat": flat_sessions},
@@ -141,6 +174,9 @@ def audit_model(sessions, expected_monthly):
         "leave_one_month_out": month_exclusion,
         "additional_cost_sensitivity": costs,
         "by_direction": by_direction,
+        "monthly_by_direction": monthly_by_direction,
+        "direction_leave_one_month_out": direction_leave_one_month_out,
+        "direction_month_concentration": direction_month_concentration,
         "source_monthly_reconciliation_errors": reconciliation,
         "trades": trades,
     }
@@ -164,22 +200,30 @@ def build_report(data):
         ],
     }
     csv_rows = []
+    direction_csv_rows = []
     for model in MODELS:
         expected = {month: data["monthly"][month][model] for month in data["monthly"]}
         audit = audit_model(data["ledgers"][model], expected)
         report["models"][model] = {k: v for k, v in audit.items() if k != "trades"}
         for row in audit["monthly"]:
             csv_rows.append({"model": model, **row})
-    return report, csv_rows
+        for row in audit["monthly_by_direction"]:
+            direction_csv_rows.append({"model": model, **row})
+    return report, csv_rows, direction_csv_rows
 
 
-def write_outputs(report, csv_rows):
+def write_outputs(report, csv_rows, direction_csv_rows):
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     with OUT_CSV.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=["model", "month", "trades", "wins", "losses", "flats", "net_usd", "win_rate_pct", "profit_factor", "avg_win_usd", "avg_loss_usd"])
         writer.writeheader()
         for row in csv_rows:
+            writer.writerow({k: row.get(k) for k in writer.fieldnames})
+    with OUT_DIRECTION_CSV.open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=["model", "month", "direction", "trades", "wins", "losses", "net_usd", "win_rate_pct", "profit_factor"])
+        writer.writeheader()
+        for row in direction_csv_rows:
             writer.writerow({k: row.get(k) for k in writer.fieldnames})
     lines = [
         "# Auditor?a de estabilidad del modelo h?brido C ? 2026-11-29", "",
@@ -210,20 +254,27 @@ def write_outputs(report, csv_rows):
     lines += ["", "## Diagn?stico y l?mites", ""]
     for limitation in report["limitations"]:
         lines.append(f"- {limitation}")
+    lines += ["", "### Sensibilidad direccional del C rechazo", ""]
+    short_loo = report["models"]["C_rejection_context"]["direction_leave_one_month_out"]["short"]
+    for row in short_loo:
+        lines.append(f"- Excluyendo {row['excluded_month']} de los shorts: ${row['remaining_net_usd']:.2f}")
+    short_concentration = report["models"]["C_rejection_context"]["direction_month_concentration"]["short"]
+    top_two_months = ", ".join(row["month"] for row in short_concentration["top_two_positive_months"])
+    lines.append(f"- Excluyendo juntos los dos meses short m?s rentables ({top_two_months}): ${short_concentration['net_excluding_top_two_positive_months_usd']:.2f} en shorts.")
     lines += ["", "No se modifican reglas ni se promueve ninguna variante a dinero real. El siguiente paso es terminar la validaci?n independiente de A y B, definir el router de r?gimen con reglas pre-registradas y comparar C2/C3 con C1 congelado en un tramo cronol?gico intacto.", ""]
     OUT_MD.write_text("\n".join(lines), encoding="utf-8")
 
 
 def main():
     data = json.loads(SOURCE.read_text(encoding="utf-8-sig"))
-    report, rows = build_report(data)
+    report, rows, direction_rows = build_report(data)
     errors = {name: model["source_monthly_reconciliation_errors"] for name, model in report["models"].items() if model["source_monthly_reconciliation_errors"]}
     if errors:
         raise SystemExit(f"MONTHLY RECONCILIATION FAILED: {errors}")
-    write_outputs(report, rows)
+    write_outputs(report, rows, direction_rows)
     for name, model in report["models"].items():
         print(name, json.dumps({"metrics": model["metrics"], "sessions": model["sessions"], "months_with_profit": model["months_with_profit"], "months_with_loss": model["months_with_loss"], "top_two_positive_months_share_pct": model["top_two_positive_months_share_pct"], "leave_one_month_out": model["leave_one_month_out"], "cost_sensitivity": model["additional_cost_sensitivity"]}, ensure_ascii=False))
-    print("OUTPUTS", OUT_JSON, OUT_CSV, OUT_MD)
+    print("OUTPUTS", OUT_JSON, OUT_CSV, OUT_DIRECTION_CSV, OUT_MD)
 
 if __name__ == "__main__":
     main()

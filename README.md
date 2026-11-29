@@ -21,7 +21,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Componentes IFVG/sesiones B-2026: `fede_2026_ifvg.py`, `fede_2026_rules.py`, `fede_ifvg_frequency.py`; no son una estrategia completa.
 - Features de order flow Fabio desde trades NQ: `fabio_orderflow_features.py`; un d?a de features, no backtest.
 - Diseno del hibrido C sin sobre-filtrado: `HYBRID_MODEL_DESIGN_2026-11-28.md`; pendiente hasta validar A/B.
-- 303 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
+- 305 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -55,6 +55,8 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 - Fede B-2026: galeria visual v2 `reports/fede_b2026_chart_review_v2/index.html` con siete gr?ficos en zoom local y objetivos fuera de escala etiquetados; los campos discrecionales siguen pendientes de revisi?n humana. Los tiempos de toque de objetivos se reportan como intervalos de una vela OHLC de 1m, no como timestamps intrabar exactos.
 - Fabio: `FABIO_EFFORT_FORWARD_STUDY_2026-11-28.md` compara la respuesta posterior a 208 velas Order Flow de 3m/5m en cinco horizontes; estudio de un d?a, no backtest ni se?al.
 
-- Auditoria de estabilidad del hibrido C (2026-11-29): `HYBRID_C_STABILITY_AUDIT_2026-11-29.md`, `reports/hybrid_c_stability_audit.json` y `reports/hybrid_c_monthly_stability.csv`. C rechazo: +$18 en 21 operaciones, pero requiere 42,0 % de acierto para break-even y obtuvo 42,86 %; 91,92 % del beneficio bruto de meses positivos procede de junio/agosto y al excluir cualquiera de esos meses el total queda negativo. No es validacion fuera de muestra.
+- Auditoria de estabilidad del hibrido C (2026-11-29): `HYBRID_C_STABILITY_AUDIT_2026-11-29.md`, `reports/hybrid_c_stability_audit.json` y `reports/hybrid_c_monthly_stability.csv` y `reports/hybrid_c_monthly_direction.csv`. C rechazo: +$18 en 21 operaciones, pero requiere 42,0 % de acierto para break-even y obtuvo 42,86 %; 91,92 % del beneficio bruto de meses positivos procede de junio/agosto y al excluir cualquiera de esos meses el total queda negativo. No es validacion fuera de muestra.
 
 - Diagnostico direccional del hibrido C rechazo: 16 shorts suman +$128 y 5 longs -$110; muestra demasiado pequena para imponer un filtro direccional. Detalle en `HYBRID_C_STABILITY_AUDIT_2026-11-29.md`.
+
+- Sensibilidad de shorts C rechazo: junio (+$116) y agosto (+$232) son sus dos meses short mas rentables; al excluirlos juntos, los shorts restantes suman -$220. No hay evidencia suficiente para activar una regla short-only.
