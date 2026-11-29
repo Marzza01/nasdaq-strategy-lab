@@ -1,5 +1,5 @@
 ﻿import unittest
-from fede_context_rules import can_descend_for_execution, cisd_confirmation, continuation_smt
+from fede_context_rules import can_descend_for_execution, cisd_confirmation, continuation_smt, liquidity_objective_touched
 
 
 class FedeContextRuleTests(unittest.TestCase):
@@ -31,6 +31,24 @@ class FedeContextRuleTests(unittest.TestCase):
 
     def test_countertrend_smt_is_not_kept(self):
         self.assertEqual(continuation_smt(1, -1), 0)
+
+    def test_long_liquidity_objective_touch_uses_bar_high(self):
+        self.assertTrue(liquidity_objective_touched(1, 105.0, 99.0, 104.0))
+        self.assertFalse(liquidity_objective_touched(1, 103.0, 99.0, 104.0))
+
+    def test_short_liquidity_objective_touch_uses_bar_low(self):
+        self.assertTrue(liquidity_objective_touched(-1, 101.0, 94.0, 95.0))
+        self.assertFalse(liquidity_objective_touched(-1, 101.0, 96.0, 95.0))
+
+    def test_objective_touch_expires_already_normalized_smt(self):
+        touched = liquidity_objective_touched(1, 105.0, 99.0, 104.0)
+        self.assertEqual(continuation_smt(1, 1, objective_reached=touched), 0)
+
+    def test_objective_touch_rejects_invalid_direction_or_ohlc(self):
+        with self.assertRaises(ValueError):
+            liquidity_objective_touched(0, 105.0, 99.0, 104.0)
+        with self.assertRaisesRegex(ValueError, "bar_low"):
+            liquidity_objective_touched(1, 98.0, 99.0, 100.0)
 
     def test_smt_is_cleared_after_objective_is_reached(self):
         self.assertEqual(continuation_smt(-1, -1, objective_reached=True), 0)

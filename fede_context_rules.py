@@ -3,6 +3,8 @@ The caller must supply the already identified sweep and CISD anchor.
 """
 from __future__ import annotations
 
+from math import isfinite
+
 
 def cisd_confirmation(side: int, close: float, anchor_level: float, key_liquidity_swept: bool) -> int:
     """Return +1/-1 only after a key-liquidity sweep and body close beyond CISD anchor.
@@ -22,6 +24,27 @@ def cisd_confirmation(side: int, close: float, anchor_level: float, key_liquidit
     if side == -1 and close < anchor_level:
         return -1
     return 0
+
+
+def liquidity_objective_touched(direction: int, bar_high: float, bar_low: float, objective_price: float) -> bool:
+    """Detect an externally selected liquidity target touched within an OHLC bar.
+
+    direction must already be established by a reviewed setup. This helper
+    does not select the target or infer a bullish/bearish SMT mapping. OHLC
+    only proves the range touched the price by bar close; it cannot timestamp
+    the intrabar touch or establish the path taken.
+    """
+    if direction not in (-1, 1):
+        raise ValueError("direction must be -1 or 1")
+    try:
+        high, low, target = float(bar_high), float(bar_low), float(objective_price)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("bar_high, bar_low and objective_price must be numeric") from exc
+    if not all(isfinite(value) for value in (high, low, target)):
+        raise ValueError("bar_high, bar_low and objective_price must be finite")
+    if low > high:
+        raise ValueError("bar_low cannot exceed bar_high")
+    return high >= target if direction == 1 else low <= target
 
 
 def continuation_smt(smt_side: int, higher_timeframe_bias: int, objective_reached: bool = False) -> int:

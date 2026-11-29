@@ -71,7 +71,7 @@ Los subtitulos son automaticos y pueden contener errores. La seleccion exacta de
 5. Para Fabio, conseguir datos con lado agresor y, si se investigara absorcion pasiva, BBO/profundidad; OHLCV no es suficiente.
 6. Verificar rollover/procedencia y hacer paper trading prospectivo antes de considerar dinero real.
 ## Estado operativo
-- Suite completa: 367/367 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
+- Suite completa: 386/386 pruebas tecnicas aprobadas tras incorporar el motor B-2026, los proxies de objetivos, sensibilidad y el paquete grafico; incluye controles de causalidad y barras HTF futuras. El numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 - No contratar datos ni servicios sin autorización expresa.
 
@@ -184,4 +184,13 @@ La consola integra los siete graficos top-down correspondientes a los casos prio
 
 La direccion OHLC es descriptiva, no una etiqueta Daily Bias. La coincidencia del barrido entre temporalidades IFVG es un metadato de seleccion para revision, no una regla de Fede. Las velas posteriores en el panel de ejecucion son retrospectivas y no se usan como evidencia preentrada. Los siete casos siguen sin adjudicar y no existe backtest B-2026.
 
-La consola ahora usa schema v3. Suite completa: 367/367 pruebas aprobadas. El numero de pruebas de software no mide rentabilidad.
+La consola ahora usa schema v3. Suite completa: 386/386 pruebas aprobadas. El numero de pruebas de software no mide rentabilidad.
+
+
+## Auditoria causal de swings SMT NQ/ES - 2026-11-29
+
+Se agrego un escaner neutral de pivotes confirmados en 1m/5m/15m para NQ y ES. Utiliza solo timestamps comunes, barras completas, separa gaps, espera el cierre de las barras derechas para confirmar cada swing y etiqueta el evento al cierre de la barra de sweep. Se probaron anchuras L/R 2, 3 y 5 como sensibilidades, sin seleccionar una como regla. Los conteos varian ampliamente: 3.194 eventos 1m L2/R2, 598 eventos 5m L2/R2 y 199 eventos 15m L2/R2 dentro de las dos ventanas; no son trades ni expectativa de frecuencia.
+
+La comparabilidad temporal de pivotes tambien empeora en marcos mas altos: la separacion entre pivotes de referencia supera 60 minutos en 27,0% de eventos 5m L5/R5 y 37,7% de eventos 15m L5/R5. El mapping NQ/ES a direccion, la definicion oficial de swing protegido y el target siguen pendientes de verificacion visual. No se ha corrido P&L ni se ha modificado el motor B-2026. Ver FEDE_SMT_PIVOT_AUDIT_2026-11-29.md.
+
+Se agrego liquidity_objective_touched() para detectar el toque de un target manualmente seleccionado y una direccion ya revisada; no selecciona objetivo ni infiere direccion SMT.

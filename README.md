@@ -21,7 +21,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Componentes IFVG/sesiones B-2026: `fede_2026_ifvg.py`, `fede_2026_rules.py`, `fede_ifvg_frequency.py`; no son una estrategia completa.
 - Features de order flow Fabio desde trades NQ: `fabio_orderflow_features.py`; un d?a de features, no backtest.
 - Diseno del hibrido C sin sobre-filtrado: `HYBRID_MODEL_DESIGN_2026-11-28.md`; pendiente hasta validar A/B.
-- 367 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
+- 386 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
 - Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
 
 ## Comandos
@@ -87,4 +87,7 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 - Auditoria ampliada del video primario Fede 2026 (2026-11-29): FEDE_PRIMARY_VIDEO_RULE_AUDIT_2026-11-29.md registra 721 segmentos de subtitulos auto-generados y hallazgos con timestamps. Se precisa un trade por ventana tras TP/SL, POI 5m con IFVG 1m en un ejemplo de continuacion, BE no universal y alineacion de tendencia recomendada para modelos 1/2, no confirmada para modelo 3. El transcript completo no se retiene; solo metadatos/hash.
 
 
-- Consola Fede B-2026 v3 (2026-11-29): integra los siete graficos top-down exactos (semanal/diario/4H/1H/15m) con snapshot OHLC de temporalidades superiores. Valida timestamp exacto del IFVG y que los 63 cierres de velas 4H/1H/15m no superen el timestamp del candidato. Direccion OHLC es descriptiva; no se autogenera Daily Bias. 12 pruebas de consola y 367/367 pruebas globales aprobadas; siete casos y 35 campos por caso siguen pendientes de revision humana.
+- Consola Fede B-2026 v3 (2026-11-29): integra los siete graficos top-down exactos (semanal/diario/4H/1H/15m) con snapshot OHLC de temporalidades superiores. Valida timestamp exacto del IFVG y que los 63 cierres de velas 4H/1H/15m no superen el timestamp del candidato. Direccion OHLC es descriptiva; no se autogenera Daily Bias. 12 pruebas de consola y 386/386 pruebas globales aprobadas; siete casos y 35 campos por caso siguen pendientes de revision humana.
+
+
+- Auditoria SMT de swings NQ/ES (2026-11-29): escaner causal neutral sobre 132 sesiones, 1m/5m/15m y sensibilidades de pivote L/R 2/3/5. Solo registra breaks unilaterales de swings confirmados, sin asignar long/short. 34 pruebas enfocadas aprobadas y suite global 386/386 aprobada. Informe: FEDE_SMT_PIVOT_AUDIT_2026-11-29.md.
