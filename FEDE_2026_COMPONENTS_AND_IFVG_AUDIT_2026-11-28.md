@@ -72,3 +72,16 @@ Se creo `FEDE_B2026_CANDIDATE_ENGINE_2026-11-28.md`: gate fail-closed de los tre
 A separate neutral audit evaluates one-sided breaks of each market's latest confirmed swing reference across 1m, 5m and 15m ES/NQ data, with strict left/right pivot widths 2/3/5. It enforces right-bar confirmation before a pivot is available, exact timestamp alignment, complete bars, no gap bridging and bar-close event timestamps. It intentionally leaves bullish/bearish mapping, swing relevance and target selection unresolved. Results and limitations: FEDE_SMT_PIVOT_AUDIT_2026-11-29.md and reports/fede_smt_pivot_audit_132.json.
 
 A new liquidity_objective_touched() helper detects whether a manually supplied target is inside an OHLC bar range for an already-reviewed direction. It does not select targets or infer SMT direction. The existing HTF alignment gate remains separate. No trade/P&L backtest was run.
+
+
+## Corrección de continuidad temporal y DST — 2026-11-30
+
+La validación de continuidad de velas del detector fede_2026_ifvg.py comparaba directamente datetimes locales. En Python, dos datetimes ZoneInfo con el mismo objeto de zona horaria pueden restarse como tiempo de pared, lo que produce un intervalo incorrecto al cruzar el cambio de horario de verano.
+
+Se corrigió la comprobación para:
+- exigir timestamps con zona horaria cuando se solicita validar continuidad;
+- convertir las tres marcas temporales a UTC antes de comparar el intervalo exacto;
+- conservar el rechazo de tripletas con velas faltantes;
+- cubrir los saltos de primavera y otoño de America/New_York con pruebas específicas.
+
+Esto evita descartar una secuencia de velas realmente consecutivas o aceptar una separación incorrecta por el cambio DST. No modifica los criterios de FVG/IFVG, los resultados de backtest ni genera señales.

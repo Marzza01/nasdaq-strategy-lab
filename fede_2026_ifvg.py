@@ -6,7 +6,7 @@ bias, or whether an FVG is visually clear. Those remain separate strategy inputs
 """
 from __future__ import annotations
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import heapq
 from math import isfinite
 from typing import Iterable, Mapping, Any
@@ -70,7 +70,12 @@ def _consecutive_triplet(bars: list[Mapping[str, Any]], index: int, timeframe_mi
     times = [_timestamp(bars[j]) for j in (index - 2, index - 1, index)]
     if any(value is None for value in times):
         raise ValueError('timeframe continuity requires timestamps on every bar')
-    return times[1] - times[0] == expected and times[2] - times[1] == expected
+    if any(value.tzinfo is None or value.utcoffset() is None for value in times):
+        raise ValueError('timeframe continuity requires timezone-aware timestamps')
+    # Compare elapsed time, not wall-clock time. ZoneInfo datetimes sharing the
+    # same tzinfo object can subtract as wall time across DST transitions.
+    utc_times = [value.astimezone(timezone.utc) for value in times]
+    return utc_times[1] - utc_times[0] == expected and utc_times[2] - utc_times[1] == expected
 
 
 def detect_fvgs(

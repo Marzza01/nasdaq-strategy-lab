@@ -58,6 +58,31 @@ class Fede2026IfvgTests(unittest.TestCase):
                 bar(2, 104, 106, 103, 105, datetime(2026, 11, 2, 9, 33, tzinfo=NY))]
         self.assertEqual(detect_fvgs(bars, timeframe_minutes=1), [])
 
+    def test_timeframe_continuity_rejects_naive_timestamps(self):
+        bars = [
+            bar(0, 100, 101, 99, 100, datetime(2026, 11, 2, 9, 30)),
+            bar(1, 103, 105, 102, 104, datetime(2026, 11, 2, 9, 31)),
+            bar(2, 104, 106, 103, 105, datetime(2026, 11, 2, 9, 32)),
+        ]
+        with self.assertRaisesRegex(ValueError, 'timezone-aware'):
+            detect_fvgs(bars, timeframe_minutes=1)
+
+    def test_timeframe_continuity_uses_elapsed_utc_time_across_spring_dst(self):
+        bars = [
+            bar(0, 100, 101, 99, 100, datetime(2026, 3, 8, 1, 58, tzinfo=NY)),
+            bar(1, 103, 105, 102, 104, datetime(2026, 3, 8, 1, 59, tzinfo=NY)),
+            bar(2, 104, 106, 103, 105, datetime(2026, 3, 8, 3, 0, tzinfo=NY)),
+        ]
+        self.assertEqual(detect_fvgs(bars, timeframe_minutes=1), [FVG(2, 1, 101, 103, 1)])
+
+    def test_timeframe_continuity_uses_elapsed_utc_time_across_fall_dst(self):
+        bars = [
+            bar(0, 100, 101, 99, 100, datetime(2026, 11, 1, 1, 58, tzinfo=NY, fold=0)),
+            bar(1, 103, 105, 102, 104, datetime(2026, 11, 1, 1, 59, tzinfo=NY, fold=0)),
+            bar(2, 104, 106, 103, 105, datetime(2026, 11, 1, 1, 0, tzinfo=NY, fold=1)),
+        ]
+        self.assertEqual(detect_fvgs(bars, timeframe_minutes=1), [FVG(2, 1, 101, 103, 1)])
+
     def test_prefix_causality(self):
         bars = [bar(0, 100, 101, 99, 100), bar(1, 103, 105, 102, 104), bar(2, 104, 106, 103, 105),
                 bar(3, 102, 103, 100, 102), bar(4, 100, 101, 98, 99), bar(5, 98, 100, 97, 98)]
