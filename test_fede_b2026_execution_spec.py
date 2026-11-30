@@ -3,7 +3,11 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
-from fede_b2026_execution_spec import size_mnq, cost_sensitivity, generate_template, validate_execution_row, validate_rows
+
+from fede_b2026_execution_spec import (
+    REVIEW_FIELDS, size_mnq, cost_sensitivity, generate_template,
+    validate_execution_row, validate_rows,
+)
 
 class ExecutionSpecTests(unittest.TestCase):
     def valid_row(self):
@@ -84,23 +88,98 @@ class ExecutionSpecTests(unittest.TestCase):
 
     def test_template_preserves_evidence_and_does_not_invent_prices(self):
         source_row={"event_id":"2026-11-09|ny_am_0930_1100|case-1","candidate_timestamp":"2026-11-09T10:58:00-05:00",
-            "review_status":"pending","source_video_timestamp":"14:05","reviewer_notes":"pending manual review",
-            "entry_trigger":"IFVG close","stop_reference":"creator candle","break_even_rule":"manual","take_profit_rule":"liquidity"}
+            "review_status":"","source_video_timestamp":"","reviewer_notes":"","entry_trigger":"","stop_reference":"",
+            "break_even_rule":"","take_profit_rule":"","trading_date":"2026-11-09","window":"ny_am_0930_1100",
+            "priority_bucket":"first_candidate","sweep_level_price":"100.00","fvg_lower":"99.00","chart_path":"charts/case.svg"}
         with tempfile.TemporaryDirectory() as tmp:
             source=Path(tmp)/"source.csv"
             output=Path(tmp)/"execution.csv"
             with source.open("w",newline="",encoding="utf-8") as f:
-                w=csv.DictWriter(f,fieldnames=list(source_row))
-                w.writeheader()
-                w.writerow(source_row)
+                w=csv.DictWriter(f,fieldnames=list(source_row)); w.writeheader(); w.writerow(source_row)
             summary=generate_template(source,output)
             with output.open(newline="",encoding="utf-8-sig") as f:
-                row=next(csv.DictReader(f))
-            self.assertEqual(summary["source_rows"],1)
+                reader=csv.DictReader(f); row=next(reader); headers=reader.fieldnames
+            self.assertEqual(summary["source_event_rows"],1)
             self.assertEqual(row["execution_status"],"blocked_review_pending")
-            self.assertEqual(row["source_stop_reference"],"creator candle")
+            self.assertEqual(row["source_stop_reference"],"")
+            self.assertEqual(row["trading_date"],"2026-11-09")
+            self.assertEqual(row["priority_bucket"],"first_candidate")
+            self.assertEqual(row["sweep_level_price"],"100.00")
             self.assertEqual(row["entry_price"],"")
             self.assertEqual(row["commission_round_trip_usd"],"")
+            self.assertIn("source_entry_trigger",headers)
+            self.assertIn("source_break_even_rule",headers)
+            self.assertIn("source_take_profit_rule",headers)
+            self.assertGreater(len(headers),len(source_row))
+
+    def test_manual_adjudications_merge_without_overwriting_event_metadata(self):
+        source_row={"event_id":"2026-11-09|ny_am_0930_1100|case-1","candidate_timestamp":"2026-11-09T10:58:00-05:00",
+            "review_status":"","source_video_timestamp":"","reviewer_notes":"","entry_trigger":"","stop_reference":"",
+            "break_even_rule":"","take_profit_rule":"","trading_date":"2026-11-09","window":"ny_am_0930_1100",
+            "priority_bucket":"first_candidate","queue_event_id":"case-1","chart_path":"charts/case.svg"}
+        annotation={field:"" for field in REVIEW_FIELDS}
+        annotation.update({"event_id":source_row["event_id"],"candidate_timestamp":source_row["candidate_timestamp"],
+            "queue_event_id":"case-1","chart_path":"charts/case.svg","review_status":"adjudicated_valid",
+            "opportunity_model":"manipulation","trade_direction":"long","risk_percent":"0.5",
+            "entry_trigger":"IFVG body close","stop_reference":"creator candle low","break_even_rule":"disabled",
+            "take_profit_rule":"nearest external liquidity","source_video_timestamp":"14:05",
+            "reviewer_confidence":"high","reviewer_notes":"Reviewed against source video."})
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"source.csv"; adjudications=Path(tmp)/"adjudications.csv"; output=Path(tmp)/"execution.csv"
+            with source.open("w",newline="",encoding="utf-8") as f:
+                w=csv.DictWriter(f,fieldnames=list(source_row)); w.writeheader(); w.writerow(source_row)
+            with adjudications.open("w",newline="",encoding="utf-8") as f:
+                w=csv.DictWriter(f,fieldnames=["event_id","candidate_timestamp","queue_event_id","chart_path"]+REVIEW_FIELDS)
+                w.writeheader(); w.writerow(annotation)
+            summary=generate_template(source,output,adjudications)
+            with output.open(newline="",encoding="utf-8-sig") as f:
+                row=next(csv.DictReader(f))
+            self.assertEqual(summary["adjudication_rows_imported"],1)
+            self.assertEqual(row["review_status"],"adjudicated_valid")
+            self.assertEqual(row["source_stop_reference"],"creator candle low")
+            self.assertEqual(row["source_entry_trigger"],"IFVG body close")
+            self.assertEqual(row["source_take_profit_rule"],"nearest external liquidity")
+            self.assertEqual(row["priority_bucket"],"first_candidate")
+            self.assertEqual(row["execution_status"],"pending_manual_execution_spec")
+            self.assertEqual(row["entry_price"],"")
+
+    def test_adjudication_import_rejects_immutable_timestamp_change(self):
+        source_row={"event_id":"2026-11-09|ny_am_0930_1100|case-1","candidate_timestamp":"2026-11-09T10:58:00-05:00",
+            "review_status":"","source_video_timestamp":"","reviewer_notes":"","entry_trigger":"","stop_reference":"",
+            "break_even_rule":"","take_profit_rule":"","queue_event_id":"case-1","chart_path":"charts/case.svg"}
+        annotation={field:"" for field in REVIEW_FIELDS}
+        annotation.update({"event_id":source_row["event_id"],"candidate_timestamp":"2026-11-09T10:59:00-05:00",
+            "queue_event_id":"case-1","chart_path":"charts/case.svg"})
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"source.csv"; adjudications=Path(tmp)/"adjudications.csv"; output=Path(tmp)/"execution.csv"
+            with source.open("w",newline="",encoding="utf-8") as f:
+                w=csv.DictWriter(f,fieldnames=list(source_row)); w.writeheader(); w.writerow(source_row)
+            with adjudications.open("w",newline="",encoding="utf-8") as f:
+                w=csv.DictWriter(f,fieldnames=["event_id","candidate_timestamp","queue_event_id","chart_path"]+REVIEW_FIELDS)
+                w.writeheader(); w.writerow(annotation)
+            with self.assertRaisesRegex(ValueError,"immutable candidate_timestamp"):
+                generate_template(source,output,adjudications)
+
+    def test_adjudication_import_rejects_unknown_and_duplicate_ids(self):
+        source_row={"event_id":"2026-11-09|ny_am_0930_1100|case-1","candidate_timestamp":"2026-11-09T10:58:00-05:00",
+            "review_status":"","source_video_timestamp":"","reviewer_notes":"","entry_trigger":"","stop_reference":"",
+            "break_even_rule":"","take_profit_rule":""}
+        annotation={field:"" for field in REVIEW_FIELDS}
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"source.csv"; adjudications=Path(tmp)/"adjudications.csv"; output=Path(tmp)/"execution.csv"
+            with source.open("w",newline="",encoding="utf-8") as f:
+                w=csv.DictWriter(f,fieldnames=list(source_row)); w.writeheader(); w.writerow(source_row)
+            with adjudications.open("w",newline="",encoding="utf-8") as f:
+                w=csv.DictWriter(f,fieldnames=["event_id"]+REVIEW_FIELDS); w.writeheader()
+                w.writerow({**annotation,"event_id":"unknown"})
+            with self.assertRaisesRegex(ValueError,"unknown adjudication event ID"):
+                generate_template(source,output,adjudications)
+            with adjudications.open("w",newline="",encoding="utf-8") as f:
+                w=csv.DictWriter(f,fieldnames=["event_id"]+REVIEW_FIELDS); w.writeheader()
+                w.writerow({**annotation,"event_id":source_row["event_id"]})
+                w.writerow({**annotation,"event_id":source_row["event_id"]})
+            with self.assertRaisesRegex(ValueError,"duplicate adjudication event ID"):
+                generate_template(source,output,adjudications)
 
     def test_risk_range_and_tick_alignment_are_mandatory(self):
         with self.assertRaises(ValueError):

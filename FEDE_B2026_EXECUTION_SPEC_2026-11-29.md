@@ -1,9 +1,14 @@
-﻿# Fede B-2026 - especificación numérica de ejecución v1
+# Fede B-2026 - especificación numérica de ejecución v2
 
 Fecha: 2026-11-29
 
 ## Propósito
 Convertir adjudicaciones humanas en planes numéricos auditables por evento. El módulo no inventa etiquetas, precios, fills, disparadores de break-even ni rentabilidad.
+
+## Trazabilidad completa
+La hoja complementaria conserva las 71 columnas originales del manifiesto de 423 eventos y añade 14 campos de ejecución (85 columnas en total). Los cuatro campos manuales de texto que colisionan con campos numéricos se renombran con prefijo \`source_\`: entrada, stop, break-even y take-profit.
+
+Puede importar anotaciones de la exportación del libro priorizado de 122 candidatos o de una adjudicación completa de 423. Solo copia los 35 campos definidos por \`fede_b2026_review_schema.py\`; la metadata original del evento sigue siendo la autoridad. Rechaza IDs desconocidos/duplicados y discrepancias en timestamp, fecha, ventana o referencias inmutables del gráfico.
 
 ## Reglas de fuente y supuestos
 - Fuente 2026: riesgo de 0,5-0,7 % y máximo una operación por ventana.
@@ -33,8 +38,16 @@ No limita pérdidas por gaps y no sustituye la verificación de margen, liquidez
 7. Un spec validado no significa que se ejecutó el replay ni que exista rentabilidad.
 
 ## Uso
-Generar hoja complementaria: py -3 fede_b2026_execution_spec.py
-Validar hoja completada: py -3 fede_b2026_execution_spec.py --validate reports/fede_b2026_execution_template_423.csv
+Generar la hoja completa sin anotaciones:
+\`py -3 fede_b2026_execution_spec.py\`
 
-La hoja conserva evidencia de adjudicación y deja vacíos todos los precios y costes no proporcionados.
+Importar el CSV exportado desde el libro priorizado:
+\`py -3 fede_b2026_execution_spec.py --adjudications reports/fede_liquidity_cycle_review_queue/fede_liquidity_cycle_priority_adjudications_122.csv\`
 
+Importar un CSV manual completo de 423 eventos:
+\`py -3 fede_b2026_execution_spec.py --adjudications reports/fede_liquidity_cycle_review_queue/fede_liquidity_cycle_adjudications_completed.csv\`
+
+Validar especificaciones completadas:
+\`py -3 fede_b2026_execution_spec.py --validate reports/fede_b2026_execution_template_423.csv\`
+
+La hoja conserva el contexto original, importa solo anotaciones explícitas y deja vacíos todos los precios y costes no proporcionados. La importación no adjudica, no valida rentabilidad y no ejecuta el replay.
