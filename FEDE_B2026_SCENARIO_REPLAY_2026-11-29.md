@@ -43,6 +43,17 @@ rather than incorrectly moving the entry to the later open.
 These are explicit OHLC research conventions, not observed queue fills, BBO
 execution, or proof that Fede uses every convention.
 
+
+## Position sizing
+
+The bridge uses the validated execution specification's risk-based MNQ contract
+count. Per-contract risk includes stop distance, two-sided adverse slippage and
+round-trip commission. The integer contract count is applied to gross P&L and
+commission; the report keeps risk budget, estimated risk per contract and
+estimated total risk visible. This is still a nominal estimate: gaps can exceed
+the stop, and broker margin, liquidation and account rules are external.
+
+
 ## Historical data audit
 
 Source: **data/multialphas_sample/MNQ_1m_sample.csv**.
@@ -93,10 +104,12 @@ Outputs:
 No live trading, brokerage order routing or automated adjudication is present.
 A completed scenario replay would still not establish out-of-sample
 profitability or authorize real money.
+
+
 ## Verification
 
-- 54/54 focused tests pass across bracket replay, execution-spec validation,
+- 56/56 focused tests pass across bracket replay, execution-spec validation,
   the scenario bridge and the seven-case boundary audit.
-- Full repository suite: 562/562 tests pass.
+- Full repository suite: 564/564 tests pass.
 - The default 423-row template remains blocked with zero ready specs; no
   historical strategy scenarios were executed.

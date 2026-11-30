@@ -59,5 +59,5 @@ The audit status is PASS for data-boundary alignment, not strategy validation.
 ## Verification
 
 - Focused boundary-audit tests: 5/5 pass.
-- Full repository suite: 562/562 tests pass.
+- Full repository suite: 564/564 tests pass.
 - Re-running the audit reproduces the 7/7 boundary matches.

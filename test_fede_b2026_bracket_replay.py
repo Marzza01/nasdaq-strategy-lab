@@ -194,6 +194,20 @@ class BracketReplayTests(unittest.TestCase):
         self.assertEqual(result["entry_reference_price"], 100.0)
         self.assertEqual(result["entry_price"], 100.25)
 
+    def test_contract_multiplier_scales_gross_and_commission(self):
+        plan = replace(self.p, contracts=3)
+        result = replay_bracket(plan, self.b)
+        self.assertEqual(result["gross_per_contract_after_slippage_usd"], 3.0)
+        self.assertEqual(result["gross_after_slippage_usd"], 9.0)
+        self.assertEqual(result["commission_per_contract_usd"], 1.0)
+        self.assertEqual(result["commission_round_trip_usd"], 3.0)
+        self.assertEqual(result["net_usd"], 6.0)
+
+    def test_contract_count_must_be_positive_integer(self):
+        for count in (0, -1, 1.5, True):
+            with self.assertRaisesRegex(ValueError, "positive integer"):
+                replay_bracket(replace(self.p, contracts=count), self.b)
+
 
 if __name__ == "__main__":
     unittest.main()

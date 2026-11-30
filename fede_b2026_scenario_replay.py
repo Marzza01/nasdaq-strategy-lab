@@ -264,6 +264,7 @@ def _replay_execution_row(
         break_even_trigger_at=be_time,
         break_even_trigger_price=be_price,
         entry_reference_price=entry_reference,
+        contracts=validated["sizing"]["contracts"],
     )
     replay = replay_bracket(plan, bars)
     return {
@@ -274,6 +275,11 @@ def _replay_execution_row(
         "entry_reference_price": entry_reference,
         "execution_spec_status": validated["status"],
         "break_even_classification": validated["break_even_classification"],
+        "risk_budget_usd": validated["sizing"]["risk_budget_usd"],
+        "estimated_risk_per_contract_usd": validated["sizing"]["estimated_risk_per_contract_usd"],
+        "estimated_total_risk_usd": validated["sizing"]["estimated_total_risk_usd"],
+        "unused_risk_budget_usd": validated["sizing"]["unused_risk_budget_usd"],
+        "contracts": validated["sizing"]["contracts"],
         **replay,
         "historical_replay_executed": True,
         "live_trading_authorized": False,
@@ -403,9 +409,12 @@ def write_outputs(results: list[dict], csv_path: Path, report: dict, report_path
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     fields = [
         "event_id", "status", "entry_mode", "entry_reference_source",
-        "entry_reference_price", "entry_price", "exit_bar_start", "exit_bar_end",
-        "exit_price", "reason", "ambiguous_stop_target", "break_even_activated",
-        "gross_after_slippage_usd", "commission_round_trip_usd", "net_usd", "errors",
+        "entry_reference_price", "entry_price", "contracts", "risk_budget_usd",
+        "estimated_risk_per_contract_usd", "estimated_total_risk_usd",
+        "exit_bar_start", "exit_bar_end", "exit_price", "reason",
+        "ambiguous_stop_target", "break_even_activated",
+        "gross_after_slippage_usd", "commission_per_contract_usd",
+        "commission_round_trip_usd", "net_usd", "errors",
     ]
     with csv_path.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
@@ -455,6 +464,7 @@ def main(argv: list[str] | None = None) -> int:
         "input_rows": report["input_rows"],
         "ready_specs": report.get("ready_specs", 0),
         "scenarios_executed": report["scenarios_executed"],
+        "filled_scenarios": report.get("filled_scenarios", 0),
         "data_quality": data_report,
         "market_index": report["market_index"],
         "historical_replay_executed": report["historical_replay_executed"],

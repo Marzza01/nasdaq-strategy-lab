@@ -1,21 +1,28 @@
-# Fede B-2026: numerical bracket replay scaffold v2
+# Fede B-2026: numerical bracket replay scaffold v3
 
 Date: 2026-11-29
 
 ## Scope
-The offline module \`fede_b2026_bracket_replay.py\` provides a fixed-bracket MNQ
-simulation primitive and an optional, separately evidenced manual break-even
-scenario. It has only been exercised on synthetic minute-bar paths. It is not a
-complete implementation of Fede's strategy and has not replayed the historical
-423-event queue or the seven earlier visual-priority cases.
 
-## Fixed-bracket assumptions
-- Entry reference: first bar open at the confirmed candidate availability time.
-  No prior-bar close is used as a simulated fill.
+The offline module fede_b2026_bracket_replay.py provides a fixed-bracket MNQ
+simulation primitive, an optional manually evidenced break-even scenario, and
+a contract multiplier. It is not a complete implementation of Fede's strategy.
+The bridge to historical MNQ 1m data is documented separately in
+FEDE_B2026_SCENARIO_REPLAY_2026-11-29.md.
+
+## Entry and bracket assumptions
+
+- Entry reference can be the first bar open or an explicitly verified boundary
+  price supplied by the scenario bridge.
+- Inversion-close references must match the previous 1m bar close; next-bar-open
+  references must match the next 1m bar open. These checks are performed by the
+  scenario bridge, not inferred by the bracket primitive.
 - Fixed stop and target must be finite positive tick-aligned prices; the bracket
-  must remain valid at entry after adverse slippage.
-- One MNQ contract, 0.25-point tick, USD 0.50 per tick. Commission and adverse
-  slippage in whole ticks are supplied explicitly; no zero-cost default.
+  must remain valid at the entry reference after adverse entry slippage.
+- MNQ tick: 0.25 points; USD 0.50 per tick per contract.
+- The scenario bridge supplies the integer contract count calculated from the
+  risk budget. Gross P&L and round-trip commission are multiplied by that count.
+  Commission and adverse slippage are supplied per contract; no zero-cost default.
 - Stop gaps use the worse opening price plus adverse slippage. Target gaps
   receive no favorable opening-price improvement.
 - When both stop and target are touched in the same bar, assume stop first and
@@ -24,8 +31,8 @@ complete implementation of Fede's strategy and has not replayed the historical
   slippage. A complete contiguous minute path to window end is required.
 
 ## Manual break-even scenario
-- BE is disabled unless both \`break_even_trigger_at\` and
-  \`break_even_trigger_price\` are explicitly supplied.
+
+- BE is disabled unless both break-even trigger timestamp and price are supplied.
 - The trigger must be timezone-aware, after entry, inside the same session,
   present in the replay path, tick-aligned and between the actual entry fill
   (including entry slippage) and target.
@@ -36,19 +43,33 @@ complete implementation of Fede's strategy and has not replayed the historical
   If the target is reached in the trigger bar, the target exit occurs before
   any BE stop can activate.
 - A stop at entry is not necessarily net break-even: exit slippage and round-trip
-  commission can still make the result negative. The report separates gross
-  after-slippage P&L from net P&L after commission.
+  commission can still make the result negative.
 - This is a manual scenario convention, not a universal Fede rule. The source
   material does not define a universal BE trigger.
 
+## Sizing limitations
+
+The sizing module estimates contracts from account equity, 0.5-0.7% risk,
+stop distance, two-sided slippage and per-contract commission. This is nominal
+risk only: gaps can exceed the stop, and broker margin, liquidation and account
+rules are not modeled.
+
 ## Gate
-Running \`py -3 fede_b2026_bracket_replay.py\` checks readiness only.
-Current result: blocked_missing_review; seven expected cases;
-\`historical_replay_executed=false\`. A completed visual review would still
-require numeric stop/target evidence, entry convention, explicit BE/no-BE
-scenario, risk budget, sizing and costs. No historical performance is reported.
+
+The bracket primitive's own readiness command checks the visual review gate.
+The integrated scenario bridge also requires manually adjudicated valid cases
+and a complete numeric execution specification. The default 423-event queue
+still has zero ready execution specs; no historical strategy replay has been
+executed and no historical performance is reported.
 
 ## Verification
-20 focused bracket replay tests and 14 execution-specification tests pass.
-The full repository suite is run separately after this change. All replay
-scenarios remain synthetic; no historical trade or profitability claim is made.
+
+- 25 focused bracket replay tests pass.
+- 14 execution-specification tests pass.
+- 12 scenario-bridge tests pass.
+- 5 priority boundary-audit tests pass.
+- Full repository suite: 564/564 tests pass.
+
+Synthetic tests validate mechanics only; they do not establish historical
+strategy profitability, independent out-of-sample performance, or permission
+to trade real money.

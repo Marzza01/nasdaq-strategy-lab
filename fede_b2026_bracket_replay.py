@@ -15,7 +15,7 @@ from fede_b2026_review_validation import (
 )
 
 TICK = 0.25
-USD_PER_TICK = 0.50  # MNQ, one contract
+USD_PER_TICK = 0.50  # MNQ, per contract
 MINUTE = timedelta(minutes=1)
 
 
@@ -51,6 +51,8 @@ class Bracket:
     break_even_trigger_price: float | None = None
     # Optional explicitly adjudicated boundary fill reference before slippage.
     entry_reference_price: float | None = None
+    # Position multiplier; one MNQ contract by default for isolated tests.
+    contracts: int = 1
 
 
 def _exit_result(
@@ -68,15 +70,19 @@ def _exit_result(
     be_activated_at: datetime | None,
     be_trigger_touched: bool,
     entry_reference: int,
+    contracts: int,
 ) -> dict:
     exit_ticks = raw_exit - side * slip
     if exit_ticks <= 0:
         raise ValueError("simulated exit price nonpositive")
+    gross_per_contract = (exit_ticks - entry) * side * USD_PER_TICK
+    commission_total = fee * contracts
     return {
         "status": "simulated_bracket_scenario_only",
         "entry_bar_start": t.isoformat(),
         "entry_reference_price": entry_reference * TICK,
         "entry_price": entry * TICK,
+        "contracts": contracts,
         "exit_bar_start": ts.isoformat(),
         "exit_bar_end": (ts + MINUTE).isoformat(),
         "exit_price": exit_ticks * TICK,
@@ -85,9 +91,11 @@ def _exit_result(
         "break_even_activated": be_active,
         "break_even_activation_at": be_activated_at.isoformat() if be_activated_at else None,
         "break_even_trigger_touched_on_exit_bar": be_trigger_touched,
-        "gross_after_slippage_usd": round((exit_ticks - entry) * side * USD_PER_TICK, 2),
-        "commission_round_trip_usd": fee,
-        "net_usd": round((exit_ticks - entry) * side * USD_PER_TICK - fee, 2),
+        "gross_after_slippage_usd": round(gross_per_contract * contracts, 2),
+        "gross_per_contract_after_slippage_usd": round(gross_per_contract, 2),
+        "commission_per_contract_usd": round(fee, 2),
+        "commission_round_trip_usd": round(commission_total, 2),
+        "net_usd": round(gross_per_contract * contracts - commission_total, 2),
         "fill_model": "minute_OHLC_conservative_assumption",
     }
 
@@ -95,7 +103,8 @@ def _exit_result(
 def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
     """Replay a fixed bracket or a separately evidenced manual BE scenario.
 
-    Entry is the first bar open plus adverse entry slippage.
+    Entry uses entry_reference_price when supplied, otherwise the first bar open,
+    then applies adverse entry slippage. Gross P&L and commission scale by contracts.
     Gap-through stop: opening price (worse than stop), then adverse slip.
     Gap-through target: target, no favorable opening improvement.
     If stop and target are touched within one minute: stop first.
@@ -118,6 +127,8 @@ def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
     slip = plan.slippage_ticks_per_side
     if type(slip) is not int or slip < 0:
         raise ValueError("slippage must be nonnegative integer ticks")
+    if type(plan.contracts) is not int or plan.contracts < 1:
+        raise ValueError("contracts must be a positive integer")
     fee = plan.commission_round_trip_usd
     if isinstance(fee, bool) or not isfinite(fee) or fee < 0:
         raise ValueError("invalid commission")
@@ -208,6 +219,7 @@ def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
             be_activated_at=be_activated_at,
             be_trigger_touched=trigger_touched,
             entry_reference=entry_reference,
+            contracts=plan.contracts,
         )
     raise AssertionError("unreachable")
 
