@@ -235,3 +235,12 @@ No se modificaron parametros, entradas, salidas ni P&L historico. Suite global c
 
 
 El acceso VALIDAR_REVISION_FEDE_B2026.cmd ahora abre un selector de archivo para elegir el CSV exportado desde la consola. Si se cancela, no se altera ningun archivo; si se elige una revision incompleta o invalida, el validador informa sus bloqueos. No se ha creado ni simulado una adjudicacion.
+
+
+## Fede B-2026: ficha objetiva integrada en la revision manual - 2026-11-29
+
+La consola de siete candidatos ahora cruza por event_id tres fuentes independientes del pipeline: candidatos estructurales, diagnosticos de recorrido post-evento y objetivos de sesion completa. Exige igualdad exacta del timestamp IFVG y reconciliacion del precio de inversion. La ficha presenta el objetivo diario/semanal provisional y el pivote de sesion alternativo en campos separados, junto a MFE/MAE y conteos FVG. No completa Daily Bias, modelo, POI, entrada, stop, break-even ni TP.
+
+En estos siete casos, el objetivo PDH/PDL/PWH/PWL no fue tocado en ninguno (0/7); un pivote de sesion alternativo fue tocado en cuatro (4/7). Esto no prueba que Fede use ese pivote ni que hubiera una operacion rentable. Dos candidatos del 25/09 pertenecen a la misma ventana y deben competir por prioridad bajo la regla de una operacion por ventana. Informe: reports/FEDE_B2026_SEVEN_CASE_EVIDENCE_BRIEF_2026-11-29.md.
+
+Se agregaron tres pruebas para joins de evidencia, timestamps y separacion de familias de objetivos. Consola: 15/15 pruebas enfocadas aprobadas. Suite completa del repositorio: 439/439 aprobadas. Las 35 anotaciones manuales siguen vacias; la revision humana continua siendo un gate real.

@@ -107,3 +107,24 @@ Verification after this change:
 - 12 focused console tests pass, including exact timestamp mapping, all seven full-context charts, future-HTF-bar rejection and snapshot-mismatch rejection.
 - 367/367 full repository tests pass.
 - Blank-template gate remains 0 adjudicated / 7 pending / incomplete / blocked.
+
+
+## Revision acelerada: ficha objetiva de evidencia por candidato - 2026-11-29
+
+La consola ahora carga y cruza por event_id tres archivos fuente:
+- event_review_candidates_132.csv: barrido, timestamp de disponibilidad IFVG, temporalidad, zona FVG, precio de inversion, target PD/semana y conteos de FVG.
+- post_event_path_diagnostics_132.csv: MFE/MAE y toque del target PD/semana.
+- full_session_target_research_132.csv: pivote de sesion alternativo, distancia y toque durante la ventana.
+
+Los tres joins requieren IDs unicos, coincidencia exacta de timestamp IFVG y reconciliacion del precio de inversion. Cualquier fuente ausente, evento duplicado o timestamp discrepante bloquea la consola.
+
+Resultado descriptivo de los siete candidatos:
+- Objetivo PDH/PDL/PWH/PWL tocado: 0/7.
+- Pivote de sesion alternativo tocado: 4/7.
+- El pivote alternativo no esta confirmado como objetivo de Fede y no es una se?al.
+- Dos candidatos del 25/09 son del mismo barrido/ventana, en 5m y 15m; no se pueden contar como dos operaciones independientes.
+
+La ficha se muestra en cada caso y se exporta como reports/FEDE_B2026_SEVEN_CASE_EVIDENCE_BRIEF_2026-11-29.md. Ningun campo subjetivo se autocompleta. Se conserva el estado 0 adjudicados / 7 pendientes.
+
+
+Verificacion final de la revision acelerada: 15/15 pruebas enfocadas y 439/439 pruebas de todo el repositorio aprobadas. El launcher ABRIR_REVISION_FEDE_B2026.cmd regenera la consola y abre reports/fede_b2026_review_console/index.html. La adjudicacion manual sigue en 0/7 hasta que se revisen los graficos.

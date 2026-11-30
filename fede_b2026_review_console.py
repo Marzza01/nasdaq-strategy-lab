@@ -124,6 +124,136 @@ def _fmt_direction(value: str) -> str:
     return {1: "Alcista (+1)", -1: "Bajista (-1)", 0: "Neutra (0)"}.get(direction, "?")
 
 
+EVENT_EVIDENCE_FILES = {
+    "candidate": Path("reports") / "fede_b2026_event_review_candidates_132.csv",
+    "path": Path("reports") / "fede_b2026_post_event_path_diagnostics_132.csv",
+    "full": Path("reports") / "fede_b2026_full_session_target_research_132.csv",
+}
+
+
+def _index_event_csv(path: Path, label: str) -> dict[str, dict[str, str]]:
+    if not path.is_file():
+        raise FileNotFoundError(f"{label} evidence file not found: {path}")
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    indexed = {row.get("event_id", ""): row for row in rows}
+    if "" in indexed or len(indexed) != len(rows):
+        raise ValueError(f"{label} evidence has missing or duplicate event_id values")
+    return indexed
+
+
+def load_event_evidence(
+    root: Path, rows: list[dict[str, str]]
+) -> dict[str, dict[str, dict[str, str]]]:
+    indexes = {
+        name: _index_event_csv(root / relative, name)
+        for name, relative in EVENT_EVIDENCE_FILES.items()
+    }
+    result: dict[str, dict[str, dict[str, str]]] = {}
+    for template_row in rows:
+        event_id = template_row["event_id"]
+        if any(event_id not in index for index in indexes.values()):
+            raise ValueError(f"{event_id}: missing objective event evidence")
+        candidate = indexes["candidate"][event_id]
+        path = indexes["path"][event_id]
+        full = indexes["full"][event_id]
+        if candidate.get("ifvg_available_at") != template_row.get("candidate_timestamp"):
+            raise ValueError(f"{event_id}: candidate evidence timestamp mismatch")
+        if path.get("ifvg_available_at") != template_row.get("candidate_timestamp"):
+            raise ValueError(f"{event_id}: post-event path timestamp mismatch")
+        if int(candidate.get("candidate_timeframe_minutes", "0")) != int(event_id.split("|")[3].removesuffix("m")):
+            raise ValueError(f"{event_id}: candidate timeframe mismatch")
+        if abs(float(candidate["inversion_close"]) - float(path["entry_proxy_inversion_close"])) > 1e-8:
+            raise ValueError(f"{event_id}: inversion price does not reconcile")
+        result[event_id] = {"candidate": candidate, "path": path, "full": full}
+    return result
+
+
+def _bool_label(value: str) -> str:
+    normalized = str(value).strip().lower()
+    if normalized in {"true", "1", "yes"}:
+        return "Si"
+    if normalized in {"false", "0", "no"}:
+        return "No"
+    return "No disponible"
+
+
+def _case_evidence_html(evidence: dict[str, dict[str, str]]) -> str:
+    candidate, path, full = evidence["candidate"], evidence["path"], evidence["full"]
+    direction = {"1": "+1", "-1": "-1"}.get(candidate.get("sweep_direction", ""), "no verificada")
+    target_touched = _bool_label(path.get("target_proxy_touched", ""))
+    alt_touched = _bool_label(full.get("target_proxy_touched_within_strategy_window", ""))
+    values = [
+        ("Barrido detectado", f'{candidate.get("sweep_available_at", "")} | nivel {candidate.get("level_name", "")} | {candidate.get("level_price", "")}'),
+        ("IFVG disponible", f'{candidate.get("ifvg_available_at", "")} | {candidate.get("candidate_timeframe_minutes", "")}m | direccion estructural {direction}'),
+        ("Zona FVG", f'{candidate.get("fvg_lower", "")} - {candidate.get("fvg_upper", "")} | cierre de inversion {candidate.get("inversion_close", "")}'),
+        ("Objetivo diario/semanal provisional", f'{candidate.get("candidate_target_name", "")} | distancia {candidate.get("candidate_target_distance_points", "")} puntos | tocado: {target_touched}'),
+        ("Pivote de sesion alternativo", f'{full.get("target_proxy_type", "")} | distancia {full.get("target_proxy_distance_points", "")} puntos | tocado: {alt_touched}'),
+        ("FVG en el recorrido", f'{candidate.get("fvg_path_count", "")} detectados | {candidate.get("fvg_path_count_untouched", "")} sin tocar'),
+        ("Excursion posterior", f'MFE {path.get("max_favorable_excursion_points", "")} puntos | MAE {path.get("max_adverse_excursion_points", "")} puntos'),
+    ]
+    cells = "".join(
+        f'<div><b>{html.escape(label)}</b><span>{html.escape(value)}</span></div>'
+        for label, value in values
+    )
+    return (
+        '<section class="evidence-card">'
+        '<h3>Ficha objetiva del evento (datos, no adjudicacion)</h3>'
+        f'<div class="evidence-grid">{cells}</div>'
+        '<p>Los dos objetivos son familias de proxies distintas. El pivote de sesion no esta confirmado como objetivo de Fede. MFE/MAE describen el recorrido posterior desde el cierre IFVG; no representan P&amp;L, una operacion ejecutable ni un win rate. No se han inferido Daily Bias, modelo, entrada, stop o salida.</p>'
+        '</section>'
+    )
+
+
+def build_evidence_brief(
+    rows: list[dict[str, str]], evidence_by_id: dict[str, dict[str, dict[str, str]]]
+) -> str:
+    lines = [
+        "# Fede B-2026: ficha objetiva de los siete candidatos",
+        "",
+        "Generado al cruzar tres CSV de investigacion por event_id y timestamp exacto.",
+        "",
+        "**Importante:** este informe no adjudica modelos ni senales. PDH/PDL/PWH/PWL y los pivotes de sesion son familias de proxies distintas; ninguno se presenta como objetivo oficial de Fede. MFE/MAE son excursiones retrospectivas, no P&L.",
+        "",
+        "| Fecha / ventana | IFVG | TF | Barrido | Zona FVG | Cierre IFVG | Objetivo diario/semanal | Tocado | Pivote de sesion alternativo | Tocado | MFE | MAE |",
+        "|---|---|---:|---:|---:|---:|---:|---|---|---|---:|---:|",
+    ]
+    daily_touches = 0
+    pivot_touches = 0
+    window_counts: dict[tuple[str, str], int] = {}
+    for row in rows:
+        e = evidence_by_id[row["event_id"]]
+        c, p, f = e["candidate"], e["path"], e["full"]
+        date_window = row["event_id"].split("|")[:2]
+        daily_touches += str(p["target_proxy_touched"]).strip().lower() == "true"
+        pivot_touches += str(f["target_proxy_touched_within_strategy_window"]).strip().lower() == "true"
+        key = (date_window[0], date_window[1])
+        window_counts[key] = window_counts.get(key, 0) + 1
+        lines.append(
+            f'| {" / ".join(date_window)} | {c["ifvg_available_at"]} | {c["candidate_timeframe_minutes"]}m '
+            f'| {c["level_name"]} {c["level_price"]} ({c["sweep_direction"]}) '
+            f'| {c["fvg_lower"]} - {c["fvg_upper"]} | {c["inversion_close"]} '
+            f'| {c["candidate_target_name"]} ({c["candidate_target_distance_points"]} pt) '
+            f'| {_bool_label(p["target_proxy_touched"])} '
+            f'| {f["target_proxy_type"]} ({f["target_proxy_distance_points"]} pt) '
+            f'| {_bool_label(f["target_proxy_touched_within_strategy_window"])} '
+            f'| {p["max_favorable_excursion_points"]} | {p["max_adverse_excursion_points"]} |'
+        )
+    duplicate_windows = [key for key, count in window_counts.items() if count > 1]
+    lines += [
+        "",
+        "## Hallazgos",
+        "",
+        f"- Objetivo diario/semanal provisional tocado: {daily_touches}/{len(rows)}.",
+        f"- Pivote de sesion alternativo tocado: {pivot_touches}/{len(rows)}.",
+        "- Que un pivote alternativo se toque no demuestra que Fede lo utilice ni que existiera una operacion ejecutable y rentable.",
+        "- Los conteos FVG y las excursiones posteriores ayudan a priorizar la revision visual; no seleccionan automaticamente una entrada.",
+        f"- Grupos fecha/ventana duplicados: {', '.join(date + ' ' + window for date, window in duplicate_windows) if duplicate_windows else 'ninguno'}. La regla de una operacion por ventana exige resolver la prioridad antes de contarlos como operaciones independientes.",
+        "- Los siete casos siguen sin adjudicacion. Daily Bias, modelo, POI, entrada, stop, break-even y take-profit permanecen sin confirmar.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def _context_html(context: dict[str, str], chart: Path, event_id: str, output_dir: Path) -> str:
     src = os.path.relpath(chart.resolve(), output_dir.resolve()).replace("\\", "/")
     as_of = html.escape(context.get("context_as_of_ifvg_available_at", ""))
@@ -176,7 +306,7 @@ def _control(field: str, value: str, event_index: int) -> str:
     field_id = f"e{event_index}-{field}"
     common = f'id="{field_id}" data-event-index="{event_index}" data-field="{field}"'
     if field in CHOICES:
-        options = ['<option value="">— Sin decidir —</option>']
+        options = ['<option value="">Sin decidir</option>']
         for choice in CHOICES[field]:
             selected = " selected" if value == choice else ""
             options.append(
@@ -210,6 +340,7 @@ def build_console_html(
             raise FileNotFoundError(f"chart not found for {row['event_id']}: {chart}")
         local_charts[row["event_id"]] = chart
     context_by_id, context_charts = load_context_assets(root, rows)
+    event_evidence = load_event_evidence(root, rows)
 
     nav_items = []
     cards = []
@@ -218,6 +349,7 @@ def build_console_html(
         chart = local_charts[event_id]
         image_src = os.path.relpath(chart, output_dir.resolve()).replace("\\", "/")
         context_html = _context_html(context_by_id[event_id], context_charts[event_id], event_id, output_dir)
+        evidence_html = _case_evidence_html(event_evidence[event_id])
         safe_event = html.escape(event_id)
         parts = event_id.split("|")
         date = parts[0] if parts else event_id
@@ -248,6 +380,7 @@ def build_console_html(
             f'<summary><span class="case-title">{html.escape(date)} · {html.escape(window)} · {html.escape(timeframe)}</span>'
             f'<span class="pill" id="case-status-{index}">Pendiente</span></summary>'
             f'<div class="case-body"><div class="metadata">{"".join(metadata)}</div>'
+            f'{evidence_html}'
             f'<p class="event-id">{safe_event}</p>'
             f'<a class="chart-link" href="{html.escape(image_src, quote=True)}" target="_blank" rel="noopener">Abrir gráfico SVG a tamaño completo</a>'
             f'<img class="chart" src="{html.escape(image_src, quote=True)}" alt="Gráfico de {safe_event}">'
@@ -289,6 +422,11 @@ summary{display:flex;justify-content:space-between;gap:10px;align-items:center;p
 .event-id{font:11px Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
 .chart-link{display:inline-block;margin:3px 0 10px;color:var(--accent);font-weight:600}.chart{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:7px;background:#fff}
 .warning{background:var(--warn);border:1px solid #f1dfaa;border-radius:7px;padding:9px 11px;font-size:12px}
+.evidence-card{margin:12px 0;padding:12px;border:1px solid #b8c8dc;border-radius:8px;background:#f5f8fc}
+.evidence-card h3{font-size:13px;margin:0 0 9px}.evidence-card p{font-size:11px;color:#596579;margin:10px 0 0}
+.evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.evidence-grid>div{display:flex;flex-direction:column;gap:3px;padding:8px;background:#fff;border:1px solid #dce4ef;border-radius:6px;font-size:11px}
+.evidence-grid span{overflow-wrap:anywhere}
 .context-details{margin:14px 0;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc}
 .context-details>summary{background:#eef3fa;color:#1e3a5f;font-weight:700;border-radius:8px}
 .context-body{padding:12px}.context-asof,.context-selection,.context-caveat{font-size:12px;color:#475569}
@@ -466,6 +604,9 @@ def generate() -> Path:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     page = build_console_html(rows, headers)
     OUTPUT_HTML.write_text(page, encoding="utf-8")
+    evidence = load_event_evidence(ROOT, rows)
+    brief = REPORTS / "FEDE_B2026_SEVEN_CASE_EVIDENCE_BRIEF_2026-11-29.md"
+    brief.write_text(build_evidence_brief(rows, evidence), encoding="utf-8")
     return OUTPUT_HTML
 
 

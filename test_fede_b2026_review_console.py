@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime
 from pathlib import Path
 
-from fede_b2026_review_console import FIELDS, GROUPS, SCHEMA, build_console_html, load_context_assets, load_template, validate_context_row
+from fede_b2026_review_console import FIELDS, GROUPS, SCHEMA, build_console_html, build_evidence_brief, load_context_assets, load_event_evidence, load_template, validate_context_row
 
 
 class FedeB2026ReviewConsoleTests(unittest.TestCase):
@@ -48,6 +48,37 @@ class FedeB2026ReviewConsoleTests(unittest.TestCase):
                     close_time = datetime.fromisoformat(context[f"{tf}_bar_{index}_end"])
                     self.assertLessEqual(close_time, event_time)
 
+    def test_objective_evidence_joins_all_seven_cases_and_reconciles_timestamps(self):
+        rows, _ = load_template()
+        evidence = load_event_evidence(Path(__file__).resolve().parent, rows)
+        self.assertEqual(len(evidence), 7)
+        for row in rows:
+            joined = evidence[row["event_id"]]
+            self.assertEqual(joined["candidate"]["ifvg_available_at"], row["candidate_timestamp"])
+            self.assertEqual(joined["path"]["ifvg_available_at"], row["candidate_timestamp"])
+            self.assertAlmostEqual(
+                float(joined["candidate"]["inversion_close"]),
+                float(joined["path"]["entry_proxy_inversion_close"]),
+            )
+
+    def test_console_shows_target_families_separately_without_auto_labels(self):
+        rows, headers = load_template()
+        page = build_console_html(rows, headers)
+        self.assertEqual(page.count('class="evidence-card"'), 7)
+        self.assertIn("Objetivo diario/semanal provisional", page)
+        self.assertIn("Pivote de sesion alternativo", page)
+        self.assertIn("no representan P&amp;L", page)
+        self.assertIn("No se han inferido Daily Bias, modelo, entrada, stop o salida", page)
+        self.assertTrue(all(not (row.get(field) or "").strip() for row in rows for field in FIELDS))
+
+    def test_evidence_brief_flags_same_window_duplicate_candidates(self):
+        rows, _ = load_template()
+        evidence = load_event_evidence(Path(__file__).resolve().parent, rows)
+        brief = build_evidence_brief(rows, evidence)
+        self.assertIn("Grupos fecha/ventana duplicados: 2026-09-25", brief)
+        self.assertIn("Pivote de sesion alternativo tocado: 4/7", brief)
+        self.assertIn("no se presenta como objetivo oficial de Fede", brief)
+
     def test_context_validator_rejects_future_higher_timeframe_bar(self):
         rows, _ = load_template()
         contexts, _ = load_context_assets(Path(__file__).resolve().parent, rows)
@@ -81,7 +112,7 @@ class FedeB2026ReviewConsoleTests(unittest.TestCase):
         page = build_console_html(rows, headers)
         for field in FIELDS:
             self.assertIn('data-field="' + field + '"', page)
-        self.assertIn("— Sin decidir —", page)
+        self.assertIn("Sin decidir", page)
         self.assertIn("Sin etiquetas automaticas", page)
 
     def test_console_uses_relative_svg_paths(self):
