@@ -1,7 +1,7 @@
 """Offline MNQ bracket replay research scaffold; not the Fede strategy.
 
-No market-data retrieval, broker, or order routing. The CLI checks evidence
-readiness only. Numerical bracket execution is tested on synthetic paths.
+No market-data retrieval, broker, or order routing. Numerical bracket execution
+is tested on synthetic paths. Manual BE is an explicit scenario, never inferred.
 """
 from __future__ import annotations
 from dataclasses import dataclass
@@ -45,15 +45,63 @@ class Bracket:
     target: float
     slippage_ticks_per_side: int
     commission_round_trip_usd: float
+    # Optional manually evidenced scenario. Trigger is checked at the named
+    # minute bar; if reached, the BE stop becomes active on the next bar.
+    break_even_trigger_at: datetime | None = None
+    break_even_trigger_price: float | None = None
+
+
+def _exit_result(
+    *,
+    t: datetime,
+    ts: datetime,
+    raw_exit: int,
+    entry: int,
+    side: int,
+    slip: int,
+    fee: float,
+    reason: str,
+    ambiguous: bool,
+    be_active: bool,
+    be_activated_at: datetime | None,
+    be_trigger_touched: bool,
+) -> dict:
+    exit_ticks = raw_exit - side * slip
+    if exit_ticks <= 0:
+        raise ValueError("simulated exit price nonpositive")
+    return {
+        "status": "simulated_bracket_scenario_only",
+        "entry_bar_start": t.isoformat(),
+        "entry_price": entry * TICK,
+        "exit_bar_start": ts.isoformat(),
+        "exit_bar_end": (ts + MINUTE).isoformat(),
+        "exit_price": exit_ticks * TICK,
+        "reason": reason,
+        "ambiguous_stop_target": ambiguous,
+        "break_even_activated": be_active,
+        "break_even_activation_at": be_activated_at.isoformat() if be_activated_at else None,
+        "break_even_trigger_touched_on_exit_bar": be_trigger_touched,
+        "gross_after_slippage_usd": round((exit_ticks - entry) * side * USD_PER_TICK, 2),
+        "commission_round_trip_usd": fee,
+        "net_usd": round((exit_ticks - entry) * side * USD_PER_TICK - fee, 2),
+        "fill_model": "minute_OHLC_conservative_assumption",
+    }
 
 
 def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
-    """Fixed bracket only. No BE or position sizing inferred from Fede.
+    """Replay a fixed bracket or a separately evidenced manual BE scenario.
 
+    Entry is the first bar open plus adverse entry slippage.
     Gap-through stop: opening price (worse than stop), then adverse slip.
     Gap-through target: target, no favorable opening improvement.
-    If both touched within one minute: stop first. At window end: last
-    bar close, then adverse slip. These are simulation assumptions, not fills.
+    If stop and target are touched within one minute: stop first.
+    If a manual BE trigger is touched, it is confirmed only at that bar's
+    close; the entry-price stop activates on the next minute bar. This avoids
+    inventing an intrabar path or same-bar stop movement.
+    At window end: last bar close, then adverse slip.
+
+    These are OHLC simulation assumptions, not observed order fills or
+    universal source rules from Fede.
     """
     t = plan.available_at
     if t.tzinfo is None or t.second or t.microsecond:
@@ -70,6 +118,15 @@ def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
     if isinstance(fee, bool) or not isfinite(fee) or fee < 0:
         raise ValueError("invalid commission")
     stop, target = ticks(plan.stop), ticks(plan.target)
+    be_at, be_price = plan.break_even_trigger_at, plan.break_even_trigger_price
+    if (be_at is None) != (be_price is None):
+        raise ValueError("manual break-even requires both trigger timestamp and price")
+    be_trigger = ticks(be_price) if be_price is not None else None
+    if be_at is not None:
+        if be_at.tzinfo is None or be_at.second or be_at.microsecond:
+            raise ValueError("break-even trigger must be timezone-aware and minute aligned")
+        if be_at <= t or strategy_window(be_at) != window:
+            raise ValueError("break-even trigger must be after entry in the same window")
     local = t.astimezone(NEW_YORK)
     end = datetime.combine(local.date(), WINDOWS[window][1], tzinfo=NEW_YORK)
     if not bars:
@@ -79,70 +136,86 @@ def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
     for bar in bars:
         if bar.start.tzinfo is None or bar.start != expected or bar.start >= end:
             raise ValueError("bars must be contiguous from availability within window")
-        o,h,l,c = (ticks(x) for x in (bar.open,bar.high,bar.low,bar.close))
-        if not l <= min(o,c) <= max(o,c) <= h:
+        o, h, l, c = (ticks(x) for x in (bar.open, bar.high, bar.low, bar.close))
+        if not l <= min(o, c) <= max(o, c) <= h:
             raise ValueError("invalid OHLC")
-        normalized.append((bar.start,o,h,l,c))
+        normalized.append((bar.start, o, h, l, c))
         expected += MINUTE
     if expected != end:
         raise ValueError("incomplete path to window end")
+    if be_at is not None and be_at not in {item[0] for item in normalized}:
+        raise ValueError("break-even trigger timestamp is not present in the replay path")
+
     side = plan.side
     opening = normalized[0][1]
-    entry = opening + side*slip
-    if entry <= 0 or not ((opening-stop)*side > 0 and (target-opening)*side > 0 and
-            (entry-stop)*side > 0 and (target-entry)*side > 0):
-        return {"status":"not_filled_invalid_bracket_at_open"}
-    for ts,o,h,l,c in normalized:
+    entry = opening + side * slip
+    if entry <= 0 or not (
+        (opening - stop) * side > 0 and (target - opening) * side > 0
+        and (entry - stop) * side > 0 and (target - entry) * side > 0
+    ):
+        return {"status": "not_filled_invalid_bracket_at_open"}
+
+    if be_trigger is not None and not (
+        (be_trigger - entry) * side > 0 and (target - be_trigger) * side > 0
+    ):
+        raise ValueError("break-even trigger must lie between actual entry and target")
+
+    be_active = False
+    be_activated_at: datetime | None = None
+    for ts, o, h, l, c in normalized:
+        active_stop = entry if be_active else stop
         adverse = l if side == 1 else h
         favorable = h if side == 1 else l
-        if (o-stop)*side <= 0:
-            raw,reason,ambiguous = o,"stop_gap",False
-        elif (o-target)*side >= 0:
-            raw,reason,ambiguous = target,"target_gap",False
-        elif (adverse-stop)*side <= 0:
-            raw,reason,ambiguous = stop,"stop", (favorable-target)*side >= 0
-        elif (favorable-target)*side >= 0:
-            raw,reason,ambiguous = target,"target",False
-        elif ts+MINUTE == end:
-            raw,reason,ambiguous = c,"window_close",False
+        trigger_touched = (
+            be_trigger is not None and ts == be_at
+            and (favorable - be_trigger) * side >= 0
+        )
+        if (o - active_stop) * side <= 0:
+            raw, reason, ambiguous = o, ("break_even_gap" if be_active else "stop_gap"), False
+        elif (o - target) * side >= 0:
+            raw, reason, ambiguous = target, "target_gap", False
+        elif (adverse - active_stop) * side <= 0:
+            raw, reason = active_stop, ("break_even_stop" if be_active else "stop")
+            ambiguous = (favorable - target) * side >= 0
+        elif (favorable - target) * side >= 0:
+            raw, reason, ambiguous = target, "target", False
+        elif ts + MINUTE == end:
+            raw, reason, ambiguous = c, "window_close", False
         else:
+            if trigger_touched:
+                be_active = True
+                be_activated_at = ts + MINUTE
             continue
-        exit_ticks = raw-side*slip
-        if exit_ticks <= 0:
-            raise ValueError("simulated exit price nonpositive")
-        return {
-            "status":"simulated_fixed_bracket_only",
-            "entry_bar_start":t.isoformat(),
-            "entry_price":entry*TICK,
-            "exit_bar_start":ts.isoformat(),
-            "exit_bar_end":(ts+MINUTE).isoformat(),
-            "exit_price":exit_ticks*TICK,
-            "reason":reason,
-            "ambiguous_stop_target":ambiguous,
-            "gross_after_slippage_usd":(exit_ticks-entry)*side*USD_PER_TICK,
-            "commission_round_trip_usd":fee,
-            "net_usd":round((exit_ticks-entry)*side*USD_PER_TICK-fee,2),
-        }
+
+        return _exit_result(
+            t=t, ts=ts, raw_exit=raw, entry=entry, side=side, slip=slip,
+            fee=fee, reason=reason, ambiguous=ambiguous, be_active=be_active,
+            be_activated_at=be_activated_at,
+            be_trigger_touched=trigger_touched,
+        )
     raise AssertionError("unreachable")
 
 
-def readiness(review_path: Path=DEFAULT_INPUT, template_path: Path=TEMPLATE) -> dict:
+def readiness(review_path: Path = DEFAULT_INPUT, template_path: Path = TEMPLATE) -> dict:
     template, headers = read_rows(template_path)
     if not review_path.is_file():
-        return {"status":"blocked_missing_review","expected_cases":len(template),
-                "historical_replay_executed":False}
+        return {"status": "blocked_missing_review", "expected_cases": len(template),
+                "historical_replay_executed": False}
     rows, actual_headers = read_rows(review_path)
-    if set(headers)-set(actual_headers):
-        return {"status":"blocked_missing_review_columns","historical_replay_executed":False}
+    if set(headers) - set(actual_headers):
+        return {"status": "blocked_missing_review_columns", "historical_replay_executed": False}
     report = validate_rows(rows, template)
     return {
-        "status": "blocked_missing_numeric_execution_spec" if report["backtest_gate"]=="pass"
+        "status": "blocked_missing_numeric_execution_spec" if report["backtest_gate"] == "pass"
                   else "blocked_review_gate",
-        "review":json_report(report),
-        "missing_execution_fields":["numeric stop and target prices with pre-entry evidence",
-            "explicit entry timing and fill convention", "verified break-even rule or explicit no-BE research scenario",
-            "risk budget and contract sizing", "commission and slippage assumptions"],
-        "historical_replay_executed":False,
+        "review": json_report(report),
+        "missing_execution_fields": [
+            "numeric stop and target prices with pre-entry evidence",
+            "explicit entry timing and fill convention",
+            "verified break-even rule or explicit no-BE research scenario",
+            "risk budget and contract sizing", "commission and slippage assumptions",
+        ],
+        "historical_replay_executed": False,
     }
 
 
