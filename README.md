@@ -1,13 +1,13 @@
 # Nasdaq Strategy Lab
 
-Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B (Fede / IFVG e invalidación con filtro SMT) y C (híbrido). Los modelos actuales son proxies experimentales, no reproducciones verificadas de las reglas de sus autores.
+InvestigaciÃ³n de tres hipÃ³tesis independientes: A (Fabio / perfil y flujo), B (Fede / IFVG e invalidaciÃ³n con filtro SMT) y C (hÃ­brido). Los modelos actuales son proxies experimentales, no reproducciones verificadas de las reglas de sus autores.
 
 ## Estado al 2026-11-28
-- Primera evaluación común de los tres modelos sobre 132 sesiones ES/NQ/MNQ de 09:30 a 11:30 ET, 120 barras de un minuto por sesión.
-- A (perfil OHLCV aproximado): migración 827 trades, PF 0,788, -$4.526; rechazo 699 trades, PF 0,834, -$2.929.
+- Primera evaluaciÃ³n comÃºn de los tres modelos sobre 132 sesiones ES/NQ/MNQ de 09:30 a 11:30 ET, 120 barras de un minuto por sesiÃ³n.
+- A (perfil OHLCV aproximado): migraciÃ³n 827 trades, PF 0,788, -$4.526; rechazo 699 trades, PF 0,834, -$2.929.
 - B refinado: 518 trades, PF 0,639, -$5.145,50.
-- C migración+B: 61 trades, PF 0,704, -$485,50. C rechazo+B: 21 trades, PF 1,036, +$18; el resultado se vuelve negativo con $1 adicional por operación y no demuestra ventaja.
-- La aproximación A asigna el volumen de cada barra al precio típico; no hay delta, footprint ni profundidad. No es la estrategia privada de Fabio.
+- C migraciÃ³n+B: 61 trades, PF 0,704, -$485,50. C rechazo+B: 21 trades, PF 1,036, +$18; el resultado se vuelve negativo con $1 adicional por operaciÃ³n y no demuestra ventaja.
+- La aproximaciÃ³n A asigna el volumen de cada barra al precio tÃ­pico; no hay delta, footprint ni profundidad. No es la estrategia privada de Fabio.
 - Fede: subtitulos primarios de Dias 22/26/28/34/37/38/47 y estrategia definitiva 2026 consolidados en `FEDE_PRIMARY_RULEBOOK_2026-11-28.md`.
 - Guards aislados para CISD, SMT a favor del HTF y claridad de temporalidades: `fede_context_rules.py`. No son un modelo de entradas completo.
 - Revision visual B-2026: `fede_b2026_visual_review.py` y `reports/fede_b2026_visual_review/index.html`; 25 graficos con contexto semanal/diario/4H/1H/15m, edad IFVG auditada en 41 pares, 9 clusters multi-TF (22 pares) con perfil de antiguedad y matriz HTF causal; sin etiquetas automaticas ni backtest.
@@ -22,7 +22,7 @@ Investigación de tres hipótesis independientes: A (Fabio / perfil y flujo), B 
 - Features de order flow Fabio desde trades NQ: `fabio_orderflow_features.py`; un d?a de features, no backtest.
 - Diseno del hibrido C sin sobre-filtrado: `HYBRID_MODEL_DESIGN_2026-11-28.md`; pendiente hasta validar A/B.
 - 439 pruebas tecnicas; el numero de pruebas no mide rentabilidad.
-- Sin feed en vivo, sin broker, sin órdenes y sin dinero real.
+- Sin feed en vivo, sin broker, sin Ã³rdenes y sin dinero real.
 
 ## Comandos
 ```powershell
@@ -56,8 +56,8 @@ py -3 -m unittest test_fede_b2026_visual_review.py -v
 py -3 -m unittest discover -q
 ```
 
-## Límites
-OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximados y el proveedor no identifica en la página pública los contratos fechados ni el ajuste de rollover del sample. Los resultados no son expectativas de ingresos ni garantías futuras. No comprar datos ni conectar ejecución real sin autorización expresa.
+## LÃ­mites
+OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximados y el proveedor no identifica en la pÃ¡gina pÃºblica los contratos fechados ni el ajuste de rollover del sample. Los resultados no son expectativas de ingresos ni garantÃ­as futuras. No comprar datos ni conectar ejecuciÃ³n real sin autorizaciÃ³n expresa.
 
 - Revision humana Fede B-2026: FEDE_B2026_MANUAL_REVIEW_WORKFLOW_2026-11-28.md; consola offline reports/fede_b2026_review_console/index.html, siete casos, timestamp de evento y 35 campos manuales; mapea toda la evidencia del motor sin autoetiquetar. Exporta CSV/JSON y valida con fede_b2026_review_validation.py.
 - Integridad de datos de Fabio: `tick_bar_reconciliation.py` reconstruye velas 1m desde 710.815 ticks NQ y 1.481.669 ticks ES; 1.380 minutos por mercado, seis campos OHLCV/trade_count con coincidencia exacta. Reporte `reports/tick_bar_reconciliation_2026-11-09.json`; no valida completitud del proveedor ni rentabilidad.
@@ -144,3 +144,5 @@ Se creo un libro Excel priorizado con los 106 primeros candidatos unicos y los 1
 
 
 Verificacion del libro priorizado (2026-11-29): 3/3 pruebas enfocadas aprobadas; 122 filas, 35 campos manuales por fila, 122 hipervinculos a graficos y 27 grupos de desplegables. La exportacion inicial contiene cero anotaciones (correctamente) y el validador incremental devuelve not_started, cero errores estructurales y 423 casos pendientes. Se descubren 518 pruebas en total; la suite completa anterior de 515/515 habia pasado antes de agregar este modulo aislado. No se afirma que la suite de 518 se haya ejecutado completa. Evidencia: reports/fede_liquidity_cycle_priority_workbook_validation_2026-11-29.json.
+
+- Fede B-2026 execution specification: fede_b2026_execution_spec.py creates a supplementary 423-case sheet, validates manually evidenced entry/stop/target/break-even inputs, enforces 0.5-0.7% risk and one trade per window, and sizes MNQ using explicit commission/slippage. Research assumptions remain labeled; no backtest or profitability claim is created. See FEDE_B2026_EXECUTION_SPEC_2026-11-29.md.

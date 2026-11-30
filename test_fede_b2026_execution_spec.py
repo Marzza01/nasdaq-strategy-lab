@@ -1,0 +1,112 @@
+import csv
+import tempfile
+import unittest
+from datetime import datetime, timedelta
+from pathlib import Path
+from fede_b2026_execution_spec import size_mnq, cost_sensitivity, generate_template, validate_execution_row, validate_rows
+
+class ExecutionSpecTests(unittest.TestCase):
+    def valid_row(self):
+        candidate=datetime.fromisoformat("2026-11-09T10:58:00-05:00")
+        return {
+            "event_id":"2026-11-09|ny_am_0930_1100|case-1","candidate_timestamp":candidate.isoformat(),
+            "review_status":"adjudicated_valid","opportunity_model":"manipulation","trade_direction":"long","risk_percent":"0.5",
+            "target_type_verified":"PDH","source_entry_trigger":"IFVG body close","source_stop_reference":"creator candle extreme",
+            "source_break_even_rule":"manual intermediate swing","source_take_profit_rule":"nearest external liquidity",
+            "source_video_timestamp":"14:05","reviewer_notes":"Chart reviewed; evidence recorded.",
+            "entry_mode":"next_bar_open_assumption","entry_timestamp":(candidate+timedelta(minutes=1)).isoformat(),
+            "entry_price":"100.00","stop_reference":"ifvg_creator_candle_extreme","stop_price":"99.00",
+            "target_reference":"PDH","target_price":"102.00","break_even_mode":"disabled",
+            "break_even_trigger_timestamp":"","break_even_trigger_price":"","account_equity_usd":"10000",
+            "commission_round_trip_usd":"1.50","slippage_ticks_per_side":"1","execution_status":"ready_for_scenario_replay",
+        }
+
+    def test_sizing_includes_round_trip_costs(self):
+        r=size_mnq(100,99,10000,0.5,1.5,1)
+        self.assertEqual(r["risk_budget_usd"],50)
+        self.assertEqual(r["estimated_risk_per_contract_usd"],4.5)
+        self.assertEqual(r["contracts"],11)
+        self.assertEqual(r["estimated_total_risk_usd"],49.5)
+
+    def test_valid_spec_is_not_a_backtest(self):
+        r=validate_execution_row(self.valid_row())
+        self.assertEqual(r["status"],"spec_validated_for_scenario_replay")
+        self.assertFalse(r["historical_replay_executed"])
+        self.assertEqual(r["entry_mode_classification"],"research_assumption_not_source_rule")
+
+    def test_source_close_entry_requires_same_timestamp(self):
+        row=self.valid_row()
+        row["entry_mode"]="inversion_close"
+        row["entry_timestamp"]=row["candidate_timestamp"]
+        self.assertEqual(validate_execution_row(row)["status"],"spec_validated_for_scenario_replay")
+
+    def test_retest_must_be_later_than_candidate(self):
+        row=self.valid_row()
+        row["entry_mode"]="retest"
+        row["entry_timestamp"]=row["candidate_timestamp"]
+        self.assertIn("retest must occur after",validate_execution_row(row)["errors"][0])
+
+    def test_pullback_remains_blocked(self):
+        row=self.valid_row()
+        row["opportunity_model"]="pullback"
+        self.assertIn("pullback/unknown model remains blocked",validate_execution_row(row)["errors"][0])
+
+    def test_target_must_match_adjudicated_target_type(self):
+        row=self.valid_row()
+        row["target_reference"]="Session_Pivot"
+        self.assertIn("must match",validate_execution_row(row)["errors"][0])
+
+    def test_manual_break_even_is_explicit_and_bounded(self):
+        row=self.valid_row()
+        row["entry_mode"]="inversion_close"
+        row["entry_timestamp"]=row["candidate_timestamp"]
+        row["break_even_mode"]="first_intermediate_swing_manual"
+        row["break_even_trigger_timestamp"]="2026-11-09T10:59:00-05:00"
+        row["break_even_trigger_price"]="101.00"
+        self.assertEqual(validate_execution_row(row)["status"],"spec_validated_for_scenario_replay")
+        row["break_even_trigger_price"]="102.00"
+        self.assertIn("between entry and target",validate_execution_row(row)["errors"][0])
+
+    def test_cost_sensitivity_requires_explicit_inputs(self):
+        grid=cost_sensitivity(self.valid_row(),[1.5,3.0],[1,2])
+        self.assertEqual(len(grid),4)
+        self.assertGreaterEqual(grid[0]["contracts"],grid[-1]["contracts"])
+        with self.assertRaises(ValueError):
+            cost_sensitivity(self.valid_row(),[],[1])
+
+    def test_one_trade_per_session_is_enforced(self):
+        a=self.valid_row()
+        b=dict(a)
+        b["event_id"]="2026-11-09|ny_am_0930_1100|case-2"
+        result=validate_rows([a,b])
+        self.assertEqual(result["status"],"invalid")
+        self.assertTrue(any("one-trade-per-session" in e for e in result["errors"]))
+
+    def test_template_preserves_evidence_and_does_not_invent_prices(self):
+        source_row={"event_id":"2026-11-09|ny_am_0930_1100|case-1","candidate_timestamp":"2026-11-09T10:58:00-05:00",
+            "review_status":"pending","source_video_timestamp":"14:05","reviewer_notes":"pending manual review",
+            "entry_trigger":"IFVG close","stop_reference":"creator candle","break_even_rule":"manual","take_profit_rule":"liquidity"}
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"source.csv"
+            output=Path(tmp)/"execution.csv"
+            with source.open("w",newline="",encoding="utf-8") as f:
+                w=csv.DictWriter(f,fieldnames=list(source_row))
+                w.writeheader()
+                w.writerow(source_row)
+            summary=generate_template(source,output)
+            with output.open(newline="",encoding="utf-8-sig") as f:
+                row=next(csv.DictReader(f))
+            self.assertEqual(summary["source_rows"],1)
+            self.assertEqual(row["execution_status"],"blocked_review_pending")
+            self.assertEqual(row["source_stop_reference"],"creator candle")
+            self.assertEqual(row["entry_price"],"")
+            self.assertEqual(row["commission_round_trip_usd"],"")
+
+    def test_risk_range_and_tick_alignment_are_mandatory(self):
+        with self.assertRaises(ValueError):
+            size_mnq(100,99,10000,0.8,1.5,1)
+        with self.assertRaises(ValueError):
+            size_mnq(100,99.1,10000,0.5,1.5,1)
+
+if __name__=="__main__":
+    unittest.main()
