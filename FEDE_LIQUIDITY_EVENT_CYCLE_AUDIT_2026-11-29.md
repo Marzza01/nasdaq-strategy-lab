@@ -59,3 +59,23 @@ No model parameter was optimized. No candidate is treated as a trade. Existing f
 - Focused cycle/matcher tests: 13 passed.
 - Full repository suite after integration: 498/498 passed.
 - The 657-row optimized matcher result matched the cached reference keys and FVG-path diagnostics exactly.
+
+
+## Aclaraci?n y ampliaci?n de la cola - 2026-11-29
+
+La cifra 106 de la secci?n anterior debe leerse como 106 primeros candidatos estructurales ?nicos por ventana, no como 106 operaciones ni setups validados. La pol?tica seleccionaba el primer IFVG disponible; por ello, un primer candidato inv?lido no debe bloquear el an?lisis de candidatos posteriores.
+
+La nueva cola conserva los 423 sweeps ?nicos que originaron 657 variantes IFVG:
+- 106 primeros candidatos con hora de confirmaci?n ?nica.
+- 8 ventanas con empate exacto (16 candidatos empatados), ahora preservados.
+- 301 candidatos posteriores para revisar solo si los anteriores se adjudican inv?lidos.
+- Variantes 1m/5m/15m del mismo sweep agrupadas como un ?nico evento.
+- 423 gr?ficos top-down y 423 snapshots HTF causales.
+- 35 campos manuales en blanco por evento.
+
+El primer candidato v?lido de la ventana, no el primer evento estructural bruto, es el que debe determinar la operaci?n. Despu?s de TP o SL, no se cuenta otra operaci?n en esa ventana. Ver reports/fede_liquidity_cycle_review_queue/README.md.
+
+No se ha realizado backtest de estos 423 eventos. Ning?n resultado autoriza dinero real.
+
+
+Verificacion posterior de la cola: 6/6 pruebas enfocadas y 504/504 pruebas de todo el repositorio aprobadas. La validacion del paquete completo confirma 423/423 graficos, 423/423 contextos, 14.805 campos manuales vacios y timestamps HTF causales. Evidencia: reports/fede_liquidity_cycle_review_validation_2026-11-29.json.

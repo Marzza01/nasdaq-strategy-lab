@@ -1,0 +1,60 @@
+{
+  "status": "chronological_human_review_queue_only_not_strategy_backtest",
+  "source_sessions": 132,
+  "timeframe_match_rows": 657,
+  "unique_sweep_events": 423,
+  "date_window_groups": 114,
+  "unique_earliest_candidates": 106,
+  "exact_time_tie_windows": 8,
+  "exact_time_tie_candidates": 16,
+  "later_candidates": 301,
+  "first_candidate_tie_candidates": 16,
+  "timeframe_variant_distribution": {
+    "1": 260,
+    "2": 92,
+    "3": 71
+  },
+  "candidate_timeframe_distribution": {
+    "1": 400,
+    "5": 16,
+    "15": 7
+  },
+  "exactly_one_untouched_fvg_proxy_count": 22,
+  "first_candidate_count": 106,
+  "manual_fields_per_candidate": 35,
+  "manual_fields_all_blank": true,
+  "chart_count_expected": 423,
+  "charts_generated": 423,
+  "all_htf_context_causal": true,
+  "first_candidate_reconciliation": "PASS: unique earliest candidates exactly match the previously reported 106; tied windows are now retained instead of rejected",
+  "outputs": [
+    "reports/fede_liquidity_cycle_review_queue/index.html",
+    "reports/fede_liquidity_cycle_review_queue/fede_liquidity_cycle_review_queue_423.csv",
+    "reports/fede_liquidity_cycle_review_queue/fede_liquidity_cycle_review_template_423.csv",
+    "reports/fede_liquidity_cycle_review_queue/fede_liquidity_cycle_review_htf_context_423.csv",
+    "reports/fede_liquidity_cycle_review_queue/charts/"
+  ],
+  "limitations": [
+    "The first candidate in a window is only the earliest structural sweep/IFVG candidate, not an adjudicated valid trade.",
+    "If the first candidate is invalid, later candidates remain available for review; if a valid trade reaches TP or SL, later same-window candidates must not be counted as another trade.",
+    "Exact-time ties are retained as alternatives and are not arbitrarily ranked.",
+    "Timeframe variants of the same sweep are one candidate group, not independent trades; the reviewer must decide which timeframe, if any, is visually clear.",
+    "The geometric FVG counts and touched/untouched labels are engineering proxies, not a mechanical definition of visual clarity.",
+    "PDH/PDL/PWH/PWL targets are candidate proxies, not a complete liquidity map or confirmed Fede target.",
+    "Daily Bias, day quality, external versus internal liquidity, POI, model sequence, entry, stop, break-even and take-profit remain manual.",
+    "No P&L, fees, slippage, fills, broker, live orders or profitability are simulated."
+  ],
+  "live_trading_authorized": false,
+  "verification": {
+    "queue_focused_tests": 6,
+    "full_repository_tests": 504,
+    "full_repository_tests_passed": true,
+    "asset_validation": "PASS",
+    "charts": 423,
+    "template_rows": 423,
+    "htf_context_rows": 423,
+    "manual_fields_all_blank": true,
+    "all_htf_context_causal": true,
+    "timeframe_variants_reconciled": true
+  }
+}

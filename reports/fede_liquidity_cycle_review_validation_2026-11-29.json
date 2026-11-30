@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "date": "2026-11-29",
+  "focused_queue_tests": 6,
+  "full_repository_tests": 504,
+  "full_repository_tests_passed": true,
+  "review_queue": {
+    "unique_sweep_events": 423,
+    "timeframe_match_rows": 657,
+    "date_window_groups": 114,
+    "unique_earliest_candidates": 106,
+    "exact_time_tie_windows": 8,
+    "exact_time_tie_candidate_groups": 16,
+    "later_candidates_preserved": 301,
+    "charts": 423,
+    "template_rows": 423,
+    "htf_context_rows": 423,
+    "manual_fields_per_candidate": 35,
+    "manual_fields_all_blank": true,
+    "all_htf_context_causal": true,
+    "timeframe_variants_reconciled": true
+  },
+  "limitations": [
+    "No trade outcomes or P&L are inferred.",
+    "No live trading is authorized."
+  ]
+}

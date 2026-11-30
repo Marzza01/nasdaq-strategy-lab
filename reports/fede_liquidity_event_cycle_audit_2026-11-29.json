@@ -146,5 +146,11 @@
     "focused_cycle_and_matcher_tests": 13,
     "full_repository_tests": 498,
     "full_repository_tests_passed": true
-  }
+  },
+  "candidate_selection_interpretation": "The legacy 106 count is the unique earliest structural sweep/IFVG candidate in a date/window, not a validated trade. If it is adjudicated invalid, later candidates remain reviewable; after a valid trade reaches TP or SL, no second same-window trade is counted.",
+  "earliest_unique_structural_candidates_per_window": 106,
+  "exact_time_tie_windows_preserved_in_new_queue": 8,
+  "exact_time_tie_candidate_groups_preserved": 16,
+  "later_structural_candidate_groups_preserved": 301,
+  "legacy_one_trade_per_window_field_names_are_not_trade_counts": true
 }

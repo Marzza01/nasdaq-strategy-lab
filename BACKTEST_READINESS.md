@@ -324,3 +324,24 @@ La optimizacion de matching usa buckets IFVG ordenados por fecha/ventana/direcci
 
 
 Verificacion final de esta integracion (2026-11-29): 498/498 pruebas de todo el repositorio aprobadas. Incluye 8 pruebas del audit de siete casos, 13 pruebas de ciclos/matching y el resto de pruebas existentes. Esto verifica el software y la consistencia del replay, no rentabilidad.
+
+
+## Cola cronologica de revision Fede B-2026 - 2026-11-29
+
+La selecci?n previa de 106 fue corregida en su interpretaci?n: no son 106 trades ni 106 setups validados, sino el candidato estructural con confirmaci?n IFVG m?s temprana y ?nica por ventana. El primer evento bruto puede ser inv?lido, por lo que no se deben descartar los posteriores.
+
+Se gener? una cola con:
+- 423 sweeps ?nicos a partir de 657 pares sweep/IFVG agrupados por evento y variantes de timeframe.
+- 114 ventanas fecha/sesi?n; 106 candidatos iniciales sin empate; 8 ventanas con empate exacto (16 candidatos empatados); 301 alternativas posteriores conservadas.
+- 423 gr?ficos top-down y 423 matrices de contexto HTF. Los cierres 4H/1H/15m fueron comprobados <= al timestamp de disponibilidad IFVG.
+- 35 campos de adjudicaci?n manual en blanco para los 423 eventos (14.805 celdas vac?as); no se autoasignan Daily Bias, POI, modelo ni entradas.
+- 22/106 candidatos iniciales muestran exactamente una FVG geom?tricamente intacta bajo la m?trica proxy. No equivale a claridad visual confirmada.
+
+Pol?tica de revisi?n: examinar en orden cronol?gico; si un candidato es inv?lido, avanzar al siguiente; despu?s de un trade v?lido y su TP o SL, no contar otra operaci?n en la misma ventana. Las variantes 1m/5m/15m del mismo sweep no son trades independientes. Los empates exactos se conservan, sin prioridad inventada.
+
+Launcher: ABRIR_REVISION_CICLOS_FEDE.cmd. Regeneraci?n desde datos fuente: REGENERAR_REVISION_CICLOS_FEDE.cmd. Salida: reports/fede_liquidity_cycle_review_queue/.
+
+Esta cola no calcula P&L, no confirma setups, no demuestra rentabilidad y no habilita dinero real.
+
+
+Verificacion final de la cola de ciclos (2026-11-29): 6/6 pruebas enfocadas y 504/504 pruebas del repositorio aprobadas. El validador confirma 423 graficos, 423 filas de contexto, 35 campos vacios por evento y timestamps HTF causales. Evidencia: reports/fede_liquidity_cycle_review_validation_2026-11-29.json.

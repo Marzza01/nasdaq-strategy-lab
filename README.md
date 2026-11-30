@@ -114,3 +114,9 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 
 - Fede B-2026 reclaim-latency audit: fede_b2026_priority_reclaim_latency_audit.py checks raw penetration/reclaim bars, IFVG inversion closes, FVG availability timing, and duplicate multi-timeframe events for the seven visual-priority cases. Report: FEDE_B2026_PRIORITY_RECLAIM_LATENCY_AUDIT_2026-11-29.md. No candidate is auto-adjudicated.
 - Repeated liquidity-cycle sensitivity: fede_liquidity_event_cycle_audit.py tests every penetration/reclaim cycle after the prior reclaim, then applies an outcome-blind one-trade-per-window selector. It is separate from the first-reclaim baseline and does not establish valid trades or profitability. Its grouped binary-search matcher reproduces the prior 657-row reference output exactly. Report: FEDE_LIQUIDITY_EVENT_CYCLE_AUDIT_2026-11-29.md.
+
+
+- Fede liquidity-cycle review queue: fede_liquidity_cycle_review_queue.py groups 657 timeframe matches into 423 unique sweep events, preserves exact-time ties and later alternatives, and generates 423 causal top-down charts plus a 35-field blank review template. Open with ABRIR_REVISION_CICLOS_FEDE.cmd; validate assets with VALIDAR_REVISION_CICLOS_FEDE.cmd; rebuild from source with REGENERAR_REVISION_CICLOS_FEDE.cmd. Queue is review-only, not a backtest.
+
+
+Review-queue verification: 6 focused queue tests and 504/504 full-repository tests passed. Asset validator confirms 423/423 charts, 423/423 context rows, all manual fields blank, and causal HTF timestamps. Evidence: reports/fede_liquidity_cycle_review_validation_2026-11-29.json.
