@@ -1,0 +1,22 @@
+{
+  "status": "deduplicated_packet_ready_for_manual_adjudication",
+  "source_candidate_rows": 7,
+  "unique_sweep_events": 6,
+  "alternative_timeframe_groups": 1,
+  "manual_decision_fields": 35,
+  "manual_decision_fields_populated": 0,
+  "manual_adjudications_completed": 0,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_trading_authorized": false,
+  "source_sha256": {
+    "chronology_csv": "cb8ad7fd1a05b32de46a298652cd865fd04c881fb813f1e6ecb78d18b29bf5e1",
+    "event_time_context_csv": "622d66567e75664ffe6916480d96a681d4922bc619921fea1f04195be551e72c",
+    "manual_template_csv": "ab84b0a93c62cd795be748c33cbd2253a58942161d32ba4f701b5cc368e3b9ef"
+  },
+  "outputs": [
+    "reports\\fede_b2026_manual_adjudication_packet_6_unique_2026-11-30.csv",
+    "reports\\fede_b2026_manual_adjudication_packet_summary_2026-11-30.json",
+    "FEDE_B2026_MANUAL_ADJUDICATION_PACKET_6_UNIQUE_2026-11-30.md"
+  ]
+}

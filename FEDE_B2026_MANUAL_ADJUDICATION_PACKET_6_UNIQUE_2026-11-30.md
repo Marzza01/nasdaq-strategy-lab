@@ -1,0 +1,43 @@
+# B-2026 — paquete de adjudicación manual deduplicado
+
+Fecha: 2026-11-30
+
+## Resultado
+
+- Filas fuente: 7
+- Eventos únicos: 6
+- Grupos con temporalidades alternativas: 1
+- Campos de decisión manual: 35
+- Campos de decisión ya completados: 0
+
+## Orden de revisión
+
+| Prioridad | Fecha | Penetración ET | Clase cronológica | TF principal / alternativas | Contexto causal |
+|---:|---|---|---|---|---|
+| 1 | 2026-06-03 | 09:50 | same_window_same_bar_reclaim | 1m / 1 | causal_context_and_level_mapping_complete |
+| 1 | 2026-10-07 | 10:26 | same_window_same_bar_reclaim | 1m / 1 | causal_context_and_level_mapping_complete |
+| 1 | 2026-10-14 | 08:36 | same_window_same_bar_reclaim | 1m / 1 | causal_context_and_level_mapping_complete |
+| 2 | 2026-07-31 | 10:07 | same_window_delayed_reclaim | 5m / 5 | causal_context_and_level_mapping_complete |
+| 3 | 2026-08-07 | 08:31 | cross_window_or_outside_penetration | 5m / 5 | causal_context_and_level_mapping_complete |
+| 3 | 2026-09-25 | 01:32 | cross_window_or_outside_penetration | 5m / 5;15 | causal_context_and_level_mapping_complete |
+
+## Regla de deduplicación
+
+Los candidatos 5m y 15m del 25 de septiembre comparten el mismo barrido, nivel y recuperación. Se conservan en un único caso de revisión, con ambas temporalidades documentadas. No se cuentan como dos operaciones.
+
+## Instrucciones de adjudicación
+
+1. Abrir el gráfico asociado y contrastarlo con la estrategia definitiva 2026 y las lecciones fuente.
+2. Registrar Daily Bias desde estructura y contexto, no desde color de vela o PDCC aislado.
+3. Verificar liquidez externa, POI y reacción, modelo de oportunidad e IFVG con cierre de cuerpo.
+4. Identificar objetivo real y confirmar entrada, stop, regla BE y TP con timestamps disponibles en ese momento.
+5. Si un elemento no está claro o no existe evidencia suficiente, marcar no-trade/pendiente; no rellenar por inferencia.
+
+El paquete conserva todos los campos de decisión vacíos. La creación del paquete no constituye adjudicación, señal ni backtest.
+
+## Archivos
+
+- reports\fede_b2026_manual_adjudication_packet_6_unique_2026-11-30.csv
+- reports\fede_b2026_manual_adjudication_packet_summary_2026-11-30.json
+- fede_b2026_manual_adjudication_packet.py
+- test_fede_b2026_manual_adjudication_packet.py
