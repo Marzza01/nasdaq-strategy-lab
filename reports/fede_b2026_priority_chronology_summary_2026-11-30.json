@@ -1,0 +1,39 @@
+{
+  "status": "chronology_audit_complete_manual_adjudication_only",
+  "candidate_rows": 7,
+  "unique_sweep_groups": 6,
+  "same_window_candidate_rows": 4,
+  "cross_window_or_outside_candidate_rows": 3,
+  "same_bar_reclaim_rows": 3,
+  "same_window_delayed_reclaim_rows": 1,
+  "cross_window_or_outside_rows": 3,
+  "duplicate_timeframe_rows": 2,
+  "unique_sweep_groups_by_chronology": {
+    "same_window_same_bar_reclaim": 3,
+    "cross_window_or_outside_penetration": 2,
+    "same_window_delayed_reclaim": 1
+  },
+  "ifvg_body_close_verified_rows": 7,
+  "manual_review_required_rows": 7,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_trading_authorized": false,
+  "interpretation": [
+    "Session alignment is an engineering chronology check, not a newly asserted Fede rule.",
+    "Cross-window or outside-window penetration is flagged for manual source review, not automatically rejected.",
+    "No universal maximum reclaim delay or FVG age is inferred from the source.",
+    "Alternative timeframes attached to the same level/reclaim are one liquidity event, not multiple trades.",
+    "A confirmed IFVG body close is necessary evidence for the studied pattern, not proof of a complete setup.",
+    "Targets and FVG counts remain proxies; no P&L, win rate or profitability is inferred."
+  ],
+  "source_counts": {
+    "priority_candidates": 7,
+    "unique_penetration_reclaim_events": 6,
+    "source_delayed_reclaims": 4
+  },
+  "outputs": [
+    "reports\\fede_b2026_priority_chronology_audit_2026-11-30.csv",
+    "reports\\fede_b2026_priority_chronology_summary_2026-11-30.json",
+    "FEDE_B2026_PRIORITY_CHRONOLOGY_AUDIT_2026-11-30.md"
+  ]
+}
