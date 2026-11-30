@@ -1,0 +1,47 @@
+{
+  "status": "review_template_only_no_bias_or_trade_signals",
+  "rows": 264,
+  "windows": {
+    "asia_0800_0930": 132,
+    "ny_am_0930_1100": 132
+  },
+  "context_complete": 256,
+  "context_incomplete": 8,
+  "bias_annotations_completed": 0,
+  "automatic_bias_labels": 0,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "source_rules": {
+    "daily_bias": "Manual review only; not derived from candle direction or PDCC alone.",
+    "timeframe_order": "Weekly context, then daily, 4H and 1H; descend only when higher-timeframe structure is clear.",
+    "evidence": "Structure, relevant liquidity, FVG/order block, reaction and order flow must be documented.",
+    "weekly_conflict": "Weekly is context; the primary rulebook gives greater weight to daily and 4H when they disagree.",
+    "pdcc": "Previous Day Candle Close is context, not a standalone Daily Bias formula.",
+    "primary_sources": [
+      {
+        "lesson": "Daily Bias — Day 22",
+        "url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg",
+        "timestamps": "01:00-10:00 HTF; 10:00-16:00 PDH/PDL/PDCC; 19:00-25:00 execution; 28:00-32:00 structure/continuation"
+      },
+      {
+        "lesson": "When NOT to trade — Day 37",
+        "url": "https://www.youtube.com/watch?v=nc1xNRpbQqk",
+        "timestamps": "00:00-02:00 five questions; 04:00-16:00 HTF pillars and split bias; 26:00-30:00 no-trade"
+      },
+      {
+        "lesson": "Top-down analysis — Day 47",
+        "url": "https://www.youtube.com/watch?v=IBQs-wdBQ6g",
+        "timestamps": "00:00-14:00 HTF context and execution; 20:00-28:00 avoid forcing confirmations"
+      },
+      {
+        "lesson": "Definitive strategy 2026",
+        "url": "https://www.youtube.com/watch?v=IzV6U0RjU7k",
+        "timestamps": "07:32-08:45 session windows; 09:56-13:08 three models and HTF context"
+      }
+    ]
+  },
+  "outputs": [
+    "reports\\fede_daily_bias_review_264.csv",
+    "reports\\fede_daily_bias_review_summary_2026-11-30.json"
+  ]
+}
