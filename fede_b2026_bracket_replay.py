@@ -49,6 +49,8 @@ class Bracket:
     # minute bar; if reached, the BE stop becomes active on the next bar.
     break_even_trigger_at: datetime | None = None
     break_even_trigger_price: float | None = None
+    # Optional explicitly adjudicated boundary fill reference before slippage.
+    entry_reference_price: float | None = None
 
 
 def _exit_result(
@@ -65,6 +67,7 @@ def _exit_result(
     be_active: bool,
     be_activated_at: datetime | None,
     be_trigger_touched: bool,
+    entry_reference: int,
 ) -> dict:
     exit_ticks = raw_exit - side * slip
     if exit_ticks <= 0:
@@ -72,6 +75,7 @@ def _exit_result(
     return {
         "status": "simulated_bracket_scenario_only",
         "entry_bar_start": t.isoformat(),
+        "entry_reference_price": entry_reference * TICK,
         "entry_price": entry * TICK,
         "exit_bar_start": ts.isoformat(),
         "exit_bar_end": (ts + MINUTE).isoformat(),
@@ -148,12 +152,23 @@ def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
 
     side = plan.side
     opening = normalized[0][1]
-    entry = opening + side * slip
+    entry_reference = (
+        opening if plan.entry_reference_price is None
+        else ticks(plan.entry_reference_price)
+    )
+    entry = entry_reference + side * slip
     if entry <= 0 or not (
-        (opening - stop) * side > 0 and (target - opening) * side > 0
-        and (entry - stop) * side > 0 and (target - entry) * side > 0
+        (entry_reference - stop) * side > 0
+        and (target - entry_reference) * side > 0
+        and (entry - stop) * side > 0
+        and (target - entry) * side > 0
     ):
-        return {"status": "not_filled_invalid_bracket_at_open"}
+        status = (
+            "not_filled_invalid_bracket_at_open"
+            if plan.entry_reference_price is None
+            else "not_filled_invalid_bracket_at_entry_reference"
+        )
+        return {"status": status}
 
     if be_trigger is not None and not (
         (be_trigger - entry) * side > 0 and (target - be_trigger) * side > 0
@@ -192,6 +207,7 @@ def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
             fee=fee, reason=reason, ambiguous=ambiguous, be_active=be_active,
             be_activated_at=be_activated_at,
             be_trigger_touched=trigger_touched,
+            entry_reference=entry_reference,
         )
     raise AssertionError("unreachable")
 

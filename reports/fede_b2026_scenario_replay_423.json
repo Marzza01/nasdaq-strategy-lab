@@ -1,0 +1,27 @@
+{
+  "status": "blocked_no_ready_execution_specs",
+  "input_rows": 423,
+  "ready_specs": 0,
+  "scenarios_executed": 0,
+  "results": [],
+  "historical_replay_executed": false,
+  "live_trading_authorized": false,
+  "message": "No rows are marked ready_for_scenario_replay; no historical scenario was run.",
+  "data_source": "C:\\Users\\Marcelo\\Documents\\Proyectos_AI\\nasdaq-strategy-lab\\data\\multialphas_sample\\MNQ_1m_sample.csv",
+  "data_quality": {
+    "status": "PASS",
+    "rows": 181440,
+    "first_local": "2026-05-25T18:00:00-04:00",
+    "last_local": "2026-11-25T16:59:00-05:00",
+    "duplicate_timestamps": 0,
+    "invalid_ohlcv_rows": 0,
+    "off_tick_ohlc_values": 0,
+    "timestamp_convention": "UTC bar start, converted to America/New_York"
+  },
+  "market_index": {
+    "trading_dates": 132,
+    "complete_strategy_windows": 264,
+    "incomplete_strategy_windows": []
+  },
+  "spec_source": "C:\\Users\\Marcelo\\Documents\\Proyectos_AI\\nasdaq-strategy-lab\\reports\\fede_b2026_execution_template_423.csv"
+}

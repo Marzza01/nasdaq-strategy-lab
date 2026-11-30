@@ -175,5 +175,25 @@ class BracketReplayTests(unittest.TestCase):
             replay_bracket(replace(plan, break_even_trigger_at=datetime.fromisoformat("2026-11-09T11:01:00-05:00")), bars)
 
 
+    def test_explicit_close_reference_is_used_before_first_bar_gap(self):
+        plan = replace(self.p, entry_reference_price=100.0)
+        bars = [replace(self.b[0], open=103, high=104, low=102.5, close=103.5), self.b[1]]
+        result = replay_bracket(plan, bars)
+        self.assertEqual(result["entry_reference_price"], 100.0)
+        self.assertEqual(result["entry_price"], 100.25)
+        self.assertEqual(result["reason"], "target_gap")
+        self.assertEqual(result["exit_price"], 101.75)
+
+    def test_explicit_entry_reference_must_keep_bracket_valid(self):
+        plan = replace(self.p, entry_reference_price=100.0, stop=100.0)
+        result = replay_bracket(plan, self.b)
+        self.assertEqual(result["status"], "not_filled_invalid_bracket_at_entry_reference")
+
+    def test_default_entry_reference_remains_first_bar_open(self):
+        result = replay_bracket(self.p, self.b)
+        self.assertEqual(result["entry_reference_price"], 100.0)
+        self.assertEqual(result["entry_price"], 100.25)
+
+
 if __name__ == "__main__":
     unittest.main()
