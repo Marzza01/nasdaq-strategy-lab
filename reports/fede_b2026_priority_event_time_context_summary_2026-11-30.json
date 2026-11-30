@@ -1,0 +1,35 @@
+{
+  "status": "event_time_context_audit_complete_manual_adjudication_only",
+  "unique_sweep_events": 6,
+  "source_candidate_rows": 7,
+  "events_with_causal_context_complete": 6,
+  "events_with_incomplete_context": 0,
+  "sweep_level_exact_matches": 6,
+  "target_level_exact_matches": 6,
+  "events_with_all_pre_event_htf_bars": 6,
+  "manual_daily_bias_adjudications": 0,
+  "automatic_daily_bias_labels": 0,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_trading_authorized": false,
+  "important_limits": [
+    "The snapshot uses only prior-day/prior-week levels and fully completed 15m, 60m and 240m bars available before penetration.",
+    "The event-time OHLC snapshot is not a Daily Bias or HTF structure adjudication.",
+    "A matching PDH/PDL/PWH/PWL level confirms data mapping only, not that the sweep is valid under Fede's visual rules.",
+    "Cross-window and outside-window penetrations remain flagged by the chronology audit; context reconstruction does not make them in-window setups.",
+    "Order Flow, POI reaction, entry trigger, stop, break-even and take-profit still require source-backed manual adjudication.",
+    "No signals, backtest trades, P&L or profitability claims are produced."
+  ],
+  "source_sha256": {
+    "priority_chronology_csv": "cb8ad7fd1a05b32de46a298652cd865fd04c881fb813f1e6ecb78d18b29bf5e1",
+    "daily_context_parquet": "77478250d3949767bc4a2d56994134c33aae0982e58c81f3ee93e78ace0d3657",
+    "15m_bars_parquet": "9cf7333a47c520c8ee441157b82c282525295f2c014bec84cef4642b036eabec",
+    "60m_bars_parquet": "710c869f2122bc83fc36f765696a388599728dace87b532c4e4b8736c18ab5ac",
+    "240m_bars_parquet": "72608e639ff7184191baf7a42138aa0cc86fe5309f0d158c9090e51ac8a3261d"
+  },
+  "outputs": [
+    "reports\\fede_b2026_priority_event_time_context_2026-11-30.csv",
+    "reports\\fede_b2026_priority_event_time_context_summary_2026-11-30.json",
+    "FEDE_B2026_PRIORITY_EVENT_TIME_CONTEXT_2026-11-30.md"
+  ]
+}
