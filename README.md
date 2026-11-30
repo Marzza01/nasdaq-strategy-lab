@@ -107,3 +107,6 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 - Auditoria de compatibilidad A/B/C (2026-11-29): cross_model_portfolio_audit.py compara dos carteras de pesos fijos sobre las 132 sesiones OHLCV, con correlaciones diarias, P&L mensual y sensibilidad de costes. No optimiza pesos ni simula ejecucion simultanea. Informe CROSS_MODEL_PORTFOLIO_AUDIT_2026-11-29.md; CSV diario reports/cross_model_portfolio_daily_2026-11-29.csv.
 
 - Revision incremental Fede B-2026: `fede_b2026_incremental_review.py` permite validar adjudicaciones por caso sin debilitar la puerta completa de siete eventos. La regla de una operacion por ventana se conserva. Launcher: `VALIDAR_REVISION_FEDE_B2026_INCREMENTAL.cmd`; guia: `FEDE_B2026_INCREMENTAL_REVIEW_2026-11-29.md`. La elegibilidad incremental no ejecuta replay ni autoriza trading.
+
+
+- Trade-level exclusive portfolio diagnostic: exclusive_portfolio_replay.py evaluates the five frozen A/B/C proxies with one MNQ position at a time, full 1-minute exit-bar occupancy, overlap/tie rejection, and all 120 fixed priority permutations. Launcher: SIMULAR_CARTERA_EXCLUSIVA.cmd. Report: EXCLUSIVE_PORTFOLIO_REPLAY_2026-11-29.md. Research-only; not out-of-sample or live.

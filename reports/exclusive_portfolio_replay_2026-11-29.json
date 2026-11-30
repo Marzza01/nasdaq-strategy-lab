@@ -1,0 +1,1942 @@
+{
+  "status": "one_position_trade_level_hypothetical_not_oos_not_live",
+  "source_report": "reports/amt_ohlcv_multiday_132.json",
+  "source_sha256": "39305de94fd39e5cb3e4fbce8991e8cc1911fef3bb8d51a9f1934fdc3427cc9b",
+  "source_sessions": 132,
+  "source_date_range": [
+    "2026-05-26",
+    "2026-11-25"
+  ],
+  "instrument": "MNQ",
+  "contracts": 1,
+  "point_value_usd": 2.0,
+  "source_costs": {
+    "instrument": "MNQ",
+    "contracts": 1,
+    "point_value_usd": 2.0,
+    "round_trip_fee_usd": 1.5,
+    "slippage_points_per_side": 0.25,
+    "stop_points": 20.0,
+    "target_points": 30.0,
+    "max_holding_bars": 15,
+    "stop_first_if_both_touched": true
+  },
+  "candidate_trade_count": 2126,
+  "independent_books_gross_net_usd": -13068.0,
+  "standalone_model_metrics": {
+    "A_migration_breakout": {
+      "trades": 827,
+      "wins": 312,
+      "losses": 514,
+      "flat": 1,
+      "win_rate_pct": 37.7267,
+      "profit_factor": 0.78789,
+      "gross_profit_usd": 16812.0,
+      "gross_loss_usd": 21338.0,
+      "net_usd": -4526.0,
+      "mean_trade_usd": -5.4728,
+      "median_trade_usd": -42.0,
+      "max_closed_trade_drawdown_usd": 4700.0,
+      "max_consecutive_losses": 12
+    },
+    "A_value_rejection": {
+      "trades": 699,
+      "wins": 265,
+      "losses": 433,
+      "flat": 1,
+      "win_rate_pct": 37.9113,
+      "profit_factor": 0.833688,
+      "gross_profit_usd": 14682.5,
+      "gross_loss_usd": 17611.5,
+      "net_usd": -2929.0,
+      "mean_trade_usd": -4.1903,
+      "median_trade_usd": -42.0,
+      "max_closed_trade_drawdown_usd": 3019.0,
+      "max_consecutive_losses": 11
+    },
+    "B_refined_baseline": {
+      "trades": 518,
+      "wins": 170,
+      "losses": 348,
+      "flat": 0,
+      "win_rate_pct": 32.8185,
+      "profit_factor": 0.638506,
+      "gross_profit_usd": 9088.5,
+      "gross_loss_usd": 14234.0,
+      "net_usd": -5145.5,
+      "mean_trade_usd": -9.9334,
+      "median_trade_usd": -42.0,
+      "max_closed_trade_drawdown_usd": 5227.0,
+      "max_consecutive_losses": 10
+    },
+    "C_migration_context": {
+      "trades": 61,
+      "wins": 22,
+      "losses": 39,
+      "flat": 0,
+      "win_rate_pct": 36.0656,
+      "profit_factor": 0.703602,
+      "gross_profit_usd": 1152.5,
+      "gross_loss_usd": 1638.0,
+      "net_usd": -485.5,
+      "mean_trade_usd": -7.959,
+      "median_trade_usd": -42.0,
+      "max_closed_trade_drawdown_usd": 559.5,
+      "max_consecutive_losses": 9
+    },
+    "C_rejection_context": {
+      "trades": 21,
+      "wins": 9,
+      "losses": 12,
+      "flat": 0,
+      "win_rate_pct": 42.8571,
+      "profit_factor": 1.035714,
+      "gross_profit_usd": 522.0,
+      "gross_loss_usd": 504.0,
+      "net_usd": 18.0,
+      "mean_trade_usd": 0.8571,
+      "median_trade_usd": -42.0,
+      "max_closed_trade_drawdown_usd": 294.0,
+      "max_consecutive_losses": 7
+    }
+  },
+  "cross_model_pairwise_overlapping_trade_pairs": {
+    "A_migration_breakout": {
+      "A_value_rejection": 111,
+      "B_refined_baseline": 58,
+      "C_migration_context": 15,
+      "C_rejection_context": 2,
+      "A_migration_breakout": 0
+    },
+    "A_value_rejection": {
+      "A_migration_breakout": 111,
+      "B_refined_baseline": 119,
+      "C_migration_context": 13,
+      "C_rejection_context": 21,
+      "A_value_rejection": 0
+    },
+    "B_refined_baseline": {
+      "A_migration_breakout": 58,
+      "A_value_rejection": 119,
+      "C_migration_context": 59,
+      "C_rejection_context": 18,
+      "B_refined_baseline": 0
+    },
+    "C_migration_context": {
+      "A_migration_breakout": 15,
+      "A_value_rejection": 13,
+      "B_refined_baseline": 59,
+      "C_rejection_context": 2,
+      "C_migration_context": 0
+    },
+    "C_rejection_context": {
+      "A_migration_breakout": 2,
+      "A_value_rejection": 21,
+      "B_refined_baseline": 18,
+      "C_migration_context": 2,
+      "C_rejection_context": 0
+    }
+  },
+  "neutral_exclusive_policy": {
+    "description": "Earliest executable entry wins; if multiple models enter at the exact same timestamp, reject all tied candidates; skip any candidate whose entry occurs before the active position's exit bar closes.",
+    "metrics": {
+      "trades": 1734,
+      "wins": 634,
+      "losses": 1098,
+      "flat": 2,
+      "win_rate_pct": 36.5629,
+      "profit_factor": 0.76203,
+      "gross_profit_usd": 34571.0,
+      "gross_loss_usd": 45367.0,
+      "net_usd": -10796.0,
+      "mean_trade_usd": -6.2261,
+      "median_trade_usd": -42.0,
+      "max_closed_trade_drawdown_usd": 11109.5,
+      "max_consecutive_losses": 16,
+      "candidate_trades": 2126,
+      "selected_trades": 1734,
+      "skipped_trades": 392,
+      "skipped_while_position_open": 225,
+      "simultaneous_entry_tie_groups": 73,
+      "candidates_in_simultaneous_tie_groups": 167,
+      "one_position_at_a_time": true,
+      "exit_bar_occupancy_minutes": 1,
+      "tie_policy": "reject_all",
+      "priority_order": null,
+      "selected_by_model": {
+        "A_migration_breakout": 771,
+        "A_value_rejection": 586,
+        "B_refined_baseline": 376,
+        "C_migration_context": 1,
+        "C_rejection_context": 0
+      },
+      "skipped_by_model": {
+        "A_migration_breakout": 56,
+        "A_value_rejection": 113,
+        "B_refined_baseline": 142,
+        "C_migration_context": 60,
+        "C_rejection_context": 21
+      },
+      "skipped_by_reason": {
+        "simultaneous_entry_tie_rejected": 167,
+        "position_already_open": 225
+      }
+    },
+    "daily_net_usd": {
+      "2026-05-26": 122.0,
+      "2026-05-27": -188.0,
+      "2026-05-28": -210.5,
+      "2026-05-29": -88.0,
+      "2026-06-01": -488.0,
+      "2026-06-02": -81.0,
+      "2026-06-03": -88.0,
+      "2026-06-04": -220.0,
+      "2026-06-05": -36.0,
+      "2026-06-08": -172.0,
+      "2026-06-09": -98.0,
+      "2026-06-10": -324.0,
+      "2026-06-11": -298.0,
+      "2026-06-12": -530.0,
+      "2026-06-15": 294.5,
+      "2026-06-16": -140.0,
+      "2026-06-17": -120.0,
+      "2026-06-18": 192.5,
+      "2026-06-19": 25.0,
+      "2026-06-22": -140.0,
+      "2026-06-23": -388.0,
+      "2026-06-24": -40.0,
+      "2026-06-25": -104.0,
+      "2026-06-26": -82.0,
+      "2026-06-29": -246.0,
+      "2026-06-30": -130.0,
+      "2026-07-01": 116.0,
+      "2026-07-02": 286.0,
+      "2026-07-03": -165.0,
+      "2026-07-06": -4.0,
+      "2026-07-07": 96.0,
+      "2026-07-08": -734.5,
+      "2026-07-09": -46.0,
+      "2026-07-10": 222.0,
+      "2026-07-13": -91.0,
+      "2026-07-14": 75.5,
+      "2026-07-15": 128.0,
+      "2026-07-16": 54.0,
+      "2026-07-17": -130.0,
+      "2026-07-20": -114.0,
+      "2026-07-21": -158.5,
+      "2026-07-22": -244.0,
+      "2026-07-23": -88.0,
+      "2026-07-24": -146.0,
+      "2026-07-27": -40.0,
+      "2026-07-28": -56.0,
+      "2026-07-29": -5.0,
+      "2026-07-30": -114.0,
+      "2026-07-31": -230.0,
+      "2026-08-03": 38.0,
+      "2026-08-04": -267.5,
+      "2026-08-05": 96.0,
+      "2026-08-06": -4.0,
+      "2026-08-07": -225.5,
+      "2026-08-10": -183.0,
+      "2026-08-11": -186.5,
+      "2026-08-12": 44.5,
+      "2026-08-13": -8.0,
+      "2026-08-14": -6.0,
+      "2026-08-17": 80.0,
+      "2026-08-18": -173.5,
+      "2026-08-19": -128.0,
+      "2026-08-20": -288.0,
+      "2026-08-21": -52.0,
+      "2026-08-24": -4.0,
+      "2026-08-25": -156.0,
+      "2026-08-26": 187.0,
+      "2026-08-27": -218.0,
+      "2026-08-28": -230.0,
+      "2026-08-31": -166.0,
+      "2026-09-01": -136.0,
+      "2026-09-02": -43.0,
+      "2026-09-03": 84.0,
+      "2026-09-04": -78.0,
+      "2026-09-07": 5.5,
+      "2026-09-08": -299.5,
+      "2026-09-09": -204.0,
+      "2026-09-10": -157.0,
+      "2026-09-11": 208.5,
+      "2026-09-14": -20.0,
+      "2026-09-15": 22.0,
+      "2026-09-16": -240.5,
+      "2026-09-17": 72.0,
+      "2026-09-18": 9.0,
+      "2026-09-21": 66.0,
+      "2026-09-22": -384.5,
+      "2026-09-23": -88.0,
+      "2026-09-24": -135.0,
+      "2026-09-25": 206.0,
+      "2026-09-28": 285.0,
+      "2026-09-29": -11.5,
+      "2026-09-30": -346.0,
+      "2026-10-01": 238.0,
+      "2026-10-02": -114.0,
+      "2026-10-05": -102.5,
+      "2026-10-06": -113.0,
+      "2026-10-07": -154.0,
+      "2026-10-08": 117.5,
+      "2026-10-09": -120.0,
+      "2026-10-12": -10.5,
+      "2026-10-13": -110.5,
+      "2026-10-14": -36.0,
+      "2026-10-15": -204.0,
+      "2026-10-16": -72.0,
+      "2026-10-19": -62.0,
+      "2026-10-20": 312.0,
+      "2026-10-21": 157.5,
+      "2026-10-22": 84.0,
+      "2026-10-23": -146.0,
+      "2026-10-26": -72.0,
+      "2026-10-27": 110.0,
+      "2026-10-28": 39.0,
+      "2026-10-29": 143.0,
+      "2026-10-30": -190.5,
+      "2026-11-02": 218.5,
+      "2026-11-03": -204.0,
+      "2026-11-04": 94.0,
+      "2026-11-05": -8.0,
+      "2026-11-06": -289.5,
+      "2026-11-09": 222.0,
+      "2026-11-10": 44.5,
+      "2026-11-11": 96.0,
+      "2026-11-12": -143.5,
+      "2026-11-13": -214.0,
+      "2026-11-16": -272.0,
+      "2026-11-17": 60.0,
+      "2026-11-18": -356.0,
+      "2026-11-19": -240.0,
+      "2026-11-20": -56.0,
+      "2026-11-23": -526.0,
+      "2026-11-24": -466.0,
+      "2026-11-25": -448.5
+    },
+    "monthly_net_usd": {
+      "2026-05": -364.5,
+      "2026-06": -3213.0,
+      "2026-07": -1388.5,
+      "2026-08": -1850.5,
+      "2026-09": -1185.0,
+      "2026-10": -306.0,
+      "2026-11": -2488.5
+    },
+    "total_sessions": 132,
+    "positive_sessions": 39,
+    "negative_sessions": 93,
+    "flat_sessions": 0,
+    "positive_months": [],
+    "negative_months": [
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ]
+  },
+  "fixed_priority_sensitivity_120": {
+    "permutations_tested": 120,
+    "positive_net_permutations": 0,
+    "negative_net_permutations": 120,
+    "flat_net_permutations": 0,
+    "net_usd_min": -11453.5,
+    "net_usd_p05": -11453.5,
+    "net_usd_median": -11286.75,
+    "net_usd_p95": -11020.0,
+    "net_usd_max": -11020.0,
+    "trades_min": 1804,
+    "trades_median": 1805.0,
+    "trades_max": 1806,
+    "max_drawdown_min_usd": 11291.5,
+    "max_drawdown_median_usd": 11558.25,
+    "max_drawdown_max_usd": 11725.0,
+    "all_orders": [
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_migration_context",
+          "C_rejection_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_migration_context",
+          "B_refined_baseline",
+          "C_rejection_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_migration_context",
+          "C_rejection_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_rejection_context",
+          "C_migration_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_migration_context",
+          "C_rejection_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_rejection_context",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_value_rejection",
+          "C_rejection_context"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_migration_context",
+          "C_rejection_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_value_rejection",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "C_migration_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_migration_context",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_rejection_context"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_migration_context",
+          "A_value_rejection",
+          "C_rejection_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_rejection_context"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_migration_context",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_migration_context",
+          "C_rejection_context",
+          "A_value_rejection",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_migration_context",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_rejection_context",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_rejection_context",
+          "A_value_rejection",
+          "C_migration_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_rejection_context",
+          "C_migration_context",
+          "A_value_rejection",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "A_migration_breakout",
+          "C_rejection_context",
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_migration_context",
+          "C_rejection_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_migration_context",
+          "B_refined_baseline",
+          "C_rejection_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_migration_context",
+          "C_rejection_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "C_migration_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_migration_context",
+          "C_rejection_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_migration_breakout",
+          "C_rejection_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_migration_context",
+          "C_rejection_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "C_migration_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_migration_context",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_rejection_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_migration_context",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_rejection_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_migration_context",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_migration_context",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_migration_context",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "C_migration_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_rejection_context",
+          "C_migration_context",
+          "A_migration_breakout",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "A_value_rejection",
+          "C_rejection_context",
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_migration_context",
+          "C_rejection_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_rejection_context",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_migration_context",
+          "A_value_rejection",
+          "C_rejection_context"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_migration_context",
+          "C_rejection_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "A_value_rejection",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "C_migration_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_migration_context",
+          "C_rejection_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_migration_context",
+          "A_migration_breakout",
+          "C_rejection_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_migration_context",
+          "C_rejection_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_rejection_context",
+          "C_migration_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_rejection_context"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_rejection_context"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_value_rejection",
+          "C_rejection_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_migration_context",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_migration_context",
+          "C_rejection_context",
+          "A_value_rejection",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "C_migration_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_value_rejection",
+          "C_migration_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_rejection_context",
+          "C_migration_context",
+          "A_migration_breakout",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "B_refined_baseline",
+          "C_rejection_context",
+          "C_migration_context",
+          "A_value_rejection",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_rejection_context"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_rejection_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_rejection_context"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "A_value_rejection",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_rejection_context"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_rejection_context"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_value_rejection",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "A_value_rejection",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_rejection_context"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_rejection_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_rejection_context"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_rejection_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "B_refined_baseline",
+          "C_rejection_context",
+          "A_value_rejection",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "C_rejection_context",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "C_rejection_context",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "C_rejection_context",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_migration_context",
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_migration_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_migration_breakout",
+          "C_migration_context",
+          "A_value_rejection",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_migration_breakout",
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_migration_context",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_migration_context"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_value_rejection",
+          "C_migration_context",
+          "A_migration_breakout",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "A_value_rejection",
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11320.0,
+        "trades": 1806,
+        "profit_factor": 0.760884,
+        "max_closed_trade_drawdown_usd": 11591.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "C_migration_context",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "C_migration_context"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "C_migration_context",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11453.5,
+        "trades": 1804,
+        "profit_factor": 0.758112,
+        "max_closed_trade_drawdown_usd": 11725.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_migration_breakout",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "B_refined_baseline",
+          "C_migration_context",
+          "A_value_rejection",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "C_migration_context",
+          "A_migration_breakout",
+          "A_value_rejection",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "C_migration_context",
+          "A_migration_breakout",
+          "B_refined_baseline",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "C_migration_context",
+          "A_value_rejection",
+          "A_migration_breakout",
+          "B_refined_baseline"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "C_migration_context",
+          "A_value_rejection",
+          "B_refined_baseline",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11020.0,
+        "trades": 1806,
+        "profit_factor": 0.7666,
+        "max_closed_trade_drawdown_usd": 11291.5
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_migration_breakout",
+          "A_value_rejection"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      },
+      {
+        "priority_order": [
+          "C_rejection_context",
+          "C_migration_context",
+          "B_refined_baseline",
+          "A_value_rejection",
+          "A_migration_breakout"
+        ],
+        "net_usd": -11253.5,
+        "trades": 1804,
+        "profit_factor": 0.761914,
+        "max_closed_trade_drawdown_usd": 11525.0
+      }
+    ],
+    "warning": "Sensitivity envelope only; no priority order is selected from these outcomes."
+  },
+  "assumptions": [
+    "Source ledgers already include the frozen one-MNQ trade P&L, $1.50 round-trip fee and 0.25-point per-side slippage; no extra cost is added.",
+    "Each trade's exit timestamp is interpreted as the start of its 1-minute exit bar; the position is held until that bar ends.",
+    "At most one position is active across all five research proxies.",
+    "Signals whose entry falls during an open position are discarded, not queued or shifted to a later price.",
+    "Exact simultaneous entry ties are all discarded in the neutral policy to avoid inventing model priority.",
+    "The 120 fixed-priority permutations are a sensitivity envelope only and are not used to select a profitable ordering."
+  ],
+  "limitations": [
+    "The five models are research proxies, not authenticated reproductions of the proprietary strategies.",
+    "All 132 sessions were previously inspected during development; no result here is out-of-sample.",
+    "The source outcomes were simulated from 1-minute OHLC bars; intrabar ordering, bid/ask spread, queue position, latency and real fills are unknown.",
+    "One-minute exit-bar occupancy is conservative but cannot recover the true intrabar exit instant.",
+    "C variants derive from A/B logic; treating them as competing signal sources does not make them independent strategies.",
+    "This diagnostic does not optimize model weights, risk, parameters or entry/exit rules.",
+    "A positive outcome under any priority permutation would be a selection-sensitive in-sample artifact until independently validated."
+  ],
+  "historical_replay_rebuilt": false,
+  "live_trading_authorized": false
+}

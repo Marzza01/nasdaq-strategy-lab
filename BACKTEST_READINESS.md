@@ -270,3 +270,19 @@ Una adjudicacion no-trade documentada solo necesita `opportunity_model=no_trade`
 Estado al generar el reporte: 0/7 adjudicaciones exportadas, 7 pendientes. Ninguna etiqueta se autocompleto. Incluso con la revision completa, el replay numerico sigue bloqueado hasta definir stop/target, timing/fill, break-even, presupuesto/sizing, comisiones y slippage. No se ejecuta dinero real.
 
 Suite global verificada tras la revision incremental: 461/461 pruebas aprobadas. El conteo verifica software, no rentabilidad ni edge.
+
+
+## Simulacion de cartera exclusiva a nivel trade - 2026-11-29
+
+Se construyo exclusive_portfolio_replay.py para contrastar los cinco ledgers congelados con una sola posicion MNQ activa. Se usa el timestamp de entrada ejecutable; las salidas ocupan toda la vela de 1 minuto en la que se registra el cierre. Si varios modelos comparten exactamente la entrada, la politica neutral descarta todos; las entradas que llegan mientras otra posicion sigue activa tambien se descartan. Se verifican el hash del ledger, los supuestos congelados de costes, la cronologia minuto a minuto y que cada libro individual no tenga solapamientos.
+
+Resultados sobre 132 sesiones ya consumidas como muestra de desarrollo:
+- 2.126 candidatos; 1.734 seleccionados; 392 descartados (225 por posicion abierta y 167 por 73 grupos de entrada simultanea).
+- Una sola posicion MNQ: neto -USD 10.796, PF 0,7620, win rate 36,56 %, drawdown cerrado maximo USD 11.109,50 y racha maxima de 16 perdidas.
+- 39 sesiones positivas, 93 negativas y 0 planas; los siete meses tienen resultado negativo.
+- Los 120 ordenes de prioridad fija entre los cinco modelos fueron negativos: rango neto -USD 11.453,50 a -USD 11.020. No se eligio el mejor orden.
+- Bajo la politica neutral se seleccionaron 771 operaciones A migracion, 586 A rechazo, 376 B refinado, 1 C migracion y 0 C rechazo. Los modelos C compiten por las mismas ventanas y no deben interpretarse como estrategias independientes en esta politica.
+
+Este resultado descarta que la mezcla o el orden de prioridad de estos proxies resuelva su expectativa negativa en esta muestra. No demuestra que las estrategias completas de Fabio/Fede sean deficitarias: A y B siguen siendo proxies incompletos y C deriva de ellas. No optimizar mas prioridades con estos mismos datos. El siguiente avance de valor es adjudicar con evidencia primaria los siete casos Fede B-2026 y obtener mas sesiones licenciadas de order flow fechado para Fabio.
+
+El replay no reconstruye fills: conserva el P&L del ledger fuente, derivado de OHLC 1m, y extiende la ocupacion hasta el final de la barra de salida. No es holdout, forward test ni evidencia de edge. Sin broker, feed en vivo ni dinero real. 16 pruebas enfocadas nuevas aprobadas.

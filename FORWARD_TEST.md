@@ -17,3 +17,8 @@ Los resultados históricos de 132 sesiones son exploratorios y no sustituyen una
 ## Sample externo de abril ya consumido - 2026-11-29
 
 El sample publico MarketParquet del 6 al 10 de abril se utilizo para auditar dos proxies B sobre MNQ OHLCV. No contiene delta ni contratos fechados, no prueba el modelo A ni el hibrido C y no es la estrategia completa de Fede. Al haberse inspeccionado, no debe reutilizarse como holdout intacto. Ver APRIL_B_PROXY_EXTERNAL_AUDIT_2026-11-29.md.
+
+
+## Bloqueo confirmado por auditoria de cartera - 2026-11-29
+
+El replay de una posicion exclusiva sobre los cinco proxies congelados selecciono 1.734 de 2.126 candidatos y termino en -USD 10.796 (PF 0,7620), con drawdown cerrado de USD 11.109,50. Las 120 prioridades fijas tambien fueron negativas. No se usara esta muestra para optimizar prioridades, pesos ni filtros. Se mantiene la prohibicion de dinero real. Para avanzar hacia una validacion real se necesitan la revision visual primaria de Fede B-2026 y nuevos datos licenciados de Fabio con contrato y timestamp verificables; despues, una campa?a prospectiva de al menos 30 sesiones con reglas congeladas.
