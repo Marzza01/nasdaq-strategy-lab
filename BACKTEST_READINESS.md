@@ -243,4 +243,19 @@ La consola de siete candidatos ahora cruza por event_id tres fuentes independien
 
 En estos siete casos, el objetivo PDH/PDL/PWH/PWL no fue tocado en ninguno (0/7); un pivote de sesion alternativo fue tocado en cuatro (4/7). Esto no prueba que Fede use ese pivote ni que hubiera una operacion rentable. Dos candidatos del 25/09 pertenecen a la misma ventana y deben competir por prioridad bajo la regla de una operacion por ventana. Informe: reports/FEDE_B2026_SEVEN_CASE_EVIDENCE_BRIEF_2026-11-29.md.
 
-Se agregaron tres pruebas para joins de evidencia, timestamps y separacion de familias de objetivos. Consola: 15/15 pruebas enfocadas aprobadas. Suite completa del repositorio: 439/439 aprobadas. Las 35 anotaciones manuales siguen vacias; la revision humana continua siendo un gate real.
+Se agregaron tres pruebas para joins de evidencia, timestamps y separacion de familias de objetivos. Consola: 15/15 pruebas enfocadas aprobadas. Suite completa del repositorio: 449/449 aprobadas. Las 35 anotaciones manuales siguen vacias; la revision humana continua siendo un gate real.
+
+
+## Auditoria de compatibilidad de cartera A/B/C - 2026-11-29
+
+Se agrego cross_model_portfolio_audit.py para evaluar si las cinco variantes OHLCV ya congeladas se compensan entre si, sin buscar pesos optimos. Se compararon dos esquemas predefinidos y normalizados a una unidad de exposicion equivalente MNQ: 20% por variante y 1/3 por familia A/B/C (A y C divididas entre sus dos variantes).
+
+Resultados sobre las mismas 132 sesiones ya utilizadas durante desarrollo:
+- Cartera igualitaria de cinco variantes: -USD 2,613.60; factor de beneficio por sesiones 0.291; 37 sesiones positivas; drawdown diario acumulado USD 2,613.60.
+- Peso igual por familia A/B/C: -USD 3,035.58; factor de beneficio por sesiones 0.280; 41 sesiones positivas; drawdown diario acumulado USD 3,037.58.
+- La variante C_rejection_context aporta +USD 18 en 21 trades; la muestra es demasiado pequena para inferir edge y no compensa las perdidas de las demas.
+- Sensibilidad de coste adicional de USD 1/trade: la cartera igualitaria cae a -USD 3,038.80 y la de familias a -USD 3,476.25.
+
+La matriz de correlacion diaria, el P&L mensual y la serie diaria quedan en CROSS_MODEL_PORTFOLIO_AUDIT_2026-11-29.md, reports/cross_model_portfolio_audit_2026-11-29.json y reports/cross_model_portfolio_daily_2026-11-29.csv.
+
+Interpretacion: la combinacion fija no vuelve rentables a los proxies. Es un overlay de P&L diario, no un simulador de posiciones simultaneas ni drawdown intradia; las ponderaciones fraccionarias MNQ son analiticas y no ejecutables en contratos enteros. Los 132 dias estan consumidos como muestra de desarrollo, no son holdout. No se optimizaron pesos ni se modificaron se?ales o P&L fuente.

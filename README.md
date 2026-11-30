@@ -102,3 +102,6 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 - Lanzador local SIMULAR_MODELOS_A_B_C.cmd: replay offline de los proxies anteriores sobre una sesion conocida de NQ/ES, con libros independientes y resultados separados en local_replay_runs/. Guia SIMULADOR_LOCAL_ABC.md. No es trading en vivo ni B-2026 completo.
 
 - Panel local: ABRIR_PANEL_RESULTADOS.cmd genera dashboard.html y baseline_daily.csv en local_replay_runs/. Reconcilia cinco baselines MNQ sobre 132 sesiones y muestra las ejecuciones locales NQ por separado. No genera senales ni ordenes.
+
+
+- Auditoria de compatibilidad A/B/C (2026-11-29): cross_model_portfolio_audit.py compara dos carteras de pesos fijos sobre las 132 sesiones OHLCV, con correlaciones diarias, P&L mensual y sensibilidad de costes. No optimiza pesos ni simula ejecucion simultanea. Informe CROSS_MODEL_PORTFOLIO_AUDIT_2026-11-29.md; CSV diario reports/cross_model_portfolio_daily_2026-11-29.csv.
