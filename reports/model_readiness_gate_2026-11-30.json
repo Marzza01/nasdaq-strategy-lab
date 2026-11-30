@@ -1,0 +1,203 @@
+{
+  "status": "research_only_no_model_promoted",
+  "generated_for": "2026-11-30",
+  "instrument": "MNQ",
+  "promotion_eligible": false,
+  "live_trading_authorized": false,
+  "screening_heuristics": {
+    "additional_cost_stress_usd_per_trade": 1.0,
+    "minimum_trade_count": 100,
+    "minimum_positive_months": 4,
+    "warning": "Internal research screens only; not source rules, statistical guarantees or proof of profitability."
+  },
+  "fede_b2026": {
+    "status": "blocked_pending_manual_adjudication_and_numeric_specs",
+    "priority_cases": 7,
+    "minute_boundary_alignment_pass": 7,
+    "manual_adjudications": 0,
+    "source_event_rows": 423,
+    "ready_execution_specs": 0,
+    "historical_scenarios_executed": 0,
+    "historical_replay_executed": false,
+    "market_data_quality": {
+      "status": "PASS",
+      "rows": 181440,
+      "first_local": "2026-05-25T18:00:00-04:00",
+      "last_local": "2026-11-25T16:59:00-05:00",
+      "duplicate_timestamps": 0,
+      "invalid_ohlcv_rows": 0,
+      "off_tick_ohlc_values": 0,
+      "timestamp_convention": "UTC bar start, converted to America/New_York"
+    },
+    "promotion_eligible": false,
+    "interpretation": "Boundary alignment verifies timestamp/price mapping only; it does not adjudicate a Fede setup or prove an executable fill."
+  },
+  "fabio_orderflow": {
+    "status": "blocked_insufficient_multiweek_tick_history",
+    "files_scanned": 2,
+    "valid_dated_sessions": 1,
+    "distinct_iso_weeks": 1,
+    "same_contract_nq_es_pairs": 1,
+    "multiweek_orderflow_research_ready": false,
+    "promotion_eligible": false,
+    "interpretation": "One paired NQ/ES tick session supports pipeline testing, not multiweek strategy validation."
+  },
+  "ohlcv_proxy_models": [
+    {
+      "name": "A_migration_breakout",
+      "trade_equivalents": 827.0,
+      "net_usd": -4526.0,
+      "session_profit_factor": 0.476975,
+      "positive_sessions": 50,
+      "sessions": 132,
+      "net_after_hypothetical_additional_cost_usd": -5353.0,
+      "hypothetical_additional_cost_per_trade_usd": 1.0,
+      "status": "blocked_negative_in_sample_net",
+      "promotion_eligible": false,
+      "limitations": [
+        "OHLCV proxy, not an authenticated reproduction of the trader's complete method",
+        "same development sample; not untouched out-of-sample evidence",
+        "daily/session aggregation is not a trade-level executable portfolio replay"
+      ]
+    },
+    {
+      "name": "A_value_rejection",
+      "trade_equivalents": 699.0,
+      "net_usd": -2929.0,
+      "session_profit_factor": 0.567164,
+      "positive_sessions": 52,
+      "sessions": 132,
+      "net_after_hypothetical_additional_cost_usd": -3628.0,
+      "hypothetical_additional_cost_per_trade_usd": 1.0,
+      "status": "blocked_negative_in_sample_net",
+      "promotion_eligible": false,
+      "limitations": [
+        "OHLCV proxy, not an authenticated reproduction of the trader's complete method",
+        "same development sample; not untouched out-of-sample evidence",
+        "daily/session aggregation is not a trade-level executable portfolio replay"
+      ]
+    },
+    {
+      "name": "B_refined_baseline",
+      "trade_equivalents": 518.0,
+      "net_usd": -5145.5,
+      "session_profit_factor": 0.3483,
+      "positive_sessions": 44,
+      "sessions": 132,
+      "net_after_hypothetical_additional_cost_usd": -5663.5,
+      "hypothetical_additional_cost_per_trade_usd": 1.0,
+      "status": "blocked_negative_in_sample_net",
+      "promotion_eligible": false,
+      "limitations": [
+        "OHLCV proxy, not an authenticated reproduction of the trader's complete method",
+        "same development sample; not untouched out-of-sample evidence",
+        "daily/session aggregation is not a trade-level executable portfolio replay"
+      ]
+    },
+    {
+      "name": "C_migration_context",
+      "trade_equivalents": 61.0,
+      "net_usd": -485.5,
+      "session_profit_factor": 0.627112,
+      "positive_sessions": 19,
+      "sessions": 132,
+      "net_after_hypothetical_additional_cost_usd": -546.5,
+      "hypothetical_additional_cost_per_trade_usd": 1.0,
+      "status": "blocked_negative_in_sample_net",
+      "promotion_eligible": false,
+      "limitations": [
+        "OHLCV proxy, not an authenticated reproduction of the trader's complete method",
+        "same development sample; not untouched out-of-sample evidence",
+        "daily/session aggregation is not a trade-level executable portfolio replay"
+      ]
+    },
+    {
+      "name": "C_rejection_context",
+      "trade_equivalents": 21.0,
+      "net_usd": 18.0,
+      "session_profit_factor": 1.042857,
+      "positive_sessions": 9,
+      "sessions": 132,
+      "net_after_hypothetical_additional_cost_usd": -3.0,
+      "hypothetical_additional_cost_per_trade_usd": 1.0,
+      "status": "research_only_cost_sensitive",
+      "promotion_eligible": false,
+      "limitations": [
+        "OHLCV proxy, not an authenticated reproduction of the trader's complete method",
+        "same development sample; not untouched out-of-sample evidence",
+        "daily/session aggregation is not a trade-level executable portfolio replay"
+      ]
+    }
+  ],
+  "hybrid_mixto_variants": [
+    {
+      "name": "C_migration_context",
+      "trades": 61,
+      "wins": 22,
+      "losses": 39,
+      "net_usd": -485.5,
+      "profit_factor": 0.703602,
+      "win_rate_pct": 36.07,
+      "positive_months": 2,
+      "negative_months": 4,
+      "months_observed": 6,
+      "top_two_positive_months_share_pct": 100.0,
+      "break_even_additional_cost_per_trade_usd": -7.959,
+      "net_after_hypothetical_additional_cost_usd": -546.5,
+      "hypothetical_additional_cost_per_trade_usd": 1.0,
+      "status": "blocked_negative_in_sample_net",
+      "blockers": [
+        "negative_in_sample_net",
+        "below_internal_minimum_trade_count",
+        "below_internal_minimum_positive_months",
+        "non_positive_after_hypothetical_cost_stress"
+      ],
+      "promotion_eligible": false,
+      "limitations": [
+        "exploratory in-sample OHLCV proxy, not a complete reproduction of the proprietary strategy",
+        "monthly and leave-one-month-out checks are not out-of-sample tests"
+      ]
+    },
+    {
+      "name": "C_rejection_context",
+      "trades": 21,
+      "wins": 9,
+      "losses": 12,
+      "net_usd": 18.0,
+      "profit_factor": 1.035714,
+      "win_rate_pct": 42.86,
+      "positive_months": 3,
+      "negative_months": 4,
+      "months_observed": 7,
+      "top_two_positive_months_share_pct": 91.92,
+      "break_even_additional_cost_per_trade_usd": 0.8571,
+      "net_after_hypothetical_additional_cost_usd": -3.0,
+      "hypothetical_additional_cost_per_trade_usd": 1.0,
+      "status": "research_only_small_sample_and_cost_sensitive",
+      "blockers": [
+        "below_internal_minimum_trade_count",
+        "below_internal_minimum_positive_months",
+        "non_positive_after_hypothetical_cost_stress"
+      ],
+      "promotion_eligible": false,
+      "limitations": [
+        "exploratory in-sample OHLCV proxy, not a complete reproduction of the proprietary strategy",
+        "monthly and leave-one-month-out checks are not out-of-sample tests"
+      ]
+    }
+  ],
+  "source_provenance": {
+    "cross_model": "013f6af8574f4308e402109910fc400483e5affc959231f58a0e7d5b3ad84dd4",
+    "hybrid": "40a78b02d20a361485627c03b9368939eb646d7ceb66f740d25010f37b8a91b5",
+    "fabio": "b43ef263896a80222188558d67f513463e9784575aa5aaf7a640eef68c2cb079",
+    "fede_replay": "76c8eaecf954d7971c96726f616e83c7dc4f794da4f4efbf8b17863e43cd8bf4",
+    "fede_boundary": "312cf88b5230956f38ceed05e8515b780168ab268efb46bb3764697792bd29ca"
+  },
+  "global_limitations": [
+    "No model is promoted by this gate.",
+    "A/B/C OHLCV models are exploratory proxies, not authenticated reproductions of the traders' full methods.",
+    "The 132-session sample has already been used during development and is not an untouched holdout.",
+    "A positive in-sample net does not establish future profitability.",
+    "Real-money execution remains disabled."
+  ]
+}
