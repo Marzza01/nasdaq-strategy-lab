@@ -259,3 +259,14 @@ Resultados sobre las mismas 132 sesiones ya utilizadas durante desarrollo:
 La matriz de correlacion diaria, el P&L mensual y la serie diaria quedan en CROSS_MODEL_PORTFOLIO_AUDIT_2026-11-29.md, reports/cross_model_portfolio_audit_2026-11-29.json y reports/cross_model_portfolio_daily_2026-11-29.csv.
 
 Interpretacion: la combinacion fija no vuelve rentables a los proxies. Es un overlay de P&L diario, no un simulador de posiciones simultaneas ni drawdown intradia; las ponderaciones fraccionarias MNQ son analiticas y no ejecutables en contratos enteros. Los 132 dias estan consumidos como muestra de desarrollo, no son holdout. No se optimizaron pesos ni se modificaron se?ales o P&L fuente.
+
+
+## Revision incremental Fede B-2026 - 2026-11-29
+
+Se agrego `fede_b2026_incremental_review.py` y el launcher `VALIDAR_REVISION_FEDE_B2026_INCREMENTAL.cmd`. La herramienta permite validar un subconjunto de los siete casos con el mismo schema v3, el validador fail-closed y el motor de candidatos. Un caso validado individualmente no habilita replay: los candidatos de la misma fecha/ventana deben tener adjudicacion final y no puede haber mas de uno valido. La puerta original de cohorte completa permanece intacta.
+
+Una adjudicacion no-trade documentada solo necesita `opportunity_model=no_trade`, motivo, timestamp de fuente, confianza, notas y estado final; no requiere inventar los campos de una operacion. Los candidatos aceptados siguen necesitando la evidencia comun y secuencia completa. El modelo pullback sigue bloqueado por definicion primaria incompleta.
+
+Estado al generar el reporte: 0/7 adjudicaciones exportadas, 7 pendientes. Ninguna etiqueta se autocompleto. Incluso con la revision completa, el replay numerico sigue bloqueado hasta definir stop/target, timing/fill, break-even, presupuesto/sizing, comisiones y slippage. No se ejecuta dinero real.
+
+Suite global verificada tras la revision incremental: 461/461 pruebas aprobadas. El conteo verifica software, no rentabilidad ni edge.
