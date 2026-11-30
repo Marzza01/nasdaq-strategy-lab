@@ -1,0 +1,30 @@
+{
+  "status": "verified_exact_match_parity_against_cached_slow_reference",
+  "reference_match_rows": 657,
+  "optimized_match_rows": 657,
+  "event_keys_equal": true,
+  "missing_event_keys": 0,
+  "extra_event_keys": 0,
+  "candidate_target_name_equal": true,
+  "candidate_target_price_equal": true,
+  "fvg_path_count_equal": true,
+  "fvg_path_count_untouched_equal": true,
+  "fvg_path_count_not_fully_filled_equal": true,
+  "fvg_path_zone_ids_equal": true,
+  "fvg_path_zone_status_equal": true,
+  "optimized_match_and_path_audit_seconds": 24.74,
+  "previous_full_cycle_audit_seconds": 70.88,
+  "latest_full_cycle_audit_seconds": 51.02,
+  "full_cycle_audit_wall_time_reduction_pct": 28.02,
+  "method": "Grouped IFVG buckets with bisect_right and monotonic per-group pointers; strict IFVG availability after sweep; one-to-one per timeframe.",
+  "limitations": [
+    "Single-machine timing comparison; runtime varies with machine load and cache state.",
+    "This verifies event matching and FVG path diagnostics only, not strategy validity or profitability."
+  ],
+  "verification": {
+    "focused_priority_case_tests": 8,
+    "focused_cycle_and_matcher_tests": 13,
+    "full_repository_tests": 498,
+    "full_repository_tests_passed": true
+  }
+}

@@ -286,3 +286,41 @@ Resultados sobre 132 sesiones ya consumidas como muestra de desarrollo:
 Este resultado descarta que la mezcla o el orden de prioridad de estos proxies resuelva su expectativa negativa en esta muestra. No demuestra que las estrategias completas de Fabio/Fede sean deficitarias: A y B siguen siendo proxies incompletos y C deriva de ellas. No optimizar mas prioridades con estos mismos datos. El siguiente avance de valor es adjudicar con evidencia primaria los siete casos Fede B-2026 y obtener mas sesiones licenciadas de order flow fechado para Fabio.
 
 El replay no reconstruye fills: conserva el P&L del ledger fuente, derivado de OHLC 1m, y extiende la ocupacion hasta el final de la barra de salida. No es holdout, forward test ni evidencia de edge. Sin broker, feed en vivo ni dinero real. 16 pruebas enfocadas nuevas aprobadas.
+
+
+## Auditoria de ciclos de liquidez Fede B-2026 - 2026-11-29
+
+Se verificaron a nivel de vela original los siete casos prioritarios:
+- 7/7 cierres de inversion IFVG coinciden con la vela fuente y quedan despues de la recuperacion.
+- Son seis eventos unicos; los candidatos 5m y 15m del 25-Sep son el mismo PDH reclaim y no dos operaciones.
+- Tres eventos tienen penetracion y cierre de recuperacion en la misma vela. Los otros tres eventos unicos tienen demoras de 14, 87 y 478 minutos. No se impone un maximo inventado; se marcan para revision con el video fuente.
+- La edad FVG se calcula ahora tanto desde el inicio de la tercera vela (etiqueta visual previa) como desde su cierre/availability (momento causal en que el FVG se conoce). Las tres zonas con mas de 60 minutos de antiguedad causal tienen 78, 450 y 470 minutos; las cifras exactas estan en el CSV. No se aplica una edad maxima no definida por la fuente.
+- Seis de siete casos tienen exactamente una zona geometricamente intacta en el camino; esto no equivale a un juicio visual de claridad ni a confirmar POI.
+
+Se encontro una limitacion de la deteccion original: fede_liquidity_events.py mantiene penetrated y reclaimed como banderas unicas por nivel y sesion, por lo que no vuelve a abrir un ciclo despues de una recuperacion. Se creo fede_liquidity_event_cycle_audit.py como sensibilidad independiente, sin modificar ni reemplazar el baseline:
+- 132 sesiones de fuente.
+- 31 reclaim events del baseline, todos preservados (0 perdidos).
+- 649 ciclos de penetracion/recuperacion en las dos ventanas, en 81 sesiones; 618 adicionales frente al detector de primer ciclo.
+- 657 pares sweep/IFVG entre 1m/5m/15m, que se reducen a 423 eventos unicos al colapsar confirmaciones multi-TF.
+- 114 ventanas con candidato IFVG.
+- Con una politica neutral de una operacion candidata por ventana (primera confirmacion IFVG; duplicados TF colapsados; empates exactos rechazados), quedan 106 candidatos en 75 sesiones, frente a 24 ventanas con el baseline: 82 candidatos adicionales para revision.
+- Ocho ventanas con dos eventos distintos que confirman IFVG en el mismo instante se rechazan completamente para no inventar prioridad.
+- 57 de 132 sesiones no tienen candidato seleccionado.
+
+Estos 106 no son operaciones validadas. El nuevo detector puede exponer oscilaciones repetidas alrededor de un nivel y sobre-generar candidatos; la fuente primaria debe decidir que ciclos son barridos validos. No se calcula P&L ni se optimiza con el resultado. El baseline original sigue intacto.
+
+Archivos:
+- fede_b2026_priority_reclaim_latency_audit.py
+- fede_liquidity_event_cycle_audit.py
+- reports/fede_b2026_priority_reclaim_latency_audit_2026-11-29.csv
+- reports/fede_liquidity_cycle_one_trade_per_window_132.csv
+- FEDE_B2026_PRIORITY_RECLAIM_LATENCY_AUDIT_2026-11-29.md
+- FEDE_LIQUIDITY_EVENT_CYCLE_AUDIT_2026-11-29.md
+
+No hay autorizacion de dinero real. Estos son filtros de descubrimiento y QA; se requiere adjudicacion manual, datos prospectivos y una prueba fuera de muestra.
+
+
+La optimizacion de matching usa buckets IFVG ordenados por fecha/ventana/direccion y bisect_right para conservar el matching estricto posterior y uno-a-uno sin escanear toda la lista por cada sweep. Se verifico paridad exacta contra el cache de referencia de 657 pares: mismas claves, objetivos y conteos/estados FVG. La auditoria completa mas reciente tardo 51,02 s frente a 70,88 s en la corrida anterior (28,02 % menos en el mismo equipo). Evidencia: reports/fede_liquidity_cycle_matcher_parity_2026-11-29.json.
+
+
+Verificacion final de esta integracion (2026-11-29): 498/498 pruebas de todo el repositorio aprobadas. Incluye 8 pruebas del audit de siete casos, 13 pruebas de ciclos/matching y el resto de pruebas existentes. Esto verifica el software y la consistencia del replay, no rentabilidad.

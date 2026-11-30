@@ -110,3 +110,7 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 
 
 - Trade-level exclusive portfolio diagnostic: exclusive_portfolio_replay.py evaluates the five frozen A/B/C proxies with one MNQ position at a time, full 1-minute exit-bar occupancy, overlap/tie rejection, and all 120 fixed priority permutations. Launcher: SIMULAR_CARTERA_EXCLUSIVA.cmd. Report: EXCLUSIVE_PORTFOLIO_REPLAY_2026-11-29.md. Research-only; not out-of-sample or live.
+
+
+- Fede B-2026 reclaim-latency audit: fede_b2026_priority_reclaim_latency_audit.py checks raw penetration/reclaim bars, IFVG inversion closes, FVG availability timing, and duplicate multi-timeframe events for the seven visual-priority cases. Report: FEDE_B2026_PRIORITY_RECLAIM_LATENCY_AUDIT_2026-11-29.md. No candidate is auto-adjudicated.
+- Repeated liquidity-cycle sensitivity: fede_liquidity_event_cycle_audit.py tests every penetration/reclaim cycle after the prior reclaim, then applies an outcome-blind one-trade-per-window selector. It is separate from the first-reclaim baseline and does not establish valid trades or profitability. Its grouped binary-search matcher reproduces the prior 657-row reference output exactly. Report: FEDE_LIQUIDITY_EVENT_CYCLE_AUDIT_2026-11-29.md.

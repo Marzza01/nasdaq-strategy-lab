@@ -1,0 +1,150 @@
+{
+  "status": "alternative_repeated_penetration_reclaim_cycle_sensitivity_not_strategy_backtest",
+  "instrument": "MNQ",
+  "source_sessions": 132,
+  "sessions_with_repeated_cycle_reclaims": 81,
+  "baseline_first_reclaim_events_in_windows": 31,
+  "repeated_cycle_reclaim_events_in_windows": 649,
+  "additional_reclaim_cycles_vs_baseline": 618,
+  "baseline_reclaim_events_preserved_in_cycle_scanner": 31,
+  "baseline_reclaim_events_missing_from_cycle_scanner": 0,
+  "baseline_reclaim_sessions": 27,
+  "repeated_cycle_reclaim_sessions": 81,
+  "cycles_with_same_bar_penetration_reclaim": 333,
+  "cycles_with_delayed_reclaim": 316,
+  "cycle_count_by_level": {
+    "prev_day_high": 282,
+    "prev_day_low": 198,
+    "prev_week_high": 38,
+    "prev_week_low": 131
+  },
+  "cycle_count_by_window": {
+    "asia_0800_0930": 261,
+    "ny_am_0930_1100": 388
+  },
+  "strict_ifvg_matches_by_timeframe": {
+    "1m": {
+      "baseline_strict_matches": 28,
+      "repeated_cycle_strict_matches": 422,
+      "new_matches_vs_baseline": 395,
+      "repeated_cycle_matched_sessions": 78,
+      "new_matches_with_target_proxy": 422,
+      "new_matches_with_exactly_one_untouched_fvg_proxy": 64
+    },
+    "5m": {
+      "baseline_strict_matches": 9,
+      "repeated_cycle_strict_matches": 158,
+      "new_matches_vs_baseline": 149,
+      "repeated_cycle_matched_sessions": 61,
+      "new_matches_with_target_proxy": 158,
+      "new_matches_with_exactly_one_untouched_fvg_proxy": 34
+    },
+    "15m": {
+      "baseline_strict_matches": 4,
+      "repeated_cycle_strict_matches": 77,
+      "new_matches_vs_baseline": 73,
+      "repeated_cycle_matched_sessions": 43,
+      "new_matches_with_target_proxy": 77,
+      "new_matches_with_exactly_one_untouched_fvg_proxy": 9
+    }
+  },
+  "unique_reclaim_events_with_ifvg_across_timeframes": 423,
+  "windows_with_ifvg_candidate": 114,
+  "one_trade_per_window_policy": "collapse timeframe duplicates for the same reclaim; take earliest IFVG confirmation in each date/window; reject all exact-time ties",
+  "one_trade_per_window_selected": 106,
+  "one_trade_per_window_tie_windows_rejected": 8,
+  "one_trade_per_window_tie_details": [
+    {
+      "trading_date": "2026-05-27",
+      "window": "ny_am_0930_1100",
+      "ifvg_available_at": "2026-05-27T09:38:00-04:00",
+      "tied_candidates": 2,
+      "policy": "reject_all_exact_time_ties"
+    },
+    {
+      "trading_date": "2026-06-22",
+      "window": "asia_0800_0930",
+      "ifvg_available_at": "2026-06-22T08:43:00-04:00",
+      "tied_candidates": 2,
+      "policy": "reject_all_exact_time_ties"
+    },
+    {
+      "trading_date": "2026-07-07",
+      "window": "ny_am_0930_1100",
+      "ifvg_available_at": "2026-07-07T10:30:00-04:00",
+      "tied_candidates": 2,
+      "policy": "reject_all_exact_time_ties"
+    },
+    {
+      "trading_date": "2026-07-21",
+      "window": "asia_0800_0930",
+      "ifvg_available_at": "2026-07-21T08:15:00-04:00",
+      "tied_candidates": 2,
+      "policy": "reject_all_exact_time_ties"
+    },
+    {
+      "trading_date": "2026-09-04",
+      "window": "asia_0800_0930",
+      "ifvg_available_at": "2026-09-04T08:33:00-04:00",
+      "tied_candidates": 2,
+      "policy": "reject_all_exact_time_ties"
+    },
+    {
+      "trading_date": "2026-09-09",
+      "window": "ny_am_0930_1100",
+      "ifvg_available_at": "2026-09-09T09:35:00-04:00",
+      "tied_candidates": 2,
+      "policy": "reject_all_exact_time_ties"
+    },
+    {
+      "trading_date": "2026-10-14",
+      "window": "ny_am_0930_1100",
+      "ifvg_available_at": "2026-10-14T09:48:00-04:00",
+      "tied_candidates": 2,
+      "policy": "reject_all_exact_time_ties"
+    },
+    {
+      "trading_date": "2026-11-13",
+      "window": "ny_am_0930_1100",
+      "ifvg_available_at": "2026-11-13T10:29:00-05:00",
+      "tied_candidates": 2,
+      "policy": "reject_all_exact_time_ties"
+    }
+  ],
+  "baseline_one_trade_per_window_selected": 24,
+  "baseline_one_trade_per_window_tie_windows_rejected": 0,
+  "additional_one_trade_per_window_candidates_vs_baseline": 82,
+  "selected_by_window": {
+    "asia_0800_0930": 41,
+    "ny_am_0930_1100": 65
+  },
+  "selected_by_ifvg_timeframe": {
+    "1": 92,
+    "5": 10,
+    "15": 4
+  },
+  "dates_with_selected_candidate": 75,
+  "source_sessions_without_selected_candidate": 57,
+  "outputs": [
+    "reports\\fede_liquidity_event_cycles_132.csv",
+    "reports\\fede_liquidity_cycle_sweep_ifvg_matches_132.csv",
+    "reports\\fede_liquidity_cycle_one_trade_per_window_132.csv"
+  ],
+  "limitations": [
+    "This alternative scanner uses the same candidate PDH/PDL/PWH/PWL levels and penetration/close-back-inside proxy as the baseline.",
+    "The only changed rule is that a new penetration/reclaim cycle can start after a prior reclaim; this is a sensitivity, not a source-confirmed Fede rule.",
+    "The one-to-one IFVG matcher is greedy per timeframe; the same market event can still appear in multiple timeframes.",
+    "More candidate matches do not mean more valid setups or positive expectancy.",
+    "No Daily Bias, day quality, HTF clarity, POI, complete liquidity map, entry, stop, target execution, fees, slippage, P&L or broker is simulated.",
+    "The 2026 strategy source must adjudicate whether delayed reclaim cycles and repeated sweeps are valid."
+  ],
+  "live_trading_authorized": false,
+  "matching_engine": "grouped_sorted_ifvg_buckets_with_bisect_right_strict_after_one_to_one",
+  "full_audit_wall_seconds": 51.02,
+  "verification": {
+    "focused_priority_case_tests": 8,
+    "focused_cycle_and_matcher_tests": 13,
+    "full_repository_tests": 498,
+    "full_repository_tests_passed": true
+  }
+}
