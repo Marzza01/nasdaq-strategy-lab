@@ -51,3 +51,8 @@ Verificaci?n del triage: 5/5 pruebas enfocadas y 509/509 pruebas completas aprob
 
 
 Para adjudicar los 423 eventos y validar por orden cronol?gico, seguir ADJUDICACION_INCREMENTAL_423.md. Abrir la copia editable con ABRIR_ADJUDICACION_FEDE_423.cmd y ejecutar VALIDAR_ADJUDICACION_FEDE_423.cmd despu?s de guardar el CSV UTF-8.
+
+
+## Fast review workbook
+
+Use ABRIR_PRIORITARIOS_FEDE_122.cmd to open the first 122 candidates (106 unique first candidates + 16 exact-time ties across 8 windows). After entering manual labels, run VALIDAR_PRIORITARIOS_FEDE_122.cmd. See FEDE_B2026_PRIORITY_REVIEW_122_2026-11-29.md at repository root.

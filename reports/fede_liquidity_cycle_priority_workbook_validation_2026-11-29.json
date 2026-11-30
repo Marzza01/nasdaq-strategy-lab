@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "date": "2026-11-29",
+  "focused_workbook_tests": 3,
+  "focused_workbook_tests_passed": true,
+  "repository_tests_discovered": 518,
+  "last_full_repository_suite": "515/515 PASS before this isolated workbook addition",
+  "full_repository_suite_rerun_after_workbook_addition": false,
+  "workbook": {
+    "path": "reports\\fede_liquidity_cycle_review_queue\\fede_liquidity_cycle_priority_review_122.xlsx",
+    "candidates": 122,
+    "manual_fields_per_candidate": 35,
+    "manual_fields_all_blank": true,
+    "chart_hyperlinks": 122,
+    "dropdown_fields": 27,
+    "first_unique_candidates": 106,
+    "tied_first_candidates": 16,
+    "date_window_groups": 114,
+    "exact_time_tie_groups": 8
+  },
+  "export": {
+    "path": "reports\\fede_liquidity_cycle_review_queue\\fede_liquidity_cycle_priority_adjudications_122.csv",
+    "template_headers_preserved": 71,
+    "annotated_rows": 0
+  },
+  "incremental_validation": {
+    "status": "not_started",
+    "expected_cases": 423,
+    "submitted_cases": 0,
+    "structural_errors": 0,
+    "historical_replay_executed": false,
+    "live_trading_authorized": false
+  },
+  "next_gate": "human visual adjudication of the 122 first/tied candidates; 301 later candidates remain in the master template",
+  "limitations": [
+    "No strategy labels are auto-filled.",
+    "The workbook is not a backtest.",
+    "Numeric execution specification and real adjudications remain pending."
+  ]
+}

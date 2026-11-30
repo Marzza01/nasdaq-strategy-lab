@@ -136,3 +136,11 @@ Abrir la copia editable con ABRIR_ADJUDICACION_FEDE_423.cmd y validar con VALIDA
 
 
 Verificaci?n completa posterior a la ampliaci?n cronol?gica: 18/18 pruebas enfocadas y 515/515 pruebas del repositorio aprobadas. La plantilla de 423 eventos valida 423/423 IDs, 423/423 gr?ficos, 35 campos vac?os por evento y timestamps con zona horaria. El validador incremental inicia en not_started, con cero errores estructurales. Evidencia: reports/fede_liquidity_cycle_adjudication_validation_2026-11-29.json.
+
+
+## Revision acelerada de los 122 candidatos iniciales - 2026-11-29
+
+Se creo un libro Excel priorizado con los 106 primeros candidatos unicos y los 16 candidatos de 8 empates exactos (122 filas, 114 ventanas), cada uno con 35 campos manuales vacios, 27 desplegables y 122 enlaces a graficos SVG verificados. Incluye los 67 candidatos iniciales sin proxy geometrico: no se descartan automaticamente. Abrir con ABRIR_PRIORITARIOS_FEDE_122.cmd y validar/exportar con VALIDAR_PRIORITARIOS_FEDE_122.cmd. El exportador importa solo las anotaciones manuales y restaura metadatos inmutables desde la plantilla maestra de 423 eventos. Ver FEDE_B2026_PRIORITY_REVIEW_122_2026-11-29.md.
+
+
+Verificacion del libro priorizado (2026-11-29): 3/3 pruebas enfocadas aprobadas; 122 filas, 35 campos manuales por fila, 122 hipervinculos a graficos y 27 grupos de desplegables. La exportacion inicial contiene cero anotaciones (correctamente) y el validador incremental devuelve not_started, cero errores estructurales y 423 casos pendientes. Se descubren 518 pruebas en total; la suite completa anterior de 515/515 habia pasado antes de agregar este modulo aislado. No se afirma que la suite de 518 se haya ejecutado completa. Evidencia: reports/fede_liquidity_cycle_priority_workbook_validation_2026-11-29.json.
