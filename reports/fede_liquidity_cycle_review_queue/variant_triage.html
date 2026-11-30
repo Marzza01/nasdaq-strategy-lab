@@ -1,0 +1,1949 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fede B-2026 · Triage de variantes IFVG</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:#111827;font:15px/1.45 Segoe UI,Arial,sans-serif}
+header,.toolbar,.candidate{max-width:1450px;margin:16px auto;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+h1{margin:0 0 8px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px}
+.stats div,.metrics div{background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:10px}
+.stats b{display:block;font-size:24px}.stats span,.metrics span{display:block;color:#4b5563;font-size:13px;overflow-wrap:anywhere}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:3}
+input,select{padding:9px;border:1px solid #9ca3af;border-radius:7px;font:inherit}input{min-width:220px;flex:1}
+.candidate{padding:0;overflow:hidden}summary{padding:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;cursor:pointer}
+.tag{padding:3px 8px;border-radius:999px;background:#e5e7eb;font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;padding:0 14px 12px}
+.candidate img{display:block;width:100%;height:auto;border-top:1px solid #e5e7eb}
+.warning{margin:4px 14px 14px;color:#92400e;font-size:13px}.small{padding:0 14px;color:#6b7280;font-size:12px}[hidden]{display:none!important}
+</style></head><body>
+<header><h1>Fede B-2026 · Triage de variantes IFVG</h1>
+<p>Se muestran eventos con al menos una variante de timeframe que satisface uno de tres conteos geométricos de FVG. Las variantes se agrupan por sweep y no se cuentan como operaciones independientes.</p>
+<p><a href="index.html">Volver a la cola completa de 423 eventos</a> · <a href="fede_liquidity_cycle_variant_triage_423.csv">CSV completo de triage</a></p>
+<div class="stats">
+ <div><b>423</b><span>Sweeps únicos examinados</span></div>
+ <div><b>122</b><span>Primeros candidatos y empates</span></div>
+ <div><b>55</b><span>Prioridad inicial con algún proxy</span></div>
+ <div><b>72</b><span>Alternativas posteriores con proxy</span></div>
+ <div><b>9</b><span>Eventos con 1 FVG total en algún TF</span></div>
+ <div><b>101</b><span>Eventos con 1 FVG intacta en algún TF</span></div>
+</div>
+<p><b>Orden:</b> primeros candidatos/empates antes que alternativas posteriores. Una alternativa solo se revisa si los anteriores se adjudican inválidos. Los proxies ayudan a priorizar, no descartan ni aprueban setups.</p>
+<p class="warning">Los 67 primeros candidatos/empates sin proxy geométrico no están rechazados: siguen en la cola completa y deben revisarse antes de pasar a alternativas posteriores. Esta página solo acelera el primer pase.</p>
+<p class="warning">Ningún filtro geométrico sustituye la lectura visual de claridad del FVG, Daily Bias, POI, liquidez externa o el modelo. No es un backtest ni una señal operativa.</p>
+</header>
+<div class="toolbar">
+<input id="search" placeholder="Buscar fecha, ID o nivel">
+<select id="bucket"><option value="all">Todos los estados</option><option value="first_candidate">Primero</option><option value="first_candidate_tie">Empate inicial</option><option value="later_candidate">Alternativa posterior</option></select>
+<select id="window"><option value="all">Todas las ventanas</option><option value="asia_0800_0930">Asia</option><option value="ny_am_0930_1100">NY AM</option></select>
+<select id="tier"><option value="all">Todos los niveles</option><option value="01_first_or_tied_single_total_fvg">01_first_or_tied_single_total_fvg</option><option value="02_first_or_tied_single_untouched_proxy">02_first_or_tied_single_untouched_proxy</option><option value="03_first_or_tied_single_not_fully_filled_proxy">03_first_or_tied_single_not_fully_filled_proxy</option><option value="04_first_or_tied_no_single_zone_proxy">04_first_or_tied_no_single_zone_proxy</option><option value="05_later_single_total_fvg">05_later_single_total_fvg</option><option value="06_later_single_untouched_proxy">06_later_single_untouched_proxy</option><option value="07_later_single_not_fully_filled_proxy">07_later_single_not_fully_filled_proxy</option><option value="08_later_no_single_zone_proxy">08_later_no_single_zone_proxy</option></select>
+<span id="visible"></span>
+</div><main>
+<details class="candidate" data-tier="01_first_or_tied_single_total_fvg" data-bucket="first_candidate_tie" data-window="ny_am_0930_1100">
+ <summary><b>2026-05-27</b><span class="tag">Empate inicial</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:38 ET</span>
+ <span>01_first_or_tied_single_total_fvg</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG total:</b> 5m</span><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>394.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 335.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/f5bfc19d34c86998.svg" alt="Gráfico top-down LQ-0ccfa2f7812f">
+ <p class="small">ID: LQ-0ccfa2f7812f · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="01_first_or_tied_single_total_fvg" data-bucket="first_candidate_tie" data-window="ny_am_0930_1100">
+ <summary><b>2026-05-27</b><span class="tag">Empate inicial</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:38 ET</span>
+ <span>01_first_or_tied_single_total_fvg</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG total:</b> 5m</span><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>394.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 335.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/da6397f45771789b.svg" alt="Gráfico top-down LQ-81a1779a0624">
+ <p class="small">ID: LQ-81a1779a0624 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="01_first_or_tied_single_total_fvg" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-06-30</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>5m inicial</span>
+ <span>08:25 ET</span>
+ <span>01_first_or_tied_single_total_fvg</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG total:</b> 15m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>154.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 792.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/5412979c690d1b3d.svg" alt="Gráfico top-down LQ-12db6d252a09">
+ <p class="small">ID: LQ-12db6d252a09 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="01_first_or_tied_single_total_fvg" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-09-25</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:31 ET</span>
+ <span>01_first_or_tied_single_total_fvg</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG total:</b> 15m</span><span><b>1 FVG intacta:</b> 5m</span><span><b>1 FVG no totalmente mitigada:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>479.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 433.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/867ea0427785f105.svg" alt="Gráfico top-down LQ-3eeee4f9e4bd">
+ <p class="small">ID: LQ-3eeee4f9e4bd · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="01_first_or_tied_single_total_fvg" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-10-29</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>09:04 ET</span>
+ <span>01_first_or_tied_single_total_fvg</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG total:</b> 15m</span><span><b>1 FVG intacta:</b> 1m</span><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>92.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_high · 420.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/04c1f06420463523.svg" alt="Gráfico top-down LQ-7bf25d2ced07">
+ <p class="small">ID: LQ-7bf25d2ced07 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="01_first_or_tied_single_total_fvg" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-11-03</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>5m inicial</span>
+ <span>09:35 ET</span>
+ <span>01_first_or_tied_single_total_fvg</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG total:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>26.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 575.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/b84f93605c389f7c.svg" alt="Gráfico top-down LQ-e98acbcf3bdc">
+ <p class="small">ID: LQ-e98acbcf3bdc · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-05-29</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>5m inicial</span>
+ <span>08:05 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>3.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>17.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 566.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/fc00027dc4b94d91.svg" alt="Gráfico top-down LQ-3904ea18ff87">
+ <p class="small">ID: LQ-3904ea18ff87 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-05-29</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:43 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>110.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 561.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/83c484b433d94df2.svg" alt="Gráfico top-down LQ-c36827d65283">
+ <p class="small">ID: LQ-c36827d65283 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-06-03</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>5m inicial</span>
+ <span>08:20 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>3.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>22.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 447.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/a0a08103df22bd31.svg" alt="Gráfico top-down LQ-db59d4336da6">
+ <p class="small">ID: LQ-db59d4336da6 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-06-10</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:33 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>231.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 951.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/c00dee0b7a61cf6e.svg" alt="Gráfico top-down LQ-6ec6f7f8f14e">
+ <p class="small">ID: LQ-6ec6f7f8f14e · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-10</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:36 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>1.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 959.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/5d6a5b75b78d43f5.svg" alt="Gráfico top-down LQ-4832be293b52">
+ <p class="small">ID: LQ-4832be293b52 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-12</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:22 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>9.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-4.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_low · 758.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/cd96d4ce50cbb0c7.svg" alt="Gráfico top-down LQ-6b47a13434ac">
+ <p class="small">ID: LQ-6b47a13434ac · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-22</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>5m inicial</span>
+ <span>10:30 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>143.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 369.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/588313c18817012d.svg" alt="Gráfico top-down LQ-3bfe45fda48f">
+ <p class="small">ID: LQ-3bfe45fda48f · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-06-25</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:14 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>7.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>1.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_low · 215.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/d71e0044da4fd37d.svg" alt="Gráfico top-down LQ-88ee22800460">
+ <p class="small">ID: LQ-88ee22800460 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-25</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:31 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>65.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_low · 200.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/a57e36defc35652e.svg" alt="Gráfico top-down LQ-2d9c21fa3d8b">
+ <p class="small">ID: LQ-2d9c21fa3d8b · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-07-02</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:35 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>2.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 421.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/30906a873dd13db5.svg" alt="Gráfico top-down LQ-914c45a10664">
+ <p class="small">ID: LQ-914c45a10664 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-07-06</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:53 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>7.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-5.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 424.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/5b79ce0e75b55165.svg" alt="Gráfico top-down LQ-278a5fb837c0">
+ <p class="small">ID: LQ-278a5fb837c0 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-07-07</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>5m inicial</span>
+ <span>08:10 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>3.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>92.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 400.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/834f043604a24a7d.svg" alt="Gráfico top-down LQ-3fa2f4cd4bdb">
+ <p class="small">ID: LQ-3fa2f4cd4bdb · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-07-08</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:33 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>313.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 655.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/bdb5b59c904efba2.svg" alt="Gráfico top-down LQ-917a3dba5ae5">
+ <p class="small">ID: LQ-917a3dba5ae5 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-07-15</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:38 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>65.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 576.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/e727dfc2805c7134.svg" alt="Gráfico top-down LQ-a8d95b4df087">
+ <p class="small">ID: LQ-a8d95b4df087 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-05</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:51 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>14.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-6.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 1181.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/f708296b5587ef55.svg" alt="Gráfico top-down LQ-2fcb9136bef8">
+ <p class="small">ID: LQ-2fcb9136bef8 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-06</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:08 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>16.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>391.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 512.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/585b0b91c58d4c84.svg" alt="Gráfico top-down LQ-f42016dd1b92">
+ <p class="small">ID: LQ-f42016dd1b92 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-07</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>5m inicial</span>
+ <span>10:00 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>83.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 437.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/3353c6fe889188ec.svg" alt="Gráfico top-down LQ-3f0f27256d14">
+ <p class="small">ID: LQ-3f0f27256d14 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-10</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:12 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>10.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-8.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 419.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/e096fb5b0804dd4b.svg" alt="Gráfico top-down LQ-0dd451567fc0">
+ <p class="small">ID: LQ-0dd451567fc0 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-11</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:41 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>3.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>2.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 251.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/be04c370ffc928d9.svg" alt="Gráfico top-down LQ-eb1c6515c43c">
+ <p class="small">ID: LQ-eb1c6515c43c · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-12</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:39 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-2.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 360.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/f569b275ffd8ae12.svg" alt="Gráfico top-down LQ-7cb08f314115">
+ <p class="small">ID: LQ-7cb08f314115 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-14</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:47 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span><span><b>1 FVG no totalmente mitigada:</b> 5,15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>1.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 461.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/eefe7a2027c3060f.svg" alt="Gráfico top-down LQ-ad8f3101e264">
+ <p class="small">ID: LQ-ad8f3101e264 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-17</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:02 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5,15m</span><span><b>1 FVG no totalmente mitigada:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>135.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 251.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/008ab66aab850add.svg" alt="Gráfico top-down LQ-0c5e0c936833">
+ <p class="small">ID: LQ-0c5e0c936833 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-19</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:07 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1,5m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>6.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-4.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 582.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/fb77ac13b3a97317.svg" alt="Gráfico top-down LQ-2cd794f41b05">
+ <p class="small">ID: LQ-2cd794f41b05 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-19</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>5m inicial</span>
+ <span>10:40 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5,15m</span><span><b>1 FVG no totalmente mitigada:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>46.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 558.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/841c5aa03483f827.svg" alt="Gráfico top-down LQ-01d11acfe69c">
+ <p class="small">ID: LQ-01d11acfe69c · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-20</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:36 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>107.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 310.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/288f044271510fc4.svg" alt="Gráfico top-down LQ-16e3a647ca0f">
+ <p class="small">ID: LQ-16e3a647ca0f · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-26</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:32 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>60.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 145.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/4016246082198de8.svg" alt="Gráfico top-down LQ-c8de3077cfb1">
+ <p class="small">ID: LQ-c8de3077cfb1 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-31</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:02 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>18.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 370.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/6e8d99dfdd224b39.svg" alt="Gráfico top-down LQ-ab51f617839a">
+ <p class="small">ID: LQ-ab51f617839a · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate_tie" data-window="asia_0800_0930">
+ <summary><b>2026-09-04</b><span class="tag">Empate inicial</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:33 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>584.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 471.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/4bab3010840e4005.svg" alt="Gráfico top-down LQ-446a2840805c">
+ <p class="small">ID: LQ-446a2840805c · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate_tie" data-window="asia_0800_0930">
+ <summary><b>2026-09-04</b><span class="tag">Empate inicial</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:33 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>503.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 471.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/0e95903af9a40b87.svg" alt="Gráfico top-down LQ-ede8a8eeb67b">
+ <p class="small">ID: LQ-ede8a8eeb67b · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-09-04</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:02 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>31.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-25.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 583.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/3d4fdccf4a0fd909.svg" alt="Gráfico top-down LQ-f5d3effc6bc7">
+ <p class="small">ID: LQ-f5d3effc6bc7 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-09-18</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>5m inicial</span>
+ <span>09:55 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>21.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 535.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/069951f643ab6f91.svg" alt="Gráfico top-down LQ-49081ff24575">
+ <p class="small">ID: LQ-49081ff24575 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-07</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:28 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>4.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_low · 892.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/511fec227d6acd76.svg" alt="Gráfico top-down LQ-8912147318b2">
+ <p class="small">ID: LQ-8912147318b2 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-10-21</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>09:28 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>6.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 473.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/e8f8489cd7ad66a2.svg" alt="Gráfico top-down LQ-6defd88c8d31">
+ <p class="small">ID: LQ-6defd88c8d31 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-21</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:33 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1,5m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>32.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 456.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/dd3358b0da05b0e1.svg" alt="Gráfico top-down LQ-054c2fd4234c">
+ <p class="small">ID: LQ-054c2fd4234c · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-23</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:33 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>2.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>3.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 925.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/9313358abde97fc6.svg" alt="Gráfico top-down LQ-a7247c889175">
+ <p class="small">ID: LQ-a7247c889175 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-26</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:41 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 15m</span><span><b>1 FVG no totalmente mitigada:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>2.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 270.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/d7d4091ae6f77a93.svg" alt="Gráfico top-down LQ-772151b8b6a6">
+ <p class="small">ID: LQ-772151b8b6a6 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-10-27</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:27 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>9.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-7.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 571.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/ff2abd107c032e7a.svg" alt="Gráfico top-down LQ-dfe1fb52374d">
+ <p class="small">ID: LQ-dfe1fb52374d · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-28</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:44 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1,5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>3.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>657.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 581.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/6a931c4d4ea89c12.svg" alt="Gráfico top-down LQ-fbbd8d275c39">
+ <p class="small">ID: LQ-fbbd8d275c39 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-11-17</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:00 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>22.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-6.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 965.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/0f078d7823341cbb.svg" alt="Gráfico top-down LQ-06c2950b216f">
+ <p class="small">ID: LQ-06c2950b216f · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="02_first_or_tied_single_untouched_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-11-23</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>15m inicial</span>
+ <span>09:45 ET</span>
+ <span>02_first_or_tied_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>5.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>25.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 1615.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/09682f8c1cf1d10d.svg" alt="Gráfico top-down LQ-2478983cec21">
+ <p class="small">ID: LQ-2478983cec21 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="03_first_or_tied_single_not_fully_filled_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-11</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:47 ET</span>
+ <span>03_first_or_tied_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>83.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 381.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/71f50e15f174f547.svg" alt="Gráfico top-down LQ-4348a86c7aac">
+ <p class="small">ID: LQ-4348a86c7aac · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="03_first_or_tied_single_not_fully_filled_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-26</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:36 ET</span>
+ <span>03_first_or_tied_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>5.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-2.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 943.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/14538af84a8c5e69.svg" alt="Gráfico top-down LQ-b1de1a948d67">
+ <p class="small">ID: LQ-b1de1a948d67 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="03_first_or_tied_single_not_fully_filled_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-10</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:25 ET</span>
+ <span>03_first_or_tied_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>6.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>12.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 382.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/27d38ee76a38a86e.svg" alt="Gráfico top-down LQ-401d00594822">
+ <p class="small">ID: LQ-401d00594822 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="03_first_or_tied_single_not_fully_filled_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-26</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:14 ET</span>
+ <span>03_first_or_tied_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>10.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-3.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 200.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/e45f096da3f4458c.svg" alt="Gráfico top-down LQ-9c980a6cf851">
+ <p class="small">ID: LQ-9c980a6cf851 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="03_first_or_tied_single_not_fully_filled_proxy" data-bucket="first_candidate_tie" data-window="ny_am_0930_1100">
+ <summary><b>2026-09-09</b><span class="tag">Empate inicial</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:35 ET</span>
+ <span>03_first_or_tied_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>222.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_high · 242.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/4d2b148371572bb2.svg" alt="Gráfico top-down LQ-35208b2f098c">
+ <p class="small">ID: LQ-35208b2f098c · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="03_first_or_tied_single_not_fully_filled_proxy" data-bucket="first_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-10-14</b><span class="tag">Primero de la ventana</span>
+ <b>asia_0800_0930</b><span>15m inicial</span>
+ <span>08:15 ET</span>
+ <span>03_first_or_tied_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>10.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>80.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 100.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/db761e5e6a419e57.svg" alt="Gráfico top-down LQ-2d3ab2c3fc77">
+ <p class="small">ID: LQ-2d3ab2c3fc77 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="03_first_or_tied_single_not_fully_filled_proxy" data-bucket="first_candidate_tie" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-14</b><span class="tag">Empate inicial</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:48 ET</span>
+ <span>03_first_or_tied_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>7.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>67.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 260.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/c31ad02d661e2279.svg" alt="Gráfico top-down LQ-4c09afe7e23c">
+ <p class="small">ID: LQ-4c09afe7e23c · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="03_first_or_tied_single_not_fully_filled_proxy" data-bucket="first_candidate_tie" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-14</b><span class="tag">Empate inicial</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:48 ET</span>
+ <span>03_first_or_tied_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>51.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 260.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/e13e39013e6d442c.svg" alt="Gráfico top-down LQ-d0f36a562a70">
+ <p class="small">ID: LQ-d0f36a562a70 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="03_first_or_tied_single_not_fully_filled_proxy" data-bucket="first_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-11-04</b><span class="tag">Primero de la ventana</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:35 ET</span>
+ <span>03_first_or_tied_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>18.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_low · 184.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/e63d7592a2603a7d.svg" alt="Gráfico top-down LQ-25d231c17c7f">
+ <p class="small">ID: LQ-25d231c17c7f · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="05_later_single_total_fvg" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-10-14</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:26 ET</span>
+ <span>05_later_single_total_fvg</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG total:</b> 15m</span><span><b>1 FVG no totalmente mitigada:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>16.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-10.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 95.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/9c17f8a4165a01ab.svg" alt="Gráfico top-down LQ-030639a7a356">
+ <p class="small">ID: LQ-030639a7a356 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="05_later_single_total_fvg" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-23</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:43 ET</span>
+ <span>05_later_single_total_fvg</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG total:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>3.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>72.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 898.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/1e0c98138153ea53.svg" alt="Gráfico top-down LQ-2224400663c1">
+ <p class="small">ID: LQ-2224400663c1 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="05_later_single_total_fvg" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-23</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:44 ET</span>
+ <span>05_later_single_total_fvg</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG total:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>3.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>78.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 877.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/7974025322cab089.svg" alt="Gráfico top-down LQ-ac9aa8fe19de">
+ <p class="small">ID: LQ-ac9aa8fe19de · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-05-29</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:44 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>119.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 544.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/da58af07a9328e14.svg" alt="Gráfico top-down LQ-000067cd95a5">
+ <p class="small">ID: LQ-000067cd95a5 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-06-03</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:31 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>12.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>84.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 426.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/9d908045e660d358.svg" alt="Gráfico top-down LQ-bdca2b122555">
+ <p class="small">ID: LQ-bdca2b122555 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-03</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:55 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>5.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-3.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 254.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/ea5aac35611938da.svg" alt="Gráfico top-down LQ-a969ddaf1ab7">
+ <p class="small">ID: LQ-a969ddaf1ab7 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-09</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:00 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>13.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 851.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/d1cd94ebb85746e2.svg" alt="Gráfico top-down LQ-7ceb5b7338ae">
+ <p class="small">ID: LQ-7ceb5b7338ae · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-10</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:39 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>3.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>378.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 846.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/9ff15c5d479376a3.svg" alt="Gráfico top-down LQ-be36ee64deae">
+ <p class="small">ID: LQ-be36ee64deae · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-11</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:23 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>6.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>3.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 384.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/5f4ddbcba9598f92.svg" alt="Gráfico top-down LQ-cab328999747">
+ <p class="small">ID: LQ-cab328999747 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-11</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:36 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>15.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-6.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 362.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/c97670c0cc1e3d29.svg" alt="Gráfico top-down LQ-f0dc30113fd4">
+ <p class="small">ID: LQ-f0dc30113fd4 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-12</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:24 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>10.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>6.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_low · 724.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/3781175de2d2f22e.svg" alt="Gráfico top-down LQ-002ee8000c7c">
+ <p class="small">ID: LQ-002ee8000c7c · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-12</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:41 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>19.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-14.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_low · 738.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/3e321772ed332edf.svg" alt="Gráfico top-down LQ-d3a5b5dc5756">
+ <p class="small">ID: LQ-d3a5b5dc5756 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-12</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:43 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>20.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>16.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_low · 697.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/8b8a10507d9f6155.svg" alt="Gráfico top-down LQ-b72b9bc400e7">
+ <p class="small">ID: LQ-b72b9bc400e7 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-24</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:32 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>10.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>26.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 935.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/38b00b56a258285b.svg" alt="Gráfico top-down LQ-66dbae9d4993">
+ <p class="small">ID: LQ-66dbae9d4993 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-06-25</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:18 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>9.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_low · 213.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/049edc1b614b5dc5.svg" alt="Gráfico top-down LQ-889411582036">
+ <p class="small">ID: LQ-889411582036 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-07-07</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:28 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>19.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-9.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 408.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/266359423bfa5390.svg" alt="Gráfico top-down LQ-7dc505b49dfd">
+ <p class="small">ID: LQ-7dc505b49dfd · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-07-28</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:50 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>19.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-15.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 1008.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/ee72d6d875ce29f5.svg" alt="Gráfico top-down LQ-fc1f5b067b1c">
+ <p class="small">ID: LQ-fc1f5b067b1c · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-07-31</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>5m inicial</span>
+ <span>10:30 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>9.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>11.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 159.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/e11dc3096e624013.svg" alt="Gráfico top-down LQ-86fa3efcb780">
+ <p class="small">ID: LQ-86fa3efcb780 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-05</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:31 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>9.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>56.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 1064.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/0f70db71ff7cb8a0.svg" alt="Gráfico top-down LQ-af2a1f7039b4">
+ <p class="small">ID: LQ-af2a1f7039b4 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-05</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:32 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>3.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>200.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 1029.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/1aad73e7a9a4b8f5.svg" alt="Gráfico top-down LQ-8d1303b998da">
+ <p class="small">ID: LQ-8d1303b998da · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-05</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:32 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>6.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>205.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 1029.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/db2030c568bb6474.svg" alt="Gráfico top-down LQ-d650530042fd">
+ <p class="small">ID: LQ-d650530042fd · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-05</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:32 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>5.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>205.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 1029.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/347b97e39b26b45c.svg" alt="Gráfico top-down LQ-e39448aafc34">
+ <p class="small">ID: LQ-e39448aafc34 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-06</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:09 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>6.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>482.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 498.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/c9052edb38ce66d6.svg" alt="Gráfico top-down LQ-51ca8c72846c">
+ <p class="small">ID: LQ-51ca8c72846c · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-06</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:12 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>5.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>660.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 457.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/1787ba92eb2782fd.svg" alt="Gráfico top-down LQ-bbf94193006a">
+ <p class="small">ID: LQ-bbf94193006a · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-07</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:05 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>5.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>118.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 378.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/e89290eccf2706c9.svg" alt="Gráfico top-down LQ-32d7436ffeca">
+ <p class="small">ID: LQ-32d7436ffeca · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-10</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:16 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>10.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>651.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 388.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/7c7c7a5a5665ce7c.svg" alt="Gráfico top-down LQ-ac4ef3d16ec8">
+ <p class="small">ID: LQ-ac4ef3d16ec8 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-11</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:53 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>12.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-6.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 296.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/cb015b0f781fe3d7.svg" alt="Gráfico top-down LQ-b2117d8c3396">
+ <p class="small">ID: LQ-b2117d8c3396 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-11</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:00 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>15.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-1.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 252.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/0938d900864104ee.svg" alt="Gráfico top-down LQ-6bdaf009c3ab">
+ <p class="small">ID: LQ-6bdaf009c3ab · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-17</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:05 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>382.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 225.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/64c2e2fac2619f72.svg" alt="Gráfico top-down LQ-1a13e1d9683b">
+ <p class="small">ID: LQ-1a13e1d9683b · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-17</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:05 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5,15m</span><span><b>1 FVG no totalmente mitigada:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>5.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>382.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 225.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/6b7e9ad50837d6bf.svg" alt="Gráfico top-down LQ-7b4328caafbd">
+ <p class="small">ID: LQ-7b4328caafbd · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-17</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:22 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>20.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-18.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 248.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/6560b901a623a92e.svg" alt="Gráfico top-down LQ-ed6dbfd4de4b">
+ <p class="small">ID: LQ-ed6dbfd4de4b · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-19</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:08 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>3.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 569.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/5919c1e2254716e0.svg" alt="Gráfico top-down LQ-430f5138ed26">
+ <p class="small">ID: LQ-430f5138ed26 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-19</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:08 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>6.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>33.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 569.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/0f0d6ca7d683f43e.svg" alt="Gráfico top-down LQ-d2497d0f32ba">
+ <p class="small">ID: LQ-d2497d0f32ba · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-25</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:37 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>5.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>3.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 241.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/b757455d3508d007.svg" alt="Gráfico top-down LQ-5bd3fc336f9e">
+ <p class="small">ID: LQ-5bd3fc336f9e · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-26</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:29 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>9.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>45.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 172.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/62615539e7dfd2cd.svg" alt="Gráfico top-down LQ-05f8199dec95">
+ <p class="small">ID: LQ-05f8199dec95 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-26</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:29 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>8.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>45.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 172.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/91d2d6e7c438992e.svg" alt="Gráfico top-down LQ-bfdb7e8217ad">
+ <p class="small">ID: LQ-bfdb7e8217ad · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-26</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:41 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>15.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 182.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/4dadbd1e8e50a8dd.svg" alt="Gráfico top-down LQ-9bae4eccb3ce">
+ <p class="small">ID: LQ-9bae4eccb3ce · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-31</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:09 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>7.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>29.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 347.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/a944f51172a751ab.svg" alt="Gráfico top-down LQ-fae61c676c34">
+ <p class="small">ID: LQ-fae61c676c34 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-31</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:32 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>249.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 304.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/7968c81d30915fc4.svg" alt="Gráfico top-down LQ-2d77049a3233">
+ <p class="small">ID: LQ-2d77049a3233 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-31</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:48 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>14.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-2.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 343.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/3c59e0a03b840032.svg" alt="Gráfico top-down LQ-406c96b5c191">
+ <p class="small">ID: LQ-406c96b5c191 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-31</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:36 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>46.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-34.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 410.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/f6752f0fd7fbbf0e.svg" alt="Gráfico top-down LQ-f1720c2ed321">
+ <p class="small">ID: LQ-f1720c2ed321 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-31</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:37 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>45.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-31.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 395.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/6d51443d63f2c7a2.svg" alt="Gráfico top-down LQ-8a5d6cc124b4">
+ <p class="small">ID: LQ-8a5d6cc124b4 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-31</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:43 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>49.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-9.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 382.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/ec25ed8385886c4e.svg" alt="Gráfico top-down LQ-0ca5d428004c">
+ <p class="small">ID: LQ-0ca5d428004c · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-31</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:58 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>59.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-3.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 369.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/87f0fefded773786.svg" alt="Gráfico top-down LQ-47d9f814b36d">
+ <p class="small">ID: LQ-47d9f814b36d · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-09-03</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>09:20 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>28.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-20.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_low · 258.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/08e1baa22492a3f6.svg" alt="Gráfico top-down LQ-a21d16b3131d">
+ <p class="small">ID: LQ-a21d16b3131d · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-09-25</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:06 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>545.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 386.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/81e407bab2853c5d.svg" alt="Gráfico top-down LQ-510fe636c667">
+ <p class="small">ID: LQ-510fe636c667 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-10-14</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:28 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>6.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>224.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 78.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/47c8533cff7c272c.svg" alt="Gráfico top-down LQ-9800f1629ad8">
+ <p class="small">ID: LQ-9800f1629ad8 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-10-14</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:47 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>11.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-6.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 311.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/c3c64ccd54835fde.svg" alt="Gráfico top-down LQ-08fb53c310fb">
+ <p class="small">ID: LQ-08fb53c310fb · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-21</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:05 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>16.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-14.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 491.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/590225561d3d704e.svg" alt="Gráfico top-down LQ-54a4e4219c4f">
+ <p class="small">ID: LQ-54a4e4219c4f · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-21</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:26 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>25.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-23.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 446.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/60dfad54aadceb51.svg" alt="Gráfico top-down LQ-a8ba85840b6f">
+ <p class="small">ID: LQ-a8ba85840b6f · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-21</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:37 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>35.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-30.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 476.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/a912bc57999ca9f0.svg" alt="Gráfico top-down LQ-168244cf60b8">
+ <p class="small">ID: LQ-168244cf60b8 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-21</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:39 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>34.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-26.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 451.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/ad6ce038b800d018.svg" alt="Gráfico top-down LQ-0f1d94b7d4a1">
+ <p class="small">ID: LQ-0f1d94b7d4a1 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-23</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:41 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>6.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>1.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 940.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/182ed7c55b3db289.svg" alt="Gráfico top-down LQ-54ad58619297">
+ <p class="small">ID: LQ-54ad58619297 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-10-27</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:38 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>19.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-5.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 561.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/734cd03c8ef33d06.svg" alt="Gráfico top-down LQ-b4545d2a86d4">
+ <p class="small">ID: LQ-b4545d2a86d4 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-28</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:46 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>665.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 570.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/bd125b21040bfb5d.svg" alt="Gráfico top-down LQ-d1894ec5efff">
+ <p class="small">ID: LQ-d1894ec5efff · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-11-04</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:51 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>16.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-12.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_week_low · 546.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/f96dff179672e7c3.svg" alt="Gráfico top-down LQ-3369bb4bf09a">
+ <p class="small">ID: LQ-3369bb4bf09a · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-11-17</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:09 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>23.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-20.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 1051.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/a4527b5bc5401916.svg" alt="Gráfico top-down LQ-99b389850464">
+ <p class="small">ID: LQ-99b389850464 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-11-17</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:12 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>25.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-23.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 1072.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/1dedafc10a61452d.svg" alt="Gráfico top-down LQ-135c85f5ef06">
+ <p class="small">ID: LQ-135c85f5ef06 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-11-17</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:23 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>32.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-26.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_high · 1100.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/2a0f4778c3d4b9c6.svg" alt="Gráfico top-down LQ-d10f90fbb5ed">
+ <p class="small">ID: LQ-d10f90fbb5ed · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="06_later_single_untouched_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-11-23</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:10 ET</span>
+ <span>06_later_single_untouched_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG intacta:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>27.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-15.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 1747.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/9b1333e84a452541.svg" alt="Gráfico top-down LQ-2b508112904b">
+ <p class="small">ID: LQ-2b508112904b · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-06-09</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:56 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>11.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 897.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/f5a35596068e8175.svg" alt="Gráfico top-down LQ-840940a7c45b">
+ <p class="small">ID: LQ-840940a7c45b · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="asia_0800_0930">
+ <summary><b>2026-08-10</b><span class="tag">Alternativa posterior</span>
+ <b>asia_0800_0930</b><span>1m inicial</span>
+ <span>08:17 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>659.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 379.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/306b59b755d9046f.svg" alt="Gráfico top-down LQ-b769742c1bb4">
+ <p class="small">ID: LQ-b769742c1bb4 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-10</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:34 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>14.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-12.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 411.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/645eea3b5f907fff.svg" alt="Gráfico top-down LQ-9ca9bd1e4230">
+ <p class="small">ID: LQ-9ca9bd1e4230 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-10</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:39 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>17.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-14.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 402.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/b8ac2d08d295f6a1.svg" alt="Gráfico top-down LQ-0e25668ed811">
+ <p class="small">ID: LQ-0e25668ed811 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-10</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:54 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>31.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>17.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 352.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/fe2d20f38ae76a0b.svg" alt="Gráfico top-down LQ-ecccca97a376">
+ <p class="small">ID: LQ-ecccca97a376 · Variantes agrupadas: 1</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-14</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:50 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>5.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 458.75 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/3c26f3cd3b6e2f4f.svg" alt="Gráfico top-down LQ-c0e03a024551">
+ <p class="small">ID: LQ-c0e03a024551 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-08-14</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:09 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>19.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>-15.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 461.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/09d679ba62c65bc1.svg" alt="Gráfico top-down LQ-4bd9cc6ab351">
+ <p class="small">ID: LQ-4bd9cc6ab351 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-09-04</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:35 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 1,5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>8.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>66.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 484.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/c7129a13027a9dc4.svg" alt="Gráfico top-down LQ-2c1cd5e24db1">
+ <p class="small">ID: LQ-2c1cd5e24db1 · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-09-04</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>5m inicial</span>
+ <span>10:35 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 5m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>7.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>53.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 484.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/cc2308af9fb8fcc9.svg" alt="Gráfico top-down LQ-86a19baafe3d">
+ <p class="small">ID: LQ-86a19baafe3d · Variantes agrupadas: 2</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-09-18</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:02 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>7.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>27.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 504.00 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/f8511006127d1826.svg" alt="Gráfico top-down LQ-43145a5e0cd7">
+ <p class="small">ID: LQ-43145a5e0cd7 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-09-18</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>10:03 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 15m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>1.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>626.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 485.25 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/f3eb3884f5879051.svg" alt="Gráfico top-down LQ-272da76325e7">
+ <p class="small">ID: LQ-272da76325e7 · Variantes agrupadas: 3</p>
+</details>
+<details class="candidate" data-tier="07_later_single_not_fully_filled_proxy" data-bucket="later_candidate" data-window="ny_am_0930_1100">
+ <summary><b>2026-10-28</b><span class="tag">Alternativa posterior</span>
+ <b>ny_am_0930_1100</b><span>1m inicial</span>
+ <span>09:47 ET</span>
+ <span>07_later_single_not_fully_filled_proxy</span></summary>
+ <div class="metrics">
+  <div><b>Timeframes con geometría favorable</b><span><b>1 FVG no totalmente mitigada:</b> 1m</span></div>
+  <div><b>Confirmación sweep → IFVG</b><span>4.0 min</span></div>
+  <div><b>FVG creado antes del sweep (proxy)</b><span>672.0 min</span></div>
+  <div><b>Objetivo candidato (proxy)</b><span>prev_day_low · 550.50 puntos</span></div>
+ </div>
+ <p class="warning">Prioridad geométrica para revisión visual, no aprobación del setup. Confirmar Daily Bias, POI, liquidez externa, modelo, claridad visual y reglas de ejecución en la fuente.</p>
+ <img loading="lazy" src="charts/e997978e685d5e90.svg" alt="Gráfico top-down LQ-8e9a4617ec44">
+ <p class="small">ID: LQ-8e9a4617ec44 · Variantes agrupadas: 2</p>
+</details></main>
+<script>
+const cards=[...document.querySelectorAll('.candidate')];
+const controls=['search','bucket','window','tier'].map(x=>document.getElementById(x));
+function apply(){const [q,b,w,t]=controls.map(x=>x.value.toLowerCase());let n=0;for(const c of cards){const ok=(!q||c.textContent.toLowerCase().includes(q))&&(b==='all'||c.dataset.bucket===b)&&(w==='all'||c.dataset.window===w)&&(t==='all'||c.dataset.tier===t);c.hidden=!ok;if(ok)n++;}document.getElementById('visible').textContent=n+' de '+cards.length+' eventos';}
+controls.forEach(x=>x.addEventListener(x.tagName==='INPUT'?'input':'change',apply));apply();
+</script></body></html>

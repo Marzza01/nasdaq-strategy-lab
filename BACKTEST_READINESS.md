@@ -345,3 +345,11 @@ Esta cola no calcula P&L, no confirma setups, no demuestra rentabilidad y no hab
 
 
 Verificacion final de la cola de ciclos (2026-11-29): 6/6 pruebas enfocadas y 504/504 pruebas del repositorio aprobadas. El validador confirma 423 graficos, 423 filas de contexto, 35 campos vacios por evento y timestamps HTF causales. Evidencia: reports/fede_liquidity_cycle_review_validation_2026-11-29.json.
+
+
+## Triage geometrico IFVG por timeframe - 2026-11-29
+
+Se incorporo fede_liquidity_cycle_variant_triage.py. De 423 sweeps unicos y 657 variantes IFVG, ordena 55 primeros/empatados con algun proxy geometrico y 72 alternativas posteriores. Hay 9 eventos con una FVG geometrica total en algun timeframe, 101 con una intacta y 47 con una no totalmente mitigada. Los 67 candidatos iniciales sin proxy y los 229 posteriores sin proxy permanecen en la cola completa: no se descartan. Las variantes de timeframe de un sweep son alternativas, no trades. Abrir con ABRIR_TRIAGE_VARIANTES_FEDE.cmd; validar con VALIDAR_TRIAGE_VARIANTES_FEDE.cmd. Ninguna etiqueta visual ni de setup se autogenera.
+
+
+Verificaci?n final del triage IFVG (2026-11-29): 5/5 pruebas enfocadas y 509/509 pruebas del repositorio aprobadas despu?s de los cambios. Validadores de cola base y triage: PASS. Evidencia: reports/fede_liquidity_cycle_variant_triage_validation_2026-11-29.json.

@@ -40,3 +40,11 @@ Validar la integridad del paquete sin regenerar gr?ficos: ejecutar VALIDAR_REVIS
 
 
 Verificaci?n: 6/6 pruebas enfocadas y 504/504 pruebas del repositorio aprobadas. El validador confirma 423 gr?ficos y contextos causales, con los 35 campos manuales vac?os por evento.
+
+
+## Triage rapido por variantes IFVG
+
+Abrir variant_triage.html o ejecutar ABRIR_TRIAGE_VARIANTES_FEDE.cmd. El triage prioriza 55 primeros/empatados y 72 alternativas posteriores con al menos un proxy geom?trico de zona ?nica. Los 67 primeros/empatados sin proxy siguen pendientes en esta cola completa y deben revisarse antes de cualquier alternativa posterior. Ning?n evento se adjudica autom?ticamente.
+
+
+Verificaci?n del triage: 5/5 pruebas enfocadas y 509/509 pruebas completas aprobadas; ambos validadores reportan PASS.

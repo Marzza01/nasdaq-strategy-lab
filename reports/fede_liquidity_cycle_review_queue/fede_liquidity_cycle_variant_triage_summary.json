@@ -1,0 +1,47 @@
+{
+  "status": "cross_timeframe_geometry_triage_for_human_review_only",
+  "unique_sweep_events": 423,
+  "timeframe_match_rows": 657,
+  "first_or_tied_candidates": 122,
+  "later_fallback_candidates": 301,
+  "events_with_single_total_fvg_in_any_timeframe": 9,
+  "events_with_single_untouched_fvg_in_any_timeframe": 101,
+  "events_with_single_not_fully_filled_fvg_in_any_timeframe": 47,
+  "first_or_tied_with_any_single_zone_proxy": 55,
+  "later_fallback_with_any_single_zone_proxy": 72,
+  "first_or_tied_without_single_zone_proxy": 67,
+  "later_fallback_without_single_zone_proxy": 229,
+  "review_tier_counts": {
+    "01_first_or_tied_single_total_fvg": 6,
+    "02_first_or_tied_single_untouched_proxy": 40,
+    "03_first_or_tied_single_not_fully_filled_proxy": 9,
+    "04_first_or_tied_no_single_zone_proxy": 67,
+    "05_later_single_total_fvg": 3,
+    "06_later_single_untouched_proxy": 57,
+    "07_later_single_not_fully_filled_proxy": 12,
+    "08_later_no_single_zone_proxy": 229
+  },
+  "priority_bucket_counts": {
+    "first_candidate": 106,
+    "first_candidate_tie": 16,
+    "later_candidate": 301
+  },
+  "geometry_flag_definitions": {
+    "single_total_fvg": "exactly_one_fvg_on_path in at least one timeframe variant",
+    "single_untouched_fvg": "exactly_one_untouched_fvg_on_path in at least one timeframe variant",
+    "single_not_fully_filled_fvg": "exactly_one_not_fully_filled_fvg_on_path in at least one timeframe variant"
+  },
+  "limitations": [
+    "These are geometric engineering proxies, not visual clarity labels or official Fede adjudications.",
+    "A timeframe match is an alternative view of the same sweep, never an independent trade.",
+    "First/tied candidates are reviewed before later fallbacks; a later event is eligible for review only if earlier candidates in that session are adjudicated invalid.",
+    "The strict one-total-FVG proxy is rare and may be overly restrictive; it is a review tier, not a mandatory rejection rule.",
+    "No Daily Bias, POI, model, target validity, entry, stop, break-even, take-profit, P&L, fees, slippage or profitability is inferred.",
+    "No live trading is authorized."
+  ],
+  "outputs": [
+    "reports/fede_liquidity_cycle_review_queue/variant_triage.html",
+    "reports/fede_liquidity_cycle_review_queue/fede_liquidity_cycle_variant_triage_423.csv",
+    "reports/fede_liquidity_cycle_review_queue/fede_liquidity_cycle_variant_triage_summary.json"
+  ]
+}

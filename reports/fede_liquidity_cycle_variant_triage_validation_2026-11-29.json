@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "date": "2026-11-29",
+  "focused_variant_triage_tests": 5,
+  "full_repository_tests": 509,
+  "triage": {
+    "unique_sweep_events": 423,
+    "timeframe_match_rows": 657,
+    "first_or_tied_candidates": 122,
+    "later_fallback_candidates": 301,
+    "first_or_tied_with_any_single_zone_proxy": 55,
+    "later_fallback_with_any_single_zone_proxy": 72,
+    "first_or_tied_without_single_zone_proxy": 67,
+    "later_fallback_without_single_zone_proxy": 229,
+    "events_with_single_total_fvg_in_any_timeframe": 9,
+    "events_with_single_untouched_fvg_in_any_timeframe": 101,
+    "events_with_single_not_fully_filled_fvg_in_any_timeframe": 47,
+    "shortlist_events": 127
+  },
+  "limitations": [
+    "Geometry proxies only; not Fede adjudications.",
+    "No profitability or P&L inference.",
+    "No live trading authorized."
+  ],
+  "full_repository_tests_passed_after_current_changes": true,
+  "full_repository_test_runtime_seconds": 84.583,
+  "base_review_queue_validation": "PASS",
+  "variant_triage_validation": "PASS"
+}

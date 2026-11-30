@@ -120,3 +120,9 @@ OHLCV no contiene lado agresor, bid/ask ni profundidad. Los fills son aproximado
 
 
 Review-queue verification: 6 focused queue tests and 504/504 full-repository tests passed. Asset validator confirms 423/423 charts, 423/423 context rows, all manual fields blank, and causal HTF timestamps. Evidence: reports/fede_liquidity_cycle_review_validation_2026-11-29.json.
+
+
+- Fede B-2026 cross-timeframe IFVG triage: fede_liquidity_cycle_variant_triage.py groups 657 timeframe matches across 423 sweeps, surfaces 55 initial/tied candidates and 72 later fallbacks with single-zone geometric proxies, and preserves all remaining candidates in the full queue. Open with ABRIR_TRIAGE_VARIANTES_FEDE.cmd; validate with VALIDAR_TRIAGE_VARIANTES_FEDE.cmd. Review aid only, not a backtest.
+
+
+La ampliaci?n de triage IFVG pas? 5/5 pruebas enfocadas y la suite completa de 509/509 pruebas; los validadores de la cola y del triage est?n en PASS. Commit local; no hay remoto configurado.
