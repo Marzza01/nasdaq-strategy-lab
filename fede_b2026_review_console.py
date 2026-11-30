@@ -38,6 +38,24 @@ def load_template(path: Path = TEMPLATE) -> tuple[list[dict[str, str]], list[str
 CONTEXT_MATRIX = Path("reports") / "fede_b2026_visual_review" / "fede_b2026_htf_context_matrix_25.csv"
 CONTEXT_SUMMARY = Path("reports") / "fede_b2026_visual_review" / "fede_b2026_visual_review_summary.json"
 
+# Official 2026 strategy-video anchors. These are rule-reference timestamps,
+# not timestamps of the seven market candidates and not automatic labels.
+PRIMARY_VIDEO_ID = "IzV6U0RjU7k"
+SOURCE_ANCHORS = (
+    ("09:56", 596, "Resumen de estrategia", "Liquidez, IFVG y objetivo claro"),
+    ("10:19", 619, "Secuencia de modelos 1 y 2", "Manipulación prioritaria; después continuación"),
+    ("11:42", 702, "Modelo 3 y no-trade", "Solo después de descartar los modelos anteriores"),
+    ("13:29", 809, "Contexto top-down", "Análisis HTF antes de bajar a ejecución"),
+    ("14:02", 842, "Ejemplo de sweep", "Mecha más allá del nivel y recuperación"),
+    ("14:30", 870, "Definición FVG / IFVG", "Gap de tres velas e inversión"),
+    ("16:22", 982, "Ejemplo de manipulación", "Sweep, IFVG y dirección del ejemplo"),
+    ("17:21", 1041, "Ejemplo de continuación", "POI 5m e IFVG 1m en el ejemplo"),
+    ("17:52", 1072, "Gestión break-even", "Ejemplo condicional; no regla universal"),
+    ("18:32", 1112, "Una operación por ventana", "TP o SL termina la sesión"),
+    ("19:20", 1160, "Alineación direccional", "Recomendación para modelos 1 y 2"),
+    ("20:05", 1205, "Riesgo y límite de sesión", "Riesgo 0.5%-0.7% y una operación por sesión"),
+)
+
 
 def _aware_timestamp(value: str, label: str) -> datetime:
     try:
@@ -205,6 +223,58 @@ def _case_evidence_html(evidence: dict[str, dict[str, str]]) -> str:
     )
 
 
+def _source_anchors_html() -> str:
+    """Render official-video rule references without implying case adjudication."""
+    links = []
+    for video_time, seconds, label, note in SOURCE_ANCHORS:
+        url = f"https://www.youtube.com/watch?v={PRIMARY_VIDEO_ID}&t={seconds}s"
+        links.append(
+            f'<a class="source-anchor" href="{html.escape(url, quote=True)}" '
+            f'target="_blank" rel="noopener">'
+            f'<b>{html.escape(video_time)} · {html.escape(label)}</b>'
+            f'<span>{html.escape(note)}</span></a>'
+        )
+    return (
+        '<details class="source-anchor-details">'
+        '<summary>Atajos a la estrategia primaria de Fede (video 2026)</summary>'
+        '<div class="source-anchor-grid">' + "".join(links) + '</div>'
+        '<p class="source-anchor-caveat">Estos timestamps son referencias de reglas generales, no timestamps del mercado ni prueba de que el video muestre este candidato. Verifica visualmente el ejemplo y registra por separado el campo source_video_timestamp. Los subtítulos son automáticos y pueden contener errores.</p>'
+        '</details>'
+    )
+
+
+def _window_conflict_html(row: dict[str, str], rows: list[dict[str, str]]) -> str:
+    """Flag multiple candidates sharing a date/window without choosing one."""
+    parts = row.get("event_id", "").split("|")
+    if len(parts) < 2:
+        return ""
+    group = (parts[0], parts[1])
+    peers = [
+        candidate for candidate in rows
+        if tuple(candidate.get("event_id", "").split("|")[:2]) == group
+    ]
+    if len(peers) < 2:
+        return ""
+    entries = []
+    for peer in peers:
+        peer_parts = peer["event_id"].split("|")
+        timeframe = peer_parts[3] if len(peer_parts) > 3 else "TF no disponible"
+        timestamp = peer.get("candidate_timestamp", "timestamp no disponible")
+        entries.append(
+            f'<li><b>{html.escape(timeframe)}</b> · '
+            f'{html.escape(timestamp)} · {html.escape(peer["event_id"])}</li>'
+        )
+    return (
+        '<section class="conflict-banner">'
+        '<b>Conflicto de prioridad: varios candidatos en la misma ventana</b>'
+        '<p>La regla primaria limita la operativa a una oportunidad por ventana. '
+        'Revisa la secuencia y determina si representan el mismo evento o cuál tiene prioridad. '
+        'No marques ambos como operaciones válidas independientes.</p>'
+        f'<ul>{"".join(entries)}</ul>'
+        '</section>'
+    )
+
+
 def build_evidence_brief(
     rows: list[dict[str, str]], evidence_by_id: dict[str, dict[str, dict[str, str]]]
 ) -> str:
@@ -350,6 +420,8 @@ def build_console_html(
         image_src = os.path.relpath(chart, output_dir.resolve()).replace("\\", "/")
         context_html = _context_html(context_by_id[event_id], context_charts[event_id], event_id, output_dir)
         evidence_html = _case_evidence_html(event_evidence[event_id])
+        conflict_html = _window_conflict_html(row, rows)
+        source_anchors_html = _source_anchors_html()
         safe_event = html.escape(event_id)
         parts = event_id.split("|")
         date = parts[0] if parts else event_id
@@ -381,6 +453,7 @@ def build_console_html(
             f'<span class="pill" id="case-status-{index}">Pendiente</span></summary>'
             f'<div class="case-body"><div class="metadata">{"".join(metadata)}</div>'
             f'{evidence_html}'
+            f'{conflict_html}{source_anchors_html}'
             f'<p class="event-id">{safe_event}</p>'
             f'<a class="chart-link" href="{html.escape(image_src, quote=True)}" target="_blank" rel="noopener">Abrir gráfico SVG a tamaño completo</a>'
             f'<img class="chart" src="{html.escape(image_src, quote=True)}" alt="Gráfico de {safe_event}">'
@@ -427,6 +500,14 @@ summary{display:flex;justify-content:space-between;gap:10px;align-items:center;p
 .evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .evidence-grid>div{display:flex;flex-direction:column;gap:3px;padding:8px;background:#fff;border:1px solid #dce4ef;border-radius:6px;font-size:11px}
 .evidence-grid span{overflow-wrap:anywhere}
+.source-anchor-details{margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+.source-anchor-details>summary{background:#eef3fa;color:#1e3a5f;font-weight:700;border-radius:8px}
+.source-anchor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px}
+.source-anchor{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-size:11px;background:#fff}
+.source-anchor b{color:var(--accent)}.source-anchor span{color:var(--muted)}
+.source-anchor-caveat{font-size:11px;color:#596579;padding:0 10px 10px;margin:0}
+.conflict-banner{margin:12px 0;padding:11px 13px;border:1px solid #d9a441;border-radius:8px;background:#fff7e5;font-size:12px}
+.conflict-banner p{margin:6px 0}.conflict-banner ul{margin:6px 0 0;padding-left:20px;overflow-wrap:anywhere}
 .context-details{margin:14px 0;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc}
 .context-details>summary{background:#eef3fa;color:#1e3a5f;font-weight:700;border-radius:8px}
 .context-body{padding:12px}.context-asof,.context-selection,.context-caveat{font-size:12px;color:#475569}
@@ -442,8 +523,8 @@ fieldset{border:1px solid var(--line);border-radius:8px;margin:14px 0;padding:12
 input,select,textarea{width:100%;border:1px solid #cbd3e0;border-radius:6px;padding:8px;background:#fff;color:var(--ink);font:13px Segoe UI,Arial,sans-serif}
 textarea{resize:vertical;min-height:58px}
 footer{max-width:1600px;margin:10px auto 28px;padding:0 18px;color:var(--muted);font-size:12px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static;top:auto}.nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.progress{margin-left:0}}
-@media(max-width:560px){.fields{grid-template-columns:1fr}.toolbar button{flex:1}.progress{width:100%}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static;top:auto}.nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.progress{margin-left:0}.source-anchor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fields{grid-template-columns:1fr}.toolbar button{flex:1}.progress{width:100%}.source-anchor-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>

@@ -79,6 +79,26 @@ class FedeB2026ReviewConsoleTests(unittest.TestCase):
         self.assertIn("Pivote de sesion alternativo tocado: 4/7", brief)
         self.assertIn("no se presenta como objetivo oficial de Fede", brief)
 
+    def test_primary_video_rule_anchors_are_linked_without_prefilling_adjudication(self):
+        rows, headers = load_template()
+        page = build_console_html(rows, headers)
+        self.assertEqual(page.count('class="source-anchor-details"'), 7)
+        self.assertEqual(page.count('class="source-anchor"'), 12 * 7)
+        self.assertIn('href="https://www.youtube.com/watch?v=IzV6U0RjU7k&amp;t=596s"', page)
+        self.assertIn('href="https://www.youtube.com/watch?v=IzV6U0RjU7k&amp;t=1205s"', page)
+        self.assertIn("no timestamps del mercado", page)
+        self.assertIn("subtítulos son automáticos", page)
+        self.assertTrue(all(not (row.get("source_video_timestamp") or "").strip() for row in rows))
+        self.assertTrue(all(not (row.get("review_status") or "").strip() for row in rows))
+
+    def test_duplicate_date_window_candidates_show_one_trade_conflict_on_both_cards(self):
+        rows, headers = load_template()
+        page = build_console_html(rows, headers)
+        self.assertEqual(page.count('class="conflict-banner"'), 2)
+        self.assertIn("No marques ambos como operaciones válidas independientes", page)
+        self.assertIn("2026-09-25|ny_am_0930_1100|prev_day_high|5m|192", page)
+        self.assertIn("2026-09-25|ny_am_0930_1100|prev_day_high|15m|64", page)
+
     def test_context_validator_rejects_future_higher_timeframe_bar(self):
         rows, _ = load_template()
         contexts, _ = load_context_assets(Path(__file__).resolve().parent, rows)

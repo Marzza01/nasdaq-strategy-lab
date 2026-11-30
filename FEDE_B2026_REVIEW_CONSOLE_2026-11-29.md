@@ -128,3 +128,14 @@ La ficha se muestra en cada caso y se exporta como reports/FEDE_B2026_SEVEN_CASE
 
 
 Verificacion final de la revision acelerada: 15/15 pruebas enfocadas y 439/439 pruebas de todo el repositorio aprobadas. El launcher ABRIR_REVISION_FEDE_B2026.cmd regenera la consola y abre reports/fede_b2026_review_console/index.html. La adjudicacion manual sigue en 0/7 hasta que se revisen los graficos.
+
+
+## Mejora de revisión guiada — 2026-11-30
+
+La consola v3 incorpora accesos directos a 12 segmentos del video primario de Fede (27-08-2026): resumen de estrategia, prioridad de modelos, modelo 3/no-trade, contexto top-down, sweep, FVG/IFVG, ejemplos de manipulación y continuación, gestión break-even, límite de una operación por ventana y riesgo.
+
+Estos timestamps son referencias de reglas generales. No son timestamps del mercado ni prueban que el video muestre alguno de los siete candidatos. El campo source_video_timestamp permanece vacío y requiere verificación visual del revisor. Se advierte que los subtítulos son automáticos.
+
+La consola también marca en ambas fichas el conflicto de dos candidatos del 25-09-2026 dentro de la misma ventana NY AM, mostrando sus temporalidades y timestamps. No selecciona automáticamente cuál tiene prioridad ni permite interpretar ambos como operaciones independientes; la regla de una operación por ventana sigue vigente.
+
+La mejora no cambia el motor, no genera señales y no rellena ninguno de los 35 campos manuales.
