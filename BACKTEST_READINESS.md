@@ -232,3 +232,6 @@ Se dividieron cronologicamente las 132 sesiones congeladas en 105 sesiones inici
 El resultado +USD 18 acumulado del hibrido rechazo esconde inestabilidad temporal. Ninguna variante demuestra rentabilidad consistente. El tramo final no es un holdout intacto porque los datos ya fueron inspeccionados; es un diagnostico de estabilidad cronologica, no una validacion fuera de muestra independiente. Los resultados se integraron al panel local. Informe y CSV/JSON: reports/CHRONOLOGICAL_TAIL_DIAGNOSTIC_2026-11-29.md.
 
 No se modificaron parametros, entradas, salidas ni P&L historico. Suite global confirmada: 436/436 pruebas aprobadas.
+
+
+El acceso VALIDAR_REVISION_FEDE_B2026.cmd ahora abre un selector de archivo para elegir el CSV exportado desde la consola. Si se cancela, no se altera ningun archivo; si se elige una revision incompleta o invalida, el validador informa sus bloqueos. No se ha creado ni simulado una adjudicacion.
