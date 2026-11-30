@@ -1,0 +1,29 @@
+{
+  "status": "priority_htf_ohlc_descriptors_complete_manual_structure_review_required",
+  "priority_cases": 3,
+  "cases_with_three_completed_bars_each_4h_1h_15m": 3,
+  "cases_with_manual_daily_bias": 0,
+  "automatic_daily_bias_labels": 0,
+  "cases_with_all_three_intraday_majorities_aligned": 2,
+  "cases_with_all_three_intraday_majorities_opposed": 1,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_trading_authorized": false,
+  "source_sha256": {
+    "htf_context_matrix": "2492cc1d31ee8947d124d973c5d008c6ebafff4227f6698d38ca347896d983ca",
+    "manual_adjudication_packet": "374d126d83d5eec6e870cf05319788b002c9e4a49bc095c8c02f2898252c6847",
+    "execution_path_audit": "a313a0d6053f2c564a174f745c813cfe6c2c1ca1174f7c10353d7615589a618b"
+  },
+  "limitations": [
+    "Previous-day and previous-week candle directions are OHLC descriptors, not Daily Bias.",
+    "The majority of three completed 4h/1h/15m candle bodies is not protected-swing market structure.",
+    "Daily Bias, HTF clarity, day suitability, POI reaction, Order Flow and opportunity model remain manual.",
+    "Fede's 2026 video says Models 1 and 2 should ideally align with trend; the trend itself cannot be inferred from candle-body direction alone.",
+    "No setup, signal, backtest trade, P&L or live order is created."
+  ],
+  "outputs": [
+    "reports\\fede_b2026_priority_htf_direction_descriptors_2026-11-30.csv",
+    "reports\\fede_b2026_priority_htf_direction_descriptors_summary_2026-11-30.json",
+    "FEDE_B2026_PRIORITY_HTF_DIRECTION_DESCRIPTORS_2026-11-30.md"
+  ]
+}

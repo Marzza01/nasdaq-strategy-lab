@@ -1,0 +1,61 @@
+{
+  "status": "causal_priority_execution_path_audit_complete_not_backtest",
+  "unique_sweep_events": 6,
+  "ifvg_timeframe_variants": 7,
+  "alternative_timeframe_variants_in_same_sweep": 1,
+  "variants_with_complete_1m_path_to_window_end": 7,
+  "variants_with_sweep_and_ifvg_in_same_window": 4,
+  "variants_with_reclaim_and_ifvg_in_same_window": 7,
+  "primary_previous_day_week_targets_touched": 0,
+  "nearest_2x2_targets_touched": 2,
+  "nearest_1x1_targets_touched": 5,
+  "manual_adjudications_completed": 0,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "pnl_calculated": false,
+  "live_trading_authorized": false,
+  "source_summary": {
+    "rows": 181440,
+    "null_values_in_required_fields": 0,
+    "trading_sessions": 132,
+    "date_range": [
+      "2026-05-26",
+      "2026-11-25"
+    ],
+    "full_1380_minute_sessions": 129,
+    "observed_1140_minute_sessions": 3,
+    "other_session_lengths": {},
+    "observed_short_session_dates": [
+      "2026-06-19",
+      "2026-07-03",
+      "2026-09-07"
+    ],
+    "min_session_rows": 1140,
+    "median_session_rows": 1380.0,
+    "max_session_rows": 1380,
+    "bad_ohlc_or_negative_volume_rows": 0,
+    "off_tick_price_values_0_25_grid": 0,
+    "duplicate_timestamps": 0
+  },
+  "limitations": [
+    "A touch inside a 1m OHLC bar is known only to that one-minute interval; intrabar order is unavailable.",
+    "The two stop interpretations are sensitivity proxies, not a resolved reading of Fede's stop rule.",
+    "The 2x2 and 1x1 pivots are exploratory heuristics, not confirmed Fede liquidity targets.",
+    "A target touched before a stop is not a win rate or a validated strategy trade.",
+    "No commissions, slippage, fills, sizing, break-even, position management or P&L are modeled.",
+    "Cross-window/outside-window sweeps remain flagged and are not promoted to valid setups.",
+    "Manual Daily Bias, HTF structure, POI, day quality and opportunity-model adjudication remain required."
+  ],
+  "source_sha256": {
+    "priority_reclaim_latency_audit": "baaa26482b0d279b546dc6b48022375c5c5861ae552b0ebeedec2c7488ca710b",
+    "manual_adjudication_packet": "374d126d83d5eec6e870cf05319788b002c9e4a49bc095c8c02f2898252c6847",
+    "target_2x2_research": "9d80bd3d9a2aa8eab5cb8d141b14de32733fe55a6ce0f3a2a578f895e2a942e5",
+    "target_1x1_research": "fdde1c7e21fbcc60a53353a29b720303111635ff7706ade36c7bf949af42d10c",
+    "mnq_1m_source": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f"
+  },
+  "outputs": [
+    "reports\\fede_b2026_priority_execution_path_audit_2026-11-30.csv",
+    "reports\\fede_b2026_priority_execution_path_summary_2026-11-30.json",
+    "FEDE_B2026_PRIORITY_EXECUTION_PATH_AUDIT_2026-11-30.md"
+  ]
+}
