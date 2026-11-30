@@ -1,13 +1,15 @@
 """Validate Fede B-2026 cases incrementally without weakening the full-cohort gate.
 
 A reviewed case can be quality-checked on its own. A valid candidate is held
-until every candidate in its same date/window group has a final adjudication.
-This is review QA only: it does not run a historical replay or authorize trading.
+only until earlier candidates and exact-time ties in its date/window group are
+resolved. Later candidates do not block an earlier opportunity. This is review
+QA only: it does not run a historical replay or authorize trading.
 """
 from __future__ import annotations
 
 import argparse
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -29,12 +31,23 @@ def _group(event_id: str) -> tuple[str, str] | None:
     return (parts[0], parts[1]) if len(parts) >= 2 else None
 
 
+def _timestamp_key(row: dict[str, str]):
+    raw = (row.get("candidate_timestamp") or row.get("ifvg_available_at") or "").strip()
+    try:
+        timestamp = datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+    if timestamp.tzinfo is None:
+        return None
+    return timestamp.astimezone(timezone.utc)
+
+
 def evaluate_incremental_review(
     rows: list[dict[str, str]],
     template_rows: list[dict[str, str]],
     root: Path = ROOT,
 ) -> dict[str, Any]:
-    """Return per-case QA for any subset; the full seven-case gate stays strict."""
+    """Return per-case QA for any subset; the full-template gate stays strict."""
     template_ids = [row.get("event_id", "") for row in template_rows]
     input_ids = [row.get("event_id", "") for row in rows]
     errors: list[str] = []
@@ -87,30 +100,40 @@ def evaluate_incremental_review(
         else:
             item["candidate_gate"] = "pending_same_window_adjudication"
 
-    # A valid candidate cannot proceed while another candidate in the same
-    # date/window is unreviewed. This preserves the one-trade-per-window rule.
+    # Chronological priority: only earlier candidates and exact-time ties
+    # can block a candidate. Later events do not delay an earlier valid setup.
+    template_by_id = {row.get("event_id", ""): row for row in template_rows}
     for event_id, item in case_reports.items():
         if item["candidate_gate"] != "pending_same_window_adjudication":
             continue
         group = _group(event_id)
-        siblings = [
-            candidate["event_id"]
-            for candidate in template_rows
-            if candidate.get("event_id") != event_id
-            and _group(candidate.get("event_id", "")) == group
-        ]
+        current_time = _timestamp_key(template_by_id[event_id])
         blockers: list[str] = []
-        for sibling_id in siblings:
-            sibling_row = rows_by_id.get(sibling_id)
-            sibling_report = case_reports.get(sibling_id)
-            if sibling_row is None:
-                blockers.append(f"{sibling_id}:not_submitted")
-            elif (sibling_row.get("review_status") or "").strip() not in FINAL_STATUSES:
-                blockers.append(f"{sibling_id}:not_final")
-            elif sibling_report is None or not sibling_report["review_validated"]:
-                blockers.append(f"{sibling_id}:invalid_review")
-            elif (sibling_row.get("review_status") or "").strip() == "adjudicated_valid":
-                blockers.append(f"{sibling_id}:also_valid_same_window")
+        if current_time is None:
+            blockers.append(f"{event_id}:candidate_timestamp_missing_or_invalid")
+        else:
+            earlier_or_tied = []
+            for candidate in template_rows:
+                sibling_id = candidate.get("event_id", "")
+                if sibling_id == event_id or _group(sibling_id) != group:
+                    continue
+                sibling_time = _timestamp_key(candidate)
+                if sibling_time is None:
+                    blockers.append(f"{sibling_id}:candidate_timestamp_missing_or_invalid")
+                elif sibling_time <= current_time:
+                    earlier_or_tied.append((sibling_id, sibling_time))
+            for sibling_id, sibling_time in earlier_or_tied:
+                sibling_row = rows_by_id.get(sibling_id)
+                sibling_report = case_reports.get(sibling_id)
+                if sibling_row is None:
+                    blockers.append(f"{sibling_id}:not_submitted")
+                elif (sibling_row.get("review_status") or "").strip() not in FINAL_STATUSES:
+                    blockers.append(f"{sibling_id}:not_final")
+                elif sibling_report is None or not sibling_report["review_validated"]:
+                    blockers.append(f"{sibling_id}:invalid_review")
+                elif (sibling_row.get("review_status") or "").strip() == "adjudicated_valid":
+                    reason = "earlier_candidate_already_valid" if sibling_time < current_time else "same_time_tie_also_valid"
+                    blockers.append(f"{sibling_id}:{reason}")
         item["candidate_blockers"] = blockers
         item["candidate_gate"] = (
             "blocked_same_window_priority_unresolved"
@@ -147,7 +170,7 @@ def evaluate_incremental_review(
             else "blocked_underdefined_model_or_rules"
         )
     else:
-        full_gate = "blocked_until_all_seven_cases_are_final"
+        full_gate = "blocked_until_all_template_cases_are_final"
 
     return {
         "status": overall_status,
@@ -172,8 +195,9 @@ def evaluate_incremental_review(
         "live_trading_authorized": False,
         "warning": (
             "Incremental eligibility is only a per-case evidence QA result. It is not a trade, "
-            "historical replay, profitability claim, or live signal. Same-window siblings must "
-            "all be adjudicated before a candidate can proceed. The full seven-case review and "
+            "historical replay, profitability claim, or live signal. Only earlier candidates and "
+            "exact-time ties in the same window must be adjudicated before a later candidate can "
+            "proceed; later candidates do not block an earlier one. The full template review and "
             "a separate numeric execution specification remain mandatory."
         ),
     }

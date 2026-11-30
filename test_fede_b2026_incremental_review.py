@@ -79,7 +79,7 @@ class IncrementalFedeReviewTests(unittest.TestCase):
         self.assertEqual(result["pending_or_missing_cases"], 6)
         case = result["case_results"][0]
         self.assertEqual(case["candidate_gate"], "reviewed_no_trade_or_invalid_excluded")
-        self.assertEqual(result["full_cohort_backtest_gate"], "blocked_until_all_seven_cases_are_final")
+        self.assertEqual(result["full_cohort_backtest_gate"], "blocked_until_all_template_cases_are_final")
 
     def test_unique_window_valid_case_can_pass_incremental_evidence_qa_only(self):
         row = valid_manipulation_row(self.template[0])
@@ -89,12 +89,39 @@ class IncrementalFedeReviewTests(unittest.TestCase):
         self.assertEqual(result["execution_gate"], "blocked_missing_numeric_execution_spec")
         self.assertFalse(result["live_trading_authorized"])
 
-    def test_same_window_sibling_must_be_adjudicated_before_candidate_passes(self):
+    def test_earlier_candidate_does_not_wait_for_later_sibling(self):
         row = valid_manipulation_row(self.template[3])
         result = evaluate_incremental_review([row], self.template, ROOT)
         case = next(x for x in result["case_results"] if x["event_id"] == row["event_id"])
+        self.assertEqual(case["candidate_gate"], "eligible_for_incremental_research_only")
+        self.assertEqual(case["candidate_blockers"], [])
+
+    def test_later_candidate_waits_for_earlier_candidate_to_be_final(self):
+        row = valid_manipulation_row(self.template[4])
+        result = evaluate_incremental_review([row], self.template, ROOT)
+        case = next(x for x in result["case_results"] if x["event_id"] == row["event_id"])
         self.assertEqual(case["candidate_gate"], "blocked_same_window_priority_unresolved")
-        self.assertIn("not_submitted", case["candidate_blockers"][0])
+        self.assertTrue(any("not_submitted" in blocker for blocker in case["candidate_blockers"]))
+
+    def test_later_candidate_can_proceed_after_earlier_candidate_is_invalid(self):
+        later = valid_manipulation_row(self.template[4])
+        earlier = no_trade_row(self.template[3])
+        result = evaluate_incremental_review([later, earlier], self.template, ROOT)
+        case = next(x for x in result["case_results"] if x["event_id"] == later["event_id"])
+        self.assertEqual(case["candidate_gate"], "eligible_for_incremental_research_only")
+
+    def test_exact_time_tie_requires_all_tied_candidates_final(self):
+        first = dict(self.template[3])
+        tied = dict(first)
+        tied["event_id"] = first["event_id"] + "|synthetic_tie"
+        valid = valid_manipulation_row(first)
+        result = evaluate_incremental_review([valid], [first, tied], ROOT)
+        case = next(x for x in result["case_results"] if x["event_id"] == first["event_id"])
+        self.assertEqual(case["candidate_gate"], "blocked_same_window_priority_unresolved")
+        tied_invalid = no_trade_row(tied)
+        result = evaluate_incremental_review([valid, tied_invalid], [first, tied], ROOT)
+        case = next(x for x in result["case_results"] if x["event_id"] == first["event_id"])
+        self.assertEqual(case["candidate_gate"], "eligible_for_incremental_research_only")
 
     def test_same_window_candidate_can_pass_when_sibling_is_reviewed_no_trade(self):
         candidate = valid_manipulation_row(self.template[3])
@@ -103,15 +130,15 @@ class IncrementalFedeReviewTests(unittest.TestCase):
         case = next(x for x in result["case_results"] if x["event_id"] == candidate["event_id"])
         self.assertEqual(case["candidate_gate"], "eligible_for_incremental_research_only")
 
-    def test_two_valid_same_window_candidates_are_both_blocked(self):
+    def test_earlier_valid_candidate_passes_and_later_candidate_is_blocked(self):
         first = valid_manipulation_row(self.template[3])
         second = valid_manipulation_row(self.template[4])
         result = evaluate_incremental_review([first, second], self.template, ROOT)
-        gates = [x["candidate_gate"] for x in result["case_results"]]
-        self.assertEqual(gates, [
-            "blocked_same_window_priority_unresolved",
-            "blocked_same_window_priority_unresolved",
-        ])
+        cases = {x["event_id"]: x for x in result["case_results"]}
+        self.assertEqual(cases[first["event_id"]]["candidate_gate"], "eligible_for_incremental_research_only")
+        self.assertEqual(cases[second["event_id"]]["candidate_gate"], "blocked_same_window_priority_unresolved")
+        self.assertTrue(any("earlier_candidate_already_valid" in blocker
+                            for blocker in cases[second["event_id"]]["candidate_blockers"]))
 
     def test_underdefined_pullback_never_becomes_incrementally_eligible(self):
         row = valid_manipulation_row(self.template[0])

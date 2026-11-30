@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "event_count": 423,
+  "unique_event_ids": 423,
+  "manual_fields_per_event": 35,
+  "manual_fields_all_blank": true,
+  "timezone_aware_candidate_timestamps": true,
+  "chart_files_verified": 423,
+  "initial_or_tied_candidates": 122,
+  "later_fallback_candidates": 301,
+  "outputs": [
+    "reports\\fede_liquidity_cycle_review_queue\\fede_liquidity_cycle_adjudication_template_423.csv",
+    "reports\\fede_liquidity_cycle_review_queue\\fede_liquidity_cycle_adjudication_template_summary.json"
+  ],
+  "incremental_validation_command": "py -3 fede_b2026_incremental_review.py --csv reports/fede_liquidity_cycle_review_queue/fede_liquidity_cycle_adjudications_completed.csv --template reports/fede_liquidity_cycle_review_queue/fede_liquidity_cycle_adjudication_template_423.csv --output reports/fede_liquidity_cycle_review_queue/fede_liquidity_cycle_adjudication_status_423.json",
+  "limitations": [
+    "A candidate is only incrementally eligible after every earlier candidate and exact-time tie in its date/window is finally adjudicated.",
+    "Later candidates do not block an earlier candidate; an earlier valid candidate blocks later candidates in that same window.",
+    "This is evidence QA only, not a historical replay, profitability result, or live signal.",
+    "The numeric execution specification remains a separate mandatory gate."
+  ],
+  "verification": {
+    "focused_incremental_and_template_tests": 18,
+    "full_repository_tests": 515,
+    "full_repository_tests_passed": true,
+    "base_review_queue_validation": "PASS",
+    "variant_triage_validation": "PASS",
+    "incremental_423_template_status": "not_started",
+    "incremental_423_template_expected_cases": 423,
+    "incremental_423_template_structural_errors": 0
+  }
+}

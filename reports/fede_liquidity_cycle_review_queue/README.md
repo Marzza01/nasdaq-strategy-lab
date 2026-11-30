@@ -48,3 +48,6 @@ Abrir variant_triage.html o ejecutar ABRIR_TRIAGE_VARIANTES_FEDE.cmd. El triage 
 
 
 Verificaci?n del triage: 5/5 pruebas enfocadas y 509/509 pruebas completas aprobadas; ambos validadores reportan PASS.
+
+
+Para adjudicar los 423 eventos y validar por orden cronol?gico, seguir ADJUDICACION_INCREMENTAL_423.md. Abrir la copia editable con ABRIR_ADJUDICACION_FEDE_423.cmd y ejecutar VALIDAR_ADJUDICACION_FEDE_423.cmd despu?s de guardar el CSV UTF-8.

@@ -126,3 +126,13 @@ Review-queue verification: 6 focused queue tests and 504/504 full-repository tes
 
 
 La ampliaci?n de triage IFVG pas? 5/5 pruebas enfocadas y la suite completa de 509/509 pruebas; los validadores de la cola y del triage est?n en PASS. Commit local; no hay remoto configurado.
+
+
+## Adjudicaci?n incremental cronol?gica de 423 eventos - 2026-11-29
+
+Se gener? una plantilla de 423 sweeps con 35 campos manuales vac?os, timestamp causal, ID compuesto por fecha/ventana/evento y referencias de gr?fico verificadas. El validador incremental ya no obliga a revisar eventos posteriores antes de aprobar la evidencia de un candidato anterior: solo bloquean los candidatos cronol?gicamente anteriores y los empates exactos. Un candidato posterior requiere que todos sus anteriores/empates est?n finalizados; un anterior v?lido bloquea los posteriores. Los empates exactos se resuelven en conjunto.
+
+Abrir la copia editable con ABRIR_ADJUDICACION_FEDE_423.cmd y validar con VALIDAR_ADJUDICACION_FEDE_423.cmd. La plantilla completa sigue siendo referencia para preservar el orden de los 423 eventos. 18 pruebas enfocadas del validador/plantilla aprobadas. QA incremental no es replay ni rentabilidad; la especificaci?n num?rica de ejecuci?n sigue bloqueando el backtest y no se autoriza dinero real.
+
+
+Verificaci?n completa posterior a la ampliaci?n cronol?gica: 18/18 pruebas enfocadas y 515/515 pruebas del repositorio aprobadas. La plantilla de 423 eventos valida 423/423 IDs, 423/423 gr?ficos, 35 campos vac?os por evento y timestamps con zona horaria. El validador incremental inicia en not_started, con cero errores estructurales. Evidencia: reports/fede_liquidity_cycle_adjudication_validation_2026-11-29.json.

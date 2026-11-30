@@ -1,0 +1,16 @@
+{
+  "status": "not_started",
+  "expected_cases": 423,
+  "submitted_cases": 0,
+  "final_adjudications": 0,
+  "pending_or_missing_cases": 423,
+  "incrementally_research_eligible_cases": 0,
+  "case_results": [],
+  "structural_errors": [],
+  "full_cohort_validation": null,
+  "full_cohort_backtest_gate": "blocked_until_all_template_cases_are_final",
+  "execution_gate": "blocked_missing_numeric_execution_spec",
+  "historical_replay_executed": false,
+  "live_trading_authorized": false,
+  "warning": "Incremental eligibility is only a per-case evidence QA result. It is not a trade, historical replay, profitability claim, or live signal. Only earlier candidates and exact-time ties in the same window must be adjudicated before a later candidate can proceed; later candidates do not block an earlier one. The full template review and a separate numeric execution specification remain mandatory."
+}

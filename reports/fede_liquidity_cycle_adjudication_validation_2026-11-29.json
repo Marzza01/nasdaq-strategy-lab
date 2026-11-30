@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "date": "2026-11-29",
+  "focused_incremental_and_template_tests": 18,
+  "full_repository_tests": 515,
+  "full_repository_tests_passed": true,
+  "review_queue_validation": "PASS",
+  "variant_triage_validation": "PASS",
+  "adjudication_template": {
+    "events": 423,
+    "unique_event_ids": 423,
+    "manual_fields_per_event": 35,
+    "manual_fields_all_blank": true,
+    "timezone_aware_candidate_timestamps": true,
+    "chart_files_verified": 423,
+    "initial_or_tied_candidates": 122,
+    "later_fallback_candidates": 301
+  },
+  "incremental_validator": {
+    "status": "not_started",
+    "expected_cases": 423,
+    "submitted_cases": 0,
+    "final_adjudications": 0,
+    "structural_errors": 0,
+    "chronological_priority": "earlier candidates and exact-time ties block; later candidates do not block earlier candidates"
+  },
+  "limitations": [
+    "Evidence QA only; no historical replay or profitability claim.",
+    "Numeric execution specification remains missing.",
+    "Live trading is not authorized."
+  ]
+}

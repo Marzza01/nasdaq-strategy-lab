@@ -41,3 +41,13 @@ No se encontro un CSV de adjudicacion exportado. Por tanto, el reporte actual co
 Se agregaron pruebas para subconjuntos, no-trade, casos validos unicos, conflicto de candidatos en la misma ventana, bloqueo del tercer modelo, IDs duplicados/desconocidos, anotaciones invalidas pendientes y no mutacion de los datos. La suite completa del repositorio debe volver a ejecutarse despues de esta mejora.
 
 Verificacion final: 12/12 pruebas enfocadas aprobadas y 461/461 pruebas de todo el repositorio aprobadas. El conteo verifica software, no rentabilidad ni edge.
+
+
+## Adjudicaci?n incremental cronol?gica de 423 eventos - 2026-11-29
+
+Se gener? una plantilla de 423 sweeps con 35 campos manuales vac?os, timestamp causal, ID compuesto por fecha/ventana/evento y referencias de gr?fico verificadas. El validador incremental ya no obliga a revisar eventos posteriores antes de aprobar la evidencia de un candidato anterior: solo bloquean los candidatos cronol?gicamente anteriores y los empates exactos. Un candidato posterior requiere que todos sus anteriores/empates est?n finalizados; un anterior v?lido bloquea los posteriores. Los empates exactos se resuelven en conjunto.
+
+Abrir la copia editable con ABRIR_ADJUDICACION_FEDE_423.cmd y validar con VALIDAR_ADJUDICACION_FEDE_423.cmd. La plantilla completa sigue siendo referencia para preservar el orden de los 423 eventos. 18 pruebas enfocadas del validador/plantilla aprobadas. QA incremental no es replay ni rentabilidad; la especificaci?n num?rica de ejecuci?n sigue bloqueando el backtest y no se autoriza dinero real.
+
+
+Verificaci?n completa posterior a la ampliaci?n cronol?gica: 18/18 pruebas enfocadas y 515/515 pruebas del repositorio aprobadas. La plantilla de 423 eventos valida 423/423 IDs, 423/423 gr?ficos, 35 campos vac?os por evento y timestamps con zona horaria. El validador incremental inicia en not_started, con cero errores estructurales. Evidencia: reports/fede_liquidity_cycle_adjudication_validation_2026-11-29.json.
