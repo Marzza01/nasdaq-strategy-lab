@@ -126,3 +126,13 @@ Verification after the final code changes:
 - `py -3 -m unittest discover -q`: 691 tests, OK, 89.921 seconds, exit code 0.
 
 Interpretation: this is a data-quality safeguard, not additional market history or strategy validation. The Fabio IVB, NASDAQ Effort, MBO/queue and multi-year order-flow blockers remain. Fede remains at 0 adjudicated ready execution specifications. Fabio, Fede and Mixed P&L eligibility remain false; live authorization remains false and real-money execution remains disabled.
+
+
+## Source sample-pack integrity check - 2026-12-01
+
+The retained `data/sample.zip` contains 10 archive members. Its `manifest.json` lists 8 data/support files with expected byte lengths and SHA-256 hashes. A bounded independent check compared all 8 manifest-listed files both in the extracted directory and directly inside the ZIP:
+- Extracted copy: 8/8 sizes and SHA-256 hashes match the manifest.
+- ZIP copy: all 8 manifest-listed members are present; 8/8 sizes and SHA-256 hashes match the manifest.
+- No mismatch found. ZIP size: 10,451,614 bytes; ZIP SHA-256: `0393ec579d453d016b5a838392349a0e6f21f3ddd211f3e7c24bb5c8cb63fc72`.
+
+Scope limitation: the vendor `verify_samples.py` full semantic check was started but did not complete within the bounded run; it was terminated to avoid leaving a long-running process. Therefore this check establishes archive/member integrity against the supplied manifest, not independent reconstruction of every one-minute OHLCV bar. The source pack still covers one UTC calendar day only and contains no BBO, resting depth, or MBO. No additional market history or strategy validation is claimed.

@@ -59,3 +59,13 @@ Ejecucion sobre los archivos actuales:
 - Estado: one_session_only_descriptive; la puerta multiweek permanece cerrada.
 
 La presencia de 132 dias de OHLCV no amplia la muestra de delta ejecutado: el validador solo cuenta ticks fechados por contrato. Artefactos: FABIO_MULTIDAY_DATA_INTAKE_2026-11-29.md, reports/fabio_multiday_intake_2026-11-29.csv y .json. Ocho pruebas enfocadas cubren timestamps, symbol, reconciliacion, contratos emparejados, muestra de un dia y delta negativo.
+
+
+## Source sample-pack integrity check - 2026-12-01
+
+The retained `data/sample.zip` contains 10 archive members. Its `manifest.json` lists 8 data/support files with expected byte lengths and SHA-256 hashes. A bounded independent check compared all 8 manifest-listed files both in the extracted directory and directly inside the ZIP:
+- Extracted copy: 8/8 sizes and SHA-256 hashes match the manifest.
+- ZIP copy: all 8 manifest-listed members are present; 8/8 sizes and SHA-256 hashes match the manifest.
+- No mismatch found. ZIP size: 10,451,614 bytes; ZIP SHA-256: `0393ec579d453d016b5a838392349a0e6f21f3ddd211f3e7c24bb5c8cb63fc72`.
+
+Scope limitation: the vendor `verify_samples.py` full semantic check was started but did not complete within the bounded run; it was terminated to avoid leaving a long-running process. Therefore this check establishes archive/member integrity against the supplied manifest, not independent reconstruction of every one-minute OHLCV bar. The source pack still covers one UTC calendar day only and contains no BBO, resting depth, or MBO. No additional market history or strategy validation is claimed.
