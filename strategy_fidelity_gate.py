@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 ROOT=Path(__file__).resolve().parent
 REPORT=ROOT/"reports/strategy_fidelity_gate_2026-12-01.json"
-def build_gate(fede:dict, fabio:dict, intake:dict, alignment:dict|None=None, profile_framing:dict|None=None)->dict:
+def build_gate(fede:dict, fabio:dict, intake:dict, alignment:dict|None=None, profile_framing:dict|None=None, regime_context:dict|None=None)->dict:
     if not all(isinstance(x,dict) for x in (fede,fabio,intake)):
         raise TypeError("input reports must be dictionaries")
     ready=int(fede.get("ready_specs",0)); scenarios=int(fede.get("scenarios_executed",0))
@@ -14,6 +14,13 @@ def build_gate(fede:dict, fabio:dict, intake:dict, alignment:dict|None=None, pro
     framing_context=profile_framing.get("next_session_context",{})
     framing_composite=framing_context.get("composite_profile") or {}
     framing_sessions=int(profile_framing.get("observed_sessions",0))
+    regime_context=regime_context or {}
+    regime_comparison=regime_context.get("comparison",{})
+    regime_metrics=regime_comparison.get("metrics",{})
+    def ratio_summary(name):
+        detail=regime_metrics.get(name,{}).get("later_over_earlier",{})
+        return {"ratio":detail.get("median_ratio_later_over_earlier"),
+                "bootstrap_ci95":detail.get("bootstrap_ci95")}
     alignment_summary={str(x.get("timeframe_minutes")):{
         "three_way_aligned_bars":int(x.get("three_way_alignment",0)),
         "value_candle_conflict_bars":int(x.get("value_candle_conflicts",0)),
@@ -53,6 +60,18 @@ def build_gate(fede:dict, fabio:dict, intake:dict, alignment:dict|None=None, pro
           "context_status":framing_context.get("status","not_run"),
           "value_area_target_fraction":0.68 if profile_framing else None,
           "automated_bias":False,"trade_signal_generated":False,"pnl_generated":False},
+        "market_regime_context":{
+          "available":bool(regime_context),
+          "status":regime_context.get("status","not_run"),
+          "sample_sessions":int(regime_context.get("sessions",0)),
+          "session_scope":regime_context.get("session_scope","not_run"),
+          "full_session_coverage":bool(regime_context.get("full_session_coverage",False)),
+          "range_pct_later_over_earlier":ratio_summary("range_pct_of_open"),
+          "realized_volatility_pct_later_over_earlier":ratio_summary("realized_volatility_pct"),
+          "directional_efficiency_later_over_earlier":ratio_summary("directional_efficiency"),
+          "not_used_as_strategy_filter":bool(regime_context.get("not_used_as_strategy_filter",regime_context.get("no_strategy_filter_applied",False))),
+          "no_strategy_signals_generated":bool(regime_context.get("no_strategy_signals_generated",regime_context.get("no_trade_signals_generated",False))),
+          "no_pnl_generated":bool(regime_context.get("no_pnl_generated",regime_comparison.get("no_pnl_generated",False)))},
         "es_role":"comparative data only; not pooled into Fabio strategy validation"},
       "mixed":{"status":"blocked_until_individual_models_validated","eligible_for_pnl_backtest":False,
         "reason":"combining incomplete models would hide attribution and fidelity errors"},
@@ -64,7 +83,8 @@ def main():
     intake=json.loads((ROOT/"reports/fabio_multiday_intake_2026-11-29.json").read_text(encoding="utf-8"))
     alignment=json.loads((ROOT/"reports/fabio_candle_profile_alignment_2026-12-01.json").read_text(encoding="utf-8"))
     profile_framing=json.loads((ROOT/"reports/fabio_profile_framing_2026-12-01.json").read_text(encoding="utf-8"))
-    result=build_gate(fede,fabio,intake,alignment,profile_framing)
+    regime_context=json.loads((ROOT/"reports/fabio_regime_context_132_2026-12-01.json").read_text(encoding="utf-8"))
+    result=build_gate(fede,fabio,intake,alignment,profile_framing,regime_context)
     REPORT.parent.mkdir(parents=True,exist_ok=True)
     REPORT.write_text(json.dumps(result,indent=2),encoding="utf-8")
     print(json.dumps(result,indent=2))

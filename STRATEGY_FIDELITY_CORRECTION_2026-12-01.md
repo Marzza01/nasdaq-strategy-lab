@@ -79,3 +79,13 @@ The code's value-area target was corrected from 70% to 68%. The expansion/tie-br
 
 
 The separate IDFX price-only IVB interpretations are not imported as Fabio's model: IDFX itself labels them its own mechanical reading and excludes the volume/order-flow confirmation. The official WCE outline identifies the IVB and a separate big-trades/NASDAQ Effort lesson, but the public outline does not expose their exact rules.
+
+
+## Fabio — regime-change context (2026-12-01)
+
+A public World Class Edge masterclass segment says volatility-breakout/IVB models were materially weaker in 2026 amid reduced volatility and more rotational Nasdaq sessions, while the speaker describes the model as still profitable but less effective than before. The transcript's acronym is inconsistent (IBB/IVB), so the audio should be checked. This is a regime-context statement, not a numeric rule for the project.
+
+A separate 132-session NQ OHLCV audit compared 44 earlier sessions with 88 later sessions, using only 09:30-11:30 ET data. Later median realized volatility was 0.792x earlier (descriptive bootstrap interval 0.689–0.923); median range percentage was 0.829x (interval 0.644–1.040, including 1). This supports some first-two-hour volatility compression in the sample, not a 50% reduction and not a full-session conclusion. It is not a Fabio strategy backtest and is not used as a filter. See fabio_regime_context_audit.py and reports/fabio_regime_context_132_2026-12-01.json.
+
+
+The transcript does not define how Fabio measured the stated volatility reduction. The audit's realized-volatility calculation is a project-defined, unannualized 09:30-11:30 ET metric; it is not a reproduction of Fabio's statistic.

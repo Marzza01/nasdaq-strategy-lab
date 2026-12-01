@@ -86,6 +86,37 @@
       "trade_signal_generated": false,
       "pnl_generated": false
     },
+    "market_regime_context": {
+      "available": true,
+      "status": "descriptive_ohlcv_regime_context_not_fabio_strategy_test",
+      "sample_sessions": 132,
+      "session_scope": "09:30-11:30 America/New_York only; first two hours, not full RTH",
+      "full_session_coverage": false,
+      "range_pct_later_over_earlier": {
+        "ratio": 0.829462893103052,
+        "bootstrap_ci95": [
+          0.6442444050230632,
+          1.039892850510928
+        ]
+      },
+      "realized_volatility_pct_later_over_earlier": {
+        "ratio": 0.7920721655563377,
+        "bootstrap_ci95": [
+          0.6890700705900674,
+          0.9231908207057621
+        ]
+      },
+      "directional_efficiency_later_over_earlier": {
+        "ratio": 1.2534411533181606,
+        "bootstrap_ci95": [
+          0.8916230886073239,
+          1.6355065893233163
+        ]
+      },
+      "not_used_as_strategy_filter": true,
+      "no_strategy_signals_generated": true,
+      "no_pnl_generated": true
+    },
     "es_role": "comparative data only; not pooled into Fabio strategy validation"
   },
   "mixed": {

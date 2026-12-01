@@ -39,6 +39,25 @@ class FidelityGateTests(unittest.TestCase):
         self.assertFalse(framing["trade_signal_generated"])
         self.assertFalse(r["fabio"]["models"]["profile_framing_ivb"]["eligible_for_pnl_backtest"])
 
+
+    def test_regime_context_is_descriptive_not_a_strategy_filter(self):
+        f,b,i=self.fixture()
+        rc={"status":"descriptive_ohlcv_regime_context_not_fabio_strategy_test",
+            "sessions":132,"session_scope":"09:30-11:30 ET only","full_session_coverage":False,
+            "not_used_as_strategy_filter":True,"no_strategy_signals_generated":True,"no_pnl_generated":True,
+            "comparison":{"metrics":{
+                "range_pct_of_open":{"later_over_earlier":{"median_ratio_later_over_earlier":0.83,"bootstrap_ci95":[0.64,1.04]}},
+                "realized_volatility_pct":{"later_over_earlier":{"median_ratio_later_over_earlier":0.79,"bootstrap_ci95":[0.69,0.92]}},
+                "directional_efficiency":{"later_over_earlier":{"median_ratio_later_over_earlier":1.25,"bootstrap_ci95":[0.89,1.64]}}}}}
+        r=build_gate(f,b,i,regime_context=rc)
+        context=r["fabio"]["market_regime_context"]
+        self.assertTrue(context["available"])
+        self.assertEqual(context["sample_sessions"],132)
+        self.assertFalse(context["full_session_coverage"])
+        self.assertAlmostEqual(context["realized_volatility_pct_later_over_earlier"]["ratio"],0.79)
+        self.assertTrue(context["not_used_as_strategy_filter"])
+        self.assertFalse(r["fabio"]["models"]["profile_framing_ivb"]["eligible_for_pnl_backtest"])
+
     def test_invalid_report_types(self):
         with self.assertRaises(TypeError): build_gate([],{}, {})
 if __name__=="__main__":unittest.main()

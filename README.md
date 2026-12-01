@@ -154,3 +154,6 @@ Verificacion del libro priorizado (2026-11-29): 3/3 pruebas enfocadas aprobadas;
 
 
 - Fabio profile framing: fabio_profile_framing.py builds 09:30-16:00 ET cash-session profiles and explicit multi-session composites from actual dated-contract trade prints, using the source-stated 68% value-area target. It emits only causal profile descriptors, never an automatic bias, trade or P&L. Current tick coverage remains one NQ session; multi-day framing is blocked. See FABIO_SOURCE_RULEBOOK_2026-12-01.md and reports/fabio_profile_framing_2026-12-01.json.
+
+
+- Fabio regime context: fabio_regime_context_audit.py compares early vs late volatility descriptors on 132 NQ OHLCV sessions, limited to 09:30-11:30 ET. It is descriptive only, not an IVB backtest or strategy filter. See reports/fabio_regime_context_132_2026-12-01.json.

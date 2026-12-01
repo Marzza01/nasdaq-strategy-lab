@@ -131,3 +131,26 @@ The official World Class Edge outline lists two separate lessons, "Probability r
 IDFX has published three price-only mechanical readings (long-only protocol, two-way breakout, and retest). IDFX explicitly describes them as its own mechanical reading of public material, not Fabio's code, and says the volume/order-flow confirmation is not included. These variants are therefore excluded from the Fabio source-faithful implementation and must not be relabeled as Fabio's full IVB.
 
 No IVB opening-range parameters, entry trigger, stop, target, or volume threshold has been coded from that third-party study.
+
+
+## Regime-change source and independent sample check (2026-12-01)
+
+Additional public masterclass segment: https://www.youtube.com/watch?v=6YL1feeJf80
+Auto-caption transcript: https://prepublish.ai/youtube-transcript/6YL1feeJf80
+
+In the segment on model validation and regime change, Fabio describes the IVB/volatility-breakout family as materially weaker in 2026 than in the prior five years, citing roughly half the volatility in the recent four-month period and Nasdaq sessions rotating around the same area. He also says the quantitative strategy remained profitable but was not performing like prior years. He emphasizes validating an idea, checking costs/unseen data, and not treating one trader as one strategy. The auto-captions transcribe "IBB" and "IVB" inconsistently; the official WCE course outline uses IVB, so the audio should be checked before treating the abbreviation as definitive.
+
+### Independent sample check — context only, not a Fabio backtest
+
+The project added fabio_regime_context_audit.py using the public MultiAlphas NQ 1-minute OHLCV sample, 132 sessions from 2026-05-26 to 2026-11-25. The sample covers only 09:30-11:30 ET, not the full cash session.
+
+- Earlier comparison period: 44 sessions, 2026-05-26 to 2026-07-24.
+- Later comparison period: 88 sessions, 2026-07-27 to 2026-11-25.
+- Median two-hour range as a percentage of open: later/earlier ratio 0.829; descriptive bootstrap 95% interval 0.644–1.040. The interval includes 1.
+- Median two-hour realized volatility: later/earlier ratio 0.792; descriptive bootstrap 95% interval 0.689–0.923.
+- Median directional efficiency ratio: 1.253; interval 0.892–1.636, so this sample does not establish a change in directional efficiency.
+
+This limited sample suggests approximately 21% lower realized volatility in the later period's first two hours, not a 50% reduction. It cannot test the full-session rotation claim because the data ends at 11:30 ET. It is OHLCV, not executed volume-at-price, footprint or delta. The comparison split is descriptive and post-hoc. No IVB rules, strategy filters, entries, exits, or P&L are generated. The report is context only and must not be used to promote a regime filter or explain away the proxy losses.
+
+
+The transcript does not define the statistic behind "half the volatility." The project audit uses its own unannualized first-two-hour realized-volatility measure (square root of summed squared one-minute log returns) plus high-low range. It is not a numerical reproduction of Fabio's statistic.
