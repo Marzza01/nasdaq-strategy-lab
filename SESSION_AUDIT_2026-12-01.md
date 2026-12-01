@@ -1,0 +1,72 @@
+﻿# Session audit - 2026-12-01
+
+## Starting point
+
+- Repository: nasdaq-strategy-lab
+- Branch: master
+- Starting HEAD: 8bde17b2c41c3d99ea7f9d8c58533aebbb5e9ee4
+- Starting working tree: clean
+- Git remotes: none configured
+- No strategy code or historical data was modified during this audit.
+
+## Reproducible verification
+
+- Full suite command: py -3 -m unittest discover -q
+- Result: 683 tests, OK
+- Observed runtime: 90.204 seconds
+- Exit code: 0
+- Targeted regression command: py -3 -m unittest test_fabio_candle_profile_alignment test_strategy_fidelity_gate -q
+- Targeted result: 10 tests, OK
+- Gate regenerated from current reports by running strategy_fidelity_gate.py.
+- Gate invariants: Fede P&L false; Fabio P&L false; Mixed P&L false; live authorization false; real-money execution disabled.
+- git diff --check passed after documentation edits.
+
+These tests establish software behavior only. They do not establish source fidelity, strategy edge, profitability, or permission to trade.
+
+## Current source-fidelity gate
+
+### Fede B-2026
+- 423 candidate rows remain in the review queue.
+- 0 source-adjudicated execution specifications are ready.
+- 0 historical scenarios have been replayed as complete source-faithful setups.
+- Per-case Daily Bias, sweep, POI, liquidity target, visual IFVG path and execution still need human/source-linked adjudication.
+- Model 3 remains manual-review-only.
+
+### Fabio Valentini
+- Executed-tick coverage remains one NQZ6/ESZ6 session: 2026-11-09.
+- Existing observables include executed bid/ask delta, CVD, VWAP, OHLC from prints, price-level footprint, per-candle delta peaks, developing profile and tape activity per second.
+- Missing: primary IVB rule extraction, proprietary NASDAQ Effort, multi-session/multi-year NQ order-flow history and MBO/queue evidence.
+- Absorption and Big Trades calculations are proxies, not equivalents to the trader's proprietary tools.
+- Intraday drift, aggressive scalping, balance mean reversion and Profile Framing/IVB remain ineligible for P&L backtesting.
+
+### Mixed model
+- Blocked until Fede and Fabio are separately source-validated.
+
+## Data/report consistency correction
+
+The canonical machine-readable report reports 204/390 strict three-way aligned NQZ6 1m bars and 41/78 5m bars on 2026-11-09. The Fabio rulebook previously stated 206/390 and 40/78. That transcription error was corrected. These are descriptive bar counts, not trades, win rate, expectancy or P&L.
+
+## Backup
+
+Created outside the repository under the Proyectos_AI parent directory:
+
+- nasdaq-strategy-lab-git-20261201.bundle - Git bundle; git bundle verify succeeded and confirmed complete history.
+- nasdaq-strategy-lab-data-20261201.zip - archive of Git-ignored data and local_replay_runs; 93 ZIP entries.
+
+The first Git bundle captures starting HEAD 8bde17b. A second bundle is generated and verified after this audit commit so the updated documentation is also backed up. No remote exists; do not claim remote backup.
+
+## Files changed in this session
+
+- README.md: added current verified status so old historical summaries are not mistaken for current state.
+- FABIO_SOURCE_RULEBOOK_2026-12-01.md: corrected strict alignment counts to match the JSON report.
+- SESSION_AUDIT_2026-12-01.md: this reproducible handoff.
+
+## Next work - source fidelity before P&L
+
+1. Fabio: obtain and review the primary IVB lesson(s), extracting exact profile framing, opening-range, entry, invalidation, stop, target and confirmation rules. Do not substitute IDFX price-only interpretations.
+2. Fabio: acquire or import additional dated NQ executed-tick sessions with verified bid/ask classification; keep ES comparative only. Assess whether required MBO/queue and NASDAQ Effort data are available.
+3. Fede: complete source-linked human adjudication of the prioritized B-2026 cases before opening any historical scenario replay.
+4. Re-run the fail-closed gate after each source/data milestone.
+5. Do not run economic backtests for Fede, Fabio or Mixed until their respective gates are satisfied.
+
+No P&L backtest was run in this session because the source-fidelity gates remain closed.

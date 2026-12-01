@@ -91,7 +91,9 @@ A new descriptive audit compares the source-described relationship between candl
 value migration, candle direction and executed delta. On 2026-11-09 NQZ6, the
 strict engineering condition (POC, VAL and VAH all migrate in one direction and
 that direction matches both candle close-open direction and delta) appeared in
-206/390 one-minute bars and 40/78 five-minute bars. It also counted 70/390 and
+204/390 one-minute bars and 41/78 five-minute bars, matching the machine-readable
+audit report. The previously documented 206/390 and 40/78 figures were a
+transcription error and are superseded by the report. It also counted 70/390 and
 12/78 value-area/candle direction conflicts. These are bar descriptors, not trades,
 win rate, P&L, or proof of a source threshold. See
 fabio_candle_profile_alignment.py and

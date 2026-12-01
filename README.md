@@ -1,5 +1,36 @@
 # Nasdaq Strategy Lab
 
+
+
+## Current verified status - 2026-12-01 (HEAD 8bde17b)
+
+This section supersedes older dated status summaries; historical diagnostics below
+are retained as history.
+
+- Repository: branch master, HEAD 8bde17b; working tree was clean at the start of
+  this review. No Git remote is configured.
+- Tests: py -3 -m unittest discover -q ran on this HEAD: 683 tests, OK, observed
+  duration 90.204 seconds, exit code 0.
+- Fede B-2026: 423 candidates retained; 0 source-adjudicated ready execution specs;
+  0 historical scenarios replayed. P&L remains blocked pending per-case adjudication
+  of Daily Bias, sweep, POI, liquidity target, IFVG visual clarity and execution.
+- Fabio: one executed-tick session for NQZ6/ESZ6 (2026-11-09). Executed-trade
+  observables and descriptive profiles exist, but primary IVB extraction, proprietary
+  NASDAQ Effort, multi-session/multi-year ticks and MBO/queue evidence are missing.
+  Absorption and Big Trades remain explicitly labeled proxies. None of the four
+  variants is eligible for P&L backtesting.
+- Mixed model: blocked until Fede and Fabio are independently validated.
+- Safety: live trading and real-money execution disabled; no historical P&L is
+  authorized as definitive validation.
+- Local backups created and verified outside the repository:
+  nasdaq-strategy-lab-git-20261201.bundle (verified Git bundle) and
+  nasdaq-strategy-lab-data-20261201.zip (Git-ignored data and local replay runs).
+  These are not a remote backup; both are in the Proyectos_AI parent directory.
+
+The NQZ6 2026-11-09 Fabio profile-alignment diagnostic records 204/390 one-minute
+bars and 41/78 five-minute bars with strict alignment. These are bar descriptors,
+not trades or profitability. The Fabio rulebook was corrected to match the JSON report.
+
 InvestigaciÃ³n de tres hipÃ³tesis independientes: A (Fabio / perfil y flujo), B (Fede / IFVG e invalidaciÃ³n con filtro SMT) y C (hÃ­brido). Los modelos actuales son proxies experimentales, no reproducciones verificadas de las reglas de sus autores.
 
 ## Estado al 2026-11-28
