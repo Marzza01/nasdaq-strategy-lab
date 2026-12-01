@@ -8,9 +8,9 @@ from fede_b2026_bracket_replay import readiness
 ROOT=Path(__file__).resolve().parent
 SOURCE=ROOT/"reports/amt_ohlcv_multiday_132.json"
 OUT=ROOT/"local_replay_runs"
-NAMES={"A_migration_breakout":"Fabio - migracion","A_value_rejection":"Fabio - rechazo",
-       "B_refined_baseline":"Fede - IFVG proxy","C_migration_context":"Hibrido - migracion",
-       "C_rejection_context":"Hibrido - rechazo"}
+NAMES={"A_migration_breakout":"Proxy A - migracion OHLCV","A_value_rejection":"Proxy A - rechazo OHLCV",
+       "B_refined_baseline":"Proxy B - IFVG","C_migration_context":"Proxy C - migracion",
+       "C_rejection_context":"Proxy C - rechazo"}
 EXPECTED={"A_migration_breakout":(827,-4526),"A_value_rejection":(699,-2929),
           "B_refined_baseline":(518,-5145.5),"C_migration_context":(61,-485.5),
           "C_rejection_context":(21,18)}
@@ -78,7 +78,7 @@ def render(models,runs,gate,tail=None):
     h=['<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
        '<title>NASDAQ Strategy Lab - Panel local</title><style>body{font:15px system-ui;background:#f1f5f9;color:#172033;margin:0}main{max-width:1150px;margin:auto;padding:24px}section{background:white;border:1px solid #cbd5e1;border-radius:12px;padding:18px;margin:16px 0}h1,h2{margin-top:0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px;text-align:right;border-bottom:1px solid #e2e8f0}td:first-child,th:first-child{text-align:left}th{background:#e2e8f0}small{color:#475569}.scroll{overflow:auto}.neg{color:#b91c1c}.pos{color:#166534}svg{width:100%;max-width:720px}summary{cursor:pointer;font-weight:600;padding:12px 0}</style><main>',
        '<h1>NASDAQ Strategy Lab</h1><p><b>Solo investigacion historica. Sin feed en vivo ni dinero real.</b> Proxies experimentales, no estrategias verificadas.</p>',
-       '<section><h2>Baseline congelado: 132 sesiones MNQ</h2><p>1 MNQ, comision $1.50 por vuelta, deslizamiento 0.25 puntos por lado. Promedio diario incluye dias sin operaciones. Drawdown de operaciones cerradas, no intratrade.</p><div class="scroll"><table><tr><th>Modelo</th><th>Trades</th><th>Neto</th><th>Media / sesion</th><th>PF</th><th>DD cerrado</th><th>Neto con $1 adicional/trade</th></tr>']
+       '<section><h2>Proxies congelados: 132 sesiones MNQ (no estrategias originales)</h2><p>1 MNQ, comision $1.50 por vuelta, deslizamiento 0.25 puntos por lado. Promedio diario incluye dias sin operaciones. Drawdown de operaciones cerradas, no intratrade.</p><div class="scroll"><table><tr><th>Modelo</th><th>Trades</th><th>Neto</th><th>Media / sesion</th><th>PF</th><th>DD cerrado</th><th>Neto con $1 adicional/trade</th></tr>']
     for k,m in models.items():
         pf=f"{m['pf']:.3f}" if m["pf"] is not None else "N/D"
         cls="pos" if m["net"]>0 else "neg"
@@ -103,7 +103,7 @@ def render(models,runs,gate,tail=None):
         for k,b in d["models"].items():
             h.append(f'<tr><td>{k}</td><td>{b["trades"]}</td><td>{money(b["net_usd"])}</td><td>{money(b["max_estimated_equity_drawdown"])}</td><td>{money(b["closing_virtual_balance"])}</td></tr>')
         h.append('</table></div>')
-    h.append(f'</section><section><h2>Fede B-2026: puerta de validacion</h2><p>{escape(gate["status"])}</p><p>No hay backtest historico de la version completa. Consola: ABRIR_REVISION_FEDE_B2026.cmd.</p></section></main></html>')
+    h.append(f'</section><section><h2>Fede B-2026: puerta de validacion</h2><p>{escape(gate["status"])}</p><p>No hay backtest historico de la version completa. Fabio: solo una sesion de ticks; Mixto: modelos individuales sin validar. Consola: ABRIR_REVISION_FEDE_B2026.cmd.</p></section></main></html>')
     return "\n".join(h)
 def main():
     source=json.loads(SOURCE.read_text(encoding="utf-8"))

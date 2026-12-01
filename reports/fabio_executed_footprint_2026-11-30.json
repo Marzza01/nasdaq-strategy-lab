@@ -1,0 +1,71 @@
+{
+  "status": "executed_orderflow_tools_only_not_strategy",
+  "live_authorized": false,
+  "results": [
+    {
+      "symbol": "NQZ6",
+      "tf": 1,
+      "footprint_levels": 31326,
+      "bars": 390,
+      "complete_bars": 390,
+      "volume": 526348,
+      "final_cvd": -1302,
+      "final_vwap": 27872.865
+    },
+    {
+      "symbol": "NQZ6",
+      "tf": 3,
+      "footprint_levels": 18069,
+      "bars": 130,
+      "complete_bars": 130,
+      "volume": 526348,
+      "final_cvd": -1302,
+      "final_vwap": 27872.865
+    },
+    {
+      "symbol": "NQZ6",
+      "tf": 5,
+      "footprint_levels": 14196,
+      "bars": 78,
+      "complete_bars": 78,
+      "volume": 526348,
+      "final_cvd": -1302,
+      "final_vwap": 27872.865
+    },
+    {
+      "symbol": "ESZ6",
+      "tf": 1,
+      "footprint_levels": 5658,
+      "bars": 390,
+      "complete_bars": 390,
+      "volume": 1444967,
+      "final_cvd": -15579,
+      "final_vwap": 7554.7658
+    },
+    {
+      "symbol": "ESZ6",
+      "tf": 3,
+      "footprint_levels": 3220,
+      "bars": 130,
+      "complete_bars": 130,
+      "volume": 1444967,
+      "final_cvd": -15579,
+      "final_vwap": 7554.7658
+    },
+    {
+      "symbol": "ESZ6",
+      "tf": 5,
+      "footprint_levels": 2478,
+      "bars": 78,
+      "complete_bars": 78,
+      "volume": 1444967,
+      "final_cvd": -15579,
+      "final_vwap": 7554.7658
+    }
+  ],
+  "limitations": [
+    "One RTH session only",
+    "No BBO/MBO, no proprietary Effort, no strategy decisions or P&L",
+    "70 percent value area calculation is an engineering convention"
+  ]
+}
