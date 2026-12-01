@@ -60,7 +60,8 @@ def build_packet(
     required = {
         "sweep_group_id", "event_id", "trading_date", "ifvg_timeframe_minutes", "review_rank",
         "chronology_class", "penetration_available_at_et", "penetration_window",
-        "same_window_sequence", "reclaim_available_at_et",
+        "same_window_sequence", "reclaim_available_at_et", "candidate_window",
+        "candidate_trade_direction", "level_name", "level_price",
     }
     if required - set(chronology.columns):
         raise ValueError(f"chronology missing fields: {sorted(required-set(chronology.columns))}")
@@ -73,6 +74,15 @@ def build_packet(
     for group_id, group in chronology.groupby("sweep_group_id", sort=False):
         group = group.sort_values("ifvg_timeframe_minutes")
         primary = group.iloc[0].to_dict()
+        invariant_fields = [
+            "trading_date", "candidate_window", "candidate_trade_direction",
+            "level_name", "level_price", "reclaim_available_at_et",
+        ]
+        for field in invariant_fields:
+            if group[field].nunique(dropna=False) != 1:
+                raise ValueError(
+                    f"inconsistent {field} within sweep group {group_id}"
+                )
         ctx_rows = context[context["sweep_group_id"] == group_id]
         manual_rows = template[template["event_id"] == primary["event_id"]]
         if len(ctx_rows) != 1:
@@ -80,6 +90,10 @@ def build_packet(
         if len(manual_rows) != 1:
             raise ValueError(f"expected exactly one manual template row for {primary['event_id']}")
         ctx = ctx_rows.iloc[0].to_dict()
+        if str(ctx["event_id"]) != str(primary["event_id"]):
+            raise ValueError(
+                f"event-time context event_id does not match primary event for {group_id}"
+            )
         manual = manual_rows.iloc[0].to_dict()
         alternatives = ";".join(
             str(int(x)) for x in sorted(group["ifvg_timeframe_minutes"].unique())

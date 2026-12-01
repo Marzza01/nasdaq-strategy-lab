@@ -136,3 +136,10 @@ The retained `data/sample.zip` contains 10 archive members. Its `manifest.json` 
 - No mismatch found. ZIP size: 10,451,614 bytes; ZIP SHA-256: `0393ec579d453d016b5a838392349a0e6f21f3ddd211f3e7c24bb5c8cb63fc72`.
 
 Scope limitation: the vendor `verify_samples.py` full semantic check was started but did not complete within the bounded run; it was terminated to avoid leaving a long-running process. Therefore this check establishes archive/member integrity against the supplied manifest, not independent reconstruction of every one-minute OHLCV bar. The source pack still covers one UTC calendar day only and contains no BBO, resting depth, or MBO. No additional market history or strategy validation is claimed.
+
+
+## Manual adjudication packet integrity hardening - 2026-12-01
+
+The B-2026 six-event manual packet builder now fails closed if alternative timeframe rows within one sweep group disagree on trading date, candidate window, trade direction, liquidity level/price, or reclaim timestamp. It also requires the event-time context row's `event_id` to match the primary event selected for the chart and manual template. This prevents a stale/misassigned chart context or incompatible timeframe candidate from being silently carried into human adjudication.
+
+Two regression tests cover (1) context event/chart ID mismatch and (2) alternative timeframe direction inconsistency. Focused suite: `py -3 -m unittest test_fede_b2026_manual_adjudication_packet -v` — 7 tests passed. The real packet regenerated unchanged at 7 source rows / 6 unique sweep events / 1 alternative-timeframe group; all 35 manual decision fields remain blank, adjudications completed 0, trade signals 0, backtest trades 0, live trading unauthorized. This is an engineering integrity improvement, not a source rule attributed to Fede and not strategy validation.

@@ -41,3 +41,8 @@ El paquete conserva todos los campos de decisión vacíos. La creación del paqu
 - reports\fede_b2026_manual_adjudication_packet_summary_2026-11-30.json
 - fede_b2026_manual_adjudication_packet.py
 - test_fede_b2026_manual_adjudication_packet.py
+
+
+## Integridad del paquete (2026-12-01)
+
+El generador ahora falla de forma cerrada si las filas de temporalidades alternativas difieren en fecha, ventana candidata, dirección, nivel/precio de liquidez o timestamp de recuperación. También exige que el `event_id` del contexto temporal coincida con el evento primario elegido para el gráfico y la plantilla manual. Dos pruebas de regresión verifican las discrepancias de dirección y de gráfico/contexto. Esta es una protección de ingeniería, no una regla adicional atribuida a Fede.

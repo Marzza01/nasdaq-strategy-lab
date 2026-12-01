@@ -13,6 +13,7 @@ def inputs():
             "ifvg_timeframe_minutes": 5,
             "review_rank": 3,
             "candidate_window": "ny_am_0930_1100",
+            "candidate_trade_direction": "short",
             "penetration_window": "outside_strategy_windows",
             "chronology_class": "cross_window_or_outside_penetration",
             "same_window_sequence": False,
@@ -33,6 +34,7 @@ def inputs():
             "ifvg_timeframe_minutes": 15,
             "review_rank": 3,
             "candidate_window": "ny_am_0930_1100",
+            "candidate_trade_direction": "short",
             "penetration_window": "outside_strategy_windows",
             "chronology_class": "cross_window_or_outside_penetration",
             "same_window_sequence": False,
@@ -53,6 +55,7 @@ def inputs():
             "ifvg_timeframe_minutes": 1,
             "review_rank": 1,
             "candidate_window": "asia_0800_0930",
+            "candidate_trade_direction": "long",
             "penetration_window": "asia_0800_0930",
             "chronology_class": "same_window_same_bar_reclaim",
             "same_window_sequence": True,
@@ -126,6 +129,18 @@ class ManualPacketTests(unittest.TestCase):
         self.assertEqual(packet.iloc[0]["event_id"], "event-asia")
         self.assertEqual(packet.iloc[0]["review_rank"], 1)
         self.assertEqual(packet.iloc[1]["review_rank"], 3)
+
+    def test_context_event_id_must_match_primary_chart_event(self):
+        chronology, context, template = inputs()
+        context.loc[context["event_id"] == "event-5m", "event_id"] = "event-15m"
+        with self.assertRaisesRegex(ValueError, "context event_id does not match primary"):
+            build_packet(chronology, context, template)
+
+    def test_alternative_timeframes_must_share_direction_and_window(self):
+        chronology, context, template = inputs()
+        chronology.loc[chronology["event_id"] == "event-15m", "candidate_trade_direction"] = "long"
+        with self.assertRaisesRegex(ValueError, "inconsistent candidate_trade_direction"):
+            build_packet(chronology, context, template)
 
     def test_missing_context_fails_closed(self):
         chronology, context, template = inputs()
