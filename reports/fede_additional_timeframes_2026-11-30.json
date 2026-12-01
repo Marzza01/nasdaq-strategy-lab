@@ -1,0 +1,91 @@
+{
+  "status": "historical_timeframe_tools_only",
+  "results": [
+    {
+      "symbol": "MNQ",
+      "timeframe": 2,
+      "dates": 132,
+      "bars": 90720,
+      "complete": 90720,
+      "incomplete": 0,
+      "volume": 371681704
+    },
+    {
+      "symbol": "MNQ",
+      "timeframe": 3,
+      "dates": 132,
+      "bars": 60480,
+      "complete": 60480,
+      "incomplete": 0,
+      "volume": 371681704
+    },
+    {
+      "symbol": "MNQ",
+      "timeframe": 30,
+      "dates": 132,
+      "bars": 6048,
+      "complete": 6048,
+      "incomplete": 0,
+      "volume": 371681704
+    },
+    {
+      "symbol": "NQ",
+      "timeframe": 2,
+      "dates": 132,
+      "bars": 90720,
+      "complete": 90719,
+      "incomplete": 1,
+      "volume": 79573200
+    },
+    {
+      "symbol": "NQ",
+      "timeframe": 3,
+      "dates": 132,
+      "bars": 60480,
+      "complete": 60479,
+      "incomplete": 1,
+      "volume": 79573200
+    },
+    {
+      "symbol": "NQ",
+      "timeframe": 30,
+      "dates": 132,
+      "bars": 6048,
+      "complete": 6047,
+      "incomplete": 1,
+      "volume": 79573200
+    },
+    {
+      "symbol": "ES",
+      "timeframe": 2,
+      "dates": 132,
+      "bars": 90720,
+      "complete": 90713,
+      "incomplete": 7,
+      "volume": 192267736
+    },
+    {
+      "symbol": "ES",
+      "timeframe": 3,
+      "dates": 132,
+      "bars": 60480,
+      "complete": 60473,
+      "incomplete": 7,
+      "volume": 192267736
+    },
+    {
+      "symbol": "ES",
+      "timeframe": 30,
+      "dates": 132,
+      "bars": 6048,
+      "complete": 6041,
+      "incomplete": 7,
+      "volume": 192267736
+    }
+  ],
+  "limitations": [
+    "Only complete bars available after bucket end; incomplete bars are flagged",
+    "No Daily Bias, POI, trade labels or P&L"
+  ],
+  "live_authorized": false
+}
