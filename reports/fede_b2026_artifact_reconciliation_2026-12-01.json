@@ -1,0 +1,32 @@
+{
+  "status": "cross_artifact_reconciliation_passed_manual_review_only",
+  "as_of": "2026-12-01",
+  "unique_events_reconciled": 6,
+  "primary_path_variants": 6,
+  "alternative_timeframe_variants_not_counted_as_new_events": 1,
+  "all_cross_artifact_checks_passed": true,
+  "checks_per_event": 8,
+  "total_checks_passed": 48,
+  "events_inside_candidate_window": 4,
+  "events_outside_candidate_window": 2,
+  "events_with_daily_and_weekly_context_complete": 6,
+  "events_with_causal_entry_htf_snapshots": 6,
+  "daily_bias_adjudications": 0,
+  "manual_adjudications_completed": 0,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "pnl_calculated": false,
+  "live_trading_authorized": false,
+  "important_findings": [
+    "2026-08-07 penetration is in Asia while the candidate is labelled NY AM; it remains outside-window.",
+    "2026-09-25 penetration is outside both candidate windows; the later reclaim/IFVG does not repair this.",
+    "2026-06-03 is a same-bar penetration/reclaim and the FVG was created after reclaim; chart-level causal linkage remains manual.",
+    "Daily/weekly context and causal HTF snapshots being complete do not constitute Daily Bias, structure, POI, or setup adjudication.",
+    "No signal, historical P&L, backtest trade, or live authorization is produced."
+  ],
+  "outputs": [
+    "reports\\fede_b2026_artifact_reconciliation_2026-12-01.csv",
+    "reports\\fede_b2026_artifact_reconciliation_2026-12-01.json",
+    "FEDE_B2026_ARTIFACT_RECONCILIATION_2026-12-01.md"
+  ]
+}
