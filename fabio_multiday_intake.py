@@ -53,6 +53,11 @@ def validate_tick_file(path: Path) -> dict:
         raise ValueError(f"{path.name} contains non-finite numeric values")
     if (df[list(SIZE_FIELDS)]<0).any().any():
         raise ValueError(f"{path.name} contains negative sizes/counts")
+    if (df["price"]<=0).any():
+        raise ValueError(f"{path.name} contains non-positive trade prices")
+    for field in SIZE_FIELDS:
+        if not (df[field] == df[field].round()).all():
+            raise ValueError(f"{path.name} field {field} contains fractional contract/count values")
     if not (df["bid_sz"]+df["ask_sz"]==df["volume"]).all():
         raise ValueError(f"{path.name} bid_sz + ask_sz does not reconcile to volume")
     if not all(abs(float(x)/TICK_SIZE-round(float(x)/TICK_SIZE))<=1e-7 for x in df["price"]):
@@ -68,10 +73,14 @@ def validate_tick_file(path: Path) -> dict:
     rth=df.loc[rth_mask].copy()
     rth_local=local.loc[rth_mask]
     rth_dates=sorted(rth_local.dt.date.astype(str).unique().tolist())
+    target_date_mask=rth_local.dt.date.astype(str)==filename_date
+    target_rth=rth.loc[target_date_mask]
+    target_rth_local=rth_local.loc[target_date_mask]
+    target_minutes=int(target_rth["ts"].dt.floor("min").nunique())
     unique_minutes=int(rth["ts"].dt.floor("min").nunique())
-    rth_volume=int(rth["volume"].sum())
-    rth_bid=int(rth["bid_sz"].sum())
-    rth_ask=int(rth["ask_sz"].sum())
+    rth_volume=int(target_rth["volume"].sum())
+    rth_bid=int(target_rth["bid_sz"].sum())
+    rth_ask=int(target_rth["ask_sz"].sum())
     rth_delta=rth_ask-rth_bid
     date_match=(rth_dates==[filename_date])
     return {
@@ -80,18 +89,20 @@ def validate_tick_file(path: Path) -> dict:
         "contracts":int(df["volume"].sum()),"bid_executed_volume":int(df["bid_sz"].sum()),
         "ask_executed_volume":int(df["ask_sz"].sum()),"trade_count":int(df["trade_count"].sum()),
         "first_utc":df["ts"].iloc[0].isoformat(),"last_utc":df["ts"].iloc[-1].isoformat(),
-        "symbols":symbols,"rth_rows":int(len(rth)),"rth_contracts":rth_volume,
+        "symbols":symbols,"rth_rows":int(len(target_rth)),"rth_contracts":rth_volume,
         "rth_bid_executed_volume":rth_bid,
         "rth_ask_executed_volume":rth_ask,
         "rth_delta":rth_delta,
-        "rth_first_et":rth_local.iloc[0].isoformat() if len(rth_local) else None,
-        "rth_last_et":rth_local.iloc[-1].isoformat() if len(rth_local) else None,
+        "rth_first_et":target_rth_local.iloc[0].isoformat() if len(target_rth_local) else None,
+        "rth_last_et":target_rth_local.iloc[-1].isoformat() if len(target_rth_local) else None,
         "rth_dates":rth_dates,"rth_date_matches_filename":date_match,
-        "rth_minutes_with_prints":unique_minutes,
-        "rth_minutes_without_prints":max(0,EXPECTED_RTH_MINUTES-unique_minutes),
-        "rth_minute_print_coverage_pct":round(100*unique_minutes/EXPECTED_RTH_MINUTES,2),
+        "rth_rows_on_filename_date":int(len(target_rth)),
+        "rth_minutes_with_prints_all_dates":unique_minutes,
+        "rth_minutes_with_prints_filename_date":target_minutes,
+        "rth_minutes_without_prints_filename_date":max(0,EXPECTED_RTH_MINUTES-target_minutes),
+        "rth_minute_print_coverage_pct_filename_date":round(100*target_minutes/EXPECTED_RTH_MINUTES,2),
         "sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
-        "validation":"pass" if date_match and len(rth)>0 else "needs_review",
+        "validation":"pass" if date_match and len(target_rth)>0 else "needs_review",
     }
 
 
@@ -145,7 +156,7 @@ def write_outputs(report: dict) -> None:
     OUT_JSON.write_text(json.dumps(report,indent=2),encoding="utf-8")
     pd.DataFrame(report["files"]).to_csv(OUT_CSV,index=False)
     lines=["# Fabio multi-day dated-contract tick intake","",
-        "Date: 2026-11-29","",
+        "Date: 2026-12-01","",
         "Offline data validation only. No order-flow strategy, signals, fills, P&L or edge claim.","",
         f"- Status: {report['status']}",
         f"- Files scanned: {report['files_scanned']}",
@@ -153,12 +164,13 @@ def write_outputs(report: dict) -> None:
         f"- ISO weeks represented: {len(report['distinct_iso_weeks'])}",
         f"- NQ/ES same-contract valid pairs: {report['valid_same_contract_pairs']}",
         f"- Multiweek research intake gate: {report['multiweek_orderflow_research_ready']}","",
-        "| File | Instrument | Contract | Date | Rows | RTH rows | RTH volume | RTH delta | RTH minute print coverage | Validation |",
+        "| File | Instrument | Contract | Date | Rows | RTH rows | RTH volume | RTH delta | Filename-date print coverage | Validation |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---|"]
     for row in report["files"]:
-        lines.append(f"| {row['file']} | {row['instrument']} | {row['contract']} | {row['filename_date']} | {row['rows']} | {row['rth_rows']} | {row['rth_contracts']} | {row['rth_delta']} | {row['rth_minute_print_coverage_pct']}% | {row['validation']} |")
+        lines.append(f"| {row['file']} | {row['instrument']} | {row['contract']} | {row['filename_date']} | {row['rows']} | {row['rth_rows']} | {row['rth_contracts']} | {row['rth_delta']} | {row['rth_minute_print_coverage_pct_filename_date']}% | {row['validation']} |")
     lines.extend(["","## Interpretation and limitations","",
-        "- RTH minute print coverage counts minutes containing at least one trade print. A minute without a print is not automatically a feed gap.",
+        "- Filename-date coverage counts only 09:30-16:00 ET minutes on the date encoded in the filename; additional RTH dates remain visible and force needs_review.",
+        "- A minute without a print is not automatically a feed gap.",
         "- Same-contract NQ/ES pairing is checked by filename date and contract code; matching dates alone are not enough.",
         "- The current sample is not considered multiweek merely because OHLCV bars exist for more dates. This intake gate only scans dated-contract tick files.",
         "- Multiweek presence is an intake condition, not a statistical sufficiency threshold.",

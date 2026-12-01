@@ -107,3 +107,22 @@ tests passed (14 total).
 5. Do not run economic backtests for Fede, Fabio or Mixed until their respective gates are satisfied.
 
 No P&L backtest was run in this session because the source-fidelity gates remain closed.
+
+
+## Follow-up: Fabio tick-intake integrity hardening - 2026-12-01
+
+Starting point: local branch `master` at `868f679`; no Git remote configured. The existing one-day NQZ6/ESZ6 sample was preserved unchanged.
+
+Changes:
+- `fabio_multiday_intake.py` now rejects non-positive prices and fractional values in executed contract/count fields instead of silently converting totals to integers.
+- RTH statistics and minute-print coverage are scoped to the ET date encoded in the dated-contract filename. RTH prints on other dates remain visible in `rth_dates` and force `needs_review`; they cannot inflate filename-date coverage or its RTH totals.
+- The report distinguishes all-date RTH minute counts from filename-date coverage. The current sample still validates as one paired session on 2026-11-09, one ISO week, and `multiweek_orderflow_research_ready=false`.
+- Added three regression tests for fractional sizes/counts, non-positive prices, and off-filename-date RTH data. Updated the intake report artifacts and README current-status section.
+
+Verification after the final code changes:
+- `py -3 -m unittest test_fabio_multiday_intake -q`: 11 tests, OK.
+- `py -3 fabio_multiday_intake.py`: completed; 2 source files scanned, one valid NQ/ES same-contract pair, one date/week, multiweek gate false.
+- `git diff --check`: passed (only the usual LF-to-CRLF working-copy warning for README).
+- `py -3 -m unittest discover -q`: 691 tests, OK, 89.921 seconds, exit code 0.
+
+Interpretation: this is a data-quality safeguard, not additional market history or strategy validation. The Fabio IVB, NASDAQ Effort, MBO/queue and multi-year order-flow blockers remain. Fede remains at 0 adjudicated ready execution specifications. Fabio, Fede and Mixed P&L eligibility remain false; live authorization remains false and real-money execution remains disabled.

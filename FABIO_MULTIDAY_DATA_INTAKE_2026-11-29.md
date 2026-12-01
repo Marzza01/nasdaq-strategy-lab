@@ -1,6 +1,6 @@
 # Fabio multi-day dated-contract tick intake
 
-Date: 2026-11-29
+Date: 2026-12-01
 
 Offline data validation only. No order-flow strategy, signals, fills, P&L or edge claim.
 
@@ -11,14 +11,15 @@ Offline data validation only. No order-flow strategy, signals, fills, P&L or edg
 - NQ/ES same-contract valid pairs: 1
 - Multiweek research intake gate: False
 
-| File | Instrument | Contract | Date | Rows | RTH rows | RTH volume | RTH delta | RTH minute print coverage | Validation |
+| File | Instrument | Contract | Date | Rows | RTH rows | RTH volume | RTH delta | Filename-date print coverage | Validation |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
 | ESZ6_2026-11-09_ticks.parquet | ES | Z6 | 2026-11-09 | 1481669 | 1141432 | 1444967 | -15579 | 100.0% | pass |
 | NQZ6_2026-11-09_ticks.parquet | NQ | Z6 | 2026-11-09 | 710815 | 488749 | 526348 | -1302 | 100.0% | pass |
 
 ## Interpretation and limitations
 
-- RTH minute print coverage counts minutes containing at least one trade print. A minute without a print is not automatically a feed gap.
+- Filename-date coverage counts only 09:30-16:00 ET minutes on the date encoded in the filename; additional RTH dates remain visible and force needs_review.
+- A minute without a print is not automatically a feed gap.
 - Same-contract NQ/ES pairing is checked by filename date and contract code; matching dates alone are not enough.
 - The current sample is not considered multiweek merely because OHLCV bars exist for more dates. This intake gate only scans dated-contract tick files.
 - Multiweek presence is an intake condition, not a statistical sufficiency threshold.

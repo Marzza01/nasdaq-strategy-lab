@@ -54,6 +54,34 @@ class FabioMultidayIntakeTests(unittest.TestCase):
             self.assertEqual(row["rth_delta"],-11)
             self.assertGreater(row["rth_bid_executed_volume"],row["rth_ask_executed_volume"])
 
+    def test_rejects_fractional_contract_or_count_values(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"NQZ6_2026-11-09_ticks.parquet"
+            write_ticks(p,"NQZ6","2026-11-09T14:30:00Z")
+            d=pd.read_parquet(p);d["volume"]=d["volume"].astype(float);d.loc[0,"volume"]=2.5;d.to_parquet(p,index=False)
+            with self.assertRaisesRegex(ValueError,"fractional contract/count"):
+                validate_tick_file(p)
+
+    def test_rejects_non_positive_prices(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"NQZ6_2026-11-09_ticks.parquet"
+            write_ticks(p,"NQZ6","2026-11-09T14:30:00Z")
+            d=pd.read_parquet(p);d.loc[0,"price"]=0;d.to_parquet(p,index=False)
+            with self.assertRaisesRegex(ValueError,"non-positive trade prices"):
+                validate_tick_file(p)
+
+    def test_filename_date_coverage_excludes_other_rth_dates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"NQZ6_2026-11-09_ticks.parquet"
+            write_ticks(p,"NQZ6","2026-11-10T14:30:00Z")
+            row=validate_tick_file(p)
+            self.assertEqual(row["validation"],"needs_review")
+            self.assertEqual(row["rth_minutes_with_prints_filename_date"],0)
+            self.assertEqual(row["rth_minute_print_coverage_pct_filename_date"],0.0)
+            self.assertEqual(row["rth_rows"],0)
+            self.assertEqual(row["rth_contracts"],0)
+            self.assertEqual(row["rth_dates"],["2026-11-10"])
+
     def test_rejects_filename_symbol_mismatch(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"NQZ6_2026-11-09_ticks.parquet"

@@ -2,15 +2,19 @@
 
 
 
-## Current verified status - 2026-12-01 (HEAD 8bde17b)
+## Current verified status - 2026-12-01
 
 This section supersedes older dated status summaries; historical diagnostics below
 are retained as history.
 
-- Repository: branch master, HEAD 8bde17b; working tree was clean at the start of
-  this review. No Git remote is configured.
-- Tests: py -3 -m unittest discover -q ran on this HEAD: 688 tests, OK, observed
-  duration 90.204 seconds, exit code 0.
+- Repository: branch master; no Git remote is configured. See `git log` for the
+  latest local commit.
+- Latest full suite: `py -3 -m unittest discover -q` — 691 tests, OK, observed
+  duration 89.921 seconds, exit code 0.
+- Fabio tick intake: 11/11 focused tests pass. It now rejects non-positive prices and
+  fractional contract/count values, and measures RTH minute coverage only on the
+  filename's ET date. Extra RTH dates force `needs_review`; the sample remains one
+  paired NQZ6/ESZ6 session (2026-11-09), so the multiweek gate stays false.
 - Fede B-2026: 423 candidates retained; 0 source-adjudicated ready execution specs;
   0 historical scenarios replayed. P&L remains blocked pending per-case adjudication
   of Daily Bias, sweep, POI, liquidity target, IFVG visual clarity and execution.
@@ -23,10 +27,8 @@ are retained as history.
 - Fabio Profile Framing: a source-linked manual review generator now records measured daily-profile facts and prompts for human review of regime, profile shape, merges, POC/value migration, rejections, LVNs and hooks. It does not generate bias, signals or P&L.
 - Safety: live trading and real-money execution disabled; no historical P&L is
   authorized as definitive validation.
-- Local backups created and verified outside the repository:
-  nasdaq-strategy-lab-git-20261201.bundle (verified Git bundle) and
-  nasdaq-strategy-lab-data-20261201.zip (Git-ignored data and local replay runs).
-  These are not a remote backup; both are in the Proyectos_AI parent directory.
+- Local Git bundle and data ZIP were verified on 2026-12-01. They are local backups,
+  not a remote backup; no Git remote is configured.
 
 The NQZ6 2026-11-09 Fabio profile-alignment diagnostic records 204/390 one-minute
 bars and 41/78 five-minute bars with strict alignment. These are bar descriptors,
