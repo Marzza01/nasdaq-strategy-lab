@@ -156,3 +156,30 @@ This limited sample suggests approximately 21% lower realized volatility in the 
 
 
 The transcript does not define the statistic behind "half the volatility." The project audit uses its own unannualized first-two-hour realized-volatility measure (square root of summed squared one-minute log returns) plus high-low range. It is not a numerical reproduction of Fabio's statistic.
+
+
+## Official WCE curriculum distinction: ORB is not a substitute for IVB (2026-12-01)
+
+The official World Class Edge course page lists separate lessons:
+- "How to use the ORB to take an advantage of the first minute of the session" (11:34).
+- "Profile Framing" (12:49).
+- "Probability related to the IVB" (9:25).
+- "Probability related to the IVB (Part II)" (8:44).
+- The IVB Part I description says Fabio combines IVB with Profile Framing for a
+  complete intraday-bias framework and describes the original ORB as good but
+  incomplete.
+- The IVB Part II description places Big Trades and NASDAQ Effort as a final
+  confirmation layer after Profile Framing and IVB have set the bias.
+
+Source: Fabio's official World Class Edge course outline:
+https://worldclassedge.app/student-area/the-complete-order-flow/intro
+
+Implementation consequence:
+- Do not assume that an ORB opening-range parameter, entry, stop or target is an
+  IVB rule.
+- Do not import third-party price-only IVB mechanics as Fabio's source-faithful model.
+- Keep ORB, Profile Framing, IVB, Big Trades/NASDAQ Effort and execution as separate
+  source-extraction units until the lesson videos are reviewed.
+- The public course outline is only curriculum metadata and short descriptions. It
+  does not expose the exact IVB range construction, acceptance criteria, trigger,
+  invalidation, stop, target or NASDAQ Effort formula. Those remain pending.

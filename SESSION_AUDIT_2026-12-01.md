@@ -61,6 +61,21 @@ The first Git bundle captures starting HEAD 8bde17b. A second bundle is generate
 - FABIO_SOURCE_RULEBOOK_2026-12-01.md: corrected strict alignment counts to match the JSON report.
 - SESSION_AUDIT_2026-12-01.md: this reproducible handoff.
 
+## Additional primary-source finding - Fabio ORB vs IVB
+
+The official World Class Edge course outline lists the ORB lesson separately from
+Profile Framing and the two IVB lessons. The IVB Part I description says IVB is
+combined with Profile Framing for daily bias and calls the original ORB good but
+incomplete. Part II places Big Trades and NASDAQ Effort after the bias layer as
+execution confirmation. This is curriculum-level evidence only; it does not reveal
+the exact numeric IVB or NASDAQ Effort rules.
+
+Official source:
+https://worldclassedge.app/student-area/the-complete-order-flow/intro
+
+Decision: do not treat ORB parameters as IVB rules. Keep the modules separate until
+the primary lesson videos are reviewed.
+
 ## Next work - source fidelity before P&L
 
 1. Fabio: obtain and review the primary IVB lesson(s), extracting exact profile framing, opening-range, entry, invalidation, stop, target and confirmation rules. Do not substitute IDFX price-only interpretations.
