@@ -8,6 +8,12 @@ class FootprintTest(unittest.TestCase):
         fp,b=build(self.fixture(),1)
         self.assertEqual(fp.volume.sum(),9)
         self.assertEqual(b.cvd.tolist(),[1,3])
+        self.assertEqual(b.open.tolist(),[100.0,100.5])
+        self.assertEqual(b.close.tolist(),[100.25,100.5])
+        self.assertEqual(b.buy_delta_peak_price.iloc[0],100.25)
+        self.assertEqual(b.buy_delta_peak.iloc[0],3)
+        self.assertEqual(b.sell_delta_peak_price.iloc[0],100.0)
+        self.assertEqual(b.sell_delta_peak.iloc[0],-2)
         self.assertAlmostEqual(b.vwap.iloc[-1],(200+300.75+402)/9)
     def test_prefix_causality(self):
         x=self.fixture()
@@ -21,6 +27,12 @@ class FootprintTest(unittest.TestCase):
         f,b=build(x,1)
         self.assertEqual(f.delta.tolist(),[-2,3,2])
         self.assertEqual(b.cvd.tolist(),[1,3])
+        self.assertEqual(b.open.tolist(),[100.0,100.5])
+        self.assertEqual(b.close.tolist(),[100.25,100.5])
+        self.assertEqual(b.buy_delta_peak_price.iloc[0],100.25)
+        self.assertEqual(b.buy_delta_peak.iloc[0],3)
+        self.assertEqual(b.sell_delta_peak_price.iloc[0],100.0)
+        self.assertEqual(b.sell_delta_peak.iloc[0],-2)
     def test_invalid_side_volume(self):
         x=self.fixture(); x.loc[0,"ask_sz"]=1
         with self.assertRaises(ValueError): build(x,1)

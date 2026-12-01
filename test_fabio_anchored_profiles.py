@@ -10,6 +10,10 @@ class AnchorTests(unittest.TestCase):
         p,s=anchored_profile(x,a,b,b)
         self.assertEqual(s["volume"],5); self.assertEqual(s["delta"],1)
         self.assertEqual(s["poc"],100.5)
+        self.assertEqual(s["buy_delta_peak_price"],100.5)
+        self.assertEqual(s["buy_delta_peak"],3)
+        self.assertEqual(s["sell_delta_peak_price"],100.0)
+        self.assertEqual(s["sell_delta_peak"],-2)
         pd.testing.assert_frame_equal(p,anchored_profile(x.iloc[:2],a,b,b)[0])
         self.assertTrue(p.loc[p.price==100.25,"local_volume_minimum"].item())
     def test_future_anchor_rejected(self):

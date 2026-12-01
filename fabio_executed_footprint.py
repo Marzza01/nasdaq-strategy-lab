@@ -27,6 +27,7 @@ def build(frame, tf):
     fp["delta"]=fp.ask-fp.bid
     fp["available_at"]=fp.bucket+pd.Timedelta(minutes=tf)
     bars=x.groupby(["date","bucket"],sort=True,as_index=False).agg(
+        open=("price","first"),high=("price","max"),low=("price","min"),close=("price","last"),
         bid=("bid_sz","sum"),ask=("ask_sz","sum"),volume=("volume","sum"),
         notional=("notional","sum"),minutes=("local",lambda s:s.dt.floor("min").nunique()))
     bars["delta"]=bars.ask-bars.bid
@@ -38,8 +39,18 @@ def build(frame, tf):
     profiles=[]
     for (date,bucket), g in fp.groupby(["date","bucket"],sort=True):
         poc,val,vah=value_area(dict(zip(g.price,g.volume)))
-        profiles.append(dict(date=date,bucket=bucket,poc=poc,val=val,vah=vah))
+        buy_peak_idx=g.delta.idxmax()
+        sell_peak_idx=g.delta.idxmin()
+        buy_peak=int(g.delta.max())
+        sell_peak=int(g.delta.min())
+        profiles.append(dict(date=date,bucket=bucket,poc=poc,val=val,vah=vah,
+            buy_delta_peak_price=float(g.loc[buy_peak_idx,"price"]) if buy_peak>0 else None,
+            buy_delta_peak=buy_peak if buy_peak>0 else None,
+            sell_delta_peak_price=float(g.loc[sell_peak_idx,"price"]) if sell_peak<0 else None,
+            sell_delta_peak=sell_peak if sell_peak<0 else None))
     bars=bars.merge(pd.DataFrame(profiles),on=["date","bucket"],validate="one_to_one")
+    for col in ("buy_delta_peak","sell_delta_peak"):
+        bars[col]=bars[col].astype("Int64")
     reconciled=fp.groupby(["date","bucket"])[["bid","ask","volume","delta"]].sum()
     compare=bars.set_index(["date","bucket"])[["bid","ask","volume","delta"]]
     pd.testing.assert_frame_equal(reconciled,compare,check_dtype=False,check_exact=True)

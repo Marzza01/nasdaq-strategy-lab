@@ -1,0 +1,46 @@
+{
+  "status": "one_day_descriptive_alignment_audit_not_backtest",
+  "instrument": "NQZ6",
+  "date": "2026-11-09",
+  "timeframes_minutes": [
+    1,
+    5
+  ],
+  "summaries": [
+    {
+      "timeframe_minutes": 1,
+      "bars": 390,
+      "complete_bars": 390,
+      "value_area_up": 168,
+      "value_area_down": 152,
+      "value_area_unchanged_or_mixed": 70,
+      "value_delta_aligned": 236,
+      "value_candle_aligned": 246,
+      "three_way_alignment": 206,
+      "value_candle_conflicts": 70,
+      "bars_with_nonzero_value_area_direction": 320
+    },
+    {
+      "timeframe_minutes": 5,
+      "bars": 78,
+      "complete_bars": 78,
+      "value_area_up": 36,
+      "value_area_down": 30,
+      "value_area_unchanged_or_mixed": 12,
+      "value_delta_aligned": 44,
+      "value_candle_aligned": 54,
+      "three_way_alignment": 40,
+      "value_candle_conflicts": 12,
+      "bars_with_nonzero_value_area_direction": 66
+    }
+  ],
+  "method": "A bar is three-way aligned only when POC, VAL and VAH all migrate in one direction and that direction matches both candle close-open direction and executed ask-minus-bid delta.",
+  "limitations": [
+    "One NQ session only",
+    "70 percent value-area algorithm is an engineering convention, not confirmed as Fabio's exact calculation",
+    "Strict three-way alignment is a research descriptor, not a published numeric Fabio threshold",
+    "No entries, stops, targets, costs, fills, P&L or expectancy",
+    "Not NASDAQ Effort and not evidence of passive absorption"
+  ],
+  "live_authorized": false
+}

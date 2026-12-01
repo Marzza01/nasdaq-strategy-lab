@@ -29,9 +29,17 @@ def anchored_profile(x,start,end,as_of):
     grid=hist.reindex(pd.Index([i/4 for i in range(round(hist.index.min()*4),round(hist.index.max()*4)+1)],name="price"),fill_value=0)
     v=grid.volume
     grid["local_volume_minimum"]=(v<v.shift(1))&(v<v.shift(-1))
+    buy_peak_price=hist.delta.idxmax()
+    sell_peak_price=hist.delta.idxmin()
+    buy_peak=int(hist.delta.max())
+    sell_peak=int(hist.delta.min())
     stats=dict(start=start.isoformat(),end=end.isoformat(),as_of=as_of.isoformat(),
                volume=int(hist.volume.sum()),delta=int(hist.delta.sum()),poc=poc,val=val,vah=vah,
                vwap=float((p.price*p.volume).sum()/p.volume.sum()),
+               buy_delta_peak_price=float(buy_peak_price) if buy_peak>0 else None,
+               buy_delta_peak=buy_peak if buy_peak>0 else None,
+               sell_delta_peak_price=float(sell_peak_price) if sell_peak<0 else None,
+               sell_delta_peak=sell_peak if sell_peak<0 else None,
                local_minima=int(grid.local_volume_minimum.sum()))
     return grid.reset_index(),stats
 

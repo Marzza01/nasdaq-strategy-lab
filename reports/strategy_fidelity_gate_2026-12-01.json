@@ -1,0 +1,88 @@
+{
+  "live_authorized": false,
+  "historical_pnl_authorized": false,
+  "real_money_disabled": true,
+  "as_of": "2026-12-01",
+  "fede": {
+    "status": "blocked_no_adjudicated_source_faithful_specs",
+    "ready_execution_specs": 0,
+    "historical_scenarios_executed": 0,
+    "candidate_rows": 423,
+    "strategy_fully_validated": false,
+    "day28_single_fvg_path_gate_implemented": true,
+    "manual_liquidity_target_and_visual_clarity_required": true,
+    "blockers": [
+      "Manual source-linked adjudication remains empty",
+      "Daily Bias/POI/sweep and visual IFVG path must be confirmed per case",
+      "Model 3 remains manual-review-only until its mechanics are resolved"
+    ]
+  },
+  "fabio": {
+    "status": "blocked_one_session_and_missing_source_components",
+    "tick_sessions": 1,
+    "one_minute_candle_profiles_available": true,
+    "five_minute_candle_profiles_available": true,
+    "implemented_observables": [
+      "executed bid/ask delta",
+      "CVD",
+      "VWAP",
+      "OHLC from executed prints",
+      "price-level footprint",
+      "per-candle buy/sell delta peaks",
+      "developing profile",
+      "tape activity per second"
+    ],
+    "proxies_not_equivalent_to_original": [
+      "absorption from effort/result",
+      "big trades from largest print",
+      "70% value-area convention"
+    ],
+    "missing_source_components": [
+      "NASDAQ Effort proprietary model",
+      "IVB rule extraction and implementation",
+      "multi-week composite profile framing",
+      "MBO identity/queue evidence",
+      "multi-year dated NQ order-flow history",
+      "exact range-box configuration and discretionary trailing logic"
+    ],
+    "models": {
+      "intraday_drift": {
+        "eligible_for_pnl_backtest": false,
+        "reason": "requires source confirmations, multi-year NQ order flow and non-mechanical management rules"
+      },
+      "aggressive_scalping": {
+        "eligible_for_pnl_backtest": false,
+        "reason": "one-day sample and exact entry/stop/realignment rules not fully specified"
+      },
+      "balance_mean_reversion": {
+        "eligible_for_pnl_backtest": false,
+        "reason": "balance-wall selection and exact risk/exit rules require primary lesson review"
+      },
+      "profile_framing_ivb": {
+        "eligible_for_pnl_backtest": false,
+        "reason": "IVB not extracted; one tick day cannot validate weekly/daily regime"
+      }
+    },
+    "one_day_alignment_descriptors_not_trades": {
+      "1": {
+        "three_way_aligned_bars": 206,
+        "value_candle_conflict_bars": 70,
+        "complete_bars": 390
+      },
+      "5": {
+        "three_way_aligned_bars": 40,
+        "value_candle_conflict_bars": 12,
+        "complete_bars": 78
+      }
+    },
+    "es_role": "comparative data only; not pooled into Fabio strategy validation"
+  },
+  "mixed": {
+    "status": "blocked_until_individual_models_validated",
+    "eligible_for_pnl_backtest": false,
+    "reason": "combining incomplete models would hide attribution and fidelity errors"
+  },
+  "fede_pnl_backtest_eligible": false,
+  "fabio_pnl_backtest_eligible": false,
+  "mixed_pnl_backtest_eligible": false
+}
