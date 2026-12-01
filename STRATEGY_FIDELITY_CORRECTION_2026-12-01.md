@@ -69,3 +69,13 @@ Blocked until Fede and Fabio are separately validated. Combining incomplete comp
 - No real-money execution is authorized.
 - No paid data was acquired.
 
+
+
+## Fabio — profile framing source correction (2026-12-01)
+
+A further primary video was reviewed: Fabio's own "The Only Orderflow Guide You'll Ever Need" (41:04), using YouTube auto-generated captions. It states a 68% value-area target, explains balance/out-of-balance acceptance, LVN rebalancing, failed auctions/hooks, P-shape profiles, New York cash-session framing and a two-month NQ profile walkthrough. The transcript does not define all numeric thresholds or IVB execution rules.
+
+The code's value-area target was corrected from 70% to 68%. The expansion/tie-break algorithm remains explicitly classified as an engineering convention. A new fabio_profile_framing.py module now builds daily cash-session profiles and explicit composites from actual dated-contract prints, calculates raw POC/VAL/VAH shifts and overlap, and never emits an automatic bias or trade. With only one NQ tick session currently available, multi-session framing remains blocked. The module's tests use synthetic data only to verify calculations and causality.
+
+
+The separate IDFX price-only IVB interpretations are not imported as Fabio's model: IDFX itself labels them its own mechanical reading and excludes the volume/order-flow confirmation. The official WCE outline identifies the IVB and a separate big-trades/NASDAQ Effort lesson, but the public outline does not expose their exact rules.

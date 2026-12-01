@@ -1,4 +1,4 @@
-﻿"""Descriptive audit of Fabio's source-described candle-profile alignment.
+"""Descriptive audit of Fabio's source-described candle-profile alignment.
 Counts value-area migration + candle direction + executed delta agreement.
 No signals, entries, exits, P&L or expectancy are produced.
 """
@@ -66,7 +66,7 @@ def main():
     report={"status":"one_day_descriptive_alignment_audit_not_backtest","instrument":"NQZ6",
         "date":"2026-11-09","timeframes_minutes":[1,5],"summaries":summaries,
         "method":"A bar is three-way aligned only when POC, VAL and VAH all migrate in one direction and that direction matches both candle close-open direction and executed ask-minus-bid delta.",
-        "limitations":["One NQ session only","70 percent value-area algorithm is an engineering convention, not confirmed as Fabio's exact calculation",
+        "limitations":["One NQ session only","68 percent value-area target is stated by Fabio; exact expansion and tie-break algorithm remain unverified",
           "Strict three-way alignment is a research descriptor, not a published numeric Fabio threshold",
           "No entries, stops, targets, costs, fills, P&L or expectancy","Not NASDAQ Effort and not evidence of passive absorption"],
         "live_authorized":False}

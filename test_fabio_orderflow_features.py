@@ -45,12 +45,12 @@ class FabioOrderflowFeatureTests(unittest.TestCase):
 
     def test_value_area_contains_poc_and_reaches_requested_volume(self):
         hist = {100.00: 10, 100.25: 30, 100.50: 20, 100.75: 10}
-        poc, val, vah = value_area(hist, 0.70)
+        poc, val, vah = value_area(hist, 0.68)
         self.assertEqual(poc, 100.25)
         self.assertLessEqual(val, poc)
         self.assertGreaterEqual(vah, poc)
         included = sum(v for p, v in hist.items() if val <= p <= vah)
-        self.assertGreaterEqual(included, sum(hist.values()) * 0.70)
+        self.assertGreaterEqual(included, sum(hist.values()) * 0.68)
 
     def test_three_minute_candle_conserves_volume_delta_and_ohlc(self):
         frame = self.tick_frame()

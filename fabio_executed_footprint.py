@@ -1,4 +1,4 @@
-﻿"""Executed-volume footprint, session CVD and VWAP from dated NQ/ES prints.
+"""Executed-volume footprint, session CVD and VWAP from dated NQ/ES prints.
 Research tools only; no inference of resting liquidity or proprietary Effort.
 """
 from pathlib import Path
@@ -70,7 +70,7 @@ def main():
             summary["results"].append(dict(symbol=symbol,tf=tf,footprint_levels=len(fp),bars=len(bars),
                 complete_bars=int(bars.complete_minute_coverage.sum()),volume=int(bars.volume.sum()),
                 final_cvd=int(bars.cvd.iloc[-1]),final_vwap=round(float(bars.vwap.iloc[-1]),4)))
-    summary["limitations"]=["One RTH session only","No BBO/MBO, no proprietary Effort, no strategy decisions or P&L","70 percent value area calculation is an engineering convention"]
+    summary["limitations"]=["One RTH session only","No BBO/MBO, no proprietary Effort, no strategy decisions or P&L","68 percent value-area target is source-described; exact expansion and tie-break algorithm remain engineering conventions"]
     REPORT.write_text(json.dumps(summary,indent=2),encoding="utf-8")
     print(json.dumps(summary,indent=2))
 if __name__=="__main__": main()

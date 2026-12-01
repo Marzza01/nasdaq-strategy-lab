@@ -40,14 +40,14 @@
         "aggression_rejected_bars": 31,
         "aggression_progress_aligned_bars": 99,
         "mean_abs_delta_per_price_tick": 8.0115,
-        "value_area_up_bars": 56,
-        "value_area_down_bars": 52,
-        "delta_value_aligned_bars": 73,
+        "value_area_up_bars": 55,
+        "value_area_down_bars": 55,
+        "delta_value_aligned_bars": 75,
         "mean_abs_delta_ratio": 0.0569,
         "complete_bar_contracts": 526348
       },
       "path": "data\\derived\\fabio_orderflow\\NQZ6_2026-11-09_3m_orderflow.parquet",
-      "bytes": 42492
+      "bytes": 42496
     },
     "5m": {
       "summary": {
@@ -66,19 +66,19 @@
         "aggression_progress_aligned_bars": 59,
         "mean_abs_delta_per_price_tick": 6.4332,
         "value_area_up_bars": 36,
-        "value_area_down_bars": 30,
-        "delta_value_aligned_bars": 44,
+        "value_area_down_bars": 31,
+        "delta_value_aligned_bars": 45,
         "mean_abs_delta_ratio": 0.0417,
         "complete_bar_contracts": 526348
       },
       "path": "data\\derived\\fabio_orderflow\\NQZ6_2026-11-09_5m_orderflow.parquet",
-      "bytes": 35489
+      "bytes": 35514
     }
   },
   "method": {
     "delta": "ask_sz (executed at ask) minus bid_sz (executed at bid); validated bid_sz + ask_sz == volume",
     "volume_profile": "executed contracts grouped at exact 0.25-point price levels per 3m/5m candle",
-    "value_area": "70% of candle volume expanded outward from POC; ties expand lower first",
+    "value_area": "68% target of candle volume expanded outward from POC; lower-first tie-break remains an engineering convention",
     "migration": "raw shifts of POC, VAL and VAH vs previous candle; consensus flag is an engineering diagnostic, not an official Fabio threshold",
     "effort_vs_result": "signed delta direction compared with signed close-open price progress; separate no-progress and rejected-aggression flags; neither proves passive absorption",
     "absorption_proxy": "delta-price disagreement flag only; not proof of passive absorption",

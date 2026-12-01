@@ -1,4 +1,4 @@
-﻿# Fabio Valentini - source-grounded model specification (2026-12-01)
+# Fabio Valentini - source-grounded model specification (2026-12-01)
 
 ## Source hierarchy
 1. IQCapital interview/video, 2026-08-19, with YouTube auto-caption transcript:
@@ -9,7 +9,11 @@
    https://www.chartacademy.com/masterclass/complete-order-flow-trading-system
 3. Fabio's World Class Edge course overview and 12-lesson outline:
    https://worldclassedge.app/student-area/the-complete-order-flow/intro
-4. Secondary structured notes of Fabio's "if I started from zero" video:
+4. Fabio's own video, "The Only Orderflow Guide You'll Ever Need" (Fabervaale ENG, 41:04, published 2026-02-11), with YouTube auto-captions retrieved through a third-party transcript page:
+   https://www.youtube.com/watch?v=Pz8f0wWW12M
+   https://aivideotranscript.com/video/the-only-orderflow-guide-you-ll-ever-need-Pz8f0wWW12M
+   The video is primary; the transcript is auto-generated and may contain caption errors.
+5. Secondary structured notes of Fabio's "if I started from zero" video:
    https://thetrademethod.com/auction-market-theory.html
    Use as a locator/interpretation aid, not as primary authority.
 
@@ -42,14 +46,16 @@ The public materials describe distinct market regimes and execution approaches. 
 ### D. Profile framing and IVB daily bias (WCE course)
 The official WCE outline identifies Profile Framing for regime classification and IVB (Initial Volume Breakout) as part of daily bias. It separately lists the follow-up lesson for Big Trades and NASDAQ Effort, Candle Profile, and Live Charting with tape speed and delta-profile accumulation zones.
 - Current code does not implement IVB.
-- Profile framing requires reliable composite/weekly/daily profiles; current executed-tick sample is one day only.
-- The precise IVB calculation and opening range definitions have not yet been extracted from the lesson videos. Do not invent them.
+- Fabio's own Orderflow Guide states a 68% value-area target, defines POC as the highest-volume price, and describes balance inside value versus out-of-balance acceptance beyond VAH/VAL.
+- He says his US-index profile uses the New York cash session; the video walkthrough examines roughly two months of NQ profiles, merges overlapping daily profiles, and describes LVN rebalancing, failed auctions/hooks and P-shape profiles. These are source-described concepts, not yet a complete deterministic rule set.
+- The public video does not specify a fully mechanical profile-merge threshold, P-shape formula, LVN significance threshold, or IVB opening-range/volume-confirmation formula. Do not invent them.
+- Current executed-tick inventory remains one NQ/ES session, insufficient for multi-session framing or statistical validation.
 
 ## Tool-to-source mapping
 | Source concept | Current project tool | Fidelity | Limitation |
 |---|---|---|---|
 | Executed bid/ask delta | fabio_executed_footprint.py | Direct observable from provided prints | One day, NQZ6/ESZ6 only |
-| Candle profile 1m/5m | fabio_executed_footprint.py | Price-level executed volume, delta and per-candle buy/sell delta peaks | 70% value-area expansion is an engineering convention |
+| Candle profile 1m/5m | fabio_executed_footprint.py | Price-level executed volume, delta and per-candle buy/sell delta peaks | 68% value-area target is source-described; exact expansion/tie-break algorithm remains an engineering convention |
 | CVD and VWAP | fabio_executed_footprint.py | Computed from prints | One day only |
 | Impulse A-to-B profile | fabio_anchored_profiles.py | Available when A/B times are explicitly supplied | Current reports use session cutoffs, not trader-adjudicated impulse legs |
 | Delta peak | fabio_anchored_profiles.py | Per-price maximum/minimum executed delta | Does not identify a trader or passive order |
@@ -90,3 +96,38 @@ that direction matches both candle close-open direction and delta) appeared in
 win rate, P&L, or proof of a source threshold. See
 fabio_candle_profile_alignment.py and
 reports/fabio_candle_profile_alignment_2026-12-01.json.
+
+
+## Additional primary-source extraction — Fabio's Orderflow Guide (2026-12-01)
+
+Primary video: https://www.youtube.com/watch?v=Pz8f0wWW12M
+Transcript page: https://aivideotranscript.com/video/the-only-orderflow-guide-you-ll-ever-need-Pz8f0wWW12M
+The transcript page identifies 6,606 words of YouTube auto-generated captions. It is a transcript of Fabio's own video, but the captions are not manually corrected.
+
+### Source-supported observations
+
+- **Value area:** Fabio describes the value area as approximately 68% of the profile's executed volume and POC as the price with the maximum transactions (19:46–20:44). The project now uses 0.68 as the target fraction. The exact expansion algorithm and tie-break convention are still engineering choices, not source-confirmed.
+- **Regime:** high transaction density and acceptance inside value correspond to balance; he describes fading the top/bottom with order-flow confirmation. Acceptance of both price and volume outside VAH/VAL marks out-of-balance conditions and potential trend development (21:28–22:02).
+- **LVN:** low-volume areas are described as inefficient delivery zones that may be revisited/rebalanced before continuation (22:02–23:59). No numerical LVN threshold is supplied.
+- **Failed auction / hook:** a break attempt that fails and returns inside value can trap traders; Fabio discusses using order flow to confirm the rejection (25:18–26:45).
+- **P-shape:** he associates an upside P-shaped profile and cash-session close near the upper area with possible directional continuation the next day (26:45–27:52). This is a qualitative chart interpretation, not a defined numeric classifier.
+- **Cash-session framing:** Fabio says he uses the New York cash-session profile for US indices and does not normally add London to that profile based on his own statistical validation claim (28:51–29:30).
+- **Multi-day narrative:** the video walks through approximately two months of NQ profiles, including merging overlapping sessions, marking a warning after repeated upper rejection and lower POC/value, then waiting for further rejection and a break of prior value before treating the move as confirmed (29:30–37:02).
+- **Execution confirmation:** at pre-qualified areas he combines profile context with large executed market orders, delta and effort/result. Heavy aggression without price progress is described as absorption; strong aggression rewarded by candle close is an initiative auction; declining volume while price extends is exhaustion (11:19–18:48; 37:02–40:47).
+- **Management:** the video shows example-specific risk-free movement and trailing behind new aggression. It does not provide one universal numeric stop, trailing distance, or large-trade threshold.
+
+### Engineering changes
+
+- VALUE_AREA_FRACTION is now 0.68, matching the source-stated target.
+- fabio_profile_framing.py builds daily cash-session profiles and explicit composites from dated-contract executed prints, reports raw profile migration/overlap descriptors, and deliberately leaves bias/regime adjudication manual.
+- The current one-session inventory cannot validate a two-month profile narrative. The profile-framing report therefore remains blocked for multi-day migration.
+- No IVB entry, stop, target, or volume threshold has been inferred from this video.
+
+
+### IVB source boundary — do not substitute third-party mechanical readings
+
+The official World Class Edge outline lists two separate lessons, "Probability related to the IVB" and "Probability related to the IVB (Part II)"; the second description says big trades and NASDAQ Effort add a confirmation layer after profile framing and IVB establish bias. The public outline does not expose the exact lesson rules.
+
+IDFX has published three price-only mechanical readings (long-only protocol, two-way breakout, and retest). IDFX explicitly describes them as its own mechanical reading of public material, not Fabio's code, and says the volume/order-flow confirmation is not included. These variants are therefore excluded from the Fabio source-faithful implementation and must not be relabeled as Fabio's full IVB.
+
+No IVB opening-range parameters, entry trigger, stop, target, or volume threshold has been coded from that third-party study.

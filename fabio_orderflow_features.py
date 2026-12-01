@@ -15,7 +15,7 @@ OUT = ROOT / 'reports' / 'fabio_orderflow_features_2026-11-28.json'
 DERIVED = ROOT / 'data' / 'derived' / 'fabio_orderflow'
 NY = 'America/New_York'
 TICK_SIZE = 0.25
-VALUE_AREA_FRACTION = 0.70
+VALUE_AREA_FRACTION = 0.68
 RTH_START = time(9, 30)
 RTH_END = time(16, 0)
 TIMEFRAMES = (3, 5)
@@ -253,7 +253,7 @@ def main() -> None:
         'method': {
             'delta': 'ask_sz (executed at ask) minus bid_sz (executed at bid); validated bid_sz + ask_sz == volume',
             'volume_profile': 'executed contracts grouped at exact 0.25-point price levels per 3m/5m candle',
-            'value_area': '70% of candle volume expanded outward from POC; ties expand lower first',
+            'value_area': '68% target of candle volume expanded outward from POC; lower-first tie-break remains an engineering convention',
             'migration': 'raw shifts of POC, VAL and VAH vs previous candle; consensus flag is an engineering diagnostic, not an official Fabio threshold',
             'effort_vs_result': 'signed delta direction compared with signed close-open price progress; separate no-progress and rejected-aggression flags; neither proves passive absorption',
             'absorption_proxy': 'delta-price disagreement flag only; not proof of passive absorption',

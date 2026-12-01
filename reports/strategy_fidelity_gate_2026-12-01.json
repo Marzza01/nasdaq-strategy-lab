@@ -35,12 +35,12 @@
     "proxies_not_equivalent_to_original": [
       "absorption from effort/result",
       "big trades from largest print",
-      "70% value-area convention"
+      "68% value-area target with unverified expansion/tie-break algorithm"
     ],
     "missing_source_components": [
       "NASDAQ Effort proprietary model",
       "IVB rule extraction and implementation",
-      "multi-week composite profile framing",
+      "multi-session tick history and exact source-specific profile merge/interpretation rules",
       "MBO identity/queue evidence",
       "multi-year dated NQ order-flow history",
       "exact range-box configuration and discretionary trailing logic"
@@ -65,15 +65,26 @@
     },
     "one_day_alignment_descriptors_not_trades": {
       "1": {
-        "three_way_aligned_bars": 206,
+        "three_way_aligned_bars": 204,
         "value_candle_conflict_bars": 70,
         "complete_bars": 390
       },
       "5": {
-        "three_way_aligned_bars": 40,
+        "three_way_aligned_bars": 41,
         "value_candle_conflict_bars": 12,
         "complete_bars": 78
       }
+    },
+    "profile_framing": {
+      "measurement_module_available": true,
+      "observed_profile_sessions": 1,
+      "multi_session_migration_available": false,
+      "composite_sessions_in_next_context": 1,
+      "context_status": "insufficient_prior_sessions_for_migration",
+      "value_area_target_fraction": 0.68,
+      "automated_bias": false,
+      "trade_signal_generated": false,
+      "pnl_generated": false
     },
     "es_role": "comparative data only; not pooled into Fabio strategy validation"
   },

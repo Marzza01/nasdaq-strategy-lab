@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 from strategy_fidelity_gate import build_gate
 class FidelityGateTests(unittest.TestCase):
     def fixture(self):
@@ -24,6 +24,21 @@ class FidelityGateTests(unittest.TestCase):
     def test_never_authorizes_live(self):
         f,b,i=self.fixture(); r=build_gate(f,b,i)
         self.assertFalse(r["live_authorized"]); self.assertTrue(r["real_money_disabled"])
+
+    def test_profile_framing_measurements_do_not_authorize_bias(self):
+        f,b,i=self.fixture()
+        pf={"observed_sessions":1,"next_session_context":{
+            "status":"insufficient_prior_sessions_for_migration",
+            "composite_profile":{"session_count":1}}}
+        r=build_gate(f,b,i,profile_framing=pf)
+        framing=r["fabio"]["profile_framing"]
+        self.assertTrue(framing["measurement_module_available"])
+        self.assertEqual(framing["observed_profile_sessions"],1)
+        self.assertFalse(framing["multi_session_migration_available"])
+        self.assertFalse(framing["automated_bias"])
+        self.assertFalse(framing["trade_signal_generated"])
+        self.assertFalse(r["fabio"]["models"]["profile_framing_ivb"]["eligible_for_pnl_backtest"])
+
     def test_invalid_report_types(self):
         with self.assertRaises(TypeError): build_gate([],{}, {})
 if __name__=="__main__":unittest.main()
