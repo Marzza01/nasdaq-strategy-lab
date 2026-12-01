@@ -22,6 +22,20 @@ Fecha: 2026-11-30
 | 2026-10-07 | 10:26 | ny_am_0930_1100 | 10:15 | 10:00 | 10:00 | ambos coinciden | causal_context_and_level_mapping_complete |
 | 2026-10-14 | 08:36 | asia_0800_0930 | 08:30 | 08:00 | 06:00 | ambos coinciden | causal_context_and_level_mapping_complete |
 
+
+## Contexto HTF disponible al cierre del IFVG (entrada candidata)
+
+| Fecha | IFVG disponible ET | 15m cerrado | Edad 15m min | 60m cerrado | Edad 60m min | 240m cerrado | Edad 240m min |
+|---|---|---|---:|---|---:|---|---:|
+| 2026-06-03 | 09:55 | 09:45 | 10.0 | 09:00 | 55.0 | 06:00 | 235.0 |
+| 2026-07-31 | 10:30 | 10:30 | 0.0 | 10:00 | 30.0 | 10:00 | 30.0 |
+| 2026-08-07 | 10:00 | 10:00 | 0.0 | 10:00 | 0.0 | 10:00 | 0.0 |
+| 2026-09-25 | 10:05 | 10:00 | 5.0 | 10:00 | 5.0 | 10:00 | 5.0 |
+| 2026-10-07 | 10:28 | 10:15 | 13.0 | 10:00 | 28.0 | 10:00 | 28.0 |
+| 2026-10-14 | 08:47 | 08:45 | 2.0 | 08:00 | 47.0 | 06:00 | 167.0 |
+
+Estos snapshots son datos OHLC completos disponibles al cierre del IFVG. No interpretan estructura ni producen Daily Bias; se presentan para evitar reutilizar como si fuera actual un snapshot tomado al momento de la penetración.
+
 ## Reglas de causalidad
 
 - Se selecciona la última vela 15m, 60m y 240m completamente cerrada antes del timestamp de disponibilidad del barrido.

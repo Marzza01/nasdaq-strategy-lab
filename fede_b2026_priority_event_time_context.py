@@ -114,6 +114,9 @@ def build_event_record(
     chart_path: str | None,
 ) -> dict[str, Any]:
     event_time = as_utc(candidate["penetration_available_at_et"])
+    entry_time = as_utc(candidate["ifvg_available_at_et"])
+    if entry_time <= event_time:
+        raise ValueError(f"{candidate['event_id']}: IFVG availability must follow penetration availability")
     date = str(candidate["trading_date"])
     context = daily_context or {}
     input_only = truthy(context.get("context_is_input_only"))
@@ -126,6 +129,8 @@ def build_event_record(
         "trading_date": date,
         "candidate_window": candidate["candidate_window"],
         "penetration_available_at_et": candidate["penetration_available_at_et"],
+        "ifvg_available_at_et": candidate["ifvg_available_at_et"],
+        "minutes_from_penetration_to_ifvg": round((entry_time - event_time).total_seconds() / 60.0, 3),
         "penetration_window": candidate["penetration_window"],
         "chronology_class": candidate["chronology_class"],
         "same_window_sequence": truthy(candidate["same_window_sequence"]),
@@ -201,6 +206,34 @@ def build_event_record(
         if as_utc(bar["bucket_end"]) > event_time or as_utc(bar["actual_last_timestamp"]) >= event_time:
             raise ValueError(f"future or contemporaneous constituent data selected: {date} {timeframe}m")
 
+    all_entry_bars_present = True
+    for timeframe, frame in bars_by_tf.items():
+        entry_bar = select_latest_completed_bar(frame, entry_time)
+        prefix = f"tf_{timeframe}m_entry"
+        if entry_bar is None:
+            all_entry_bars_present = False
+            for field in [
+                "timestamp", "bucket_end", "actual_last_timestamp", "open", "high",
+                "low", "close", "volume", "bar_count", "expected_bar_count",
+                "age_minutes_at_event",
+            ]:
+                record[f"{prefix}_{field}"] = None
+            record[f"{prefix}_complete"] = False
+            continue
+        for source, destination in [
+            ("timestamp", "timestamp"),
+            ("bucket_end", "bucket_end"),
+            ("actual_last_timestamp", "actual_last_timestamp"),
+            ("open", "open"), ("high", "high"), ("low", "low"),
+            ("close", "close"), ("volume", "volume"),
+            ("bar_count", "bar_count"), ("expected_bar_count", "expected_bar_count"),
+            ("age_minutes_at_event", "age_minutes_at_event"),
+        ]:
+            record[f"{prefix}_{destination}"] = entry_bar.get(source)
+        record[f"{prefix}_complete"] = truthy(entry_bar.get("complete"))
+        if as_utc(entry_bar["bucket_end"]) > entry_time or as_utc(entry_bar["actual_last_timestamp"]) >= entry_time:
+            raise ValueError(f"future or contemporaneous entry-time constituent data selected: {date} {timeframe}m")
+
     complete = (
         input_only and prior_day_complete and prior_week_complete
         and all_bars_present
@@ -212,6 +245,7 @@ def build_event_record(
         else "incomplete_or_mismatched_context_requires_review"
     )
     record["all_selected_bars_precede_event"] = all_bars_present
+    record["all_entry_time_bars_precede_ifvg"] = all_entry_bars_present
     record["context_does_not_adjudicate_daily_bias"] = True
     return record
 
@@ -265,6 +299,9 @@ def build_report() -> tuple[pd.DataFrame, dict[str, Any]]:
         "sweep_level_exact_matches": int(result["sweep_level_matches_prior_context"].eq(True).sum()),
         "target_level_exact_matches": int(result["target_level_matches_prior_context"].eq(True).sum()),
         "events_with_all_pre_event_htf_bars": int(result["all_selected_bars_precede_event"].sum()),
+        "events_with_all_ifvg_entry_time_htf_bars": int(result["all_entry_time_bars_precede_ifvg"].sum()),
+        "entry_time_htf_snapshot_added": True,
+        "entry_time_snapshot_is_not_daily_bias_adjudication": True,
         "manual_daily_bias_adjudications": 0,
         "automatic_daily_bias_labels": 0,
         "trade_signals": 0,
@@ -323,6 +360,25 @@ def render_markdown(result: pd.DataFrame, summary: dict[str, Any]) -> str:
             f"{match} | {row['event_time_context_status']} |"
         )
     lines.extend([
+        "",
+        "",
+        "## Contexto HTF disponible al cierre del IFVG (entrada candidata)",
+        "",
+        "| Fecha | IFVG disponible ET | 15m cerrado | Edad 15m min | 60m cerrado | Edad 60m min | 240m cerrado | Edad 240m min |",
+        "|---|---|---|---:|---|---:|---|---:|",
+    ])
+    for row in result.to_dict(orient="records"):
+        def clock(value):
+            return str(value)[11:16] if value is not None and not pd.isna(value) else "n/d"
+        lines.append(
+            f"| {row['trading_date']} | {clock(row['ifvg_available_at_et'])} | "
+            f"{clock(row['tf_15m_entry_bucket_end'])} | {row['tf_15m_entry_age_minutes_at_event']} | "
+            f"{clock(row['tf_60m_entry_bucket_end'])} | {row['tf_60m_entry_age_minutes_at_event']} | "
+            f"{clock(row['tf_240m_entry_bucket_end'])} | {row['tf_240m_entry_age_minutes_at_event']} |"
+        )
+    lines.extend([
+        "",
+        "Estos snapshots son datos OHLC completos disponibles al cierre del IFVG. No interpretan estructura ni producen Daily Bias; se presentan para evitar reutilizar como si fuera actual un snapshot tomado al momento de la penetración.",
         "",
         "## Reglas de causalidad",
         "",
