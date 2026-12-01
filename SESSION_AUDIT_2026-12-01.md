@@ -76,6 +76,28 @@ https://worldclassedge.app/student-area/the-complete-order-flow/intro
 Decision: do not treat ORB parameters as IVB rules. Keep the modules separate until
 the primary lesson videos are reviewed.
 
+## Additional source extraction and code artifact
+
+Reviewed the Fabio Orderflow Guide transcript sections 19:46-35:07. It gives
+examples of overlapping-profile merges, two sessions of upper rejection with
+lower POC/value as a warning, and a third rejection plus prior-balance VAL break
+as a trend-confirmation example. These remain qualitative chart examples, not
+universal numeric rules. Source video:
+https://www.youtube.com/watch?v=Pz8f0wWW12M
+Auto-caption transcript:
+https://aivideotranscript.com/video/the-only-orderflow-guide-you-ll-ever-need-Pz8f0wWW12M
+
+Added:
+- fabio_profile_framing_review.py
+- test_fabio_profile_framing_review.py
+- reports/fabio_profile_framing_manual_review_2026-12-01.json
+
+The generator copies the one available NQZ6 session's measured profile facts and
+creates a source-timestamped manual review queue. It does not infer regime, merge
+profiles, classify P/b/D, choose LVNs, assign bias or emit trades. All one-session
+review labels remain pending. The new 5 tests plus 9 existing profile-framing
+tests passed (14 total).
+
 ## Next work - source fidelity before P&L
 
 1. Fabio: obtain and review the primary IVB lesson(s), extracting exact profile framing, opening-range, entry, invalidation, stop, target and confirmation rules. Do not substitute IDFX price-only interpretations.

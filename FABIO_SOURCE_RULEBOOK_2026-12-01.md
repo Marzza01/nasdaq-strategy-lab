@@ -183,3 +183,53 @@ Implementation consequence:
 - The public course outline is only curriculum metadata and short descriptions. It
   does not expose the exact IVB range construction, acceptance criteria, trigger,
   invalidation, stop, target or NASDAQ Effort formula. Those remain pending.
+
+
+## Multi-day Profile Framing extraction - manual sequence, not a numeric classifier
+
+The auto-caption transcript of Fabio's own Orderflow Guide provides additional
+multi-day examples. These observations refine the review checklist but do not
+supply a deterministic algorithm:
+
+- **Initial reference / neutral:** at 29:30 he starts with a value area and treats
+  it as neutral until subsequent sessions show acceptance and directional structure.
+- **Higher acceptance / P-shape:** at 30:14 he describes a higher POC, higher
+  value-area placement and downside rejection as bullish context. At 26:45 he
+  associates a P-shaped profile and a cash-session close near the upper area with
+  possible next-session directional continuation. This is qualitative, not a
+  formula for detecting a P-shape.
+- **Merge decision:** at 31:12 he explicitly merges two daily profiles when their
+  value overlaps at the same price area, interpreting the combined distribution
+  as a multi-day balance. At 32:10 he also merges three profiles at a shared
+  horizontal value area. No numeric overlap percentage or automatic merge rule
+  is provided.
+- **Early distribution warning:** at 32:58 he describes two days rejecting the
+  upper area while POC and value move lower, even without exact value-area
+  matching. He treats that as a warning to monitor, not yet as final confirmation.
+- **Trend confirmation:** at 33:57 he describes a third rejection and a break of
+  the prior balance's value-area low as the confirmation that the market is
+  leaving the balance and trending. This is an example sequence, not a universal
+  three-day mechanical threshold.
+- **Indecision / auction shift:** at 34:36 he uses a different color for an
+  indecision profile and distinguishes a later strong P-shape. At 35:07 he also
+  corrects his own label from indecision to an auction change, reinforcing that
+  these chart labels require human interpretation.
+- **Rejection / hook:** at 25:18 and 27:16 he describes a failed break that returns
+  inside value as a hook/fakeout and uses order flow to judge the rejection.
+
+Source: Fabio's video "The Only Orderflow Guide You'll Ever Need"
+https://www.youtube.com/watch?v=Pz8f0wWW12M
+Auto-caption transcript (third-party transcription; verify chart/audio before
+using any disputed visual detail):
+https://aivideotranscript.com/video/the-only-orderflow-guide-you-ll-ever-need-Pz8f0wWW12M
+
+Engineering consequence:
+- The project now has fabio_profile_framing_review.py, which creates a
+  source-linked manual review packet from measured daily profiles.
+- It prepopulates only measured facts and timestamped source prompts. Regime,
+  P/b/D shape, profile merging, POC/value migration, repeated rejection, LVNs,
+  hooks and bias remain pending human review.
+- The review validator rejects an adjudicated label without chart evidence and
+  reviewer notes. It does not generate signals, P&L or live permissions.
+- The current one-session dataset cannot demonstrate any of the multi-day
+  sequences above. The packet therefore contains one pending NQZ6 session only.

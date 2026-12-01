@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "purpose": "manual source-linked Profile Framing review; not a trading signal",
+  "instrument": "NQZ6",
+  "profile_count": 1,
+  "automated_regime_classification": null,
+  "automated_bias": null,
+  "trade_signal_generated": false,
+  "pnl_generated": false,
+  "live_authorized": false,
+  "review_rules": [
+    "Use only completed New York cash-session profiles available before the target session.",
+    "Merge profiles only after manually confirming overlapping value on the chart; do not infer a numeric overlap threshold.",
+    "Classify balance only when price and volume acceptance support it; an excursion alone is not acceptance.",
+    "Classify out-of-balance only with evidence of both price and volume acceptance beyond VAH or VAL.",
+    "Mark P/b/D shape, LVNs, rejection zones, hooks and repeated rejections manually; no numeric thresholds are source-specified.",
+    "Keep bias context separate from execution confirmation and do not turn this review into an entry/exit rule.",
+    "Attach chart evidence and source timestamp for every adjudicated conclusion; otherwise leave it pending."
+  ],
+  "sessions": [
+    {
+      "session_date": "2026-11-09",
+      "symbol": "NQZ6",
+      "measured_facts": {
+        "contracts": 526348,
+        "profile_high": 28129.25,
+        "profile_low": 27316.25,
+        "poc": 27940.0,
+        "val": 27799.5,
+        "vah": 28087.5,
+        "value_area_fraction": 0.68,
+        "profile_available_at_et": "2026-11-09T16:00:00-05:00"
+      },
+      "manual_review": {
+        "review_status": "pending",
+        "regime": "pending",
+        "profile_shape": "pending",
+        "acceptance_location": "pending",
+        "profile_merge_decision": "pending",
+        "merge_group_id": null,
+        "repeated_rejection_count": null,
+        "poc_migration": "pending",
+        "value_area_migration": "pending",
+        "failed_auction_or_hook": "pending",
+        "lvn_zones": [],
+        "rejection_zones": [],
+        "bias_context": "pending",
+        "chart_evidence": [],
+        "reviewer_notes": "",
+        "reviewed_at": null
+      },
+      "source": {
+        "url": "https://www.youtube.com/watch?v=Pz8f0wWW12M",
+        "relevant_video_segments": [
+          {
+            "start": "19:46",
+            "topic": "68% value area and POC"
+          },
+          {
+            "start": "21:28",
+            "topic": "balance and acceptance outside value"
+          },
+          {
+            "start": "22:02",
+            "topic": "LVN and rebalancing"
+          },
+          {
+            "start": "25:18",
+            "topic": "failed auction / hook"
+          },
+          {
+            "start": "26:45",
+            "topic": "P-shape and next-session context"
+          },
+          {
+            "start": "29:30",
+            "topic": "multi-day profile merging and migration"
+          }
+        ]
+      }
+    }
+  ]
+}

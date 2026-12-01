@@ -9,7 +9,7 @@ are retained as history.
 
 - Repository: branch master, HEAD 8bde17b; working tree was clean at the start of
   this review. No Git remote is configured.
-- Tests: py -3 -m unittest discover -q ran on this HEAD: 683 tests, OK, observed
+- Tests: py -3 -m unittest discover -q ran on this HEAD: 688 tests, OK, observed
   duration 90.204 seconds, exit code 0.
 - Fede B-2026: 423 candidates retained; 0 source-adjudicated ready execution specs;
   0 historical scenarios replayed. P&L remains blocked pending per-case adjudication
@@ -20,6 +20,7 @@ are retained as history.
   Absorption and Big Trades remain explicitly labeled proxies. None of the four
   variants is eligible for P&L backtesting.
 - Mixed model: blocked until Fede and Fabio are independently validated.
+- Fabio Profile Framing: a source-linked manual review generator now records measured daily-profile facts and prompts for human review of regime, profile shape, merges, POC/value migration, rejections, LVNs and hooks. It does not generate bias, signals or P&L.
 - Safety: live trading and real-money execution disabled; no historical P&L is
   authorized as definitive validation.
 - Local backups created and verified outside the repository:
