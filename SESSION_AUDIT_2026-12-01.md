@@ -143,3 +143,23 @@ Scope limitation: the vendor `verify_samples.py` full semantic check was started
 The B-2026 six-event manual packet builder now fails closed if alternative timeframe rows within one sweep group disagree on trading date, candidate window, trade direction, liquidity level/price, or reclaim timestamp. It also requires the event-time context row's `event_id` to match the primary event selected for the chart and manual template. This prevents a stale/misassigned chart context or incompatible timeframe candidate from being silently carried into human adjudication.
 
 Two regression tests cover (1) context event/chart ID mismatch and (2) alternative timeframe direction inconsistency. Focused suite: `py -3 -m unittest test_fede_b2026_manual_adjudication_packet -v` — 7 tests passed. The real packet regenerated unchanged at 7 source rows / 6 unique sweep events / 1 alternative-timeframe group; all 35 manual decision fields remain blank, adjudications completed 0, trade signals 0, backtest trades 0, live trading unauthorized. This is an engineering integrity improvement, not a source rule attributed to Fede and not strategy validation.
+
+
+## Grouped six-event Fede review gallery - 2026-12-01
+
+Added a dedicated manual-review gallery for the six unique B-2026 sweep events. The packet contains seven source event IDs and seven SVG chart files because the 2026-09-25 sweep group has both 5m and 15m IFVG candidates; the gallery nests both charts under one event rather than presenting them as separate trades.
+
+Files:
+- `fede_b2026_manual_review_gallery.py`
+- `test_fede_b2026_manual_review_gallery.py`
+- `ABRIR_PAQUETE_FEDE_6_EVENTOS.cmd`
+- `reports/fede_b2026_manual_review_6_unique/index.html`
+- `reports/fede_b2026_manual_review_6_unique_audit.json`
+
+The generator verifies that every source event ID has exactly one chart-index row, all seven SVG files exist, the packet event groups are unique, and all 210 manual decision cells (35 fields × 6 events) remain blank. It labels target candidates as proxies, keeps all discretionary strategy decisions pending, and emits no signals, backtest trades, P&L, or live authorization.
+
+Focused verification:
+- `py -3 -m unittest -v test_fede_b2026_manual_review_gallery.py test_fede_b2026_manual_adjudication_packet.py`: 11 tests passed.
+- Gallery audit: 6 unique events, 7 source event IDs, 7/7 chart files verified, 210/210 manual fields blank.
+
+This is a review-usability and artifact-integrity improvement only. It does not adjudicate any Fede rule or open the strategy-fidelity/backtest gates.
