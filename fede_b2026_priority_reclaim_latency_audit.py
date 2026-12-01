@@ -103,7 +103,7 @@ def _timeframe_bar(
     }
 
 
-def audit_priority_candidates() -> dict[str, Any]:
+def audit_priority_candidates(*, write_outputs: bool = True) -> dict[str, Any]:
     template = pd.read_csv(TEMPLATE, dtype=str, keep_default_na=False)
     manifest = pd.read_csv(CANDIDATES)
     event_log = pd.read_parquet(LEVEL_EVENTS)
@@ -321,6 +321,8 @@ def audit_priority_candidates() -> dict[str, Any]:
         ],
         "live_trading_authorized": False,
     }
+    if not write_outputs:
+        return report
     result.to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
     OUT_JSON.write_text(json.dumps(report, indent=2), encoding="utf-8")
 

@@ -1,0 +1,159 @@
+{
+  "status": "exploratory_not_strategy_backtest",
+  "manifest_rows": 41,
+  "screening_counts": {
+    "eligible": 31,
+    "cross_or_outside_window": 10
+  },
+  "selected_windows": 19,
+  "scenario_rows": 372,
+  "policies": [
+    {
+      "stop": "creator",
+      "target": "external",
+      "cost": "base_hypothesis",
+      "selected": 19,
+      "filled": 19,
+      "wins": 4,
+      "net_usd": -715.0,
+      "nonpriority_filled": 15,
+      "nonpriority_net_usd": -615.0,
+      "worst_usd": -202.5
+    },
+    {
+      "stop": "creator",
+      "target": "external",
+      "cost": "stress_hypothesis",
+      "selected": 19,
+      "filled": 19,
+      "wins": 4,
+      "net_usd": -753.0,
+      "nonpriority_filled": 15,
+      "nonpriority_net_usd": -645.0,
+      "worst_usd": -204.5
+    },
+    {
+      "stop": "creator",
+      "target": "pivot_1x1",
+      "cost": "base_hypothesis",
+      "selected": 19,
+      "filled": 18,
+      "wins": 7,
+      "net_usd": -688.5,
+      "nonpriority_filled": 14,
+      "nonpriority_net_usd": -626.5,
+      "worst_usd": -202.5
+    },
+    {
+      "stop": "creator",
+      "target": "pivot_1x1",
+      "cost": "stress_hypothesis",
+      "selected": 19,
+      "filled": 18,
+      "wins": 7,
+      "net_usd": -724.5,
+      "nonpriority_filled": 14,
+      "nonpriority_net_usd": -654.5,
+      "worst_usd": -204.5
+    },
+    {
+      "stop": "creator",
+      "target": "pivot_2x2",
+      "cost": "base_hypothesis",
+      "selected": 19,
+      "filled": 18,
+      "wins": 6,
+      "net_usd": -531.5,
+      "nonpriority_filled": 14,
+      "nonpriority_net_usd": -537.0,
+      "worst_usd": -202.5
+    },
+    {
+      "stop": "creator",
+      "target": "pivot_2x2",
+      "cost": "stress_hypothesis",
+      "selected": 19,
+      "filled": 18,
+      "wins": 6,
+      "net_usd": -567.5,
+      "nonpriority_filled": 14,
+      "nonpriority_net_usd": -565.0,
+      "worst_usd": -204.5
+    },
+    {
+      "stop": "inversion",
+      "target": "external",
+      "cost": "base_hypothesis",
+      "selected": 19,
+      "filled": 19,
+      "wins": 3,
+      "net_usd": -589.0,
+      "nonpriority_filled": 15,
+      "nonpriority_net_usd": -522.0,
+      "worst_usd": -202.5
+    },
+    {
+      "stop": "inversion",
+      "target": "external",
+      "cost": "stress_hypothesis",
+      "selected": 19,
+      "filled": 19,
+      "wins": 3,
+      "net_usd": -627.0,
+      "nonpriority_filled": 15,
+      "nonpriority_net_usd": -552.0,
+      "worst_usd": -204.5
+    },
+    {
+      "stop": "inversion",
+      "target": "pivot_1x1",
+      "cost": "base_hypothesis",
+      "selected": 19,
+      "filled": 18,
+      "wins": 6,
+      "net_usd": -609.0,
+      "nonpriority_filled": 14,
+      "nonpriority_net_usd": -563.0,
+      "worst_usd": -202.5
+    },
+    {
+      "stop": "inversion",
+      "target": "pivot_1x1",
+      "cost": "stress_hypothesis",
+      "selected": 19,
+      "filled": 18,
+      "wins": 6,
+      "net_usd": -645.0,
+      "nonpriority_filled": 14,
+      "nonpriority_net_usd": -591.0,
+      "worst_usd": -204.5
+    },
+    {
+      "stop": "inversion",
+      "target": "pivot_2x2",
+      "cost": "base_hypothesis",
+      "selected": 19,
+      "filled": 18,
+      "wins": 5,
+      "net_usd": -415.0,
+      "nonpriority_filled": 14,
+      "nonpriority_net_usd": -436.5,
+      "worst_usd": -202.5
+    },
+    {
+      "stop": "inversion",
+      "target": "pivot_2x2",
+      "cost": "stress_hypothesis",
+      "selected": 19,
+      "filled": 18,
+      "wins": 5,
+      "net_usd": -451.0,
+      "nonpriority_filled": 14,
+      "nonpriority_net_usd": -464.5,
+      "worst_usd": -204.5
+    }
+  ],
+  "live_authorized": false,
+  "adjudicated": 0,
+  "limitations": "Previously inspected sample, not independent OOS. Earliest eligible IFVG per window, exact ties skipped, no later substitution, no BE, one MNQ, frozen prior costs and stops/targets."
+}

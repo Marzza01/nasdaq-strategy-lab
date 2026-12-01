@@ -8,7 +8,7 @@ from fede_b2026_priority_reclaim_latency_audit import (
 class PriorityReclaimLatencyAuditTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report = audit_priority_candidates()
+        cls.report = audit_priority_candidates(write_outputs=False)
 
     def test_high_level_sweep_requires_high_above_and_close_below(self):
         self.assertTrue(_penetrates("high", 101.0, 99.0, 100.0))
