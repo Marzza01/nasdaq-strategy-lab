@@ -1,12 +1,20 @@
 {
-  "status": "visual_review_package_v2_created_not_adjudicated",
+  "status": "visual_review_package_v2_regenerated_with_source_chronology_not_adjudicated",
   "charts": 7,
-  "improvements": [
-    "local zoom excludes distant targets from axis bounds",
-    "off-scale targets remain labeled with distance from IFVG close",
-    "nearby labels use collision-aware placement",
-    "HTML gallery generated"
+  "chronology_rows_matched": 7,
+  "marker_source": "reports/fede_b2026_priority_chronology_audit_2026-11-30.csv",
+  "markers": [
+    "penetration_available_at_et",
+    "reclaim_available_at_et",
+    "ifvg_available_at_et"
   ],
+  "candidate_sweep_available_at_semantics": "matches chronology reclaim time in this candidate set; never used as penetration time",
+  "candidate_sweep_timestamp_used_as_penetration": false,
+  "event_id_date_window_level_price_direction_timeframe_and_ifvg_time_validated": true,
+  "penetration_reclaim_ifvg_order_validated": true,
+  "off_chart_events_explicitly_labeled_and_not_pinned_to_candles": true,
   "manual_labels_filled": 0,
+  "trade_signals": 0,
+  "backtest_trades": 0,
   "output": "reports/fede_b2026_chart_review_v2/index.html"
 }

@@ -163,3 +163,33 @@ Focused verification:
 - Gallery audit: 6 unique events, 7 source event IDs, 7/7 chart files verified, 210/210 manual fields blank.
 
 This is a review-usability and artifact-integrity improvement only. It does not adjudicate any Fede rule or open the strategy-fidelity/backtest gates.
+
+
+## Visual chronology audit and correction - 2026-12-01
+
+A manual render inspection of all seven B-2026 SVG charts found a semantic marker defect in the previous chart builder. It used the event-candidate field `sweep_available_at` as the vertical "Sweep available" marker. In the selected candidate rows this timestamp matches the chronology audit's reclaim time, not its penetration time. This made the chart place the recovery marker under the wrong label and omitted the actual penetration time.
+
+Confirmed examples:
+- 2026-07-31: candidate `sweep_available_at` 10:21 ET equals reclaim 10:21; actual penetration was 10:07 ET.
+- 2026-08-07: candidate `sweep_available_at` 09:58 ET equals reclaim 09:58; actual penetration was 08:31 ET (Asia window).
+- 2026-09-25: candidate `sweep_available_at` 09:30 ET equals reclaim 09:30; actual penetration was 01:32 ET (outside strategy windows). Both 5m and 15m chart alternatives were affected.
+The other selected rows had same-bar penetration/reclaim, so the old marker happened to share the correct clock time but did not distinguish the two event stages.
+
+Correction:
+- `fede_b2026_chart_review_v2.py` now requires the matching source chronology row and validates event ID, liquidity level and price, direction, timeframe, IFVG timestamp, and the candidate `sweep_available_at` == chronology reclaim timestamp.
+- The chart now draws separate source-linked Penetration, Reclaim and IFVG-available markers.
+- Events outside the local chart window are labeled with their actual ET time and explicitly marked as not plotted on candles; they are never clamped to the first/last candle.
+- Same-time markers receive small horizontal offsets so both event stages remain visible.
+- Header space was reserved to keep marker annotations clear of candles and off-scale target labels.
+- The chart index now records penetration/reclaim/IFVG times and chronology class. The grouped six-event gallery was regenerated.
+- `ABRIR_PAQUETE_FEDE_6_EVENTOS.cmd` now runs focused integrity tests, regenerates the source-chronology charts, regenerates the six-event gallery, and opens it only if all checks pass.
+
+Verification:
+- Focused chart tests: 11 passed, including off-chart penetration, candidate timestamp vs reclaim, mismatched event ID, date/window/direction/timeframe mismatch, timezone-awareness and penetration <= reclaim <= IFVG ordering.
+- Combined chart + manual gallery + packet suites: 20 tests passed.
+- Full repository suite after the final chronology validation changes: 705 tests, OK, 93.528 seconds.
+- `git diff --check`: passed after removing a trailing blank line.
+- All seven SVGs were rendered to PNG and visually rechecked after the final marker-layout revision; 7/7 rendered. The subsequent code changes added stricter chronology metadata/order validation without changing chart rendering. The temporary PNG audit directory was removed and will not be committed.
+- Gallery audit remains 6 unique events, 7 source event IDs, 7/7 chart files verified, 210 manual decision fields blank, 0 signals and 0 backtest trades.
+
+This correction changes only the visual chronology representation and its integrity checks. It does not change the candidate selection, adjudicate a Fede setup, create a signal, or authorize a backtest/P&L. The manual adjudication gate remains closed.
