@@ -1,6 +1,11 @@
+import shutil
+import tempfile
 import unittest
+from pathlib import Path
 
-from fede_b2026_artifact_reconciliation import build_report
+import pandas as pd
+
+from fede_b2026_artifact_reconciliation import FILES, build_report
 
 
 class ArtifactReconciliationTests(unittest.TestCase):
@@ -42,6 +47,42 @@ class ArtifactReconciliationTests(unittest.TestCase):
         self.assertEqual(self.summary["backtest_trades"], 0)
         self.assertFalse(self.summary["pnl_calculated"])
         self.assertFalse(self.summary["live_trading_authorized"])
+
+    def _mutated_inputs(self, mutate):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        paths = {}
+        for key, source in FILES.items():
+            destination = Path(tmp.name) / source.name
+            shutil.copy2(source, destination)
+            paths[key] = destination
+        mutate(paths)
+        return paths
+
+    def test_timestamp_disagreement_fails_closed(self):
+        def mutate(paths):
+            frame = pd.read_csv(paths["chronology"])
+            frame.loc[frame["trading_date"].astype(str) == "2026-06-03", "ifvg_available_at_et"] = "2026-09-09T00:00:00-04:00"
+            frame.to_csv(paths["chronology"], index=False)
+        with self.assertRaisesRegex(ValueError, "ifvg_timestamp_matches"):
+            build_report(self._mutated_inputs(mutate))
+
+    def test_incomplete_htf_snapshot_fails_closed(self):
+        def mutate(paths):
+            frame = pd.read_csv(paths["context"])
+            frame.loc[frame["trading_date"].astype(str) == "2026-06-03", "all_entry_time_bars_precede_ifvg"] = False
+            frame.to_csv(paths["context"], index=False)
+        with self.assertRaisesRegex(ValueError, "entry_htf_snapshots_causal"):
+            build_report(self._mutated_inputs(mutate))
+
+    def test_premature_bias_adjudication_flag_fails_closed(self):
+        def mutate(paths):
+            frame = pd.read_csv(paths["bias"])
+            mask = (frame["trading_date"].astype(str) == "2026-06-03") & (frame["window"] == "ny_am_0930_1100")
+            frame.loc[mask, "bias_label_status"] = "adjudicated"
+            frame.to_csv(paths["bias"], index=False)
+        with self.assertRaisesRegex(ValueError, "daily_bias_unadjudicated"):
+            build_report(self._mutated_inputs(mutate))
 
 
 if __name__ == "__main__":

@@ -28,11 +28,13 @@ def present(value) -> bool:
     return pd.notna(value) and str(value).strip() != ""
 
 
-def build_report():
-    context = pd.read_csv(FILES["context"])
-    path = pd.read_csv(FILES["path"])
-    chronology = pd.read_csv(FILES["chronology"])
-    bias = pd.read_csv(FILES["bias"])
+def build_report(files=None):
+    """Build the reconciliation from the configured artifacts or test fixtures."""
+    files = FILES if files is None else files
+    context = pd.read_csv(files["context"])
+    path = pd.read_csv(files["path"])
+    chronology = pd.read_csv(files["chronology"])
+    bias = pd.read_csv(files["bias"])
 
     primary = path[path["is_primary_review_variant"].astype(str).str.lower() == "true"].copy()
     if len(context) != 6 or len(primary) != 6:

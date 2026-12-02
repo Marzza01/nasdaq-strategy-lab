@@ -34,3 +34,12 @@ Fecha de auditoría: 2026-12-01
 - reports\fede_b2026_artifact_reconciliation_2026-12-01.csv
 - reports\fede_b2026_artifact_reconciliation_2026-12-01.json
 - FEDE_B2026_ARTIFACT_RECONCILIATION_2026-12-01.md
+
+## Endurecimiento de pruebas (2026-12-01)
+
+La función de reconciliación acepta ahora rutas de artefactos inyectadas para pruebas. Se agregaron pruebas de mutación que alteran copias temporales de los insumos y verifican que la auditoría falle cerrada ante: discrepancia de timestamp IFVG, snapshot HTF no causal y estado Daily Bias adjudicado sin revisión. No se modificaron los artefactos fuente ni se añadieron decisiones manuales.
+
+- Pruebas específicas de reconciliación: 10/10 aprobadas.
+- Suite completa tras el cambio: 717/717 aprobadas.
+- `git diff --check`: correcto.
+- Sin señales, operaciones, P&L ni autorización de trading.
