@@ -164,11 +164,12 @@ def evaluate_incremental_review(
     if full_validation and full_validation["status"] == "invalid":
         full_gate = "blocked_invalid_full_review"
     elif full_validation and full_validation["status"] == "complete":
-        full_gate = (
-            "blocked_missing_numeric_execution_spec"
-            if full_validation["backtest_gate"] == "pass"
-            else "blocked_underdefined_model_or_rules"
-        )
+        if full_validation["backtest_gate"] == "pass":
+            full_gate = "blocked_missing_numeric_execution_spec"
+        elif full_validation["backtest_gate"] == "blocked_no_valid_candidates":
+            full_gate = "blocked_no_valid_candidates"
+        else:
+            full_gate = "blocked_underdefined_model_or_rules"
     else:
         full_gate = "blocked_until_all_template_cases_are_final"
 

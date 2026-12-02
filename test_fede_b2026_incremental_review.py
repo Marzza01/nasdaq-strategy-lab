@@ -185,7 +185,8 @@ class IncrementalFedeReviewTests(unittest.TestCase):
         self.assertEqual(result["status"], "complete")
         self.assertEqual(result["final_adjudications"], 7)
         self.assertEqual(result["full_cohort_validation"]["status"], "complete")
-        self.assertEqual(result["full_cohort_backtest_gate"], "blocked_missing_numeric_execution_spec")
+        self.assertEqual(result["full_cohort_backtest_gate"], "blocked_no_valid_candidates")
+        self.assertEqual(result["execution_gate"], "blocked_missing_numeric_execution_spec")
         self.assertFalse(result["historical_replay_executed"])
 
 
