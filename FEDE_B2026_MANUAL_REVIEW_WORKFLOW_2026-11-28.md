@@ -47,3 +47,10 @@ La consola offline integra ahora el grafico top-down exacto de cada uno de los s
 El constructor exige que el snapshot coincida exactamente con el timestamp de disponibilidad del IFVG y comprueba que el cierre de cada vela HTF sea <= al timestamp del evento. En los siete casos, los contextos de dia/semana anteriores estan completos y se verificaron 63 cierres HTF (21 por temporalidad) sin datos futuros. Si falta el grafico o el contexto, la generacion falla.
 
 La direccion OHLC se muestra solo como descripcion; no se convierte en Daily Bias. El conteo de coincidencias IFVG entre temporalidades solo explica la prioridad de revision, no es una regla de Fede. Las velas posteriores del panel de ejecucion son retrospectivas y no deben usarse como evidencia preentrada. Los 35 campos siguen en blanco y requieren adjudicacion humana.
+
+
+## Puerta de backtest: cero candidatos válidos (2026-12-01)
+
+Se endureció `fede_b2026_review_validation.py`: una revisión puede estar completa y concluir correctamente que todos los eventos son `adjudicated_invalid`, pero eso ya no abre la puerta de backtest. En ese escenario el resultado conserva `status=complete` y expone `backtest_gate=blocked_no_valid_candidates`. La puerta solo puede pasar si existe al menos un candidato adjudicado válido; los modelos pullback siguen bloqueados por definición insuficiente.
+
+Prueba de regresión: dos adjudicaciones finales no-trade completas producen cero candidatos válidos y mantienen bloqueado el backtest. Pruebas del validador: 19/19 aprobadas. Esta comprobación no añade etiquetas a los casos reales ni implica rentabilidad.

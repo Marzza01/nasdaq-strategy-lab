@@ -108,6 +108,14 @@ class FedeB2026ReviewValidationTests(unittest.TestCase):
         self.assertEqual(result["backtest_gate"], "pass")
         self.assertEqual(result["valid_candidates_by_window"][( "2026-06-03", "ny_am_0930_1100")], [self.event_a])
 
+    def test_all_invalid_no_trade_adjudications_do_not_open_backtest_gate(self):
+        self.invalid_no_trade(self.rows[0])
+        self.invalid_no_trade(self.rows[1])
+        result = validate_rows(self.rows, self.template, self.root)
+        self.assertEqual(result["status"], "complete", result["errors"])
+        self.assertEqual(result["valid_candidates_by_window"], {})
+        self.assertEqual(result["backtest_gate"], "blocked_no_valid_candidates")
+
     def test_completed_review_serializes_to_json(self):
         import json
         from fede_b2026_review_validation import json_report

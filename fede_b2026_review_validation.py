@@ -251,10 +251,13 @@ def validate_rows(
     else:
         status_result = "complete"
     backtest_gate = "blocked"
-    if complete and not unresolved_pullback:
-        backtest_gate = "pass"
+    valid_candidate_count = sum(len(event_ids) for event_ids in valid_by_window.values())
+    if complete and not valid_candidate_count:
+        backtest_gate = "blocked_no_valid_candidates"
     elif complete and unresolved_pullback:
         backtest_gate = "blocked_underdefined_pullback_model"
+    elif complete:
+        backtest_gate = "pass"
 
     return {
         "status": status_result,
