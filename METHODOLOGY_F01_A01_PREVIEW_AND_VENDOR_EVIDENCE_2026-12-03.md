@@ -1,0 +1,24 @@
+# F01 / A01 original preview and vendor evidence - 2026-12-03
+
+## Source access increment: F01 and A01
+
+In the preceding interrupted review, official public YouTube storyboard previews were retrieved through the watch-page player metadata and visually inspected. The 13 temporary JPEGs have now been rechecked and their byte sizes and SHA-256 hashes recorded in reports/methodology_source_visual_index_2026-12-03.json. This indexes 117 sampled frames, nine per sheet, at 10-second intervals; it does not represent uninterrupted video or audio. Individual frames are 320x180 or 270x180. Only metadata and original observations are committed; no source images or full transcripts are redistributed.
+
+Fede Day 22 (pF3-VLd0Tgg): 09:00-10:20, 18:00-20:50, 27:00-29:50. Visible charts show levels, shaded zones, changes of scale, declines and retracements. Day 32 (f6s15gIdifA): 06:00-07:20, 12:00-13:20, 18:00-19:20. Side-by-side charts show larger candles versus local oscillations, boxed movements and annotated levels. Definitive 2026 video (IzV6U0RjU7k): 13:30-14:50 and 16:30-17:50. Visible displacement, rebound and highlighted zones support the chart-based nature of the examples, but do not resolve exact swing selection, timeframe, level or spoken rationale. Correct the previous blanket visual-access blocker to partial original preview access; no full audiovisual verification.
+
+Fabio's Price Action Series 2025 - Episodio 2, official Fabervaale channel, published 2025-12-05: https://www.youtube.com/watch?v=75UptlDYjJQ . Video chapters locate Failed Auction at 14:45, working example 16:48 and price discovery 17:25. Preview frames 13:30-17:50 show price reaching a lower marked zone and rebounding, then additional marked references. The chart is not enough to establish exact order-flow confirmation, instrument/date, or the prior balance anchor. Independent raw-tick replay is still unavailable. Do not infer a signal from these retrospective illustrations.
+
+## Later-task source dependencies (not activated or completed)
+
+Vendor documentation reviewed 2026-12-03:
+- https://www.deepcharts.com/helpcenter/article/deep-m-ivb (updated 2026-11-22): configurable RTH range of 15/30/60 minutes; vendor recommends 30. High/low/mid are observable. Protection, projection and reaction levels use historical statistical calculations whose full models are not disclosed. This is an ORB-derived indicator, not a claim that any simple ORB equals Fabio's IVB model.
+- https://www.deepcharts.com/helpcenter/article/deep-m-effort (updated 2026-11-19): proprietary NQ tool optimized for 40 Range charts, directional zones and a built-in moving average. Formula and exact range-bar construction not disclosed. A standard OHLCV effort descriptor is not an equivalent replacement.
+- https://www.deepcharts.com/helpcenter/article/deep-trades-deepchart : vendor distinguishes legacy Big Trades (thresholded aggressive executions) from Deep Trades (order-level matching, MBO required). Marker types distinguish aggregated small trades, large executions, passive-order interaction and direct large aggressive/passive collision. Exact aggregation and classifications cannot be reconstructed from existing print records alone. Vendor example minimum 30 is a display setting, not a universal strategy threshold. No claim of participant identity.
+
+Primary-speaker auto-caption transcripts inspected:
+- https://aivideotranscript.com/video/the-simplest-orderflow-trading-model-cUTsoU-15Tc (original https://www.youtube.com/watch?v=cUTsoU-15Tc), 01:54-05:00: ORB foundation, opening profile and relevant value/POC area. The described IVB method adds volume context and a separate order-flow confirmation approach. No performance claim accepted; no backtest implementation.
+- https://aivideotranscript.com/video/my-signature-orderflow-model-Khgj5q1-ln8 (original https://www.youtube.com/watch?v=Khgj5q1-ln8), 00:59-04:45 and later examples: effort versus price response, filtering noisy zones; direction from framing/IVB and timing remain relevant. No full formula disclosed. Do not confuse a potential reversal area with confirmed passive absorption. Captions uncorrected, visuals of these two videos not inspected here.
+
+## Closure and next evidence
+
+F01 remains in_progress: original previews partially accessible, but need readable full-resolution charts plus spoken rationale, especially Day 22 19:00-25:00 and 28:00-32:00 and Day 32 examples. A01 remains in_progress: new original preview of rebound/marked zone but no independent source-matched tick sequence. Still one day of NQ/ES executed prints; MBO absent. Existing range/VAH/VAL measurements remain intact. The task tracker retains all 28 tasks and their order, with dependencies recorded for A04/A05/A06 without promoting statuses. No rule, live signal, P&L, parameter, or backtest changed; no purchase, no account creation.
