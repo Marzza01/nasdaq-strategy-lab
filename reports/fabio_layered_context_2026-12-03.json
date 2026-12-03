@@ -1,0 +1,86 @@
+{
+  "symbol": "NQZ6",
+  "decision_et": "2026-11-09T10:00:00-05:00",
+  "timeframe_minutes": 5,
+  "direction": {
+    "developing_cash_profile": {
+      "start": "2026-11-09T09:30:00-05:00",
+      "end": "2026-11-09T10:00:00-05:00",
+      "as_of": "2026-11-09T10:00:00-05:00",
+      "volume": 104312,
+      "delta": 2408,
+      "poc": 27540.0,
+      "val": 27481.25,
+      "vah": 27763.0,
+      "vwap": 27595.855539151777,
+      "buy_delta_peak_price": 27500.0,
+      "buy_delta_peak": 149,
+      "sell_delta_peak_price": 27540.0,
+      "sell_delta_peak": -330,
+      "local_minima": 572
+    },
+    "daily_bias": null,
+    "regime": null,
+    "ivb": null,
+    "weekly_profile_context": null
+  },
+  "location": {
+    "explicit_interval_profile": {
+      "start": "2026-11-09T09:35:00-05:00",
+      "end": "2026-11-09T09:45:00-05:00",
+      "as_of": "2026-11-09T10:00:00-05:00",
+      "volume": 37550,
+      "delta": 1134,
+      "poc": 27540.0,
+      "val": 27518.5,
+      "vah": 27620.0,
+      "vwap": 27563.27515978695,
+      "buy_delta_peak_price": 27500.0,
+      "buy_delta_peak": 149,
+      "sell_delta_peak_price": 27540.0,
+      "sell_delta_peak": -330,
+      "local_minima": 247
+    },
+    "anchor_status": "reviewer_not_adjudicated",
+    "relevant_poi": null
+  },
+  "aggression": {
+    "last_closed_candle": {
+      "open": 27745.25,
+      "high": 27797.5,
+      "low": 27716.75,
+      "close": 27784.5,
+      "poc": 27776.75,
+      "val": 27755.25,
+      "vah": 27792.0,
+      "delta": 149.0,
+      "cvd": 2408.0,
+      "vwap": 27595.855539151777,
+      "volume": 12573.0,
+      "poc_shift_ticks": 61.0,
+      "val_shift_ticks": 96.0,
+      "vah_shift_ticks": 79.0
+    },
+    "three_way_alignment_descriptor": true,
+    "active_tape_seconds": 300,
+    "executed_volume": 12573,
+    "executed_delta": 149,
+    "max_record_volume": 26,
+    "big_trades": null,
+    "nasdaq_effort": null,
+    "passive_absorption": null
+  },
+  "model": null,
+  "entry": null,
+  "stop": null,
+  "target": null,
+  "eligible_for_pnl_backtest": false,
+  "trade_signal_generated": false,
+  "live_authorized": false,
+  "limitations": [
+    "One-session data; observed-minute coverage is not feed completeness.",
+    "Explicit interval is a demonstration, not a source-validated A-B impulse.",
+    "Value-area expansion and strict alignment remain engineering conventions.",
+    "Max record size is not the proprietary Big Trades indicator."
+  ]
+}
