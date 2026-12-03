@@ -1,0 +1,17 @@
+# F01 / A01 weekly context and range/value distinction - 2026-12-03
+
+## F01 - VERIFIED engineering and local chart inspection
+
+Extended the existing 12 causal chart pages to 60 panels: weekly, daily, 4H, 1H, 15m. Weekly candles aggregate observed completed daily sessions in earlier ISO weeks, never the current week. Every latest prior-week OHLC matches the existing reference for the six primary cases at both cutoffs. No calendar-completeness claim: history starts with four observed sessions in week 22, and June 3 has only one prior observed week. Display up to 20 earlier weeks, an engineering choice. This is weekly OHLC, not volume profile.
+
+Chrome headless with an isolated temporary profile rendered both October 7 pages; inspected the two full screenshots. Weekly/daily charts show a recent upward move, 4H shows an advance followed by pullback, 1H and 15m show a recent decline. These are local MNQ observations, not source-confirmed structural interpretation or a Daily Bias label. Other ten pages structurally checked, not individually rendered. Charts retain independent scales and compress session gaps. Manual annotations remain unchanged.
+
+## A01 - VERIFIED range versus value
+
+The ChartFanatics playbook distinguishes a balance range from its inner area of value; neither a fixed 30-minute anchor nor a mechanical acceptance threshold is established by that source. Using the existing demonstration anchor (NQZ6, Nov 9, 09:30-10:00 ET), observed range low/high = 27316.25 / 27797.50; VAL/POC/VAH = 27481.25 / 27540 / 27763. At 10:00 the last close is above VAH but within the full range. At 10:05 and 10:10 all prints are still within that range, even though price returns inside value. First completed 5m close beyond full range at 10:15 = 27811.25; volume 6347 above range, 3507 between VAH and range high, 279 within value. All later closes in this session remain above the range. Across 72 subsequent candles, 391416 contracts (+/- delta -3162) above full range, 9586 (+430) between VAH and high, 21034 (-978) inside value, zero lower zones. Sum 422036 contracts and -3710 delta; each candle independently reconciles five zones against original three value zones. No trade, regime, acceptance or failed-auction label inferred. This example does not demonstrate a failed breakout of the whole range, and the anchor is not a confirmed balance or an IVB.
+
+## Source review and remaining blockers
+
+Rechecked public sources: https://www.chartfanatics.com/strategies/auction-market-strategy and https://www.chartacademy.com/masterclass/complete-order-flow-trading-system. The latter advertises a 22-minute balanced-market lesson, 18-minute consolidation-to-trend lesson and 8-minute live-example lesson; access requires account creation. No account created, no authenticated lesson contents acquired. The shared TradeZella playbook page https://app.tradezella.com/shared/dab9311e/playbook/05d9bdf5 did not expose the full text on direct retrieval. Fede official site https://fedeesses.com/ and public searches did not provide original Daily Bias rule examples. Third-party notes not adopted. No new source visual proof. F01 and A01 remain in progress; 18 pending and 8 blocked. To close: original annotated examples, contextual adjudication, and for Fabio multi-session actual prints. No P&L, new backtests, optimization, purchases, strategy mixing or live execution.
+
+Reproduce: .venv/Scripts/python.exe fede_daily_bias_chart_pair.py; .venv/Scripts/python.exe fabio_range_value_boundary_review.py.

@@ -42,10 +42,10 @@ class FixedReferenceTests(unittest.TestCase):
         self.assertEqual(len(r),12)
         self.assertEqual(len({x["event_id"] for x in r}),6)
         for x in r:
-            self.assertEqual(set(x["panels"]),{"daily","240m","60m","15m"})
+            self.assertEqual(set(x["panels"]),{"weekly","daily","240m","60m","15m"})
             self.assertIsNone(x["manual_bias"])
             html=(FEDE/x["chart"]).read_text()
-            self.assertEqual(html.count("<svg "),4)
+            self.assertEqual(html.count("<svg "),5)
             if x["stage"]=="prewindow":
                 self.assertNotIn("_decision.html",html)
             for panel in x["panels"].values():
