@@ -6,6 +6,7 @@ Daily Bias label, creates a signal, or promotes a review to a backtest trade.
 from __future__ import annotations
 
 import json
+from math import isfinite
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -96,10 +97,28 @@ def _is_missing(value: Any) -> bool:
     return isinstance(value, str) and not value.strip()
 
 
+def _complete_flag(value: Any) -> bool:
+    """Only explicit true values certify complete source context."""
+    return not _is_missing(value) and str(value).strip().lower() in {"true", "1", "1.0"}
+
+
+def _valid_ohlc(values) -> bool:
+    try:
+        o, h, l, c = map(float, values)
+    except (ValueError, TypeError):
+        return False
+    return all(isfinite(x) for x in (o,h,l,c)) and l <= min(o,c) <= max(o,c) <= h
+
+
 def _direction(open_value: Any, close_value: Any) -> str:
     if _is_missing(open_value) or _is_missing(close_value):
         return "unavailable"
-    opening, closing = float(open_value), float(close_value)
+    try:
+        opening, closing = float(open_value), float(close_value)
+    except (TypeError, ValueError):
+        return "unavailable"
+    if not (isfinite(opening) and isfinite(closing)):
+        return "unavailable"
     if closing > opening:
         return "bullish"
     if closing < opening:
@@ -110,7 +129,12 @@ def _direction(open_value: Any, close_value: Any) -> str:
 def _close_position(low_value: Any, high_value: Any, close_value: Any) -> float | None:
     if any(_is_missing(value) for value in (low_value, high_value, close_value)):
         return None
-    low, high, close = float(low_value), float(high_value), float(close_value)
+    try:
+        low, high, close = float(low_value), float(high_value), float(close_value)
+    except (TypeError, ValueError):
+        return None
+    if not all(isfinite(x) for x in (low,high,close)):
+        return None
     if high <= low or close < low or close > high:
         return None
     return (close - low) / (high - low)
@@ -183,15 +207,15 @@ def build_daily_bias_review_manifest(
     for _, row in out.iterrows():
         absent = []
         for name in ("prev_day_complete", "prev_week_complete"):
-            if _is_missing(row[name]) or not bool(row[name]):
+            if not _complete_flag(row[name]):
                 absent.append(name)
         for tf in TIMEFRAMES:
-            if _is_missing(row[f"last_{tf}m_bucket_end"]):
+            if (_is_missing(row[f"last_{tf}m_bucket_end"]) or
+                    not _valid_ohlc([row[f"last_{tf}m_{key}"] for key in ("open","high","low","close")])):
                 absent.append(f"last_{tf}m_context")
-        if _is_missing(row["prev_day_open"]) or _is_missing(row["prev_day_close"]):
-            absent.append("previous_day_ohlc_context")
-        if _is_missing(row["prev_week_open"]) or _is_missing(row["prev_week_close"]):
-            absent.append("previous_week_ohlc_context")
+        for period in ("day", "week"):
+            if not _valid_ohlc([row[f"prev_{period}_{key}"] for key in ("open","high","low","close")]):
+                absent.append(f"previous_{period}_ohlc_context")
         missing_by_row.append(absent)
 
     out["prev_day_candle_direction_ohlc_only"] = [
@@ -229,6 +253,16 @@ def validate_daily_bias_review(record: Mapping[str, Any]) -> dict[str, Any]:
         return {
             "status": "needs_manual_evidence",
             "blockers": missing,
+            "warnings": [],
+            "eligible_for_candidate_review": False,
+            "eligible_for_trade_signal": False,
+            "backtest_eligible": False,
+        }
+
+    if record.get("prewindow_context_status") != "complete":
+        return {
+            "status": "blocked_prewindow_context_incomplete_or_unverified",
+            "blockers": ["prewindow_context_status"],
             "warnings": [],
             "eligible_for_candidate_review": False,
             "eligible_for_trade_signal": False,

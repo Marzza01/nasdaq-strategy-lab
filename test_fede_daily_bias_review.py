@@ -55,6 +55,7 @@ def sample_inputs():
 
 def valid_review(**overrides):
     record = {
+        "prewindow_context_status": "complete",
         "weekly_context_annotation": "bearish",
         "daily_structure_annotation": "bullish",
         "h4_structure_annotation": "bullish",
@@ -95,6 +96,26 @@ class DailyBiasManifestTests(unittest.TestCase):
         row = manifest.loc[manifest["window"] == "asia_0800_0930"].iloc[0]
         self.assertEqual(row["prewindow_context_status"], "incomplete")
         self.assertIn("prev_week_complete", row["prewindow_context_missing_fields"])
+
+    def test_false_text_does_not_certify_context(self):
+        daily, snapshots = sample_inputs()
+        snapshots["prev_week_complete"] = snapshots["prev_week_complete"].astype(object)
+        snapshots.loc[0,"prev_week_complete"] = "False"
+        result = build_daily_bias_review_manifest(daily,snapshots).iloc[0]
+        self.assertEqual(result["prewindow_context_status"],"incomplete")
+
+    def test_missing_htf_price_is_incomplete(self):
+        daily,snapshots=sample_inputs()
+        snapshots.loc[0,"last_60m_high"]=float("nan")
+        result=build_daily_bias_review_manifest(daily,snapshots).iloc[0]
+        self.assertEqual(result["prewindow_context_status"],"incomplete")
+        self.assertIn("last_60m_context",result["prewindow_context_missing_fields"])
+
+    def test_inconsistent_prior_range_is_incomplete(self):
+        daily,snapshots=sample_inputs()
+        snapshots.loc[0,"prev_day_high"]=99
+        result=build_daily_bias_review_manifest(daily,snapshots).iloc[0]
+        self.assertEqual(result["prewindow_context_status"],"incomplete")
 
     def test_rejects_duplicate_date_window(self):
         daily, snapshots = sample_inputs()
@@ -150,6 +171,12 @@ class DailyBiasAdjudicationTests(unittest.TestCase):
         self.assertTrue(result["eligible_for_candidate_review"])
         self.assertFalse(result["eligible_for_trade_signal"])
         self.assertFalse(result["backtest_eligible"])
+
+    def test_complete_annotations_cannot_bypass_missing_context(self):
+        for status in ("incomplete","",None,"unknown"):
+            result=validate_daily_bias_review(valid_review(prewindow_context_status=status))
+            self.assertFalse(result["eligible_for_candidate_review"])
+            self.assertEqual(result["status"],"blocked_prewindow_context_incomplete_or_unverified")
 
     def test_weekly_conflict_is_warning_not_automatic_veto(self):
         result = validate_daily_bias_review(valid_review(weekly_context_annotation="bearish"))
