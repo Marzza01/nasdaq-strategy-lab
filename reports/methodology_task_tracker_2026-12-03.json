@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "policy": "Lista literal numeral 5; orden conservado por grupo; estudio de dependencias permitido sin cerrar tareas fuera de orden; ninguna tarea completa sin evidencia y criterio de aceptacion; no P&L ni live hasta validacion",
+  "tasks": [
+    {
+      "id": "F01",
+      "group": "Fede",
+      "order": 1,
+      "task": "Completar Daily Bias",
+      "matrix_ids": [
+        "F01",
+        "F15"
+      ],
+      "status": "in_progress",
+      "evidence": [
+        "FEDE_PRIMARY_RULEBOOK_2026-11-28.md",
+        "fede_daily_bias_review.py",
+        "reports/fede_daily_bias_review_264.csv",
+        "fede_daily_bias_priority_review.py",
+        "reports/fede_daily_bias_priority_review_2026-12-03.json"
+      ],
+      "blockers": [
+        "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente"
+      ]
+    },
+    {
+      "id": "F02",
+      "group": "Fede",
+      "order": 2,
+      "task": "Dominar estructura interna y externa",
+      "matrix_ids": [
+        "F02",
+        "F03"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "F03",
+      "group": "Fede",
+      "order": 3,
+      "task": "Validar swings protegidos",
+      "matrix_ids": [
+        "F02",
+        "F06"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "F04",
+      "group": "Fede",
+      "order": 4,
+      "task": "Completar Order Blocks",
+      "matrix_ids": [
+        "F05"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "F05",
+      "group": "Fede",
+      "order": 5,
+      "task": "Completar Breakers",
+      "matrix_ids": [
+        "F05"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "F06",
+      "group": "Fede",
+      "order": 6,
+      "task": "Validar SMT",
+      "matrix_ids": [
+        "F06"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "F07",
+      "group": "Fede",
+      "order": 7,
+      "task": "Resolver anclas CISD",
+      "matrix_ids": [
+        "F07"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "F08",
+      "group": "Fede",
+      "order": 8,
+      "task": "Validar IFVG contextual",
+      "matrix_ids": [
+        "F04",
+        "F08",
+        "F09"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "F09",
+      "group": "Fede",
+      "order": 9,
+      "task": "Integrar los tres modelos",
+      "matrix_ids": [
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "F10",
+      "group": "Fede",
+      "order": 10,
+      "task": "Completar gestión estructural",
+      "matrix_ids": [
+        "F13",
+        "F14"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "A01",
+      "group": "Fabio",
+      "order": 1,
+      "task": "Completar Auction Market Theory",
+      "matrix_ids": [
+        "A01",
+        "A06"
+      ],
+      "status": "in_progress",
+      "evidence": [
+        "FABIO_SOURCE_RULEBOOK_2026-12-01.md",
+        "fabio_profile_framing.py",
+        "reports/fabio_developing_profile_timeline_2026-12-03.csv",
+        "fabio_auction_acceptance_review.py",
+        "reports/fabio_auction_acceptance_review_2026-12-03.csv"
+      ],
+      "blockers": [
+        "Criterios de aceptacion y balance no adjudicados; una sola sesion de ticks"
+      ]
+    },
+    {
+      "id": "A02",
+      "group": "Fabio",
+      "order": 2,
+      "task": "Completar Profile Framing",
+      "matrix_ids": [
+        "A02"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "A03",
+      "group": "Fabio",
+      "order": 3,
+      "task": "Estudiar ORB",
+      "matrix_ids": [
+        "A04"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "A04",
+      "group": "Fabio",
+      "order": 4,
+      "task": "Completar IVB",
+      "matrix_ids": [
+        "A03"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "A05",
+      "group": "Fabio",
+      "order": 5,
+      "task": "Validar Big Trades",
+      "matrix_ids": [
+        "A11"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "A06",
+      "group": "Fabio",
+      "order": 6,
+      "task": "Resolver NASDAQ Effort",
+      "matrix_ids": [
+        "A12"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "A07",
+      "group": "Fabio",
+      "order": 7,
+      "task": "Validar absorción y agotamiento",
+      "matrix_ids": [
+        "A13"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "A08",
+      "group": "Fabio",
+      "order": 8,
+      "task": "Completar Candle Profile",
+      "matrix_ids": [
+        "A09"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "A09",
+      "group": "Fabio",
+      "order": 9,
+      "task": "Ampliar histórico real de ticks",
+      "matrix_ids": [
+        "A05",
+        "A08",
+        "A10"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "A10",
+      "group": "Fabio",
+      "order": 10,
+      "task": "Completar gestión de posiciones",
+      "matrix_ids": [
+        "A14",
+        "A15",
+        "A16",
+        "A17"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "V01",
+      "group": "Validación final",
+      "order": 1,
+      "task": "Validar ejemplos originales de Fede",
+      "matrix_ids": [],
+      "status": "blocked",
+      "evidence": [],
+      "blockers": [
+        "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
+      ]
+    },
+    {
+      "id": "V02",
+      "group": "Validación final",
+      "order": 2,
+      "task": "Validar ejemplos originales de Fabio",
+      "matrix_ids": [],
+      "status": "blocked",
+      "evidence": [],
+      "blockers": [
+        "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
+      ]
+    },
+    {
+      "id": "V03",
+      "group": "Validación final",
+      "order": 3,
+      "task": "Congelar reglas completas",
+      "matrix_ids": [],
+      "status": "blocked",
+      "evidence": [],
+      "blockers": [
+        "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
+      ]
+    },
+    {
+      "id": "V04",
+      "group": "Validación final",
+      "order": 4,
+      "task": "Backtesting independiente de Fede",
+      "matrix_ids": [],
+      "status": "blocked",
+      "evidence": [],
+      "blockers": [
+        "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
+      ]
+    },
+    {
+      "id": "V05",
+      "group": "Validación final",
+      "order": 5,
+      "task": "Backtesting independiente de Fabio",
+      "matrix_ids": [],
+      "status": "blocked",
+      "evidence": [],
+      "blockers": [
+        "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
+      ]
+    },
+    {
+      "id": "V06",
+      "group": "Validación final",
+      "order": 6,
+      "task": "Validar fuera de muestra",
+      "matrix_ids": [],
+      "status": "blocked",
+      "evidence": [],
+      "blockers": [
+        "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
+      ]
+    },
+    {
+      "id": "V07",
+      "group": "Validación final",
+      "order": 7,
+      "task": "Investigar estrategia Mixta",
+      "matrix_ids": [],
+      "status": "blocked",
+      "evidence": [],
+      "blockers": [
+        "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
+      ]
+    },
+    {
+      "id": "V08",
+      "group": "Validación final",
+      "order": 8,
+      "task": "Forward testing",
+      "matrix_ids": [],
+      "status": "blocked",
+      "evidence": [],
+      "blockers": [
+        "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
+      ]
+    }
+  ]
+}

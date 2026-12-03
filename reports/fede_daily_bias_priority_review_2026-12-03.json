@@ -1,0 +1,716 @@
+[
+  {
+    "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+    "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00",
+    "prewindow_at": "2026-06-03T09:30:00-04:00",
+    "decision_at": "2026-06-03T09:55:00-04:00",
+    "prewindow_context_status": "complete",
+    "prior_day": [
+      30542.75,
+      30763.5,
+      30317.75,
+      30743.0
+    ],
+    "prior_week": [
+      29961.75,
+      30535.75,
+      29743.0,
+      30386.75
+    ],
+    "pdcc_position": 0.9540100953449243,
+    "timeframes": {
+      "15": {
+        "prewindow_end": "2026-06-03T09:30:00-04:00",
+        "decision_end": "2026-06-03T09:45:00-04:00",
+        "prewindow_ohlc": [
+          30730.25,
+          30769.0,
+          30728.5,
+          30754.25
+        ],
+        "decision_ohlc": [
+          30754.75,
+          30807.75,
+          30622.75,
+          30625.5
+        ],
+        "new_completed_bar": true
+      },
+      "60": {
+        "prewindow_end": "2026-06-03T09:00:00-04:00",
+        "decision_end": "2026-06-03T09:00:00-04:00",
+        "prewindow_ohlc": [
+          30780.25,
+          30797.5,
+          30699.25,
+          30717.5
+        ],
+        "decision_ohlc": [
+          30780.25,
+          30797.5,
+          30699.25,
+          30717.5
+        ],
+        "new_completed_bar": false
+      },
+      "240": {
+        "prewindow_end": "2026-06-03T06:00:00-04:00",
+        "decision_end": "2026-06-03T06:00:00-04:00",
+        "prewindow_ohlc": [
+          30689.5,
+          30772.25,
+          30672.5,
+          30734.0
+        ],
+        "decision_ohlc": [
+          30689.5,
+          30772.25,
+          30672.5,
+          30734.0
+        ],
+        "new_completed_bar": false
+      }
+    },
+    "manual_annotations": {
+      "weekly_context_annotation": "",
+      "daily_structure_annotation": "",
+      "h4_structure_annotation": "",
+      "h1_structure_annotation": "",
+      "htf_clarity_annotation": "",
+      "liquidity_side_annotation": "",
+      "liquidity_level_annotation": "",
+      "poi_type_annotation": "",
+      "poi_reaction_annotation": "",
+      "order_flow_annotation": "",
+      "daily_bias_annotation": "",
+      "bias_rationale": "",
+      "source_timestamp": "",
+      "reviewer_confidence": "",
+      "review_status": ""
+    },
+    "gate": {
+      "status": "needs_manual_evidence",
+      "blockers": [
+        "weekly_context_annotation",
+        "daily_structure_annotation",
+        "h4_structure_annotation",
+        "h1_structure_annotation",
+        "htf_clarity_annotation",
+        "liquidity_side_annotation",
+        "liquidity_level_annotation",
+        "poi_type_annotation",
+        "poi_reaction_annotation",
+        "order_flow_annotation",
+        "daily_bias_annotation",
+        "bias_rationale",
+        "source_timestamp",
+        "reviewer_confidence"
+      ],
+      "warnings": [],
+      "eligible_for_candidate_review": false,
+      "eligible_for_trade_signal": false,
+      "backtest_eligible": false
+    },
+    "source_review": [
+      "Day 22 01:00-16:00, 19:00-25:00, 28:00-32:00",
+      "Day 37 04:00-16:00",
+      "Day 47 00:00-14:00",
+      "2026 strategy: HTF context; source visual review pending"
+    ]
+  },
+  {
+    "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+    "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00",
+    "prewindow_at": "2026-07-31T09:30:00-04:00",
+    "decision_at": "2026-07-31T10:30:00-04:00",
+    "prewindow_context_status": "complete",
+    "prior_day": [
+      27208.0,
+      28410.0,
+      27204.75,
+      28333.5
+    ],
+    "prior_week": [
+      28747.5,
+      29363.5,
+      28212.5,
+      28306.75
+    ],
+    "pdcc_position": 0.9365276913503423,
+    "timeframes": {
+      "15": {
+        "prewindow_end": "2026-07-31T09:30:00-04:00",
+        "decision_end": "2026-07-31T10:30:00-04:00",
+        "prewindow_ohlc": [
+          28529.75,
+          28584.25,
+          28528.25,
+          28576.75
+        ],
+        "decision_ohlc": [
+          28136.75,
+          28258.5,
+          28079.75,
+          28250.75
+        ],
+        "new_completed_bar": true
+      },
+      "60": {
+        "prewindow_end": "2026-07-31T09:00:00-04:00",
+        "decision_end": "2026-07-31T10:00:00-04:00",
+        "prewindow_ohlc": [
+          28554.75,
+          28555.75,
+          28432.0,
+          28468.0
+        ],
+        "decision_ohlc": [
+          28467.75,
+          28725.75,
+          28294.75,
+          28359.5
+        ],
+        "new_completed_bar": true
+      },
+      "240": {
+        "prewindow_end": "2026-07-31T06:00:00-04:00",
+        "decision_end": "2026-07-31T10:00:00-04:00",
+        "prewindow_ohlc": [
+          28585.75,
+          28642.0,
+          28450.25,
+          28532.25
+        ],
+        "decision_ohlc": [
+          28531.5,
+          28725.75,
+          28294.75,
+          28359.5
+        ],
+        "new_completed_bar": true
+      }
+    },
+    "manual_annotations": {
+      "weekly_context_annotation": "",
+      "daily_structure_annotation": "",
+      "h4_structure_annotation": "",
+      "h1_structure_annotation": "",
+      "htf_clarity_annotation": "",
+      "liquidity_side_annotation": "",
+      "liquidity_level_annotation": "",
+      "poi_type_annotation": "",
+      "poi_reaction_annotation": "",
+      "order_flow_annotation": "",
+      "daily_bias_annotation": "",
+      "bias_rationale": "",
+      "source_timestamp": "",
+      "reviewer_confidence": "",
+      "review_status": ""
+    },
+    "gate": {
+      "status": "needs_manual_evidence",
+      "blockers": [
+        "weekly_context_annotation",
+        "daily_structure_annotation",
+        "h4_structure_annotation",
+        "h1_structure_annotation",
+        "htf_clarity_annotation",
+        "liquidity_side_annotation",
+        "liquidity_level_annotation",
+        "poi_type_annotation",
+        "poi_reaction_annotation",
+        "order_flow_annotation",
+        "daily_bias_annotation",
+        "bias_rationale",
+        "source_timestamp",
+        "reviewer_confidence"
+      ],
+      "warnings": [],
+      "eligible_for_candidate_review": false,
+      "eligible_for_trade_signal": false,
+      "backtest_eligible": false
+    },
+    "source_review": [
+      "Day 22 01:00-16:00, 19:00-25:00, 28:00-32:00",
+      "Day 37 04:00-16:00",
+      "Day 47 00:00-14:00",
+      "2026 strategy: HTF context; source visual review pending"
+    ]
+  },
+  {
+    "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+    "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00",
+    "prewindow_at": "2026-08-07T09:30:00-04:00",
+    "decision_at": "2026-08-07T10:00:00-04:00",
+    "prewindow_context_status": "complete",
+    "prior_day": [
+      29576.0,
+      29686.25,
+      29241.0,
+      29504.5
+    ],
+    "prior_week": [
+      28501.5,
+      28763.75,
+      27200.0,
+      28284.0
+    ],
+    "pdcc_position": 0.5918023582257159,
+    "timeframes": {
+      "15": {
+        "prewindow_end": "2026-08-07T09:30:00-04:00",
+        "decision_end": "2026-08-07T10:00:00-04:00",
+        "prewindow_ohlc": [
+          29742.0,
+          29745.5,
+          29686.0,
+          29714.5
+        ],
+        "decision_ohlc": [
+          29787.5,
+          29821.75,
+          29644.25,
+          29678.75
+        ],
+        "new_completed_bar": true
+      },
+      "60": {
+        "prewindow_end": "2026-08-07T09:00:00-04:00",
+        "decision_end": "2026-08-07T10:00:00-04:00",
+        "prewindow_ohlc": [
+          29614.0,
+          29867.25,
+          29596.0,
+          29843.5
+        ],
+        "decision_ohlc": [
+          29843.75,
+          29851.25,
+          29644.25,
+          29678.75
+        ],
+        "new_completed_bar": true
+      },
+      "240": {
+        "prewindow_end": "2026-08-07T06:00:00-04:00",
+        "decision_end": "2026-08-07T10:00:00-04:00",
+        "prewindow_ohlc": [
+          29523.25,
+          29650.5,
+          29520.5,
+          29617.25
+        ],
+        "decision_ohlc": [
+          29618.25,
+          29867.25,
+          29592.25,
+          29678.75
+        ],
+        "new_completed_bar": true
+      }
+    },
+    "manual_annotations": {
+      "weekly_context_annotation": "",
+      "daily_structure_annotation": "",
+      "h4_structure_annotation": "",
+      "h1_structure_annotation": "",
+      "htf_clarity_annotation": "",
+      "liquidity_side_annotation": "",
+      "liquidity_level_annotation": "",
+      "poi_type_annotation": "",
+      "poi_reaction_annotation": "",
+      "order_flow_annotation": "",
+      "daily_bias_annotation": "",
+      "bias_rationale": "",
+      "source_timestamp": "",
+      "reviewer_confidence": "",
+      "review_status": ""
+    },
+    "gate": {
+      "status": "needs_manual_evidence",
+      "blockers": [
+        "weekly_context_annotation",
+        "daily_structure_annotation",
+        "h4_structure_annotation",
+        "h1_structure_annotation",
+        "htf_clarity_annotation",
+        "liquidity_side_annotation",
+        "liquidity_level_annotation",
+        "poi_type_annotation",
+        "poi_reaction_annotation",
+        "order_flow_annotation",
+        "daily_bias_annotation",
+        "bias_rationale",
+        "source_timestamp",
+        "reviewer_confidence"
+      ],
+      "warnings": [],
+      "eligible_for_candidate_review": false,
+      "eligible_for_trade_signal": false,
+      "backtest_eligible": false
+    },
+    "source_review": [
+      "Day 22 01:00-16:00, 19:00-25:00, 28:00-32:00",
+      "Day 37 04:00-16:00",
+      "Day 47 00:00-14:00",
+      "2026 strategy: HTF context; source visual review pending"
+    ]
+  },
+  {
+    "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+    "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00",
+    "prewindow_at": "2026-09-25T09:30:00-04:00",
+    "decision_at": "2026-09-25T10:05:00-04:00",
+    "prewindow_context_status": "complete",
+    "prior_day": [
+      30780.0,
+      30827.5,
+      30370.75,
+      30735.5
+    ],
+    "prior_week": [
+      29489.5,
+      29993.5,
+      29052.75,
+      29960.25
+    ],
+    "pdcc_position": 0.7985769020251778,
+    "timeframes": {
+      "15": {
+        "prewindow_end": "2026-09-25T09:30:00-04:00",
+        "decision_end": "2026-09-25T10:00:00-04:00",
+        "prewindow_ohlc": [
+          30898.75,
+          30900.0,
+          30819.25,
+          30819.5
+        ],
+        "decision_ohlc": [
+          30876.75,
+          30926.25,
+          30847.75,
+          30900.0
+        ],
+        "new_completed_bar": true
+      },
+      "60": {
+        "prewindow_end": "2026-09-25T09:00:00-04:00",
+        "decision_end": "2026-09-25T10:00:00-04:00",
+        "prewindow_ohlc": [
+          30960.75,
+          30978.5,
+          30871.0,
+          30877.75
+        ],
+        "decision_ohlc": [
+          30877.75,
+          30926.25,
+          30767.25,
+          30900.0
+        ],
+        "new_completed_bar": true
+      },
+      "240": {
+        "prewindow_end": "2026-09-25T06:00:00-04:00",
+        "decision_end": "2026-09-25T10:00:00-04:00",
+        "prewindow_ohlc": [
+          30850.25,
+          30963.0,
+          30837.5,
+          30916.25
+        ],
+        "decision_ohlc": [
+          30916.5,
+          30998.5,
+          30767.25,
+          30900.0
+        ],
+        "new_completed_bar": true
+      }
+    },
+    "manual_annotations": {
+      "weekly_context_annotation": "",
+      "daily_structure_annotation": "",
+      "h4_structure_annotation": "",
+      "h1_structure_annotation": "",
+      "htf_clarity_annotation": "",
+      "liquidity_side_annotation": "",
+      "liquidity_level_annotation": "",
+      "poi_type_annotation": "",
+      "poi_reaction_annotation": "",
+      "order_flow_annotation": "",
+      "daily_bias_annotation": "",
+      "bias_rationale": "",
+      "source_timestamp": "",
+      "reviewer_confidence": "",
+      "review_status": ""
+    },
+    "gate": {
+      "status": "needs_manual_evidence",
+      "blockers": [
+        "weekly_context_annotation",
+        "daily_structure_annotation",
+        "h4_structure_annotation",
+        "h1_structure_annotation",
+        "htf_clarity_annotation",
+        "liquidity_side_annotation",
+        "liquidity_level_annotation",
+        "poi_type_annotation",
+        "poi_reaction_annotation",
+        "order_flow_annotation",
+        "daily_bias_annotation",
+        "bias_rationale",
+        "source_timestamp",
+        "reviewer_confidence"
+      ],
+      "warnings": [],
+      "eligible_for_candidate_review": false,
+      "eligible_for_trade_signal": false,
+      "backtest_eligible": false
+    },
+    "source_review": [
+      "Day 22 01:00-16:00, 19:00-25:00, 28:00-32:00",
+      "Day 37 04:00-16:00",
+      "Day 47 00:00-14:00",
+      "2026 strategy: HTF context; source visual review pending"
+    ]
+  },
+  {
+    "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+    "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00",
+    "prewindow_at": "2026-10-07T09:30:00-04:00",
+    "decision_at": "2026-10-07T10:28:00-04:00",
+    "prewindow_context_status": "complete",
+    "prior_day": [
+      31344.0,
+      31616.5,
+      31308.75,
+      31501.5
+    ],
+    "prior_week": [
+      30871.5,
+      31282.75,
+      30356.5,
+      31049.0
+    ],
+    "pdcc_position": 0.6263200649878148,
+    "timeframes": {
+      "15": {
+        "prewindow_end": "2026-10-07T09:30:00-04:00",
+        "decision_end": "2026-10-07T10:15:00-04:00",
+        "prewindow_ohlc": [
+          31254.75,
+          31260.75,
+          31227.25,
+          31234.0
+        ],
+        "decision_ohlc": [
+          31238.5,
+          31243.5,
+          31191.25,
+          31219.0
+        ],
+        "new_completed_bar": true
+      },
+      "60": {
+        "prewindow_end": "2026-10-07T09:00:00-04:00",
+        "decision_end": "2026-10-07T10:00:00-04:00",
+        "prewindow_ohlc": [
+          31267.0,
+          31281.5,
+          31206.75,
+          31259.0
+        ],
+        "decision_ohlc": [
+          31258.75,
+          31276.0,
+          31144.25,
+          31237.75
+        ],
+        "new_completed_bar": true
+      },
+      "240": {
+        "prewindow_end": "2026-10-07T06:00:00-04:00",
+        "decision_end": "2026-10-07T10:00:00-04:00",
+        "prewindow_ohlc": [
+          31476.25,
+          31482.0,
+          31325.25,
+          31358.75
+        ],
+        "decision_ohlc": [
+          31359.25,
+          31368.5,
+          31144.25,
+          31237.75
+        ],
+        "new_completed_bar": true
+      }
+    },
+    "manual_annotations": {
+      "weekly_context_annotation": "",
+      "daily_structure_annotation": "",
+      "h4_structure_annotation": "",
+      "h1_structure_annotation": "",
+      "htf_clarity_annotation": "",
+      "liquidity_side_annotation": "",
+      "liquidity_level_annotation": "",
+      "poi_type_annotation": "",
+      "poi_reaction_annotation": "",
+      "order_flow_annotation": "",
+      "daily_bias_annotation": "",
+      "bias_rationale": "",
+      "source_timestamp": "",
+      "reviewer_confidence": "",
+      "review_status": ""
+    },
+    "gate": {
+      "status": "needs_manual_evidence",
+      "blockers": [
+        "weekly_context_annotation",
+        "daily_structure_annotation",
+        "h4_structure_annotation",
+        "h1_structure_annotation",
+        "htf_clarity_annotation",
+        "liquidity_side_annotation",
+        "liquidity_level_annotation",
+        "poi_type_annotation",
+        "poi_reaction_annotation",
+        "order_flow_annotation",
+        "daily_bias_annotation",
+        "bias_rationale",
+        "source_timestamp",
+        "reviewer_confidence"
+      ],
+      "warnings": [],
+      "eligible_for_candidate_review": false,
+      "eligible_for_trade_signal": false,
+      "backtest_eligible": false
+    },
+    "source_review": [
+      "Day 22 01:00-16:00, 19:00-25:00, 28:00-32:00",
+      "Day 37 04:00-16:00",
+      "Day 47 00:00-14:00",
+      "2026 strategy: HTF context; source visual review pending"
+    ]
+  },
+  {
+    "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+    "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00",
+    "prewindow_at": "2026-10-14T08:00:00-04:00",
+    "decision_at": "2026-10-14T08:47:00-04:00",
+    "prewindow_context_status": "complete",
+    "prior_day": [
+      30877.5,
+      30905.5,
+      30591.25,
+      30781.25
+    ],
+    "prior_week": [
+      31060.75,
+      31616.5,
+      30792.0,
+      31123.25
+    ],
+    "pdcc_position": 0.6046141607000796,
+    "timeframes": {
+      "15": {
+        "prewindow_end": "2026-10-14T08:00:00-04:00",
+        "decision_end": "2026-10-14T08:45:00-04:00",
+        "prewindow_ohlc": [
+          30744.5,
+          30769.0,
+          30736.5,
+          30762.5
+        ],
+        "decision_ohlc": [
+          30842.25,
+          30851.75,
+          30556.0,
+          30581.5
+        ],
+        "new_completed_bar": true
+      },
+      "60": {
+        "prewindow_end": "2026-10-14T08:00:00-04:00",
+        "decision_end": "2026-10-14T08:00:00-04:00",
+        "prewindow_ohlc": [
+          30756.75,
+          30769.0,
+          30716.0,
+          30762.5
+        ],
+        "decision_ohlc": [
+          30756.75,
+          30769.0,
+          30716.0,
+          30762.5
+        ],
+        "new_completed_bar": false
+      },
+      "240": {
+        "prewindow_end": "2026-10-14T06:00:00-04:00",
+        "decision_end": "2026-10-14T06:00:00-04:00",
+        "prewindow_ohlc": [
+          30752.75,
+          30862.0,
+          30705.75,
+          30794.0
+        ],
+        "decision_ohlc": [
+          30752.75,
+          30862.0,
+          30705.75,
+          30794.0
+        ],
+        "new_completed_bar": false
+      }
+    },
+    "manual_annotations": {
+      "weekly_context_annotation": "",
+      "daily_structure_annotation": "",
+      "h4_structure_annotation": "",
+      "h1_structure_annotation": "",
+      "htf_clarity_annotation": "",
+      "liquidity_side_annotation": "",
+      "liquidity_level_annotation": "",
+      "poi_type_annotation": "",
+      "poi_reaction_annotation": "",
+      "order_flow_annotation": "",
+      "daily_bias_annotation": "",
+      "bias_rationale": "",
+      "source_timestamp": "",
+      "reviewer_confidence": "",
+      "review_status": ""
+    },
+    "gate": {
+      "status": "needs_manual_evidence",
+      "blockers": [
+        "weekly_context_annotation",
+        "daily_structure_annotation",
+        "h4_structure_annotation",
+        "h1_structure_annotation",
+        "htf_clarity_annotation",
+        "liquidity_side_annotation",
+        "liquidity_level_annotation",
+        "poi_type_annotation",
+        "poi_reaction_annotation",
+        "order_flow_annotation",
+        "daily_bias_annotation",
+        "bias_rationale",
+        "source_timestamp",
+        "reviewer_confidence"
+      ],
+      "warnings": [],
+      "eligible_for_candidate_review": false,
+      "eligible_for_trade_signal": false,
+      "backtest_eligible": false
+    },
+    "source_review": [
+      "Day 22 01:00-16:00, 19:00-25:00, 28:00-32:00",
+      "Day 37 04:00-16:00",
+      "Day 47 00:00-14:00",
+      "2026 strategy: HTF context; source visual review pending"
+    ]
+  }
+]
