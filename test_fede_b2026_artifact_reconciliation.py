@@ -84,6 +84,29 @@ class ArtifactReconciliationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "daily_bias_unadjudicated"):
             build_report(self._mutated_inputs(mutate))
 
+    def test_future_close_rejected_even_if_causality_flag_is_true(self):
+        def mutate(paths):
+            frame = pd.read_csv(paths["context"])
+            frame.loc[0, "tf_15m_entry_bucket_end"] = "2099-01-01T00:00:00Z"
+            frame.to_csv(paths["context"], index=False)
+        with self.assertRaisesRegex(ValueError, "entry_htf_snapshots_causal"):
+            build_report(self._mutated_inputs(mutate))
+
+    def test_dropped_alternative_is_not_a_complete_reconciliation(self):
+        def mutate(paths):
+            frame = pd.read_csv(paths["path"])
+            frame.loc[frame.is_primary_review_variant].to_csv(paths["path"], index=False)
+        with self.assertRaisesRegex(ValueError, "variant coverage"):
+            build_report(self._mutated_inputs(mutate))
+
+    def test_alternative_reclaim_must_match_chronology(self):
+        def mutate(paths):
+            frame = pd.read_csv(paths["path"])
+            frame.loc[~frame.is_primary_review_variant, "reclaim_available_at_et"] = "2099-01-01T00:00:00Z"
+            frame.to_csv(paths["path"], index=False)
+        with self.assertRaisesRegex(ValueError, "reclaim_timestamp_matches"):
+            build_report(self._mutated_inputs(mutate))
+
 
 if __name__ == "__main__":
     unittest.main()

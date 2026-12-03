@@ -9,11 +9,14 @@ import json
 from pathlib import Path
 
 import pandas as pd
+from fede_b2026_manual_adjudication_packet import MANUAL_DECISION_FIELDS, OUT_CSV as PACKET
+from fede_b2026_priority_chronology_audit import parse_ts, window_for
 
 ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "reports"
 DATE = "2026-12-01"
 FILES = {
+    "packet": PACKET,
     "context": REPORTS / "fede_b2026_priority_event_time_context_2026-11-30.csv",
     "path": REPORTS / "fede_b2026_priority_execution_path_audit_2026-11-30.csv",
     "chronology": REPORTS / "fede_b2026_priority_chronology_audit_2026-11-30.csv",
@@ -35,6 +38,40 @@ def build_report(files=None):
     path = pd.read_csv(files["path"])
     chronology = pd.read_csv(files["chronology"])
     bias = pd.read_csv(files["bias"])
+    packet = pd.read_csv(files["packet"], dtype=str, keep_default_na=False)
+    if packet[MANUAL_DECISION_FIELDS].apply(lambda col: col.str.strip().ne("")).any().any():
+        raise ValueError("manual decision fields populated in the blank review packet")
+    if len(packet) != 6 or packet.event_id.duplicated().any() or set(packet.event_id) != set(context.event_id):
+        raise ValueError("packet and context primary events differ")
+    owners = {}
+    for event in packet.itertuples():
+        variants = event.source_event_ids.split(";")
+        if event.event_id not in variants:
+            raise ValueError(f"{event.event_id}: primary missing from packet variants")
+        for variant in variants:
+            if not variant or variant in owners:
+                raise ValueError(f"invalid or duplicate packet variant: {variant}")
+            owners[variant] = event.event_id
+    for frame in (chronology, path):
+        if len(owners) != 7 or frame.event_id.duplicated().any() or set(frame.event_id) != set(owners):
+            raise ValueError("variant coverage differs from the seven packet references")
+    chron_by_id = chronology.set_index("event_id")
+    for variant in path.itertuples():
+        source = chron_by_id.loc[variant.event_id]
+        if variant.primary_review_event_id != owners[variant.event_id]:
+            raise ValueError(f"{variant.event_id}: variant owner differs from packet")
+        for clock in ("penetration", "reclaim", "ifvg"):
+            column = f"{clock}_available_at_et"
+            if getattr(variant, column) != source[column]:
+                raise ValueError(f"{variant.event_id}: {clock}_timestamp_matches failed")
+        times = [parse_ts(source[f"{clock}_available_at_et"]) for clock in ("penetration", "reclaim", "ifvg")]
+        if not times[0] <= times[1] <= times[2]:
+            raise ValueError(f"{variant.event_id}: invalid penetration/reclaim/IFVG chronology")
+        if (str(variant.manual_adjudication_required).lower() != "true"
+                or any(str(flag).lower() != "false" for flag in
+                       (variant.trade_signal_created, variant.backtest_trade_created, variant.live_trading_authorized,
+                        source.eligible_for_trade_signal, source.eligible_for_backtest))):
+            raise ValueError(f"{variant.event_id}: inconsistent review-only state")
 
     primary = path[path["is_primary_review_variant"].astype(str).str.lower() == "true"].copy()
     if len(context) != 6 or len(primary) != 6:
@@ -57,14 +94,25 @@ def build_report(files=None):
         if len(b) != 1:
             raise ValueError(f"{event_id}: expected one Daily Bias row for date/window")
         b = b.iloc[0].to_dict()
+        cutoff = parse_ts(c["ifvg_available_at_et"])
+        snapshots_causal = all(
+            str(c[f"tf_{tf}m_entry_complete"]).lower() == "true"
+            and parse_ts(c[f"tf_{tf}m_entry_timestamp"]) <= parse_ts(c[f"tf_{tf}m_entry_actual_last_timestamp"])
+            < parse_ts(c[f"tf_{tf}m_entry_bucket_end"]) <= cutoff
+            for tf in (15, 60, 240)
+        )
+        penetration_window = window_for(c["penetration_available_at_et"])
+        same_window = penetration_window == c["candidate_window"] == window_for(cutoff)
 
         checks = {
             "penetration_timestamp_matches": c["penetration_available_at_et"] == p["penetration_available_at_et"] == ch["penetration_available_at_et"],
             "ifvg_timestamp_matches": c["ifvg_available_at_et"] == p["ifvg_available_at_et"] == ch["ifvg_available_at_et"],
-            "candidate_window_matches": c["candidate_window"] == ch["candidate_window"],
+            "candidate_window_matches": (c["candidate_window"] == ch["candidate_window"]
+                                         and penetration_window == c["penetration_window"] == ch["penetration_window"] == p["penetration_window"]
+                                         and str(p["sweep_and_ifvg_same_window"]).lower() == str(same_window).lower()),
             "daily_context_complete": str(c["prev_day_complete"]).lower() == "true" and str(c["prev_week_complete"]).lower() == "true" and str(b["prewindow_context_status"]) == "complete",
-            "entry_htf_snapshots_causal": str(c["all_entry_time_bars_precede_ifvg"]).lower() == "true" and all(str(c[f"tf_{tf}m_entry_complete"]).lower() == "true" for tf in (15, 60, 240)),
-            "daily_bias_unadjudicated": not present(b.get("daily_bias_annotation")) and str(b.get("bias_label_status")) == "not_classified",
+            "entry_htf_snapshots_causal": str(c["all_entry_time_bars_precede_ifvg"]).lower() == "true" and snapshots_causal,
+            "daily_bias_unadjudicated": not present(b["daily_bias_annotation"]) and str(b["bias_label_status"]) == "not_classified",
             "manual_review_still_required": str(p["manual_adjudication_required"]).lower() == "true" and str(c["manual_review_required"]).lower() == "true",
             "no_trade_or_backtest_created": str(p["trade_signal_created"]).lower() == "false" and str(p["backtest_trade_created"]).lower() == "false" and str(c["eligible_for_trade_signal"]).lower() == "false" and str(c["eligible_for_backtest"]).lower() == "false",
         }
@@ -72,7 +120,6 @@ def build_report(files=None):
             failed = [k for k, v in checks.items() if not v]
             raise ValueError(f"{event_id}: reconciliation check failed: {failed}")
 
-        same_window = str(p["sweep_and_ifvg_same_window"]).lower() == "true"
         rows.append({
             "event_id": event_id,
             "trading_date": c["trading_date"],

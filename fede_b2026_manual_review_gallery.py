@@ -37,7 +37,8 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         "candidate_target_price_proxy", "alternative_ifvg_timeframes_minutes",
         "event_time_context_status", *MANUAL_DECISION_FIELDS,
     }
-    required_charts = {"event_id", "status", "chart_path", "bar_count", "manual_review_required"}
+    required_charts = {"event_id", "status", "chart_path", "decision_chart_path",
+                       "decision_bar_count", "ifvg_timeframe_minutes", "manual_review_required"}
     missing_packet = required_packet - set(packet.columns)
     missing_charts = required_charts - set(charts.columns)
     if missing_packet:
@@ -82,6 +83,9 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         chart_path = (root / str(chart["chart_path"])).resolve()
         if not chart_path.is_file():
             raise FileNotFoundError(f"chart missing for {chart['event_id']}: {chart_path}")
+        decision_path = (root / chart["decision_chart_path"]).resolve()
+        if decision_path == chart_path or not decision_path.is_file():
+            raise ValueError(f"missing separate decision chart for {chart['event_id']}")
         owner = next(
             (primary for primary, row in event_to_primary.items()
              if str(chart["event_id"]) in [x for x in _text(row["source_event_ids"]).split(";") if x]),
@@ -93,21 +97,23 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
             **chart,
             "absolute_path": chart_path,
             "relative_path": os.path.relpath(chart_path, output_dir.resolve()).replace("\\", "/"),
+            "decision_path": os.path.relpath(decision_path, output_dir.resolve()).replace("\\", "/"),
         })
 
     cards: list[str] = []
     for row in packet.sort_values(["review_rank", "trading_date"]).to_dict(orient="records"):
         primary = str(row["event_id"])
         chart_cards = []
-        for chart in sorted(grouped[primary], key=lambda item: str(item["event_id"])):
+        for chart in sorted(grouped[primary], key=lambda item: item["event_id"] != primary):
             chart_id = html.escape(str(chart["event_id"]))
             rel = html.escape(str(chart["relative_path"]), quote=True)
-            tf = chart_id.rsplit("|", 2)[-2] if "|" in chart_id else "n/d"
+            tf = int(chart["ifvg_timeframe_minutes"])
+            decision = html.escape(chart["decision_path"], quote=True)
+            preview = f'<img src="{decision}" alt="Velas cerradas al IFVG">' if chart["event_id"] == primary else ""
             chart_cards.append(
                 f'<section class="chart"><h4>Gráfico {tf}m · {chart_id}</h4>'
-                f'<a href="{rel}" target="_blank" rel="noopener">Abrir SVG original</a>'
-                f'<img src="{rel}" alt="Gráfico {chart_id}">'
-                f'<p>{int(chart["bar_count"])} barras; evidencia visual pendiente de revisión humana.</p></section>'
+                f'<a href="{decision}" target="_blank" rel="noopener">Ver {int(chart["decision_bar_count"])} velas cerradas hasta este IFVG</a>'
+                f'{preview}<p><a href="{rel}" target="_blank" rel="noopener">Vista retrospectiva con precios posteriores</a></p></section>'
             )
         cards.append(
             '<article class="event">'
@@ -141,8 +147,8 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         'padding:10px;border-left:4px solid #c58a16}.muted{color:#536176}'
         '@media(min-width:1000px){.charts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body><main>'
         '<h1>Fede B-2026 · revisión manual deduplicada</h1>'
-        '<p class="muted">6 eventos únicos · 7 gráficos (la doble temporalidad del 25-09-2026 permanece dentro de un solo evento). '
-        'La galería organiza evidencia; no adjudica reglas ni calcula resultados.</p>'
+        '<p class="muted">La vista inicial termina al cierre del IFVG primario. Registra su evaluación antes de abrir '
+        'una variante posterior o un gráfico retrospectivo. El 25 de septiembre reúne dos temporalidades del mismo barrido.</p>'
         + "".join(cards)
         + '<footer><p>Señales: 0 · adjudicaciones automáticas: 0 · backtest/P&amp;L generado: no · trading real: deshabilitado.</p></footer>'
         '</main></body></html>'

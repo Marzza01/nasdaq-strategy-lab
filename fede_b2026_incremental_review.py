@@ -58,6 +58,8 @@ def evaluate_incremental_review(
         errors.append("template contains duplicate event IDs")
     if len(input_ids) != len(set(input_ids)):
         errors.append("input contains duplicate event IDs")
+    if any(not event_id for event_id in input_ids):
+        errors.append("input contains an empty event ID")
 
     template_by_id = {row["event_id"]: row for row in template_rows if row.get("event_id")}
     rows_by_id = {row["event_id"]: row for row in rows if row.get("event_id")}
@@ -161,7 +163,7 @@ def evaluate_incremental_review(
     else:
         overall_status = "partial" if submitted_count or final_count else "not_started"
 
-    if full_validation and full_validation["status"] == "invalid":
+    if errors and set(template_ids).issubset(input_ids):
         full_gate = "blocked_invalid_full_review"
     elif full_validation and full_validation["status"] == "complete":
         if full_validation["backtest_gate"] == "pass":

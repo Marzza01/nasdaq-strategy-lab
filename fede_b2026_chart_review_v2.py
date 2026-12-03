@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 import json
 import pandas as pd
+from fede_b2026_visual_review import htf_context_panels, load_source_frames
 ROOT=Path(__file__).resolve().parent
 REPORTS=ROOT/'reports'
 DERIVED=ROOT/'data'/'derived'/'fede_full_session'
@@ -28,7 +29,7 @@ def validate_event_chronology(event, chronology):
     required = {
         'event_id', 'trading_date', 'candidate_window',
         'penetration_available_at_et', 'reclaim_available_at_et',
-        'ifvg_available_at_et', 'level_name', 'level_price',
+        'ifvg_available_at_et', 'fvg_created_available_at_et', 'level_name', 'level_price',
         'candidate_trade_direction', 'ifvg_timeframe_minutes',
     }
     missing = required - set(chronology)
@@ -54,11 +55,14 @@ def validate_event_chronology(event, chronology):
     chronology_ifvg = pd.Timestamp(chronology['ifvg_available_at_et'])
     event_ifvg = pd.Timestamp(event.ifvg_available_at)
     candidate_sweep = pd.Timestamp(event.sweep_available_at)
-    timestamps = [penetration, chronology_reclaim, chronology_ifvg, event_ifvg, candidate_sweep]
+    fvg_created = pd.Timestamp(chronology['fvg_created_available_at_et'])
+    timestamps = [penetration, chronology_reclaim, chronology_ifvg, event_ifvg, candidate_sweep, fvg_created]
     if any(value.tzinfo is None for value in timestamps):
         raise ValueError('all event chronology timestamps must be timezone-aware')
     if not penetration <= chronology_reclaim <= chronology_ifvg:
         raise ValueError('chronology must order penetration <= reclaim <= IFVG availability')
+    if fvg_created >= chronology_ifvg:
+        raise ValueError('FVG creation must precede IFVG availability')
     if event_ifvg != chronology_ifvg:
         raise ValueError('chronology IFVG timestamp does not match chart event')
     if candidate_sweep != chronology_reclaim:
@@ -66,7 +70,24 @@ def validate_event_chronology(event, chronology):
     return True
 
 
-def svg_chart(event,bars,alternative_target=None,micro_target=None,chronology=None):
+def decision_bars(frame, event, chronology):
+    """Select complete candles available at the IFVG, including context before the sweep."""
+    minutes = int(event.candidate_timeframe_minutes)
+    interval = pd.Timedelta(minutes=minutes)
+    cutoff = pd.Timestamp(event.ifvg_available_at)
+    created = pd.Timestamp(chronology['fvg_created_available_at_et'])
+    penetration = pd.Timestamp(chronology['penetration_available_at_et'])
+    start = min(cutoff - 24 * interval, min(created, penetration) - 3 * interval)
+    ends = frame['bucket_end_local'] if minutes != 1 else frame.timestamp_local + interval
+    mask = ((frame.trading_date.astype(str) == str(event.trading_date))
+            & (frame.timestamp_local >= start) & (ends <= cutoff))
+    bars = frame.loc[mask].sort_values('timestamp_local')
+    if bars.empty or ends.loc[bars.index[-1]] != cutoff or bars.iloc[-1].close != event.inversion_close:
+        raise ValueError(f'{event.event_id}: IFVG close differs from complete source candles')
+    return bars
+
+
+def svg_chart(event,bars,alternative_target=None,micro_target=None,chronology=None,*,bar_minutes=1):
     if chronology is None:
         raise ValueError('source chronology is required; chart markers may not use candidate sweep timestamps')
     validate_event_chronology(event, chronology)
@@ -74,16 +95,25 @@ def svg_chart(event,bars,alternative_target=None,micro_target=None,chronology=No
     plot_w,plot_h=width-left-right,height-top-bottom
     lo,hi=local_bounds(event,bars)
     def y(price): return top+(hi-float(price))/(hi-lo)*plot_h
-    n=len(bars);step=plot_w/max(n,1);candle_w=max(2.0,min(10.0,step*.62))
+    times = pd.to_datetime(bars.timestamp_local, utc=True)
+    interval = pd.Timedelta(minutes=bar_minutes)
+    if times.empty or times.isna().any() or (times.diff().dropna() < interval).any():
+        raise ValueError('chart bars must be ordered and non-overlapping')
+    first_time, last_time = times.iloc[0], times.iloc[-1] + interval
+    def time_x(stamp):
+        return left + plot_w * ((stamp - first_time) / (last_time - first_time))
+    n=len(bars);step=time_x(first_time + interval)-left;candle_w=max(1.0,min(10.0,step*.62))
     parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">','<rect width="100%" height="100%" fill="white"/>',
-      f'<text x="{left}" y="34" font-size="22" font-family="Arial" font-weight="bold">B-2026 visual review | {escape(str(event.trading_date))} | {escape(str(event.window))} | {int(event.candidate_timeframe_minutes)}m</text>',
+      f'<text x="{left}" y="34" font-size="22" font-family="Arial" font-weight="bold">MNQ | {escape(str(event.trading_date))} | {escape(str(event.window))} | Candles {bar_minutes}m | IFVG {int(event.candidate_timeframe_minutes)}m</text>',
       f'<text x="{left}" y="59" font-size="13" font-family="Arial" fill="#555">Local price zoom; distant targets are marked off-scale. Review aid only - no automatic labels or trade.</text>']
     for j in range(7):
       price=lo+(hi-lo)*j/6;yy=y(price)
       parts.append(f'<line x1="{left}" y1="{yy:.1f}" x2="{width-right}" y2="{yy:.1f}" stroke="#e5e7eb"/>')
       parts.append(f'<text x="{left-12}" y="{yy+4:.1f}" text-anchor="end" font-size="12" font-family="Arial" fill="#444">{price:.2f}</text>')
     fy1,fy2=y(event.fvg_upper),y(event.fvg_lower)
-    parts.append(f'<rect x="{left}" y="{min(fy1,fy2):.1f}" width="{plot_w}" height="{max(abs(fy2-fy1),1):.1f}" fill="#f59e0b" opacity=".22"/>')
+    fvg_start = max(left, time_x(pd.Timestamp(chronology['fvg_created_available_at_et'])))
+    if fvg_start < width-right:
+      parts.append(f'<rect x="{fvg_start:.1f}" y="{min(fy1,fy2):.1f}" width="{width-right-fvg_start:.1f}" height="{max(abs(fy2-fy1),1):.1f}" fill="#f59e0b" opacity=".22"/>')
     visible,above,below=[],[],[]
     for level in level_records(event,alternative_target,micro_target):
       if level['price']>hi: above.append(level)
@@ -112,15 +142,12 @@ def svg_chart(event,bars,alternative_target=None,micro_target=None,chronology=No
         distance=abs(float(level['price'])-float(event.inversion_close))
         label=f'OFF-SCALE {arrow} {level["label"]} {level["price"]:.2f} | {distance:.2f} pts from IFVG close'
         parts.append(f'<text x="{width-right-5}" y="{yy:.1f}" text-anchor="end" font-size="11" font-family="Arial" font-weight="bold" fill="{level["color"]}">{label}</text>')
-    times=pd.to_datetime(bars.timestamp_local,utc=True)
-    bar_seconds=int(event.candidate_timeframe_minutes)*60
-    first_time=times.iloc[0];last_time=times.iloc[-1]+pd.Timedelta(seconds=bar_seconds)
     markers=[
       ('Penetration',chronology['penetration_available_at_et'],'#7c3aed'),
       ('Reclaim',chronology['reclaim_available_at_et'],'#ea580c'),
       ('IFVG available',chronology['ifvg_available_at_et'],'#2563eb'),
     ]
-    marker_row_count=0;same_time_positions={}
+    marker_row_count=0
     for label,raw_timestamp,color in markers:
       marker_time=pd.Timestamp(raw_timestamp)
       if marker_time.tzinfo is None:
@@ -128,32 +155,26 @@ def svg_chart(event,bars,alternative_target=None,micro_target=None,chronology=No
       marker_time=marker_time.tz_convert('UTC')
       local_label=marker_time.tz_convert('America/New_York').strftime('%H:%M:%S ET')
       label_y=85+marker_row_count*18
-      if marker_time<first_time or marker_time>=last_time:
+      if marker_time<first_time or marker_time>last_time:
         position='BEFORE CHART WINDOW' if marker_time<first_time else 'AFTER CHART WINDOW'
         note=f'{label} {local_label} — {position}; not plotted on candles'
         parts.append(f'<text x="{left+5}" y="{label_y}" text-anchor="start" font-size="11" font-family="Arial" font-weight="bold" fill="{color}">{escape(note)}</text>')
         marker_row_count+=1
         continue
-      elapsed=(marker_time-first_time).total_seconds()
-      bar_position=elapsed/bar_seconds
-      base_x=left+(bar_position+.5)*step
-      same_count=same_time_positions.get(marker_time,0)
-      same_time_positions[marker_time]=same_count+1
-      same_total=sum(1 for item in markers if pd.Timestamp(item[1]).tz_convert('UTC')==marker_time)
-      xx=base_x+(same_count-(same_total-1)/2)*4
+      xx=time_x(marker_time)
       parts.append(f'<line x1="{xx:.1f}" y1="{top}" x2="{xx:.1f}" y2="{top+plot_h}" stroke="{color}" stroke-width="2" stroke-dasharray="5 4"/>')
       anchor='end' if xx>width-right-170 else 'start'
       tx=min(xx-5,width-right-5) if anchor=='end' else max(xx+5,left+5)
       parts.append(f'<text x="{tx:.1f}" y="{label_y}" text-anchor="{anchor}" font-size="11" font-family="Arial" fill="{color}">{label} {local_label}</text>')
       marker_row_count+=1
     for i,row in enumerate(bars.itertuples()):
-      x=left+(i+.5)*step;color='#16a34a' if row.close>=row.open else '#dc2626'
+      x=time_x(times.iloc[i]+interval/2);color='#16a34a' if row.close>=row.open else '#dc2626'
       parts.append(f'<line x1="{x:.1f}" y1="{y(row.high):.1f}" x2="{x:.1f}" y2="{y(row.low):.1f}" stroke="{color}" stroke-width="1.4"/>')
       yo,yc=y(row.open),y(row.close)
       parts.append(f'<rect x="{x-candle_w/2:.1f}" y="{min(yo,yc):.1f}" width="{candle_w:.1f}" height="{max(abs(yc-yo),1.2):.1f}" fill="{color}"/>')
     tick_step=max(1,n//10)
     for i in range(0,n,tick_step):
-      x=left+(i+.5)*step;label=pd.Timestamp(bars.iloc[i].timestamp_local).strftime('%H:%M')
+      x=time_x(times.iloc[i]);label=times.iloc[i].tz_convert('America/New_York').strftime('%H:%M')
       parts.append(f'<text x="{x:.1f}" y="{height-58}" text-anchor="middle" font-size="11" font-family="Arial" fill="#444">{label}</text>')
     parts += [f'<text x="{width/2}" y="{height-20}" text-anchor="middle" font-size="13" font-family="Arial">New York time</text>',f'<text x="25" y="{height/2}" transform="rotate(-90 25 {height/2})" text-anchor="middle" font-size="13" font-family="Arial">MNQ price</text>','</svg>']
     return '\n'.join(parts)
@@ -189,6 +210,9 @@ def main():
     alt=pd.read_csv(REPORTS/'fede_b2026_alternative_liquidity_targets_132.csv').set_index('event_id')
     micro=pd.read_csv(REPORTS/'fede_b2026_alternative_liquidity_targets_1x1_132.csv').set_index('event_id')
     OUT.mkdir(parents=True,exist_ok=True);rows=[]
+    decision_dir = OUT / 'at_ifvg'
+    decision_dir.mkdir(exist_ok=True)
+    _, frames, htf_frames, daily = load_source_frames()
     for _,idx in index.iterrows():
       found=events[events.event_id==idx.event_id]
       if len(found)!=1: raise ValueError(f'event lookup not unique: {idx.event_id}')
@@ -204,10 +228,21 @@ def main():
       if a is not None and a.get('target_research_status')=='no_eligible_pre_event_target': a=None
       if m is not None and m.get('target_research_status')=='no_eligible_pre_event_target': m=None
       name=str(idx.event_id).replace('|','_').replace(':','-')+'.svg'
+      tf = int(event.candidate_timeframe_minutes)
+      available = decision_bars(frames[tf], event, chrono)
+      decision_svg = (
+          '<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1290" viewBox="0 0 1500 1290">'
+          '<rect width="100%" height="100%" fill="white"/>'
+          + svg_chart(event, available, chronology=chrono, bar_minutes=tf)
+          + htf_context_panels(event, htf_frames, daily) + '</svg>'
+      )
+      (decision_dir/name).write_text(decision_svg, encoding='utf-8')
       (OUT/name).write_text(svg_chart(event,wb,a,m,chrono),encoding='utf-8')
       rows.append({
         'event_id':idx.event_id,'status':'created','chart_path':str((OUT/name).relative_to(ROOT)),
         'bar_count':int(len(wb)),'manual_review_required':True,
+        'decision_chart_path':str((decision_dir/name).relative_to(ROOT)),
+        'decision_bar_count':len(available),
         'window':str(event.window),'ifvg_timeframe_minutes':int(event.candidate_timeframe_minutes),
         'penetration_available_at_et':chrono['penetration_available_at_et'],
         'penetration_window':chrono['penetration_window'],

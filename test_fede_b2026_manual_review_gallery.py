@@ -14,6 +14,8 @@ class ManualReviewGalleryTests(unittest.TestCase):
         chart_b = root / "chart_b.svg"
         chart_a.write_text("<svg/>", encoding="utf-8")
         chart_b.write_text("<svg/>", encoding="utf-8")
+        for name in ("decision_a.svg", "decision_b.svg"):
+            (root / name).write_text("<svg/>", encoding="utf-8")
         packet_row = {
             "event_id": "event-a",
             "source_event_ids": "event-a;event-a-15m",
@@ -34,9 +36,11 @@ class ManualReviewGalleryTests(unittest.TestCase):
         packet = pd.DataFrame([packet_row])
         charts = pd.DataFrame([
             {"event_id": "event-a", "status": "created", "chart_path": "chart_a.svg",
-             "bar_count": 36, "manual_review_required": True},
+             "decision_chart_path": "decision_a.svg", "decision_bar_count": 20,
+             "ifvg_timeframe_minutes": 5, "bar_count": 36, "manual_review_required": True},
             {"event_id": "event-a-15m", "status": "created", "chart_path": "chart_b.svg",
-             "bar_count": 36, "manual_review_required": True},
+             "decision_chart_path": "decision_b.svg", "decision_bar_count": 22,
+             "ifvg_timeframe_minutes": 15, "bar_count": 36, "manual_review_required": True},
         ])
         return packet, charts
 
@@ -52,6 +56,9 @@ class ManualReviewGalleryTests(unittest.TestCase):
             self.assertEqual(page.count("<article class=\"event\">"), 1)
             self.assertEqual(page.count("<section class=\"chart\">"), 2)
             self.assertIn("Objetivo candidato", page)
+            self.assertIn('<img src="../decision_a.svg"', page)
+            self.assertNotIn('<img src="../decision_b.svg"', page)
+            self.assertNotIn('<img src="../chart_', page)
 
     def test_missing_chart_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -80,4 +87,3 @@ class ManualReviewGalleryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

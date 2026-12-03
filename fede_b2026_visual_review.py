@@ -477,6 +477,26 @@ def _draw_candle_panel(
     return "".join(parts), {"low": low_value, "high": high_value, "bars": len(bars)}
 
 
+def htf_context_panels(event, htf_frames, daily) -> str:
+    htf_panels = []
+    higher_context = _daily_weekly_bars_as_of(event, daily)
+    panel_specs = [
+        ("Semanal", higher_context['weekly'], 45, 812, 450, 220),
+        ("Diario", higher_context['daily'], 515, 812, 450, 220),
+        ("4H", _htf_bars_as_of(event, htf_frames, 240, 12), 985, 812, 450, 220),
+        ("1H", _htf_bars_as_of(event, htf_frames, 60, 12), 280, 1050, 450, 220),
+        ("15m", _htf_bars_as_of(event, htf_frames, 15, 12), 750, 1050, 450, 220),
+    ]
+    for label, bars, panel_x, panel_y, panel_width, panel_height in panel_specs:
+        panel, _ = _draw_candle_panel(
+            bars, panel_x, panel_y, panel_width, panel_height,
+            f"Contexto {label} (velas completas hasta el IFVG)",
+            show_time_labels=True,
+        )
+        htf_panels.append(panel)
+    return "".join(htf_panels)
+
+
 def build_event_svg(
     event: pd.Series,
     candidate_frames: dict[int, pd.DataFrame],
@@ -534,23 +554,6 @@ def build_event_svg(
         levels=[(f"SWEEP {sweep_name}", float(event["level_price"]), "#d97706", "7 3")],
     )
 
-    htf_panels = []
-    higher_context = _daily_weekly_bars_as_of(event, daily)
-    panel_specs = [
-        ("Semanal", higher_context['weekly'], 45, 812, 450, 220),
-        ("Diario", higher_context['daily'], 515, 812, 450, 220),
-        ("4H", _htf_bars_as_of(event, htf_frames, 240, 12), 985, 812, 450, 220),
-        ("1H", _htf_bars_as_of(event, htf_frames, 60, 12), 280, 1050, 450, 220),
-        ("15m", _htf_bars_as_of(event, htf_frames, 15, 12), 750, 1050, 450, 220),
-    ]
-    for label, bars, panel_x, panel_y, panel_width, panel_height in panel_specs:
-        panel, _ = _draw_candle_panel(
-            bars, panel_x, panel_y, panel_width, panel_height,
-            f"Contexto {label} (velas completas hasta el IFVG)",
-            show_time_labels=True,
-        )
-        htf_panels.append(panel)
-
     def fmt(name: str, value: Any) -> str:
         return f"{name}: n/a" if value is None else f"{name}: {value}"
 
@@ -590,7 +593,7 @@ def build_event_svg(
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1440" viewBox="0 0 1500 1440">'
         '<rect width="1500" height="1440" fill="#f8fafc"/>'
-        + "".join(header) + main_svg + detail_svg + "".join(htf_panels) + "".join(footer)
+        + "".join(header) + main_svg + detail_svg + htf_context_panels(event, htf_frames, daily) + "".join(footer)
         + "</svg>"
     )
 

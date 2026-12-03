@@ -1,0 +1,39 @@
+# Fede B-2026 · auditoría del 3 de diciembre de 2026
+
+## Alcance
+
+**VERIFIED.** Se revisaron los siete commits consecutivos de `9c3424f` a `f830e03`, que abarcan la galería, la cronología visual, el contexto HTF, la reconciliación y la validación incremental. La copia inicial en DESKTOP-NE02F0F tenía `master` limpio, sin remoto, en `f830e03624956ff8845deeeceb0f83836925365f`. Desktop Commander mostraba DESKTOP-VA9BGV3 desconectado. El bundle previo contenía el historial completo hasta ese HEAD y su SHA-256 coincidía con el del traspaso.
+
+## Hallazgos reproducidos
+
+| Cambio revisado | Observación en la versión inicial | Corrección verificada |
+|---|---|---|
+| Galería y cronología (`9c3424f`, `d7fee8d`) | El 31 de julio, la línea de las 10:30 caía en el tick de las 10:18. Se dividía el tiempo por 5 minutos al dibujar velas de 1 minuto. La vista incluía hasta 20 minutos posteriores a la decisión. | Marcadores, velas y eje comparten coordenadas temporales. La galería abre con velas cerradas al IFVG en su temporalidad y cinco paneles de contexto. La zona FVG se dibuja desde que está disponible. La vista retrospectiva y la variante secundaria requieren abrir un enlace. |
+| Contexto al IFVG (`db364dc`) | El resumen del paquete seguía apuntando a la huella del CSV de contexto anterior. | Se reconstruyeron el contexto y el paquete y coincidieron con los valores guardados. Se actualizó la huella de procedencia del paquete. |
+| Reconciliación (`50c83c4`, `653c4da`) | En copias temporales, el resultado seguía siendo 48/48 al eliminar la variante secundaria, cambiar el reclaim o desplazar a 2099 el cierre de una vela de 15 minutos sin cambiar su bandera de causalidad. | Se cruzan las siete identidades con el paquete y la cronología, los tres relojes de cada variante y las horas efectivas de las capturas de entrada. Se comprueban también las decisiones vacías del paquete. |
+| Validación (`9a51903`, `f830e03`) | La cohorte completa con cero candidatos válidos quedaba bloqueada correctamente. Una entrega completa con una fila inválida podía informar que aún faltaban casos. | La validación incremental identifica esa entrega como inválida y conserva el bloqueo. |
+
+## Contraste con la serie de mercado
+
+**VERIFIED.** Instrumento MNQ. Horas de disponibilidad de Nueva York. Se reconstruyeron las velas desde `data/multialphas_sample/MNQ_1m_sample.csv`, SHA-256 `5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f`. Para cada variante se exigieron los minutos consecutivos del intervalo, excluido su extremo derecho. Se cotejaron las cuatro cotizaciones de la vela de penetración y de reclaim, los extremos de la primera y tercera velas que definen el gap y el cierre de inversión. Las siete variantes coincidieron con el diagnóstico archivado. Es una reconstrucción sobre la misma fuente local de precios.
+
+| Fecha | Penetración / reclaim | IFVG y cierre | Pregunta pendiente para el revisor |
+|---|---|---|---|
+| 3 jun | 09:50 / 09:50 | 1m 09:55 · 30572,50 | El FVG se conoció a las 09:54. ¿Qué evidencia vincula el barrido con la reacción y ese FVG posterior? |
+| 31 jul | 10:07 / 10:21 | 5m 10:30 · 28250,75 | La primera vela cerró fuera del nivel y la recuperación tardó 14 minutos. ¿Qué modelo y reacción a POI respaldan la secuencia? |
+| 7 ago | 08:31 / 09:58 | 5m 10:00 · 29678,75 | El barrido fue en Asia y el candidato es NY AM. ¿La fuente permite atribuir ese barrido al modelo propuesto? |
+| 25 sep | 01:32 / 09:30 | 5m 10:05 · 30804,00 y 15m 10:15 · 30741,25 | La penetración fue exterior a ambas ventanas. Registrar la evaluación a las 10:05 antes de consultar la variante de las 10:15. Ambas comparten el barrido. |
+| 7 oct | 10:26 / 10:26 | 1m 10:28 · 31249,00 | El FVG ya existía a las 10:23. ¿El objetivo de liquidez y la trayectoria permiten identificar un solo FVG claro? |
+| 14 oct | 08:36 / 08:36 | 1m 08:47 · 30593,75 | El FVG se conoció a las 08:43, siete minutos después del reclaim en Asia. ¿Qué reacción observable respalda la relación? |
+
+**PROVISIONAL.** El nivel objetivo empleado por los gráficos es un proxy diario o semanal. Por ejemplo, el 7 de octubre hay 23 zonas en el conteo geométrico, una bajo la definición «sin tocar» y tres bajo «sin llenar por completo». Estos conteos dependen del objetivo y de la definición elegidos. El campo de claridad visual requiere juicio del revisor.
+
+## Adjudicación pendiente
+
+**PENDING.** Las seis fichas conservan sus 35 campos de decisión vacíos. Para cerrar una ficha hace falta registrar la lectura semanal, diaria, 4H y 1H, el lado de liquidez, la reacción al POI, el modelo, el objetivo y la trayectoria. Una aceptación requiere además documentar entrada, stop, break-even y salida. Si la fuente no resuelve el caso, mantenerlo pendiente con la duda concreta. Un descarte definitivo también requiere fundamento.
+
+Abrir primero la [galería al IFVG](reports/fede_b2026_manual_review_6_unique/index.html). Los extractos archivados ubican ventanas en 07:32–08:45, secuencia de modelos en 10:19–13:08 y ejemplos en 14:02–14:58 y 17:21–17:45 del video principal. El Día 28 sitúa el filtro de trayectoria en 09:29–10:37 y el cierre de cuerpo en 11:08–14:44. Son referencias para cotejo humano. La fecha de publicación consignada para la estrategia definitiva, 27 de agosto, es posterior a los tres primeros eventos. Estos seis casos seleccionados sirven para estudiar la fidelidad de las reglas. [Auditoría de la fuente principal](FEDE_PRIMARY_VIDEO_RULE_AUDIT_2026-11-29.md) · [Reglas y referencias del Día 28](FEDE_PRIMARY_RULEBOOK_2026-11-28.md)
+
+La suite inicial pasó 718/718. Tras las correcciones pasaron las 95 pruebas focalizadas y la suite completa de 724, ambas con código de salida 0. Se comprobaron los siete SVG de decisión, cada uno con cinco paneles HTF. El validador de la plantilla histórica todavía espera siete referencias. La unidad de investigación sigue siendo el barrido deduplicado.
+
+Al cierre de la revisión hay cero adjudicaciones, cero señales y cero operaciones de backtest en la cohorte. La estimación de ventaja estadística continúa pendiente. Fabio y Mixta conservan sus evaluaciones independientes.

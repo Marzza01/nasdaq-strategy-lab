@@ -1,9 +1,10 @@
 import unittest
 from types import SimpleNamespace
+from xml.etree import ElementTree
 
 import pandas as pd
 
-from fede_b2026_chart_review_v2 import local_bounds, svg_chart, validate_event_chronology
+from fede_b2026_chart_review_v2 import decision_bars, local_bounds, svg_chart, validate_event_chronology
 
 
 class ChartReviewV2Tests(unittest.TestCase):
@@ -39,12 +40,30 @@ class ChartReviewV2Tests(unittest.TestCase):
             "penetration_available_at_et": "2026-06-03T09:40:00-04:00",
             "reclaim_available_at_et": "2026-06-03T09:40:00-04:00",
             "ifvg_available_at_et": "2026-06-03T09:42:00-04:00",
+            "fvg_created_available_at_et": "2026-06-03T09:40:00-04:00",
             "level_name": "prev_week_high",
             "level_price": 100.5,
             "candidate_trade_direction": "short",
             "ifvg_timeframe_minutes": 1,
         }
         return event, bars, chronology
+
+    def test_five_minute_ifvg_marker_aligns_with_one_minute_axis(self):
+        event, bars, chronology = self.fixture()
+        event.candidate_timeframe_minutes = chronology["ifvg_timeframe_minutes"] = 5
+        root = ElementTree.fromstring(svg_chart(event, bars, chronology=chronology))
+        tick = next(t for t in root.findall("{*}text") if t.text == "09:42")
+        marker = next(line for line in root.findall("{*}line")
+                      if line.get("stroke") == "#2563eb" and line.get("stroke-dasharray") == "5 4")
+        self.assertEqual(marker.get("x1"), tick.get("x"))
+
+    def test_decision_cutoff_excludes_bar_opening_at_ifvg(self):
+        event, bars, chronology = self.fixture()
+        bars["timestamp_local"] = pd.to_datetime(bars.timestamp_local, utc=True)
+        bars["trading_date"] = event.trading_date
+        event.inversion_close = bars.iloc[1].close
+        selected = decision_bars(bars, event, chronology)
+        self.assertEqual(selected.index.tolist(), [0, 1])
 
     def test_distant_target_does_not_compress_local_zoom(self):
         event, bars, _ = self.fixture()

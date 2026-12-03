@@ -166,6 +166,13 @@ class IncrementalFedeReviewTests(unittest.TestCase):
         self.assertEqual(result["status"], "invalid")
         self.assertTrue(any("duplicate event IDs" in error for error in result["structural_errors"]))
 
+    def test_complete_submission_with_invalid_row_reports_invalid_full_review(self):
+        rows = [no_trade_row(row) for row in self.template]
+        rows[0]["reviewer_notes"] = ""
+        result = evaluate_incremental_review(rows, self.template, ROOT)
+        self.assertEqual(result["status"], "invalid")
+        self.assertEqual(result["full_cohort_backtest_gate"], "blocked_invalid_full_review")
+
     def test_source_rows_are_not_mutated(self):
         row = no_trade_row(self.template[0])
         original = copy.deepcopy(row)
