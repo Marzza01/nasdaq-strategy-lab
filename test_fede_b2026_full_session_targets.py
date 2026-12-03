@@ -44,6 +44,22 @@ class FullSessionTargetTests(unittest.TestCase):
         self.assertEqual(before, after)
 
 
+    def test_decision_only_does_not_require_future_bars(self):
+        event, bars = fixture()
+        cutoff = pd.Timestamp(event.ifvg_available_at).tz_convert("UTC")
+        before, _, _ = candidate_levels(event, bars)
+        actual, _, post = candidate_levels(event, bars[bars._utc < cutoff], decision_only=True)
+        self.assertEqual(before, actual)
+        self.assertTrue(post.empty)
+        self.assertTrue(actual)
+
+    def test_explicit_pivot_width_preserves_default(self):
+        event, bars = fixture()
+        self.assertEqual(candidate_levels(event, bars)[0],
+                         candidate_levels(event, bars, pivot_width=2)[0])
+        with self.assertRaises(ValueError):
+            candidate_levels(event, bars, pivot_width=0)
+
     def test_first_touch_is_reported_as_one_minute_interval_not_exact_zero(self):
         lower, upper = touch_latency_interval('2026-11-02T09:40:00-05:00',
                                               '2026-11-02T09:40:00-05:00', bar_minutes=1)

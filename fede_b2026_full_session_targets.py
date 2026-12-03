@@ -57,17 +57,19 @@ def load_full_session_bars(path=DATA):
     return bars[bars.trading_date.notna()].sort_values("_utc").reset_index(drop=True)
 
 
-def confirmed_pivots(pre):
+def confirmed_pivots(pre, left=None, right=None):
+    left = LEFT if left is None else left
+    right = RIGHT if right is None else right
     highs = pd.to_numeric(pre.high).tolist()
     lows = pd.to_numeric(pre.low).tolist()
     found = []
-    for i in range(LEFT, len(pre) - RIGHT):
-        hw = highs[i-LEFT:i+RIGHT+1]
-        lw = lows[i-LEFT:i+RIGHT+1]
+    for i in range(left, len(pre) - right):
+        hw = highs[i-left:i+right+1]
+        lw = lows[i-left:i+right+1]
         if highs[i] == max(hw) and hw.count(highs[i]) == 1:
-            found.append(("session_pivot_high", highs[i], i, i + RIGHT, "pivot"))
+            found.append(("session_pivot_high", highs[i], i, i + right, "pivot"))
         if lows[i] == min(lw) and lw.count(lows[i]) == 1:
-            found.append(("session_pivot_low", lows[i], i, i + RIGHT, "pivot"))
+            found.append(("session_pivot_low", lows[i], i, i + right, "pivot"))
     return found
 
 
@@ -86,7 +88,10 @@ def _truth(value):
     return str(value).strip().lower() in ("true", "1", "1.0")
 
 
-def candidate_levels(event, all_bars):
+def candidate_levels(event, all_bars, *, pivot_width=None, decision_only=False):
+    left, right = (LEFT, RIGHT) if pivot_width is None else (pivot_width, pivot_width)
+    if left < 1 or right < 1:
+        raise ValueError('pivot widths must be positive')
     event_time = aware(event.ifvg_available_at, "ifvg_available_at")
     session = all_bars[all_bars.trading_date.astype(str) == str(event.trading_date)].copy()
     session = session[session._utc < event_time].sort_values("_utc").reset_index(drop=True)
@@ -95,7 +100,7 @@ def candidate_levels(event, all_bars):
                       (all_bars._utc >= start) & (all_bars._utc < end)].sort_values("_utc").reset_index(drop=True)
     pre_window = window[window._utc < event_time].reset_index(drop=True)
     post = window[window._utc >= event_time].reset_index(drop=True)
-    if len(session) < LEFT + RIGHT + 2 or pre_window.empty or post.empty:
+    if len(session) < left + right + 2 or pre_window.empty or (post.empty and not decision_only):
         return [], session, post
     direction = int(event.structural_ifvg_direction)
     if direction not in (-1, 1):
@@ -134,7 +139,7 @@ def candidate_levels(event, all_bars):
         add(kind, price, "completed_prior_period_context", swept)
 
     # Confirmed pivots may come from any earlier part of the current Globex session.
-    pivots = confirmed_pivots(session)
+    pivots = confirmed_pivots(session, left, right)
     for kind, price, pivot_i, confirmed_i, _ in pivots:
         relevant = (direction == 1 and kind == "session_pivot_high") or (direction == -1 and kind == "session_pivot_low")
         if not relevant:
