@@ -1,0 +1,97 @@
+# F01 / A01 partial source answers - 2026-12-03
+
+## Verified evidence inventory
+
+Ten additional public storyboard sheets (90 sampled frames) were downloaded and visually inspected. Combined with the previous index: 23 distinct sheets, 207 sampled frames, not continuous video. JPEG identity, timestamps, dimensions and hashes are indexed in the companion JSON. The original frames are not redistributed. Full audio, exact price labels and source-matched market replay remain unverified.
+
+Fabio's public automatic transcripts were reopened for the order-flow guide and live discussion, not merely the page summaries. Fede's rulebook and dated 2026 caption audit were reread; Day 22/32/37 captions were not recovered anew. The latter answers rely on archived extraction, not newly checked speech. All 14 questions now have a partial answer: six archived caption summaries, six reopened automatic-caption passages, two visual-only observations. Zero final adjudications. The original question file remains unchanged.
+
+## Partial answers and remaining evidence
+
+### F01-01 - Jerarquia de temporalidades
+Source: https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=60s
+Evidence: archived_caption_summary; FEDE_PRIMARY_RULEBOOK_2026-11-28.md section 2
+Preliminary: Weekly context, then daily, 4H and 1H. The archive describes greater weight on daily/4H when weekly conflicts. It does not identify the exact external swing in this exercise.
+Missing: Identify exact selected swing and spoken justification.
+
+### F01-02 - PDH, PDL y PDCC
+Source: https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=600s
+Evidence: archived_caption_summary; FEDE_PRIMARY_RULEBOOK_2026-11-28.md section 2
+Preliminary: PDH, PDL and previous daily close are context references; structure, liquidity and reaction are also required. Daily close alone cannot settle bias.
+Missing: Which level was selected in this particular example, when and why?
+
+### F01-03 - Contexto y ejecucion
+Source: https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=1140s
+Evidence: archived_caption_summary; FEDE_PRIMARY_RULEBOOK_2026-11-28.md section 2 and 6
+Preliminary: POI reaction must be read in higher-timeframe context. The selected original frames show a decline and an overhead zone; exact type and relevance are not readable.
+Missing: Exact POI, timeframe, price, reaction and decision sequence.
+
+### F01-04 - Estructura y continuacion
+Source: https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=1680s
+Evidence: archived_caption_summary; FEDE_PRIMARY_RULEBOOK_2026-11-28.md section 2
+Preliminary: A lower-timeframe counter-move may fill higher-timeframe inefficiency without reversing primary structure. The archive offers no mechanical swing selector.
+Missing: Which external reference invalidates the structure and how the author identifies it.
+
+### F01-05 - Bias partido
+Source: https://www.youtube.com/watch?v=nc1xNRpbQqk&t=240s
+Evidence: archived_caption_summary; FEDE_PRIMARY_RULEBOOK_2026-11-28.md Day 37 section
+Preliminary: When bias is divided or internal structure unclear, avoid forcing an entry; additional confluence may matter. No universal count or deterministic threshold.
+Missing: Exact reasoning in the negative example, including whether bias is withheld or revised.
+
+### F01-06 - Estructura interna/externa
+Source: https://www.youtube.com/watch?v=f6s15gIdifA&t=360s
+Evidence: visual_only; reports/methodology_source_visual_index_2026-12-03.json
+Preliminary: Two chart views show local oscillations and highlighted boundaries. Exact external range and timeframe cannot be resolved.
+Missing: Read the marked levels and original explanation.
+
+### F01-07 - Estrategia definitiva 2026
+Source: https://www.youtube.com/watch?v=IzV6U0RjU7k&t=810s
+Evidence: archived_caption_summary; FEDE_PRIMARY_VIDEO_RULE_AUDIT_2026-11-29.md 13:29-17:45
+Preliminary: The archived captions connect higher-timeframe context and liquidity with POI reaction and IFVG. In a continuation example a 5m FVG precedes a 1m IFVG.
+Missing: Exact instrument, levels, selected swing and original causal chart sequence.
+
+### A01-01 - Balance y aceptacion
+Source: https://www.youtube.com/watch?v=Pz8f0wWW12M&t=1288s
+Evidence: reopened_auto_caption; https://aivideotranscript.com/video/the-only-orderflow-guide-you-ll-ever-need-Pz8f0wWW12M 21:28-22:02
+Preliminary: Acceptance involves both price and volume beyond value; an excursion by price alone is insufficient. No numerical threshold stated.
+Missing: Exact reference profile, example levels and sufficient evidence of acceptance.
+
+### A01-02 - Failed auction / hook
+Source: https://www.youtube.com/watch?v=Pz8f0wWW12M&t=1518s
+Evidence: reopened_auto_caption; https://aivideotranscript.com/video/the-only-orderflow-guide-you-ll-ever-need-Pz8f0wWW12M 25:18-26:45
+Preliminary: A return inside value after excursion can support rotation; a rejected break at VAL can also precede continuation. Distinguish the reference value edge from the full range.
+Missing: Confirm the specific anchor and flow confirmation for each separate example.
+
+### A01-03 - Subasta fallida y ejemplo
+Source: https://www.youtube.com/watch?v=75UptlDYjJQ&t=885s
+Evidence: visual_only; reports/methodology_source_visual_index_2026-12-03.json
+Preliminary: The preview shows a decline to a marked lower region and rebound. It does not establish the precise failed-auction mechanism.
+Missing: Exact instrument/date, reference, executed flow and spoken rationale.
+
+### A01-04 - Compresion y falta de progreso
+Source: https://www.youtube.com/watch?v=DyS79Eb92Ug&t=3434s
+Evidence: reopened_auto_caption; https://2outube.com/watch?v=DyS79Eb92Ug 57:14-58:54
+Preliminary: Aggressive attempts meet resistance at opposite range boundaries. Speaker distinguishes the momentum demonstration from preferred AAA setup.
+Missing: Readable protection levels and contemporaneous execution evidence.
+
+### A01-05 - Subasta fallida y posterior cambio
+Source: https://www.youtube.com/watch?v=DyS79Eb92Ug&t=3849s
+Evidence: reopened_auto_caption; https://2outube.com/watch?v=DyS79Eb92Ug 1:04:09-1:05:53
+Preliminary: Initial failed selling leads to a conditional expectation of buyer defense; subsequent selling and range departure contradict that expectation. Record both states without hindsight.
+Missing: Exact defense level, order-flow evidence, time of invalidation and raw replay.
+
+### A01-06 - No operacion
+Source: https://www.youtube.com/watch?v=DyS79Eb92Ug&t=5154s
+Evidence: reopened_auto_caption; https://2outube.com/watch?v=DyS79Eb92Ug 1:25:54-1:27:34
+Preliminary: Repeated efforts without control motivate waiting. This is dialogue-specific, not a fixed attempt count or time rule.
+Missing: Verify speaker attribution and reference levels; distinguish educational trades from preferred strategy.
+
+### A01-07 - Anclaje compresion/expansion
+Source: https://www.youtube.com/watch?v=DyS79Eb92Ug&t=5865s
+Evidence: reopened_auto_caption; https://2outube.com/watch?v=DyS79Eb92Ug 1:37:45-1:38:51
+Preliminary: The author contrasts compression anchors for rotation with expansion anchors for momentum, emphasizing the first directional movement. The preview shows changing profile placement.
+Missing: Exact anchor times, price endpoints and source-matched tick reconstruction.
+
+## Consequence for methodology
+
+For Fede, an unresolved external structure or split bias is not a lower-timeframe entry opportunity by itself. For Fabio, an initial conditional reading can be invalidated by subsequent aggression and displacement; repeated lack of progress warrants reassessment rather than a forced entry. These are provisional study interpretations, not new implemented trading rules. No new strategy code, data purchases, economic backtests, parameter tuning or live orders. F01 and A01 stay in progress; the other 26 tasks retain their existing order and statuses.
