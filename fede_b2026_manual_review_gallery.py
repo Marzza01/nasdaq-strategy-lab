@@ -17,7 +17,12 @@ from fede_b2026_structure_poi_adjudication_packet import (
     PROTECTED_REVIEW_FIELDS,
 )
 from fede_b2026_ob_breaker_lifecycle_audit import write_report as write_ob_breaker_report
-from fede_b2026_range_nesting_review import build_nesting as build_range_nesting, write_report as write_range_nesting_report
+from fede_b2026_range_nesting_review import (
+    build_nesting as build_range_nesting,
+    build_external_internal_review,
+    write_report as write_range_nesting_report,
+)
+from fede_b2026_daily_fvg_inventory import write_report as write_daily_fvg_report
 
 from fede_b2026_manual_adjudication_packet import MANUAL_DECISION_FIELDS
 
@@ -72,6 +77,18 @@ def load_structure_poi_assets(root: Path, packet: pd.DataFrame) -> dict[str, Any
     data["poi_candidates"] = data["poi"].loc[
         data["poi"].conservative_fvg_poi_evidence_candidate.astype(str).str.lower().isin({"true","1"})
     ].copy()
+    external_internal_path=root/"reports/fede_b2026_external_internal_review_2026-12-03.csv"
+    if not external_internal_path.is_file():
+        raise FileNotFoundError("external/internal manual worksheet missing; regenerate the range-nesting review")
+    external_internal=pd.read_csv(external_internal_path,keep_default_na=False)
+    if len(external_internal)!=6 or set(external_internal.event_id.astype(str))!=expected:
+        raise ValueError("external/internal worksheet does not match six primary events")
+    external_fields=["manual_analysis_timeframe","manual_selected_external_swing_ref","manual_selected_internal_liquidity_ref","manual_structure_break_ref","source_frame_reference","source_audio_timestamp","reviewer_rationale"]
+    if external_internal[external_fields].astype(str).apply(lambda col: col.str.strip().ne("")).any().any():
+        raise ValueError("external/internal worksheet must remain blank pending original source review")
+    if not external_internal.review_status.eq("pending").all():
+        raise ValueError("external/internal worksheet rows must remain pending")
+    data["external_internal_review"]=external_internal
     protected_path=root/"reports/fede_b2026_protected_swing_review_2026-12-03.csv"
     if not protected_path.is_file():
         raise FileNotFoundError("protected-swing manual worksheet missing; regenerate the structure/POI packet")
@@ -85,6 +102,8 @@ def load_structure_poi_assets(root: Path, packet: pd.DataFrame) -> dict[str, Any
         raise ValueError("protected-swing worksheet rows must remain pending")
     data["protected_swing_review"]=protected
     nesting, nesting_summary = build_range_nesting()
+    _, external_internal_summary = build_external_internal_review()
+    nesting_summary["external_internal_review_worksheet"] = external_internal_summary
     if len(nesting) != len(data["ranges"]):
         raise ValueError("range nesting inventory does not match primary candidate ranges")
     merge_keys=["event_id","timeframe_label","pivot_width","low_pivot_et","high_pivot_et"]
@@ -104,6 +123,33 @@ def load_structure_poi_assets(root: Path, packet: pd.DataFrame) -> dict[str, Any
         len(data["poi_candidates"])!=summary_json["conservative_fvg_poi_evidence_candidates"]):
         raise ValueError("structure/POI CSVs are stale; regenerate the adjudication packet first")
     return data
+
+
+def _external_internal_worksheet_html(event_id: str, assets: dict[str, Any]) -> str:
+    frame=assets["external_internal_review"]
+    rows=frame.loc[frame.event_id.astype(str).eq(event_id)]
+    if len(rows)!=1:
+        raise ValueError(f"{event_id}: external/internal worksheet row missing or duplicated")
+    row=rows.iloc[0]
+    if row["review_status"]!="pending":
+        raise ValueError(f"{event_id}: external/internal worksheet is not pending")
+    return (
+        '<section class="structure-evidence">'
+        '<h3>Liquidez externa/interna: adjudicaci?n por temporalidad</h3>'
+        '<p>El registro incluye candidatos Daily/Weekly y conteos de rangos 4H/1H/15m. '
+        'La fuente define Daily external como swing diario relevante y Daily internal como FVG diario; '
+        'el ejemplo Day 22 aplica external/internal a un rango 4H. Se gener? un inventario separado de 88 FVG diarios (MNQ/NQ/ES) y 242 contextos previos a los seis eventos. '
+        'El historial comienza el 2026-05-26 y est? truncado antes de esa fecha; ning?n candidato est? seleccionado. Los siete campos manuales siguen vac?os.</p>'
+        '<p><a href="../fede_b2026_external_internal_review_2026-12-03.csv" target="_blank" rel="noopener">'
+        'Abrir hoja CSV de liquidez externa/interna para los seis eventos</a> ? '
+        '<a href="../fede_b2026_daily_fvg_candidates_2026-12-03.csv" target="_blank" rel="noopener">'
+        'Ver candidatos Daily FVG</a> ? '
+        '<a href="../fede_b2026_daily_fvg_event_context_2026-12-03.csv" target="_blank" rel="noopener">'
+        'Ver FVG disponibles por evento</a> ? '
+        '<a href="../../FEDE_B2026_STRUCTURE_SEMANTIC_REVIEW_2026-12-03.md" target="_blank" rel="noopener">'
+        'Ver reconciliaci?n de fuentes y temporalidades</a></p>'
+        '</section>'
+    )
 
 
 def _protected_swing_worksheet_html(event_id: str, assets: dict[str, Any]) -> str:
@@ -488,6 +534,7 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         daily_bias_html = _daily_bias_context_html(primary, daily_bias_context) if daily_bias_context is not None else ""
         smt_html = _smt_protected_swing_html(primary, smt_context) if smt_context is not None else ""
         protected_swing_html = _protected_swing_worksheet_html(primary, structure_poi) if structure_poi is not None else ""
+        external_internal_html = _external_internal_worksheet_html(primary, structure_poi) if structure_poi is not None else ""
         chart_cards = []
         for chart in sorted(grouped[primary], key=lambda item: item["event_id"] != primary):
             chart_id = html.escape(str(chart["event_id"]))
@@ -520,6 +567,7 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
             f'{ob_breaker_html}'
             f'{smt_html}'
             f'{protected_swing_html}'
+            f'{external_internal_html}'
             f'{daily_bias_html}'
             f'<div class="charts">{"".join(chart_cards)}</div>'
             '</article>'
@@ -584,6 +632,14 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         "protected_swing_worksheet_rows": int(len(structure_poi["protected_swing_review"])) if structure_poi is not None else 0,
         "protected_swing_worksheet_fields": len(PROTECTED_REVIEW_FIELDS) if structure_poi is not None else 0,
         "protected_swing_worksheet_populated_fields": 0,
+        "external_internal_worksheet_included": structure_poi is not None,
+        "external_internal_worksheet_rows": int(len(structure_poi["external_internal_review"])) if structure_poi is not None else 0,
+        "external_internal_worksheet_fields": 7 if structure_poi is not None else 0,
+        "external_internal_worksheet_populated_fields": 0,
+        "daily_fvg_inventory_available": bool(structure_poi["range_nesting_summary"].get("external_internal_review_worksheet",{}).get("daily_fvg_inventory_available",False)) if structure_poi is not None else False,
+        "daily_fvg_inventory_candidates": int(structure_poi["range_nesting_summary"].get("external_internal_review_worksheet",{}).get("daily_fvg_inventory_candidates",0)) if structure_poi is not None else 0,
+        "daily_fvg_event_context_rows": int(structure_poi["range_nesting_summary"].get("external_internal_review_worksheet",{}).get("daily_fvg_event_context_rows",0)) if structure_poi is not None else 0,
+        "daily_fvg_history_complete": bool(structure_poi["range_nesting_summary"].get("external_internal_review_worksheet",{}).get("daily_fvg_history_complete",False)) if structure_poi is not None else False,
         "daily_bias_ohlc_context_included": daily_bias_context is not None,
         "daily_bias_manual_labels": 0,
         "all_chart_files_exist": True,
@@ -598,6 +654,7 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
 def main() -> None:
     packet = pd.read_csv(PACKET, keep_default_na=False)
     charts = pd.read_csv(CHART_INDEX, keep_default_na=False)
+    write_daily_fvg_report()
     write_structure_poi_report()
     write_range_nesting_report()
     structure_poi = load_structure_poi_assets(ROOT, packet)

@@ -80,6 +80,22 @@ earlier
         self.assertTrue(all(not source["raw_caption_text_committed"] for source in manifest["sources"]))
         self.assertTrue(all("findings" in source for source in manifest["sources"]))
 
+    def test_day22_and_day32_keep_external_internal_scope_timeframed(self):
+        day22 = next(x for x in SOURCE_SPECS if x["source_key"] == "day22_daily_bias")
+        day32 = next(x for x in SOURCE_SPECS if x["source_key"] == "day32_internal_external_structure")
+        d22 = " ".join(day22["findings"])
+        d22_limits = " ".join(day22["limitations"])
+        d32 = " ".join(day32["findings"])
+        d32_limits = " ".join(day32["limitations"])
+        self.assertIn("relevant 4H low external liquidity", d22)
+        self.assertIn("relevant 1H/4H or 15m structure break", d22)
+        self.assertIn("4H external/internal description is tied to that chart example", d22_limits)
+        self.assertIn("explicit Daily-timeframe framing", d32)
+        self.assertIn("three-candle FVG", d32)
+        self.assertIn("relevant daily swing high or swing low", d32)
+        self.assertIn("does not promote every lower-timeframe pivot", d32)
+        self.assertIn("deterministic rule", d32_limits)
+
     def test_definitive_model_three_evidence_is_specific_but_qualified(self):
         source = next(x for x in SOURCE_SPECS if x["source_key"] == "definitive_2026_strategy")
         findings = " ".join(source["findings"])

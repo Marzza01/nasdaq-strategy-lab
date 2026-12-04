@@ -42,18 +42,22 @@ Los subtítulos son automáticos. Los timestamps permiten regresar al pasaje ori
 
 **Estado:** VERIFIED como descripción histórica del concepto. PENDING para decidir qué condiciones siguen siendo obligatorias en la estrategia definitiva 2026. No añadir los filtros antiguos automáticamente al modelo B-2026.
 
-## 2. Día 22 - Daily Bias
+## 2. D?a 22 - Daily Bias
 
-**Marcas de tiempo:** 10:21–11:51; 12:46–13:53; 14:45–15:55; 16:36–17:12.
+**Marcas de tiempo:** 10:21?11:51; 12:46?13:53; 14:45?15:55; 16:36?17:12; 27:15?32:22.
 
-- PDH y PDL son referencias de liquidez tomadas del máximo y mínimo de la vela diaria anterior.
+- PDH y PDL son referencias de liquidez tomadas del m?ximo y m?nimo de la vela diaria anterior.
 - PDCC significa el cierre de la vela diaria anterior.
-- La lectura compara ese cierre y el desplazamiento conseguido —o fallido— respecto a los extremos del día anterior y otros swings relevantes.
-- En premarket se pregunta a qué lado de liquidez tiene más sentido que se dirija el precio; la proximidad por sí sola no es una orden.
-- El sweep y la confirmación estructural en temporalidades inferiores pueden aportar confluencia para continuar o revertir.
-- La lección describe liquidez externa diaria como máximos/mínimos relevantes y liquidez interna diaria como FVGs.
+- La lectura compara ese cierre y el desplazamiento conseguido ?o fallido? respecto a los extremos del d?a anterior y otros swings relevantes.
+- En premarket se pregunta a qu? lado de liquidez tiene m?s sentido que se dirija el precio; la proximidad por s? sola no es una orden.
+- El sweep y la confirmaci?n estructural en temporalidades inferiores pueden aportar confluencia para continuar o revertir.
+- La lecci?n describe liquidez externa diaria como m?ximos/m?nimos relevantes y liquidez interna diaria como FVGs.
 
-**Estado:** VERIFIED como explicación de PDH/PDL y PDCC. PENDING para asignar Daily Bias a cualquiera de los seis eventos; cada fecha requiere adjudicación del gráfico y contexto.
+**Ejemplo adicional de 4H (27:15?32:22):** el presentador dice que no se debe operar contra la tendencia solo para predecir un giro. En el ejemplo llama al m?nimo relevante de 4H liquidez externa y al movimiento dentro del ?ltimo m?ximo/m?nimo relevante liquidez interna. No buscar?a compras contratendencia sin un quiebre relevante en 1H/4H, o un quiebre en 15m que venga de una zona muy relevante. Prefiere sumarse a la tendencia ya demostrada por el precio. En 32:07?32:22 resume marcar liquidez, estructura, PDCC, PDH y PDL, y despu?s escalar temporalidades.
+
+**Guardia de interpretaci?n:** este ejemplo de 4H est? ligado a ese rango y no debe colapsarse en una definici?n universal. El D?a 32 posterior define expl?citamente sus t?rminos interno/externo en marco diario. Cada etiqueta debe conservar su temporalidad.
+
+**Estado:** VERIFIED como explicaci?n de PDH/PDL y PDCC y como ejemplo verbal de 4H. PENDING para asignar Daily Bias o seleccionar swings exactos de 4H/diarios en cualquiera de los seis eventos; cada fecha requiere adjudicaci?n del gr?fico y contexto.
 
 ## 3. Día 26 - SMT y Protected High/Low
 
@@ -80,18 +84,23 @@ Los subtítulos son automáticos. Los timestamps permiten regresar al pasaje ori
 
 **Estado:** VERIFIED para el cierre corporal y la necesidad de claridad del IFVG. PENDING para adjudicar qué gap es visualmente claro y relevante en cada evento.
 
-## 5. Día 32 - Estructura interna y externa
+## 5. D?a 32 - Estructura interna y externa
 
-**Marcas de tiempo:** 00:30–01:11; 01:43–02:45; 03:21–04:05; 06:12–06:36.
+**Marcas de tiempo:** 00:30?01:11; 01:43?02:45; 06:40?07:10; 07:44?08:13; 09:36?11:56; 13:15?15:06; 18:55?19:20; 20:02?20:56; 22:06?22:10.
 
-En el marco diario:
+En el marco diario, que el presentador explicita como alcance de estas definiciones:
 - Liquidez interna: FVG de tres velas.
 - Liquidez externa: swing high o swing low diario relevante.
-- Los ejemplos describen desplazamientos entre liquidez externa e interna y después hacia otro extremo externo.
-- Al combinar temporalidades, una zona interna en un marco puede contener movimientos que sean estructura externa en un marco inferior.
-- También se muestran SMT entre NQ y ES como confluencia alrededor de eventos de liquidez externa.
+- Los ejemplos describen desplazamientos de liquidez externa a interna y luego hacia otro nivel externo; es un patr?n ilustrado, no una secuencia garantizada.
+- Al escalar desde Daily a 4H/1H aparecen estructuras y ?reas de liquidez adicionales dentro del marco diario; no todo pivote de temporalidad inferior se convierte por ello en liquidez externa diaria.
+- En varios ejemplos, un cierre de vela m?s all? de un swing relevante se describe como quiebre de estructura. No se proporciona un ancho de pivote ni un selector determinista de swings.
+- La lecci?n tambi?n muestra SMT entre NQ y ES como confluencia alrededor de eventos de liquidez externa.
 
-**Estado:** VERIFIED como definición diaria. PENDING para elegir cuál de los múltiples swings candidatos define el rango externo de cada evento.
+**Ejemplos adicionales:** 07:44?08:13 describe un barrido de low semanal, cierre sobre un swing high y retorno a liquidez interna. 09:36?11:56 muestra una estructura diaria bajista, toma de un swing high y reacci?n/objetivo condicionado por el desplazamiento observado. 13:15?15:06 describe un cierre diario sobre un swing high como se?al de posible agotamiento de la tendencia bajista, no como regla mec?nica de reversi?n. 18:55?19:20 vuelve a enfatizar swings diarios y SMT en liquidez externa.
+
+**Guardia de interpretaci?n:** el D?a 22 presenta un ejemplo separado donde un low de 4H es llamado externo respecto al rango de 4H. Mantener siempre la temporalidad en la etiqueta; no confundir definiciones diarias con un rango 4H.
+
+**Estado:** VERIFIED como definiciones diarias y como descripci?n de ejemplos multi-temporales. PENDING para seleccionar cu?l swing/rango exacto define la estructura externa de cada evento.
 
 ## 6. Día 34 - CISD
 

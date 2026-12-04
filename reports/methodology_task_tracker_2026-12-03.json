@@ -79,7 +79,20 @@
         "fede_primary_caption_audit.py",
         "test_fede_primary_caption_audit.py",
         "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md",
-        "reports/fede_primary_caption_audit_2026-12-03.json"
+        "reports/fede_primary_caption_audit_2026-12-03.json",
+        "FEDE_B2026_STRUCTURE_SEMANTIC_REVIEW_2026-12-03.md",
+        "reports/fede_b2026_external_internal_review_2026-12-03.csv",
+        "fede_b2026_range_nesting_review.py",
+        "test_fede_b2026_range_nesting_review.py",
+        "FEDE_B2026_RANGE_NESTING_REVIEW_2026-12-03.md",
+        "reports/fede_b2026_range_nesting_review_2026-12-03.json",
+        "fede_b2026_daily_fvg_inventory.py",
+        "test_fede_b2026_daily_fvg_inventory.py",
+        "FEDE_B2026_DAILY_FVG_INVENTORY_2026-12-03.md",
+        "reports/fede_b2026_daily_fvg_inventory_2026-12-03.json",
+        "reports/fede_b2026_daily_fvg_candidates_2026-12-03.csv",
+        "reports/fede_b2026_daily_fvg_event_context_2026-12-03.csv",
+        "reports/fede_b2026_daily_fvg_event_summary_2026-12-03.csv"
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",
@@ -102,7 +115,8 @@
         "day37_no_trade",
         "Ten-source caption audit confirms PDH/PDL and PDCC as Daily Bias inputs and the definitive 2026 Asia/NY AM windows. Daily Bias per event remains manual; PDCC is not a standalone binary rule.",
         "The seven F01 source questions now have timestamped caption-based partial answers from the ten-source audit; none is closed. Original audio, exact chart labels and source-matched price levels remain pending. The seven A01 questions remain unchanged.",
-        "The definitive 2026 caption review now partially describes Model 3 fallback conditions and one low-sweep/POI/IFVG example; original audio, readable chart levels, trade direction and Daily Bias relationship remain pending. F01 stays in progress."
+        "The definitive 2026 caption review now partially describes Model 3 fallback conditions and one low-sweep/POI/IFVG example; original audio, readable chart levels, trade direction and Daily Bias relationship remain pending. F01 stays in progress.",
+        "Day 22 captions add a frame-scoped 4H example: the 4H low is external, price action inside the last relevant high/low is internal, and countertrend buys wait for a relevant 1H/4H break or 15m break from a very relevant zone. Day 32 separately defines Daily external swings and Daily internal FVGs. Exact event chart boundaries remain pending."
       ]
     },
     {
@@ -159,7 +173,17 @@
         "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md",
         "reports/fede_primary_caption_audit_2026-12-03.json",
         "reports/methodology_source_review_questions_2026-12-03.json",
-        "reports/methodology_source_review_partial_answers_2026-12-03.json"
+        "reports/methodology_source_review_partial_answers_2026-12-03.json",
+        "FEDE_B2026_STRUCTURE_SEMANTIC_REVIEW_2026-12-03.md",
+        "reports/fede_b2026_external_internal_review_2026-12-03.csv",
+        "METHODOLOGY_F01_A01_PARTIAL_ANSWERS_2026-12-03.md",
+        "fede_b2026_daily_fvg_inventory.py",
+        "test_fede_b2026_daily_fvg_inventory.py",
+        "FEDE_B2026_DAILY_FVG_INVENTORY_2026-12-03.md",
+        "reports/fede_b2026_daily_fvg_inventory_2026-12-03.json",
+        "reports/fede_b2026_daily_fvg_candidates_2026-12-03.csv",
+        "reports/fede_b2026_daily_fvg_event_context_2026-12-03.csv",
+        "reports/fede_b2026_daily_fvg_event_summary_2026-12-03.csv"
       ],
       "blockers": [
         "Seleccion de rango externo y estructura original pendiente; pares candidatos no son estructura adjudicada",
@@ -173,7 +197,10 @@
         "day32_internal_external_structure",
         "day47_top_down",
         "Day 32 defines Daily internal liquidity as a three-candle FVG and external liquidity as a relevant Daily swing; Day 47 adds W/D/4H/1H/15m/5m/1m top-down context. No deterministic swing-selection rule is supplied.",
-        "The structure/POI packet now carries the Day 26/Day 47 Protected High/Low source checklist and seven partial F01 source answers. Candidate ranges remain unselected; manual external-range selections remain zero."
+        "The structure/POI packet now carries the Day 26/Day 47 Protected High/Low source checklist and seven partial F01 source answers. Candidate ranges remain unselected; manual external-range selections remain zero.",
+        "Source-scope reconciliation added: Day 32 Daily external = relevant Daily swing high/low; Daily internal = three-candle FVG. Day 22 also uses external/internal relative to a 4H range in one example and requires a relevant 1H/4H break or 15m break from a very relevant zone before countertrend buys. Labels must retain timeframe; geometric containment is not adjudication. Exact chart boundaries and swing selector remain pending.",
+        "A separate Daily FVG screen now contains 88 candidates (MNQ 32/NQ 31/ES 25) and 242 pre-decision event-context rows. It uses complete three-session-bar windows only; history starts 2026-05-26 and is truncated before that date. No FVG is source-adjudicated for relevance, fill, mitigation, invalidation or target status; exact chart selection remains pending.",
+        "Daily FVG coverage is now explicit: 132 session rows per symbol; MNQ 132 complete/0 incomplete, NQ 131/1, ES 125/7. Incomplete sessions are excluded from three-bar windows, complete early closes retained. Pre-sample history remains unavailable."
       ]
     },
     {

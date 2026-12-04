@@ -24,6 +24,22 @@ Este inventario mide contencion geometrica entre rangos candidatos confirmados d
 - Esta relacion ayuda a inspeccionar posibles jerarquias de rango, pero no decide cual swing define el dealing range.
 - Un candidato puede estar contenido por varios rangos superiores o contener varios rangos inferiores; por eso no se fuerza una jerarquia unica.
 
+## Definiciones de fuente por temporalidad (no inferidas por contencion)
+
+- Day 32, marco diario: liquidez externa = swing high/low diario relevante; liquidez interna = FVG diario de tres velas.
+- Day 22, ejemplo 4H: el low 4H relevante es externo; el movimiento dentro del ultimo high/low relevante de 4H es interno.
+- Conservar la temporalidad en cada etiqueta. Un rango que contiene otro no se convierte automaticamente en estructura externa, y el rango contenido no se convierte automaticamente en liquidez interna.
+- Day 22 dice que una compra contratendencia espera un quiebre relevante en 1H/4H o un quiebre 15m que venga de una zona muy relevante; el ejemplo favorece mientras tanto la tendencia demostrada.
+
+## Hoja manual por evento
+
+- Filas de eventos: 6
+- Campos manuales: 7; completados: 0
+- Inventario Daily FVG separado disponible: True (88 candidatos; 242 contextos evento)
+- Historial Daily FVG completo: False; comienza 2026-05-26
+- Temporalidades del extracto FVG POI intrad?a (minutos): 5, 15, 60, 240
+- CSV: reports/fede_b2026_external_internal_review_2026-12-03.csv
+
 ## Estado
 
 Cero adjudicaciones external/internal; cero Protected High/Low; cero señales u operaciones.
@@ -32,3 +48,4 @@ Cero adjudicaciones external/internal; cero Protected High/Low; cero señales u 
 - JSON: reports/fede_b2026_range_nesting_review_2026-12-03.json
 - Script: fede_b2026_range_nesting_review.py
 - Test: test_fede_b2026_range_nesting_review.py
+- Hoja manual external/internal: reports/fede_b2026_external_internal_review_2026-12-03.csv

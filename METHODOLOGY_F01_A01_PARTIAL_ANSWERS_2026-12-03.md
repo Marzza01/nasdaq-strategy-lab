@@ -4,7 +4,7 @@
 
 Ten additional public storyboard sheets (90 sampled frames) were downloaded and visually inspected. Combined with the previous index: 23 distinct sheets, 207 sampled frames, not continuous video. JPEG identity, timestamps, dimensions and hashes are indexed in the companion JSON. The original frames are not redistributed. Full audio, exact price labels and source-matched market replay remain unverified.
 
-Fabio's public automatic transcripts were reopened for the order-flow guide and live discussion, not merely the page summaries. Fede's rulebook and dated 2026 caption audit were reread; Day 22/32/37 captions were not recovered anew. The latter answers rely on archived extraction, not newly checked speech. All 14 questions now have a partial answer: six archived caption summaries, six reopened automatic-caption passages, two visual-only observations. Zero final adjudications. The original question file remains unchanged.
+Fabio's public automatic transcripts were reopened for the order-flow guide and live discussion, not merely the page summaries. Fede's rulebook and dated 2026 caption audit were reread; Day 22/32/37 captions were not recovered anew. The latter answers rely on archived extraction, not newly checked speech. All 14 questions have partial answers. Evidence now combines archived caption summaries, timestamped Spanish auto-captions, and visual-only observations where speech/chart evidence is unavailable. F01-04 and F01-06 were updated with Day 22/Day 32 timeframe-scoped structure evidence. Zero final adjudications. The original question file remains unchanged.
 
 ## Partial answers and remaining evidence
 
@@ -28,9 +28,9 @@ Missing: Exact POI, timeframe, price, reaction and decision sequence.
 
 ### F01-04 - Estructura y continuacion
 Source: https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=1680s
-Evidence: archived_caption_summary; FEDE_PRIMARY_RULEBOOK_2026-11-28.md section 2
-Preliminary: A lower-timeframe counter-move may fill higher-timeframe inefficiency without reversing primary structure. The archive offers no mechanical swing selector.
-Missing: Which external reference invalidates the structure and how the author identifies it.
+Evidence: Day 22 auto-captions 27:15-32:22; Day 32 00:00:30-07:10; Day 47 top-down 00:34-04:54.
+Preliminary: Day 22 says not to trade against the demonstrated trend merely to predict a reversal. In its 4H example, the relevant 4H low is external liquidity and the movement inside the last relevant 4H high/low is internal. A countertrend buy should wait for a relevant 1H/4H structure break, or a 15m break from a very relevant zone. Day 32 separately defines Daily external liquidity as a relevant Daily swing high/low and Daily internal liquidity as a three-candle Daily FVG. These labels must retain their timeframe; neither lesson gives a deterministic swing selector.
+Missing: Exact swing prices, chart boundaries, and the precise structure-break level in the original example. The six event charts remain unadjudicated.
 
 ### F01-05 - Bias partido
 Source: https://www.youtube.com/watch?v=nc1xNRpbQqk&t=240s
@@ -40,9 +40,9 @@ Missing: Exact reasoning in the negative example, including whether bias is with
 
 ### F01-06 - Estructura interna/externa
 Source: https://www.youtube.com/watch?v=f6s15gIdifA&t=360s
-Evidence: visual_only; reports/methodology_source_visual_index_2026-12-03.json
-Preliminary: Two chart views show local oscillations and highlighted boundaries. Exact external range and timeframe cannot be resolved.
-Missing: Read the marked levels and original explanation.
+Evidence: Day 32 captions 00:00:30-02:45 and 06:40-07:10; Day 47 top-down; visual preview sheet 4; separate 1380m Daily OHLC inventory.
+Preliminary: Day 32 explicitly scopes the terms to Daily: internal liquidity is a three-candle FVG; external liquidity is a relevant Daily swing high/low. Scaling down reveals additional 4H/1H structures inside the Daily framework. A separate geometry screen identifies 88 Daily FVG candidates across MNQ/NQ/ES and 242 event-context rows formed before the six event decisions.
+Missing: Daily OHLC sample starts 2026-05-26, so pre-sample FVGs are unavailable; June 3 has no MNQ/NQ candidate inside this sample, which is not proof none existed earlier. Original chart labels, exact Daily swing/FVG boundaries, and Fede's event-specific relevance selection remain unverified. No FVG is marked active, filled, invalidated, target or selected.
 
 ### F01-07 - Estrategia definitiva 2026
 Source: https://www.youtube.com/watch?v=IzV6U0RjU7k&t=810s

@@ -357,11 +357,11 @@
     {
       "id": "F01-04",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=f6s15gIdifA&t=30s",
-      "evidence_kind": "timestamped_auto_caption",
-      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: Day 32 00:30-02:45; Day 47 00:34-04:54",
-      "provisional_answer": "Day 32 explicitly describes Daily internal liquidity as a three-candle FVG and Daily external liquidity as a relevant swing high/low, with examples moving external-to-internal-to-external. Day 47 places this inside a weekly-to-1m top-down hierarchy. Neither supplies a deterministic swing selector.",
-      "missing_evidence": "Which external reference invalidates structure in each original chart, the selected price level, and the author's visual rationale.",
+      "source_url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=1680s",
+      "evidence_kind": "timestamped_auto_caption_cross_source",
+      "evidence_reference": "Day 22 27:15-32:22; Day 32 00:00:30-07:10; Day 47 00:34-04:54",
+      "provisional_answer": "Day 22 says not to trade against the demonstrated trend merely to predict a reversal. In its worked 4H example, the relevant 4H low is called external liquidity and the area inside the last relevant 4H high/low is internal. The presenter says a countertrend buy should wait for a relevant 1H/4H structure break, or a 15m break originating from a very relevant zone; until then he prefers continuation with the demonstrated trend. Day 32 separately defines Daily external liquidity as a relevant Daily swing high/low and Daily internal liquidity as a three-candle Daily FVG, and says lower-timeframe 4H/1H structures sit inside the Daily framework. These are timeframe-scoped examples, not a deterministic swing selector.",
+      "missing_evidence": "Exact swing prices, last-high/last-low boundaries, source chart labels and the precise structure-break level in the original Day 22 example remain unreadable/unverified. Need source visual/audio adjudication for the six event charts; do not encode a pivot-width rule or treat any lower-timeframe break as a Daily reversal.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -376,12 +376,29 @@
       "eligible_for_trade_signal": false,
       "caption_references": [
         {
+          "video_id": "pF3-VLd0Tgg",
+          "timestamps": [
+            "00:27:15",
+            "00:27:29",
+            "00:28:00",
+            "00:29:05",
+            "00:29:25",
+            "00:30:36",
+            "00:31:05",
+            "00:31:36",
+            "00:32:07"
+          ]
+        },
+        {
           "video_id": "f6s15gIdifA",
           "timestamps": [
             "00:00:30",
             "00:00:48",
             "00:00:54",
-            "00:01:43"
+            "00:01:43",
+            "00:06:40",
+            "00:06:56",
+            "00:07:44"
           ]
         },
         {
@@ -392,6 +409,10 @@
             "00:03:08"
           ]
         }
+      ],
+      "additional_source_urls": [
+        "https://www.youtube.com/watch?v=f6s15gIdifA&t=30s",
+        "https://www.youtube.com/watch?v=IBQs-wdBQ6g&t=34s"
       ]
     },
     {
@@ -451,11 +472,11 @@
     {
       "id": "F01-06",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=f6s15gIdifA&t=30s",
-      "evidence_kind": "timestamped_auto_caption_plus_visual_preview",
-      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: Day 32 00:30-01:43; Day 47 00:34-04:54; reports/methodology_source_visual_index_2026-12-03.json",
-      "provisional_answer": "The captions establish the Daily internal/external definitions and the top-down timeframe hierarchy. The two original chart views still do not expose readable labels or exact boundaries in the available preview.",
-      "missing_evidence": "Read the marked levels and original chart explanation; identify the exact enclosing external range in each view.",
+      "source_url": "https://www.youtube.com/watch?v=f6s15gIdifA&t=360s",
+      "evidence_kind": "timestamped_auto_caption_plus_visual_preview_plus_daily_ohlc_inventory",
+      "evidence_reference": "Day 32 00:00:30-02:45 and 06:40-07:10; Day 47 00:34-04:54; visual preview sheet 4; nominal 1380m Daily OHLC inventory (2026-05-26 to 2026-11-25; complete early closes retained, incomplete sessions excluded)",
+      "provisional_answer": "Day 32 explicitly scopes the terms to Daily: internal liquidity is a three-candle FVG; external liquidity is a relevant Daily swing high/low. It describes external-to-internal-to-external movement and says scaling down reveals additional 4H/1H structures inside the Daily framework. A separate three-candle OHLC screen now identifies 88 Daily FVG candidates across MNQ/NQ/ES and 242 candidates formed before the six event decisions. The sample begins 2026-05-26 and is truncated before that date; June 3 has no MNQ/NQ candidate inside the available sample and one ES candidate. The 320x180 chart preview still does not expose readable labels or exact enclosing boundaries.",
+      "missing_evidence": "Need full pre-2026-05-26 daily history and original chart/audio to verify which Daily swing and FVG Fede actually marked in each view. The 88 geometric candidates are not source-adjudicated for relevance, fill, mitigation, invalidation or target status.",
       "preview_references": [
         {
           "video_id": "f6s15gIdifA",
@@ -469,6 +490,7 @@
       "final_conclusion": null,
       "eligible_for_trade_signal": false,
       "additional_source_urls": [
+        "https://www.youtube.com/watch?v=f6s15gIdifA&t=30s",
         "https://www.youtube.com/watch?v=IBQs-wdBQ6g&t=34s"
       ],
       "caption_references": [
@@ -478,7 +500,24 @@
             "00:00:30",
             "00:00:48",
             "00:00:54",
-            "00:01:43"
+            "00:01:43",
+            "00:02:11",
+            "00:02:24",
+            "00:06:40",
+            "00:06:56",
+            "00:07:44",
+            "00:08:11",
+            "00:09:36",
+            "00:10:21",
+            "00:11:19",
+            "00:13:15",
+            "00:13:53",
+            "00:14:30",
+            "00:14:50",
+            "00:18:55",
+            "00:19:08",
+            "00:20:02",
+            "00:21:06"
           ]
         },
         {

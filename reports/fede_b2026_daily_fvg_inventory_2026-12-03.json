@@ -1,0 +1,60 @@
+{
+  "status": "daily_fvg_three_candle_candidate_inventory_only",
+  "source_rule_reference": "Day 32 00:00:30-00:01:11: Daily internal liquidity described as a three-candle FVG",
+  "source_symbols": {
+    "MNQ": {
+      "candidate_count": 32,
+      "bullish_count": 15,
+      "bearish_count": 17
+    },
+    "NQ": {
+      "candidate_count": 31,
+      "bullish_count": 15,
+      "bearish_count": 16
+    },
+    "ES": {
+      "candidate_count": 25,
+      "bullish_count": 13,
+      "bearish_count": 12
+    }
+  },
+  "total_daily_fvg_candidates": 88,
+  "event_context_rows": 242,
+  "unique_primary_events": 6,
+  "daily_session_timeframe_minutes": 1380,
+  "daily_session_specification": "nominal 18:00-17:00 ET futures session; complete early-close sessions may be 1140 minutes",
+  "sample_history_start": "2026-05-26",
+  "sample_history_end": "2026-11-25",
+  "sample_history_complete": false,
+  "source_session_coverage": {
+    "MNQ": {
+      "daily_rows": 132,
+      "complete_sessions": 132,
+      "incomplete_sessions": 0
+    },
+    "NQ": {
+      "daily_rows": 132,
+      "complete_sessions": 131,
+      "incomplete_sessions": 1
+    },
+    "ES": {
+      "daily_rows": 132,
+      "complete_sessions": 125,
+      "incomplete_sessions": 7
+    }
+  },
+  "event_context_uses_only_fvgs_formed_by_decision": true,
+  "manual_relevance_selections": 0,
+  "manual_source_chart_adjudications": 0,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0,
+  "limitations": [
+    "This is a three-completed-session-bar geometric FVG screen, not a source-validated relevance or lifecycle rule.",
+    "The nominal 1380-minute session bars run 18:00-17:00 ET; complete early-close sessions may contain 1140 minutes. Chart-platform daily boundaries may differ.",
+    "Incomplete source sessions are not used in any three-bar FVG window; the detector does not bridge across an incomplete bar.",
+    "The source history begins 2026-05-26. Earlier Daily FVGs are unavailable, so the first event's zero MNQ/NQ candidates is not evidence that no older Daily FVG existed.",
+    "No fill, mitigation, invalidation, objective, or selection status is inferred.",
+    "Exact source chart labels, original audio, and event-specific relevance remain pending."
+  ]
+}

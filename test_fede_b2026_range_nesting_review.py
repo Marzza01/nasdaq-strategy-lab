@@ -1,6 +1,8 @@
 import unittest
 
-from fede_b2026_range_nesting_review import TF_ORDER, build_nesting
+from fede_b2026_range_nesting_review import (
+    TF_ORDER, SOURCE_SEMANTICS, build_nesting, build_external_internal_review,
+)
 
 
 class RangeNestingInventoryTests(unittest.TestCase):
@@ -39,6 +41,34 @@ class RangeNestingInventoryTests(unittest.TestCase):
             lower = [x for x in str(row.lower_tf_contained_timeframes).split(";") if x]
             self.assertTrue(all(TF_ORDER[x] > rank for x in higher))
             self.assertTrue(all(TF_ORDER[x] < rank for x in lower))
+
+    def test_source_semantics_are_timeframed_not_flattened(self):
+        self.assertIn("Daily swing high or swing low", SOURCE_SEMANTICS["day32_daily_external"])
+        self.assertIn("three-candle Daily FVG", SOURCE_SEMANTICS["day32_daily_internal"])
+        self.assertIn("4H low", SOURCE_SEMANTICS["day22_4h_example_external"])
+        self.assertIn("timeframe-scoped", SOURCE_SEMANTICS["guard"])
+
+    def test_external_internal_worksheet_is_event_specific_and_blank(self):
+        review, summary = build_external_internal_review()
+        self.assertEqual(len(review), 6)
+        self.assertEqual(review.event_id.nunique(), 6)
+        self.assertEqual(summary["manual_fields"], 7)
+        self.assertEqual(summary["manual_fields_populated"], 0)
+        self.assertTrue(summary["daily_fvg_inventory_available"])
+        self.assertEqual(summary["daily_fvg_inventory_candidates"], 88)
+        self.assertEqual(summary["daily_fvg_event_context_rows"], 242)
+        self.assertFalse(summary["daily_fvg_history_complete"])
+        self.assertEqual(summary["daily_fvg_sample_history_start"], "2026-05-26")
+        self.assertEqual(summary["current_fvg_poi_timeframes_minutes"], [5, 15, 60, 240])
+        june3=review.loc[review.trading_date.eq("2026-06-03")].iloc[0]
+        self.assertEqual(june3.candidate_daily_fvg_count_mnq,0)
+        self.assertEqual(june3.candidate_daily_fvg_count_es,1)
+        self.assertEqual(june3.daily_fvg_sample_history_complete,False)
+        self.assertTrue(review.candidate_daily_weekly_pivot_count.gt(0).all())
+        self.assertTrue(review.manual_analysis_timeframe.eq("").all())
+        self.assertTrue(review.manual_selected_external_swing_ref.eq("").all())
+        self.assertTrue(review.manual_selected_internal_liquidity_ref.eq("").all())
+        self.assertTrue(review.review_status.eq("pending").all())
 
     def test_no_external_internal_or_trade_decisions_are_generated(self):
         self.assertEqual(self.summary["source_external_internal_adjudications"], 0)

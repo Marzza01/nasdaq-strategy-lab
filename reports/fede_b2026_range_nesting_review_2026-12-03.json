@@ -45,5 +45,35 @@
     "Pivot widths 1 and 2 remain candidate-generation sensitivities, not Fede rules.",
     "Several candidate ranges can contain one another; no unique range hierarchy is selected.",
     "The June 3 event has only one prior completed weekly candle and no weekly range candidate."
-  ]
+  ],
+  "source_semantics": {
+    "day32_daily_external": "relevant Daily swing high or swing low",
+    "day32_daily_internal": "three-candle Daily FVG",
+    "day22_4h_example_external": "relevant 4H low at the outer edge of the illustrated last-high/last-low range",
+    "day22_4h_example_internal": "price action inside the last relevant 4H high/low range",
+    "guard": "external/internal labels are timeframe-scoped; geometric containment is not source adjudication"
+  },
+  "external_internal_review_worksheet": {
+    "rows": 6,
+    "manual_fields": 7,
+    "manual_fields_populated": 0,
+    "daily_fvg_inventory_available": true,
+    "daily_fvg_inventory_candidates": 88,
+    "daily_fvg_event_context_rows": 242,
+    "daily_fvg_history_complete": false,
+    "daily_fvg_sample_history_start": "2026-05-26",
+    "current_fvg_poi_timeframes_minutes": [
+      5,
+      15,
+      60,
+      240
+    ],
+    "source_semantics": {
+      "day32_daily_external": "relevant Daily swing high or swing low",
+      "day32_daily_internal": "three-candle Daily FVG",
+      "day22_4h_example_external": "relevant 4H low at the outer edge of the illustrated last-high/last-low range",
+      "day22_4h_example_internal": "price action inside the last relevant 4H high/low range",
+      "guard": "external/internal labels are timeframe-scoped; geometric containment is not source adjudication"
+    }
+  }
 }
