@@ -336,6 +336,18 @@
         "trade_signals": 0,
         "backtest_trades": 0,
         "live_orders": 0
+      },
+      "historical_2026_subminute_data_availability_audit": {
+        "review": "FEDE_B2026_SUBMINUTE_DATA_AVAILABILITY_AUDIT_2026-12-04.md",
+        "status": "no_relevant_subminute_data_for_six_events",
+        "same_bar_ambiguous_dates": [
+          "2026-06-03",
+          "2026-10-07",
+          "2026-10-14"
+        ],
+        "relevant_subminute_files_for_six_dates": [],
+        "unrelated_tick_sample": "2026-11-09",
+        "manual_adjudications": 0
       }
     },
     "areas": [
@@ -395,7 +407,7 @@
         "topic": "Six historical event adjudications",
         "status": "not_closed",
         "confirmed": "Six unique candidate events represented by seven chart rows were visually reviewed for chronology. One has distinct in-window penetration/reclaim before IFVG (2026-07-31); three have same-bar penetration/reclaim and unresolved intrabar order; two penetrate outside their candidate window. The 2026-09-25 5m/15m charts are one event. The 2026 M1/M2/M3 framework and FVG/IFVG POI path are now documented as the comparison rubric. Event 197 received an additional chart chronology review: the 5m decision chart was visually reviewed; the 1m context chart file/hash is verified but visual rendering did not complete (FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md): 10:07 penetration, 10:21 reclaim and 10:30 5m IFVG close at 28250.75 on distinct bars; target 28410 is only a proxy.",
-        "open": "All source-specific daily-bias, HTF swing, external/internal liquidity, POI, OB/Breaker, IFVG, entry, stop and target decisions remain blank. The one chronology-valid candidate is not yet a Fede-model pass. Daily history before 2026-05-26 remains unavailable. Each event must be assigned to M1, M2 or M3 with source-matched FVG/POI, liquidity event, IFVG trigger, stop and target; no event is manually adjudicated yet. Event197 still lacks 1H/4H/15m trend, Fede's exact POI, M1-vs-M3 classification, definitive-2026 IFVG rule, actual entry, stop and target. Manual adjudication count remains zero.",
+        "open": "All source-specific daily-bias, HTF swing, external/internal liquidity, POI, OB/Breaker, IFVG, entry, stop and target decisions remain blank. The one chronology-valid candidate is not yet a Fede-model pass. Daily history before 2026-05-26 remains unavailable. Each event must be assigned to M1, M2 or M3 with source-matched FVG/POI, liquidity event, IFVG trigger, stop and target; no event is manually adjudicated yet. Event197 still lacks 1H/4H/15m trend, Fede's exact POI, M1-vs-M3 classification, definitive-2026 IFVG rule, actual entry, stop and target. Manual adjudication count remains zero. The three same-1m-bar ambiguities (2026-06-03, 2026-10-07, 2026-10-14) cannot be resolved from local data: no correctly dated tick/seconds/15s/30s files exist; the only tick sample is 2026-11-09 and is unrelated. See FEDE_B2026_SUBMINUTE_DATA_AVAILABILITY_AUDIT_2026-12-04.md.",
         "visual_chronology_triage_status": "visual_chronology_triage_completed_source_adjudication_open"
       },
       {
