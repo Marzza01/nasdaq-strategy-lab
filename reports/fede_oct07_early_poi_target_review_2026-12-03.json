@@ -1,0 +1,494 @@
+[
+  {
+    "event_id": "oct07-0934-local-1m",
+    "variant": {
+      "tf": 1,
+      "formed_et": "2026-10-07T08:31:00-04:00",
+      "available_et": "2026-10-07T09:38:00-04:00",
+      "direction": -1,
+      "lower": 31217.0,
+      "upper": 31220.25,
+      "close": 31204.5,
+      "formed_before_window": true,
+      "before_selected_decision": true,
+      "manual_model": null,
+      "eligible_for_backtest": false
+    },
+    "summary": [
+      {
+        "event_id": "oct07-0934-local-1m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:38:00-04:00",
+        "poi_tf": 5,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 1567,
+        "formed_fvgs": 308,
+        "contacted_fvgs": 20,
+        "aligned_preexisting_contacted": 9,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 1,
+        "aligned_preexisting_intact_with_later_exit": 1,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 1,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      },
+      {
+        "event_id": "oct07-0934-local-1m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:38:00-04:00",
+        "poi_tf": 15,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 522,
+        "formed_fvgs": 101,
+        "contacted_fvgs": 5,
+        "aligned_preexisting_contacted": 2,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 0,
+        "aligned_preexisting_intact_with_later_exit": 0,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 0,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      },
+      {
+        "event_id": "oct07-0934-local-1m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:38:00-04:00",
+        "poi_tf": 60,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 130,
+        "formed_fvgs": 25,
+        "contacted_fvgs": 0,
+        "aligned_preexisting_contacted": 0,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 0,
+        "aligned_preexisting_intact_with_later_exit": 0,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 0,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      },
+      {
+        "event_id": "oct07-0934-local-1m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:38:00-04:00",
+        "poi_tf": 240,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 28,
+        "formed_fvgs": 4,
+        "contacted_fvgs": 0,
+        "aligned_preexisting_contacted": 0,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 0,
+        "aligned_preexisting_intact_with_later_exit": 0,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 0,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      }
+    ],
+    "qualifying_poi_geometry": [
+      {
+        "first_opposite_close_from_contact_et": "",
+        "formed_et": "2026-10-07T07:10:00-04:00",
+        "lower": 31269.0,
+        "upper": 31298.5,
+        "zone_direction": "bearish",
+        "formed_before_penetration_bar": true,
+        "prior_touch_minutes": 35,
+        "prior_far_edge_reached": false,
+        "prior_tf_body_close_beyond": false,
+        "first_contact_available_et": "2026-10-07T09:34:00-04:00",
+        "contact_phase": "penetration_bar",
+        "first_later_directional_exit_close_et": "2026-10-07T09:35:00-04:00",
+        "first_later_opposite_far_edge_close_et": "",
+        "contact_minutes": 2,
+        "event_id": "oct07-0934-local-1m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:38:00-04:00",
+        "poi_tf": 5,
+        "candidate_direction": "short",
+        "direction_aligned": true,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      }
+    ],
+    "targets": {
+      "1": {
+        "levels": [
+          {
+            "target_proxy_type": "prev_week_low",
+            "target_proxy_price": 30356.5,
+            "target_proxy_source": "completed_prior_period_context",
+            "target_proxy_distance_points": 848.0,
+            "target_proxy_direction": -1
+          }
+        ],
+        "nearest_path": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "2": {
+        "levels": [
+          {
+            "target_proxy_type": "prev_week_low",
+            "target_proxy_price": 30356.5,
+            "target_proxy_source": "completed_prior_period_context",
+            "target_proxy_distance_points": 848.0,
+            "target_proxy_direction": -1
+          }
+        ],
+        "nearest_path": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "manual_bias": null,
+    "manual_model": null,
+    "manual_target": null,
+    "source_validated": false,
+    "eligible_for_backtest": false
+  },
+  {
+    "event_id": "oct07-0934-local-2m",
+    "variant": {
+      "tf": 2,
+      "formed_et": "2026-10-07T08:34:00-04:00",
+      "available_et": "2026-10-07T09:38:00-04:00",
+      "direction": -1,
+      "lower": 31228.75,
+      "upper": 31233.5,
+      "close": 31204.5,
+      "formed_before_window": true,
+      "before_selected_decision": true,
+      "manual_model": null,
+      "eligible_for_backtest": false
+    },
+    "summary": [
+      {
+        "event_id": "oct07-0934-local-2m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:38:00-04:00",
+        "poi_tf": 5,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 1567,
+        "formed_fvgs": 308,
+        "contacted_fvgs": 20,
+        "aligned_preexisting_contacted": 9,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 1,
+        "aligned_preexisting_intact_with_later_exit": 1,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 1,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      },
+      {
+        "event_id": "oct07-0934-local-2m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:38:00-04:00",
+        "poi_tf": 15,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 522,
+        "formed_fvgs": 101,
+        "contacted_fvgs": 5,
+        "aligned_preexisting_contacted": 2,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 0,
+        "aligned_preexisting_intact_with_later_exit": 0,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 0,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      },
+      {
+        "event_id": "oct07-0934-local-2m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:38:00-04:00",
+        "poi_tf": 60,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 130,
+        "formed_fvgs": 25,
+        "contacted_fvgs": 0,
+        "aligned_preexisting_contacted": 0,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 0,
+        "aligned_preexisting_intact_with_later_exit": 0,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 0,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      },
+      {
+        "event_id": "oct07-0934-local-2m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:38:00-04:00",
+        "poi_tf": 240,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 28,
+        "formed_fvgs": 4,
+        "contacted_fvgs": 0,
+        "aligned_preexisting_contacted": 0,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 0,
+        "aligned_preexisting_intact_with_later_exit": 0,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 0,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      }
+    ],
+    "qualifying_poi_geometry": [
+      {
+        "first_opposite_close_from_contact_et": "",
+        "formed_et": "2026-10-07T07:10:00-04:00",
+        "lower": 31269.0,
+        "upper": 31298.5,
+        "zone_direction": "bearish",
+        "formed_before_penetration_bar": true,
+        "prior_touch_minutes": 35,
+        "prior_far_edge_reached": false,
+        "prior_tf_body_close_beyond": false,
+        "first_contact_available_et": "2026-10-07T09:34:00-04:00",
+        "contact_phase": "penetration_bar",
+        "first_later_directional_exit_close_et": "2026-10-07T09:35:00-04:00",
+        "first_later_opposite_far_edge_close_et": "",
+        "contact_minutes": 2,
+        "event_id": "oct07-0934-local-2m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:38:00-04:00",
+        "poi_tf": 5,
+        "candidate_direction": "short",
+        "direction_aligned": true,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      }
+    ],
+    "targets": {
+      "1": {
+        "levels": [
+          {
+            "target_proxy_type": "prev_week_low",
+            "target_proxy_price": 30356.5,
+            "target_proxy_source": "completed_prior_period_context",
+            "target_proxy_distance_points": 848.0,
+            "target_proxy_direction": -1
+          }
+        ],
+        "nearest_path": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "2": {
+        "levels": [
+          {
+            "target_proxy_type": "prev_week_low",
+            "target_proxy_price": 30356.5,
+            "target_proxy_source": "completed_prior_period_context",
+            "target_proxy_distance_points": 848.0,
+            "target_proxy_direction": -1
+          }
+        ],
+        "nearest_path": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "manual_bias": null,
+    "manual_model": null,
+    "manual_target": null,
+    "source_validated": false,
+    "eligible_for_backtest": false
+  },
+  {
+    "event_id": "oct07-0934-local-3m",
+    "variant": {
+      "tf": 3,
+      "formed_et": "2026-10-07T08:36:00-04:00",
+      "available_et": "2026-10-07T09:39:00-04:00",
+      "direction": -1,
+      "lower": 31228.75,
+      "upper": 31233.25,
+      "close": 31166.0,
+      "formed_before_window": true,
+      "before_selected_decision": true,
+      "manual_model": null,
+      "eligible_for_backtest": false
+    },
+    "summary": [
+      {
+        "event_id": "oct07-0934-local-3m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:39:00-04:00",
+        "poi_tf": 5,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 1567,
+        "formed_fvgs": 308,
+        "contacted_fvgs": 26,
+        "aligned_preexisting_contacted": 13,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 1,
+        "aligned_preexisting_intact_with_later_exit": 1,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 1,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      },
+      {
+        "event_id": "oct07-0934-local-3m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:39:00-04:00",
+        "poi_tf": 15,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 522,
+        "formed_fvgs": 101,
+        "contacted_fvgs": 7,
+        "aligned_preexisting_contacted": 4,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 0,
+        "aligned_preexisting_intact_with_later_exit": 0,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 0,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      },
+      {
+        "event_id": "oct07-0934-local-3m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:39:00-04:00",
+        "poi_tf": 60,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 130,
+        "formed_fvgs": 25,
+        "contacted_fvgs": 2,
+        "aligned_preexisting_contacted": 1,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 0,
+        "aligned_preexisting_intact_with_later_exit": 0,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 0,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      },
+      {
+        "event_id": "oct07-0934-local-3m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:39:00-04:00",
+        "poi_tf": 240,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "closed_bars": 28,
+        "formed_fvgs": 4,
+        "contacted_fvgs": 0,
+        "aligned_preexisting_contacted": 0,
+        "aligned_preexisting_not_filled_or_tf_invalid_before_pen": 0,
+        "aligned_preexisting_intact_with_later_exit": 0,
+        "aligned_preexisting_intact_exit_no_opposite_close_through_decision": 0,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      }
+    ],
+    "qualifying_poi_geometry": [
+      {
+        "first_opposite_close_from_contact_et": "",
+        "formed_et": "2026-10-07T07:10:00-04:00",
+        "lower": 31269.0,
+        "upper": 31298.5,
+        "zone_direction": "bearish",
+        "formed_before_penetration_bar": true,
+        "prior_touch_minutes": 35,
+        "prior_far_edge_reached": false,
+        "prior_tf_body_close_beyond": false,
+        "first_contact_available_et": "2026-10-07T09:34:00-04:00",
+        "contact_phase": "penetration_bar",
+        "first_later_directional_exit_close_et": "2026-10-07T09:35:00-04:00",
+        "first_later_opposite_far_edge_close_et": "",
+        "contact_minutes": 2,
+        "event_id": "oct07-0934-local-3m",
+        "sweep_group_id": "oct07-0934-local",
+        "trading_date": "2026-10-07",
+        "decision_et": "2026-10-07T09:39:00-04:00",
+        "poi_tf": 5,
+        "candidate_direction": "short",
+        "direction_aligned": true,
+        "history_first_session": "2026-09-30",
+        "history_sessions": 6,
+        "manual_review_required": true,
+        "eligible_for_trade_signal": false
+      }
+    ],
+    "targets": {
+      "1": {
+        "levels": [
+          {
+            "target_proxy_type": "prev_week_low",
+            "target_proxy_price": 30356.5,
+            "target_proxy_source": "completed_prior_period_context",
+            "target_proxy_distance_points": 809.5,
+            "target_proxy_direction": -1
+          }
+        ],
+        "nearest_path": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "2": {
+        "levels": [
+          {
+            "target_proxy_type": "prev_week_low",
+            "target_proxy_price": 30356.5,
+            "target_proxy_source": "completed_prior_period_context",
+            "target_proxy_distance_points": 809.5,
+            "target_proxy_direction": -1
+          }
+        ],
+        "nearest_path": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "manual_bias": null,
+    "manual_model": null,
+    "manual_target": null,
+    "source_validated": false,
+    "eligible_for_backtest": false
+  }
+]
