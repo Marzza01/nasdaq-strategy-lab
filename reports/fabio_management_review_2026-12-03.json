@@ -1,0 +1,72 @@
+[
+  {
+    "model": "drift",
+    "source": "IQCapital interview HUYBdYnXUNc; archived FABIO_SOURCE_RULEBOOK_2026-12-01.md",
+    "source_described_examples": [
+      "trailing behind relevant aggression",
+      "risk-to-zero after confirmed absorption/second box in example",
+      "no partials in this NQ model"
+    ],
+    "model_specific_evidence": {
+      "regime": null,
+      "aggression_reference": null,
+      "box_configuration": null,
+      "risk_to_zero_trigger": null,
+      "trailing_reference": null
+    },
+    "entry": null,
+    "initial_stop": null,
+    "target": null,
+    "stop_changes": [],
+    "source_example_verified": false,
+    "status": "needs_original_management_evidence",
+    "eligible_for_backtest": false,
+    "live_authorized": false
+  },
+  {
+    "model": "candle_profile",
+    "source": "IQCapital interview HUYBdYnXUNc; archived FABIO_SOURCE_RULEBOOK_2026-12-01.md",
+    "source_described_examples": [
+      "stop beyond relevant value area",
+      "1:1 example, sometimes 1:2 with absorption",
+      "wait for realignment after take profit"
+    ],
+    "model_specific_evidence": {
+      "regime": null,
+      "value_area_reference": null,
+      "target_multiple_evidence": null,
+      "realignment_rule": null
+    },
+    "entry": null,
+    "initial_stop": null,
+    "target": null,
+    "stop_changes": [],
+    "source_example_verified": false,
+    "status": "needs_original_management_evidence",
+    "eligible_for_backtest": false,
+    "live_authorized": false
+  },
+  {
+    "model": "balance",
+    "source": "IQCapital interview HUYBdYnXUNc and Orderflow Guide Pz8f0wWW12M; archived rulebook",
+    "source_described_examples": [
+      "balance edge and opposing aggression",
+      "avoid against accepted value outside balance"
+    ],
+    "model_specific_evidence": {
+      "regime": null,
+      "balance_reference": null,
+      "rejection_reference": null,
+      "invalidation_reference": null,
+      "target_reference": null
+    },
+    "entry": null,
+    "initial_stop": null,
+    "target": null,
+    "stop_changes": [],
+    "source_example_verified": false,
+    "status": "needs_original_management_evidence",
+    "eligible_for_backtest": false,
+    "live_authorized": false
+  }
+]

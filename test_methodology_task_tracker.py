@@ -13,9 +13,9 @@ class TestMethodologyTaskTracker(unittest.TestCase):
         d=json.loads((R/"methodology_task_tracker_2026-12-03.json").read_text(encoding="utf-8"))
         tasks=d["tasks"]
         self.assertEqual([x["id"] for x in tasks],[f"F{i:02d}" for i in range(1,11)]+[f"A{i:02d}" for i in range(1,11)]+[f"V{i:02d}" for i in range(1,9)])
-        self.assertEqual([x["id"] for x in tasks if x["status"]=="in_progress"],["F01","F02","F03","F04","F05","F06","F07","A01","A02","A03","A04","A05","A06","A07","A08"])
+        self.assertEqual([x["id"] for x in tasks if x["status"]=="in_progress"],["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","A01","A02","A03","A04","A05","A06","A07","A08","A10"])
         self.assertEqual(sum(x["status"]=="blocked" for x in tasks),8)
-        self.assertEqual(sum(x["status"]=="pending" for x in tasks),5)
+        self.assertEqual(sum(x["status"]=="pending" for x in tasks),1)
         self.assertEqual(sum(x["status"]=="complete" for x in tasks),0)
         self.assertFalse(any("?" in x["task"] for x in tasks))
         for task in tasks:
