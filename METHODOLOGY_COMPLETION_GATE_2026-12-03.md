@@ -124,3 +124,8 @@ Across the 50 Bootcamp captions, Breaker appears in Days 31, 38 and 44: Day 31 l
 ## Fabio ORB/IVB causal path audit - 2026-12-04
 
 The same NQZ6 2026-11-09 sample was replayed to a fixed 11:00 ET cutoff for 15m, 30m and 60m opening ranges. First range-edge returns followed the first strict breakout by 0.003999s, 0.647993s and 0.004989s respectively, all within the same one-minute bucket as the breakout. They are raw boundary returns, not source-qualified retests. POC/VAL were not crossed after the first bullish breakout by the cutoff; VAH was crossed only in the 15m and 60m cases. Completed minute bars include prints before and after the events, so their delta/price response is descriptive, not event-local confirmation. No Model 1/2 signal, trade, P&L or backtest was generated. A03/A04 remain in progress; exact reload band, retest acceptance, proprietary IVB projections and multi-session validation remain open. See FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md.
+
+
+## Fede causal swing break audit - 2026-12-04
+
+A new six-event candidate audit evaluates the last two confirmed 15m/60m/240m swing candidates at pivot widths 1 and 2. It records strict wick excursions and candle closes beyond each supplied candidate at the pre-penetration freeze and IFVG decision cutoffs. The 151 decision-time candidate rows contain 58 same-bar wick+close outcomes, 17 wick-only outcomes, 18 wick-then-later-close outcomes and 58 with no strict wick breach. These are overlapping candidate sensitivities, not adjudicated swings. Zero manual causal-swing selections and zero BOS/CHoCH/MSS labels were generated. Definitive-2026 swing selection, internal/external scope and break qualification remain open. See FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md.

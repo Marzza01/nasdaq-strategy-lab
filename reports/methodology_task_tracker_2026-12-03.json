@@ -245,7 +245,8 @@
         "FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md",
         "reports/fede_2024_ifvg_entry_types_a_plus_confirmations_2026-12-04.json",
         "FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md",
-        "reports/fede_structure_external_internal_primary_review_2026-12-04.json"
+        "reports/fede_structure_external_internal_primary_review_2026-12-04.json",
+        "FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md; fede_causal_swing_break_audit.py; test_fede_causal_swing_break_audit.py; reports/fede_causal_swing_break_audit_2026-12-04.json - 151 candidate swing rows across six events and 15m/60m/240m width-1/2 sensitivities; wick-only and close-beyond observations are separated without selecting scope or structure labels."
       ],
       "evidence_notes": [
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Describes MSS/CHoCH after a liquidity sweep and higher-timeframe structure context.",
@@ -272,7 +273,8 @@
         "Model 3 chart frames reviewed; a prior low is taken without close below, followed by recovery above a relevant high. This is one visual example, not a universal pivot-selection rule; six-event gallery still pending.",
         "The 2024 video does not define exact external/internal swing selection, break qualification, protected swing or structure invalidation.",
         "The 2024 A+ source defines external swing examples relative to adjacent candles, but does not adjudicate exact 2026 event swings or the current selector.",
-        "Exact 2026 swing selector, timeframe-specific pivot length, external/internal boundary and BOS/CHoCH close-vs-wick rules remain open; do not hard-code a universal three-candle pivot."
+        "Exact 2026 swing selector, timeframe-specific pivot length, external/internal boundary and BOS/CHoCH close-vs-wick rules remain open; do not hard-code a universal three-candle pivot.",
+        "151 candidate rows are sensitivity inventory only: 58 wick+close same bar, 17 wick-only, 18 wick then later close, 58 no strict wick breach. Zero manual causal-swing selections and zero structure labels; definitive-2026 swing selector, internal/external scope and BOS/CHoCH qualification remain unresolved."
       ]
     },
     {
