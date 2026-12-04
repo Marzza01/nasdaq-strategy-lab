@@ -51,7 +51,10 @@
         "reports/fede_oct07_case_adjudication_2026-12-03.json",
         "METHODOLOGY_FEDE_OCT07_EARLY_POI_TARGET_2026-12-03.md",
         "fede_oct07_early_poi_target_review.py",
-        "reports/fede_oct07_early_poi_target_review_2026-12-03.json"
+        "reports/fede_oct07_early_poi_target_review_2026-12-03.json",
+        "METHODOLOGY_EXTERNAL_SAMPLE_AUDIT_2026-12-03.md",
+        "fede_external_sample_audit.py",
+        "reports/fede_external_sample_audit_2026-12-03.json"
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",
@@ -485,7 +488,8 @@
       "status": "pending",
       "evidence": [
         "METHODOLOGY_PREWINDOW_REVIEW_AND_INTAKE_GUARD_2026-12-03.md",
-        "fabio_multiday_intake.py"
+        "fabio_multiday_intake.py",
+        "METHODOLOGY_EXTERNAL_SAMPLE_AUDIT_2026-12-03.md"
       ],
       "blockers": [
         "Full observed matched RTH pair weeks required; no new source data acquired"

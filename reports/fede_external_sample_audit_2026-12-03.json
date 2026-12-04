@@ -1,0 +1,305 @@
+{
+  "source": "https://marketparquet.com/api/data/sample/futures_intraday_sample.zip",
+  "sha256": "f2519651e953edaf543e5dfdcabb4d3d749e46ca7d329e8f3856565902825f6b",
+  "bytes": 1657074,
+  "price_basis": "continuous ratio-adjusted",
+  "timestamp_basis": "NY local bar open per README",
+  "sessions": {
+    "ES": {
+      "rows": 6540,
+      "sessions": {
+        "2026-04-06": {
+          "minutes": 1020,
+          "complete": false
+        },
+        "2026-04-07": {
+          "minutes": 1380,
+          "complete": true
+        },
+        "2026-04-08": {
+          "minutes": 1380,
+          "complete": true
+        },
+        "2026-04-09": {
+          "minutes": 1380,
+          "complete": true
+        },
+        "2026-04-10": {
+          "minutes": 1380,
+          "complete": true
+        }
+      },
+      "off_tick_grid_fields": 25386
+    },
+    "MNQ": {
+      "rows": 6540,
+      "sessions": {
+        "2026-04-06": {
+          "minutes": 1020,
+          "complete": false
+        },
+        "2026-04-07": {
+          "minutes": 1380,
+          "complete": true
+        },
+        "2026-04-08": {
+          "minutes": 1380,
+          "complete": true
+        },
+        "2026-04-09": {
+          "minutes": 1380,
+          "complete": true
+        },
+        "2026-04-10": {
+          "minutes": 1380,
+          "complete": true
+        }
+      },
+      "off_tick_grid_fields": 25274
+    },
+    "NQ": {
+      "rows": 6540,
+      "sessions": {
+        "2026-04-06": {
+          "minutes": 1020,
+          "complete": false
+        },
+        "2026-04-07": {
+          "minutes": 1380,
+          "complete": true
+        },
+        "2026-04-08": {
+          "minutes": 1380,
+          "complete": true
+        },
+        "2026-04-09": {
+          "minutes": 1380,
+          "complete": true
+        },
+        "2026-04-10": {
+          "minutes": 1380,
+          "complete": true
+        }
+      },
+      "off_tick_grid_fields": 25319
+    }
+  },
+  "reconciliation": [
+    {
+      "symbol": "ES",
+      "tf": 5,
+      "bars": 1308,
+      "mismatched_bars": 3,
+      "max_abs_difference": {
+        "open": 0.0,
+        "high": 1.0198990420522023,
+        "low": 0.0,
+        "close": 52.887145361683,
+        "volume": 8860.0
+      },
+      "mismatched_fields": {
+        "open": 0,
+        "high": 1,
+        "low": 0,
+        "close": 3,
+        "volume": 3
+      },
+      "volume_mismatch_bars": 3,
+      "mismatched_timestamps": [
+        "2026-04-07T18:30:00",
+        "2026-04-08T18:30:00",
+        "2026-04-09T18:30:00"
+      ]
+    },
+    {
+      "symbol": "ES",
+      "tf": 30,
+      "bars": 218,
+      "mismatched_bars": 161,
+      "max_abs_difference": {
+        "open": 0.010000000000218279,
+        "high": 0.010065814770314319,
+        "low": 0.010000000000218279,
+        "close": 0.010000000000218279,
+        "volume": 0.0
+      },
+      "mismatched_fields": {
+        "open": 78,
+        "high": 75,
+        "low": 88,
+        "close": 84,
+        "volume": 0
+      },
+      "volume_mismatch_bars": 0,
+      "mismatched_timestamps": null
+    },
+    {
+      "symbol": "ES",
+      "tf": 60,
+      "bars": 109,
+      "mismatched_bars": 80,
+      "max_abs_difference": {
+        "open": 0.010000000000218279,
+        "high": 0.010018028204285656,
+        "low": 0.010000000000218279,
+        "close": 0.010000000000218279,
+        "volume": 0.0
+      },
+      "mismatched_fields": {
+        "open": 39,
+        "high": 38,
+        "low": 44,
+        "close": 45,
+        "volume": 0
+      },
+      "volume_mismatch_bars": 0,
+      "mismatched_timestamps": null
+    },
+    {
+      "symbol": "MNQ",
+      "tf": 5,
+      "bars": 1308,
+      "mismatched_bars": 4,
+      "max_abs_difference": {
+        "open": 0.0,
+        "high": 127.28796478057848,
+        "low": 4.339434809531667,
+        "close": 129.32840858579948,
+        "volume": 21200.0
+      },
+      "mismatched_fields": {
+        "open": 0,
+        "high": 1,
+        "low": 1,
+        "close": 4,
+        "volume": 4
+      },
+      "volume_mismatch_bars": 4,
+      "mismatched_timestamps": [
+        "2026-04-06T18:35:00",
+        "2026-04-07T18:35:00",
+        "2026-04-08T18:35:00",
+        "2026-04-09T18:35:00"
+      ]
+    },
+    {
+      "symbol": "MNQ",
+      "tf": 30,
+      "bars": 218,
+      "mismatched_bars": 173,
+      "max_abs_difference": {
+        "open": 0.010000000002037268,
+        "high": 0.010000000002037268,
+        "low": 0.010000000002037268,
+        "close": 0.010000000002037268,
+        "volume": 0.0
+      },
+      "mismatched_fields": {
+        "open": 79,
+        "high": 92,
+        "low": 103,
+        "close": 82,
+        "volume": 0
+      },
+      "volume_mismatch_bars": 0,
+      "mismatched_timestamps": null
+    },
+    {
+      "symbol": "MNQ",
+      "tf": 60,
+      "bars": 109,
+      "mismatched_bars": 88,
+      "max_abs_difference": {
+        "open": 0.010000000002037268,
+        "high": 0.010000000002037268,
+        "low": 0.010000000002037268,
+        "close": 0.010000000002037268,
+        "volume": 0.0
+      },
+      "mismatched_fields": {
+        "open": 42,
+        "high": 45,
+        "low": 54,
+        "close": 44,
+        "volume": 0
+      },
+      "volume_mismatch_bars": 0,
+      "mismatched_timestamps": null
+    },
+    {
+      "symbol": "NQ",
+      "tf": 5,
+      "bars": 1308,
+      "mismatched_bars": 4,
+      "max_abs_difference": {
+        "open": 0.0,
+        "high": 127.25884215975748,
+        "low": 3.5701870940501976,
+        "close": 133.6298419404484,
+        "volume": 4897.0
+      },
+      "mismatched_fields": {
+        "open": 0,
+        "high": 2,
+        "low": 1,
+        "close": 4,
+        "volume": 4
+      },
+      "volume_mismatch_bars": 4,
+      "mismatched_timestamps": [
+        "2026-04-06T18:35:00",
+        "2026-04-07T18:35:00",
+        "2026-04-08T18:35:00",
+        "2026-04-09T18:35:00"
+      ]
+    },
+    {
+      "symbol": "NQ",
+      "tf": 30,
+      "bars": 218,
+      "mismatched_bars": 154,
+      "max_abs_difference": {
+        "open": 0.011479722685180604,
+        "high": 0.012461883154173847,
+        "low": 0.01116052053112071,
+        "close": 0.01179892483560252,
+        "volume": 0.0
+      },
+      "mismatched_fields": {
+        "open": 93,
+        "high": 87,
+        "low": 105,
+        "close": 82,
+        "volume": 0
+      },
+      "volume_mismatch_bars": 0,
+      "mismatched_timestamps": null
+    },
+    {
+      "symbol": "NQ",
+      "tf": 60,
+      "bars": 109,
+      "mismatched_bars": 78,
+      "max_abs_difference": {
+        "open": 0.011086858496128116,
+        "high": 0.012461883154173847,
+        "low": 0.011111412506579654,
+        "close": 0.01179892483560252,
+        "volume": 0.0
+      },
+      "mismatched_fields": {
+        "open": 43,
+        "high": 46,
+        "low": 55,
+        "close": 41,
+        "volume": 0
+      },
+      "volume_mismatch_bars": 0,
+      "mismatched_timestamps": null
+    }
+  ],
+  "raw_ticks": false,
+  "approved_for_strategy": false,
+  "approved_for_backtest": false,
+  "quarantined": true
+}
