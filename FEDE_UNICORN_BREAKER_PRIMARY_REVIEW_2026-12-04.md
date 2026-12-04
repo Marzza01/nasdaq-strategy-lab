@@ -39,6 +39,14 @@ Date: 2026-12-04
 
 The selected frames support a structure-break level/area interpretation, but do not reveal a deterministic candle selection or exact zone boundary. Do not derive an automated rectangle from these screenshots.
 
+## Cross-checks across the official Bootcamp
+
+- **Day 31 — Trading plan (00:17:11–00:17:20):** FVG, Order Block and Breaker Block are listed as distinct higher-timeframe POI choices, including 4H, 1H and Daily areas.
+- **Day 38 — Mi estrategia de por vida (00:09:09–00:09:20; 00:12:55–00:13:28):** Fede again lists FVG, OB and Breaker as separate POI options. After a relevant liquidity sweep, price may react to one of these areas; a lower-timeframe refinement can isolate a smaller OB.
+- **Day 44 — Backtesting My Forex Strategy (00:26:10–00:26:35):** a Forex example explicitly reacts from a Breaker Block. It confirms practical POI use in another market, but does not define formation or lifecycle.
+
+These cross-checks support Breaker as a distinct POI category and show it used after liquidity/structure context. They do not supply the missing qualifying swing, exact candle boundary, retest or invalidation rule.
+
 ## What is now primary-supported
 
 1. A Breaker is not merely any block that overlaps geometrically with an FVG.

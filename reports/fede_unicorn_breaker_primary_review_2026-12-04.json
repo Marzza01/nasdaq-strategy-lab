@@ -16,7 +16,14 @@
     "sha256": "1768db1e3ce87d873761c58fdbc967954836ec697a2ce3a11926879683576e8c"
   },
   "visual_review": {
-    "frames_reviewed": ["00:05:19", "00:05:28", "00:05:38", "00:06:55", "00:07:05", "00:07:15"],
+    "frames_reviewed": [
+      "00:05:19",
+      "00:05:28",
+      "00:05:38",
+      "00:06:55",
+      "00:07:05",
+      "00:07:15"
+    ],
     "resolution": "720p",
     "observations": [
       "MNQ June 2024 1-minute chart shows a horizontal level near the prior structure area, not a fully bounded candle rectangle labelled Breaker.",
@@ -77,5 +84,42 @@
   "implementation_decision": "Upgrade Breaker from POI-only mention to primary-supported partial definition. Keep the detector disabled until qualifying break, exact boundary, retest and invalidation/expiry are primary-source verified. Keep the 2024 Unicorn model separate from the definitive 2026 model.",
   "trade_signals": 0,
   "backtest_trades": 0,
-  "live_orders": 0
+  "live_orders": 0,
+  "cross_source_poi_role": {
+    "day31": {
+      "title": "Trading plan",
+      "video_id": "8-gG13AyuSA",
+      "caption_track": "es",
+      "caption_cues": 1314,
+      "sha256": "0228cbf748902a021f2ebe6177e70b177b84732e43802b05b38020bec39e44c1",
+      "timestamps": [
+        "00:17:11-00:17:20"
+      ],
+      "finding": "Lists FVG, Order Block and Breaker Block as possible higher-timeframe POIs, including 4H, 1H and Daily areas."
+    },
+    "day38": {
+      "title": "Mi estrategia de por vida",
+      "video_id": "VYPi2B-B7aw",
+      "caption_track": "es",
+      "caption_cues": 2350,
+      "sha256": "177feda8e4380e7b0f02ee08b8af62f08dcad21e77eb886eae00a8a03ea3386b",
+      "timestamps": [
+        "00:09:09-00:09:20",
+        "00:12:55-00:13:28"
+      ],
+      "finding": "Lists FVG, Order Block and Breaker as distinct POI options. After a relevant liquidity sweep, price may react to one of these POIs; lower-timeframe refinement can isolate a smaller OB."
+    },
+    "day44": {
+      "title": "Backtesting My Forex Strategy",
+      "video_id": "2AX0Qx054CQ",
+      "caption_track": "es",
+      "caption_cues": 1536,
+      "sha256": "e0cb7fa1ff428453c8e6fefb692298eb396155e477327153c60b8825bcbba209",
+      "timestamps": [
+        "00:26:10-00:26:35"
+      ],
+      "finding": "A Forex backtesting example says price is reacting to a Breaker Block; it demonstrates POI use but does not define Breaker formation, zone boundary or lifecycle."
+    },
+    "conclusion": "Days31/38 support Breaker as a distinct HTF POI category alongside FVG and OB; Day44 supplies a separate Forex reaction example. These sources do not close the Breaker lifecycle."
+  }
 }

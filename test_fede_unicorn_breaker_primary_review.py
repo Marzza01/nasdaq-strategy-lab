@@ -45,6 +45,14 @@ class FedeUnicornBreakerPrimaryReviewTests(unittest.TestCase):
         self.assertIn("single gap", finding["finding"])
         self.assertIn("liquidity", finding["finding"])
 
+    def test_bootcamp_crosschecks_keep_breaker_as_distinct_poi(self):
+        cross=self.data["cross_source_poi_role"]
+        self.assertEqual(cross["day31"]["video_id"],"8-gG13AyuSA")
+        self.assertEqual(cross["day38"]["video_id"],"VYPi2B-B7aw")
+        self.assertEqual(cross["day44"]["video_id"],"2AX0Qx054CQ")
+        self.assertIn("distinct HTF POI category",cross["conclusion"])
+        self.assertIn("does not define Breaker formation",cross["day44"]["finding"])
+
     def test_full_lifecycle_gaps_remain_open(self):
         open_items = " ".join(self.data["unresolved_breaker_lifecycle"])
         for term in ("close-versus-wick", "Exact zone boundary", "Retest depth", "Invalidation"):

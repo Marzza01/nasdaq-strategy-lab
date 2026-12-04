@@ -106,6 +106,11 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         ob_area={x["topic"]:x for x in self.data["fede"]["areas"]}["Order Blocks"]
         self.assertIn("decisional OB",ob_area["confirmed"])
         self.assertIn("refinement changes mitigation",ob_area["open"])
+        breaker_source=sources["historical_2025_breaker_poi_crosscheck"]
+        self.assertEqual(breaker_source["video_id"],"2AX0Qx054CQ")
+        breaker_area={x["topic"]:x for x in self.data["fede"]["areas"]}["Breaker Blocks"]
+        self.assertIn("Day44",breaker_area["confirmed"])
+        self.assertIn("retest depth",breaker_area["open"].lower())
 
     def test_fabio_methods_are_separated_and_mbo_gap_is_explicit(self):
         topics={x["topic"]:x for x in self.data["fabio"]["areas"]}
