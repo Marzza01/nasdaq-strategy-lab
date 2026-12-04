@@ -16,16 +16,19 @@ are retained as history.
   OK, 127.449 seconds, exit code 0. Use the project virtual environment; the global
   Python 3.14 installation lacks pandas, pyarrow and tzdata.
 - Fede source research: 50/50 official Bootcamp lesson caption tracks recovered
-  (65,814 cues); the definitive 2026 video is separately captioned and partially
-  reviewed visually. Fourteen tools/platforms are inventoried. ICT Killzones + Pivots
+  (65,814 cues); the official playlist has 57 entries (50 lessons + 7 shorts) and
+  its first 50 video IDs match the archive. The 2024 strategy, Unicorn/IFVG and SMT
+  videos plus 2025 IFVG and SMT sources are separately indexed; the definitive
+  2026 video is separately captioned and partially reviewed visually. Fourteen tools/platforms are inventoried. ICT Killzones + Pivots
   [TFO] by tradeforopp is identified from Fede's primary video and the official
   TradingView listing; his exact historical revision, saved session times/timezone,
   pivot body/wick semantics and current 2026 usage remain open.
-- Fede methodology: historical OB rules are partially documented. Primary captions
-  identify Breaker as a POI but do not define its lifecycle; a third-party Scribd
-  mirror contains a provisional 2024 description, not primary verification. The
-  Breaker detector remains disabled. The 2024 mirror's CISD open-anchor statement
-  conflicts with the 2025 Day 34 primary caption; keep the version conflict open.
+- Fede methodology: a 2024 primary Unicorn video partially defines Breaker as the
+  area where price previously broke structure and often rejects; the full lifecycle
+  remains open, so the detector stays disabled. A 2024 SMT source confirms the
+  one-sweeps/other-does-not divergence between correlated pairs. 2025 primary IFVG
+  videos define continuation and rebalance variants, but they remain version-scoped.
+  Daily Bias calculation, CISD anchor conflict and the distinct-but-undefined VPR/BPR terms remain unresolved.
 - Fede B-2026: six unique event candidates were reviewed for chronology; only one
   has a distinct in-window sweep/reclaim/IFVG sequence. No source-specific event
   adjudication or model pass is complete. Daily Bias, HTF swings, liquidity, POI,

@@ -1,0 +1,33 @@
+# Fede Esses - VPR / BPR terminology cross-source review
+
+Date: 2026-12-04
+
+**Status: VPR is a repeated primary-source term in the 2024 IFVG material; its expansion and exact rule remain undefined. BPR is mentioned separately and must not be conflated with VPR.**
+
+## Primary-source occurrences
+
+| Video | ID | Timestamp(s) | Captioned use |
+|---|---|---|---|
+| La Mejor Estrategia Para Hacer Day Trading En 2024 - ICT x SMC | rg6Pk9doyAU | 00:12:00; 00:16:04; 00:16:41; 00:18:18 | An inverse FVG produces a VPR; later Fede distinguishes inverted FVG, VPR and MSS. |
+| Stop Getting Lost in the Markets - ICT Guide | jtJpwD6B2G4 | 00:20:10-00:20:14 | Says a VPR has formed and shows a trade example around 1:2.64. |
+| 5 Examples of My Strategy - INVERSE FVG A+ | 8S2r0eqPt4g | 00:11:22-00:11:26 | Says price entering a VPR would be preferable before looking for an inverse FVG. |
+| Revealing My Ultimate 2024 Trading Plan - Step by Step | IENxxlTLcpU | 00:11:50-00:11:56 | Says an FVG is invalidated, creating another FVG or an inverse FVG / VPR. |
+| The Best Forex Strategy 2024 - SMC x ICT | KNJv6YVXxOI | 00:04:30-00:04:31; 00:08:04-00:08:07 | Lists FVG or VPR as a possible point of interest; shows a VPR example. |
+
+The VPR token is therefore not an isolated caption artifact. It recurs across five primary Fede videos in the recovered 27-video IFVG playlist.
+
+## BPR is separately captioned
+
+In "5 Examples of My Strategy - INVERSE FVG A+" (8S2r0eqPt4g), the captions mention a BPR at 00:10:49-00:10:53, then separately mention price entering a VPR at 00:11:22-00:11:26 before looking for an inverse FVG.
+
+This adjacent use is evidence that Fede's captions distinguish BPR and VPR. It does not establish the full expansion or geometry of either acronym. Do not equate VPR with BPR or assume the BPR expansion without primary audio/chart confirmation.
+
+## Related but separate term: Reject Block
+
+"This is WHY the 2022 ICT model always fails you!" (Fn3ag4ZCtv8) uses "Reject Block" at 00:19:49-00:20:06 and describes it as an Order Block / block where price rejects, specifically when discussing the wick. This is a separate wick-oriented label; it is not evidence that Reject Block, VPR, BPR and Breaker Block are interchangeable.
+
+## Implementation decision
+
+- Preserve VPR and BPR as separate unresolved labels in the historical 2024 glossary.
+- Do not map either acronym to a generic FVG, IFVG, Breaker or Order Block.
+- Do not create a VPR/BPR detector until Fede's exact definition, geometry, formation and invalidation are confirmed from original audio/chart or a definitive 2026 source.

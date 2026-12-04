@@ -73,7 +73,88 @@
         "path": "fede_caption_sources_2026-12-03_32videos.zip",
         "sha256": "4135178a498df8d012a8653ca5598b357ca41b9029c3c57de475ae94449cd760"
       },
-      "six_event_visual_chronology_triage": "FEDE_B2026_SIX_EVENT_VISUAL_CHRONOLOGY_TRIAGE_2026-12-04.md"
+      "six_event_visual_chronology_triage": "FEDE_B2026_SIX_EVENT_VISUAL_CHRONOLOGY_TRIAGE_2026-12-04.md",
+      "historical_2024_strategy_video": {
+        "title": "La Mejor Estrategia Para Hacer Day Trading En 2024 - ICT x SMC",
+        "video_id": "rg6Pk9doyAU",
+        "upload_date": "2023-12-27",
+        "duration_seconds": 1461,
+        "caption_track": "es-orig",
+        "caption_cues": 1287,
+        "caption_sha256": "4c4e64d89a568092bc5f5085a4b2bb392666a063130b44b4618b16d0ad8e27ed",
+        "review": "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md",
+        "scope": "Historical version only; do not merge into definitive 2026 model",
+        "unresolved_terms": ["VPR"]
+      },
+      "historical_2024_unicorn_video": {
+        "title": "ICT Unicorn Model x IFVG En Espanol",
+        "video_id": "o--7Hb4dloA",
+        "upload_date": "2024-06-09",
+        "duration_seconds": 460,
+        "caption_track": "es-orig",
+        "caption_cues": 500,
+        "caption_sha256": "1768db1e3ce87d873761c58fdbc967954836ec697a2ce3a11926879683576e8c",
+        "review": "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md",
+        "scope": "Historical 2024 primary source; partial Breaker definition only; full lifecycle remains open"
+      },
+      "historical_2024_smt_video": {
+        "title": "99% of Traders Don't Know This - SMT",
+        "video_id": "4_45yosNbh0",
+        "upload_date": "2024-02-03",
+        "duration_seconds": 372,
+        "caption_track": "es-orig",
+        "caption_cues": 333,
+        "caption_sha256": "883b1afd3340a36ffb1d63c807f45f660ef3c1ffda8fff11f76710248ce3bded",
+        "review": "FEDE_SMT_PRIMARY_REVIEW_2026-12-04.md"
+      },
+      "historical_2025_ifvg_videos": [
+        {
+          "title": "Que es un iFVG y como usarlo para mejorar tus entradas?",
+          "video_id": "VKhWcTvovCc",
+          "upload_date": "2025-07-07",
+          "duration_seconds": 1415,
+          "caption_track": "es-orig",
+          "caption_cues": 1457,
+          "caption_sha256": "0c512affa9d0cd7bfa3dc538099af18bcf9077631dcd740ce7a3d44137660491"
+        },
+        {
+          "title": "Las 2 formas mas efectivas de operar con IFVG",
+          "video_id": "4pTAGalGa9U",
+          "upload_date": "2025-08-28",
+          "duration_seconds": 932,
+          "caption_track": "es-orig",
+          "caption_cues": 1035,
+          "caption_sha256": "6985bc7ad266c284e30a37597c509a8829aab426ff5bed096b57c47dcb38d3dc",
+          "cisd_mention": "The auto-caption contains the phrase 'changing state of delivery', which may refer to CISD as possible additional confirmation; the acronym, rule and anchor are not defined."
+        }
+      ],
+      "vpr_bpr_terminology_review": {
+        "review": "FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md",
+        "vpr_primary_video_count": 5,
+        "bpr_primary_video_count": 1,
+        "interpretation": "VPR is repeated across 5 primary 2024 videos; BPR is separately captioned in one video. Neither expansion or exact geometry is confirmed; do not conflate them."
+      },
+      "historical_2025_smt_case_video": {
+        "title": "This is the mistake made by the vast majority of ICT traders",
+        "video_id": "auWJG31y8dg",
+        "upload_date": "2025-11-13",
+        "duration_seconds": 1722,
+        "caption_track": "es-orig",
+        "caption_cues": 1467,
+        "caption_sha256": "0a2ca2a576166ec420cabfd60791e244aa0fd4b25b57d87f05bac4de8c2fb2b4",
+        "review": "FEDE_SMT_PRIMARY_REVIEW_2026-12-04.md"
+      },
+      "bootcamp_official_playlist": {
+        "title": "Esses Bootcamp | Curso De Trading Desde Cero",
+        "playlist_id": "PL4hId-DTkHg50047_yeFJOvPK1rOCrSoR",
+        "url": "https://www.youtube.com/playlist?list=PL4hId-DTkHg50047_yeFJOvPK1rOCrSoR",
+        "entry_count": 57,
+        "full_lesson_entries": 50,
+        "short_entries": 7,
+        "first_50_video_ids_match_caption_archive": true,
+        "caption_archive_unique_video_ids": 50,
+        "linked_from_primary_video_ids": ["VKhWcTvovCc", "4pTAGalGa9U"]
+      }
     },
     "areas": [
       {
@@ -83,6 +164,12 @@
         "open": "Which swing/FVG Fede selected on each chart/event; full history before 2026-05-26; exact range boundaries."
       },
       {
+        "topic": "Daily Bias",
+        "status": "historical_2024_rule_confirmed_2025_2026_calculation_open",
+        "confirmed": "The 2024 public strategy video uses Previous Day Candle Close as a historical directional filter. The 2025 IFVG videos require a clear Daily Bias, and Day 35 describes Daily/4H/1H alignment with 15m confirmation, but the 2025 IFVG videos do not define the calculation.",
+        "open": "Whether the definitive 2026 model uses Previous Day Candle Close, PDH/PDL, or another calculation. Do not hard-code the historical 2024 rule without 2026-source confirmation."
+      },
+      {
         "topic": "Order Blocks",
         "status": "historical_definition_partial_current_scope_open",
         "confirmed": "Day 18 describes last opposite candle/series before trend change; historical quality includes inefficiency/FVG, BOS->MSS, liquidity taken before return, no prior mitigation; extreme vs decisional OB.",
@@ -90,30 +177,31 @@
       },
       {
         "topic": "Breaker Blocks",
-        "status": "primary_mentions_only_lifecycle_open",
-        "confirmed": "Primary captions across Days 31 and 38, with an additional Forex example on Day 44 confirm Breaker Block as a POI category. Day 31 (00:13:27-00:13:33; 00:17:11-00:17:21) places POIs on 4H/1H/Daily; Day 38 (00:09:09-00:09:15; 00:12:53-00:13:00) shows a liquidity sweep followed by reaction to a POI including Breaker; Day 44 (00:26:10-00:26:18) shows a separate EUR/USD Forex reaction example.",
-        "open": "No primary sources define the Breaker formation/lifecycle: qualifying OB break, close-vs-wick, exact zone boundary, opposite-side retest/acceptance, invalidation, mitigation, expiry or mandatory confluence. Day 44 is Forex and not a definitive NQ rule. A 133-page Scribd course-text mirror includes a Breaker definition and an internally dated 2024-03-01 trading plan, but the uploader is a third party and authorship/completeness are unverified; keep detector disabled.",
+        "status": "primary_partial_definition_lifecycle_open",
+        "confirmed": "Days 31/38 confirm Breaker as a POI category and Day 44 shows a separate EUR/USD Forex reaction. The 2024-06-09 primary Unicorn video (o--7Hb4dloA; 00:05:19-00:05:38) partially defines Breaker as the exact block/area where price previously broke structure and says it often rejects; it warns that not every FVG-overlapping block is relevant. It describes Breaker+FVG confluence with lower-timeframe IFVG and one clear gap on the path to liquidity (00:06:52-00:07:08).",
+        "open": "Selected 720p frames show horizontal reference levels on MNQ 1m/15m/1h but no deterministic candle/zone boundary. The primary 2024 video does not define which swing/structure break qualifies, whether close or wick is required, exact zone boundaries, whether the Breaker is the last opposing candle/OB, retest depth/acceptance, invalidation, mitigation or expiry. The 133-page Scribd mirror adds a broken-OB/opposite-side-retest description, but uploader/authorship/completeness are unverified and that detail remains secondary. Keep detector disabled until the full lifecycle is source-confirmed.",
         "secondary_lead_file": "reports/fede_secondary_breaker_lead_2026-12-03.json",
-        "primary_role_crosscheck": "reports/fede_secondary_breaker_lead_2026-12-03.json"
+        "primary_role_crosscheck": "reports/fede_secondary_breaker_lead_2026-12-03.json",
+        "primary_review_file": "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md"
       },
       {
         "topic": "CISD",
         "status": "partial_anchor_unresolved",
-        "confirmed": "Day 34: usual anchor is close of last opposite candle before first candle in new direction; body close beyond level required; opening/previous-close alternatives mentioned.",
+        "confirmed": "Day 34: usual anchor is close of last opposite candle before first candle in new direction; body close beyond level required; opening/previous-close alternatives mentioned. The August 2025 IFVG two-model video mentions Change in State of Delivery as a possible additional confirmation but does not define its anchor.",
         "open": "Which anchor is canonical and how a multi-candle opposite series is selected; chart-by-chart validation. A third-party Scribd mirror of a course text with an internally dated 2024-03-01 plan says to use the open of the OB candle, while the 2025 Day 34 primary caption usually describes the close of the last opposite candle; retain a version conflict until primary audio/chart evidence resolves it.",
         "secondary_lead_file": "reports/fede_secondary_breaker_lead_2026-12-03.json"
       },
       {
         "topic": "SMT / protected swings",
         "status": "concept_confirmed_swing_selection_open",
-        "confirmed": "NQ/ES divergence is confluence, aligned to HTF direction; Day 26 illustrated protected high with SMT + structure break + FVG reaction; SMT reference expires at target; failed-BOS rule from another mentor is not adopted.",
+        "confirmed": "The 2024 SMT primary video defines divergence between correlated instruments when one takes a relevant swing/liquidity level and the other fails to take its counterpart; both do not need to sweep. NQ/ES and EUR/USD/GBP/USD are examples; DXY/EURUSD inverse relationship is also referenced. SMT is confluence, not a standalone trigger. Day 26 illustrated protected high with SMT + structure break + FVG reaction. The 2024 Unicorn and 2025 ICT-mistake videos show strong SMT with SPX as a discretionary early-exit/confluence observation; no numeric threshold is given.",
         "open": "Deterministic swing selection and actual protected high/low on six events; original chart/audio adjudication."
       },
       {
         "topic": "IFVG / POI path",
         "status": "core_geometry_confirmed_visual_selection_open",
-        "confirmed": "Day 28: body close beyond FVG boundary inverts; wick alone does not. One clear FVG on path to objective; change timeframe or do not force when multiple gaps remain.",
-        "open": "Which FVG/POI is visually clear/relevant and source-matched for each event."
+        "confirmed": "Day 28 and the July 2025 IFVG tutorial confirm body close through the FVG boundary; wick alone does not. The 2025 tutorial defines three-candle wick geometry, liquidity sweep, one unique FVG on path, market entry at IFVG invalidation close, last-swing stop and nearest-liquidity target. The August 2025 video separates continuation and rebalance models, adds minimum 5m HTF FVG reaction, lower-timeframe IFVG, Dragon Liquidity and no-obstacle target selection. The 2024 Unicorn video adds historical Breaker+FVG confluence followed by lower-timeframe IFVG; keep all versions scoped.",
+        "open": "Which FVG/POI is visually clear/relevant and source-matched for each event. The historical 2024 video also uses an undefined VPR label distinct from IFVG and MSS; preserve as unresolved and do not infer BPR."
       },
       {
         "topic": "Definitive 2026 models and risk",
@@ -186,7 +274,10 @@
     "gate_requirements": [
       "Readable source-matched chart frames/audio for each event",
       "Explicit manual selection with timestamp and rationale",
-      "Primary-source Breaker lifecycle confirmation or keep detector disabled; the 2024 third-party course-text mirror is secondary only",
+      "Complete primary-source Breaker lifecycle details (qualifying structure break, close-vs-wick, zone boundary, retest/acceptance, invalidation/expiry); keep detector disabled until resolved. The third-party 2024 mirror remains secondary.",
+      "Confirm the definitive 2026 Daily Bias calculation and version boundary; do not import 2024 Previous Day Candle Close automatically.",
+      "Confirm whether the 2025 continuation/rebalance IFVG models are part of the definitive 2026 method; otherwise keep them version-scoped.",
+      "Resolve VPR/BPR terminology from primary audio/chart or keep both labels excluded from automated detectors.",
       "Canonical CISD anchor evidence or explicit preservation of the 2024-secondary vs 2025-primary anchor conflict",
       "Protected swing and objective expiry adjudicated",
       "No blank mandatory source decision fields",

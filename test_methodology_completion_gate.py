@@ -22,11 +22,15 @@ class TestMethodologyCompletionGate(unittest.TestCase):
     def test_fede_breaker_is_not_falsely_closed(self):
         topics={x["topic"]:x for x in self.data["fede"]["areas"]}
         breaker=topics["Breaker Blocks"]
-        self.assertEqual(breaker["status"],"primary_mentions_only_lifecycle_open")
-        self.assertIn("primary sources",breaker["open"])
-        self.assertIn("Days 31 and 38",breaker["confirmed"])
+        self.assertEqual(breaker["status"],"primary_partial_definition_lifecycle_open")
+        self.assertIn("which swing/structure break qualifies",breaker["open"])
+        self.assertIn("Days 31/38",breaker["confirmed"])
         lead=json.loads((ROOT/"reports"/"fede_secondary_breaker_lead_2026-12-03.json").read_text(encoding="utf-8"))
-        self.assertEqual(lead["status"],"secondary_unverified_historical_course_text")
+        self.assertEqual(lead["status"],"primary_partial_definition_secondary_lifecycle_details_unverified")
+        self.assertEqual(lead["primary_role_status"],"primary_partial_structure_break_rejection_definition_confirmed_lifecycle_unresolved")
+        self.assertEqual(lead["primary_source_partial_definition"]["video_id"],"o--7Hb4dloA")
+        self.assertEqual(len(lead["primary_source_partial_definition"]["visual_frames_reviewed"]),6)
+        self.assertIn("no deterministic candle/zone boundary",lead["primary_source_partial_definition"]["visual_review"])
         self.assertEqual(lead["trade_signals"],0)
         self.assertEqual(lead["source_provenance"]["uploader"],"marcialelian18")
         self.assertEqual(lead["source_provenance"]["internally_stated_plan_date"],"2024-03-01")
@@ -36,6 +40,26 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertEqual(self.data["fede"]["source_inventory"]["primary_caption_videos"],50)
         self.assertEqual(self.data["fede"]["source_inventory"]["bootcamp_caption_coverage"],1.0)
         self.assertEqual(self.data["fede"]["source_inventory"]["bootcamp_caption_cues"],65814)
+        historical=self.data["fede"]["source_inventory"]["historical_2024_strategy_video"]
+        self.assertEqual(historical["video_id"],"rg6Pk9doyAU")
+        self.assertEqual(historical["caption_cues"],1287)
+        self.assertEqual(historical["caption_track"],"es-orig")
+        unicorn=self.data["fede"]["source_inventory"]["historical_2024_unicorn_video"]
+        self.assertEqual(unicorn["video_id"],"o--7Hb4dloA")
+        self.assertEqual(unicorn["caption_cues"],500)
+        self.assertEqual(unicorn["caption_track"],"es-orig")
+        playlist=self.data["fede"]["source_inventory"]["bootcamp_official_playlist"]
+        self.assertEqual(playlist["entry_count"],57)
+        self.assertEqual(playlist["full_lesson_entries"],50)
+        self.assertEqual(playlist["short_entries"],7)
+        self.assertTrue(playlist["first_50_video_ids_match_caption_archive"])
+        smt=self.data["fede"]["source_inventory"]["historical_2024_smt_video"]
+        self.assertEqual(smt["video_id"],"4_45yosNbh0")
+        ifvg=self.data["fede"]["source_inventory"]["historical_2025_ifvg_videos"]
+        self.assertEqual([x["video_id"] for x in ifvg],["VKhWcTvovCc","4pTAGalGa9U"])
+        vpr=self.data["fede"]["source_inventory"]["vpr_bpr_terminology_review"]
+        self.assertEqual(vpr["vpr_primary_video_count"],5)
+        self.assertEqual(vpr["bpr_primary_video_count"],1)
         self.assertEqual(self.data["fede"]["tool_inventory_count"],14)
         self.assertEqual(self.data["fede"]["source_inventory"]["bootcamp_official_lessons"],50)
 
@@ -50,6 +74,10 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Definitive 2026 video visual review",topics)
         self.assertEqual(self.data["fede"]["definitive_2026_visual_review_status"],"partial_primary_video_frame_review_six_event_gallery_still_pending")
         self.assertIn("BOS / CHoCH / MSS",topics)
+        breaker=topics["Breaker Blocks"]
+        self.assertEqual(breaker["status"],"primary_partial_definition_lifecycle_open")
+        self.assertIn("exact block/area where price previously broke structure",breaker["confirmed"])
+        self.assertIn("invalidation, mitigation or expiry",breaker["open"])
 
     def test_fabio_methods_are_separated_and_mbo_gap_is_explicit(self):
         topics={x["topic"]:x for x in self.data["fabio"]["areas"]}
@@ -64,7 +92,9 @@ class TestMethodologyCompletionGate(unittest.TestCase):
 
     def test_completion_document_states_exact_gate(self):
         self.assertIn("Integration gate has not passed",self.doc)
-        self.assertIn("Obtain primary-source verification of the third-party 2024 course-text Breaker definition",self.doc)
+        self.assertIn("Complete the primary-source Breaker lifecycle",self.doc)
+        self.assertIn("Confirm the definitive 2026 Daily Bias calculation",self.doc)
+        self.assertIn("2025 continuation/rebalance IFVG models",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
 
