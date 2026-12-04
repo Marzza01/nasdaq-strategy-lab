@@ -11,6 +11,7 @@
 - Fabio Deep Effort: FABIO_DEEP_EFFORT_VSA_FEATURE_MODULE_2026-12-04.md adds source-bounded VSA effort/result observations and a POI/bias/retest/timing gate for manual review; thresholds remain caller-supplied and no signals are generated.
 
 - Fede 2026 HTF: FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md adds a conservative, manually annotated 1H/4H/15m alignment gate for M1/M2; M3 stays manual and historical PDH/PDL is not imported.
+- Fabio NQ drift management: FABIO_NQ_DRIFT_BOX_TRAIL_MANAGEMENT_2026-12-04.md encodes the documented second-box risk-to-zero and subsequent prior-box trail as a manual-input review; box geometry remains unverified.
 ## Current verified status - 2026-12-04
 
 This section supersedes older dated status summaries; historical diagnostics below
