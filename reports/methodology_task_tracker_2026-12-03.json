@@ -117,7 +117,9 @@
         "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md",
         "fede_2026_htf_alignment.py",
         "test_fede_2026_htf_alignment.py",
-        "FEDE_2025_DAILY_BIAS_VERSIONED_CALCULATOR_2026-12-04.md; fede_daily_bias_2025.py; test_fede_daily_bias_2025.py - exact historical 2025 PDH/PDL close rule implemented with completed-candle guards; explicitly not applied to definitive 2026."
+        "FEDE_2025_DAILY_BIAS_VERSIONED_CALCULATOR_2026-12-04.md",
+        "fede_daily_bias_2025.py",
+        "test_fede_daily_bias_2025.py"
       ],
       "evidence_notes": [
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
@@ -126,7 +128,8 @@
         "FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md; reports/fede_2024_ifvg_entry_types_a_plus_confirmations_2026-12-04.json ? the 2024 A+ source describes Daily/4H/1H bias context refined by 15m; definitive 2026 Daily Bias calculation remains unconfirmed.",
         "FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md ? Day47 top-down context begins with Daily/4H bias and refines through 1H/15m; this does not resolve the definitive 2026 Daily Bias calculation.",
         "FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md; reports/fede_daily_bias_htf_context_review_2026-12-04.json ? 2024/2025 prior-day rules remain historical; Day35 gives no calculation; definitive 2026 captions explicitly use 1H/4H/15m trend and contain no Daily Bias/PDH/PDL terms.",
-        "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md; fede_2026_htf_alignment.py; test_fede_2026_htf_alignment.py ? source-bounded 1H/4H/15m context gate; M3 remains manual; no PDH/PDL rule imported into 2026."
+        "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md; fede_2026_htf_alignment.py; test_fede_2026_htf_alignment.py ? source-bounded 1H/4H/15m context gate; M3 remains manual; no PDH/PDL rule imported into 2026.",
+        "FEDE_2025_DAILY_BIAS_VERSIONED_CALCULATOR_2026-12-04.md; fede_daily_bias_2025.py; test_fede_daily_bias_2025.py - exact historical 2025 PDH/PDL close rule implemented with completed-candle guards; explicitly not applied to definitive 2026."
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",
@@ -246,12 +249,16 @@
         "reports/fede_2024_ifvg_entry_types_a_plus_confirmations_2026-12-04.json",
         "FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md",
         "reports/fede_structure_external_internal_primary_review_2026-12-04.json",
-        "FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md; fede_causal_swing_break_audit.py; test_fede_causal_swing_break_audit.py; reports/fede_causal_swing_break_audit_2026-12-04.json - 151 candidate swing rows across six events and 15m/60m/240m width-1/2 sensitivities; wick-only and close-beyond observations are separated without selecting scope or structure labels."
+        "FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md",
+        "fede_causal_swing_break_audit.py",
+        "test_fede_causal_swing_break_audit.py",
+        "reports/fede_causal_swing_break_audit_2026-12-04.json"
       ],
       "evidence_notes": [
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Describes MSS/CHoCH after a liquidity sweep and higher-timeframe structure context.",
         "FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md; reports/fede_2024_ifvg_entry_types_a_plus_confirmations_2026-12-04.json ? historical external swing examples are defined relative to adjacent candles; 15m BOS/CHoCH is used and sweep/BOS order is flexible.",
-        "FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md; reports/fede_structure_external_internal_primary_review_2026-12-04.json ? Day47 confirms Daily/4H/1H/15m hierarchy, causal swing high that caused the lower low, internal breaks that do not automatically reverse HTF structure, and external vs internal liquidity. The 2024 A+ source provides an adjacent-candle external swing example."
+        "FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md; reports/fede_structure_external_internal_primary_review_2026-12-04.json ? Day47 confirms Daily/4H/1H/15m hierarchy, causal swing high that caused the lower low, internal breaks that do not automatically reverse HTF structure, and external vs internal liquidity. The 2024 A+ source provides an adjacent-candle external swing example.",
+        "FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md; fede_causal_swing_break_audit.py; test_fede_causal_swing_break_audit.py; reports/fede_causal_swing_break_audit_2026-12-04.json - 151 candidate swing rows across six events and 15m/60m/240m width-1/2 sensitivities; wick-only and close-beyond observations are separated without selecting scope or structure labels."
       ],
       "blockers": [
         "Seleccion de rango externo y estructura original pendiente; pares candidatos no son estructura adjudicada",
@@ -405,13 +412,17 @@
         "FEDE_CISD_PRIMARY_SOURCE_REVIEW_2026-12-04.md",
         "FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md",
         "reports/fede_order_block_primary_review_2026-12-04.json",
-        "FEDE_OB_CISD_ANCHOR_SEPARATION_2026-12-04.md; fede_ob_cisd_anchor_separation.py; test_fede_ob_cisd_anchor_separation.py; reports/fede_ob_cisd_anchor_separation_2026-12-04.json - Day18 OB zone geometry is separated from Day34 CISD reference-anchor variants; 42 zone and 56 anchor engineering rows remain unadjudicated, with zero OB/CISD/Breaker labels."
+        "FEDE_OB_CISD_ANCHOR_SEPARATION_2026-12-04.md",
+        "fede_ob_cisd_anchor_separation.py",
+        "test_fede_ob_cisd_anchor_separation.py",
+        "reports/fede_ob_cisd_anchor_separation_2026-12-04.json"
       ],
       "evidence_notes": [
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Names 4H/1H FVG or Order Block as possible POI and prefers the 0-50% discount half; 65-78% retracement is mentioned but not favored.",
         "The 2022 ICT-model primary video (Fn3ag4ZCtv8, 00:19:49-00:20:06) uses Reject Block as an Order Block / rejection area specifically when discussing the wick.",
         "FEDE_CISD_PRIMARY_SOURCE_REVIEW_2026-12-04.md ? CISD is linked to an Order Block reference; this is contextual evidence only and does not settle the universal OB candle boundary.",
-        "FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md; reports/fede_order_block_primary_review_2026-12-04.json ? Day18 documents last-opposing-candle identification, FVG/BOS->MSS/liquidity/unmitigated quality filters, decisional vs extreme OBs, body/wick variants and refinement. Days31/38 cross-check OB as a distinct HTF POI option."
+        "FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md; reports/fede_order_block_primary_review_2026-12-04.json ? Day18 documents last-opposing-candle identification, FVG/BOS->MSS/liquidity/unmitigated quality filters, decisional vs extreme OBs, body/wick variants and refinement. Days31/38 cross-check OB as a distinct HTF POI option.",
+        "FEDE_OB_CISD_ANCHOR_SEPARATION_2026-12-04.md; fede_ob_cisd_anchor_separation.py; test_fede_ob_cisd_anchor_separation.py; reports/fede_ob_cisd_anchor_separation_2026-12-04.json - Day18 OB zone geometry is separated from Day34 CISD reference-anchor variants; 42 zone and 56 anchor engineering rows remain unadjudicated, with zero OB/CISD/Breaker labels."
       ],
       "blockers": [
         "Explicit geometric candidates only; original anchor and zone selection not adjudicated",
@@ -472,14 +483,18 @@
         "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md",
         "FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md",
         "reports/fede_unicorn_breaker_primary_review_2026-12-04.json",
-        "FEDE_BREAKER_SOURCE_GATE_2026-12-04.md; fede_breaker_source_gate.py; test_fede_breaker_source_gate.py; reports/fede_breaker_source_gate_2026-12-04.json - the 2024 Unicorn primary source partially supports a prior-structure-break rejection area and says not every FVG-overlapping block is relevant; 42 zone geometries/56 anchor variants contain 24 close-then-overlap observations but zero source-labelled Breakers."
+        "FEDE_BREAKER_SOURCE_GATE_2026-12-04.md",
+        "fede_breaker_source_gate.py",
+        "test_fede_breaker_source_gate.py",
+        "reports/fede_breaker_source_gate_2026-12-04.json"
       ],
       "evidence_notes": [
         "reports/fede_secondary_breaker_lead_2026-12-03.json ? the third-party Scribd mirror's provisional Breaker definition, uploader metadata and limitations are recorded; primary lifecycle remains unconfirmed.",
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Complete caption search finds no Breaker Block / Breaker / Unicorn Model mention; it does not verify the separate third-party Scribd Breaker description.",
         "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md ? 2024-06-09 primary video (500 es-orig cues). Fede partially defines Breaker as the exact area where price previously broke structure and often rejects; not every FVG-overlapping block is relevant.",
         "FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md ? Day31/Day38 list FVG, Order Block and Breaker as distinct POI categories; this supports keeping OB and Breaker detectors separate.",
-        "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md and reports/fede_unicorn_breaker_primary_review_2026-12-04.json ? Day31/Day38 list FVG, OB and Breaker as distinct POI types; Day44 (2AX0Qx054CQ, 00:26:10-00:26:35) shows a Forex reaction to Breaker but does not define its lifecycle."
+        "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md and reports/fede_unicorn_breaker_primary_review_2026-12-04.json ? Day31/Day38 list FVG, OB and Breaker as distinct POI types; Day44 (2AX0Qx054CQ, 00:26:10-00:26:35) shows a Forex reaction to Breaker but does not define its lifecycle.",
+        "FEDE_BREAKER_SOURCE_GATE_2026-12-04.md; fede_breaker_source_gate.py; test_fede_breaker_source_gate.py; reports/fede_breaker_source_gate_2026-12-04.json - the 2024 Unicorn primary source partially supports a prior-structure-break rejection area and says not every FVG-overlapping block is relevant; 42 zone geometries/56 anchor variants contain 24 close-then-overlap observations but zero source-labelled Breakers."
       ],
       "blockers": [
         "Explicit geometric candidates only; original anchor and zone selection not adjudicated",
@@ -544,13 +559,17 @@
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md",
         "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md",
         "FEDE_SMT_PRIMARY_REVIEW_2026-12-04.md",
-        "FEDE_PROTECTED_SWING_SOURCE_PROTOCOL_2026-12-04.md; fede_protected_swing_source_protocol.py; test_fede_protected_swing_source_protocol.py; reports/fede_protected_swing_source_protocol_2026-12-04.json - Day26 source confirms SMT-confluence expiry at the intended objective (00:17:15.470-00:18:04.110), after which the former SMT level becomes liquidity; this is distinct from unresolved Protected High/Low swing expiry."
+        "FEDE_PROTECTED_SWING_SOURCE_PROTOCOL_2026-12-04.md",
+        "fede_protected_swing_source_protocol.py",
+        "test_fede_protected_swing_source_protocol.py",
+        "reports/fede_protected_swing_source_protocol_2026-12-04.json"
       ],
       "evidence_notes": [
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Complete caption search finds no explicit SMT divergence mention.",
         "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md ? Fede describes closing a trade early on strong SMT with SPX because target may not be reached or takes too long (00:01:31-00:01:40; 00:05:40-00:05:50).",
         "FEDE_SMT_PRIMARY_REVIEW_2026-12-04.md ? 2024 SMT video defines correlated-pair divergence as one instrument taking a swing/liquidity level while the other fails to take its counterpart; both do not need to sweep.",
-        "FEDE_SMT_PRIMARY_REVIEW_2026-12-04.md ? 2024 Unicorn and 2025 ICT-mistake videos show strong SMT with SPX as discretionary early-exit/confluence usage."
+        "FEDE_SMT_PRIMARY_REVIEW_2026-12-04.md ? 2024 Unicorn and 2025 ICT-mistake videos show strong SMT with SPX as discretionary early-exit/confluence usage.",
+        "FEDE_PROTECTED_SWING_SOURCE_PROTOCOL_2026-12-04.md; fede_protected_swing_source_protocol.py; test_fede_protected_swing_source_protocol.py; reports/fede_protected_swing_source_protocol_2026-12-04.json - Day26 source confirms SMT-confluence expiry at the intended objective (00:17:15.470-00:18:04.110), after which the former SMT level becomes liquidity; this is distinct from unresolved Protected High/Low swing expiry."
       ],
       "blockers": [
         "Original SMT mapping and relevant swing remain unverified; source-defined SMT-confluence expiry is at the intended objective, but each event's objective level remains manual.",
@@ -817,7 +836,9 @@
         "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md",
         "fede_2026_htf_alignment.py",
         "test_fede_2026_htf_alignment.py",
-        "FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md; fede_2026_scenario_precedence.py; test_fede_2026_scenario_precedence.py - source-ordered manual gate: M1 first, M2 only after M1 no valid entry, M3 only after neither M1 nor M2 produces a valid entry; unresolved earlier scenario blocks later priority; no trade authorization."
+        "FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md",
+        "fede_2026_scenario_precedence.py",
+        "test_fede_2026_scenario_precedence.py"
       ],
       "evidence_notes": [
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Adds a historical 2024 version for comparison; explicitly marked not to merge into the definitive 2026 model.",
@@ -827,7 +848,8 @@
         "FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md; reports/fede_b2026_event_197_chronology_review_2026-12-04.json ? 5m decision chart visually confirms 10:07 penetration, 10:21 reclaim and 10:30 5m IFVG; 1m context chart file/hash verified but not visually rendered; candidate remains M1-vs-M3 pending because HTF trend, POI, entry, stop and target are missing.",
         "FEDE_B2026_SUBMINUTE_DATA_AVAILABILITY_AUDIT_2026-12-04.md; reports/fede_b2026_subminute_data_availability_audit_2026-12-04.json ? repo has no correctly dated tick/seconds/15s/30s data for the three same-1m-bar ambiguities; only tick/tape-seconds sample is 2026-11-09 and unrelated.",
         "Architecture clarification 2026-12-04: these are Fede setup scenarios within top-level Model 1 (Fede-inspired), not three project-level models. The project has exactly three top-level models: Fede-inspired (legacy B), Fabio-inspired (legacy A), and Hybrid Fede+Fabio (legacy C).",
-        "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md; fede_2026_htf_alignment.py; test_fede_2026_htf_alignment.py ? source-bounded 1H/4H/15m context gate; M3 remains manual; no PDH/PDL rule imported into 2026."
+        "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md; fede_2026_htf_alignment.py; test_fede_2026_htf_alignment.py ? source-bounded 1H/4H/15m context gate; M3 remains manual; no PDH/PDL rule imported into 2026.",
+        "FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md; fede_2026_scenario_precedence.py; test_fede_2026_scenario_precedence.py - source-ordered manual gate: M1 first, M2 only after M1 no valid entry, M3 only after neither M1 nor M2 produces a valid entry; unresolved earlier scenario blocks later priority; no trade authorization."
       ],
       "blockers": [
         "Three model hierarchy preserved; pullback source definition still incomplete; no valid case",
@@ -976,6 +998,16 @@
         "reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-04.json",
         "FABIO_MBO_DATA_ACCESS_AND_SAMPLE_AUDIT_2026-12-04.md",
         "reports/fabio_mbo_data_access_audit_2026-12-04.json",
+        "FABIO_AUCTION_ACCEPTANCE_CAUSAL_GUARD_2026-12-04.md",
+        "fabio_auction_acceptance_causal_guard.py",
+        "test_fabio_auction_acceptance_review.py",
+        "reports/fabio_auction_acceptance_causal_guard_2026-12-04.json",
+        "FABIO_ES_AUCTION_PROFILE_OBSERVATION_2026-12-04.md",
+        "fabio_es_auction_profile_observation.py",
+        "test_fabio_es_auction_profile_observation.py",
+        "reports/fabio_es_auction_profile_observation_2026-12-04.json"
+      ],
+      "evidence_notes": [
         "FABIO_AUCTION_ACCEPTANCE_CAUSAL_GUARD_2026-12-04.md; fabio_auction_acceptance_causal_guard.py; test_fabio_auction_acceptance_review.py; reports/fabio_auction_acceptance_causal_guard_2026-12-04.json - 77 five-minute NQZ6 intervals on 2026-11-09 compared with prior completed developing VA; volume/delta partitions reconcile, reference is strictly prior, and acceptance/regime remain blank.",
         "FABIO_ES_AUCTION_PROFILE_OBSERVATION_2026-12-04.md; fabio_es_auction_profile_observation.py; test_fabio_es_auction_profile_observation.py; reports/fabio_es_auction_profile_observation_2026-12-04.json - ESZ6 2026-11-09 adds 77 five-minute causal intervals against the prior developing value area; 38 closes above and 39 inside, with volume/delta partitions reconciled and manual acceptance/regime blank. NQ comparison remains 29 above/48 inside. Neither instrument receives an automated acceptance label."
       ],
@@ -1029,10 +1061,11 @@
         "FABIO_DEEP_FRAME_ENGINE_OFFICIAL_SOURCE_REVIEW_2026-12-03.md",
         "reports/fabio_deep_frame_engine_official_source_review_2026-12-03.json",
         "FABIO_DEEP_FRAME_ENGINE_PRIMARY_CAPTION_REVIEW_2026-12-04.md",
-        "reports/fabio_es_developing_profile_timeline_2026-12-04.csv; ESZ6 2026-11-09 has 78 completed 5m developing-profile rows; session volume 1,444,967, delta -15,579; 71 mixed/flat and 6 upward POC/VAL/VAH migration descriptors; manual bias and regime remain blank."
+        "reports/fabio_es_developing_profile_timeline_2026-12-04.csv"
       ],
       "evidence_notes": [
-        "FABIO_DEEP_FRAME_ENGINE_PRIMARY_CAPTION_REVIEW_2026-12-04.md ? full 59:18 English en-orig automatic-caption track recovered and reviewed (2,943 cues); original audio/chart review and official formula manual remain open."
+        "FABIO_DEEP_FRAME_ENGINE_PRIMARY_CAPTION_REVIEW_2026-12-04.md ? full 59:18 English en-orig automatic-caption track recovered and reviewed (2,943 cues); original audio/chart review and official formula manual remain open.",
+        "reports/fabio_es_developing_profile_timeline_2026-12-04.csv; ESZ6 2026-11-09 has 78 completed 5m developing-profile rows; session volume 1,444,967, delta -15,579; 71 mixed/flat and 6 upward POC/VAL/VAH migration descriptors; manual bias and regime remain blank."
       ],
       "blockers": [
         "Una sola sesion real; seleccion de fusiones y migracion multisesion pendientes",
@@ -1060,6 +1093,12 @@
         "reports/methodology_ivb_original_variant_visual_index_2026-12-03.json",
         "METHODOLOGY_COMPLETION_GATE_2026-12-03.md",
         "reports/methodology_completion_gate_2026-12-03.json",
+        "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md",
+        "fabio_orb_path_audit.py",
+        "test_fabio_orb_path_audit.py",
+        "reports/fabio_orb_path_audit_2026-12-04.json"
+      ],
+      "evidence_notes": [
         "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md; fabio_orb_path_audit.py; test_fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json - causal 15/30/60m NQ opening path audit separates exact profile crossings from range-edge returns; all first returns are same-minute and not source-qualified retests."
       ],
       "blockers": [
@@ -1092,6 +1131,12 @@
         "reports/fabio_official_tool_source_audit_2026-12-03.json",
         "METHODOLOGY_COMPLETION_GATE_2026-12-03.md",
         "reports/methodology_completion_gate_2026-12-03.json",
+        "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md",
+        "fabio_orb_path_audit.py",
+        "test_fabio_orb_path_audit.py",
+        "reports/fabio_orb_path_audit_2026-12-04.json"
+      ],
+      "evidence_notes": [
         "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md; fabio_orb_path_audit.py; test_fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json - causal 15/30/60m NQ opening path audit separates exact profile crossings from range-edge returns; all first returns are same-minute and not source-qualified retests."
       ],
       "blockers": [
@@ -1217,6 +1262,14 @@
         "reports/fabio_official_tool_source_audit_2026-12-03.json",
         "METHODOLOGY_COMPLETION_GATE_2026-12-03.md",
         "reports/methodology_completion_gate_2026-12-03.json",
+        "FABIO_CANDLE_PROFILE_SCALP_REVIEW_2026-12-04.md",
+        "fabio_candle_profile_scalp_review.py",
+        "test_fabio_candle_profile_scalp_review.py",
+        "reports/fabio_candle_profile_scalp_review_2026-12-04.json",
+        "reports/fabio_candle_profile_scalp_review_2026-12-04_1m.csv",
+        "reports/fabio_candle_profile_scalp_review_2026-12-04_5m.csv"
+      ],
+      "evidence_notes": [
         "FABIO_CANDLE_PROFILE_SCALP_REVIEW_2026-12-04.md; fabio_candle_profile_scalp_review.py; test_fabio_candle_profile_scalp_review.py; reports/fabio_candle_profile_scalp_review_2026-12-04.json; reports/fabio_candle_profile_scalp_review_2026-12-04_1m.csv; reports/fabio_candle_profile_scalp_review_2026-12-04_5m.csv - source-bounded NQ candle-profile review separates explicit value/candle conflict skips, delta conflicts, and three-way manual-review candidates. 1m: 389 pairs, 73 value/candle conflicts, 44 delta conflicts, 208 three-way candidates. 5m: 77 pairs, 12 value/candle conflicts, 15 delta conflicts, 41 three-way candidates. No trades/signals."
       ],
       "blockers": [
@@ -1300,6 +1353,11 @@
         "reports/methodology_completion_gate_2026-12-03.json",
         "FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-03.md",
         "reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-03.json",
+        "FABIO_NQ_DRIFT_BOX_TRAIL_MANAGEMENT_2026-12-04.md",
+        "fabio_drift_box_trail.py",
+        "test_fabio_drift_box_trail.py"
+      ],
+      "evidence_notes": [
         "FABIO_NQ_DRIFT_BOX_TRAIL_MANAGEMENT_2026-12-04.md; fabio_drift_box_trail.py; test_fabio_drift_box_trail.py - source-bounded NQ long-side second-box risk-to-zero and subsequent prior-box trailing review; manual box geometry required; no fills/orders."
       ],
       "blockers": [
