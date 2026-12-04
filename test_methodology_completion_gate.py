@@ -146,6 +146,11 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         events={x["topic"]:x for x in self.data["fede"]["areas"]}["Six historical event adjudications"]
         self.assertIn("10:07 penetration",events["confirmed"])
         self.assertIn("M1-vs-M3",events["open"])
+        subminute=sources["historical_2026_subminute_data_availability_audit"]
+        self.assertEqual(subminute["status"],"no_relevant_subminute_data_for_six_events")
+        self.assertEqual(subminute["relevant_subminute_files_for_six_dates"],[])
+        self.assertIn("2026-11-09",subminute["unrelated_tick_sample"])
+        self.assertIn("no correctly dated tick/seconds/15s/30s files",events["open"])
 
     def test_fabio_methods_are_separated_and_mbo_gap_is_explicit(self):
         topics={x["topic"]:x for x in self.data["fabio"]["areas"]}
@@ -177,6 +182,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Adjudicate all six historical events against the definitive 2026 M1/M2/M3 framework",self.doc)
         self.assertIn("FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md",self.doc)
+        self.assertIn("FEDE_B2026_SUBMINUTE_DATA_AVAILABILITY_AUDIT_2026-12-04.md",self.doc)
+        self.assertIn("do not infer intrabar order",self.doc.lower())
         self.assertIn("manual adjudications remain zero",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
