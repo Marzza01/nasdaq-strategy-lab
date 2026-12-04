@@ -1,0 +1,440 @@
+{
+  "status": "one_session_causal_path_observation_not_strategy_validation",
+  "sample_file": "data/sample/es-nq-tick-sample-2026-11-09/NQZ6_2026-11-09_ticks.parquet",
+  "rows": [
+    {
+      "status": "causal_orb_path_observation_only",
+      "symbol": "NQZ6",
+      "session_date": "2026-11-09",
+      "opening_range_minutes": 15,
+      "range_start_et": "2026-11-09T09:30:00-05:00",
+      "range_available_et": "2026-11-09T09:45:00-05:00",
+      "as_of_et": "2026-11-09T11:00:00-05:00",
+      "opening_range": {
+        "high": 27676.25,
+        "low": 27316.25,
+        "mid": 27496.25,
+        "range_points": 360.0
+      },
+      "opening_profile": {
+        "poc": 27540.0,
+        "val": 27457.0,
+        "vah": 27672.5,
+        "volume": 60202,
+        "delta": 2220,
+        "profile_fraction": 0.68
+      },
+      "directional_path_observations": {
+        "bullish": {
+          "first_breakout": {
+            "timestamp_et": "2026-11-09T09:45:15.166001-05:00",
+            "price": 27676.75,
+            "level_name": null,
+            "level_price": null,
+            "completed_minute_observation": {
+              "minute_start_et": "2026-11-09T09:45:00-05:00",
+              "bar_available_et": "2026-11-09T09:46:00-05:00",
+              "open": 27668.25,
+              "high": 27706.0,
+              "low": 27654.25,
+              "close": 27668.25,
+              "volume": 5221,
+              "bid_executed_volume": 2543,
+              "ask_executed_volume": 2678,
+              "delta": 135,
+              "price_change_ticks": 0.0,
+              "effort_result_descriptor": {
+                "delta_direction": 1,
+                "price_direction": 0,
+                "aggression_progress_alignment": 0,
+                "aggression_without_progress": true,
+                "aggression_rejected": false,
+                "delta_per_abs_price_tick": null,
+                "price_progress_in_delta_direction_ticks": 0.0
+              },
+              "includes_prints_before_event": true,
+              "includes_prints_after_event": true,
+              "is_source_rule_or_trade_signal": false
+            }
+          },
+          "first_range_edge_return": {
+            "timestamp_et": "2026-11-09T09:45:15.170000-05:00",
+            "price": 27676.25,
+            "level_name": "opening_range_edge",
+            "level_price": 27676.25,
+            "completed_minute_observation": {
+              "minute_start_et": "2026-11-09T09:45:00-05:00",
+              "bar_available_et": "2026-11-09T09:46:00-05:00",
+              "open": 27668.25,
+              "high": 27706.0,
+              "low": 27654.25,
+              "close": 27668.25,
+              "volume": 5221,
+              "bid_executed_volume": 2543,
+              "ask_executed_volume": 2678,
+              "delta": 135,
+              "price_change_ticks": 0.0,
+              "effort_result_descriptor": {
+                "delta_direction": 1,
+                "price_direction": 0,
+                "aggression_progress_alignment": 0,
+                "aggression_without_progress": true,
+                "aggression_rejected": false,
+                "delta_per_abs_price_tick": null,
+                "price_progress_in_delta_direction_ticks": 0.0
+              },
+              "includes_prints_before_event": true,
+              "includes_prints_after_event": true,
+              "is_source_rule_or_trade_signal": false
+            },
+            "seconds_after_breakout": 0.003999,
+            "same_minute_as_breakout": true,
+            "source_qualified_retest": false
+          },
+          "first_profile_level_crossings": {
+            "poc": null,
+            "val": null,
+            "vah": {
+              "timestamp_et": "2026-11-09T09:45:15.598000-05:00",
+              "price": 27672.0,
+              "level_name": "vah",
+              "level_price": 27672.5,
+              "completed_minute_observation": {
+                "minute_start_et": "2026-11-09T09:45:00-05:00",
+                "bar_available_et": "2026-11-09T09:46:00-05:00",
+                "open": 27668.25,
+                "high": 27706.0,
+                "low": 27654.25,
+                "close": 27668.25,
+                "volume": 5221,
+                "bid_executed_volume": 2543,
+                "ask_executed_volume": 2678,
+                "delta": 135,
+                "price_change_ticks": 0.0,
+                "effort_result_descriptor": {
+                  "delta_direction": 1,
+                  "price_direction": 0,
+                  "aggression_progress_alignment": 0,
+                  "aggression_without_progress": true,
+                  "aggression_rejected": false,
+                  "delta_per_abs_price_tick": null,
+                  "price_progress_in_delta_direction_ticks": 0.0
+                },
+                "includes_prints_before_event": true,
+                "includes_prints_after_event": true,
+                "is_source_rule_or_trade_signal": false
+              }
+            }
+          },
+          "breakout_then_boundary_return_observed": true
+        },
+        "bearish": {
+          "first_breakout": null,
+          "first_range_edge_return": null,
+          "first_profile_level_crossings": {
+            "poc": null,
+            "val": null,
+            "vah": null
+          },
+          "breakout_then_boundary_return_observed": false
+        }
+      },
+      "model_separation": {
+        "model_1_profile_reload": "Exact POC/VAL/VAH crossings are location observations; no near-tolerance band or entry rule is inferred.",
+        "model_2_breakout_retest": "First print beyond the opening-range edge and first later boundary return are separate from profile crossings; no source-defined acceptance or retest-qualification rule is inferred.",
+        "orderflow": "Completed one-minute tape-bar delta and price response are raw descriptors only; no proprietary absorption or acceptance label."
+      },
+      "limits": [
+        "The 1-minute aggregation is an engineering observation, not a source-confirmed candle duration.",
+        "The exact Model 1 reload band and candle invalidation boundary remain unresolved.",
+        "The Model 2 aggression/result threshold and acceptance/retest rule remain unresolved.",
+        "IVB statistical protection/projection and probability formula are not reconstructed.",
+        "No signal, trade, stop, target, P&L, backtest result or live order is generated."
+      ],
+      "eligible_for_trade_signal": false,
+      "eligible_for_backtest": false,
+      "live_authorized": false
+    },
+    {
+      "status": "causal_orb_path_observation_only",
+      "symbol": "NQZ6",
+      "session_date": "2026-11-09",
+      "opening_range_minutes": 30,
+      "range_start_et": "2026-11-09T09:30:00-05:00",
+      "range_available_et": "2026-11-09T10:00:00-05:00",
+      "as_of_et": "2026-11-09T11:00:00-05:00",
+      "opening_range": {
+        "high": 27797.5,
+        "low": 27316.25,
+        "mid": 27556.875,
+        "range_points": 481.25
+      },
+      "opening_profile": {
+        "poc": 27540.0,
+        "val": 27481.25,
+        "vah": 27763.0,
+        "volume": 104312,
+        "delta": 2408,
+        "profile_fraction": 0.68
+      },
+      "directional_path_observations": {
+        "bullish": {
+          "first_breakout": {
+            "timestamp_et": "2026-11-09T10:10:44.447007-05:00",
+            "price": 27797.75,
+            "level_name": null,
+            "level_price": null,
+            "completed_minute_observation": {
+              "minute_start_et": "2026-11-09T10:10:00-05:00",
+              "bar_available_et": "2026-11-09T10:11:00-05:00",
+              "open": 27756.25,
+              "high": 27810.5,
+              "low": 27749.0,
+              "close": 27809.75,
+              "volume": 3392,
+              "bid_executed_volume": 1437,
+              "ask_executed_volume": 1955,
+              "delta": 518,
+              "price_change_ticks": 214.0,
+              "effort_result_descriptor": {
+                "delta_direction": 1,
+                "price_direction": 1,
+                "aggression_progress_alignment": 1,
+                "aggression_without_progress": false,
+                "aggression_rejected": false,
+                "delta_per_abs_price_tick": 2.4205607476635516,
+                "price_progress_in_delta_direction_ticks": 214.0
+              },
+              "includes_prints_before_event": true,
+              "includes_prints_after_event": true,
+              "is_source_rule_or_trade_signal": false
+            }
+          },
+          "first_range_edge_return": {
+            "timestamp_et": "2026-11-09T10:10:45.095000-05:00",
+            "price": 27797.5,
+            "level_name": "opening_range_edge",
+            "level_price": 27797.5,
+            "completed_minute_observation": {
+              "minute_start_et": "2026-11-09T10:10:00-05:00",
+              "bar_available_et": "2026-11-09T10:11:00-05:00",
+              "open": 27756.25,
+              "high": 27810.5,
+              "low": 27749.0,
+              "close": 27809.75,
+              "volume": 3392,
+              "bid_executed_volume": 1437,
+              "ask_executed_volume": 1955,
+              "delta": 518,
+              "price_change_ticks": 214.0,
+              "effort_result_descriptor": {
+                "delta_direction": 1,
+                "price_direction": 1,
+                "aggression_progress_alignment": 1,
+                "aggression_without_progress": false,
+                "aggression_rejected": false,
+                "delta_per_abs_price_tick": 2.4205607476635516,
+                "price_progress_in_delta_direction_ticks": 214.0
+              },
+              "includes_prints_before_event": true,
+              "includes_prints_after_event": true,
+              "is_source_rule_or_trade_signal": false
+            },
+            "seconds_after_breakout": 0.647993,
+            "same_minute_as_breakout": true,
+            "source_qualified_retest": false
+          },
+          "first_profile_level_crossings": {
+            "poc": null,
+            "val": null,
+            "vah": null
+          },
+          "breakout_then_boundary_return_observed": true
+        },
+        "bearish": {
+          "first_breakout": null,
+          "first_range_edge_return": null,
+          "first_profile_level_crossings": {
+            "poc": null,
+            "val": null,
+            "vah": null
+          },
+          "breakout_then_boundary_return_observed": false
+        }
+      },
+      "model_separation": {
+        "model_1_profile_reload": "Exact POC/VAL/VAH crossings are location observations; no near-tolerance band or entry rule is inferred.",
+        "model_2_breakout_retest": "First print beyond the opening-range edge and first later boundary return are separate from profile crossings; no source-defined acceptance or retest-qualification rule is inferred.",
+        "orderflow": "Completed one-minute tape-bar delta and price response are raw descriptors only; no proprietary absorption or acceptance label."
+      },
+      "limits": [
+        "The 1-minute aggregation is an engineering observation, not a source-confirmed candle duration.",
+        "The exact Model 1 reload band and candle invalidation boundary remain unresolved.",
+        "The Model 2 aggression/result threshold and acceptance/retest rule remain unresolved.",
+        "IVB statistical protection/projection and probability formula are not reconstructed.",
+        "No signal, trade, stop, target, P&L, backtest result or live order is generated."
+      ],
+      "eligible_for_trade_signal": false,
+      "eligible_for_backtest": false,
+      "live_authorized": false
+    },
+    {
+      "status": "causal_orb_path_observation_only",
+      "symbol": "NQZ6",
+      "session_date": "2026-11-09",
+      "opening_range_minutes": 60,
+      "range_start_et": "2026-11-09T09:30:00-05:00",
+      "range_available_et": "2026-11-09T10:30:00-05:00",
+      "as_of_et": "2026-11-09T11:00:00-05:00",
+      "opening_range": {
+        "high": 27854.75,
+        "low": 27316.25,
+        "mid": 27585.5,
+        "range_points": 538.5
+      },
+      "opening_profile": {
+        "poc": 27761.5,
+        "val": 27602.25,
+        "vah": 27853.25,
+        "volume": 167733,
+        "delta": 1533,
+        "profile_fraction": 0.68
+      },
+      "directional_path_observations": {
+        "bullish": {
+          "first_breakout": {
+            "timestamp_et": "2026-11-09T10:30:11.469011-05:00",
+            "price": 27855.0,
+            "level_name": null,
+            "level_price": null,
+            "completed_minute_observation": {
+              "minute_start_et": "2026-11-09T10:30:00-05:00",
+              "bar_available_et": "2026-11-09T10:31:00-05:00",
+              "open": 27835.75,
+              "high": 27878.5,
+              "low": 27830.75,
+              "close": 27846.25,
+              "volume": 3697,
+              "bid_executed_volume": 1677,
+              "ask_executed_volume": 2020,
+              "delta": 343,
+              "price_change_ticks": 42.0,
+              "effort_result_descriptor": {
+                "delta_direction": 1,
+                "price_direction": 1,
+                "aggression_progress_alignment": 1,
+                "aggression_without_progress": false,
+                "aggression_rejected": false,
+                "delta_per_abs_price_tick": 8.166666666666666,
+                "price_progress_in_delta_direction_ticks": 42.0
+              },
+              "includes_prints_before_event": true,
+              "includes_prints_after_event": true,
+              "is_source_rule_or_trade_signal": false
+            }
+          },
+          "first_range_edge_return": {
+            "timestamp_et": "2026-11-09T10:30:11.474000-05:00",
+            "price": 27854.25,
+            "level_name": "opening_range_edge",
+            "level_price": 27854.75,
+            "completed_minute_observation": {
+              "minute_start_et": "2026-11-09T10:30:00-05:00",
+              "bar_available_et": "2026-11-09T10:31:00-05:00",
+              "open": 27835.75,
+              "high": 27878.5,
+              "low": 27830.75,
+              "close": 27846.25,
+              "volume": 3697,
+              "bid_executed_volume": 1677,
+              "ask_executed_volume": 2020,
+              "delta": 343,
+              "price_change_ticks": 42.0,
+              "effort_result_descriptor": {
+                "delta_direction": 1,
+                "price_direction": 1,
+                "aggression_progress_alignment": 1,
+                "aggression_without_progress": false,
+                "aggression_rejected": false,
+                "delta_per_abs_price_tick": 8.166666666666666,
+                "price_progress_in_delta_direction_ticks": 42.0
+              },
+              "includes_prints_before_event": true,
+              "includes_prints_after_event": true,
+              "is_source_rule_or_trade_signal": false
+            },
+            "seconds_after_breakout": 0.004989,
+            "same_minute_as_breakout": true,
+            "source_qualified_retest": false
+          },
+          "first_profile_level_crossings": {
+            "poc": null,
+            "val": null,
+            "vah": {
+              "timestamp_et": "2026-11-09T10:30:11.474001-05:00",
+              "price": 27853.25,
+              "level_name": "vah",
+              "level_price": 27853.25,
+              "completed_minute_observation": {
+                "minute_start_et": "2026-11-09T10:30:00-05:00",
+                "bar_available_et": "2026-11-09T10:31:00-05:00",
+                "open": 27835.75,
+                "high": 27878.5,
+                "low": 27830.75,
+                "close": 27846.25,
+                "volume": 3697,
+                "bid_executed_volume": 1677,
+                "ask_executed_volume": 2020,
+                "delta": 343,
+                "price_change_ticks": 42.0,
+                "effort_result_descriptor": {
+                  "delta_direction": 1,
+                  "price_direction": 1,
+                  "aggression_progress_alignment": 1,
+                  "aggression_without_progress": false,
+                  "aggression_rejected": false,
+                  "delta_per_abs_price_tick": 8.166666666666666,
+                  "price_progress_in_delta_direction_ticks": 42.0
+                },
+                "includes_prints_before_event": true,
+                "includes_prints_after_event": true,
+                "is_source_rule_or_trade_signal": false
+              }
+            }
+          },
+          "breakout_then_boundary_return_observed": true
+        },
+        "bearish": {
+          "first_breakout": null,
+          "first_range_edge_return": null,
+          "first_profile_level_crossings": {
+            "poc": null,
+            "val": null,
+            "vah": null
+          },
+          "breakout_then_boundary_return_observed": false
+        }
+      },
+      "model_separation": {
+        "model_1_profile_reload": "Exact POC/VAL/VAH crossings are location observations; no near-tolerance band or entry rule is inferred.",
+        "model_2_breakout_retest": "First print beyond the opening-range edge and first later boundary return are separate from profile crossings; no source-defined acceptance or retest-qualification rule is inferred.",
+        "orderflow": "Completed one-minute tape-bar delta and price response are raw descriptors only; no proprietary absorption or acceptance label."
+      },
+      "limits": [
+        "The 1-minute aggregation is an engineering observation, not a source-confirmed candle duration.",
+        "The exact Model 1 reload band and candle invalidation boundary remain unresolved.",
+        "The Model 2 aggression/result threshold and acceptance/retest rule remain unresolved.",
+        "IVB statistical protection/projection and probability formula are not reconstructed.",
+        "No signal, trade, stop, target, P&L, backtest result or live order is generated."
+      ],
+      "eligible_for_trade_signal": false,
+      "eligible_for_backtest": false,
+      "live_authorized": false
+    }
+  ],
+  "sample_limitations": [
+    "One NQ contract/session only; no multi-session inference.",
+    "Sample source and contract roll are not a verified Fabio original backtest.",
+    "No proprietary IVB output or author-adjudicated chart is available."
+  ]
+}

@@ -1043,10 +1043,12 @@
         "METHODOLOGY_IVB_ORIGINAL_VARIANTS_2026-12-03.md",
         "reports/methodology_ivb_original_variant_visual_index_2026-12-03.json",
         "METHODOLOGY_COMPLETION_GATE_2026-12-03.md",
-        "reports/methodology_completion_gate_2026-12-03.json"
+        "reports/methodology_completion_gate_2026-12-03.json",
+        "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md; fabio_orb_path_audit.py; test_fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json - causal 15/30/60m NQ opening path audit separates exact profile crossings from range-edge returns; all first returns are same-minute and not source-qualified retests."
       ],
       "blockers": [
-        "Geometria y perfil observables; reglas ORB originales pendientes"
+        "Geometria y perfil observables; reglas ORB originales pendientes",
+        "One NQ session only: 15/30/60m first range-edge returns occur in the breakout minute (0.003999s/0.647993s/0.004989s); no POC or VAL crossing by 11:00 ET; VAH crosses only for 15m/60m. This does not adjudicate a source-qualified retest, acceptance, exact Model 1 reload band, Model 2 trigger or proprietary IVB protection/projection."
       ]
     },
     {
@@ -1073,13 +1075,15 @@
         "FABIO_OFFICIAL_TOOL_SPECIFICATION_2026-12-03.md",
         "reports/fabio_official_tool_source_audit_2026-12-03.json",
         "METHODOLOGY_COMPLETION_GATE_2026-12-03.md",
-        "reports/methodology_completion_gate_2026-12-03.json"
+        "reports/methodology_completion_gate_2026-12-03.json",
+        "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md; fabio_orb_path_audit.py; test_fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json - causal 15/30/60m NQ opening path audit separates exact profile crossings from range-edge returns; all first returns are same-minute and not source-qualified retests."
       ],
       "blockers": [
         "Vendor documentation located; source dependency only, task remains pending in original order",
         "IVB parcial: proyecciones, proteccion, zonas y sesgo propietario no implementados",
         "Original IVB models 1/2 partially distinguished by caption and diagram; exact trigger and statistical outputs still not verified",
-        "Official Deep-M IVB Help Center now documents 15/30/60m RTH range options (30m recommended), Protection, reaction Zones, bias summary and Protection/Ext.Avg/Ext.Std-1 projections. Proprietary calculation, entry and invalidation formula remain undisclosed."
+        "Official Deep-M IVB Help Center now documents 15/30/60m RTH range options (30m recommended), Protection, reaction Zones, bias summary and Protection/Ext.Avg/Ext.Std-1 projections. Proprietary calculation, entry and invalidation formula remain undisclosed.",
+        "One NQ session only: 15/30/60m first range-edge returns occur in the breakout minute (0.003999s/0.647993s/0.004989s); no POC or VAL crossing by 11:00 ET; VAH crosses only for 15m/60m. This does not adjudicate a source-qualified retest, acceptance, exact Model 1 reload band, Model 2 trigger or proprietary IVB protection/projection."
       ]
     },
     {

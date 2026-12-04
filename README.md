@@ -13,6 +13,7 @@
 - Fede 2026 HTF: FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md adds a conservative, manually annotated 1H/4H/15m alignment gate for M1/M2; M3 stays manual and historical PDH/PDL is not imported.
 - Fabio NQ drift management: FABIO_NQ_DRIFT_BOX_TRAIL_MANAGEMENT_2026-12-04.md encodes the documented second-box risk-to-zero and subsequent prior-box trail as a manual-input review; box geometry remains unverified.
 - Fede 2025 Daily Bias: FEDE_2025_DAILY_BIAS_VERSIONED_CALCULATOR_2026-12-04.md implements the historical completed-Daily-close vs prior-day-high/low rule; it is explicitly excluded from the definitive 2026 model.
+- Fabio ORB/IVB: FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md separates range-edge returns from exact profile-level crossings on a causal 15/30/60m NQ sample; the observed same-minute returns are not qualified retests.
 ## Current verified status - 2026-12-04
 
 This section supersedes older dated status summaries; historical diagnostics below

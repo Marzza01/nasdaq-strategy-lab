@@ -566,8 +566,8 @@
       {
         "topic": "IVB Model 1 and 2",
         "status": "primary_video_plus_vendor_spec_partial",
-        "confirmed": "15/30/60m OR; 30m recommended; Model 1 fixed volume profile over OR; Model 2 orderflow confirmation; Protection/Ext.Avg/Ext.Std-1 and zones.",
-        "open": "Proprietary probability/protection formula, exact trigger/invalidation, source-specific chart settings."
+        "confirmed": "15/30/60m OR; 30m recommended; Model 1 fixed volume profile over OR; Model 2 orderflow confirmation; Protection/Ext.Avg/Ext.Std-1 and zones. A causal 11:00 ET NQ sample audit now separates exact POC/VAL/VAH crossings from range-edge returns for 15/30/60m openings; all first boundary returns are in the breakout minute and remain unqualified observations.",
+        "open": "Proprietary probability/protection formula, exact trigger/invalidation, source-specific chart settings. No source-qualified retest/acceptance rule or exact Model 1 reload tolerance is known; 1m bars include pre/post-event prints; proprietary IVB protection/projection remains undisclosed and one session is not validation."
       },
       {
         "topic": "Deep Effort",
