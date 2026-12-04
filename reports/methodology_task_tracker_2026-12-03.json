@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "policy": "Lista literal numeral 5; orden de IDs y validacion final conservados; investigacion y desarrollo tecnico paralelos autorizados; ninguna tarea completa sin evidencia y criterio de aceptacion; no P&L ni live hasta validacion",
+  "policy": "Orden de IDs y validaci?n final conservados; ejecuci?n secuencial por fases Fede -> Fabio -> Mixto; m?ximo dos tareas activas; evidencia previa siempre se conserva al pausar; ninguna tarea completa sin evidencia y criterio de aceptaci?n; sin P&L ni live hasta validaci?n.",
   "tasks": [
     {
       "id": "F01",
@@ -293,7 +293,7 @@
         "F02",
         "F06"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_DEVELOPMENT_2026-12-03.md",
         "fede_structure_range_review.py",
@@ -379,7 +379,7 @@
       "matrix_ids": [
         "F05"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_ZONES_AND_LARGE_EXECUTIONS_2026-12-03.md",
         "fede_zone_anchor_review.py",
@@ -449,7 +449,7 @@
       "matrix_ids": [
         "F05"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_ZONES_AND_LARGE_EXECUTIONS_2026-12-03.md",
         "fede_zone_anchor_review.py",
@@ -522,7 +522,7 @@
       "matrix_ids": [
         "F06"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_SMT_RANGE_CANDLE_2026-12-03.md",
         "fede_smt_event_context_review.py",
@@ -595,7 +595,7 @@
       "matrix_ids": [
         "F07"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_ZONES_AND_LARGE_EXECUTIONS_2026-12-03.md",
         "fede_zone_anchor_review.py",
@@ -658,7 +658,7 @@
         "F08",
         "F09"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_INTEGRATED_MANAGEMENT_2026-12-03.md",
         "fede_integrated_case_review.py",
@@ -772,7 +772,7 @@
         "F11",
         "F12"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "fede_b2026_tick_chronology.py",
         "test_fede_b2026_tick_chronology.py",
@@ -881,7 +881,7 @@
         "F13",
         "F14"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_INTEGRATED_MANAGEMENT_2026-12-03.md",
         "fede_integrated_case_review.py",
@@ -949,7 +949,7 @@
         "A01",
         "A06"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "FABIO_SOURCE_RULEBOOK_2026-12-01.md",
         "fabio_profile_framing.py",
@@ -1039,7 +1039,7 @@
       "matrix_ids": [
         "A02"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_DEVELOPMENT_2026-12-03.md",
         "fabio_framing_reference_review.py",
@@ -1081,7 +1081,7 @@
       "matrix_ids": [
         "A04"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_DEVELOPMENT_2026-12-03.md",
         "fabio_opening_range_review.py",
@@ -1097,13 +1097,15 @@
         "fabio_orb_path_audit.py",
         "test_fabio_orb_path_audit.py",
         "reports/fabio_orb_path_audit_2026-12-04.json",
-        "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md; fabio_orb_path_audit.py; test_fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json - adds first completed 1m close outside the frozen range and first post-availability boundary return, separate from immediate breakout-minute edge touches and exact profile crossings. On NQZ6 2026-11-09, 15m had no post-acceptance edge return by 11:00 ET; 30m returned 7.4s after close availability; 60m returned 93.136s after. Sixteen focused ORB/SYNCSTER tests pass; no signals/trades.",
-        "reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json; METHODOLOGY_IVB_ORIGINAL_VARIANTS_2026-12-03.md - reconciles the 2026-02-17 Fabervaale ENG English auto-caption transcript with official Deep-M IVB documentation. Model 1: bullish VAL-to-POC reload region and VAL acceptance/candle-close invalidation example. Model 2: post-breakout/pullback orderflow confirmation (aggressive sellers with zero result at POC or seller exhaustion plus aggressive buyer momentum). In-range mean reversion remains separate; Protection 65-70% is an author claim, not independent validation.",
-        "test_fabio_orb_ivb_source_reconciliation.py - six regression tests enforce the caption/source boundary, Model 1/Model 2 separation, separate in-range mean reversion, target-vs-invalidation distinction, official settings and no-live state.",
-        "fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json; test_fabio_orb_path_audit.py - records the source-described bullish VAL-to-POC Model 1 reload interval and the first post-breakout print inside it plus a completed-1m-close-below-VAL proxy. In the one NQ session, no print entered the interval and no 1m close below VAL occurred for 15/30/60m ranges."
+        "reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json",
+        "test_fabio_orb_ivb_source_reconciliation.py"
       ],
       "evidence_notes": [
-        "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md; fabio_orb_path_audit.py; test_fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json - causal 15/30/60m NQ opening path audit separates exact profile crossings from range-edge returns; all first returns are same-minute and not source-qualified retests."
+        "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md; fabio_orb_path_audit.py; test_fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json - causal 15/30/60m NQ opening path audit separates exact profile crossings from range-edge returns; all first returns are same-minute and not source-qualified retests.",
+        "adds first completed 1m close outside the frozen range and first post-availability boundary return, separate from immediate breakout-minute edge touches and exact profile crossings. On NQZ6 2026-11-09, 15m had no post-acceptance edge return by 11:00 ET; 30m returned 7.4s after close availability; 60m returned 93.136s after. Sixteen focused ORB/SYNCSTER tests pass; no signals/trades.",
+        "reconciles the 2026-02-17 Fabervaale ENG English auto-caption transcript with official Deep-M IVB documentation. Model 1: bullish VAL-to-POC reload region and VAL acceptance/candle-close invalidation example. Model 2: post-breakout/pullback orderflow confirmation (aggressive sellers with zero result at POC or seller exhaustion plus aggressive buyer momentum). In-range mean reversion remains separate; Protection 65-70% is an author claim, not independent validation.",
+        "six regression tests enforce the caption/source boundary, Model 1/Model 2 separation, separate in-range mean reversion, target-vs-invalidation distinction, official settings and no-live state.",
+        "records the source-described bullish VAL-to-POC Model 1 reload interval and the first post-breakout print inside it plus a completed-1m-close-below-VAL proxy. In the one NQ session, no print entered the interval and no 1m close below VAL occurred for 15/30/60m ranges."
       ],
       "blockers": [
         "Geometria y perfil observables; reglas ORB originales pendientes",
@@ -1121,7 +1123,7 @@
       "matrix_ids": [
         "A03"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_F01_A01_PREVIEW_AND_VENDOR_EVIDENCE_2026-12-03.md",
         "METHODOLOGY_PARALLEL_DEVELOPMENT_2026-12-03.md",
@@ -1142,13 +1144,15 @@
         "fabio_orb_path_audit.py",
         "test_fabio_orb_path_audit.py",
         "reports/fabio_orb_path_audit_2026-12-04.json",
-        "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md; fabio_orb_path_audit.py; test_fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json - adds first completed 1m close outside the frozen range and first post-availability boundary return, separate from immediate breakout-minute edge touches and exact profile crossings. On NQZ6 2026-11-09, 15m had no post-acceptance edge return by 11:00 ET; 30m returned 7.4s after close availability; 60m returned 93.136s after. Sixteen focused ORB/SYNCSTER tests pass; no signals/trades.",
-        "reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json; METHODOLOGY_IVB_ORIGINAL_VARIANTS_2026-12-03.md - reconciles the 2026-02-17 Fabervaale ENG English auto-caption transcript with official Deep-M IVB documentation. Model 1: bullish VAL-to-POC reload region and VAL acceptance/candle-close invalidation example. Model 2: post-breakout/pullback orderflow confirmation (aggressive sellers with zero result at POC or seller exhaustion plus aggressive buyer momentum). In-range mean reversion remains separate; Protection 65-70% is an author claim, not independent validation.",
-        "test_fabio_orb_ivb_source_reconciliation.py - six regression tests enforce the caption/source boundary, Model 1/Model 2 separation, separate in-range mean reversion, target-vs-invalidation distinction, official settings and no-live state.",
-        "fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json; test_fabio_orb_path_audit.py - records the source-described bullish VAL-to-POC Model 1 reload interval and the first post-breakout print inside it plus a completed-1m-close-below-VAL proxy. In the one NQ session, no print entered the interval and no 1m close below VAL occurred for 15/30/60m ranges."
+        "reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json",
+        "test_fabio_orb_ivb_source_reconciliation.py"
       ],
       "evidence_notes": [
-        "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md; fabio_orb_path_audit.py; test_fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json - causal 15/30/60m NQ opening path audit separates exact profile crossings from range-edge returns; all first returns are same-minute and not source-qualified retests."
+        "FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md; fabio_orb_path_audit.py; test_fabio_orb_path_audit.py; reports/fabio_orb_path_audit_2026-12-04.json - causal 15/30/60m NQ opening path audit separates exact profile crossings from range-edge returns; all first returns are same-minute and not source-qualified retests.",
+        "adds first completed 1m close outside the frozen range and first post-availability boundary return, separate from immediate breakout-minute edge touches and exact profile crossings. On NQZ6 2026-11-09, 15m had no post-acceptance edge return by 11:00 ET; 30m returned 7.4s after close availability; 60m returned 93.136s after. Sixteen focused ORB/SYNCSTER tests pass; no signals/trades.",
+        "reconciles the 2026-02-17 Fabervaale ENG English auto-caption transcript with official Deep-M IVB documentation. Model 1: bullish VAL-to-POC reload region and VAL acceptance/candle-close invalidation example. Model 2: post-breakout/pullback orderflow confirmation (aggressive sellers with zero result at POC or seller exhaustion plus aggressive buyer momentum). In-range mean reversion remains separate; Protection 65-70% is an author claim, not independent validation.",
+        "six regression tests enforce the caption/source boundary, Model 1/Model 2 separation, separate in-range mean reversion, target-vs-invalidation distinction, official settings and no-live state.",
+        "records the source-described bullish VAL-to-POC Model 1 reload interval and the first post-breakout print inside it plus a completed-1m-close-below-VAL proxy. In the one NQ session, no print entered the interval and no 1m close below VAL occurred for 15/30/60m ranges."
       ],
       "blockers": [
         "Vendor documentation located; source dependency only, task remains pending in original order",
@@ -1169,7 +1173,7 @@
       "matrix_ids": [
         "A11"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_F01_A01_PREVIEW_AND_VENDOR_EVIDENCE_2026-12-03.md",
         "METHODOLOGY_PARALLEL_ZONES_AND_LARGE_EXECUTIONS_2026-12-03.md",
@@ -1202,7 +1206,7 @@
       "matrix_ids": [
         "A12"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_F01_A01_PREVIEW_AND_VENDOR_EVIDENCE_2026-12-03.md",
         "METHODOLOGY_PARALLEL_SMT_RANGE_CANDLE_2026-12-03.md",
@@ -1214,8 +1218,10 @@
         "reports/fabio_official_tool_source_audit_2026-12-03.json",
         "METHODOLOGY_COMPLETION_GATE_2026-12-03.md",
         "reports/methodology_completion_gate_2026-12-03.json",
-        "FABIO_NASDAQ_EFFORT_NAME_RECONCILIATION_2026-12-04.md; reports/fabio_nasdaq_effort_name_reconciliation_2026-12-04.json - separates the interview's NASDAQ Effort label, official Deep-M Effort (NQ) product and My Signature Orderflow Model Deep Effort. Official vendor page updated 2026-11-19 confirms 40 Range, NQ-only, purple/green zones, dynamic MA, visual controls and directional-bias sound/message alerts; alias mapping remains unverified.",
-        "test_fabio_official_tool_source_audit.py; test_methodology_completion_gate.py - 40 focused tests pass, including assertions for the 2026-11-19 official alert/MA documentation and the unresolved NASDAQ Effort / Deep-M Effort alias mapping."
+        "FABIO_NASDAQ_EFFORT_NAME_RECONCILIATION_2026-12-04.md",
+        "reports/fabio_nasdaq_effort_name_reconciliation_2026-12-04.json",
+        "test_fabio_official_tool_source_audit.py",
+        "test_methodology_completion_gate.py"
       ],
       "blockers": [
         "Vendor documentation located; source dependency only, task remains pending in original order",
@@ -1223,6 +1229,10 @@
         "Official Deep-M Effort documentation confirms NQ-only, pre-optimized 40 Range, purple downside/green upside zones and built-in dynamic MA; formula, MA values and zone thresholds remain proprietary.",
         "Fabio-authored My Signature Orderflow Model transcript clarifies Deep Effort law of effort/result, absorption vs low-effort progress, retest areas and bias gating. Proprietary formula/thresholds remain unavailable.",
         "No author/vendor evidence proves NASDAQ Effort is the same as Deep-M Effort (NQ) or Deep Effort. Vendor formula, MA period/value, zone lifecycle, alert thresholds and authorized multi-session 40 Range data remain unavailable."
+      ],
+      "evidence_notes": [
+        "separates the interview's NASDAQ Effort label, official Deep-M Effort (NQ) product and My Signature Orderflow Model Deep Effort. Official vendor page updated 2026-11-19 confirms 40 Range, NQ-only, purple/green zones, dynamic MA, visual controls and directional-bias sound/message alerts; alias mapping remains unverified.",
+        "40 focused tests pass, including assertions for the 2026-11-19 official alert/MA documentation and the unresolved NASDAQ Effort / Deep-M Effort alias mapping."
       ]
     },
     {
@@ -1233,7 +1243,7 @@
       "matrix_ids": [
         "A13"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_SMT_RANGE_CANDLE_2026-12-03.md",
         "fabio_range40_effort_review.py",
@@ -1252,10 +1262,16 @@
         "FABIO_DEEP_EFFORT_VSA_FEATURE_MODULE_2026-12-04.md",
         "fabio_deep_effort_vsa.py",
         "test_fabio_deep_effort_vsa.py",
-        "FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md; fabio_deep_effort_side_study.py; reports/fabio_deep_effort_side_study_2026-12-04.json; reports/fabio_deep_effort_side_events_2026-12-04.csv; reports/fabio_deep_effort_side_sensitivity_2026-12-04.csv; test_fabio_deep_effort_side_study.py - adds caller-thresholded bid/ask reward asymmetry and a causal prior-20-bar VSA sensitivity review on 1,710 reconstructed NQ 40-tick-span bars. Central VSA: 3 high-effort/weak-result, 382 low-effort/strong-result. Baseline side: 761 balanced-effort/result-asymmetry, 59 dominant-aggression/not-rewarded, 426 dominant-aggression/rewarded. No passive absorption, exhaustion proof or trades."
+        "FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md",
+        "fabio_deep_effort_side_study.py",
+        "reports/fabio_deep_effort_side_study_2026-12-04.json",
+        "reports/fabio_deep_effort_side_events_2026-12-04.csv",
+        "reports/fabio_deep_effort_side_sensitivity_2026-12-04.csv",
+        "test_fabio_deep_effort_side_study.py"
       ],
       "evidence_notes": [
-        "FABIO_DEEP_EFFORT_VSA_FEATURE_MODULE_2026-12-04.md; fabio_deep_effort_vsa.py; test_fabio_deep_effort_vsa.py ? source-bounded VSA effort/result observations and manual context gate implemented; no proprietary thresholds or signals."
+        "FABIO_DEEP_EFFORT_VSA_FEATURE_MODULE_2026-12-04.md; fabio_deep_effort_vsa.py; test_fabio_deep_effort_vsa.py ? source-bounded VSA effort/result observations and manual context gate implemented; no proprietary thresholds or signals.",
+        "adds caller-thresholded bid/ask reward asymmetry and a causal prior-20-bar VSA sensitivity review on 1,710 reconstructed NQ 40-tick-span bars. Central VSA: 3 high-effort/weak-result, 382 low-effort/strong-result. Baseline side: 761 balanced-effort/result-asymmetry, 59 dominant-aggression/not-rewarded, 426 dominant-aggression/rewarded. No passive absorption, exhaustion proof or trades."
       ],
       "blockers": [
         "Executed aggression/result only; no passive absorption or exhaustion label",
@@ -1272,7 +1288,7 @@
       "matrix_ids": [
         "A09"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_SMT_RANGE_CANDLE_2026-12-03.md",
         "fabio_candle_profile_context_review.py",
@@ -1307,7 +1323,7 @@
         "A08",
         "A10"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PREWINDOW_REVIEW_AND_INTAKE_GUARD_2026-12-03.md",
         "fabio_multiday_intake.py",
@@ -1336,11 +1352,11 @@
         "reports/methodology_completion_gate_2026-12-03.json",
         "FABIO_MBO_DATA_ACCESS_AND_SAMPLE_AUDIT_2026-12-04.md",
         "METHODOLOGY_FABIO_PUBLIC_MBO_BOUNDARY_2026-12-04.md",
-        "test_import_databento_mbo_boundary.py",
-        "test_import_databento_mbo_boundary.py now asserts that the 11 T-only public-excerpt records remain 11 separate executions (17 contracts) despite identical timestamps/sequence, with individual sizes and bid/ask totals preserved; mixed T/F input still rejects atomically. Five focused MBO boundary/access tests pass. Synthetic regression only, not acquired NQ history or full MBO replay."
+        "test_import_databento_mbo_boundary.py"
       ],
       "evidence_notes": [
-        "FABIO_MBO_DATA_ACCESS_AND_SAMPLE_AUDIT_2026-12-04.md ? no source-authorized NQ/MNQ MBO sample or validated parser is available; awaiting the vendor sample on 2026-12-05 or separately authorized CME data."
+        "FABIO_MBO_DATA_ACCESS_AND_SAMPLE_AUDIT_2026-12-04.md ? no source-authorized NQ/MNQ MBO sample or validated parser is available; awaiting the vendor sample on 2026-12-05 or separately authorized CME data.",
+        "now asserts that the 11 T-only public-excerpt records remain 11 separate executions (17 contracts) despite identical timestamps/sequence, with individual sizes and bid/ask totals preserved; mixed T/F input still rejects atomically. Five focused MBO boundary/access tests pass. Synthetic regression only, not acquired NQ history or full MBO replay."
       ],
       "blockers": [
         "Full observed matched RTH pair weeks required; no new source data acquired",
@@ -1360,7 +1376,7 @@
         "A16",
         "A17"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_INTEGRATED_MANAGEMENT_2026-12-03.md",
         "fabio_management_review.py",
@@ -1398,7 +1414,8 @@
       "evidence": [],
       "blockers": [
         "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
-      ]
+      ],
+      "evidence_notes": []
     },
     {
       "id": "V02",
@@ -1410,7 +1427,8 @@
       "evidence": [],
       "blockers": [
         "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
-      ]
+      ],
+      "evidence_notes": []
     },
     {
       "id": "V03",
@@ -1422,7 +1440,8 @@
       "evidence": [],
       "blockers": [
         "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
-      ]
+      ],
+      "evidence_notes": []
     },
     {
       "id": "V04",
@@ -1434,7 +1453,8 @@
       "evidence": [],
       "blockers": [
         "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
-      ]
+      ],
+      "evidence_notes": []
     },
     {
       "id": "V05",
@@ -1446,7 +1466,8 @@
       "evidence": [],
       "blockers": [
         "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
-      ]
+      ],
+      "evidence_notes": []
     },
     {
       "id": "V06",
@@ -1458,7 +1479,8 @@
       "evidence": [],
       "blockers": [
         "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
-      ]
+      ],
+      "evidence_notes": []
     },
     {
       "id": "V07",
@@ -1470,7 +1492,8 @@
       "evidence": [],
       "blockers": [
         "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
-      ]
+      ],
+      "evidence_notes": []
     },
     {
       "id": "V08",
@@ -1482,7 +1505,80 @@
       "evidence": [],
       "blockers": [
         "Esperar reconstruccion y validacion metodologica segun dependencias; las revisiones de fuentes pueden avanzar durante el estudio"
-      ]
+      ],
+      "evidence_notes": []
     }
-  ]
+  ],
+  "execution_plan": {
+    "effective_date": "2026-12-04",
+    "phase_order": [
+      "Fede",
+      "Fabio",
+      "Mixto"
+    ],
+    "active_task_ids": [
+      "F01",
+      "F02"
+    ],
+    "max_active_tasks": 2,
+    "phase_1": {
+      "name": "Fede",
+      "task_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10"
+      ],
+      "activation_rule": "F01 and F02 active first; promote the next dependency-ready task only when an active task is closed or explicitly blocked."
+    },
+    "phase_2": {
+      "name": "Fabio",
+      "task_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "activation_rule": "Start after Fede's core model is source-adjudicated and independently reproducible; retain existing Fabio research as queued evidence."
+    },
+    "phase_3": {
+      "name": "Mixto",
+      "task_ids": [
+        "V07"
+      ],
+      "activation_rule": "Only after Fede and Fabio models are separately frozen and independently validated."
+    },
+    "final_validation_task_ids": [
+      "V01",
+      "V02",
+      "V03",
+      "V04",
+      "V05",
+      "V06",
+      "V07",
+      "V08"
+    ],
+    "queued_evidence_policy": "pending means not in the active work queue; all previously recorded evidence, notes and blockers remain intact.",
+    "work_unit_policy": [
+      "one bounded deliverable per block",
+      "run focused tests immediately",
+      "commit verified changes before starting the next block",
+      "no long uncheckpointed operations",
+      "stop source searches when evidence is unavailable and record the exact blocker",
+      "prioritize executable methodology rules over new descriptive reports"
+    ],
+    "safety_boundary": "No trade signals, P&L claims, parameter optimization or live execution before source-backed rules and independent validation."
+  }
 }

@@ -1,6 +1,6 @@
 # Official methodology task tracker - 2026-12-03
 
-User requested following the exact 28-task checklist from section 5. The ordered task list is persisted at reports/methodology_task_tracker_2026-12-03.json. F01 Daily Bias and A01 Auction Market Theory are in progress, 18 subsequent study tasks pending, 8 final validation tasks blocked by dependencies. No task is marked complete. Work across the two independent study tracks may proceed in parallel; source example review is necessary during study and is not postponed until final validation.
+User-approved execution acceleration protocol (2026-12-04) supersedes the prior parallel-start policy: phases are Fede -> Fabio -> Mixto, with at most two active task IDs. F01 Daily Bias and F02 internal/external structure are the initial active pair; 18 other study tasks are queued (pending) with all prior evidence preserved; 8 final validation tasks remain blocked. No task is marked complete. See METHODOLOGY_EXECUTION_ACCELERATION_2026-12-04.md and reports/methodology_task_tracker_2026-12-03.json.
 
 ## F01 - Daily Bias evidence
 
