@@ -1,3 +1,4 @@
+- Fabio NASDAQ Effort: FABIO_NASDAQ_EFFORT_NAME_RECONCILIATION_2026-12-04.md keeps the IQCapital label, vendor Deep-M Effort (NQ) and My Signature Deep Effort separate until an alias/version mapping is verified.
 - Fabio Deep Effort: FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md adds executed bid/ask reward-asymmetry diagnostics and causal VSA sensitivity; no passive-absorption proof or proprietary Deep Effort reproduction.
 # Nasdaq Strategy Lab
 

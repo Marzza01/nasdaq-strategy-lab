@@ -13,3 +13,8 @@ F01/F08: original Fede Esses https://www.youtube.com/watch?v=8S2r0eqPt4g title 5
 - Fede: full original explanation and legible charts of at least one positive and one rejected example for each relevant model; timestamped selections of external range, protected swing, POI, IFVG, target and prior opportunity. Preserve no-trade and unknown fields; no arbitrary labels.
 
 Full regression before these new files: 838/838 passed, existing Pandas4Warning in fede_liquidity_cycle_review_queue.py:561. New targeted tests run separately. 20 in progress, 8 blocked, zero complete. No P&L, backtest, optimization, Mixta, purchase or live trades. Existing untracked files untouched.
+
+
+## A06: NASDAQ Effort / Deep-M Effort alias boundary - 2026-12-04
+
+The official Deep-M Effort (NQ) Help Center was updated Nov 19, 2026. It now documents NQ-only 40 Range pre-optimization, purple downside/green upside path-of-least-resistance zones, a dynamic MA, visual MA controls (above/below colors, Auto Color None/Slope, line style/width and labels), and sound/message alerts on directional-bias changes. Core logic is not adjustable. The IQCapital interview's NASDAQ Effort label is not proven to map to this vendor product; the separate My Signature Orderflow Model Deep Effort is also not proven to be the same. No generic 40-tick span, MA or VSA feature is relabeled as the proprietary indicator. Formula, MA values, zone lifecycle and alert thresholds remain open. See FABIO_NASDAQ_EFFORT_NAME_RECONCILIATION_2026-12-04.md.

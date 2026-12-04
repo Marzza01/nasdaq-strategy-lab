@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-04",
+  "status": "name_mapping_not_established_keep_source_references_separate",
+  "principle": "A shared word such as Effort is not evidence that the interview term and vendor product are the same indicator.",
+  "references": {
+    "nasdaq_effort": {
+      "source": "Fabio IQCapital interview",
+      "published": "2026-08-19",
+      "url": "https://www.youtube.com/watch?v=HUYBdYnXUNc",
+      "transcript": "https://prepublish.ai/youtube-transcript/HUYBdYnXUNc",
+      "source_claim": "Used as an additional confirmation with value-area migration and delta in the longer Nasdaq drift model; the interview also describes trailing below last aggression and reloading on a return inside the area.",
+      "unresolved": "No product ID, chart type, formula, MA, zone generation, threshold or direct mapping to a vendor study is specified."
+    },
+    "deep_m_effort_nq": {
+      "source": "Official DeepCharts Help Center",
+      "updated": "2026-11-19",
+      "url": "https://www.deepcharts.com/helpcenter/article/deep-m-effort",
+      "alternate_url": "https://helpdesk.deepcharts.com/portal/en/kb/articles/deep-m-effort-nq",
+      "confirmed": "Proprietary NQ-specific, pre-optimized and pre-configured indicator designed for 40 Range. Purple zones show downside path of least resistance; green zones show upside. Includes a dynamically adjusted moving average. Core logic cannot be changed; only visual settings are customizable.",
+      "additional_settings": "MA visual options include above/below colors, Auto Color None/Slope, line style/width and labels. Alerts can notify on directional-bias/zone-condition changes by sound or popup message.",
+      "unresolved": "Calculation, MA period/value, source fields, zone creation/expiry, exact alert condition and thresholds are not disclosed."
+    },
+    "deep_effort": {
+      "source": "Fabervaale ENG, My Signature Orderflow Model",
+      "published": "2026-02-21",
+      "url": "https://www.youtube.com/watch?v=Khgj5q1-ln8",
+      "transcript": "https://aivideotranscript.com/video/my-signature-orderflow-model-Khgj5q1-ln8",
+      "source_claim": "Separate proprietary VSA/effort-result model using granular orderflow, POI retests and Profile Framing/IVB bias gating.",
+      "unresolved": "No source proves that the video's Deep Effort, the IQCapital interview's NASDAQ Effort and the vendor's Deep-M Effort (NQ) are identical aliases or versions."
+    }
+  },
+  "mapping": {
+    "nasdaq_effort_equals_deep_m_effort_nq": null,
+    "deep_effort_equals_deep_m_effort_nq": null,
+    "deep_effort_equals_nasdaq_effort": null,
+    "decision": "unverified; keep all three source references separate until an author/vendor statement or versioned chart proves the mapping."
+  },
+  "implementation_boundary": {
+    "generic_40_tick_span_proxy_is_vendor_40_range": false,
+    "generic_moving_average_is_deep_m_effort": false,
+    "generic_vsa_features_are_nasdaq_effort": false,
+    "live_signal_enabled": false,
+    "trade_signal_count": 0,
+    "live_order_count": 0
+  }
+}

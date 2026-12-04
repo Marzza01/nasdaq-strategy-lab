@@ -186,8 +186,11 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("caller-thresholded executed bid/ask reward asymmetry",topics["Deep Effort"]["confirmed"])
         self.assertIn("not the proprietary Deep-M Effort",topics["Deep Effort"]["open"])
         self.assertIn("does not prove passive absorption or exhaustion",topics["Deep Effort"]["open"])
+        self.assertIn("not confirmed to be the same study",topics["Deep Effort"]["open"])
         drift=topics["Intraday drift / trend following"]
         self.assertIn("second-box stop-to-entry",drift["confirmed"])
+        self.assertIn("official Deep-M Effort (NQ) Help Center updated 2026-11-19",drift["confirmed"])
+        self.assertIn("not proven to map to the official vendor product Deep-M Effort (NQ)",drift["open"])
         self.assertIn("short-side symmetry remain unresolved",drift["open"])
         ivb=topics["IVB Model 1 and 2"]
         self.assertIn("all first boundary returns are in the breakout minute",ivb["confirmed"])
@@ -230,6 +233,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Fabio ORB/IVB causal path audit - 2026-12-04",self.doc)
         self.assertIn("Fabio IVB primary-video source separation - 2026-12-04",self.doc)
         self.assertIn("Fabio Deep Effort bid/ask reward diagnostic - 2026-12-04",self.doc)
+        self.assertIn("Fabio NASDAQ Effort / Deep-M Effort alias boundary - 2026-12-04",self.doc)
+        self.assertIn("FABIO_NASDAQ_EFFORT_NAME_RECONCILIATION_2026-12-04.md",self.doc)
         self.assertIn("FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md",self.doc)
         self.assertIn("The Model 1 bullish VAL-to-POC interval was also audited",self.doc)
         self.assertIn("reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json",self.doc)

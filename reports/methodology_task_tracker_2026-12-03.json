@@ -1213,13 +1213,16 @@
         "FABIO_OFFICIAL_TOOL_SPECIFICATION_2026-12-03.md",
         "reports/fabio_official_tool_source_audit_2026-12-03.json",
         "METHODOLOGY_COMPLETION_GATE_2026-12-03.md",
-        "reports/methodology_completion_gate_2026-12-03.json"
+        "reports/methodology_completion_gate_2026-12-03.json",
+        "FABIO_NASDAQ_EFFORT_NAME_RECONCILIATION_2026-12-04.md; reports/fabio_nasdaq_effort_name_reconciliation_2026-12-04.json - separates the interview's NASDAQ Effort label, official Deep-M Effort (NQ) product and My Signature Orderflow Model Deep Effort. Official vendor page updated 2026-11-19 confirms 40 Range, NQ-only, purple/green zones, dynamic MA, visual controls and directional-bias sound/message alerts; alias mapping remains unverified.",
+        "test_fabio_official_tool_source_audit.py; test_methodology_completion_gate.py - 40 focused tests pass, including assertions for the 2026-11-19 official alert/MA documentation and the unresolved NASDAQ Effort / Deep-M Effort alias mapping."
       ],
       "blockers": [
         "Vendor documentation located; source dependency only, task remains pending in original order",
         "Experimental 40-tick span only; proprietary zones and moving average unavailable",
         "Official Deep-M Effort documentation confirms NQ-only, pre-optimized 40 Range, purple downside/green upside zones and built-in dynamic MA; formula, MA values and zone thresholds remain proprietary.",
-        "Fabio-authored My Signature Orderflow Model transcript clarifies Deep Effort law of effort/result, absorption vs low-effort progress, retest areas and bias gating. Proprietary formula/thresholds remain unavailable."
+        "Fabio-authored My Signature Orderflow Model transcript clarifies Deep Effort law of effort/result, absorption vs low-effort progress, retest areas and bias gating. Proprietary formula/thresholds remain unavailable.",
+        "No author/vendor evidence proves NASDAQ Effort is the same as Deep-M Effort (NQ) or Deep Effort. Vendor formula, MA period/value, zone lifecycle, alert thresholds and authorized multi-session 40 Range data remain unavailable."
       ]
     },
     {

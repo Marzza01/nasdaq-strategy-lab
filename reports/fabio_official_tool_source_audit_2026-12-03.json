@@ -22,8 +22,9 @@
       "id": "EFFORT-HELP",
       "authority": "official_vendor_documentation",
       "url": "https://www.deepcharts.com/helpcenter/article/deep-m-effort",
-      "content": "Deep-M Effort (NQ) is proprietary, NQ-specific, pre-optimized, and designed for 40 Range charts. Purple zones indicate downside path of least resistance; green zones indicate upside. Built-in moving average is dynamically adjusted and adds confluence. Core logic is not user-adjustable; visual settings include bid/ask color, opacity, line width and MA appearance; alerts are supported.",
-      "limitation": "Formula, source data fields, MA period/value, zone formation/expiry and thresholds are not disclosed."
+      "content": "Deep-M Effort (NQ) is proprietary, NQ-specific, pre-optimized and pre-configured for 40 Range. Purple zones show downside path of least resistance; green zones show upside. Built-in moving average adjusts dynamically and adds zone confluence. Core logic cannot be changed; visual settings include bid/ask zone color, opacity, line width, MA above/below colors, Auto Color None/Slope, line style/width and labels. Alerts can notify on directional-bias/zone-condition changes by sound or popup message.",
+      "limitation": "Formula, source data fields, MA period/value, zone formation/expiry, exact alert condition and thresholds are not disclosed. The IQCapital interview's NASDAQ Effort label has not been proven to be the same indicator as vendor Deep-M Effort (NQ).",
+      "updated": "2026-11-19"
     },
     {
       "id": "BIG-TRADES-HELP",
@@ -118,7 +119,7 @@
         "00:18:00-00:21:00 regime limits, Nasdaq-only testing, value-area plus delta importance",
         "00:21:00-00:25:00 momentum model and two-Nasdaq-box trailing; no partial profits"
       ],
-      "limitation": "YouTube auto-generated captions; exact chart box/zone geometry, MBO feed semantics and visual levels need the original video. The two-box stop rule is source-described, but box construction and exact stop price remain visually dependent. Validation sample claim is Fabio's statement, not independently verified."
+      "limitation": "YouTube auto-generated captions; exact chart box/zone geometry, MBO feed semantics and visual levels need the original video. The two-box stop rule is source-described, but box construction and exact stop price remain visually dependent. Validation sample claim is Fabio's statement, not independently verified. The interview's NASDAQ Effort label is not proven to map to vendor Deep-M Effort (NQ); see the 2026-12-04 name reconciliation."
     },
     {
       "id": "SIGNATURE-DEEP-EFFORT",
