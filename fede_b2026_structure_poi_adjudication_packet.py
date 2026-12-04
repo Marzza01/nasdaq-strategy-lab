@@ -29,6 +29,7 @@ OUT_RANGES=REPORTS/"fede_b2026_structure_range_candidates_2026-12-03.csv"
 OUT_POI=REPORTS/"fede_b2026_fvg_poi_candidates_2026-12-03.csv"
 OUT_EVENTS=REPORTS/"fede_b2026_structure_poi_case_summary_2026-12-03.csv"
 OUT_JSON=REPORTS/"fede_b2026_structure_poi_adjudication_2026-12-03.json"
+OUT_PROTECTED=REPORTS/"fede_b2026_protected_swing_review_2026-12-03.csv"
 OUT_MD=ROOT/"FEDE_B2026_STRUCTURE_POI_ADJUDICATION_2026-12-03.md"
 TIMEFRAMES=(("1w",10080),("1d",1440),("4h",240),("1h",60),("15m",15))
 PIVOT_WIDTHS=(1,2)
@@ -42,6 +43,32 @@ PROTECTED_SWING_SOURCE_CHECKLIST=(
     "Record the intended liquidity objective and expire the SMT/protected reference once that objective is reached.",
     "Do not import the failed-BOS/protected-high rule attributed to another mentor; Day 26 says the presenter does not use it.",
 )
+
+PROTECTED_REVIEW_FIELDS=(
+    "htf_direction_evidence",
+    "external_liquidity_swing",
+    "nq_es_smt_at_external_swing",
+    "smt_aligned_with_htf_direction",
+    "structure_break_and_poi_fvg_reaction",
+    "protected_high_low_and_stop_reference",
+    "liquidity_objective_and_smt_expiry",
+    "exclude_other_mentor_failed_bos_rule",
+)
+
+
+def build_protected_swing_review(events):
+    """Create an event-specific manual worksheet; never infer reviewer decisions."""
+    columns=["event_id","sweep_group_id","trading_date","direction","decision_et"]
+    review=events[columns].copy()
+    for field in PROTECTED_REVIEW_FIELDS:
+        review[field]=""
+    review["source_frame_reference"]=""
+    review["source_audio_timestamp"]=""
+    review["reviewer_rationale"]=""
+    review["source_rule_reference"]="Day 26 15:31-18:04; Day 47 20:19-21:45"
+    review["review_status"]="pending"
+    return review
+
 
 def _present(value):
     return value is not None and pd.notna(value) and str(value).strip() not in ("","nan","None")
@@ -343,6 +370,10 @@ def build_packet():
             {"video_id":"IBQs-wdBQ6g","timestamps":["00:20:19","00:21:19"]},
         ],
         protected_swing_review_checklist_items=len(PROTECTED_SWING_SOURCE_CHECKLIST),
+        protected_swing_review_worksheet_rows=int(len(events_df)),
+        protected_swing_review_worksheet_fields=len(PROTECTED_REVIEW_FIELDS),
+        protected_swing_review_worksheet_populated_fields=0,
+        protected_swing_review_worksheet_path=str(OUT_PROTECTED.relative_to(ROOT)),
         source_preview_sheets=int(len(fede_sheets)),
         october7_earlier_candidate_available_times=sorted({str(x["variant"]["available_et"]) for x in early}),
         limitations=[
@@ -367,6 +398,8 @@ def write_report():
     ranges.to_csv(OUT_RANGES,index=False,lineterminator="\n")
     pois.to_csv(OUT_POI,index=False,lineterminator="\n")
     events.to_csv(OUT_EVENTS,index=False,lineterminator="\n")
+    protected_review=build_protected_swing_review(events)
+    protected_review.to_csv(OUT_PROTECTED,index=False,lineterminator="\n")
     OUT_JSON.write_text(json.dumps(summary,indent=2,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
     lines=["# Fede B-2026 - adjudicacion de estructura HTF y POI","",
         "Fecha: 2026-12-03","",
@@ -415,7 +448,7 @@ def write_report():
         "Esta lista organiza la revision; no es una regla automatica ni una adjudicacion de los seis eventos:",""]
     for item in PROTECTED_SWING_SOURCE_CHECKLIST:
         lines.append("- [ ] "+item)
-    lines += ["","Los campos selected_protected_swing y manual_protected_swing permanecen vacios en todos los candidatos y eventos. La seleccion requiere revisar el grafico original; no se infiere del ancho de pivote.",""]
+    lines += ["","Worksheet por evento: `reports/fede_b2026_protected_swing_review_2026-12-03.csv` (seis filas; los ocho campos de checklist, las referencias de grafico/audio y la justificacion permanecen vacios; estado pending).", "Los campos selected_protected_swing y manual_protected_swing permanecen vacios en todos los candidatos y eventos. La seleccion requiere revisar el grafico original; no se infiere del ancho de pivote.",""]
     lines += ["","## Candidatos FVG-POI conservadores","",
         "Filtro descriptivo usado: zona alineada con la direccion candidata, creada antes de la vela de penetracion, sin toque de far edge ni cierre de cuerpo mas alla antes del primer contacto, con contacto y salida direccional observables antes del IFVG, y sin cierre posterior a traves del far edge hasta la decision. No es una regla confirmada por Fede.",
         "","| Fecha | TF POI | Zona | Formacion ET | Primer contacto ET | Salida direccional ET | Contacto | Toques previos (min) |",
@@ -442,6 +475,7 @@ def write_report():
         "- reports/fede_b2026_fvg_poi_candidates_2026-12-03.csv",
         "- reports/fede_b2026_structure_poi_case_summary_2026-12-03.csv",
         "- reports/fede_b2026_structure_poi_adjudication_2026-12-03.json",
+        "- reports/fede_b2026_protected_swing_review_2026-12-03.csv",
         "","Reproducir: py -3 fede_b2026_structure_poi_adjudication_packet.py."]
     OUT_MD.write_text("\n".join(lines)+"\n",encoding="utf-8")
     print(json.dumps(summary,indent=2,ensure_ascii=False))

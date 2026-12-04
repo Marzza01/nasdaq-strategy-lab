@@ -123,6 +123,7 @@ Esta lista organiza la revision; no es una regla automatica ni una adjudicacion 
 - [ ] Record the intended liquidity objective and expire the SMT/protected reference once that objective is reached.
 - [ ] Do not import the failed-BOS/protected-high rule attributed to another mentor; Day 26 says the presenter does not use it.
 
+Worksheet por evento: `reports/fede_b2026_protected_swing_review_2026-12-03.csv` (seis filas; los ocho campos de checklist, las referencias de grafico/audio y la justificacion permanecen vacios; estado pending).
 Los campos selected_protected_swing y manual_protected_swing permanecen vacios en todos los candidatos y eventos. La seleccion requiere revisar el grafico original; no se infiere del ancho de pivote.
 
 
@@ -161,5 +162,6 @@ Filtro descriptivo usado: zona alineada con la direccion candidata, creada antes
 - reports/fede_b2026_fvg_poi_candidates_2026-12-03.csv
 - reports/fede_b2026_structure_poi_case_summary_2026-12-03.csv
 - reports/fede_b2026_structure_poi_adjudication_2026-12-03.json
+- reports/fede_b2026_protected_swing_review_2026-12-03.csv
 
 Reproducir: py -3 fede_b2026_structure_poi_adjudication_packet.py.

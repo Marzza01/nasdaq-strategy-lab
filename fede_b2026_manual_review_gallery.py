@@ -12,7 +12,10 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
-from fede_b2026_structure_poi_adjudication_packet import write_report as write_structure_poi_report
+from fede_b2026_structure_poi_adjudication_packet import (
+    write_report as write_structure_poi_report,
+    PROTECTED_REVIEW_FIELDS,
+)
 from fede_b2026_ob_breaker_lifecycle_audit import write_report as write_ob_breaker_report
 from fede_b2026_range_nesting_review import build_nesting as build_range_nesting, write_report as write_range_nesting_report
 
@@ -69,6 +72,18 @@ def load_structure_poi_assets(root: Path, packet: pd.DataFrame) -> dict[str, Any
     data["poi_candidates"] = data["poi"].loc[
         data["poi"].conservative_fvg_poi_evidence_candidate.astype(str).str.lower().isin({"true","1"})
     ].copy()
+    protected_path=root/"reports/fede_b2026_protected_swing_review_2026-12-03.csv"
+    if not protected_path.is_file():
+        raise FileNotFoundError("protected-swing manual worksheet missing; regenerate the structure/POI packet")
+    protected=pd.read_csv(protected_path,keep_default_na=False)
+    if len(protected)!=6 or set(protected.event_id.astype(str))!=expected:
+        raise ValueError("protected-swing worksheet does not match six primary events")
+    protected_fields=list(PROTECTED_REVIEW_FIELDS)+["source_frame_reference","source_audio_timestamp","reviewer_rationale"]
+    if protected[protected_fields].astype(str).apply(lambda col: col.str.strip().ne("")).any().any():
+        raise ValueError("protected-swing worksheet must remain blank pending original source review")
+    if not protected.review_status.eq("pending").all():
+        raise ValueError("protected-swing worksheet rows must remain pending")
+    data["protected_swing_review"]=protected
     nesting, nesting_summary = build_range_nesting()
     if len(nesting) != len(data["ranges"]):
         raise ValueError("range nesting inventory does not match primary candidate ranges")
@@ -89,6 +104,25 @@ def load_structure_poi_assets(root: Path, packet: pd.DataFrame) -> dict[str, Any
         len(data["poi_candidates"])!=summary_json["conservative_fvg_poi_evidence_candidates"]):
         raise ValueError("structure/POI CSVs are stale; regenerate the adjudication packet first")
     return data
+
+
+def _protected_swing_worksheet_html(event_id: str, assets: dict[str, Any]) -> str:
+    frame=assets["protected_swing_review"]
+    rows=frame.loc[frame.event_id.astype(str).eq(event_id)]
+    if len(rows)!=1:
+        raise ValueError(f"{event_id}: protected-swing worksheet row missing or duplicated")
+    row=rows.iloc[0]
+    if row["review_status"]!="pending":
+        raise ValueError(f"{event_id}: protected-swing worksheet is not pending")
+    return (
+        '<section class="structure-evidence">'
+        '<h3>Protected High / Protected Low: hoja de adjudicacion manual</h3>'
+        '<p>Ocho campos de revision por evento, mas referencia de grafico/audio y justificacion. '
+        'Todos permanecen vacios hasta revisar la fuente original; no se selecciona ningun swing.</p>'
+        '<p><a href="../fede_b2026_protected_swing_review_2026-12-03.csv" target="_blank" rel="noopener">'
+        'Abrir hoja CSV de Protected High/Low para los seis eventos</a></p>'
+        '</section>'
+    )
 
 
 def _structure_poi_html(event_id: str, assets: dict[str, Any]) -> str:
@@ -453,6 +487,7 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         ob_breaker_html = _ob_breaker_lifecycle_html(primary, ob_breaker) if ob_breaker is not None else ""
         daily_bias_html = _daily_bias_context_html(primary, daily_bias_context) if daily_bias_context is not None else ""
         smt_html = _smt_protected_swing_html(primary, smt_context) if smt_context is not None else ""
+        protected_swing_html = _protected_swing_worksheet_html(primary, structure_poi) if structure_poi is not None else ""
         chart_cards = []
         for chart in sorted(grouped[primary], key=lambda item: item["event_id"] != primary):
             chart_id = html.escape(str(chart["event_id"]))
@@ -484,6 +519,7 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
             f'{structure_html}'
             f'{ob_breaker_html}'
             f'{smt_html}'
+            f'{protected_swing_html}'
             f'{daily_bias_html}'
             f'<div class="charts">{"".join(chart_cards)}</div>'
             '</article>'
@@ -544,6 +580,10 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         "smt_primary_sensitivity_rows": int(len(smt_context["rows"])) if smt_context is not None else 0,
         "smt_interval_event_observations": int(sum(len(row["events_between_penetration_and_decision"]) for row in smt_context["rows"])) if smt_context is not None else 0,
         "manual_protected_swing_adjudications": 0,
+        "protected_swing_worksheet_included": structure_poi is not None,
+        "protected_swing_worksheet_rows": int(len(structure_poi["protected_swing_review"])) if structure_poi is not None else 0,
+        "protected_swing_worksheet_fields": len(PROTECTED_REVIEW_FIELDS) if structure_poi is not None else 0,
+        "protected_swing_worksheet_populated_fields": 0,
         "daily_bias_ohlc_context_included": daily_bias_context is not None,
         "daily_bias_manual_labels": 0,
         "all_chart_files_exist": True,
