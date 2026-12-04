@@ -60,6 +60,15 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         vpr=self.data["fede"]["source_inventory"]["vpr_bpr_terminology_review"]
         self.assertEqual(vpr["vpr_primary_video_count"],5)
         self.assertEqual(vpr["bpr_primary_video_count"],1)
+        entry_types=self.data["fede"]["source_inventory"]["historical_2024_ifvg_entry_types_video"]
+        self.assertEqual(entry_types["video_id"],"g_2-xiQZVOs")
+        self.assertEqual(entry_types["caption_cue_timestamps"],559)
+        a_plus=self.data["fede"]["source_inventory"]["historical_2024_a_plus_confirmations_video"]
+        self.assertEqual(a_plus["video_id"],"bCt1oslhvY4")
+        self.assertEqual(a_plus["caption_cue_timestamps"],391)
+        topics={x["topic"]:x for x in self.data["fede"]["areas"]}
+        self.assertIn("three descriptive historical patterns",topics["IFVG / POI path"]["confirmed"])
+        self.assertIn("either order",topics["BOS / CHoCH / MSS"]["confirmed"])
         self.assertEqual(self.data["fede"]["tool_inventory_count"],14)
         self.assertEqual(self.data["fede"]["source_inventory"]["bootcamp_official_lessons"],50)
 
@@ -95,6 +104,7 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Complete the primary-source Breaker lifecycle",self.doc)
         self.assertIn("Confirm the definitive 2026 Daily Bias calculation",self.doc)
         self.assertIn("2025 continuation/rebalance IFVG models",self.doc)
+        self.assertIn("Compare the 2024 three IFVG entry patterns",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
 
