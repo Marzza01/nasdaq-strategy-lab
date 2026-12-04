@@ -1,0 +1,466 @@
+{
+  "audit_id": "FABIO-OFFICIAL-TOOLS-2026-12-03",
+  "status": "primary_dtr_caption_review_and_official_dfe_vendor_post_added",
+  "source_scope": "Official WCE curriculum, official DeepCharts Help Center, Fabio-authored public videos and DeepCharts-hosted live presentation featuring Fabio.",
+  "principle": "Product documentation establishes what a tool displays and its published configuration; it does not by itself establish Fabio's full discretionary trading rule or prove a profitable strategy.",
+  "sources": [
+    {
+      "id": "WCE-COURSE",
+      "authority": "official_course_outline",
+      "url": "https://worldclassedge.app/student-area/the-complete-order-flow/intro",
+      "content": "12 lessons / 1:54:07. AMT, ORB, price action/orderflow, orderflow summary/management, psychology, Profile Framing, IVB probability parts I/II, Candle Profile, live charting, summary.",
+      "limitation": "Public outline and lesson descriptions only; lesson media/audio is not exposed in the public page retrieval."
+    },
+    {
+      "id": "IVB-HELP",
+      "authority": "official_vendor_documentation",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/deep-m-ivb",
+      "content": "RTH opening range duration options 15/30/60 minutes; vendor recommends 30m. Enable Protection plots statistical protection/exit levels after breakout. Enable Zones plots reaction zones. Summary panel neutral/positive/negative daily bias. Projection levels: Protection, Ext. Avg, Ext. Std-1. Zone Bar Extension controls forward plotting length.",
+      "limitation": "No model coefficients, training sample, exact trigger, breakout acceptance, probability calibration, stop placement, or calculation formula disclosed. Vendor labels highest-probability target; that does not make it a stop-loss."
+    },
+    {
+      "id": "EFFORT-HELP",
+      "authority": "official_vendor_documentation",
+      "url": "https://www.deepcharts.com/helpcenter/article/deep-m-effort",
+      "content": "Deep-M Effort (NQ) is proprietary, NQ-specific, pre-optimized, and designed for 40 Range charts. Purple zones indicate downside path of least resistance; green zones indicate upside. Built-in moving average is dynamically adjusted and adds confluence. Core logic is not user-adjustable; visual settings include bid/ask color, opacity, line width and MA appearance; alerts are supported.",
+      "limitation": "Formula, source data fields, MA period/value, zone formation/expiry and thresholds are not disclosed."
+    },
+    {
+      "id": "BIG-TRADES-HELP",
+      "authority": "official_vendor_documentation",
+      "url": "https://www.deepcharts.com/helpcenter/article/deep-trades-deepchart",
+      "content": "Legacy Big Trades plots large aggressive executions using a volume threshold. Deep Trades adds matching/context for passive liquidity and distinguishes interaction types. Requires MBO: Rithmic Level 1/2 or dxFeed Level 2; dxFeed Level 1 is unsupported and dxFeed must use DOM Type MBO. Days to Load and Manual/Automatic filter modes; Automatic intensity Low/Medium/Strong; Big Trades Analysis estimates instrument-specific thresholds.",
+      "limitation": "A print-only dataset cannot reproduce MBO passive-side matching or the four interaction markers. Automatic threshold algorithm is proprietary."
+    },
+    {
+      "id": "SPEED-TAPE-HELP",
+      "authority": "official_vendor_documentation",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/speed-of-tape",
+      "content": "Input can be Volume, Orders or Trades; configurable minimum/maximum filters, measurement interval in seconds and standard-deviation filter. Output marks acceleration in buying/selling activity. Vendor recommends pairing with profile, delta and footprint.",
+      "limitation": "Fabio's lesson-specific settings and threshold values are not publicly exposed."
+    },
+    {
+      "id": "DEEP-PRINT-HELP",
+      "authority": "official_vendor_documentation",
+      "url": "https://www.deepcharts.com/helpcenter/article/deep-print",
+      "content": "Footprint at each price level; supports total volume, Ask/Bid split, delta, imbalance and dynamic coloring; displays executed flow and bid/ask dominance.",
+      "limitation": "Exact Fabio template and imbalance thresholds not established."
+    },
+    {
+      "id": "DEEP-PROFILE-HELP",
+      "authority": "official_vendor_documentation",
+      "url": "https://www.deepcharts.com/helpcenter/article/deep-profile",
+      "content": "Volume profile and Ask/Bid volume profile options, allowing volume distribution and aggressive-side comparison by price.",
+      "limitation": "Does not define Fabio's discretionary profile framing or profile merge rules."
+    },
+    {
+      "id": "CVD-HELP",
+      "authority": "official_vendor_documentation",
+      "url": "https://helpdesk.deepcharts.com/portal/en/kb/articles/cumulative-volume-delta",
+      "content": "Cumulative bid/ask delta over user-defined Days, Minutes, Seconds or Order period; optional separate Ask/Bid volume lines and filtered CVD with volume thresholds.",
+      "limitation": "No Fabio-specific period or filter setting established."
+    },
+    {
+      "id": "REGRESSION-HELP",
+      "authority": "official_vendor_documentation",
+      "url": "https://www.deepcharts.com/helpcenter/article/linear-regression",
+      "content": "Linear Regression indicator input can be Close/Open/High/Low/Volume; default length 21 periods; line appearance configurable.",
+      "limitation": "The Nov 25 live example's exact input, length, chart timeframe, slope/position rule and flip condition are not yet independently verified."
+    },
+    {
+      "id": "DYNAMIC-WALLS-HELP",
+      "authority": "official_vendor_documentation",
+      "url": "https://helpdesk.deepcharts.com/portal/en/kb/articles/option-dynamic-walls",
+      "content": "Option Dynamic Walls uses CBOE data and displays on SPX charts; main band indicates price above/below/inside; optional Overlap band appears with a higher filter.",
+      "limitation": "Nov 25 Fabio example is described using option-flow bias, GEX level and dynamic wall. Exact GEX contract, expiration aggregation, threshold and wall-selection rule are not specified in the public clip summary."
+    },
+    {
+      "id": "DEEP-TRADES-REVERSAL-LIVE",
+      "authority": "vendor_hosted_primary_video_auto_translated_caption",
+      "url": "https://www.youtube.com/watch?v=Ft0UiVoCXwc",
+      "transcript_or_index": "reports/_source_caption_temp/fabio/Ft0UiVoCXwc.en-US.es.vtt",
+      "content": "Streamed 2026-11-25; full 41:06 caption track recovered. Fabio explains trigger vs full model; CBOE options-flow bias; main GEX level and Dynamic Wall; negative-GEX/put-wall example; automatically filtered levels on NQ 80 Range; Linear Regression 50 in this demonstration; three-step bias/level/confirmation; counter-bias exclusions and wait-for-regression-flip/retest. Fabio attributes granular DTR flow to CME and options flow to CBOE. See FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-03.md.",
+      "limitation": "Spanish auto-translated caption track recovered, but original English audio and chart frames remain unverified. Exact proprietary DTR formula/level criteria/thresholds, option study/expiry and SPX-to-NQ mapping, regression input/timeframe/flip rule, confirmation-line geometry and universal entry/stop/target remain undisclosed. 80 Range and Linear Regression length 50 are settings from this live demonstration only.",
+      "caption_sha256": "10e1ad98df63d861762d8d464f178202a70721e8f97b13edb2c0fe2ec7206a05",
+      "caption_track": "Spanish auto-translated captions from en-US source; not manually corrected"
+    },
+    {
+      "id": "FABIO-ORDERFLOW-GUIDE",
+      "authority": "fabio_authored_primary_video_auto_captions",
+      "url": "https://www.youtube.com/watch?v=Pz8f0wWW12M",
+      "transcript": "https://aivideotranscript.com/video/the-only-orderflow-guide-you-ll-ever-need-Pz8f0wWW12M",
+      "content": "68% value area; POC highest-volume price; balance/acceptance beyond VAH/VAL; LVN rebalancing; failed auction/hook; qualitative P-shape; NY cash-session profile; multi-day profile merge examples; effort/result and large executed trades.",
+      "limitation": "Auto-captions and chart details require visual/audio verification; no universal numeric merge, LVN or P-shape classifier."
+    },
+    {
+      "id": "IVB-PRIMARY-VIDEO",
+      "authority": "fabio_authored_primary_video_auto_captions",
+      "url": "https://www.youtube.com/watch?v=cUTsoU-15Tc",
+      "transcript": "https://aivideotranscript.com/video/the-simplest-orderflow-trading-model-cUTsoU-15Tc",
+      "content": "Classic ORB 15/30/60m; IVB Model 1 overlays a fixed volume profile on the opening range and describes POC/VA-sensitive reload area and VAL invalidation in an example; Model 2 adds orderflow confirmation after breakout; statistical Protection and secondary targets; neutral range mean reversion remains a distinct approach.",
+      "limitation": "Auto-captions and diagrams are not enough to recover proprietary statistics, universal entry trigger, exact band boundaries, stop/target formula or all mirrored cases."
+    },
+    {
+      "id": "IQCAPITAL-INTERVIEW",
+      "authority": "fabio_interview_primary_video_auto_caption_track",
+      "url": "https://www.youtube.com/watch?v=HUYBdYnXUNc",
+      "transcript": "https://prepublish.ai/youtube-transcript/HUYBdYnXUNc",
+      "published": "2026-08-19",
+      "content": "Transcript now inspected through the management section. The trend/drift method requires value-area migration and delta to agree, with NASDAQ Effort aligned as a further confirmation. Fabio calls a two-sided absorption/balance opening a cage and says he wants directional auction outside value. For continuation, he trails behind the last aggression and describes reloading on a return inside the area. He says a second NASDAQ box moves the stop to risk-free; each further box advances the trailing stop, rather than taking partials. He says he tested the model only on Nasdaq and warns correlated markets can have different microstructure. Separate candle-profile scalping reads each candle's value migration and direction, generally seeks 1:1 and sometimes 1:2 with absorption; he skips a green candle when value is migrating down. Mean reversion inside balance requires strong opposing aggression/absorption and failure to make progress.",
+      "timestamped_sections": [
+        "00:00:30-00:03:00 cage/balance and directional auction outside value",
+        "00:03:00-00:07:00 swing, pressure areas, VWAP, impulse A-to-B and absorption",
+        "00:07:00-00:10:00 mean reversion, absorption, risk-to-zero using delta",
+        "00:10:00-00:13:00 NASDAQ Effort, trail below last aggression, MBO participant context",
+        "00:13:00-00:18:00 candle-profile scalping, value migration, 1:1/1:2 and candle direction",
+        "00:18:00-00:21:00 regime limits, Nasdaq-only testing, value-area plus delta importance",
+        "00:21:00-00:25:00 momentum model and two-Nasdaq-box trailing; no partial profits"
+      ],
+      "limitation": "YouTube auto-generated captions; exact chart box/zone geometry, MBO feed semantics and visual levels need the original video. The two-box stop rule is source-described, but box construction and exact stop price remain visually dependent. Validation sample claim is Fabio's statement, not independently verified."
+    },
+    {
+      "id": "SIGNATURE-DEEP-EFFORT",
+      "authority": "fabio_authored_primary_video_auto_caption",
+      "url": "https://www.youtube.com/watch?v=Khgj5q1-ln8",
+      "transcript": "https://aivideotranscript.com/video/my-signature-orderflow-model-Khgj5q1-ln8",
+      "published": "2026-02-21",
+      "content": "Fabio presents Deep Effort as a proprietary granular orderflow study grounded in VSA law of effort/result. Heavy volume with little price progress suggests passive absorption and a potential reversal area; low effort with large price progress indicates the path of least resistance shifted. The study relates price, volume and order granularity, filters noise and marks trigger/retest areas. It is paired with profile-framing or IVB daily bias; countertrend setups are skipped. Some momentum areas never retest and remain unfilled; do not chase. In examples he uses multiple targets, partial at about 50% of intended profit and a runner; an opposite area can indicate exhaustion and prompt profit-taking. He says some days have no valid setups.",
+      "limitation": "Auto-generated captions; exact study formula, inputs, trigger/zone construction, stop price and full chart context are proprietary or visually dependent. The 6R profit/2R loss example is one selected illustrative cluster, not an independently verified expectancy result."
+    },
+    {
+      "id": "FIVE-STRUCTURAL-EDGES",
+      "authority": "fabio_authored_primary_video_auto_caption",
+      "url": "https://www.youtube.com/watch?v=StaphlRH8NQ",
+      "transcript": "https://aivideotranscript.com/video/5-edges-that-refuse-to-die-StaphlRH8NQ",
+      "published": "2026 (exact date not verified)",
+      "content": "Fabio presents five distinct structural edges: post-earnings-announcement drift (stocks drift in direction of earnings surprise, with VWAP-style institutional execution); IVB/initial volume breakout (first 30m cash range, source reports a 13.5% upside skew in his tests and says short-side use depends on gamma regime); politician-trade tracking based on STOCK Act disclosures; systematic out-of-the-money option premium harvesting/variance risk premium; and a Bitcoin accumulation model using MVRV z-score/blockchain intelligence. He explicitly frames these as diversified models across asset classes, not one intraday setup.",
+      "limitation": "Auto-generated captions and self-reported statistics. The video is a high-level overview, not a complete implementation specification. Political-trade, options and crypto strategies are not the current NQ orderflow project scope; do not operationalize them without separate authorization and independent risk/legal research."
+    },
+    {
+      "id": "RISK-PROTOCOL-VIDEO",
+      "authority": "fabio_authored_primary_video_auto_caption",
+      "url": "https://www.youtube.com/watch?v=LQvv5xgy_ik",
+      "transcript": "https://aivideotranscript.com/video/exposing-my-risk-management-protocol-LQvv5xgy_ik",
+      "published": "2026-05-13",
+      "content": "Fabio distinguishes risk protocols by environment: hedge fund (risk-adjusted compounding, diversification, capacity/liquidity and out-of-sample validation); prop evaluation (low variance, high win rate, moderate risk and roughly 1:1 to 1:0.75-1:1.5 geometry in his example); funded prop payout (withdraw rather than leave all funds exposed to counterparty risk); competitions (regime-test then validate, then controlled late-stage convexity/rank optimization); personal accounts (multiple brokers/models, tail-risk isolation, conservative 0.5%-1.25% risk-per-trade example). He stresses daily/weekly risk caps, tracking, commission and slippage.",
+      "limitation": "These are Fabio's examples and stated preferences for distinct capital/account contexts, not universal advice or one combined risk rule. Exact current limits and applicability to the user's project are not established."
+    },
+    {
+      "id": "DEEP-FRAME-ENGINE-PRESENTATION",
+      "authority": "official_vendor_video_plus_official_vendor_post_and_secondary_capture_analysis",
+      "url": "https://www.youtube.com/watch?v=rqNVsUcgroU",
+      "secondary_reference": "https://orderflowfutures.com/en/deepcharts/deep-frame-engine",
+      "content": "DeepCharts published the 59:19 Fabervaale - Deep Frame Engine presentation on 2026-11-13. An official vendor post confirms per-level session touch probabilities based on more than five years of Nasdaq tick data and weekly updates, plus directional-bias persistence/average streak; it gives an RTH long example of 3.3 sessions and says no levels are drawn around 50% separation. Secondary capture analysis reports RTH/ETH long/short hold rates of 70-76%, average streaks 3.3-4.1 and about 60 sessions; these extra figures remain secondary.",
+      "limitation": "Full presentation transcript and official calculation manual remain inaccessible. The official post does not disclose profile distribution, touch/hold/streak definitions, sample windows, calibration or exact level generation. Secondary hold rates are not win rates.",
+      "official_vendor_post": "https://es.linkedin.com/posts/deepcharts_deep-frame-engine-activity-7529500412362760192-tduT"
+    },
+    {
+      "id": "DEEPGAMMA-OVERVIEW",
+      "authority": "official_vendor_help_center",
+      "url": "https://helpdesk.deepcharts.com/portal/en/kb/articles/deepgamma-web-platform-overview",
+      "content": "Official DeepGamma overview lists Call/Put Profile and Levels, Gamma Profile and Envelopes, plus CBOE-only SPX tools: DEX Profile, GEX Profile, GEX Heatmap, Hedging Profile, real-time OI Profile/Levels, Dynamic Walls, Market Maker Sentiment and Market Maker Pressure, and Exhaustion markers.",
+      "limitation": "Suite inventory only; does not show that Fabio used every study in the Nov 25 live or that any one study defines his trading method."
+    },
+    {
+      "id": "OPTION-BIG-FLOWS",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/option-big-flows",
+      "content": "Highlights high-premium option trades and labels call/put, buy/sell and open/close. SPX only because it requires real CBOE participant data. Default expiration 0 DTE; default minimum premium USD 1,000,000; action filter and same-strike call/put overlap filter; markers encode call/put shape, opening filled/closing hollow and buy green/sell red.",
+      "limitation": "Vendor defaults are not Fabio's chosen settings. A call/put buy is not always directionally bullish/bearish in the same way; option-side and trade action must be read together."
+    },
+    {
+      "id": "OPTION-DELTA",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/option-delta",
+      "content": "Net option delta subgraph, SPX only with CBOE data. Expiration filter defaults All expirations; value can be Contracts, Premium or Future contracts; option type Cumulative/Call/Put; Revert switches from client to estimated market-maker perspective; Cumulative toggles per-bar vs session accumulation.",
+      "limitation": "These are tool settings, not Fabio's live-session parameter choices or his exact bias formula."
+    },
+    {
+      "id": "OPTION-ENVELOPES",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/option-levels-envelopes",
+      "content": "Plots Zero Gamma, Major Gamma and Minor Gamma horizontal levels; available for NDX, QQQ, SPY and SPX; source options include gamma-weighted volume, raw call/put volume and prior EOD open interest.",
+      "limitation": "Do not conflate standard Option Envelopes with CBOE-backed Option Envelopes Advanced."
+    },
+    {
+      "id": "OPTION-ENVELOPES-ADVANCED",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/option-envelopes-advanced-deepchart",
+      "content": "Plots Zero Gamma, Major Gamma and Minor Gamma from CBOE market-maker real-time open-interest data; SPX only.",
+      "limitation": "CBOE data dependency; exact settings used by Fabio in the live example are not verified."
+    },
+    {
+      "id": "OPTION-EXPECTED-MOVE",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/option-expected-move",
+      "content": "Dynamic session band from implied volatility; shows main expected range and upper/lower Range+ / Range- boundaries. Available for NDX, QQQ, SPY and SPX.",
+      "limitation": "The expected move is a statistical options-implied range, not a deterministic price target or Fabio's own exit rule."
+    },
+    {
+      "id": "OPTION-GEX-HEATMAP",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/option-gex-heatmap",
+      "content": "Displays real CBOE market-maker gamma exposure by strike as horizontal colored blocks on price; cyan/turquoise positive call-side GEX and orange/salmon negative put-side GEX; intensity reflects magnitude. SPX only.",
+      "limitation": "Vendor visual encoding; does not by itself establish direction or a trade trigger."
+    },
+    {
+      "id": "OPTION-GEX-PROFILE",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/option-gex-profile",
+      "content": "Vertical profile of real market-maker GEX by strike, similar to a volume profile but weighted by dealer gamma; SPX only. Data source can show net GEX or split call/put; expiry filters include 0 DTE through All expirations; real-time OI and market-maker net flow options are documented.",
+      "limitation": "The profile maps exposure concentration; it does not identify whether a particular wall will hold or reverse price."
+    },
+    {
+      "id": "OPTION-GEX-HEDGING",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/option-gex-profile-hedging-de",
+      "content": "Vertical profile estimates dealer hedge needs at each strike using implied volatility and option Greeks; estimates whether hedging could amplify or dampen a move. SPX only, CBOE data required.",
+      "limitation": "A model estimate of hedge response, not a guaranteed dealer action or confirmed Fabio trigger."
+    },
+    {
+      "id": "OPTION-LEVELS",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/option-levels",
+      "content": "Plots horizontal strike levels from option volume, gamma exposure or open interest; available NDX/QQQ/SPY/SPX. Sources include net gamma, call/put volume and prior-session EOD OI; number of levels and expiry filters are configurable.",
+      "limitation": "Levels are vendor-derived concentrations; no exact strike-selection rule from Fabio's live stream is established."
+    },
+    {
+      "id": "OPTION-LEVELS-ADVANCED",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/option-levels-advanced",
+      "content": "Plots strike levels from real CBOE market-maker data instead of standard volume/gamma assumptions; SPX only. Adds a static Zero Gamma line independent of Number of Levels.",
+      "limitation": "Exact source filters and whether Fabio used Advanced vs standard Option Levels remain unknown."
+    },
+    {
+      "id": "OPTION-SUMMARY",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/option-summary",
+      "content": "Oscillator showing net session GEX and whether the market is in positive or negative gamma regime; optional marker bands on the price chart. Available for NDX, QQQ, SPY and SPX. Standard calculation uses call gamma minus put gamma under the stated market-maker positioning assumption; separate CBOE-backed Option Summary Gex is a different study.",
+      "limitation": "A gamma regime summary is contextual bias, not a standalone buy/sell signal; the market-maker positioning assumption is a model convention."
+    },
+    {
+      "id": "ORDERFLOW-TEMPLATES",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/orderflow-templates-and-workspaces-deepchart",
+      "content": "Official templates catalog lists Smart Essential (5m: BigTrades, Volume, Volume Profile); Simple Orderflow (1m: bid/ask footprint, Imbalance Tracker, DeepStats, CVD, Important Levels); Advanced Orderflow (1m: footprint+delta, BigTrades, DeepStats, Deep Delta, Deep Profile, VWAP, Important Levels, Speed of Tape); Ultra Delta (footprint delta, CVD, DeepDelta); Dynamic Flow (VWAP Std, CVD, BigTrades); Long Term Flow (daily weekly profiles, VWAP); SMC Boosted (5m: Profile, BigTrades, Imbalance Tracker, FVG, SMT Divergence, Important Levels); Market Profiling (ETH/RTH TPO, volume profile, composite profile).",
+      "limitation": "These are platform-provided presets, not proof that Fabio uses any exact preset or configuration. His personal workspace must be verified from his original chart/template."
+    },
+    {
+      "id": "MARKET-PROFILE-TPO",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/helpcenter/article/market-profile",
+      "content": "TPO/Market Profile supports 30-minute default base periods, Blocks or Profile display, Composite/Multiple/Custom period modes, automatic/manual tick grouping, custom session start/end, summary volume/trades, Split/Triple session views and Merge+/Merge-/Split+/Split- profile operations.",
+      "limitation": "This documents the vendor's TPO implementation, not Fabio's exact Profile Framing or merge criteria."
+    },
+    {
+      "id": "DEEP-PROFILE-VALUES",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/helpcenter/article/deep-profile-values",
+      "content": "Plots Volume By Price values without the full profile distribution: POC, Value Area, VWAP, standard-deviation bands, peaks and valleys. Supports Composite/Multiple periods, VWAP developing line, extension until interaction, and configurable 1/2/3 standard deviation envelopes.",
+      "limitation": "Does not define Fabio's discretionary profile framing or when profiles should be merged."
+    },
+    {
+      "id": "IMPORTANT-LEVELS",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/helpcenter/article/important-levels",
+      "content": "Highlights prior daily/weekly/monthly highs, lows, opens, closes, midpoint, POC, Value Area and VWAP; configurable lookback lengths and Skip Last option.",
+      "limitation": "The tool displays levels; it does not specify which ones Fabio chooses for a particular setup."
+    },
+    {
+      "id": "SESSION-MARKER",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/session-marker",
+      "content": "Marks Asian, European and US sessions and their highs/lows; includes session open/close, imbalance highs/lows, extended session marking and default 60-minute imbalance duration.",
+      "limitation": "Published defaults are not evidence of Fabio's personal session-marker configuration."
+    },
+    {
+      "id": "IMBALANCE-TRACKER",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/helpcenter/article/imbalance-tracker",
+      "content": "Identifies aggressive buy/sell imbalance zones and provides configurable imbalance settings to visualize orderflow pressure at price levels.",
+      "limitation": "Exact thresholds in Fabio's template are not documented in his available source videos."
+    },
+    {
+      "id": "ON-CANDLE-STATS",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/helpcenter/article/on-candle-stats",
+      "content": "Displays per-candle volume, delta, trade counts, tick extension, Close Of Trade High/Low and bid-ask/volume ratio. COT High/Low can indicate absorption when cumulative delta does not align with the candle direction; ratio can flag potential exhaustion.",
+      "limitation": "Vendor interpretation examples are not proof Fabio uses this study or the exact COT/ratio logic in his model."
+    },
+    {
+      "id": "VWAP-ENVELOPES",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/article/vwap-envelopes",
+      "content": "VWAP envelopes support Day or Minute period mode, period value, standard-deviation bands 1/2/3 and configurable display. Vendor describes mean-reversion context at outer bands and trend confirmation on sustained band breaks.",
+      "limitation": "No Fabio-specific period or envelope setting verified."
+    },
+    {
+      "id": "DEEPCHART-WEB-OVERVIEW",
+      "authority": "official_vendor_help_center",
+      "url": "https://www.deepcharts.com/es/helpcenter/deepchart-web/article/deepchart-web-overview",
+      "content": "Platform overview documents drawing tools (horizontal/vertical lines, rays, rectangles, Fibonacci retracement/projection, Volume Profile and anchored VWAP), Buy/Sell Calculator, and quick profile shortcuts for Order Flow Volume Profile, Bid/Ask, Daily/Weekly Volume and Delta Profiles, Composite Profile and Daily VWAP.",
+      "limitation": "Generic platform capability catalogue, not a Fabio-specific workspace or methodology."
+    },
+    {
+      "id": "DEEP-FRAME-ENGINE-LINKEDIN",
+      "authority": "official_vendor_social_post_primary",
+      "url": "https://es.linkedin.com/posts/deepcharts_deep-frame-engine-activity-7529500412362760192-tduT",
+      "related_video": "https://www.youtube.com/watch?v=rqNVsUcgroU",
+      "content": "DeepCharts official post says Deep Frame Engine plots per-level session touch probabilities based on more than five years of Nasdaq tick-by-tick data and weekly updates. It also measures directional-bias persistence/average consecutive-session streak; the post gives an RTH long example of 3.3 sessions and says it draws no levels around 50% separation. The vendor calls the levels historical probabilities, not predictions, and recommends combining with VWAP, Dynamic Walls, GEX or delta. See FABIO_DEEP_FRAME_ENGINE_OFFICIAL_SOURCE_REVIEW_2026-12-03.md.",
+      "limitation": "Post does not disclose profile-distribution formula, touch event/horizon, probability calibration, hold/streak definition, sample windows or weekly rolling mechanics. The 70-76% hold rates and 3.3-4.1 streaks across about 60 sessions come from secondary presentation-capture analysis, not official calculation documentation or trade win rates."
+    }
+  ],
+  "method_families": [
+    {
+      "id": "F-DRIFT",
+      "name": "Intraday drift/trend following",
+      "status": "partial_primary_source",
+      "source": "IQCapital interview; Fabio Orderflow Guide",
+      "must_keep_separate": true,
+      "verified_details": [
+        "value-area migration + delta + NASDAQ Effort aligned",
+        "cage/balance: wait for directional auction outside value",
+        "trail below last aggression; second NASDAQ box moves stop to risk-free; subsequent boxes trail",
+        "no partial profits in this Nasdaq model per interview; box construction remains visually dependent",
+        "source says tested on Nasdaq only"
+      ]
+    },
+    {
+      "id": "F-CANDLE-SCALP",
+      "name": "Aggressive candle-profile scalping",
+      "status": "partial_primary_source",
+      "source": "IQCapital interview; WCE Candle Profile lesson outline",
+      "must_keep_separate": true,
+      "verified_details": [
+        "per-candle value migration and delta/direction",
+        "base 1:1, sometimes 1:2 when absorption supports",
+        "skip directional/value conflict, e.g. green candle with lower value migration",
+        "after TP wait for realignment before next entry"
+      ]
+    },
+    {
+      "id": "F-BALANCE-MR",
+      "name": "Mean reversion inside balance",
+      "status": "partial_primary_source",
+      "source": "IQCapital interview; IVB primary video; WCE Profile Framing outline",
+      "must_keep_separate": true,
+      "verified_details": [
+        "balance/cage edge",
+        "require opposing aggression/absorption or failure to make progress",
+        "seek return/reload toward value; exact stop/target not source-complete"
+      ]
+    },
+    {
+      "id": "F-IVB-1",
+      "name": "IVB Model 1: opening range + fixed volume profile",
+      "status": "partial_primary_video_and_vendor_spec",
+      "source": "IVB primary video; Deep-M IVB Help Center",
+      "must_keep_separate": true
+    },
+    {
+      "id": "F-IVB-2",
+      "name": "IVB Model 2: breakout + orderflow confirmation",
+      "status": "partial_primary_video_and_vendor_spec",
+      "source": "IVB primary video; Deep-M IVB Help Center",
+      "must_keep_separate": true
+    },
+    {
+      "id": "F-REVERSAL-GEX",
+      "name": "Deep Trades Reversal: options/GEX bias + filtered level + linear regression confirmation",
+      "status": "partial_vendor_live_demo",
+      "source": "Nov 25 2026 DeepCharts live featuring Fabio",
+      "must_keep_separate": true,
+      "vendor_tool_candidates": [
+        "Option Big Flows",
+        "Option Delta",
+        "Option Summary / Option Summary Gex",
+        "Option Levels / Option Levels Advanced",
+        "Option Envelopes / Option Envelopes Advanced",
+        "Option GEX Profile",
+        "Option GEX Heatmap",
+        "Option GEX Profile Hedging",
+        "Option Dynamic Walls",
+        "Linear Regression"
+      ],
+      "vendor_tool_mapping_status": "official_suite_documented_live_usage_not_fully_verified",
+      "verified_details": [
+        "Official DeepGamma docs expose CBOE/SPX GEX, DEX, option flow, gamma walls, option delta, expected move, dynamic walls, market-maker pressure and exhaustion tools; only the GEX/Dynamic Wall/Deep Trades/Regr confirmation sequence is mentioned in the public Fabio live chapter description."
+      ]
+    },
+    {
+      "id": "F-DEEP-EFFORT",
+      "name": "Deep Effort proprietary effort/result trigger model",
+      "status": "partial_primary_video_and_vendor_spec",
+      "source": "My Signature Orderflow Model; official Deep-M Effort NQ docs",
+      "must_keep_separate": true,
+      "verified_details": [
+        "VSA effort/result: compare volume effort with price result",
+        "high effort/no result suggests passive absorption; low effort/large result suggests path of least resistance",
+        "trigger/retest areas filtered from granular orderflow",
+        "daily Profile Framing or IVB bias gates direction",
+        "skip countertrend, unfilled and late-timing setups",
+        "multiple targets with partial at about half intended profit and runner in source example"
+      ]
+    },
+    {
+      "id": "F-PORTFOLIO-EDGES",
+      "name": "Five structural edges across equities, options, and crypto",
+      "status": "high_level_primary_overview_only",
+      "source": "5 Edges that refuse to die",
+      "must_keep_separate": true,
+      "verified_details": [
+        "post-earnings announcement drift",
+        "IVB / initial 30-minute volume breakout",
+        "politician disclosure tracking",
+        "out-of-the-money option premium harvesting / variance risk premium",
+        "Bitcoin MVRV-z-score accumulation model"
+      ]
+    },
+    {
+      "id": "F-RISK-ENVIRONMENTS",
+      "name": "Distinct risk protocols by capital/account environment",
+      "status": "partial_primary_video",
+      "source": "Exposing my Risk Management Protocol",
+      "must_keep_separate": true,
+      "verified_details": [
+        "hedge fund: risk-adjusted compounding, diversification, liquidity capacity and OOS audit",
+        "prop evaluation: low-variance/high-win-rate/moderate R:R geometry example",
+        "competition: regime discovery then validation then controlled late-stage convexity",
+        "personal: broker/model diversification and tail-risk isolation",
+        "daily/weekly risk caps and cost/slippage measurement"
+      ]
+    },
+    {
+      "id": "F-DEEP-FRAME-ENGINE",
+      "name": "Deep Frame Engine statistical profile framing",
+      "status": "official_vendor_post_partial",
+      "source": "DeepCharts official LinkedIn post; 2026-11-13 vendor presentation; secondary capture guide",
+      "must_keep_separate": true,
+      "verified_details": [
+        "Per-level session-touch probabilities based on >5 years of NQ tick data, updated weekly.",
+        "Directional-bias persistence and average consecutive-session streak; RTH long example 3.3 sessions.",
+        "No levels around 50% separation; vendor says levels are historical probabilities, not predictions."
+      ],
+      "unresolved": [
+        "Profile distribution, touch and hold formulas; probability calibration; sample windows and exact level generation."
+      ]
+    }
+  ],
+  "hard_gaps": [
+    "The Nov 25 Deep Trades Reversal stream now has a recovered 41:06 Spanish auto-translated caption track; original English audio/chart adjudication and exact proprietary signal/level formula, data fields, thresholds, option-study variant, SPX-to-NQ mapping, regression rule and management remain open.",
+    "No proprietary formulas or model parameters for IVB projections/protection, NASDAQ Effort or Deep Trades Reversal.",
+    "The Nov 25 DTR stream identifies NQ 80 Range and Linear Regression length 50 for that demonstration; Fabio-specific settings for Speed of Tape, Candle Profile, Deep Prints thresholds and other studies remain unverified.",
+    "The available executed tick dataset remains one NQ/ES session; MBO passive-liquidity reconstruction is not possible from prints alone.",
+    "The official WCE page exposes 12 lesson descriptions but not the full lesson contents in public retrieval.",
+    "No Fabio-authored source establishes that his futures orderflow methods and the newer options/GEX Deep Trades Reversal demo form one unified strategy. Keep them separate.",
+    "The IQCapital interview captions describe two-Nasdaq-box trailing, but do not expose the exact box geometry or stop price within each box; original video chart inspection is still needed.",
+    "Deep Frame Engine now has an official DeepCharts post describing >5 years of NQ tick data, weekly updates, session-touch probabilities and average bias streak; full presentation transcript, calculation manual and exact touch/hold/streak/probability formulas remain unavailable.",
+    "The Five Edges video is a high-level overview; full operational specifications for post-earnings drift, political filings, option premium harvesting and Bitcoin MVRV accumulation are not in the NQ orderflow curriculum and require separate research.",
+    "Risk Protocol video distinguishes hedge-fund, prop, competition and personal-account risk objectives; exact numeric limits shown are examples for those contexts and are not a universal strategy risk setting.",
+    "Official DeepGamma tool specifications are now available for option flow, option delta, GEX profiles/heatmaps, walls, envelopes, expected move and hedging profiles; the Nov 25 Fabio live description does not identify which exact studies, data source, expiry filter or thresholds he used.",
+    "The official platform template catalogue now lists multiple Orderflow presets (Simple/Advanced/Ultra Delta/Dynamic Flow/SMC Boosted/Market Profiling), TPO, Deep Profile Values, VWAP Envelopes, Important Levels, Session Marker, Imbalance Tracker and On Candle Stats; Fabio-specific preset selection and exact parameterization remain unverified."
+  ],
+  "no_signals": true,
+  "no_backtest_trades": true,
+  "no_live_orders": true
+}

@@ -1,0 +1,147 @@
+{
+  "review_id": "FABIO-DTR-PRIMARY-CAPTION-REVIEW-2026-12-03",
+  "status": "primary_vendor_video_caption_track_recovered_method_partial",
+  "source": {
+    "title": "This Indicator Puts Deep Trades on St*roids",
+    "channel": "DeepCharts",
+    "url": "https://www.youtube.com/watch?v=Ft0UiVoCXwc",
+    "streamed": "2026-11-25",
+    "duration_seconds": 2466.189,
+    "caption_file": "reports/_source_caption_temp/fabio/Ft0UiVoCXwc.en-US.es.vtt",
+    "caption_track": "Spanish auto-translated captions from an en-US source track; not manually corrected",
+    "caption_cues": 2083,
+    "caption_bytes": 358786,
+    "caption_sha256": "10e1ad98df63d861762d8d464f178202a70721e8f97b13edb2c0fe2ec7206a05"
+  },
+  "verified_findings": [
+    {
+      "timestamp": "00:00:53-00:01:10",
+      "finding": "Fabio introduces Deep Trades Reversal as an advanced version of Deep Trades and the second study in that family."
+    },
+    {
+      "timestamp": "00:02:22-00:03:48",
+      "finding": "Options flow adds a directional-bias layer. He distinguishes a trigger from a complete model: bias, position management and trigger are separate; the trigger is only the final confirmation."
+    },
+    {
+      "timestamp": "00:03:33-00:04:47",
+      "finding": "CBOE supplies the options-flow context. He first identifies the main GEX level (example 6,990 on SPX), then uses Dynamic Wall as a pressure filter for which side dominates the auction."
+    },
+    {
+      "timestamp": "00:04:50-00:05:39",
+      "finding": "In this example he describes negative GEX as amplifying the move and discusses a possible extension toward the session positive-GEX maximum. This is his contextual interpretation, not a universal rule."
+    },
+    {
+      "timestamp": "00:05:41-00:07:43",
+      "finding": "He combines day bias with the GEX level and put wall. After a threshold/put-wall break he watches the response, expects a possible retest of a decision level, and looks for downside aggression on the retest before continuation."
+    },
+    {
+      "timestamp": "00:09:00-00:09:26",
+      "finding": "For the NQ example he uses an 80 Range chart and recommends transparent candles with a grey subgraph for a cleaner view."
+    },
+    {
+      "timestamp": "00:09:34-00:10:21",
+      "finding": "He combines overnight selling pressure and Dynamic Wall with Linear Regression; he says he usually selects length 50 in this demonstration. This is not the vendor default or a universal parameter."
+    },
+    {
+      "timestamp": "00:10:21-00:11:45",
+      "finding": "When Deep Trades reverses and Linear Regression changes, he prefers directional setups over balanced ones. Levels are already filtered; hiding the display area avoids hundreds of unfiltered levels cluttering the chart."
+    },
+    {
+      "timestamp": "00:12:06-00:12:49",
+      "finding": "Three-step sequence: (1) options-flow bias, (2) automatically filtered level, (3) Deep Trades confirmation. The strongest example also aligns with CBOE pressure and Linear Regression."
+    },
+    {
+      "timestamp": "00:13:07-00:13:27",
+      "finding": "When bias, options-pressure expansion, level and regression align, he favors a higher R:R opportunity. For mean reversion with less expansion, he describes lower R:R expectations."
+    },
+    {
+      "timestamp": "00:14:04-00:15:22",
+      "finding": "He rejects setups opposing options bias or the broader auction even if a local signal appears; he warns against trying to catch the exact turn inside a strong directional auction."
+    },
+    {
+      "timestamp": "00:16:45-00:18:03",
+      "finding": "This is not an entry method by itself; it helps distinguish drift from pullback. When price repeatedly touches the put wall inside narrow compression, he waits and warns against trading every absorption without regime/location context."
+    },
+    {
+      "timestamp": "00:18:15-00:19:39",
+      "finding": "He rejects a local setup when day options bias and Linear Regression oppose it, explaining that a nominal 1:1 is unattractive when fighting dominant pressure."
+    },
+    {
+      "timestamp": "00:21:16-00:22:55",
+      "finding": "He describes buyer-level plus aggression confirmation, but rejects it when regression/options pressure conflict. His London example lacks the options-pressure layer; do not assume the CBOE bias is equally informative in every session."
+    },
+    {
+      "timestamp": "00:23:04-00:25:06",
+      "finding": "Prior-session example: bullish options bias and bullish regression; one illustrative long uses the confirmation-candle low as stop reference. He discusses 1:1, 1:2, 1:3 or a limit at the confirmation line. Examples, not fixed rules."
+    },
+    {
+      "timestamp": "00:25:12-00:27:39",
+      "finding": "He skips signals when regression opposes bias. If options flow and level align but regression has not flipped, wait for the flip and retest. He warns the logic weakens when options flow fades later in the day."
+    },
+    {
+      "timestamp": "00:27:46-00:29:05",
+      "finding": "Recap: context first, then filtered level and confirmation candle. The study is not a standalone model."
+    },
+    {
+      "timestamp": "00:29:46-00:31:23",
+      "finding": "He says the 80 Range version auto-adjusts and does not require internal setup; he reiterates that the study is not independent of options-flow reasoning."
+    },
+    {
+      "timestamp": "00:31:39-00:33:22",
+      "finding": "In a balanced-session example he combines acceptance above value, GEX reaction and Dynamic Wall. After a failed put-wall break and strong bullish pressure he rejects shorts, including absorption setups against the combined bias."
+    },
+    {
+      "timestamp": "00:34:21-00:36:27",
+      "finding": "The main GEX level can change after volume releases. Dynamic Wall pressure identifies dominance; DTR aggregates granular orderflow with filtered levels. Fabio attributes DTR flow data to CME Group and options flow to CBOE."
+    },
+    {
+      "timestamp": "00:35:41-00:36:06",
+      "finding": "He calls DTR the answer to when/timing, estimates four or five opportunities a day, and frames it as discretionary context; the frequency is his estimate, not validated."
+    },
+    {
+      "timestamp": "00:36:39-00:38:30",
+      "finding": "He says he developed about six versions; warns the indicator does not replace market understanding and can be the wrong tool in the wrong regime. This is not a performance test or guarantee."
+    },
+    {
+      "timestamp": "00:40:42-00:40:52",
+      "finding": "He advises simulation until confident and not risking capital before establishing a personal edge."
+    }
+  ],
+  "live_demo_configuration": {
+    "instrument_context": "Nasdaq futures (NQ)",
+    "chart": "80 Range",
+    "chart_presentation": "transparent candles and grey subgraph",
+    "linear_regression_length": 50,
+    "level_filter": "automatic; display area may be hidden to reduce clutter",
+    "internal_DTR_parameters": "not exposed",
+    "scope": "Nov 25 2026 live demonstration only"
+  },
+  "method_sequence": [
+    "CBOE options-flow/day bias with main GEX level and Dynamic Wall pressure",
+    "Automatically filtered decision level",
+    "Deep Trades Reversal granular-orderflow confirmation read with Linear Regression",
+    "Discretionary check of regime, location, session and direction"
+  ],
+  "management_observations": [
+    "Trend-aligned bias + level + regression + expansion supports considering higher R:R in the example.",
+    "Mean-reversion/lower-expansion examples call for lower R:R expectations.",
+    "One long example references the confirmation-candle low as stop and discusses 1:1, 1:2, 1:3 or a limit at the confirmation line; no universal rule.",
+    "If options flow aligns but regression has not flipped, wait for the flip and a retest.",
+    "Reject counter-bias signals and avoid absorption triggers in compression/conflicting regimes."
+  ],
+  "source_data_distinction": {
+    "DTR_granular_orderflow": "Fabio attributes it to CME Group at 00:36:12-00:36:19.",
+    "options_flow": "Fabio attributes it to CBOE at 00:36:19-00:36:27."
+  },
+  "limitations": [
+    "Spanish auto-translation from English auto-captions; technical terms may be mistranslated.",
+    "Original English audio and chart frames not independently reviewed.",
+    "Proprietary DTR signal/filtered-level formula, fields and thresholds are undisclosed.",
+    "Exact option study/expiry, SPX-to-NQ mapping, regression input/timeframe/flip rule and confirmation-line geometry remain unknown.",
+    "Stop/target examples do not define a universal management rule; no complete sample, backtest or expectancy validation.",
+    "Options-pressure layer is described as absent in the London example and weaker later in the day."
+  ],
+  "no_signals": true,
+  "no_backtest_trades": true,
+  "no_live_orders": true
+}

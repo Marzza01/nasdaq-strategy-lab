@@ -1,0 +1,75 @@
+{
+  "review_id": "FABIO-DEEP-FRAME-ENGINE-OFFICIAL-SOURCE-REVIEW-2026-12-03",
+  "status": "official_vendor_post_primary_partial_secondary_capture_crosscheck",
+  "primary_source": {
+    "publisher": "DeepCharts",
+    "url": "https://es.linkedin.com/posts/deepcharts_deep-frame-engine-activity-7529500412362760192-tduT",
+    "type": "official vendor LinkedIn post",
+    "related_video": "https://www.youtube.com/watch?v=rqNVsUcgroU",
+    "video_title": "Fabervaale - Deep Frame Engine",
+    "video_duration": "59:19",
+    "video_published": "2026-11-13"
+  },
+  "verified_vendor_claims": [
+    {
+      "claim": "Plots zones/levels with a percentage representing probability of being touched during the session; frames the coming days/week.",
+      "source": "DeepCharts official LinkedIn post, lines 22-23",
+      "status": "primary_vendor_statement"
+    },
+    {
+      "claim": "Based on more than five years of Nasdaq tick-by-tick data and updated weekly.",
+      "source": "DeepCharts official LinkedIn post, line 23",
+      "status": "primary_vendor_statement"
+    },
+    {
+      "claim": "Measures directional-bias persistence and average consecutive-session streak.",
+      "source": "DeepCharts official LinkedIn post, lines 23-24",
+      "status": "primary_vendor_statement"
+    },
+    {
+      "claim": "RTH long bias example has an average streak of 3.3 sessions.",
+      "source": "DeepCharts official LinkedIn post, line 24",
+      "status": "primary_vendor_example"
+    },
+    {
+      "claim": "Around 50% statistical separation, no levels are drawn; vendor describes such sessions as often lateral.",
+      "source": "DeepCharts official LinkedIn post, line 24",
+      "status": "primary_vendor_statement_not_project_rule"
+    },
+    {
+      "claim": "Historical probabilities, not predictions; combine with VWAP, Dynamic Walls, GEX or delta.",
+      "source": "DeepCharts official LinkedIn post, line 25",
+      "status": "primary_vendor_statement"
+    }
+  ],
+  "secondary_capture_crosscheck": {
+    "source": "https://orderflowfutures.com/en/deepcharts/deep-frame-engine",
+    "authority": "secondary guide based on vendor presentation/product captures, not official calculation documentation",
+    "reported_details": [
+      "Session Persistence panel separates RTH and ETH, long and short.",
+      "One capture reports 70-76% hold rates, 3.3-4.1 average streaks and approximately 60 sessions.",
+      "The guide interprets the tool as a statistical version of Fabio weekly manual profile framing."
+    ],
+    "limitations": [
+      "Values are secondary capture observations, not an official formula/manual.",
+      "A hold rate is not a trade win rate or probability of profitable trade.",
+      "Exact hold/streak definitions, sample windows and calculation remain unpublished."
+    ]
+  },
+  "interpretation": [
+    "Treat DFE as a statistical framing/context layer, not an entry trigger.",
+    "Level-touch probability, directional persistence and trade win probability are different measures.",
+    "The 3.3-session average is an example, not a fixed expiry or reversal rule.",
+    "Around-50% no-level output is a vendor-described low-separation context, not a calibrated no-trade rule for this project."
+  ],
+  "unresolved": [
+    "Profile distribution and directional-bias formula.",
+    "Exact touch event, forecast horizon and probability calibration.",
+    "Hold/streak definition, sample windows and RTH/ETH cohort counts.",
+    "Weekly update mechanics and rolling sample boundaries.",
+    "Full presentation transcript, original chart frames and official calculation manual."
+  ],
+  "no_signals": true,
+  "no_backtest_trades": true,
+  "no_live_orders": true
+}

@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-03",
+  "status": "in_progress_primary_source_research_expanded",
+  "policy": "Do not start unrelated model expansion or integrate Fede/Fabio until both standalone methodology manuals meet their evidence gates. Keep all methods and source authority levels separate.",
+  "fede": {
+    "source_inventory": {
+      "primary_caption_videos": 50,
+      "language": "Spanish auto-captions",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        "definitive-2026"
+      ],
+      "original_chart_audio_fully_adjudicated": false,
+      "bootcamp_official_modules": 5,
+      "bootcamp_official_lessons": 50,
+      "bootcamp_caption_coverage": 1.0,
+      "bootcamp_caption_cues": 65814,
+      "caption_archive_sha256": "2ce712fd7cfa721d8bb26782b0bbe7132b0d8821708ddcde93b46c1423c488cb",
+      "caption_archive_path_from_repository_parent": "fede_caption_sources_2026-12-03_50videos.zip",
+      "lesson_numbering_note": "Course catalog labels copier video as lesson 40; video intro says Day 41 and date 2025-03-28.",
+      "bootcamp_newly_recovered_lessons": 19,
+      "all_50_expected_caption_sources_available": true,
+      "legacy_32_caption_archive": {
+        "path": "fede_caption_sources_2026-12-03_32videos.zip",
+        "sha256": "4135178a498df8d012a8653ca5598b357ca41b9029c3c57de475ae94449cd760"
+      }
+    },
+    "areas": [
+      {
+        "topic": "Daily external/internal liquidity",
+        "status": "definition_confirmed_selection_open",
+        "confirmed": "Daily internal liquidity is a three-candle FVG; external liquidity is a relevant Daily swing high/low. Day 22 also gives a frame-scoped 4H example; preserve timeframe labels.",
+        "open": "Which swing/FVG Fede selected on each chart/event; full history before 2026-05-26; exact range boundaries."
+      },
+      {
+        "topic": "Order Blocks",
+        "status": "historical_definition_partial_current_scope_open",
+        "confirmed": "Day 18 describes last opposite candle/series before trend change; historical quality includes inefficiency/FVG, BOS->MSS, liquidity taken before return, no prior mitigation; extreme vs decisional OB.",
+        "open": "Whether these older criteria are mandatory in definitive 2026 strategy; exact body/wick and multi-candle zone boundary; event adjudication."
+      },
+      {
+        "topic": "Breaker Blocks",
+        "status": "primary_mentions_only_lifecycle_open",
+        "confirmed": "Days 31 and 38 list Breaker Block as a POI category; Day 44 shows a reaction example. Across all 50 primary Bootcamp captions there are 15 keyword hits, but none defines the Breaker lifecycle. The 2024 secondary text lead remains unverified.",
+        "open": "Formation, close-vs-wick break, zone boundary, opposite-side retest, invalidation, expiry and mandatory confluence remain unknown from primary sources; keep detector disabled.",
+        "secondary_lead_file": "reports/fede_secondary_breaker_lead_2026-12-03.json"
+      },
+      {
+        "topic": "CISD",
+        "status": "partial_anchor_unresolved",
+        "confirmed": "Day 34: usual anchor is close of last opposite candle before first candle in new direction; body close beyond level required; opening/previous-close alternatives mentioned.",
+        "open": "Which anchor is canonical and how multi-candle opposite series is selected; chart-by-chart validation."
+      },
+      {
+        "topic": "SMT / protected swings",
+        "status": "concept_confirmed_swing_selection_open",
+        "confirmed": "NQ/ES divergence is confluence, aligned to HTF direction; Day 26 illustrated protected high with SMT + structure break + FVG reaction; SMT reference expires at target; failed-BOS rule from another mentor is not adopted.",
+        "open": "Deterministic swing selection and actual protected high/low on six events; original chart/audio adjudication."
+      },
+      {
+        "topic": "IFVG / POI path",
+        "status": "core_geometry_confirmed_visual_selection_open",
+        "confirmed": "Day 28: body close beyond FVG boundary inverts; wick alone does not. One clear FVG on path to objective; change timeframe or do not force when multiple gaps remain.",
+        "open": "Which FVG/POI is visually clear/relevant and source-matched for each event."
+      },
+      {
+        "topic": "Definitive 2026 models and risk",
+        "status": "architecture_partial_management_open",
+        "confirmed": "Three model families and two 90-minute ET windows; shared manipulation/IFVG/clear-objective core; 0.5%-0.7% risk and one trade per session; stop after TP/SL.",
+        "open": "Model 3 eligibility/direction; exact structural stops, target selection and break-even; event-level source rationale."
+      },
+      {
+        "topic": "Six historical event adjudications",
+        "status": "not_closed",
+        "confirmed": "Causal OHLC/SMT/FVG/OB geometry and review gallery exist; Daily FVG screen has 88 candidates and 242 pre-decision contexts.",
+        "open": "Zero manual selections currently; 320x180 preview images do not expose chart labels; daily history truncated before 2026-05-26."
+      },
+      {
+        "topic": "BOS / CHoCH / MSS",
+        "status": "historical_definition_confirmed_current_scope_open",
+        "confirmed": "Day 9: BOS is continuation; bullish HH or bearish LL continuation break; a full candle close beyond prior high/low is required, wick-only penetration is not BOS. CHoCH/MSS is described as change of character/market structure shift.",
+        "open": "Exact swing selection, timeframe hierarchy and whether the 2026 model uses the same swing/close definition need Day 32/47 chart adjudication."
+      },
+      {
+        "topic": "News Data High / Data Low",
+        "status": "historical_contextual_setup_partial",
+        "confirmed": "Day 24: high-impact red-folder events (CPI/PPI/FOMC/NFP) can create upper/lower wick extremes called Data High/Low; align them with trend and broader liquidity context; post-news sweep plus FVG/IFVG-style entry may use the opposite untouched extreme as target.",
+        "open": "Exact release filter, pre-news buffer, valid sweep, entry and stop criteria; not established as a definitive 2026 model."
+      },
+      {
+        "topic": "Quarter Theory",
+        "status": "historical_time_framework_partial",
+        "confirmed": "Day 30 divides annual/monthly/weekly/daily/session cycles into four quarters; intraday session quarters are 90 minutes; NY example uses 06:00-07:30 Q1, 07:30-09:00 Q2, 09:00-10:30 Q3, 10:30-12:00 Q4 with accumulation/manipulation/distribution/continuation scenarios.",
+        "open": "Timezone/DST normalization, alternate quarter sequences and current 2026 usage remain unverified; do not hard-code without source adjudication."
+      },
+      {
+        "topic": "Trend recognition / HH-HL / LL-LH (Day 8)",
+        "status": "historical_definition_partial_current_swing_scope_open",
+        "confirmed": "Bull trend HH/HL; bear trend LL/LH; false wick break alone does not reverse trend; higher timeframe outweighs lower-timeframe counter-move; sideways range without displacement is a poor environment. Read with Day 9 full-close BOS definition.",
+        "open": "Whether this exact swing hierarchy and close rule is used in definitive 2026; visual selection of relevant/protected swings on source events."
+      },
+      {
+        "topic": "Simplified Daily Bias process (Day 35)",
+        "status": "historical_2025_self_report_current_2026_scope_open",
+        "confirmed": "Fede says not to stack every Bootcamp concept; his 2025 core is Daily Bias, liquidity, IFVG/FVG, HTF structure and SMT; Daily/4H/1H alignment, 15m confirmation, sweep to relevant POI, execution with HTF trend and opposing-liquidity target via IFVG; SMT 5m confluence; POIs 15m/1H/4H.",
+        "open": "Historical 2025 self-report, not definitive 2026; exact swing/POI selection and six-event visual adjudication remain open."
+      },
+      {
+        "topic": "Historical psychology and post-trade process (Days 10/14/21/23/25/29/50)",
+        "status": "historical_process_rules_version_conflict",
+        "confirmed": "Day 23 states 0.5% risk per trade; Day 25 emphasizes journaling bias/confluences/risk, daily limits and avoiding revenge/FOMO; Day 29 gives a two-trade morning-focused example; Day 50 mentions up to three trades in a special BE/closed-position context.",
+        "open": "Historical course examples conflict with each other and definitive 2026; do not merge into one risk setting."
+      },
+      {
+        "topic": "Forex backtest (Day 44)",
+        "status": "historical_separate_asset_example",
+        "confirmed": "EUR/USD example uses Daily Bias, 4H/1H context, lower-timeframe POI/structure, liquidity sweep and FVG/IFVG reaction; spread/session behavior differ.",
+        "open": "Do not port exact Forex entries/stops/timing to NQ; not a definitive NQ model."
+      },
+      {
+        "topic": "Account scaling (Day 43)",
+        "status": "historical_business_workflow",
+        "confirmed": "Personal staged scaling plan and trade replication; emphasizes gradual progression.",
+        "open": "Current firm permissions/account terms not independently checked; not an entry model."
+      }
+    ],
+    "gate_requirements": [
+      "Readable source-matched chart frames/audio for each event",
+      "Explicit manual selection with timestamp and rationale",
+      "Dedicated Breaker lifecycle source or explicitly mark it unknown",
+      "Canonical CISD anchor evidence",
+      "Protected swing and objective expiry adjudicated",
+      "No blank mandatory source decision fields",
+      "50/50 caption recovery is a source inventory milestone, not chart-event adjudication; keep source-matched audio/chart selection as a separate gate."
+    ],
+    "tool_inventory_file": "reports/fede_tool_source_inventory_2026-12-03.json",
+    "tool_inventory_count": 14,
+    "historical_bootcamp_methods_file": "FEDE_HISTORICAL_BOOTCAMP_METHODS_2026-12-03.md",
+    "historical_risk_version_conflict": {
+      "bootcamp_2025": "Day 23: 0.5% per trade; Day 31: 0.5% per trade, max 2 trades/day, 1% daily max and stop after 2 losses; Day 29: max 2 trades in its lesson and morning-only workflow after missing AM; Day 50: up to 3 trades in a special BE/closed-position example.",
+      "definitive_2026": "0.5%-0.7% risk and one trade per session, with two distinct 90-minute ET windows.",
+      "decision": "Keep as separate source versions. Historical course examples are not a universal current risk configuration."
+    },
+    "complete_50_lesson_review_file": "FEDE_BOOTCAMP_COMPLETE_50_LESSON_REVIEW_2026-12-03.md",
+    "complete_50_lesson_review_report": "reports/fede_bootcamp_complete_50_lesson_review_2026-12-03.json"
+  },
+  "fabio": {
+    "source_inventory": {
+      "official_tool_and_method_sources": 40,
+      "official_course_outline_lessons": 12,
+      "full_transcript_sources_reviewed": [
+        "IQCapital interview",
+        "The Simplest Orderflow Trading Model",
+        "The Only Orderflow Guide",
+        "My Signature Orderflow Model",
+        "5 Edges that refuse to die",
+        "Exposing my Risk Management Protocol",
+        "Deep Trades Reversal Nov 25 live (full 41:06 Spanish auto-translated caption track)"
+      ],
+      "full_transcript_or_official_manual_missing": [
+        "Deep Frame Engine 59:19 presentation / calculation manual",
+        "full WCE lesson media"
+      ],
+      "official_deepgamma_studies_documented": 12,
+      "official_deepcharts_catalogue_pages": 9,
+      "full_original_audio_or_chart_adjudication_still_missing": [
+        "Deep Trades Reversal Nov 25 original English audio/chart labels and exact proprietary parameters",
+        "Deep Frame Engine full presentation transcript and calculation manual"
+      ]
+    },
+    "method_families": [
+      "Intraday drift/trend following",
+      "Aggressive candle-profile scalping",
+      "Mean reversion inside balance",
+      "IVB Model 1: opening range + fixed volume profile",
+      "IVB Model 2: breakout + orderflow confirmation",
+      "Deep Trades Reversal: options/GEX bias + filtered level + linear regression confirmation",
+      "Deep Effort proprietary effort/result trigger model",
+      "Five structural edges across equities, options, and crypto",
+      "Distinct risk protocols by capital/account environment"
+    ],
+    "areas": [
+      {
+        "topic": "Intraday drift / trend following",
+        "status": "primary_transcript_partial",
+        "confirmed": "Value-area migration + delta + NASDAQ Effort alignment; trail below last aggression; two-box trail to risk-free then successive box trail; no partials in this NQ model.",
+        "open": "Exact box construction, swing/pressure-area visual mapping, current chart template and broader validation."
+      },
+      {
+        "topic": "Candle-profile scalping",
+        "status": "primary_transcript_partial",
+        "confirmed": "Per-candle value migration/delta alignment; 1:1 base, sometimes 1:2 with absorption; skip value/candle conflict; wait for realignment after target.",
+        "open": "Exact candle-profile indicator/settings, stop geometry and independent session examples."
+      },
+      {
+        "topic": "Balance mean reversion",
+        "status": "primary_transcript_partial",
+        "confirmed": "Balance/cage; require opposing aggression/absorption or failure to make progress.",
+        "open": "Exact reference/value boundary, trigger, stop/target and independent examples."
+      },
+      {
+        "topic": "IVB Model 1 and 2",
+        "status": "primary_video_plus_vendor_spec_partial",
+        "confirmed": "15/30/60m OR; 30m recommended; Model 1 fixed volume profile over OR; Model 2 orderflow confirmation; Protection/Ext.Avg/Ext.Std-1 and zones.",
+        "open": "Proprietary probability/protection formula, exact trigger/invalidation, source-specific chart settings."
+      },
+      {
+        "topic": "Deep Effort",
+        "status": "primary_video_partial_vendor_spec",
+        "confirmed": "VSA effort/result, granular orderflow, absorption vs low-effort progress, trigger/retest areas, daily bias gate, unfilled/countertrend/timing filters; partial+runner example.",
+        "open": "Formula, input data/thresholds, exact zones/stops and current version mapping to NASDAQ Effort/Deep-M Effort."
+      },
+      {
+        "topic": "Deep Trades / MBO",
+        "status": "vendor_spec_confirmed_data_blocked",
+        "confirmed": "Requires MBO; Rithmic L1/L2 or dxFeed L2; dxFeed L1 unsupported; passive-side interaction context and auto thresholds.",
+        "open": "No MBO sample currently; no reconstruction of passive-side matches/icebergs from print-only data."
+      },
+      {
+        "topic": "Deep Trades Reversal / GEX",
+        "status": "primary_auto_caption_partial_vendor_spec",
+        "confirmed": "Full 41:06 Spanish auto-translated captions recovered. Three layers: CBOE options-flow/GEX/Dynamic Wall bias, automatically filtered level, DTR confirmation with Linear Regression. NQ 80 Range live example; Linear Regression length 50 in this demonstration; reject counter-bias signals and wait for regression flip/retest. Fabio attributes DTR granular data to CME and options flow to CBOE.",
+        "open": "Original English audio/chart verification; exact DTR signal/filtered-level formula and fields; options study/expiry and SPX-to-NQ mapping; regression input/timeframe/flip rule; exact entry-line, stop, target and session applicability."
+      },
+      {
+        "topic": "Deep Frame Engine",
+        "status": "official_vendor_post_primary_partial_secondary_capture_crosscheck",
+        "confirmed": "Official DeepCharts post confirms per-level session-touch probabilities based on >5 years of Nasdaq tick data and weekly updates; bias persistence/average streak (RTH long example 3.3 sessions); no levels around 50% separation; historical, not predictive, probabilities. Secondary capture guide reports RTH/ETH long/short hold panel and 70-76%/3.3-4.1/about 60 sessions.",
+        "open": "Full presentation transcript and calculation manual; profile distribution formula, touch/hold/streak definitions, calibration, sample windows and exact level generation. Secondary hold rates are not win rates."
+      },
+      {
+        "topic": "Five structural edges",
+        "status": "high_level_primary_overview",
+        "confirmed": "PAAD, IVB, politician filings, option premium/VRP and Bitcoin MVRV accumulation identified.",
+        "open": "Full implementation and validation of non-NQ models; keep outside current NQ scope."
+      },
+      {
+        "topic": "Risk protocols",
+        "status": "primary_transcript_contextual",
+        "confirmed": "Different frameworks for hedge fund, prop, competition and personal accounts; cost/slippage, capacity, daily/weekly caps and tail risk matter.",
+        "open": "Do not collapse into universal risk settings; actual project limits need separate authorization."
+      }
+    ],
+    "gate_requirements": [
+      "Full WCE lesson media or timestamped original evidence for each lesson-specific rule",
+      "Versioned indicator settings and data-feed schema",
+      "MBO source sample before passive-side/iceberg reconstruction",
+      "Exact source-to-rule mapping and explicit distinction of account/risk environment",
+      "Original English audio/chart adjudication for translated DTR captions and exact DTR/option/linear-regression parameters",
+      "Deep Frame Engine full presentation transcript/manual or equivalent official calculation specification"
+    ],
+    "official_deepgamma_studies_documented": 12
+  },
+  "integration_gate": {
+    "passed": false,
+    "reason": "Both manuals still contain unresolved source dependencies; do not build combined strategy or enable models yet."
+  },
+  "no_signals": true,
+  "no_backtest_trades": true,
+  "no_live_orders": true
+}

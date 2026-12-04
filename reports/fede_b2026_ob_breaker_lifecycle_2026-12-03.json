@@ -213,8 +213,110 @@
     "2": 3,
     "5": 2
   },
+  "source_caption_scan": {
+    "bootcamp_caption_sources_scanned": 50,
+    "total_caption_cues": 65814,
+    "breaker_keyword_cue_hits": 15,
+    "lessons_with_hits": [
+      31,
+      38,
+      44
+    ],
+    "hits": [
+      {
+        "lesson_day": 31,
+        "title": "Trading plan",
+        "timestamp": "00:13:27.199",
+        "text": "de interés como puede ser un ferro bolap, un reblock, un breaker block."
+      },
+      {
+        "lesson_day": 31,
+        "title": "Trading plan",
+        "timestamp": "00:13:28.550",
+        "text": "bolap, un reblock, un breaker block."
+      },
+      {
+        "lesson_day": 31,
+        "title": "Trading plan",
+        "timestamp": "00:13:28.560",
+        "text": "bolap, un reblock, un breaker block. Ahora lo tengo más especificado, igual"
+      },
+      {
+        "lesson_day": 31,
+        "title": "Trading plan",
+        "timestamp": "00:17:13.559",
+        "text": "a fair value apps, order blocks o breaker blocks. Básicamente estos puntos"
+      },
+      {
+        "lesson_day": 31,
+        "title": "Trading plan",
+        "timestamp": "00:17:15.549",
+        "text": "breaker blocks. Básicamente estos puntos"
+      },
+      {
+        "lesson_day": 31,
+        "title": "Trading plan",
+        "timestamp": "00:17:15.559",
+        "text": "breaker blocks. Básicamente estos puntos pueden ser eh áreas de 4 horas, de una"
+      },
+      {
+        "lesson_day": 38,
+        "title": "Mi estrategia de por vida",
+        "timestamp": "00:09:09.280",
+        "text": "Punto de interés puede ser un fair value gap, un order block, un breaker block,"
+      },
+      {
+        "lesson_day": 38,
+        "title": "Mi estrategia de por vida",
+        "timestamp": "00:09:12.750",
+        "text": "gap, un order block, un breaker block,"
+      },
+      {
+        "lesson_day": 38,
+        "title": "Mi estrategia de por vida",
+        "timestamp": "00:09:12.760",
+        "text": "gap, un order block, un breaker block, lo que quieran."
+      },
+      {
+        "lesson_day": 38,
+        "title": "Mi estrategia de por vida",
+        "timestamp": "00:12:55.480",
+        "text": "interés, ya sea un fair value gap, un order block o un breaker block, porque"
+      },
+      {
+        "lesson_day": 38,
+        "title": "Mi estrategia de por vida",
+        "timestamp": "00:12:57.150",
+        "text": "order block o un breaker block, porque"
+      },
+      {
+        "lesson_day": 38,
+        "title": "Mi estrategia de por vida",
+        "timestamp": "00:12:57.160",
+        "text": "order block o un breaker block, porque nuestro liquidity sweep relevante ya lo"
+      },
+      {
+        "lesson_day": 44,
+        "title": "Backtesting My Forex Strategy",
+        "timestamp": "00:26:10.880",
+        "text": "entrando estaríamos reaccionando el Breaker block acá tuki y vamos a ver el"
+      },
+      {
+        "lesson_day": 44,
+        "title": "Backtesting My Forex Strategy",
+        "timestamp": "00:26:14.710",
+        "text": "Breaker block acá tuki y vamos a ver el"
+      },
+      {
+        "lesson_day": 44,
+        "title": "Backtesting My Forex Strategy",
+        "timestamp": "00:26:14.720",
+        "text": "Breaker block acá tuki y vamos a ver el L Time frame que nos da por ejemplo por"
+      }
+    ]
+  },
   "source_ob_rule_evidence": "Day 34 transcript extraction relates the CISD anchor to the last opposite candle/series before displacement and calls it an Order Block. The exact anchor is ambiguous: last opposite close versus next candle open/zone extent.",
-  "source_breaker_rule_evidence": "A cross-caption search of all ten recovered Spanish VTT sources found Breaker/Breaker block only in Day 38 (09:09-09:13 and 12:55-12:57), where it is named as a possible POI category. No reviewed caption defines formation, invalidation, retest, or expiry; unreviewed lessons and original audio may contain additional rules.",
+  "source_breaker_rule_evidence": "A cross-caption scan of all 50 recovered Spanish Bootcamp VTT sources found 15 Breaker/Breaker Block caption-cue hits in Days 31, 38, 44. Days 31 and 38 name it as a possible POI category; Day 44 shows a reaction example. No primary caption defines formation, close-vs-wick break, zone boundary, opposite-side retest, invalidation or expiry. These are mentions, not lifecycle adjudications.",
   "engineering_proxy_definition": "The source zone review inventories the last consecutive opposite-candle series before freeze, three geometric extents, first overlap, strict close beyond the full extent, and later overlap through the decision. This is not a source-defined OB or Breaker detector.",
   "source_ob_adjudications": 0,
   "source_breaker_adjudications": 0,
@@ -224,7 +326,7 @@
   "live_orders": 0,
   "limitations": [
     "The original Day 34 chart/audio anchor selection remains unverified.",
-    "The ten-source Breaker keyword scan covers recovered Spanish auto-captions only; unreviewed lessons and original audio may contain additional lifecycle rules.",
+    "The 50-lesson Breaker scan covers recovered Spanish auto-captions only; technical terms may be mistranscribed and original audio/chart context remains unreviewed.",
     "The current geometric inventory does not test a source-defined displacement or BOS condition.",
     "A strict close beyond a candidate zone followed by later overlap is only a lifecycle observation, not a Breaker label.",
     "Three candidate zone extents (last candle full range, last candle body, consecutive series full range) are sensitivities, not interchangeable source rules.",
