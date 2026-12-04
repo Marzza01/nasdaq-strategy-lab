@@ -320,6 +320,22 @@
         "visual_facts": "5m/1m charts confirm 10:07 sweep below 28212.50, 10:21 reclaim and 10:30 5m IFVG close at 28250.75 on distinct bars.",
         "source_rule_adjudication": "pending",
         "manual_adjudication_increment": 0
+      },
+      "event_197_chronology_review": {
+        "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+        "review": "FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md",
+        "report": "reports/fede_b2026_event_197_chronology_review_2026-12-04.json",
+        "status": "5m_visual_chronology_reviewed_1m_chart_hash_verified_not_visually_reviewed",
+        "chronology": {
+          "penetration_et": "10:07",
+          "reclaim_et": "10:21",
+          "ifvg_5m_et": "10:30"
+        },
+        "model_assignment": "pending",
+        "manual_adjudication_increment": 0,
+        "trade_signals": 0,
+        "backtest_trades": 0,
+        "live_orders": 0
       }
     },
     "areas": [
@@ -378,7 +394,7 @@
       {
         "topic": "Six historical event adjudications",
         "status": "not_closed",
-        "confirmed": "Six unique candidate events represented by seven chart rows were visually reviewed for chronology. One has distinct in-window penetration/reclaim before IFVG (2026-07-31); three have same-bar penetration/reclaim and unresolved intrabar order; two penetrate outside their candidate window. The 2026-09-25 5m/15m charts are one event. The 2026 M1/M2/M3 framework and FVG/IFVG POI path are now documented as the comparison rubric. Event 197 received an additional 5m/1m chart cross-check (FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md): 10:07 penetration, 10:21 reclaim and 10:30 5m IFVG close at 28250.75 on distinct bars; target 28410 is only a proxy.",
+        "confirmed": "Six unique candidate events represented by seven chart rows were visually reviewed for chronology. One has distinct in-window penetration/reclaim before IFVG (2026-07-31); three have same-bar penetration/reclaim and unresolved intrabar order; two penetrate outside their candidate window. The 2026-09-25 5m/15m charts are one event. The 2026 M1/M2/M3 framework and FVG/IFVG POI path are now documented as the comparison rubric. Event 197 received an additional chart chronology review: the 5m decision chart was visually reviewed; the 1m context chart file/hash is verified but visual rendering did not complete (FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md): 10:07 penetration, 10:21 reclaim and 10:30 5m IFVG close at 28250.75 on distinct bars; target 28410 is only a proxy.",
         "open": "All source-specific daily-bias, HTF swing, external/internal liquidity, POI, OB/Breaker, IFVG, entry, stop and target decisions remain blank. The one chronology-valid candidate is not yet a Fede-model pass. Daily history before 2026-05-26 remains unavailable. Each event must be assigned to M1, M2 or M3 with source-matched FVG/POI, liquidity event, IFVG trigger, stop and target; no event is manually adjudicated yet. Event197 still lacks 1H/4H/15m trend, Fede's exact POI, M1-vs-M3 classification, definitive-2026 IFVG rule, actual entry, stop and target. Manual adjudication count remains zero.",
         "visual_chronology_triage_status": "visual_chronology_triage_completed_source_adjudication_open"
       },
