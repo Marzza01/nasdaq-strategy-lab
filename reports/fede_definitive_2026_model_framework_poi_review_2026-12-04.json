@@ -1,0 +1,150 @@
+{
+  "id": "FEDE-DEFINITIVE-2026-MODEL-FRAMEWORK-POI-REVIEW-2026-12-04",
+  "status": "three_scenarios_primary_supported_poi_priority_partial_six_event_validation_open",
+  "source": {
+    "title": "Estrategia definitiva 2026",
+    "video_id": "IzV6U0RjU7k",
+    "url": "https://www.youtube.com/watch?v=IzV6U0RjU7k",
+    "published": "2026-08-27",
+    "duration_seconds": 1347.84,
+    "caption_track": "es",
+    "caption_type": "Spanish YouTube auto-caption",
+    "caption_cues": 1426,
+    "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e"
+  },
+  "models": [
+    {
+      "id": "M1",
+      "name": "Opening manipulation",
+      "timestamps": [
+        "00:09:56-00:10:39",
+        "00:16:18-00:16:37"
+      ],
+      "sequence": [
+        "Session opens",
+        "Price manipulates/takes liquidity",
+        "Price reacts from relevant point of interest; explicit example is FVG",
+        "Lower-timeframe IFVG becomes entry trigger"
+      ],
+      "context": "New York AM example around 09:30-10:00 ET.",
+      "direction": "Trend-aligned scenario."
+    },
+    {
+      "id": "M2",
+      "name": "Expansion / continuation",
+      "timestamps": [
+        "00:10:39-00:11:45",
+        "00:17:14-00:17:47"
+      ],
+      "sequence": [
+        "Opening manipulation did not produce a valid entry",
+        "Price expands in trend direction",
+        "Wait for retracement",
+        "React from relevant FVG/POI",
+        "Lower-timeframe IFVG entry",
+        "One unique FVG on path to liquidity target in worked example"
+      ],
+      "context": "Example expansion around 08:00-08:15 or later morning; session times are examples.",
+      "direction": "Speaker says Models 1 and 2 should be in trend direction."
+    },
+    {
+      "id": "M3",
+      "name": "Retracement fallback",
+      "timestamps": [
+        "00:11:45-00:13:10",
+        "00:14:04-00:15:39"
+      ],
+      "sequence": [
+        "Neither Model 1 nor Model 2 has produced a valid entry",
+        "Relevant low is swept but price fails to close below it",
+        "Price recovers above a relevant high",
+        "Price reacts at POI/FVG",
+        "FVG is invalidated rather than respected",
+        "IFVG becomes entry trigger",
+        "Target unfilled FVG/POI areas"
+      ],
+      "context": "One visual example is long while broader context is described as bearish; not a universal countertrend permission.",
+      "direction": "Fallback retracement; direction must be adjudicated per event."
+    }
+  ],
+  "shared_framework": {
+    "sequence": [
+      "Liquidity take",
+      "Reaction from point of interest / FVG",
+      "IFVG execution trigger"
+    ],
+    "trend_timeframes": [
+      "1H",
+      "4H",
+      "15m"
+    ],
+    "trend_timestamps": [
+      "00:13:48-00:13:55",
+      "00:16:18-00:16:25"
+    ],
+    "session_windows": [
+      "08:00-09:30 ET",
+      "09:30-11:00 ET"
+    ],
+    "session_timestamps": [
+      "00:08:28-00:08:45"
+    ],
+    "risk_plan": {
+      "risk_per_trade": "0.5%-0.7%",
+      "default_trade_limit": "one trade per day",
+      "stop_after": "one TP or one SL; leave",
+      "both_sessions": "one trade per session if both sessions are traded",
+      "timestamp": "00:20:11"
+    }
+  },
+  "poi_priority": {
+    "explicit_poi": "FVG is the explicit POI example in this video; speaker uses Spanish phrase 'punto de interés'.",
+    "entry_trigger": "IFVG after price invalidates an FVG rather than respecting it.",
+    "target": "Unfilled FVG/POI areas.",
+    "unique_path_example": "One unique FVG on the path to the target in Model 2.",
+    "ranked_hierarchy": "not_provided",
+    "missing_rankings": [
+      "FVG vs Order Block",
+      "FVG vs Breaker",
+      "multiple FVG selection beyond the one-unique-path example"
+    ],
+    "version_boundary": "The video does not authorize importing older OB/Breaker/CISD/SMT/BOS/CHoCH filters as mandatory 2026 confluences."
+  },
+  "caption_term_counts": {
+    "FVG": 33,
+    "IFVG": 30,
+    "liquidez": 24,
+    "Daily Bias": 0,
+    "bias": 0,
+    "previous day": 0,
+    "PDH": 0,
+    "PDL": 0,
+    "Order Block": 0,
+    "Breaker": 0,
+    "CISD": 0,
+    "SMT": 0,
+    "BOS": 0,
+    "CHoCH": 0,
+    "POI_acronym": 0
+  },
+  "limitations": [
+    "Caption counts are diagnostics from an auto-caption track, not a manual transcript.",
+    "No ranked POI hierarchy is provided.",
+    "Model 3 counter-directional long is one example, not a universal rule.",
+    "2025 body-close IFVG rule is not automatically confirmed for 2026.",
+    "No six-event manual adjudication is complete."
+  ],
+  "unresolved": [
+    "Six independent event candidates must be adjudicated against the three 2026 scenarios.",
+    "Relevant FVG selection when multiple gaps exist.",
+    "Whether 2026 IFVG invalidation requires body close through the boundary.",
+    "Whether OB/Breaker are intentionally excluded from the 2026 framework or omitted from this video.",
+    "Whether Model 3 counter-directional examples generalize.",
+    "1:1.3 caption vs 2.55R chart measurement discrepancy.",
+    "Break-even adjustment at first intermediate swing is not yet deterministic."
+  ],
+  "implementation_decision": "Preserve the three 2026 scenarios as primary-supported. Treat FVG as the explicit POI example and IFVG as entry trigger. Do not add older OB/Breaker/CISD/SMT/BOS/CHoCH as mandatory 2026 filters without more primary evidence. Keep six-event validation and trade generation disabled.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}
