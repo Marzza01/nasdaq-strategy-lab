@@ -1,0 +1,2294 @@
+{
+  "status": "primary_caption_recovered_indicator_identity_and_personal_settings_partially_verified",
+  "source": {
+    "title": "ICT Killzone & Pivots - The ONLY Indicator I Use (and Why)",
+    "url": "https://www.youtube.com/watch?v=rYrrDLdnge4",
+    "published": "2025-06-22",
+    "caption_language": "es-US auto captions",
+    "caption_file_sha256": "95d2690118fe0ac12c1124fb1c426339734ce37cfdeb04c113eff73e257e0c07",
+    "caption_bytes": 136576,
+    "cue_count": 761,
+    "duration_seconds": 794.16
+  },
+  "verified_findings": [
+    {
+      "timestamp": "00:01:55-00:02:10",
+      "finding": "Fede explicitly names the TradingView indicator as ICT Killzone and Pivots by TFO, favorites the public script and identifies the author as Trade Forop. This replaces the earlier uncertain attribution from secondary editorial sources."
+    },
+    {
+      "timestamp": "00:02:22-00:02:28",
+      "finding": "The indicator includes daily separators, but Fede explicitly says this is a feature he does not use."
+    },
+    {
+      "timestamp": "00:02:49-00:03:08",
+      "finding": "On weekly, 4H and 1H charts he says it only shows day separation; on 30m it displays session segmentation."
+    },
+    {
+      "timestamp": "00:03:28-00:03:52",
+      "finding": "The indicator segments Asia, London, New York AM and New York PM and helps identify relevant session highs/lows and potential daily liquidity targets."
+    },
+    {
+      "timestamp": "00:04:09-00:04:58",
+      "finding": "Illustrative sequence: London takes Asia high, later moves toward Asia low; NY AM takes London high; later session takes remaining London low/high liquidity. This is an example, not a deterministic rule."
+    },
+    {
+      "timestamp": "00:05:16-00:05:50",
+      "finding": "His personal display preference is text black; keep Asia high, London high and low visible; turn off Killzone boxes and display text; hide day labels; retain True Day Open. He says this is a clean visual preference."
+    },
+    {
+      "timestamp": "00:06:00-00:06:35",
+      "finding": "True Day Open / New York Midnight Open draws a horizontal line from 00:00 NY. Fede treats price above it as a potentially favorable sell area and below it as potentially favorable buy area, explicitly warning it does not determine the daily direction."
+    },
+    {
+      "timestamp": "00:06:49-00:07:09",
+      "finding": "In one historical example a low is swept around 30m, price reacts to a 30m FVG, and Asia high is selected as the liquidity target."
+    },
+    {
+      "timestamp": "00:10:16-00:12:30",
+      "finding": "The described model uses a 15m/30m FVG as a conditional zone; he discusses an invalidation/condition flip and an alternative buy after the 30m zone breaks. Exact boundary, close/wick and execution trigger require visual/audio validation."
+    }
+  ],
+  "configuration": {
+    "script_name": "ICT Killzone and Pivots",
+    "author_as_spoken": "Trade Forop / TFO",
+    "weekly_4h_1h": "daily separators only, per speaker",
+    "30m": "session segmentation visible",
+    "personal_visible_levels": [
+      "Asia high",
+      "London high",
+      "London low",
+      "True Day Open / New York Midnight Open"
+    ],
+    "personal_hidden_elements": [
+      "Killzone boxes",
+      "display text",
+      "day labels"
+    ],
+    "text_color": "black",
+    "explicitly_unused": [
+      "daily separators as a separate feature"
+    ],
+    "current_2026_usage": "not verified"
+  },
+  "limitations": [
+    "Auto captions can misrecognize English indicator labels; confirm settings against source video frames.",
+    "Video is from 2025 and does not prove current 2026 configuration.",
+    "No exact session clock boundaries, timezone/DST settings, pivot calculation/mitigation logic or script source code are established by the transcript.",
+    "The indicator does not itself define a trading strategy; the examples also use FVG and liquidity reasoning."
+  ],
+  "segments": {
+    "indicator_identity_and_scope": [
+      [
+        "00:01:51.15",
+        "este indicador que estoy a punto de"
+      ],
+      [
+        "00:01:51.16",
+        "este indicador que estoy a punto de mostrarles. Bien, este indicador que"
+      ],
+      [
+        "00:01:52.83",
+        "mostrarles. Bien, este indicador que"
+      ],
+      [
+        "00:01:52.84",
+        "mostrarles. Bien, este indicador que estoy a punto de mostrarles se llama ICT"
+      ],
+      [
+        "00:01:55.79",
+        "estoy a punto de mostrarles se llama ICT"
+      ],
+      [
+        "00:01:55.80",
+        "estoy a punto de mostrarles se llama ICT Kilson and Pivots de TFO. Bien, este que"
+      ],
+      [
+        "00:01:59.87",
+        "Kilson and Pivots de TFO. Bien, este que"
+      ],
+      [
+        "00:01:59.88",
+        "Kilson and Pivots de TFO. Bien, este que ven acá literalmente lo voy a favoritear"
+      ],
+      [
+        "00:02:01.79",
+        "ven acá literalmente lo voy a favoritear"
+      ],
+      [
+        "00:02:01.80",
+        "ven acá literalmente lo voy a favoritear para que cualquiera lo pueda ver. Dice"
+      ],
+      [
+        "00:02:04.03",
+        "para que cualquiera lo pueda ver. Dice"
+      ],
+      [
+        "00:02:04.04",
+        "para que cualquiera lo pueda ver. Dice Trade Forop tiene 24000 guardados y es"
+      ],
+      [
+        "00:02:06.87",
+        "Trade Forop tiene 24000 guardados y es"
+      ],
+      [
+        "00:02:06.88",
+        "Trade Forop tiene 24000 guardados y es de ICT Kilson más pivots de TFO. Bien,"
+      ],
+      [
+        "00:02:10.35",
+        "de ICT Kilson más pivots de TFO. Bien,"
+      ],
+      [
+        "00:02:10.36",
+        "de ICT Kilson más pivots de TFO. Bien, de todas formas, como les digo, no es un"
+      ],
+      [
+        "00:02:11.71",
+        "de todas formas, como les digo, no es un"
+      ],
+      [
+        "00:02:11.72",
+        "de todas formas, como les digo, no es un indicador que a mí me paguen, así que no"
+      ],
+      [
+        "00:02:13.47",
+        "indicador que a mí me paguen, así que no"
+      ],
+      [
+        "00:02:13.48",
+        "indicador que a mí me paguen, así que no me interesa si usan este o no, pero sí"
+      ],
+      [
+        "00:02:16.23",
+        "me interesa si usan este o no, pero sí"
+      ],
+      [
+        "00:02:16.24",
+        "me interesa si usan este o no, pero sí les digo que tiene cosas eh que que a mí"
+      ],
+      [
+        "00:02:18.43",
+        "les digo que tiene cosas eh que que a mí"
+      ],
+      [
+        "00:02:18.44",
+        "les digo que tiene cosas eh que que a mí me interesan mucho, ¿no? Como les digo,"
+      ],
+      [
+        "00:02:20.07",
+        "me interesan mucho, ¿no? Como les digo,"
+      ],
+      [
+        "00:02:20.08",
+        "me interesan mucho, ¿no? Como les digo, el primer recurso que tiene es separarlo"
+      ],
+      [
+        "00:02:21.99",
+        "el primer recurso que tiene es separarlo"
+      ],
+      [
+        "00:02:22.00",
+        "el primer recurso que tiene es separarlo en días. De todas formas, esto es algo"
+      ],
+      [
+        "00:02:23.63",
+        "en días. De todas formas, esto es algo"
+      ],
+      [
+        "00:02:23.64",
+        "en días. De todas formas, esto es algo que yo no utilizo. Así que vamos a ir"
+      ],
+      [
+        "00:02:25.87",
+        "que yo no utilizo. Así que vamos a ir"
+      ],
+      [
+        "00:02:25.88",
+        "que yo no utilizo. Así que vamos a ir directo a la configuración. Vamos a"
+      ],
+      [
+        "00:02:28.15",
+        "directo a la configuración. Vamos a"
+      ],
+      [
+        "00:02:28.16",
+        "directo a la configuración. Vamos a borrar el que actualmente tengo y lo voy"
+      ],
+      [
+        "00:02:29.87",
+        "borrar el que actualmente tengo y lo voy"
+      ],
+      [
+        "00:02:29.88",
+        "borrar el que actualmente tengo y lo voy a configurar desde cero con ustedes para"
+      ]
+    ],
+    "sessions_and_liquidity_targets": [
+      [
+        "00:02:32.31",
+        "a configurar desde cero con ustedes para"
+      ],
+      [
+        "00:02:32.32",
+        "a configurar desde cero con ustedes para que lo puedan ver. Bien, el primer paso"
+      ],
+      [
+        "00:02:34.75",
+        "que lo puedan ver. Bien, el primer paso"
+      ],
+      [
+        "00:02:34.76",
+        "que lo puedan ver. Bien, el primer paso lo que vamos a estar haciendo es cambiar"
+      ],
+      [
+        "00:02:36.83",
+        "lo que vamos a estar haciendo es cambiar"
+      ],
+      [
+        "00:02:36.84",
+        "lo que vamos a estar haciendo es cambiar el texto de color a un color que a"
+      ],
+      [
+        "00:02:38.51",
+        "el texto de color a un color que a"
+      ],
+      [
+        "00:02:38.52",
+        "el texto de color a un color que a ustedes les guste. A mí me gusta algo"
+      ],
+      [
+        "00:02:39.83",
+        "ustedes les guste. A mí me gusta algo"
+      ],
+      [
+        "00:02:39.84",
+        "ustedes les guste. A mí me gusta algo más minimalista y esto lo suelo poner en"
+      ],
+      [
+        "00:02:41.99",
+        "más minimalista y esto lo suelo poner en"
+      ],
+      [
+        "00:02:42.00",
+        "más minimalista y esto lo suelo poner en negro. Después, a lo que suelo sacar es"
+      ],
+      [
+        "00:02:45.31",
+        "negro. Después, a lo que suelo sacar es"
+      ],
+      [
+        "00:02:45.32",
+        "negro. Después, a lo que suelo sacar es que, bueno, primero que nada, les tengo"
+      ],
+      [
+        "00:02:46.79",
+        "que, bueno, primero que nada, les tengo"
+      ],
+      [
+        "00:02:46.80",
+        "que, bueno, primero que nada, les tengo que mostrar eh cómo funciona, ¿no? En"
+      ],
+      [
+        "00:02:49.23",
+        "que mostrar eh cómo funciona, ¿no? En"
+      ],
+      [
+        "00:02:49.24",
+        "que mostrar eh cómo funciona, ¿no? En todas las temporalidades, desde semana a"
+      ],
+      [
+        "00:02:51.83",
+        "todas las temporalidades, desde semana a"
+      ],
+      [
+        "00:02:51.84",
+        "todas las temporalidades, desde semana a 4 horas a una hora, o sea, desde semana"
+      ],
+      [
+        "00:02:54.31",
+        "4 horas a una hora, o sea, desde semana"
+      ],
+      [
+        "00:02:54.32",
+        "4 horas a una hora, o sea, desde semana a una hora no nos marca más que la"
+      ],
+      [
+        "00:02:56.47",
+        "a una hora no nos marca más que la"
+      ],
+      [
+        "00:02:56.48",
+        "a una hora no nos marca más que la separación de los días. Ahora todo"
+      ],
+      [
+        "00:02:58.39",
+        "separación de los días. Ahora todo"
+      ],
+      [
+        "00:02:58.40",
+        "separación de los días. Ahora todo cambia cuando escalamos a 30 minutos,"
+      ],
+      [
+        "00:03:00.59",
+        "cambia cuando escalamos a 30 minutos,"
+      ],
+      [
+        "00:03:00.60",
+        "cambia cuando escalamos a 30 minutos, que como pueden ver ya acá es un"
+      ],
+      [
+        "00:03:02.27",
+        "que como pueden ver ya acá es un"
+      ],
+      [
+        "00:03:02.28",
+        "que como pueden ver ya acá es un colorinche, o sea, es un quilombo mal,"
+      ],
+      [
+        "00:03:04.67",
+        "colorinche, o sea, es un quilombo mal,"
+      ],
+      [
+        "00:03:04.68",
+        "colorinche, o sea, es un quilombo mal, en donde este indicador nos ayuda a"
+      ],
+      [
+        "00:03:07.63",
+        "en donde este indicador nos ayuda a"
+      ],
+      [
+        "00:03:07.64",
+        "en donde este indicador nos ayuda a dividirnos en sesiones el mercado. Para"
+      ],
+      [
+        "00:03:10.55",
+        "dividirnos en sesiones el mercado. Para"
+      ],
+      [
+        "00:03:10.56",
+        "dividirnos en sesiones el mercado. Para las personas que no saben, el mercado"
+      ],
+      [
+        "00:03:12.67",
+        "las personas que no saben, el mercado"
+      ],
+      [
+        "00:03:12.68",
+        "las personas que no saben, el mercado está abierto a las 24 horas del día, de"
+      ],
+      [
+        "00:03:14.67",
+        "está abierto a las 24 horas del día, de"
+      ],
+      [
+        "00:03:14.68",
+        "está abierto a las 24 horas del día, de lunes a viernes. Justo ayer tuvimos"
+      ],
+      [
+        "00:03:16.39",
+        "lunes a viernes. Justo ayer tuvimos"
+      ],
+      [
+        "00:03:16.40",
+        "lunes a viernes. Justo ayer tuvimos feriado bancario, pero dejando eso de"
+      ],
+      [
+        "00:03:18.51",
+        "feriado bancario, pero dejando eso de"
+      ],
+      [
+        "00:03:18.52",
+        "feriado bancario, pero dejando eso de lado, está abierto a las 24 horas del"
+      ],
+      [
+        "00:03:20.39",
+        "lado, está abierto a las 24 horas del"
+      ],
+      [
+        "00:03:20.40",
+        "lado, está abierto a las 24 horas del día de lunes a viernes, pero no en todos"
+      ],
+      [
+        "00:03:22.87",
+        "día de lunes a viernes, pero no en todos"
+      ],
+      [
+        "00:03:22.88",
+        "día de lunes a viernes, pero no en todos los momentos se inyecta dinero de la"
+      ],
+      [
+        "00:03:25.31",
+        "los momentos se inyecta dinero de la"
+      ],
+      [
+        "00:03:25.32",
+        "los momentos se inyecta dinero de la misma manera o no todos los momentos en"
+      ],
+      [
+        "00:03:27.35",
+        "misma manera o no todos los momentos en"
+      ],
+      [
+        "00:03:27.36",
+        "misma manera o no todos los momentos en la sesión de Nueva York, sino que hay"
+      ],
+      [
+        "00:03:28.71",
+        "la sesión de Nueva York, sino que hay"
+      ],
+      [
+        "00:03:28.72",
+        "la sesión de Nueva York, sino que hay cuatro sesiones, bien, tenemos la sesión"
+      ],
+      [
+        "00:03:30.75",
+        "cuatro sesiones, bien, tenemos la sesión"
+      ],
+      [
+        "00:03:30.76",
+        "cuatro sesiones, bien, tenemos la sesión de Asia, la sesión de Londres, la sesión"
+      ],
+      [
+        "00:03:32.83",
+        "de Asia, la sesión de Londres, la sesión"
+      ],
+      [
+        "00:03:32.84",
+        "de Asia, la sesión de Londres, la sesión de New York AM y la sesión de New York"
+      ],
+      [
+        "00:03:35.83",
+        "de New York AM y la sesión de New York"
+      ],
+      [
+        "00:03:35.84",
+        "de New York AM y la sesión de New York PM. Entonces, esto nos ayuda a"
+      ],
+      [
+        "00:03:37.87",
+        "PM. Entonces, esto nos ayuda a"
+      ],
+      [
+        "00:03:37.88",
+        "PM. Entonces, esto nos ayuda a identificar mínimos y máximos"
+      ],
+      [
+        "00:03:39.83",
+        "identificar mínimos y máximos"
+      ],
+      [
+        "00:03:39.84",
+        "identificar mínimos y máximos relevantes, de los cuales el precio va a"
+      ],
+      [
+        "00:03:41.95",
+        "relevantes, de los cuales el precio va a"
+      ],
+      [
+        "00:03:41.96",
+        "relevantes, de los cuales el precio va a estar reaccionando muchas veces y a"
+      ],
+      [
+        "00:03:43.71",
+        "estar reaccionando muchas veces y a"
+      ],
+      [
+        "00:03:43.72",
+        "estar reaccionando muchas veces y a partir de ahí van a decir, \"Ah, okay,"
+      ],
+      [
+        "00:03:45.43",
+        "partir de ahí van a decir, \"Ah, okay,"
+      ],
+      [
+        "00:03:45.44",
+        "partir de ahí van a decir, \"Ah, okay, por eso el precio está reaccionando de"
+      ],
+      [
+        "00:03:46.87",
+        "por eso el precio está reaccionando de"
+      ],
+      [
+        "00:03:46.88",
+        "por eso el precio está reaccionando de acá.\" O esto a mí me ayuda muchísimo a"
+      ],
+      [
+        "00:03:49.83",
+        "acá.\" O esto a mí me ayuda muchísimo a"
+      ],
+      [
+        "00:03:49.84",
+        "acá.\" O esto a mí me ayuda muchísimo a identificar, por ejemplo, mis targets"
+      ],
+      [
+        "00:03:51.79",
+        "identificar, por ejemplo, mis targets"
+      ],
+      [
+        "00:03:51.80",
+        "identificar, por ejemplo, mis targets del día. Puede ser, ahora les voy a"
+      ],
+      [
+        "00:03:53.67",
+        "del día. Puede ser, ahora les voy a"
+      ],
+      [
+        "00:03:53.68",
+        "del día. Puede ser, ahora les voy a mostrar un ejemplo de cómo utilizarlo."
+      ],
+      [
+        "00:03:54.99",
+        "mostrar un ejemplo de cómo utilizarlo."
+      ],
+      [
+        "00:03:55.00",
+        "mostrar un ejemplo de cómo utilizarlo. Puede ser que abra la sesión AM y que de"
+      ],
+      [
+        "00:03:56.83",
+        "Puede ser que abra la sesión AM y que de"
+      ],
+      [
+        "00:03:56.84",
+        "Puede ser que abra la sesión AM y que de repente saque el máximo de Londres, por"
+      ],
+      [
+        "00:03:59.51",
+        "repente saque el máximo de Londres, por"
+      ],
+      [
+        "00:03:59.52",
+        "repente saque el máximo de Londres, por ejemplo, en este caso no estaría tan"
+      ],
+      [
+        "00:04:01.15",
+        "ejemplo, en este caso no estaría tan"
+      ],
+      [
+        "00:04:01.16",
+        "ejemplo, en este caso no estaría tan claro. Y que después vaya a buscar la"
+      ],
+      [
+        "00:04:03.51",
+        "claro. Y que después vaya a buscar la"
+      ],
+      [
+        "00:04:03.52",
+        "claro. Y que después vaya a buscar la liquidez de Asia. Bien, vamos a buscar"
+      ],
+      [
+        "00:04:05.39",
+        "liquidez de Asia. Bien, vamos a buscar"
+      ],
+      [
+        "00:04:05.40",
+        "liquidez de Asia. Bien, vamos a buscar si hay un ejemplo más claro en el que"
+      ],
+      [
+        "00:04:07.51",
+        "si hay un ejemplo más claro en el que"
+      ],
+      [
+        "00:04:07.52",
+        "si hay un ejemplo más claro en el que esto haya sucedido a la perfección. Acá"
+      ],
+      [
+        "00:04:09.07",
+        "esto haya sucedido a la perfección. Acá"
+      ],
+      [
+        "00:04:09.08",
+        "esto haya sucedido a la perfección. Acá se ve perfecto, no creo que lo pueden"
+      ],
+      [
+        "00:04:11.03",
+        "se ve perfecto, no creo que lo pueden"
+      ],
+      [
+        "00:04:11.04",
+        "se ve perfecto, no creo que lo pueden ver de una manera muy clara, en donde lo"
+      ],
+      [
+        "00:04:12.95",
+        "ver de una manera muy clara, en donde lo"
+      ],
+      [
+        "00:04:12.96",
+        "ver de una manera muy clara, en donde lo que hace el precio durante este periodo"
+      ],
+      [
+        "00:04:15.51",
+        "que hace el precio durante este periodo"
+      ],
+      [
+        "00:04:15.52",
+        "que hace el precio durante este periodo en Londres es sacar el máximo de Asia y"
+      ],
+      [
+        "00:04:19.59",
+        "en Londres es sacar el máximo de Asia y"
+      ],
+      [
+        "00:04:19.60",
+        "en Londres es sacar el máximo de Asia y luego dirigirse al mínimo de Asia. Lo"
+      ],
+      [
+        "00:04:22.07",
+        "luego dirigirse al mínimo de Asia. Lo"
+      ],
+      [
+        "00:04:22.08",
+        "luego dirigirse al mínimo de Asia. Lo pueden ver acá. Entonces, esto es algo"
+      ],
+      [
+        "00:04:24.15",
+        "pueden ver acá. Entonces, esto es algo"
+      ],
+      [
+        "00:04:24.16",
+        "pueden ver acá. Entonces, esto es algo perfecto. ¿Y qué nos genera? Nos genera"
+      ],
+      [
+        "00:04:25.91",
+        "perfecto. ¿Y qué nos genera? Nos genera"
+      ],
+      [
+        "00:04:25.92",
+        "perfecto. ¿Y qué nos genera? Nos genera un mínimo en Londres. Y después, ¿qué"
+      ],
+      [
+        "00:04:28.27",
+        "un mínimo en Londres. Y después, ¿qué"
+      ],
+      [
+        "00:04:28.28",
+        "un mínimo en Londres. Y después, ¿qué hace la sesión de Nueva York AM? que es"
+      ],
+      [
+        "00:04:31.27",
+        "hace la sesión de Nueva York AM? que es"
+      ],
+      [
+        "00:04:31.28",
+        "hace la sesión de Nueva York AM? que es la que la gran mayoría de la gente opera"
+      ],
+      [
+        "00:04:33.07",
+        "la que la gran mayoría de la gente opera"
+      ],
+      [
+        "00:04:33.08",
+        "la que la gran mayoría de la gente opera de 9:30 a 11 de la mañana, saca el"
+      ],
+      [
+        "00:04:35.95",
+        "de 9:30 a 11 de la mañana, saca el"
+      ],
+      [
+        "00:04:35.96",
+        "de 9:30 a 11 de la mañana, saca el máximo de Londres y después más tarde en"
+      ],
+      [
+        "00:04:39.07",
+        "máximo de Londres y después más tarde en"
+      ],
+      [
+        "00:04:39.08",
+        "máximo de Londres y después más tarde en lo que es eh la lunch o la sesión PM,"
+      ],
+      [
+        "00:04:42.31",
+        "lo que es eh la lunch o la sesión PM,"
+      ],
+      [
+        "00:04:42.32",
+        "lo que es eh la lunch o la sesión PM, fíjense como ya sacamos todos estos"
+      ],
+      [
+        "00:04:44.87",
+        "fíjense como ya sacamos todos estos"
+      ],
+      [
+        "00:04:44.88",
+        "fíjense como ya sacamos todos estos puntos. Ahora el mínimo de Londres ya"
+      ],
+      [
+        "00:04:46.43",
+        "puntos. Ahora el mínimo de Londres ya"
+      ],
+      [
+        "00:04:46.44",
+        "puntos. Ahora el mínimo de Londres ya había sido liquidado y que era lo que"
+      ],
+      [
+        "00:04:48.67",
+        "había sido liquidado y que era lo que"
+      ],
+      [
+        "00:04:48.68",
+        "había sido liquidado y que era lo que faltaba liquidar el máximo. Entonces"
+      ],
+      [
+        "00:04:50.83",
+        "faltaba liquidar el máximo. Entonces"
+      ],
+      [
+        "00:04:50.84",
+        "faltaba liquidar el máximo. Entonces muchas veces el precio se van a dar"
+      ],
+      [
+        "00:04:52.43",
+        "muchas veces el precio se van a dar"
+      ],
+      [
+        "00:04:52.44",
+        "muchas veces el precio se van a dar cuenta que se mueve el mínimo de Londres"
+      ],
+      [
+        "00:04:53.87",
+        "cuenta que se mueve el mínimo de Londres"
+      ],
+      [
+        "00:04:53.88",
+        "cuenta que se mueve el mínimo de Londres al máximo de Londres o que sacamos el"
+      ],
+      [
+        "00:04:55.99",
+        "al máximo de Londres o que sacamos el"
+      ],
+      [
+        "00:04:56.00",
+        "al máximo de Londres o que sacamos el máximo de Asia y después vamos hacia el"
+      ],
+      [
+        "00:04:57.83",
+        "máximo de Asia y después vamos hacia el"
+      ],
+      [
+        "00:04:57.84",
+        "máximo de Asia y después vamos hacia el mínimo de Asia y así constantemente."
+      ],
+      [
+        "00:05:00.35",
+        "mínimo de Asia y así constantemente."
+      ],
+      [
+        "00:05:00.36",
+        "mínimo de Asia y así constantemente. Entonces esto nos sirve muchísimo para"
+      ],
+      [
+        "00:05:02.11",
+        "Entonces esto nos sirve muchísimo para"
+      ],
+      [
+        "00:05:02.12",
+        "Entonces esto nos sirve muchísimo para identificar áreas relevantes del precio."
+      ],
+      [
+        "00:05:04.47",
+        "identificar áreas relevantes del precio."
+      ],
+      [
+        "00:05:04.48",
+        "identificar áreas relevantes del precio. Ahora lo voy a explicar un poco más en"
+      ]
+    ],
+    "personal_configuration": [
+      [
+        "00:05:05.75",
+        "Ahora lo voy a explicar un poco más en"
+      ],
+      [
+        "00:05:05.76",
+        "Ahora lo voy a explicar un poco más en profundidad, pero no sin antes"
+      ],
+      [
+        "00:05:07.15",
+        "profundidad, pero no sin antes"
+      ],
+      [
+        "00:05:07.16",
+        "profundidad, pero no sin antes mostrarles cómo yo lo tengo configurado."
+      ],
+      [
+        "00:05:09.63",
+        "mostrarles cómo yo lo tengo configurado."
+      ],
+      [
+        "00:05:09.64",
+        "mostrarles cómo yo lo tengo configurado. Bien, esto de todas formas es elección"
+      ],
+      [
+        "00:05:11.35",
+        "Bien, esto de todas formas es elección"
+      ],
+      [
+        "00:05:11.36",
+        "Bien, esto de todas formas es elección de cada uno, pero lo que suelo tener yo"
+      ],
+      [
+        "00:05:13.71",
+        "de cada uno, pero lo que suelo tener yo"
+      ],
+      [
+        "00:05:13.72",
+        "de cada uno, pero lo que suelo tener yo es el color del texto en negro y me"
+      ],
+      [
+        "00:05:16.31",
+        "es el color del texto en negro y me"
+      ],
+      [
+        "00:05:16.32",
+        "es el color del texto en negro y me interesa dejar el máximo de Asia, el"
+      ],
+      [
+        "00:05:18.95",
+        "interesa dejar el máximo de Asia, el"
+      ],
+      [
+        "00:05:18.96",
+        "interesa dejar el máximo de Asia, el máximo de Londres y nada más. La verdad"
+      ],
+      [
+        "00:05:21.47",
+        "máximo de Londres y nada más. La verdad"
+      ],
+      [
+        "00:05:21.48",
+        "máximo de Londres y nada más. La verdad que esto es como yo lo utilizo por el"
+      ],
+      [
+        "00:05:23.55",
+        "que esto es como yo lo utilizo por el"
+      ],
+      [
+        "00:05:23.56",
+        "que esto es como yo lo utilizo por el simple hecho también de que opo la"
+      ],
+      [
+        "00:05:25.55",
+        "simple hecho también de que opo la"
+      ],
+      [
+        "00:05:25.56",
+        "simple hecho también de que opo la sesión de Nueva York AM y me parece que"
+      ],
+      [
+        "00:05:27.31",
+        "sesión de Nueva York AM y me parece que"
+      ],
+      [
+        "00:05:27.32",
+        "sesión de Nueva York AM y me parece que las zonas más relevantes es el máximo de"
+      ],
+      [
+        "00:05:29.03",
+        "las zonas más relevantes es el máximo de"
+      ],
+      [
+        "00:05:29.04",
+        "las zonas más relevantes es el máximo de Asia, el mínimo de Asia, el máximo de"
+      ],
+      [
+        "00:05:30.75",
+        "Asia, el mínimo de Asia, el máximo de"
+      ],
+      [
+        "00:05:30.76",
+        "Asia, el mínimo de Asia, el máximo de Londres y el mínimo de Londres. Y"
+      ],
+      [
+        "00:05:32.59",
+        "Londres y el mínimo de Londres. Y"
+      ],
+      [
+        "00:05:32.60",
+        "Londres y el mínimo de Londres. Y también lo que vamos a sacar es este"
+      ],
+      [
+        "00:05:34.79",
+        "también lo que vamos a sacar es este"
+      ],
+      [
+        "00:05:34.80",
+        "también lo que vamos a sacar es este show Kilson eh boxes y el display text."
+      ],
+      [
+        "00:05:38.55",
+        "show Kilson eh boxes y el display text."
+      ],
+      [
+        "00:05:38.56",
+        "show Kilson eh boxes y el display text. Entonces vamos a sacar eso también."
+      ],
+      [
+        "00:05:40.59",
+        "Entonces vamos a sacar eso también."
+      ],
+      [
+        "00:05:40.60",
+        "Entonces vamos a sacar eso también. Vamos a eliminar acá. Luego los días a"
+      ],
+      [
+        "00:05:42.95",
+        "Vamos a eliminar acá. Luego los días a"
+      ],
+      [
+        "00:05:42.96",
+        "Vamos a eliminar acá. Luego los días a mí no me interesa mucho. Yo suelo dejar"
+      ],
+      [
+        "00:05:45.47",
+        "mí no me interesa mucho. Yo suelo dejar"
+      ],
+      [
+        "00:05:45.48",
+        "mí no me interesa mucho. Yo suelo dejar esto sumado con el true day open. Bien,"
+      ],
+      [
+        "00:05:48.83",
+        "esto sumado con el true day open. Bien,"
+      ],
+      [
+        "00:05:48.84",
+        "esto sumado con el true day open. Bien, el tray open igual. Perfecto. Bien, esto"
+      ],
+      [
+        "00:05:50.83",
+        "el tray open igual. Perfecto. Bien, esto"
+      ],
+      [
+        "00:05:50.84",
+        "el tray open igual. Perfecto. Bien, esto es como yo lo tengo configurado. Ahora,"
+      ],
+      [
+        "00:05:52.71",
+        "es como yo lo tengo configurado. Ahora,"
+      ],
+      [
+        "00:05:52.72",
+        "es como yo lo tengo configurado. Ahora, Fede, ¿por qué lo configuras así? porque"
+      ],
+      [
+        "00:05:54.35",
+        "Fede, ¿por qué lo configuras así? porque"
+      ],
+      [
+        "00:05:54.36",
+        "Fede, ¿por qué lo configuras así? porque me parece que se ve más clean, me parece"
+      ],
+      [
+        "00:05:56.07",
+        "me parece que se ve más clean, me parece"
+      ],
+      [
+        "00:05:56.08",
+        "me parece que se ve más clean, me parece que se ve más limpio. Después tenemos"
+      ],
+      [
+        "00:05:58.19",
+        "que se ve más limpio. Después tenemos"
+      ],
+      [
+        "00:05:58.20",
+        "que se ve más limpio. Después tenemos otra herramienta que es el through Open,"
+      ],
+      [
+        "00:06:00.19",
+        "otra herramienta que es el through Open,"
+      ],
+      [
+        "00:06:00.20",
+        "otra herramienta que es el through Open, que lo que hace es trazar de forma"
+      ],
+      [
+        "00:06:02.47",
+        "que lo que hace es trazar de forma"
+      ],
+      [
+        "00:06:02.48",
+        "que lo que hace es trazar de forma horizontal desde las 00, o sea, del"
+      ],
+      [
+        "00:06:05.95",
+        "horizontal desde las 00, o sea, del"
+      ],
+      [
+        "00:06:05.96",
+        "horizontal desde las 00, o sea, del cambio de día. El New York Midnight Open"
+      ],
+      [
+        "00:06:08.15",
+        "cambio de día. El New York Midnight Open"
+      ],
+      [
+        "00:06:08.16",
+        "cambio de día. El New York Midnight Open lo que hace es trazarnos una línea"
+      ],
+      [
+        "00:06:09.99",
+        "lo que hace es trazarnos una línea"
+      ],
+      [
+        "00:06:10.00",
+        "lo que hace es trazarnos una línea horizontal. Como yo lo suelo utilizar es"
+      ],
+      [
+        "00:06:12.63",
+        "horizontal. Como yo lo suelo utilizar es"
+      ],
+      [
+        "00:06:12.64",
+        "horizontal. Como yo lo suelo utilizar es para identificar que si el precio está"
+      ],
+      [
+        "00:06:14.87",
+        "para identificar que si el precio está"
+      ],
+      [
+        "00:06:14.88",
+        "para identificar que si el precio está por encima de esta zona, estamos en una"
+      ],
+      [
+        "00:06:17.43",
+        "por encima de esta zona, estamos en una"
+      ],
+      [
+        "00:06:17.44",
+        "por encima de esta zona, estamos en una zona óptima para buscar ventas y que si"
+      ],
+      [
+        "00:06:19.19",
+        "zona óptima para buscar ventas y que si"
+      ],
+      [
+        "00:06:19.20",
+        "zona óptima para buscar ventas y que si nos encontramos por debajo, seguramente"
+      ],
+      [
+        "00:06:21.19",
+        "nos encontramos por debajo, seguramente"
+      ],
+      [
+        "00:06:21.20",
+        "nos encontramos por debajo, seguramente estamos en una zona óptima para buscar"
+      ],
+      [
+        "00:06:22.95",
+        "estamos en una zona óptima para buscar"
+      ],
+      [
+        "00:06:22.96",
+        "estamos en una zona óptima para buscar compras. Esta es mi manera de pensarlo."
+      ],
+      [
+        "00:06:24.75",
+        "compras. Esta es mi manera de pensarlo."
+      ],
+      [
+        "00:06:24.76",
+        "compras. Esta es mi manera de pensarlo. Creo que es una buena manera en la que"
+      ],
+      [
+        "00:06:26.55",
+        "Creo que es una buena manera en la que"
+      ],
+      [
+        "00:06:26.56",
+        "Creo que es una buena manera en la que esto nos puede aportar, pero tampoco es"
+      ],
+      [
+        "00:06:28.79",
+        "esto nos puede aportar, pero tampoco es"
+      ],
+      [
+        "00:06:28.80",
+        "esto nos puede aportar, pero tampoco es algo que nos va a definir, obviamente,"
+      ],
+      [
+        "00:06:30.51",
+        "algo que nos va a definir, obviamente,"
+      ],
+      [
+        "00:06:30.52",
+        "algo que nos va a definir, obviamente, nuestra dirección del día o hacia dónde"
+      ],
+      [
+        "00:06:32.43",
+        "nuestra dirección del día o hacia dónde"
+      ],
+      [
+        "00:06:32.44",
+        "nuestra dirección del día o hacia dónde voy a apuntar, pero así es como yo lo"
+      ],
+      [
+        "00:06:34.75",
+        "voy a apuntar, pero así es como yo lo"
+      ],
+      [
+        "00:06:34.76",
+        "voy a apuntar, pero así es como yo lo utilizo. Y voy a mostrarles algún"
+      ],
+      [
+        "00:06:36.59",
+        "utilizo. Y voy a mostrarles algún"
+      ],
+      [
+        "00:06:36.60",
+        "utilizo. Y voy a mostrarles algún ejemplito. Volviendo acá atrás en el"
+      ],
+      [
+        "00:06:38.59",
+        "ejemplito. Volviendo acá atrás en el"
+      ],
+      [
+        "00:06:38.60",
+        "ejemplito. Volviendo acá atrás en el tiempo, quiero que vean que también les"
+      ],
+      [
+        "00:06:39.99",
+        "tiempo, quiero que vean que también les"
+      ],
+      [
+        "00:06:40.00",
+        "tiempo, quiero que vean que también les sirve muchísimo para para hacer back"
+      ],
+      [
+        "00:06:42.11",
+        "sirve muchísimo para para hacer back"
+      ],
+      [
+        "00:06:42.12",
+        "sirve muchísimo para para hacer back testing de cómo podemos aprovecharnos de"
+      ],
+      [
+        "00:06:45.31",
+        "testing de cómo podemos aprovecharnos de"
+      ],
+      [
+        "00:06:45.32",
+        "testing de cómo podemos aprovecharnos de esto. Bien, quiero que vean acá qué"
+      ],
+      [
+        "00:06:47.03",
+        "esto. Bien, quiero que vean acá qué"
+      ],
+      [
+        "00:06:47.04",
+        "esto. Bien, quiero que vean acá qué teníamos en este punto. Volviendo a la"
+      ],
+      [
+        "00:06:49.27",
+        "teníamos en este punto. Volviendo a la"
+      ],
+      [
+        "00:06:49.28",
+        "teníamos en este punto. Volviendo a la apertura de las 9:30, teníamos un mínimo"
+      ],
+      [
+        "00:06:52.47",
+        "apertura de las 9:30, teníamos un mínimo"
+      ],
+      [
+        "00:06:52.48",
+        "apertura de las 9:30, teníamos un mínimo que se liquida en 30 minutos."
+      ],
+      [
+        "00:06:55.35",
+        "que se liquida en 30 minutos."
+      ],
+      [
+        "00:06:55.36",
+        "que se liquida en 30 minutos. Reaccionamos al fair value up que"
+      ],
+      [
+        "00:06:57.75",
+        "Reaccionamos al fair value up que"
+      ],
+      [
+        "00:06:57.76",
+        "Reaccionamos al fair value up que tenemos por acá, o sea, reaccionamos a"
+      ],
+      [
+        "00:06:59.43",
+        "tenemos por acá, o sea, reaccionamos a"
+      ],
+      [
+        "00:06:59.44",
+        "tenemos por acá, o sea, reaccionamos a un vacío, liquidamos una zona y a partir"
+      ]
+    ],
+    "new_york_midnight_open": [
+      [
+        "00:07:01.95",
+        "un vacío, liquidamos una zona y a partir"
+      ],
+      [
+        "00:07:01.96",
+        "un vacío, liquidamos una zona y a partir de acá, Fede, ¿cómo elijo mi target?"
+      ],
+      [
+        "00:07:04.79",
+        "de acá, Fede, ¿cómo elijo mi target?"
+      ],
+      [
+        "00:07:04.80",
+        "de acá, Fede, ¿cómo elijo mi target? Excelente, vamos a elegir el máximo de"
+      ],
+      [
+        "00:07:06.59",
+        "Excelente, vamos a elegir el máximo de"
+      ],
+      [
+        "00:07:06.60",
+        "Excelente, vamos a elegir el máximo de Asia, que entendemos que acá hay"
+      ],
+      [
+        "00:07:08.91",
+        "Asia, que entendemos que acá hay"
+      ],
+      [
+        "00:07:08.92",
+        "Asia, que entendemos que acá hay muchísima liquidez reposando. ¿Y por qué"
+      ],
+      [
+        "00:07:10.59",
+        "muchísima liquidez reposando. ¿Y por qué"
+      ],
+      [
+        "00:07:10.60",
+        "muchísima liquidez reposando. ¿Y por qué nosotros elegimos estas zonas? Porque"
+      ],
+      [
+        "00:07:13.39",
+        "nosotros elegimos estas zonas? Porque"
+      ],
+      [
+        "00:07:13.40",
+        "nosotros elegimos estas zonas? Porque tenemos que entender que los que mueven"
+      ],
+      [
+        "00:07:15.07",
+        "tenemos que entender que los que mueven"
+      ],
+      [
+        "00:07:15.08",
+        "tenemos que entender que los que mueven el mercado no somos nosotros. O sea, si"
+      ],
+      [
+        "00:07:16.99",
+        "el mercado no somos nosotros. O sea, si"
+      ],
+      [
+        "00:07:17.00",
+        "el mercado no somos nosotros. O sea, si nos juntamos todos los traders del"
+      ],
+      [
+        "00:07:18.19",
+        "nos juntamos todos los traders del"
+      ],
+      [
+        "00:07:18.20",
+        "nos juntamos todos los traders del mundo, no movemos el mercado, sino que"
+      ],
+      [
+        "00:07:20.35",
+        "mundo, no movemos el mercado, sino que"
+      ],
+      [
+        "00:07:20.36",
+        "mundo, no movemos el mercado, sino que lo que lo mueven son las instituciones,"
+      ],
+      [
+        "00:07:22.43",
+        "lo que lo mueven son las instituciones,"
+      ],
+      [
+        "00:07:22.44",
+        "lo que lo mueven son las instituciones, los grandes bancos. Y lo que hacen los"
+      ],
+      [
+        "00:07:24.35",
+        "los grandes bancos. Y lo que hacen los"
+      ],
+      [
+        "00:07:24.36",
+        "los grandes bancos. Y lo que hacen los grandes bancos es moverse de liquidez en"
+      ],
+      [
+        "00:07:26.55",
+        "grandes bancos es moverse de liquidez en"
+      ],
+      [
+        "00:07:26.56",
+        "grandes bancos es moverse de liquidez en liquidez. Entonces, en los máximos de"
+      ],
+      [
+        "00:07:28.51",
+        "liquidez. Entonces, en los máximos de"
+      ],
+      [
+        "00:07:28.52",
+        "liquidez. Entonces, en los máximos de Londres, mínimos de Londres, máximos de"
+      ],
+      [
+        "00:07:31.11",
+        "Londres, mínimos de Londres, máximos de"
+      ],
+      [
+        "00:07:31.12",
+        "Londres, mínimos de Londres, máximos de Asia y mínimos de Asia, lo que sucede es"
+      ],
+      [
+        "00:07:33.67",
+        "Asia y mínimos de Asia, lo que sucede es"
+      ],
+      [
+        "00:07:33.68",
+        "Asia y mínimos de Asia, lo que sucede es que reposa muchísima liquidez. Y"
+      ],
+      [
+        "00:07:35.99",
+        "que reposa muchísima liquidez. Y"
+      ],
+      [
+        "00:07:36.00",
+        "que reposa muchísima liquidez. Y entendiendo esto, podemos identificar"
+      ],
+      [
+        "00:07:38.39",
+        "entendiendo esto, podemos identificar"
+      ],
+      [
+        "00:07:38.40",
+        "entendiendo esto, podemos identificar cuáles son las zonas más relevantes en"
+      ],
+      [
+        "00:07:40.39",
+        "cuáles son las zonas más relevantes en"
+      ],
+      [
+        "00:07:40.40",
+        "cuáles son las zonas más relevantes en las que nosotros podemos poner nuestro"
+      ],
+      [
+        "00:07:41.83",
+        "las que nosotros podemos poner nuestro"
+      ],
+      [
+        "00:07:41.84",
+        "las que nosotros podemos poner nuestro take profit o capaz podemos identificar"
+      ],
+      [
+        "00:07:44.27",
+        "take profit o capaz podemos identificar"
+      ],
+      [
+        "00:07:44.28",
+        "take profit o capaz podemos identificar que a partir de ahí se va a dar una"
+      ]
+    ],
+    "strategy_and_fvg_examples": [
+      [
+        "00:09:21.27",
+        "del inverse Fair value app, ustedes"
+      ],
+      [
+        "00:09:21.28",
+        "del inverse Fair value app, ustedes pueden lograr este resultado. También es"
+      ],
+      [
+        "00:09:22.75",
+        "pueden lograr este resultado. También es"
+      ],
+      [
+        "00:09:22.76",
+        "pueden lograr este resultado. También es una estrategia que explico totalmente"
+      ],
+      [
+        "00:09:24.27",
+        "una estrategia que explico totalmente"
+      ],
+      [
+        "00:09:24.28",
+        "una estrategia que explico totalmente gratis acá en mi canal de YouTube y así"
+      ],
+      [
+        "00:09:26.07",
+        "gratis acá en mi canal de YouTube y así"
+      ],
+      [
+        "00:09:26.08",
+        "gratis acá en mi canal de YouTube y así es como podríamos identificar y"
+      ],
+      [
+        "00:09:28.47",
+        "es como podríamos identificar y"
+      ],
+      [
+        "00:09:28.48",
+        "es como podríamos identificar y aprovecharnos de estas zonas que sería"
+      ],
+      [
+        "00:09:30.55",
+        "aprovecharnos de estas zonas que sería"
+      ],
+      [
+        "00:09:30.56",
+        "aprovecharnos de estas zonas que sería el máximo de Londres, el máximo de Asia"
+      ],
+      [
+        "00:09:32.39",
+        "el máximo de Londres, el máximo de Asia"
+      ],
+      [
+        "00:09:32.40",
+        "el máximo de Londres, el máximo de Asia y así. Okay, a continuación, de todas"
+      ],
+      [
+        "00:09:34.55",
+        "y así. Okay, a continuación, de todas"
+      ],
+      [
+        "00:09:34.56",
+        "y así. Okay, a continuación, de todas formas, les voy a explicar una"
+      ],
+      [
+        "00:09:35.51",
+        "formas, les voy a explicar una"
+      ],
+      [
+        "00:09:35.52",
+        "formas, les voy a explicar una estrategia que si ustedes le prestan"
+      ],
+      [
+        "00:09:36.99",
+        "estrategia que si ustedes le prestan"
+      ],
+      [
+        "00:09:37.00",
+        "estrategia que si ustedes le prestan atención, van a lograr muchísima"
+      ],
+      [
+        "00:09:38.71",
+        "atención, van a lograr muchísima"
+      ],
+      [
+        "00:09:38.72",
+        "atención, van a lograr muchísima efectividad en el mercado, que tiene que"
+      ],
+      [
+        "00:09:40.47",
+        "efectividad en el mercado, que tiene que"
+      ],
+      [
+        "00:09:40.48",
+        "efectividad en el mercado, que tiene que ver acerca de cómo usar esto en el día a"
+      ],
+      [
+        "00:09:43.19",
+        "ver acerca de cómo usar esto en el día a"
+      ],
+      [
+        "00:09:43.20",
+        "ver acerca de cómo usar esto en el día a día. Bien, ahora sí les voy a explicar"
+      ],
+      [
+        "00:09:44.67",
+        "día. Bien, ahora sí les voy a explicar"
+      ],
+      [
+        "00:09:44.68",
+        "día. Bien, ahora sí les voy a explicar la estrategia que si ustedes pueden unir"
+      ],
+      [
+        "00:09:47.11",
+        "la estrategia que si ustedes pueden unir"
+      ],
+      [
+        "00:09:47.12",
+        "la estrategia que si ustedes pueden unir con esto que les acabo de explicar"
+      ],
+      [
+        "00:09:48.75",
+        "con esto que les acabo de explicar"
+      ],
+      [
+        "00:09:48.76",
+        "con esto que les acabo de explicar acerca de los máximos, los mínimos de"
+      ],
+      [
+        "00:09:50.35",
+        "acerca de los máximos, los mínimos de"
+      ],
+      [
+        "00:09:50.36",
+        "acerca de los máximos, los mínimos de Londres, van a tener muy pero muy buenos"
+      ],
+      [
+        "00:09:52.39",
+        "Londres, van a tener muy pero muy buenos"
+      ],
+      [
+        "00:09:52.40",
+        "Londres, van a tener muy pero muy buenos resultados y para esto vamos a tener que"
+      ],
+      [
+        "00:09:54.39",
+        "resultados y para esto vamos a tener que"
+      ],
+      [
+        "00:09:54.40",
+        "resultados y para esto vamos a tener que tener en cuenta ciertos puntos que lo"
+      ],
+      [
+        "00:09:56.55",
+        "tener en cuenta ciertos puntos que lo"
+      ],
+      [
+        "00:09:56.56",
+        "tener en cuenta ciertos puntos que lo voy a notar acá. Punto número uno es"
+      ],
+      [
+        "00:09:58.91",
+        "voy a notar acá. Punto número uno es"
+      ],
+      [
+        "00:09:58.92",
+        "voy a notar acá. Punto número uno es máximo y mínimo de Londres. Bien, vamos"
+      ],
+      [
+        "00:10:01.23",
+        "máximo y mínimo de Londres. Bien, vamos"
+      ],
+      [
+        "00:10:01.24",
+        "máximo y mínimo de Londres. Bien, vamos a entrar por ahora en Londres, máximo y"
+      ],
+      [
+        "00:10:03.67",
+        "a entrar por ahora en Londres, máximo y"
+      ],
+      [
+        "00:10:03.68",
+        "a entrar por ahora en Londres, máximo y mínimo de Londres. Y esto que voy a"
+      ],
+      [
+        "00:10:05.11",
+        "mínimo de Londres. Y esto que voy a"
+      ],
+      [
+        "00:10:05.12",
+        "mínimo de Londres. Y esto que voy a explicar es para la sesión de New York"
+      ],
+      [
+        "00:10:07.11",
+        "explicar es para la sesión de New York"
+      ],
+      [
+        "00:10:07.12",
+        "explicar es para la sesión de New York AM. Y después vamos a tener en cuenta"
+      ],
+      [
+        "00:10:09.27",
+        "AM. Y después vamos a tener en cuenta"
+      ],
+      [
+        "00:10:09.28",
+        "AM. Y después vamos a tener en cuenta previous day high y preview day low, que"
+      ],
+      [
+        "00:10:11.23",
+        "previous day high y preview day low, que"
+      ],
+      [
+        "00:10:11.24",
+        "previous day high y preview day low, que es máximo y mínimo del día anterior. Y"
+      ],
+      [
+        "00:10:14.35",
+        "es máximo y mínimo del día anterior. Y"
+      ],
+      [
+        "00:10:14.36",
+        "es máximo y mínimo del día anterior. Y por último vamos a tener fair value up"
+      ],
+      [
+        "00:10:16.27",
+        "por último vamos a tener fair value up"
+      ],
+      [
+        "00:10:16.28",
+        "por último vamos a tener fair value up de 15 minutos/ 30 minutos. Bien, lo que"
+      ],
+      [
+        "00:10:19.15",
+        "de 15 minutos/ 30 minutos. Bien, lo que"
+      ],
+      [
+        "00:10:19.16",
+        "de 15 minutos/ 30 minutos. Bien, lo que vamos a esperar entonces es ver qué"
+      ],
+      [
+        "00:10:21.43",
+        "vamos a esperar entonces es ver qué"
+      ],
+      [
+        "00:10:21.44",
+        "vamos a esperar entonces es ver qué sucede con el máximo o el mínimo de"
+      ],
+      [
+        "00:10:23.59",
+        "sucede con el máximo o el mínimo de"
+      ],
+      [
+        "00:10:23.60",
+        "sucede con el máximo o el mínimo de Londres una vez que entramos. Vamos a"
+      ],
+      [
+        "00:10:25.55",
+        "Londres una vez que entramos. Vamos a"
+      ],
+      [
+        "00:10:25.56",
+        "Londres una vez que entramos. Vamos a hacer de cuenta que estamos en un"
+      ],
+      [
+        "00:10:28.31",
+        "hacer de cuenta que estamos en un"
+      ],
+      [
+        "00:10:28.32",
+        "hacer de cuenta que estamos en un mercado bajista y que lo que queremos"
+      ],
+      [
+        "00:10:30.31",
+        "mercado bajista y que lo que queremos"
+      ],
+      [
+        "00:10:30.32",
+        "mercado bajista y que lo que queremos buscar son ventas. Lo que vamos a"
+      ],
+      [
+        "00:10:32.31",
+        "buscar son ventas. Lo que vamos a"
+      ],
+      [
+        "00:10:32.32",
+        "buscar son ventas. Lo que vamos a esperar es de repente a la apertura eh"
+      ],
+      [
+        "00:10:36.31",
+        "esperar es de repente a la apertura eh"
+      ],
+      [
+        "00:10:36.32",
+        "esperar es de repente a la apertura eh de Nueva York, que vamos a poner de"
+      ],
+      [
+        "00:10:38.15",
+        "de Nueva York, que vamos a poner de"
+      ],
+      [
+        "00:10:38.16",
+        "de Nueva York, que vamos a poner de ejemplo que sería por acá, no sé, 9:30,"
+      ],
+      [
+        "00:10:40.31",
+        "ejemplo que sería por acá, no sé, 9:30,"
+      ],
+      [
+        "00:10:40.32",
+        "ejemplo que sería por acá, no sé, 9:30, ¿no? Entonces, a partir de acá nos dejó"
+      ],
+      [
+        "00:10:43.03",
+        "¿no? Entonces, a partir de acá nos dejó"
+      ],
+      [
+        "00:10:43.04",
+        "¿no? Entonces, a partir de acá nos dejó el mínimo de Londres en este punto, pero"
+      ],
+      [
+        "00:10:45.71",
+        "el mínimo de Londres en este punto, pero"
+      ],
+      [
+        "00:10:45.72",
+        "el mínimo de Londres en este punto, pero también puede ser que tengamos alguna"
+      ],
+      [
+        "00:10:47.51",
+        "también puede ser que tengamos alguna"
+      ],
+      [
+        "00:10:47.52",
+        "también puede ser que tengamos alguna liquidez alcista que sea eh bastante"
+      ],
+      [
+        "00:10:50.19",
+        "liquidez alcista que sea eh bastante"
+      ],
+      [
+        "00:10:50.20",
+        "liquidez alcista que sea eh bastante relevante, pero vamos a poner el"
+      ],
+      [
+        "00:10:51.63",
+        "relevante, pero vamos a poner el"
+      ],
+      [
+        "00:10:51.64",
+        "relevante, pero vamos a poner el ejemplo, que venimos de tomar el máximo"
+      ],
+      [
+        "00:10:54.03",
+        "ejemplo, que venimos de tomar el máximo"
+      ],
+      [
+        "00:10:54.04",
+        "ejemplo, que venimos de tomar el máximo de Londres y que por acá abajo tenemos"
+      ],
+      [
+        "00:10:56.55",
+        "de Londres y que por acá abajo tenemos"
+      ],
+      [
+        "00:10:56.56",
+        "de Londres y que por acá abajo tenemos el mínimo de Londres sin liquidar y que"
+      ],
+      [
+        "00:10:58.23",
+        "el mínimo de Londres sin liquidar y que"
+      ],
+      [
+        "00:10:58.24",
+        "el mínimo de Londres sin liquidar y que nosotros estamos en un mercado bajista."
+      ],
+      [
+        "00:11:00.27",
+        "nosotros estamos en un mercado bajista."
+      ],
+      [
+        "00:11:00.28",
+        "nosotros estamos en un mercado bajista. Bien, lo que vamos a hacer entonces a"
+      ],
+      [
+        "00:11:02.07",
+        "Bien, lo que vamos a hacer entonces a"
+      ],
+      [
+        "00:11:02.08",
+        "Bien, lo que vamos a hacer entonces a partir de acá buscar una entrada hacia"
+      ],
+      [
+        "00:11:04.99",
+        "partir de acá buscar una entrada hacia"
+      ],
+      [
+        "00:11:05.00",
+        "partir de acá buscar una entrada hacia el mínimo de Londres como nuestro target"
+      ],
+      [
+        "00:11:07.15",
+        "el mínimo de Londres como nuestro target"
+      ],
+      [
+        "00:11:07.16",
+        "el mínimo de Londres como nuestro target principal. Entonces, imagínense que"
+      ],
+      [
+        "00:11:09.51",
+        "principal. Entonces, imagínense que"
+      ],
+      [
+        "00:11:09.52",
+        "principal. Entonces, imagínense que nosotros, no sé, no llegamos a tomar una"
+      ],
+      [
+        "00:11:12.15",
+        "nosotros, no sé, no llegamos a tomar una"
+      ],
+      [
+        "00:11:12.16",
+        "nosotros, no sé, no llegamos a tomar una entrada hacia este punto porque capaz la"
+      ],
+      [
+        "00:11:13.91",
+        "entrada hacia este punto porque capaz la"
+      ],
+      [
+        "00:11:13.92",
+        "entrada hacia este punto porque capaz la apertura una vez que ya abrió, eh, o"
+      ],
+      [
+        "00:11:16.79",
+        "apertura una vez que ya abrió, eh, o"
+      ],
+      [
+        "00:11:16.80",
+        "apertura una vez que ya abrió, eh, o sea, estoy dando acá otro ejemplo. El"
+      ],
+      [
+        "00:11:18.67",
+        "sea, estoy dando acá otro ejemplo. El"
+      ],
+      [
+        "00:11:18.68",
+        "sea, estoy dando acá otro ejemplo. El primer ejemplo sería buscar ventas o"
+      ],
+      [
+        "00:11:20.99",
+        "primer ejemplo sería buscar ventas o"
+      ],
+      [
+        "00:11:21.00",
+        "primer ejemplo sería buscar ventas o compras hacia máximo y mínimo de"
+      ],
+      [
+        "00:11:22.79",
+        "compras hacia máximo y mínimo de"
+      ],
+      [
+        "00:11:22.80",
+        "compras hacia máximo y mínimo de Londres, dependiendo de la estructura de"
+      ],
+      [
+        "00:11:24.63",
+        "Londres, dependiendo de la estructura de"
+      ],
+      [
+        "00:11:24.64",
+        "Londres, dependiendo de la estructura de temporalidades mayores. Pero vamos a"
+      ],
+      [
+        "00:11:26.51",
+        "temporalidades mayores. Pero vamos a"
+      ],
+      [
+        "00:11:26.52",
+        "temporalidades mayores. Pero vamos a poner otro ejemplo acá en donde lo que"
+      ],
+      [
+        "00:11:28.43",
+        "poner otro ejemplo acá en donde lo que"
+      ],
+      [
+        "00:11:28.44",
+        "poner otro ejemplo acá en donde lo que sucede es que ya se liquidaron tanto el"
+      ],
+      [
+        "00:11:31.39",
+        "sucede es que ya se liquidaron tanto el"
+      ],
+      [
+        "00:11:31.40",
+        "sucede es que ya se liquidaron tanto el máximo de Londres como el mínimo de"
+      ],
+      [
+        "00:11:33.71",
+        "máximo de Londres como el mínimo de"
+      ],
+      [
+        "00:11:33.72",
+        "máximo de Londres como el mínimo de Londres. Entonces ahí me dirás, \"Fede,"
+      ],
+      [
+        "00:11:35.47",
+        "Londres. Entonces ahí me dirás, \"Fede,"
+      ],
+      [
+        "00:11:35.48",
+        "Londres. Entonces ahí me dirás, \"Fede, ¿qué hago ahora? ¿Qué? ¿Cómo elijo mi"
+      ],
+      [
+        "00:11:37.31",
+        "¿qué hago ahora? ¿Qué? ¿Cómo elijo mi"
+      ],
+      [
+        "00:11:37.32",
+        "¿qué hago ahora? ¿Qué? ¿Cómo elijo mi target? Bien, la manera en la que"
+      ],
+      [
+        "00:11:38.99",
+        "target? Bien, la manera en la que"
+      ],
+      [
+        "00:11:39.00",
+        "target? Bien, la manera en la que ustedes van a elegir su target es poner"
+      ],
+      [
+        "00:11:40.99",
+        "ustedes van a elegir su target es poner"
+      ],
+      [
+        "00:11:41.00",
+        "ustedes van a elegir su target es poner una condición. Bien, la condición va a"
+      ],
+      [
+        "00:11:43.23",
+        "una condición. Bien, la condición va a"
+      ],
+      [
+        "00:11:43.24",
+        "una condición. Bien, la condición va a ser, en este caso, un fair value app de"
+      ],
+      [
+        "00:11:45.71",
+        "ser, en este caso, un fair value app de"
+      ],
+      [
+        "00:11:45.72",
+        "ser, en este caso, un fair value app de 30 minutos. ¿Y a qué me refiero con"
+      ],
+      [
+        "00:11:47.31",
+        "30 minutos. ¿Y a qué me refiero con"
+      ],
+      [
+        "00:11:47.32",
+        "30 minutos. ¿Y a qué me refiero con condición? A lo que me refiero es que si"
+      ],
+      [
+        "00:11:49.79",
+        "condición? A lo que me refiero es que si"
+      ],
+      [
+        "00:11:49.80",
+        "condición? A lo que me refiero es que si esta zona se respeta, lo que vamos a"
+      ],
+      [
+        "00:11:52.55",
+        "esta zona se respeta, lo que vamos a"
+      ],
+      [
+        "00:11:52.56",
+        "esta zona se respeta, lo que vamos a hacer, por ejemplo, capaza que acá"
+      ],
+      [
+        "00:11:54.15",
+        "hacer, por ejemplo, capaza que acá"
+      ],
+      [
+        "00:11:54.16",
+        "hacer, por ejemplo, capaza que acá tenemos un máximo y tenemos una toma de"
+      ],
+      [
+        "00:11:56.75",
+        "tenemos un máximo y tenemos una toma de"
+      ],
+      [
+        "00:11:56.76",
+        "tenemos un máximo y tenemos una toma de liquidez de un punto y encima respetamos"
+      ],
+      [
+        "00:11:58.95",
+        "liquidez de un punto y encima respetamos"
+      ],
+      [
+        "00:11:58.96",
+        "liquidez de un punto y encima respetamos un fra value up, acá nos vamos a sumar"
+      ],
+      [
+        "00:12:01.31",
+        "un fra value up, acá nos vamos a sumar"
+      ],
+      [
+        "00:12:01.32",
+        "un fra value up, acá nos vamos a sumar al movimiento hacia el mínimo el día"
+      ],
+      [
+        "00:12:03.59",
+        "al movimiento hacia el mínimo el día"
+      ],
+      [
+        "00:12:03.60",
+        "al movimiento hacia el mínimo el día anterior, hacia el previous day low o"
+      ],
+      [
+        "00:12:05.83",
+        "anterior, hacia el previous day low o"
+      ],
+      [
+        "00:12:05.84",
+        "anterior, hacia el previous day low o también puede ser el hacia low en caso"
+      ],
+      [
+        "00:12:07.79",
+        "también puede ser el hacia low en caso"
+      ],
+      [
+        "00:12:07.80",
+        "también puede ser el hacia low en caso de que no se haya tomado. Esto puede ser"
+      ],
+      [
+        "00:12:10.15",
+        "de que no se haya tomado. Esto puede ser"
+      ],
+      [
+        "00:12:10.16",
+        "de que no se haya tomado. Esto puede ser un posible modelo en el que les digo"
+      ],
+      [
+        "00:12:12.23",
+        "un posible modelo en el que les digo"
+      ],
+      [
+        "00:12:12.24",
+        "un posible modelo en el que les digo tiene muy buenos resultados. Ahora, otra"
+      ],
+      [
+        "00:12:14.43",
+        "tiene muy buenos resultados. Ahora, otra"
+      ],
+      [
+        "00:12:14.44",
+        "tiene muy buenos resultados. Ahora, otra posible entrada también es que esta zona"
+      ],
+      [
+        "00:12:17.27",
+        "posible entrada también es que esta zona"
+      ],
+      [
+        "00:12:17.28",
+        "posible entrada también es que esta zona se invalide y que la condición que"
+      ],
+      [
+        "00:12:20.15",
+        "se invalide y que la condición que"
+      ],
+      [
+        "00:12:20.16",
+        "se invalide y que la condición que nosotros tenemos ahora ya revirtió un"
+      ],
+      [
+        "00:12:22.83",
+        "nosotros tenemos ahora ya revirtió un"
+      ],
+      [
+        "00:12:22.84",
+        "nosotros tenemos ahora ya revirtió un poco nuestra dirección del día."
+      ],
+      [
+        "00:12:24.47",
+        "poco nuestra dirección del día."
+      ],
+      [
+        "00:12:24.48",
+        "poco nuestra dirección del día. Entonces, muchas veces lo que yo suelo"
+      ],
+      [
+        "00:12:26.07",
+        "Entonces, muchas veces lo que yo suelo"
+      ],
+      [
+        "00:12:26.08",
+        "Entonces, muchas veces lo que yo suelo decir es, \"Okay, mi condición es este"
+      ],
+      [
+        "00:12:28.11",
+        "decir es, \"Okay, mi condición es este"
+      ],
+      [
+        "00:12:28.12",
+        "decir es, \"Okay, mi condición es este Fer value up de 30 minutos. Si se rompe"
+      ],
+      [
+        "00:12:30.51",
+        "Fer value up de 30 minutos. Si se rompe"
+      ],
+      [
+        "00:12:30.52",
+        "Fer value up de 30 minutos. Si se rompe me voy en compras, buscaría una toma de"
+      ],
+      [
+        "00:12:32.91",
+        "me voy en compras, buscaría una toma de"
+      ],
+      [
+        "00:12:32.92",
+        "me voy en compras, buscaría una toma de liquidez y a partir de acá irme en"
+      ],
+      [
+        "00:12:34.27",
+        "liquidez y a partir de acá irme en"
+      ],
+      [
+        "00:12:34.28",
+        "liquidez y a partir de acá irme en compras. Y si se y si se respeta,"
+      ],
+      [
+        "00:12:36.83",
+        "compras. Y si se y si se respeta,"
+      ],
+      [
+        "00:12:36.84",
+        "compras. Y si se y si se respeta, perdón, y luego eh nos desplazamos por"
+      ],
+      [
+        "00:12:38.63",
+        "perdón, y luego eh nos desplazamos por"
+      ],
+      [
+        "00:12:38.64",
+        "perdón, y luego eh nos desplazamos por debajo de esta zona o nos da algún"
+      ],
+      [
+        "00:12:40.23",
+        "debajo de esta zona o nos da algún"
+      ],
+      [
+        "00:12:40.24",
+        "debajo de esta zona o nos da algún inverse F value up, acá yo directamente"
+      ],
+      [
+        "00:12:42.83",
+        "inverse F value up, acá yo directamente"
+      ],
+      [
+        "00:12:42.84",
+        "inverse F value up, acá yo directamente me voy en ventas hacia el previous."
+      ],
+      [
+        "00:12:45.15",
+        "me voy en ventas hacia el previous."
+      ],
+      [
+        "00:12:45.16",
+        "me voy en ventas hacia el previous. ¿Queda claro? Espero que haya quedado"
+      ],
+      [
+        "00:12:47.35",
+        "¿Queda claro? Espero que haya quedado"
+      ],
+      [
+        "00:12:47.36",
+        "¿Queda claro? Espero que haya quedado claro. Lo expliqué de una manera muy"
+      ],
+      [
+        "00:12:48.83",
+        "claro. Lo expliqué de una manera muy"
+      ],
+      [
+        "00:12:48.84",
+        "claro. Lo expliqué de una manera muy resumida porque tendría que dedicar un"
+      ],
+      [
+        "00:12:50.51",
+        "resumida porque tendría que dedicar un"
+      ],
+      [
+        "00:12:50.52",
+        "resumida porque tendría que dedicar un video entero para esto, pero únicamente"
+      ],
+      [
+        "00:12:52.91",
+        "video entero para esto, pero únicamente"
+      ],
+      [
+        "00:12:52.92",
+        "video entero para esto, pero únicamente fue como un sneak peck, eh, un adelanto"
+      ],
+      [
+        "00:12:55.35",
+        "fue como un sneak peck, eh, un adelanto"
+      ],
+      [
+        "00:12:55.36",
+        "fue como un sneak peck, eh, un adelanto de lo que podría ser. Los leo en los"
+      ],
+      [
+        "00:12:57.07",
+        "de lo que podría ser. Los leo en los"
+      ],
+      [
+        "00:12:57.08",
+        "de lo que podría ser. Los leo en los comentarios a ver qué les pareció este"
+      ],
+      [
+        "00:12:58.27",
+        "comentarios a ver qué les pareció este"
+      ],
+      [
+        "00:12:58.28",
+        "comentarios a ver qué les pareció este indicador y esta pequeña estrategia que"
+      ],
+      [
+        "00:13:00.35",
+        "indicador y esta pequeña estrategia que"
+      ],
+      [
+        "00:13:00.36",
+        "indicador y esta pequeña estrategia que les estoy mencionando por acá. No se"
+      ],
+      [
+        "00:13:01.91",
+        "les estoy mencionando por acá. No se"
+      ],
+      [
+        "00:13:01.92",
+        "les estoy mencionando por acá. No se olviden de suscribirse, dar un like,"
+      ],
+      [
+        "00:13:03.75",
+        "olviden de suscribirse, dar un like,"
+      ],
+      [
+        "00:13:03.76",
+        "olviden de suscribirse, dar un like, activar la campanita y comentarme porque"
+      ],
+      [
+        "00:13:05.43",
+        "activar la campanita y comentarme porque"
+      ],
+      [
+        "00:13:05.44",
+        "activar la campanita y comentarme porque yo leo todos los comentarios, por más de"
+      ],
+      [
+        "00:13:07.39",
+        "yo leo todos los comentarios, por más de"
+      ],
+      [
+        "00:13:07.40",
+        "yo leo todos los comentarios, por más de que a veces no llegue a responderlos,"
+      ],
+      [
+        "00:13:08.87",
+        "que a veces no llegue a responderlos,"
+      ],
+      [
+        "00:13:08.88",
+        "que a veces no llegue a responderlos, los leo a todos. Así que muchísimas"
+      ],
+      [
+        "00:13:10.43",
+        "los leo a todos. Así que muchísimas"
+      ],
+      [
+        "00:13:10.44",
+        "los leo a todos. Así que muchísimas gracias por el apoyo y de vuelta, como"
+      ],
+      [
+        "00:13:12.63",
+        "gracias por el apoyo y de vuelta, como"
+      ],
+      [
+        "00:13:12.64",
+        "gracias por el apoyo y de vuelta, como siempre nos vemos del otro lado de la"
+      ],
+      [
+        "00:13:14.15",
+        "siempre nos vemos del otro lado de la"
+      ],
+      [
+        "00:13:14.16",
+        "siempre nos vemos del otro lado de la rentabilidad. M."
+      ]
+    ]
+  },
+  "no_signals": true,
+  "no_backtest_trades": true,
+  "no_live_orders": true
+}

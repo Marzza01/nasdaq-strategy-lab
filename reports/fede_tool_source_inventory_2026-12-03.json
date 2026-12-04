@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-03",
+  "status": "primary_caption_verified_tool_inventory_expanded",
+  "tools": [
+    {
+      "id": "ICT-KILLZONE-PIVOTS",
+      "name": "ICT Killzone & Pivots",
+      "category": "chart_indicator",
+      "source_authority": "primary_video_auto_caption_and_timestamped_settings_review",
+      "primary_video": "https://www.youtube.com/watch?v=rYrrDLdnge4",
+      "primary_video_title": "ICT Killzone & Pivots - The ONLY Indicator I Use (and Why)",
+      "published": "2025-06-22",
+      "secondary_reference": "https://www.marketframework.com/traders/fede-esses",
+      "documented_purpose": "Fede explicitly names the public TradingView indicator ICT Killzone and Pivots by TFO/Trade Forop. It segments Asia, London, New York AM and New York PM on 30m; he uses session highs/lows as liquidity references and retains True Day Open as contextual information.",
+      "limitation": "Exact script source/version, timezone/DST, session clock boundaries, pivot calculation/mitigation semantics, and current 2026 usage remain unverified. Auto captions require visual confirmation.",
+      "personal_configuration": {
+        "visible_levels": [
+          "Asia high",
+          "London high",
+          "London low",
+          "True Day Open / New York Midnight Open"
+        ],
+        "hidden_elements": [
+          "Killzone boxes",
+          "display text",
+          "day labels"
+        ],
+        "text_color": "black",
+        "weekly_4h_1h": "day separators only",
+        "30m": "session segmentation",
+        "explicitly_unused": [
+          "daily separators as a separate feature"
+        ]
+      },
+      "timestamped_summary": [
+        "00:01:55-00:02:10 exact indicator name and TFO/Trade Forop attribution",
+        "00:02:49-00:03:08 weekly/4H/1H only day separators; 30m session segmentation",
+        "00:03:28-00:03:52 Asia/London/NY AM/NY PM sessions; session highs/lows as liquidity references",
+        "00:05:16-00:05:50 personal display settings",
+        "00:06:00-00:06:35 True Day Open contextual use; not standalone daily direction",
+        "00:06:49-00:07:09 30m sweep/FVG/Asia-high example",
+        "00:10:16-00:12:30 15m/30m FVG conditional zone example"
+      ]
+    },
+    {
+      "id": "TRADINGVIEW",
+      "name": "TradingView",
+      "category": "charting_analysis_and_playback",
+      "source_authority": "primary_video_auto_caption",
+      "primary_video": "https://www.youtube.com/watch?v=i4P9gfjQs6A",
+      "secondary_summary": "https://videohighlight.com/v/i4P9gfjQs6A",
+      "timestamped_summary": [
+        "00:21 TradingView as primary charting/analysis platform",
+        "01:42 replay/backtesting feature",
+        "03:30 real-time futures data caveats",
+        "05:19 multiple timeframe selection",
+        "07:58 split-chart comparison of correlated assets",
+        "09:18 broker connection and paper trading"
+      ],
+      "limitation": "The 2025 lesson does not establish that the same broker connection/settings remain unchanged in the definitive 2026 strategy.",
+      "documented_purpose": "Day 4 identifies TradingView as Fede's preferred futures platform; he places orders directly from TradingView through Tradovate and uses the Position Size app/calculator to size risk."
+    },
+    {
+      "id": "FX-REPLAY",
+      "name": "FX Replay",
+      "category": "historical_replay_backtesting",
+      "source_authority": "primary_video_auto_caption_multiple_lessons",
+      "primary_video": "https://www.youtube.com/watch?v=i4P9gfjQs6A",
+      "secondary_summary": "https://videohighlight.com/v/i4P9gfjQs6A",
+      "timestamp": "00:12:59",
+      "documented_purpose": "Day 4 introduces FX Replay for historical replay; Day 41 uses it to backtest Fede's futures strategy and describes it as more complete for that backtesting workflow.",
+      "limitation": "The exact strategy rules and dataset configuration still need separate validation; the captions do not prove the sample is unbiased or exhaustive.",
+      "additional_primary_video": "https://www.youtube.com/watch?v=3k8A7c29MmE"
+    },
+    {
+      "id": "NOTION",
+      "name": "Notion",
+      "category": "trade_journal_and_planning",
+      "source_authority": "primary_video_auto_caption",
+      "primary_video": "https://www.youtube.com/watch?v=i4P9gfjQs6A",
+      "secondary_summary": "https://videohighlight.com/v/i4P9gfjQs6A",
+      "timestamp": "00:16:32",
+      "documented_purpose": "Day 4 presents Notion as a trade journal; Day 31 and Day 38 describe journaling every trade there.",
+      "limitation": "The exact template and current 2026 usage remain unverified."
+    },
+    {
+      "id": "FOREX-FACTORY",
+      "name": "Forex Factory",
+      "category": "economic_calendar",
+      "source_authority": "primary_video_auto_caption",
+      "primary_video": "https://www.youtube.com/watch?v=i4P9gfjQs6A",
+      "secondary_summary": "https://videohighlight.com/v/i4P9gfjQs6A",
+      "timestamp": "00:10:10",
+      "documented_purpose": "Day 4 identifies Forex Factory as a news calendar; Day 24 discusses high-impact red-folder news and Data High/Data Low levels.",
+      "limitation": "No fixed pre-news buffer is specified in the recovered captions."
+    },
+    {
+      "id": "METATRADER",
+      "name": "MetaTrader",
+      "category": "forex_charting_execution_alternative",
+      "source_authority": "primary_video_auto_caption",
+      "primary_video": "https://www.youtube.com/watch?v=i4P9gfjQs6A",
+      "secondary_summary": "https://videohighlight.com/v/i4P9gfjQs6A",
+      "timestamp": "00:18:57",
+      "documented_purpose": "Day 4 presents MetaTrader as a forex platform alternative; TradingView is the stated preferred platform for the futures workflow.",
+      "limitation": "No current NQ use is established."
+    },
+    {
+      "id": "TRADESYNCER",
+      "name": "TradeSyncer",
+      "category": "trade_copier",
+      "source_authority": "secondary_editorial_reference_only",
+      "reference": "https://www.marketframework.com/traders/fede-esses",
+      "documented_purpose": "Linked in Fede's later public video descriptions as his trade copier/replicator for funded accounts.",
+      "limitation": "Not verified in the recovered primary captions. Day 40 instead shows Fede using Apex Trade Copier and discussing a MyFundFutures copier; do not claim TradeSyncer is his confirmed current copier."
+    },
+    {
+      "id": "PROP-FIRM-STACK",
+      "name": "Apex / Lucid / Tradeify / Alpha Futures",
+      "category": "funded_futures_accounts",
+      "source_authority": "primary_day40_plus_secondary_editorial",
+      "reference": "https://www.marketframework.com/traders/fede-esses",
+      "documented_purpose": "Day 40 identifies Apex as the firm Fede used in that lesson and mentions MyFundFutures and Topstep as other firms he was exploring for a multi-firm copying challenge. Secondary public descriptions mention additional referral partners.",
+      "limitation": "The video explicitly says not to marry one firm; the list is historical, not a current endorsement or evidence all firms are actively used."
+    },
+    {
+      "id": "APEX-TRADE-COPIER",
+      "name": "Apex Trade Copier",
+      "category": "trade_copier",
+      "source_authority": "primary_video_auto_caption_day40",
+      "primary_video": "https://www.youtube.com/watch?v=HUK6sYyIiPY",
+      "timestamp": "00:05:50-00:06:20",
+      "documented_purpose": "Day 40 shows Fede using the native Apex copier to replicate one TradingView-originated futures order across multiple Apex accounts; he describes it as a paid one-time copier in that lesson.",
+      "limitation": "This is 2025 setup evidence, not a recommendation. The source says firm rules may differ and copying permission must be checked. No account credentials or IDs are retained."
+    },
+    {
+      "id": "MYFUND-FUTURES-COPIER",
+      "name": "MyFundFutures replicator",
+      "category": "trade_copier",
+      "source_authority": "primary_video_auto_caption_day40",
+      "primary_video": "https://www.youtube.com/watch?v=HUK6sYyIiPY",
+      "timestamp": "00:03:40-00:05:10",
+      "documented_purpose": "Day 40 mentions a separate replicator associated with MyFundFutures and says he intends to test it across firms/accounts.",
+      "limitation": "Fede describes it as something new he has not yet tested in that lesson; do not label it as a confirmed production tool."
+    },
+    {
+      "id": "TRADOVATE",
+      "name": "Tradovate",
+      "category": "futures_broker_and_order_routing",
+      "source_authority": "primary_video_auto_caption_day4_and_day40",
+      "primary_video": "https://www.youtube.com/watch?v=i4P9gfjQs6A",
+      "additional_primary_video": "https://www.youtube.com/watch?v=HUK6sYyIiPY",
+      "timestamp": "Day 4 00:38:41-00:39:02; Day 40 00:00:47-00:01:04",
+      "documented_purpose": "Day 4 calls Tradovate the preferred broker connection for TradingView; Day 40 says Apex offers Tradovate or Rithmic and Fede chose Tradovate, connecting it to TradingView for direct order entry.",
+      "limitation": "Historical 2025 setup only; no current 2026 account/broker configuration verified."
+    },
+    {
+      "id": "RITHMIC",
+      "name": "Rithmic",
+      "category": "futures_broker_data_connection_alternative",
+      "source_authority": "primary_video_auto_caption_day4_and_day40",
+      "primary_video": "https://www.youtube.com/watch?v=i4P9gfjQs6A",
+      "additional_primary_video": "https://www.youtube.com/watch?v=HUK6sYyIiPY",
+      "timestamp": "Day 4 00:40:07-00:40:18; Day 40 00:00:52-00:00:57",
+      "documented_purpose": "Mentioned as an alternative Apex connection/feed to Tradovate; Day 4 explains Rithmic can connect through NinjaTrader or Tradovate.",
+      "limitation": "Fede says he chose Tradovate in the Day 40 lesson; no claim that he used Rithmic as his primary connection."
+    },
+    {
+      "id": "NINJATRADER",
+      "name": "NinjaTrader",
+      "category": "futures_platform_account_replication",
+      "source_authority": "primary_video_auto_caption_day4",
+      "primary_video": "https://www.youtube.com/watch?v=i4P9gfjQs6A",
+      "timestamp": "00:39:43-00:40:34",
+      "documented_purpose": "Fede shows NinjaTrader alongside TradingView and says he keeps it open for replicating trades across his Apex accounts; he calls it more complex than TradingView and recommends beginners not start there.",
+      "limitation": "Historical 2025 workflow; not established as the main charting or discretionary analysis platform."
+    },
+    {
+      "id": "POSITION-SIZE",
+      "name": "Position Size",
+      "category": "position_sizing_calculator",
+      "source_authority": "primary_video_auto_caption_day4",
+      "primary_video": "https://www.youtube.com/watch?v=i4P9gfjQs6A",
+      "timestamp": "00:19:40-00:21:10",
+      "documented_purpose": "Day 4 names an app/calculator called Position Size for calculating trade risk/position size.",
+      "limitation": "Exact app publisher, URL, instrument contract specification and input settings are not identified in the caption."
+    }
+  ],
+  "source_scope_notes": [
+    "Fede's official bootcamp page currently advertises 50 lessons in five modules; its module sequence covers reading the market, entry models/risk, psychology and system/backtesting/scaling: https://fedeesses.com/bootcamp.",
+    "The June 2025 ICT Killzone & Pivots video is a primary source by title, but its full audio/transcript/settings have not yet been retrieved.",
+    "Do not infer that every beginner platform mentioned in Day 4 is used by Fede personally or remains part of his 2026 workflow.",
+    "Day 4 Platforms & Broker and Day 40 funded accounts/copier captions were retrieved from the original YouTube videos. The earlier AI-generated Day 4 summary is superseded for tool identification.",
+    "Day 40 course-catalog page is labeled lesson 40, but the video introduction self-identifies as Bootcamp Day 41 and states the recording date as 2025-03-28. The catalog/video numbering discrepancy is retained rather than silently renumbered.",
+    "The June 2025 primary indicator video has now been captioned: Fede explicitly names ICT Killzone and Pivots by TFO/Trade Forop and gives timestamped personal display preferences. Exact pivot math/session timezone and current 2026 use remain open.",
+    "The inventory is grounded in original YouTube videos and official lesson captions; this remains distinct from proof of current 2026 personal use."
+  ],
+  "no_signals": true,
+  "no_backtest_trades": true,
+  "no_live_orders": true
+}
