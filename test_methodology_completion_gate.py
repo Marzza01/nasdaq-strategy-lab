@@ -164,6 +164,9 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertEqual(topics["Five structural edges"]["status"],"high_level_primary_overview")
         self.assertIn("source-bounded VSA feature module",topics["Deep Effort"]["confirmed"])
         self.assertIn("not the proprietary Deep-M Effort",topics["Deep Effort"]["open"])
+        drift=topics["Intraday drift / trend following"]
+        self.assertIn("second-box stop-to-entry",drift["confirmed"])
+        self.assertIn("short-side symmetry remain unresolved",drift["open"])
 
     def test_completion_document_states_exact_gate(self):
         self.assertIn("Integration gate has not passed",self.doc)

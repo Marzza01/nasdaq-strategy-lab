@@ -1274,13 +1274,15 @@
         "METHODOLOGY_COMPLETION_GATE_2026-12-03.md",
         "reports/methodology_completion_gate_2026-12-03.json",
         "FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-03.md",
-        "reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-03.json"
+        "reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-03.json",
+        "FABIO_NQ_DRIFT_BOX_TRAIL_MANAGEMENT_2026-12-04.md; fabio_drift_box_trail.py; test_fabio_drift_box_trail.py - source-bounded NQ long-side second-box risk-to-zero and subsequent prior-box trailing review; manual box geometry required; no fills/orders."
       ],
       "blockers": [
         "Nov 25 Deep Trades Reversal caption review now documents bias/level/confirmation and example-specific R:R/stop/limit discussion; exact original chart boundaries and complete universal management rules remain unavailable.",
         "IQCapital interview now documents Nasdaq box trailing: second box moves stop to risk-free; subsequent boxes advance the stop below the prior box; no partial profits in the Nasdaq drift model. Exact box geometry and price boundary remain unreadable/unspecified; candle-profile and other model management remain distinct.",
         "Risk Protocol video distinguishes hedge-fund, prop, competition and personal-account risk; no single universal risk setting is valid. Deep Effort video uses partial+runner, while longer Nasdaq drift video uses box trailing/no partials.",
-        "DTR live captions add example-specific management context: trend-aligned setups may justify higher R:R; mean-reversion/lower-expansion setups lower expectations; one long uses confirmation-candle low as stop reference and discusses limit at confirmation line. No universal stop/target/R multiple/sizing rule is specified."
+        "DTR live captions add example-specific management context: trend-aligned setups may justify higher R:R; mean-reversion/lower-expansion setups lower expectations; one long uses confirmation-candle low as stop reference and discusses limit at confirmation line. No universal stop/target/R multiple/sizing rule is specified.",
+        "The box construction algorithm, exact stop buffer and short-side symmetry remain unspecified. The helper accepts manual source-reviewed boxes/trail levels only; candle-profile, balance and Deep Effort management remain separate."
       ]
     },
     {
