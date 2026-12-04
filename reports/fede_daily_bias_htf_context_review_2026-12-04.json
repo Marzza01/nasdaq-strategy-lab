@@ -1,0 +1,105 @@
+{
+  "id": "FEDE-DAILY-BIAS-HTF-CONTEXT-REVIEW-2026-12-04",
+  "status": "historical_2024_2025_daily_bias_documented_2026_daily_bias_not_established",
+  "sources": [
+    {
+      "role": "historical_2024",
+      "title": "La Mejor Estrategia Para Hacer Day Trading En 2024 - ICT x SMC",
+      "video_id": "rg6Pk9doyAU",
+      "upload_date": "2023-12-27",
+      "duration_seconds": 1461,
+      "caption_track": "es-orig",
+      "caption_cue_timestamps": 1287,
+      "sha256": "4c4e64d89a568092bc5f5085a4b2bb392666a063130b44b4618b16d0ad8e27ed"
+    },
+    {
+      "role": "historical_2025_explicit_rule",
+      "title": "The Checklist That Will Make Me Rich",
+      "video_id": "1lyqcNHUeo8",
+      "upload_date": "2025-07-12",
+      "duration_seconds": 1423,
+      "caption_track": "es-orig",
+      "caption_cue_timestamps": 1414,
+      "sha256": "0fcf02f451be7cd2355daedc99e997bd0c51dcad73082025cfeedb9ecab2dee9"
+    },
+    {
+      "role": "historical_2025_simplified_workflow",
+      "title": "Complicating Things",
+      "lesson_day": 35,
+      "video_id": "RkV4Op4S3CA",
+      "duration_seconds": 458.36,
+      "caption_track": "es",
+      "caption_type": "YouTube auto-caption",
+      "caption_cues": 486,
+      "sha256": "39aeddbec236bd3d7b8f92ecf4f39bce6bc3a1542946a2963d982190c7b18e12"
+    },
+    {
+      "role": "definitive_2026",
+      "title": "Definitive 2026 strategy primary video",
+      "video_id": "IzV6U0RjU7k",
+      "url": "https://www.youtube.com/watch?v=IzV6U0RjU7k",
+      "upload_date": "2026-08-27",
+      "duration_seconds": 1347.84,
+      "caption_track": "es",
+      "caption_cues": 1426,
+      "sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e"
+    }
+  ],
+  "historical_2024": {
+    "rule": "Previous-day candle-close directional filter, used with HTF discount/POI and liquidity sweep.",
+    "scope": "Historical 2024 version; not automatically the definitive 2026 calculation."
+  },
+  "historical_2025_checklist": {
+    "bullish": "A Daily candle close above the previous day's high supports bullish bias.",
+    "bearish": "A Daily candle close below the previous day's low supports bearish bias.",
+    "confirmation": "4H structure and liquidity can supplement or confirm Daily direction.",
+    "session_boundary": "09:30-11:00 ET is an example, not a universal restriction; London, Asia or New York can be used."
+  },
+  "day35_simplified_workflow": {
+    "finding": "Daily Bias is named among Fede's tools, but no calculation is provided.",
+    "hierarchy": "4H, 1H and 15m trend alignment.",
+    "confluence": "Relevant liquidity take + POI reaction, followed by a lower-timeframe confirmation such as BOS, IFVG, CISD or SMT.",
+    "timestamps": [
+      "00:00:44-00:00:50",
+      "00:01:34-00:01:52",
+      "00:04:25-00:05:08"
+    ]
+  },
+  "definitive_2026": {
+    "explicit_trend_hierarchy": "1H, 4H and 15m trend alignment.",
+    "timestamps": [
+      "00:13:48-00:13:55",
+      "00:16:18-00:16:25"
+    ],
+    "caption_term_counts": {
+      "Daily Bias": 0,
+      "bias": 0,
+      "previous day": 0,
+      "yesterday": 0,
+      "PDH": 0,
+      "PDL": 0,
+      "daily candle": 0,
+      "vela diaria": 0
+    },
+    "session_windows": [
+      "08:00-09:30 ET",
+      "09:30-11:00 ET"
+    ],
+    "session_timestamps": [
+      "00:08:28-00:08:45"
+    ],
+    "interpretation": "The reviewed definitive 2026 caption track explicitly references 1H/4H/15m trend but does not state the 2024/2025 Daily Bias or PDH/PDL calculation. Caption absence does not prove no use elsewhere; it does not authorize importing the old rule as mandatory."
+  },
+  "unresolved": [
+    "Whether Daily Bias is a separate required variable in the definitive 2026 strategy.",
+    "Whether 2026 still uses the 2025 Daily close vs previous-day high/low formula.",
+    "Whether 4H structure/liquidity can override or only confirm Daily direction.",
+    "Whether 1H/4H/15m trend alignment replaces Daily Bias or is a separate filter.",
+    "Whether Model 3 retracement can be counter-directional in defined circumstances or only in the shown example.",
+    "Whether session windows are hard limits, preferred windows or examples."
+  ],
+  "implementation_decision": "Keep the 2024/2025 Daily Bias formula version-scoped. Record 1H/4H/15m trend alignment as directly caption-supported for 2026; do not hard-code PDH/PDL as a mandatory 2026 Daily Bias filter until six-event adjudication and additional source confirmation.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}

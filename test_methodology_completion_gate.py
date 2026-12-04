@@ -125,6 +125,13 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Protected High example",protected["confirmed"])
         self.assertIn("Protected Low example",protected["confirmed"])
         self.assertIn("not proven symmetric",protected["open"])
+        day35=sources["historical_2025_day35_daily_bias_workflow"]
+        self.assertEqual(day35["video_id"],"RkV4Op4S3CA")
+        current_bias=sources["definitive_2026_daily_bias_context"]
+        self.assertEqual(current_bias["video_id"],"IzV6U0RjU7k")
+        daily={x["topic"]:x for x in self.data["fede"]["areas"]}["Daily Bias"]
+        self.assertIn("1H/4H/15m trend alignment",daily["confirmed"])
+        self.assertIn("prior-day-high/low formula",daily["open"])
 
     def test_fabio_methods_are_separated_and_mbo_gap_is_explicit(self):
         topics={x["topic"]:x for x in self.data["fabio"]["areas"]}
@@ -151,6 +158,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Resolve whether Day26's SMT-based Protected High",self.doc)
         self.assertIn("FEDE_PROTECTED_HIGH_LOW_PRIMARY_REVIEW_2026-12-04.md",self.doc)
+        self.assertIn("Confirm whether definitive 2026 uses a separate Daily Bias",self.doc)
+        self.assertIn("FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
 
