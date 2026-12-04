@@ -234,7 +234,18 @@
           "caption_cues": 2350,
           "caption_sha256": "177feda8e4380e7b0f02ee08b8af62f08dcad21e77eb886eae00a8a03ea3386b"
         }
-      ]
+      ],
+      "historical_2025_breaker_poi_crosscheck": {
+        "title": "Backtesting My Forex Strategy",
+        "video_id": "2AX0Qx054CQ",
+        "duration_seconds": 1906,
+        "caption_track": "es",
+        "caption_type": "YouTube auto-caption",
+        "caption_cues": 1536,
+        "caption_sha256": "e0cb7fa1ff428453c8e6fefb692298eb396155e477327153c60b8825bcbba209",
+        "review": "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md",
+        "scope": "Day44 Forex Breaker reaction example only; does not define formation or lifecycle"
+      }
     },
     "areas": [
       {
@@ -258,8 +269,8 @@
       {
         "topic": "Breaker Blocks",
         "status": "primary_partial_definition_lifecycle_open",
-        "confirmed": "Days 31/38 confirm Breaker as a POI category and Day 44 shows a separate EUR/USD Forex reaction. The 2024-06-09 primary Unicorn video (o--7Hb4dloA; 00:05:19-00:05:38) partially defines Breaker as the exact block/area where price previously broke structure and says it often rejects; it warns that not every FVG-overlapping block is relevant. It describes Breaker+FVG confluence with lower-timeframe IFVG and one clear gap on the path to liquidity (00:06:52-00:07:08).",
-        "open": "Selected 720p frames show horizontal reference levels on MNQ 1m/15m/1h but no deterministic candle/zone boundary. The primary 2024 video does not define which swing/structure break qualifies, whether close or wick is required, exact zone boundaries, whether the Breaker is the last opposing candle/OB, retest depth/acceptance, invalidation, mitigation or expiry. The 133-page Scribd mirror adds a broken-OB/opposite-side-retest description, but uploader/authorship/completeness are unverified and that detail remains secondary. Keep detector disabled until the full lifecycle is source-confirmed.",
+        "confirmed": "Days 31/38 list Breaker as a distinct POI category alongside FVG and Order Block; Day38 shows the POI used after relevant liquidity sweep; Day44 provides a Forex example of price reacting to a Breaker. The 2024-06-09 primary Unicorn video partially defines Breaker as the exact block/area where price previously broke structure and often rejects; not every FVG-overlapping block is relevant. The Unicorn setup combines Breaker+FVG with lower-timeframe IFVG and one clear gap on the path to liquidity.",
+        "open": "which swing/structure break qualifies; whether body close or wick is required; exact candle/zone boundary; retest depth and acceptance; relationship to last opposing candle/OB; invalidation, mitigation or expiry; objective relevance criteria. Day31/38/44 confirm POI use only, not lifecycle. Keep detector disabled.",
         "secondary_lead_file": "reports/fede_secondary_breaker_lead_2026-12-03.json",
         "primary_role_crosscheck": "reports/fede_secondary_breaker_lead_2026-12-03.json",
         "primary_review_file": "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md"

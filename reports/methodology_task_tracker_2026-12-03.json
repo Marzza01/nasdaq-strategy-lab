@@ -427,7 +427,8 @@
         "reports/fede_secondary_breaker_lead_2026-12-03.json ? the third-party Scribd mirror's provisional Breaker definition, uploader metadata and limitations are recorded; primary lifecycle remains unconfirmed.",
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Complete caption search finds no Breaker Block / Breaker / Unicorn Model mention; it does not verify the separate third-party Scribd Breaker description.",
         "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md ? 2024-06-09 primary video (500 es-orig cues). Fede partially defines Breaker as the exact area where price previously broke structure and often rejects; not every FVG-overlapping block is relevant.",
-        "FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md ? Day31/Day38 list FVG, Order Block and Breaker as distinct POI categories; this supports keeping OB and Breaker detectors separate."
+        "FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md ? Day31/Day38 list FVG, Order Block and Breaker as distinct POI categories; this supports keeping OB and Breaker detectors separate.",
+        "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md and reports/fede_unicorn_breaker_primary_review_2026-12-04.json ? Day31/Day38 list FVG, OB and Breaker as distinct POI types; Day44 (2AX0Qx054CQ, 00:26:10-00:26:35) shows a Forex reaction to Breaker but does not define its lifecycle."
       ],
       "blockers": [
         "Explicit geometric candidates only; original anchor and zone selection not adjudicated",
@@ -442,7 +443,8 @@
         "The causal OB/Breaker lifecycle report now scans all 50 Bootcamp captions: 15 cue hits across Days 31, 38 and 44. These are POI-category mentions/reaction only; zero source-defined Breaker lifecycle adjudications.",
         "The Scribd mirror is a third-party upload by marcialelian18 (133 pages; title/description marked AI-enhanced); its included plan is internally dated 2024-03-01, but authorship/completeness are unverified. It does not define close-vs-wick, exact zone boundary, retest acceptance, invalidation or expiry; keep detector disabled.",
         "The public 2024 strategy video contains no Breaker lifecycle definition. Primary formation/retest/invalidation/expiry evidence remains required; keep detector disabled.",
-        "Primary source still does not define qualifying swing, close-vs-wick, exact block boundary, retest/acceptance, invalidation, mitigation or expiry. Keep detector disabled until these are verified."
+        "Primary source still does not define qualifying swing, close-vs-wick, exact block boundary, retest/acceptance, invalidation, mitigation or expiry. Keep detector disabled until these are verified.",
+        "Days31/38/44 only confirm POI classification/reaction, not formation, exact zone boundary, retest/acceptance or invalidation/mitigation/expiry. Keep the detector disabled."
       ]
     },
     {
