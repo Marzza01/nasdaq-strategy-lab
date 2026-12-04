@@ -139,3 +139,8 @@ Day 26 (00:17:15.470-00:18:04.110) explicitly defines the historical SMT-conflue
 ## Fede Order Block zone vs CISD reference - 2026-12-04
 
 A new source-separation protocol distinguishes the Day18 Order Block zone from the Day34 CISD reference price. Day18's body-only marking preference and earlier body/wick/full-candle alternatives describe zone geometry; Day34's OB-candle-open and last-opposing-candle-close descriptions concern the CISD reference anchor. A candle-body close beyond the CISD reference is not an OB mitigation/invalidation rule. The 2025 live backtest still describes an opposing candle/series with displacement but does not select a unique anchor. The existing six-event engineering inventory contains 42 zone geometries and 56 anchor variants, with zero source adjudications. OB/CISD/Breaker detectors remain disabled. See FEDE_OB_CISD_ANCHOR_SEPARATION_2026-12-04.md.
+
+
+## Fede Breaker partial primary definition - 2026-12-04
+
+The 2024 Unicorn primary video partially supports a Breaker as the prior-structure-break area that often acts as rejection. Fede explicitly warns that not every block overlapping an FVG is relevant. The historical Unicorn sequence combines Breaker+FVG and seeks a lower-timeframe IFVG with one clear gap toward liquidity. Day31/38 POI mentions and Day44's Forex reaction do not define lifecycle. The existing engineering inventory has 24 strict-close-then-later-overlap observations, but zero source-labelled Breakers. Qualifying swing, close-vs-wick, exact boundary, retest/acceptance, invalidation/mitigation/expiry and definitive-2026 applicability remain open; detector disabled. See FEDE_BREAKER_SOURCE_GATE_2026-12-04.md.
