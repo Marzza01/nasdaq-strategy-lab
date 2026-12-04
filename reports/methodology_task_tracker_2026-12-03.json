@@ -733,7 +733,7 @@
       "id": "F09",
       "group": "Fede",
       "order": 9,
-      "task": "Integrar los tres modelos",
+      "task": "Validar escenarios M1/M2/M3 de la metodología Fede",
       "matrix_ids": [
         "F10",
         "F11",
@@ -797,7 +797,8 @@
         "FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md",
         "reports/fede_b2026_event_197_chronology_review_2026-12-04.json",
         "FEDE_B2026_SUBMINUTE_DATA_AVAILABILITY_AUDIT_2026-12-04.md",
-        "reports/fede_b2026_subminute_data_availability_audit_2026-12-04.json"
+        "reports/fede_b2026_subminute_data_availability_audit_2026-12-04.json",
+        "Architecture clarification 2026-12-04: these are Fede setup scenarios within top-level Model 1 (Fede-inspired), not three project-level models. The project has exactly three top-level models: Fede-inspired (legacy B), Fabio-inspired (legacy A), and Hybrid Fede+Fabio (legacy C)."
       ],
       "evidence_notes": [
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Adds a historical 2024 version for comparison; explicitly marked not to merge into the definitive 2026 model.",

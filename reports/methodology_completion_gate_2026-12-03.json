@@ -1,7 +1,7 @@
 {
   "date": "2026-12-04",
   "status": "in_progress_primary_source_research_expanded",
-  "policy": "Do not start unrelated model expansion or integrate Fede/Fabio until both standalone methodology manuals meet their evidence gates. Keep all methods and source authority levels separate.",
+  "policy": "Exactly three top-level models: Fede-inspired (legacy B), Fabio-inspired (legacy A), and Hybrid Fede+Fabio (legacy C). Fede M1/M2/M3 are internal setup scenarios, not extra project models. Keep methods and source authority levels separate; no hybrid integration until both standalone evidence gates pass.",
   "fede": {
     "source_inventory": {
       "primary_caption_videos": 50,
@@ -622,5 +622,34 @@
   },
   "no_signals": true,
   "no_backtest_trades": true,
-  "no_live_orders": true
+  "no_live_orders": true,
+  "project_architecture": {
+    "top_level_model_count": 3,
+    "models": [
+      {
+        "id": "1",
+        "name": "Fede-inspired",
+        "legacy_research_label": "B",
+        "basis": "Fede methodology"
+      },
+      {
+        "id": "2",
+        "name": "Fabio-inspired",
+        "legacy_research_label": "A",
+        "basis": "Fabio methodology"
+      },
+      {
+        "id": "3",
+        "name": "Hybrid Fede + Fabio",
+        "legacy_research_label": "C",
+        "basis": "Selected independently validated components from models 1 and 2"
+      }
+    ],
+    "fede_internal_setup_scenarios": [
+      "M1 opening manipulation",
+      "M2 expansion/continuation",
+      "M3 retracement fallback"
+    ],
+    "distinction": "Fede M1/M2/M3 are setup scenarios inside the Fede-inspired model, not additional top-level project models. Fabio tools and method families are components of the Fabio-inspired model."
+  }
 }
