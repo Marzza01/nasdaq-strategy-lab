@@ -1,0 +1,866 @@
+[
+  {
+    "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+    "tf": 1,
+    "side": -1,
+    "freeze": "2026-06-03T09:49:00-04:00",
+    "decision": "2026-06-03T09:55:00-04:00",
+    "candidate_series_start": "2026-06-03T09:38:00-04:00",
+    "candidate_available": "2026-06-03T09:40:00-04:00",
+    "series_candles": 2,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 30734.5,
+        "first_close_beyond_available": "2026-06-03T09:41:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-06-03T09:50:00-04:00"
+      },
+      "first_opposite_open": {
+        "level": 30667.5,
+        "first_close_beyond_available": "2026-06-03T09:45:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-06-03T09:50:00-04:00"
+      },
+      "last_opposite_open": {
+        "level": 30721.25,
+        "first_close_beyond_available": "2026-06-03T09:42:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-06-03T09:50:00-04:00"
+      },
+      "next_completed_candle_open": {
+        "level": 30734.75,
+        "first_close_beyond_available": "2026-06-03T09:41:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-06-03T09:50:00-04:00"
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 30706.0,
+        "upper": 30735.5,
+        "first_touch_available": "2026-06-03T09:41:00-04:00",
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": null
+      },
+      "last_body": {
+        "lower": 30721.25,
+        "upper": 30734.5,
+        "first_touch_available": "2026-06-03T09:41:00-04:00",
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": null
+      },
+      "series_full": {
+        "lower": 30666.5,
+        "upper": 30735.5,
+        "first_touch_available": "2026-06-03T09:41:00-04:00",
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": null
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+    "tf": 5,
+    "side": -1,
+    "freeze": "2026-06-03T09:49:00-04:00",
+    "decision": "2026-06-03T09:55:00-04:00",
+    "candidate_series_start": "2026-06-03T09:35:00-04:00",
+    "candidate_available": "2026-06-03T09:40:00-04:00",
+    "series_candles": 1,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 30734.5,
+        "first_close_beyond_available": "2026-06-03T09:45:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-06-03T09:55:00-04:00"
+      },
+      "first_opposite_open": {
+        "level": 30715.0,
+        "first_close_beyond_available": "2026-06-03T09:45:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-06-03T09:55:00-04:00"
+      },
+      "last_opposite_open": {
+        "level": 30715.0,
+        "first_close_beyond_available": "2026-06-03T09:45:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-06-03T09:55:00-04:00"
+      },
+      "next_completed_candle_open": {
+        "level": 30734.75,
+        "first_close_beyond_available": "2026-06-03T09:45:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-06-03T09:55:00-04:00"
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 30666.5,
+        "upper": 30735.5,
+        "first_touch_available": "2026-06-03T09:45:00-04:00",
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": null
+      },
+      "last_body": {
+        "lower": 30715.0,
+        "upper": 30734.5,
+        "first_touch_available": "2026-06-03T09:45:00-04:00",
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": null
+      },
+      "series_full": {
+        "lower": 30666.5,
+        "upper": 30735.5,
+        "first_touch_available": "2026-06-03T09:45:00-04:00",
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": null
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+    "tf": 1,
+    "side": -1,
+    "freeze": "2026-10-07T10:25:00-04:00",
+    "decision": "2026-10-07T10:28:00-04:00",
+    "candidate_series_start": "2026-10-07T10:24:00-04:00",
+    "candidate_available": "2026-10-07T10:25:00-04:00",
+    "series_candles": 1,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 31270.5,
+        "first_close_beyond_available": "2026-10-07T10:26:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-10-07T10:26:00-04:00"
+      },
+      "first_opposite_open": {
+        "level": 31263.75,
+        "first_close_beyond_available": "2026-10-07T10:28:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-10-07T10:28:00-04:00"
+      },
+      "last_opposite_open": {
+        "level": 31263.75,
+        "first_close_beyond_available": "2026-10-07T10:28:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-10-07T10:28:00-04:00"
+      },
+      "next_completed_candle_open": {
+        "level": 31270.5,
+        "first_close_beyond_available": "2026-10-07T10:26:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-10-07T10:26:00-04:00"
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 31261.75,
+        "upper": 31273.25,
+        "first_touch_available": "2026-10-07T10:26:00-04:00",
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": "2026-10-07T10:26:00-04:00"
+      },
+      "last_body": {
+        "lower": 31263.75,
+        "upper": 31270.5,
+        "first_touch_available": "2026-10-07T10:26:00-04:00",
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": "2026-10-07T10:26:00-04:00"
+      },
+      "series_full": {
+        "lower": 31261.75,
+        "upper": 31273.25,
+        "first_touch_available": "2026-10-07T10:26:00-04:00",
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": "2026-10-07T10:26:00-04:00"
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+    "tf": 5,
+    "side": -1,
+    "freeze": "2026-10-07T10:25:00-04:00",
+    "decision": "2026-10-07T10:28:00-04:00",
+    "candidate_series_start": "2026-10-07T10:15:00-04:00",
+    "candidate_available": "2026-10-07T10:25:00-04:00",
+    "series_candles": 2,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 31270.5,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "first_opposite_open": {
+        "level": 31219.0,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "last_opposite_open": {
+        "level": 31243.0,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "next_completed_candle_open": null
+    },
+    "zones": {
+      "last_full": {
+        "lower": 31237.5,
+        "upper": 31273.25,
+        "first_touch_available": null,
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": null
+      },
+      "last_body": {
+        "lower": 31243.0,
+        "upper": 31270.5,
+        "first_touch_available": null,
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": null
+      },
+      "series_full": {
+        "lower": 31200.75,
+        "upper": 31273.25,
+        "first_touch_available": null,
+        "first_strict_opposite_close_available": null,
+        "first_later_overlap_available": null,
+        "first_postfreeze_touch_available": null
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+    "tf": 1,
+    "side": 1,
+    "freeze": "2026-10-14T08:35:00-04:00",
+    "decision": "2026-10-14T08:47:00-04:00",
+    "candidate_series_start": "2026-10-14T08:33:00-04:00",
+    "candidate_available": "2026-10-14T08:35:00-04:00",
+    "series_candles": 2,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 30613.5,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "first_opposite_open": {
+        "level": 30647.75,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "last_opposite_open": {
+        "level": 30623.75,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "next_completed_candle_open": {
+        "level": 30613.75,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 30611.0,
+        "upper": 30631.75,
+        "first_touch_available": "2026-10-14T08:36:00-04:00",
+        "first_strict_opposite_close_available": "2026-10-14T08:36:00-04:00",
+        "first_later_overlap_available": "2026-10-14T08:37:00-04:00",
+        "first_postfreeze_touch_available": "2026-10-14T08:36:00-04:00"
+      },
+      "last_body": {
+        "lower": 30613.5,
+        "upper": 30623.75,
+        "first_touch_available": "2026-10-14T08:36:00-04:00",
+        "first_strict_opposite_close_available": "2026-10-14T08:36:00-04:00",
+        "first_later_overlap_available": "2026-10-14T08:41:00-04:00",
+        "first_postfreeze_touch_available": "2026-10-14T08:36:00-04:00"
+      },
+      "series_full": {
+        "lower": 30611.0,
+        "upper": 30656.0,
+        "first_touch_available": "2026-10-14T08:36:00-04:00",
+        "first_strict_opposite_close_available": "2026-10-14T08:36:00-04:00",
+        "first_later_overlap_available": "2026-10-14T08:37:00-04:00",
+        "first_postfreeze_touch_available": "2026-10-14T08:36:00-04:00"
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+    "tf": 5,
+    "side": 1,
+    "freeze": "2026-10-14T08:35:00-04:00",
+    "decision": "2026-10-14T08:47:00-04:00",
+    "candidate_series_start": "2026-10-14T08:30:00-04:00",
+    "candidate_available": "2026-10-14T08:35:00-04:00",
+    "series_candles": 1,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 30613.5,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "first_opposite_open": {
+        "level": 30842.25,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "last_opposite_open": {
+        "level": 30842.25,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "next_completed_candle_open": {
+        "level": 30613.75,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 30611.0,
+        "upper": 30851.75,
+        "first_touch_available": "2026-10-14T08:40:00-04:00",
+        "first_strict_opposite_close_available": "2026-10-14T08:40:00-04:00",
+        "first_later_overlap_available": "2026-10-14T08:45:00-04:00",
+        "first_postfreeze_touch_available": "2026-10-14T08:40:00-04:00"
+      },
+      "last_body": {
+        "lower": 30613.5,
+        "upper": 30842.25,
+        "first_touch_available": "2026-10-14T08:40:00-04:00",
+        "first_strict_opposite_close_available": "2026-10-14T08:40:00-04:00",
+        "first_later_overlap_available": "2026-10-14T08:45:00-04:00",
+        "first_postfreeze_touch_available": "2026-10-14T08:40:00-04:00"
+      },
+      "series_full": {
+        "lower": 30611.0,
+        "upper": 30851.75,
+        "first_touch_available": "2026-10-14T08:40:00-04:00",
+        "first_strict_opposite_close_available": "2026-10-14T08:40:00-04:00",
+        "first_later_overlap_available": "2026-10-14T08:45:00-04:00",
+        "first_postfreeze_touch_available": "2026-10-14T08:40:00-04:00"
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+    "tf": 1,
+    "side": 1,
+    "freeze": "2026-07-31T10:06:00-04:00",
+    "decision": "2026-07-31T10:30:00-04:00",
+    "candidate_series_start": "2026-07-31T10:00:00-04:00",
+    "candidate_available": "2026-07-31T10:05:00-04:00",
+    "series_candles": 5,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 28242.5,
+        "first_close_beyond_available": "2026-07-31T10:06:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-07-31T10:29:00-04:00"
+      },
+      "first_opposite_open": {
+        "level": 28359.75,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "last_opposite_open": {
+        "level": 28282.5,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "next_completed_candle_open": {
+        "level": 28243.0,
+        "first_close_beyond_available": "2026-07-31T10:06:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-07-31T10:29:00-04:00"
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 28240.5,
+        "upper": 28288.25,
+        "first_touch_available": "2026-07-31T10:06:00-04:00",
+        "first_strict_opposite_close_available": "2026-07-31T10:07:00-04:00",
+        "first_later_overlap_available": "2026-07-31T10:23:00-04:00",
+        "first_postfreeze_touch_available": "2026-07-31T10:07:00-04:00"
+      },
+      "last_body": {
+        "lower": 28242.5,
+        "upper": 28282.5,
+        "first_touch_available": "2026-07-31T10:06:00-04:00",
+        "first_strict_opposite_close_available": "2026-07-31T10:07:00-04:00",
+        "first_later_overlap_available": "2026-07-31T10:23:00-04:00",
+        "first_postfreeze_touch_available": "2026-07-31T10:07:00-04:00"
+      },
+      "series_full": {
+        "lower": 28240.5,
+        "upper": 28392.0,
+        "first_touch_available": "2026-07-31T10:06:00-04:00",
+        "first_strict_opposite_close_available": "2026-07-31T10:07:00-04:00",
+        "first_later_overlap_available": "2026-07-31T10:23:00-04:00",
+        "first_postfreeze_touch_available": "2026-07-31T10:07:00-04:00"
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+    "tf": 5,
+    "side": 1,
+    "freeze": "2026-07-31T10:06:00-04:00",
+    "decision": "2026-07-31T10:30:00-04:00",
+    "candidate_series_start": "2026-07-31T10:00:00-04:00",
+    "candidate_available": "2026-07-31T10:05:00-04:00",
+    "series_candles": 1,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 28242.5,
+        "first_close_beyond_available": "2026-07-31T10:30:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-07-31T10:30:00-04:00"
+      },
+      "first_opposite_open": {
+        "level": 28359.75,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "last_opposite_open": {
+        "level": 28359.75,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "next_completed_candle_open": {
+        "level": 28243.0,
+        "first_close_beyond_available": "2026-07-31T10:30:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-07-31T10:30:00-04:00"
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 28240.5,
+        "upper": 28392.0,
+        "first_touch_available": "2026-07-31T10:10:00-04:00",
+        "first_strict_opposite_close_available": "2026-07-31T10:10:00-04:00",
+        "first_later_overlap_available": "2026-07-31T10:25:00-04:00",
+        "first_postfreeze_touch_available": "2026-07-31T10:25:00-04:00"
+      },
+      "last_body": {
+        "lower": 28242.5,
+        "upper": 28359.75,
+        "first_touch_available": "2026-07-31T10:10:00-04:00",
+        "first_strict_opposite_close_available": "2026-07-31T10:10:00-04:00",
+        "first_later_overlap_available": "2026-07-31T10:25:00-04:00",
+        "first_postfreeze_touch_available": "2026-07-31T10:25:00-04:00"
+      },
+      "series_full": {
+        "lower": 28240.5,
+        "upper": 28392.0,
+        "first_touch_available": "2026-07-31T10:10:00-04:00",
+        "first_strict_opposite_close_available": "2026-07-31T10:10:00-04:00",
+        "first_later_overlap_available": "2026-07-31T10:25:00-04:00",
+        "first_postfreeze_touch_available": "2026-07-31T10:25:00-04:00"
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+    "tf": 1,
+    "side": -1,
+    "freeze": "2026-08-07T08:30:00-04:00",
+    "decision": "2026-08-07T10:00:00-04:00",
+    "candidate_series_start": "2026-08-07T08:24:00-04:00",
+    "candidate_available": "2026-08-07T08:29:00-04:00",
+    "series_candles": 5,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 29677.0,
+        "first_close_beyond_available": "2026-08-07T08:30:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-08-07T09:58:00-04:00"
+      },
+      "first_opposite_open": {
+        "level": 29643.75,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "last_opposite_open": {
+        "level": 29662.0,
+        "first_close_beyond_available": "2026-08-07T09:59:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-08-07T09:59:00-04:00"
+      },
+      "next_completed_candle_open": {
+        "level": 29675.75,
+        "first_close_beyond_available": "2026-08-07T08:30:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-08-07T09:58:00-04:00"
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 29657.75,
+        "upper": 29678.0,
+        "first_touch_available": "2026-08-07T08:30:00-04:00",
+        "first_strict_opposite_close_available": "2026-08-07T08:31:00-04:00",
+        "first_later_overlap_available": "2026-08-07T09:58:00-04:00",
+        "first_postfreeze_touch_available": "2026-08-07T08:31:00-04:00"
+      },
+      "last_body": {
+        "lower": 29662.0,
+        "upper": 29677.0,
+        "first_touch_available": "2026-08-07T08:30:00-04:00",
+        "first_strict_opposite_close_available": "2026-08-07T08:31:00-04:00",
+        "first_later_overlap_available": "2026-08-07T09:58:00-04:00",
+        "first_postfreeze_touch_available": "2026-08-07T08:31:00-04:00"
+      },
+      "series_full": {
+        "lower": 29643.25,
+        "upper": 29678.0,
+        "first_touch_available": "2026-08-07T08:30:00-04:00",
+        "first_strict_opposite_close_available": "2026-08-07T08:31:00-04:00",
+        "first_later_overlap_available": "2026-08-07T09:58:00-04:00",
+        "first_postfreeze_touch_available": "2026-08-07T08:31:00-04:00"
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+    "tf": 5,
+    "side": -1,
+    "freeze": "2026-08-07T08:30:00-04:00",
+    "decision": "2026-08-07T10:00:00-04:00",
+    "candidate_series_start": "2026-08-07T08:25:00-04:00",
+    "candidate_available": "2026-08-07T08:30:00-04:00",
+    "series_candles": 1,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 29674.5,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "first_opposite_open": {
+        "level": 29655.5,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "last_opposite_open": {
+        "level": 29655.5,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "next_completed_candle_open": {
+        "level": 29667.25,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 29596.0,
+        "upper": 29685.5,
+        "first_touch_available": "2026-08-07T08:35:00-04:00",
+        "first_strict_opposite_close_available": "2026-08-07T08:35:00-04:00",
+        "first_later_overlap_available": "2026-08-07T09:35:00-04:00",
+        "first_postfreeze_touch_available": "2026-08-07T08:35:00-04:00"
+      },
+      "last_body": {
+        "lower": 29655.5,
+        "upper": 29674.5,
+        "first_touch_available": "2026-08-07T08:35:00-04:00",
+        "first_strict_opposite_close_available": "2026-08-07T08:35:00-04:00",
+        "first_later_overlap_available": "2026-08-07T10:00:00-04:00",
+        "first_postfreeze_touch_available": "2026-08-07T08:35:00-04:00"
+      },
+      "series_full": {
+        "lower": 29596.0,
+        "upper": 29685.5,
+        "first_touch_available": "2026-08-07T08:35:00-04:00",
+        "first_strict_opposite_close_available": "2026-08-07T08:35:00-04:00",
+        "first_later_overlap_available": "2026-08-07T09:35:00-04:00",
+        "first_postfreeze_touch_available": "2026-08-07T08:35:00-04:00"
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+    "tf": 1,
+    "side": -1,
+    "freeze": "2026-09-25T01:31:00-04:00",
+    "decision": "2026-09-25T10:05:00-04:00",
+    "candidate_series_start": "2026-09-25T01:30:00-04:00",
+    "candidate_available": "2026-09-25T01:31:00-04:00",
+    "series_candles": 1,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 30820.75,
+        "first_close_beyond_available": "2026-09-25T09:30:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T09:30:00-04:00"
+      },
+      "first_opposite_open": {
+        "level": 30805.0,
+        "first_close_beyond_available": "2026-09-25T09:31:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T09:31:00-04:00"
+      },
+      "last_opposite_open": {
+        "level": 30805.0,
+        "first_close_beyond_available": "2026-09-25T09:31:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T09:31:00-04:00"
+      },
+      "next_completed_candle_open": {
+        "level": 30821.25,
+        "first_close_beyond_available": "2026-09-25T09:30:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T09:30:00-04:00"
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 30801.75,
+        "upper": 30821.25,
+        "first_touch_available": "2026-09-25T01:32:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:32:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:29:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T01:32:00-04:00"
+      },
+      "last_body": {
+        "lower": 30805.0,
+        "upper": 30820.75,
+        "first_touch_available": "2026-09-25T01:32:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:32:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:30:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T01:32:00-04:00"
+      },
+      "series_full": {
+        "lower": 30801.75,
+        "upper": 30821.25,
+        "first_touch_available": "2026-09-25T01:32:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:32:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:29:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T01:32:00-04:00"
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+    "tf": 5,
+    "side": -1,
+    "freeze": "2026-09-25T01:31:00-04:00",
+    "decision": "2026-09-25T10:05:00-04:00",
+    "candidate_series_start": "2026-09-25T01:25:00-04:00",
+    "candidate_available": "2026-09-25T01:30:00-04:00",
+    "series_candles": 1,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 30805.5,
+        "first_close_beyond_available": "2026-09-25T10:05:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T10:05:00-04:00"
+      },
+      "first_opposite_open": {
+        "level": 30790.0,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "last_opposite_open": {
+        "level": 30790.0,
+        "first_close_beyond_available": null,
+        "first_postfreeze_close_beyond_available": null
+      },
+      "next_completed_candle_open": {
+        "level": 30805.0,
+        "first_close_beyond_available": "2026-09-25T10:05:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T10:05:00-04:00"
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 30789.0,
+        "upper": 30809.25,
+        "first_touch_available": "2026-09-25T01:35:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:35:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:35:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T09:35:00-04:00"
+      },
+      "last_body": {
+        "lower": 30790.0,
+        "upper": 30805.5,
+        "first_touch_available": "2026-09-25T01:35:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:35:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:35:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T09:35:00-04:00"
+      },
+      "series_full": {
+        "lower": 30789.0,
+        "upper": 30809.25,
+        "first_touch_available": "2026-09-25T01:35:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:35:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:35:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T09:35:00-04:00"
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+    "tf": 1,
+    "side": -1,
+    "freeze": "2026-09-25T01:31:00-04:00",
+    "decision": "2026-09-25T10:15:00-04:00",
+    "candidate_series_start": "2026-09-25T01:30:00-04:00",
+    "candidate_available": "2026-09-25T01:31:00-04:00",
+    "series_candles": 1,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 30820.75,
+        "first_close_beyond_available": "2026-09-25T09:30:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T09:30:00-04:00"
+      },
+      "first_opposite_open": {
+        "level": 30805.0,
+        "first_close_beyond_available": "2026-09-25T09:31:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T09:31:00-04:00"
+      },
+      "last_opposite_open": {
+        "level": 30805.0,
+        "first_close_beyond_available": "2026-09-25T09:31:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T09:31:00-04:00"
+      },
+      "next_completed_candle_open": {
+        "level": 30821.25,
+        "first_close_beyond_available": "2026-09-25T09:30:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T09:30:00-04:00"
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 30801.75,
+        "upper": 30821.25,
+        "first_touch_available": "2026-09-25T01:32:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:32:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:29:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T01:32:00-04:00"
+      },
+      "last_body": {
+        "lower": 30805.0,
+        "upper": 30820.75,
+        "first_touch_available": "2026-09-25T01:32:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:32:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:30:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T01:32:00-04:00"
+      },
+      "series_full": {
+        "lower": 30801.75,
+        "upper": 30821.25,
+        "first_touch_available": "2026-09-25T01:32:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:32:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:29:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T01:32:00-04:00"
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  },
+  {
+    "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+    "tf": 5,
+    "side": -1,
+    "freeze": "2026-09-25T01:31:00-04:00",
+    "decision": "2026-09-25T10:15:00-04:00",
+    "candidate_series_start": "2026-09-25T01:25:00-04:00",
+    "candidate_available": "2026-09-25T01:30:00-04:00",
+    "series_candles": 1,
+    "anchor_checks": {
+      "last_opposite_close": {
+        "level": 30805.5,
+        "first_close_beyond_available": "2026-09-25T10:05:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T10:05:00-04:00"
+      },
+      "first_opposite_open": {
+        "level": 30790.0,
+        "first_close_beyond_available": "2026-09-25T10:15:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T10:15:00-04:00"
+      },
+      "last_opposite_open": {
+        "level": 30790.0,
+        "first_close_beyond_available": "2026-09-25T10:15:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T10:15:00-04:00"
+      },
+      "next_completed_candle_open": {
+        "level": 30805.0,
+        "first_close_beyond_available": "2026-09-25T10:05:00-04:00",
+        "first_postfreeze_close_beyond_available": "2026-09-25T10:05:00-04:00"
+      }
+    },
+    "zones": {
+      "last_full": {
+        "lower": 30789.0,
+        "upper": 30809.25,
+        "first_touch_available": "2026-09-25T01:35:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:35:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:35:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T09:35:00-04:00"
+      },
+      "last_body": {
+        "lower": 30790.0,
+        "upper": 30805.5,
+        "first_touch_available": "2026-09-25T01:35:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:35:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:35:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T09:35:00-04:00"
+      },
+      "series_full": {
+        "lower": 30789.0,
+        "upper": 30809.25,
+        "first_touch_available": "2026-09-25T01:35:00-04:00",
+        "first_strict_opposite_close_available": "2026-09-25T01:35:00-04:00",
+        "first_later_overlap_available": "2026-09-25T09:35:00-04:00",
+        "first_postfreeze_touch_available": "2026-09-25T09:35:00-04:00"
+      }
+    },
+    "manual_ob": null,
+    "manual_breaker": null,
+    "manual_cisd": null,
+    "eligible_for_trade_signal": false
+  }
+]

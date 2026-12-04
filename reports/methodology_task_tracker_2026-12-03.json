@@ -94,9 +94,15 @@
       "matrix_ids": [
         "F05"
       ],
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "in_progress",
+      "evidence": [
+        "METHODOLOGY_PARALLEL_ZONES_AND_LARGE_EXECUTIONS_2026-12-03.md",
+        "fede_zone_anchor_review.py",
+        "reports/fede_zone_anchor_review_2026-12-03.json"
+      ],
+      "blockers": [
+        "Explicit geometric candidates only; original anchor and zone selection not adjudicated"
+      ]
     },
     {
       "id": "F05",
@@ -106,9 +112,15 @@
       "matrix_ids": [
         "F05"
       ],
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "in_progress",
+      "evidence": [
+        "METHODOLOGY_PARALLEL_ZONES_AND_LARGE_EXECUTIONS_2026-12-03.md",
+        "fede_zone_anchor_review.py",
+        "reports/fede_zone_anchor_review_2026-12-03.json"
+      ],
+      "blockers": [
+        "Explicit geometric candidates only; original anchor and zone selection not adjudicated"
+      ]
     },
     {
       "id": "F06",
@@ -130,9 +142,15 @@
       "matrix_ids": [
         "F07"
       ],
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "in_progress",
+      "evidence": [
+        "METHODOLOGY_PARALLEL_ZONES_AND_LARGE_EXECUTIONS_2026-12-03.md",
+        "fede_zone_anchor_review.py",
+        "reports/fede_zone_anchor_review_2026-12-03.json"
+      ],
+      "blockers": [
+        "Explicit geometric candidates only; original anchor and zone selection not adjudicated"
+      ]
     },
     {
       "id": "F08",
@@ -287,12 +305,16 @@
       "matrix_ids": [
         "A11"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "evidence": [
-        "METHODOLOGY_F01_A01_PREVIEW_AND_VENDOR_EVIDENCE_2026-12-03.md"
+        "METHODOLOGY_F01_A01_PREVIEW_AND_VENDOR_EVIDENCE_2026-12-03.md",
+        "METHODOLOGY_PARALLEL_ZONES_AND_LARGE_EXECUTIONS_2026-12-03.md",
+        "fabio_large_execution_review.py",
+        "reports/fabio_large_execution_review_2026-12-03.json"
       ],
       "blockers": [
-        "Vendor documentation located; source dependency only, task remains pending in original order"
+        "Vendor documentation located; source dependency only, task remains pending in original order",
+        "Raw print threshold only; platform grouping and original validation pending"
       ]
     },
     {
