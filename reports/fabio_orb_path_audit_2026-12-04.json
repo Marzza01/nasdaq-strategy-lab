@@ -171,7 +171,23 @@
           "post_acceptance_boundary_return_observed": false
         }
       },
+      "model_1_bullish_location_observations": {
+        "reload_region": {
+          "lower_val": 27457.0,
+          "upper_poc": 27540.0,
+          "bounds_inclusive_for_observation": true,
+          "source_interpretation": "Bullish example describes a reload area between value-area low and POC.",
+          "exact_entry_tolerance_source_defined": false
+        },
+        "first_post_breakout_tick_in_region": null,
+        "first_post_breakout_completed_1m_close_below_val": null,
+        "profile_fraction_used": 0.68,
+        "profile_fraction_source_confirmed": false,
+        "short_side_symmetry_source_defined": false,
+        "trade_signal": false
+      },
       "model_separation": {
+        "model_1_bullish_location": "The source describes a bullish reload area between VAL and POC and an example VAL invalidation. The interval and completed 1m close below VAL are reported as location observations/proxies only; no exact entry tolerance or source candle duration is inferred.",
         "model_1_profile_reload": "Exact POC/VAL/VAH crossings are location observations; no near-tolerance band or entry rule is inferred.",
         "model_2_breakout_retest": "First print beyond the opening-range edge, first completed one-minute close outside the range, immediate boundary return, and post-close boundary return are reported as distinct events and separately from profile crossings. The one-minute close is an engineering acceptance proxy, not a source-confirmed candle duration or Fabio rule; no retest-qualification rule is inferred.",
         "orderflow": "Completed one-minute tape-bar delta and price response are raw descriptors only; no proprietary absorption or acceptance label."
@@ -358,7 +374,23 @@
           "post_acceptance_boundary_return_observed": false
         }
       },
+      "model_1_bullish_location_observations": {
+        "reload_region": {
+          "lower_val": 27481.25,
+          "upper_poc": 27540.0,
+          "bounds_inclusive_for_observation": true,
+          "source_interpretation": "Bullish example describes a reload area between value-area low and POC.",
+          "exact_entry_tolerance_source_defined": false
+        },
+        "first_post_breakout_tick_in_region": null,
+        "first_post_breakout_completed_1m_close_below_val": null,
+        "profile_fraction_used": 0.68,
+        "profile_fraction_source_confirmed": false,
+        "short_side_symmetry_source_defined": false,
+        "trade_signal": false
+      },
       "model_separation": {
+        "model_1_bullish_location": "The source describes a bullish reload area between VAL and POC and an example VAL invalidation. The interval and completed 1m close below VAL are reported as location observations/proxies only; no exact entry tolerance or source candle duration is inferred.",
         "model_1_profile_reload": "Exact POC/VAL/VAH crossings are location observations; no near-tolerance band or entry rule is inferred.",
         "model_2_breakout_retest": "First print beyond the opening-range edge, first completed one-minute close outside the range, immediate boundary return, and post-close boundary return are reported as distinct events and separately from profile crossings. The one-minute close is an engineering acceptance proxy, not a source-confirmed candle duration or Fabio rule; no retest-qualification rule is inferred.",
         "orderflow": "Completed one-minute tape-bar delta and price response are raw descriptors only; no proprietary absorption or acceptance label."
@@ -605,7 +637,23 @@
           "post_acceptance_boundary_return_observed": false
         }
       },
+      "model_1_bullish_location_observations": {
+        "reload_region": {
+          "lower_val": 27602.25,
+          "upper_poc": 27761.5,
+          "bounds_inclusive_for_observation": true,
+          "source_interpretation": "Bullish example describes a reload area between value-area low and POC.",
+          "exact_entry_tolerance_source_defined": false
+        },
+        "first_post_breakout_tick_in_region": null,
+        "first_post_breakout_completed_1m_close_below_val": null,
+        "profile_fraction_used": 0.68,
+        "profile_fraction_source_confirmed": false,
+        "short_side_symmetry_source_defined": false,
+        "trade_signal": false
+      },
       "model_separation": {
+        "model_1_bullish_location": "The source describes a bullish reload area between VAL and POC and an example VAL invalidation. The interval and completed 1m close below VAL are reported as location observations/proxies only; no exact entry tolerance or source candle duration is inferred.",
         "model_1_profile_reload": "Exact POC/VAL/VAH crossings are location observations; no near-tolerance band or entry rule is inferred.",
         "model_2_breakout_retest": "First print beyond the opening-range edge, first completed one-minute close outside the range, immediate boundary return, and post-close boundary return are reported as distinct events and separately from profile crossings. The one-minute close is an engineering acceptance proxy, not a source-confirmed candle duration or Fabio rule; no retest-qualification rule is inferred.",
         "orderflow": "Completed one-minute tape-bar delta and price response are raw descriptors only; no proprietary absorption or acceptance label."

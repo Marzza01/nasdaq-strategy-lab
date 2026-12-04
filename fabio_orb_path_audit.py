@@ -68,6 +68,39 @@ def _first_completed_minute_acceptance(bars, boundary, direction):
     }
 
 
+def _first_tick_in_band(frame, lower, upper, after_timestamp, bars, level_name):
+    selected = frame.loc[
+        (frame.ts > after_timestamp)
+        & (frame.price >= lower)
+        & (frame.price <= upper)
+    ]
+    if selected.empty:
+        return None
+    return _event(selected.iloc[0], level_name, None, bars)
+
+
+def _first_completed_minute_close_below_level(bars, level, after_timestamp):
+    """Report a completed 1m close below a reference; never label it as a source stop."""
+    available = bars.index + pd.Timedelta(minutes=1)
+    after = pd.Timestamp(after_timestamp).tz_convert(NY)
+    mask = (available > after) & (bars.close < level)
+    selected = bars.loc[mask]
+    if selected.empty:
+        return None
+    minute_start = pd.Timestamp(selected.index[0]).tz_convert(NY)
+    row = selected.iloc[0]
+    return {
+        "minute_start_et": minute_start.isoformat(),
+        "bar_available_et": (minute_start + pd.Timedelta(minutes=1)).isoformat(),
+        "open": float(row.open), "high": float(row.high),
+        "low": float(row.low), "close": float(row.close),
+        "volume": int(row.volume), "delta": int(row.delta),
+        "reference_val": float(level),
+        "is_source_confirmed_candle_duration": False,
+        "is_source_rule_or_trade_signal": False,
+    }
+
+
 def audit_opening_path(raw: pd.DataFrame, session_date: str, minutes: int, as_of: str) -> dict:
     """Measure distinct ORB/profile retest locations without creating a setup.
 
@@ -92,6 +125,24 @@ def audit_opening_path(raw: pd.DataFrame, session_date: str, minutes: int, as_of
     session["ts_et"] = session.ts.dt.tz_convert(NY)
     post = session.loc[session.ts_et >= end].copy()
     post = post.sort_values("ts", kind="stable").reset_index(drop=True)
+
+    val, poc = float(opening["val"]), float(opening["poc"])
+    if val > poc:
+        raise ValueError("opening profile geometry requires VAL <= POC")
+    model_1_bullish_location = {
+        "reload_region": {
+            "lower_val": val, "upper_poc": poc,
+            "bounds_inclusive_for_observation": True,
+            "source_interpretation": "Bullish example describes a reload area between value-area low and POC.",
+            "exact_entry_tolerance_source_defined": False,
+        },
+        "first_post_breakout_tick_in_region": None,
+        "first_post_breakout_completed_1m_close_below_val": None,
+        "profile_fraction_used": 0.68,
+        "profile_fraction_source_confirmed": False,
+        "short_side_symmetry_source_defined": False,
+        "trade_signal": False,
+    }
 
     directional = {}
     if not post.empty:
@@ -125,6 +176,14 @@ def audit_opening_path(raw: pd.DataFrame, session_date: str, minutes: int, as_of
                 continue
             breakout = breakout_rows.iloc[0]
             after = post.loc[post.ts > breakout.ts]
+            if direction == "bullish":
+                model_1_bullish_location["first_post_breakout_tick_in_region"] = _first_tick_in_band(
+                    after, val, poc, breakout.ts, bars,
+                    "model_1_bullish_val_to_poc_reload_region",
+                )
+                model_1_bullish_location["first_post_breakout_completed_1m_close_below_val"] = (
+                    _first_completed_minute_close_below_level(bars, val, breakout.ts)
+                )
             boundary = _first_event(
                 after, retest_mask.loc[after.index], bars, "opening_range_edge",
                 high if direction == "bullish" else low,
@@ -216,7 +275,13 @@ def audit_opening_path(raw: pd.DataFrame, session_date: str, minutes: int, as_of
             "profile_fraction": 0.68,
         },
         "directional_path_observations": directional,
+        "model_1_bullish_location_observations": model_1_bullish_location,
         "model_separation": {
+            "model_1_bullish_location": (
+                "The source describes a bullish reload area between VAL and POC and an example VAL invalidation. "
+                "The interval and completed 1m close below VAL are reported as location observations/proxies only; "
+                "no exact entry tolerance or source candle duration is inferred."
+            ),
             "model_1_profile_reload": (
                 "Exact POC/VAL/VAH crossings are location observations; "
                 "no near-tolerance band or entry rule is inferred."
