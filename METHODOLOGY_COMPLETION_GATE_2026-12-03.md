@@ -2,6 +2,16 @@
 
 Date: 2026-12-04
 
+## Canonical project-level model architecture
+
+The project has exactly three top-level strategy models:
+
+1. **Fede-inspired** (legacy research label B): independently derived from Fede's source methodology.
+2. **Fabio-inspired** (legacy research label A): independently derived from Fabio's source methodology.
+3. **Hybrid Fede + Fabio** (legacy research label C): combines selected elements only after the two standalone models have passed their evidence and validation gates.
+
+Fede's definitive-2026 M1 opening manipulation, M2 expansion/continuation and M3 retracement fallback are setup scenarios within the Fede-inspired model, not three additional project-level models. Fabio's tools and method families are components of the Fabio-inspired model, not separate top-level models.
+
 **Status: research in progress. Integration gate has not passed.**
 
 This register consolidates source evidence and remaining dependencies. It is not a claim that every methodology is complete. The goal is to close every gap that primary evidence can resolve and isolate only genuine source/data dependencies.
@@ -68,7 +78,7 @@ This register consolidates source evidence and remaining dependencies. It is not
 
 ## Integration rule
 
-No Fede/Fabio combined model, unrelated strategy expansion, automated signals or live orders until both standalone manuals pass their source-evidence gates.
+Maintain exactly three project-level models: Fede-inspired (legacy B), Fabio-inspired (legacy A), and Hybrid Fede + Fabio (legacy C). Validate the two standalone models independently before selecting any components for the hybrid. Fede M1/M2/M3 remain internal setup scenarios, not extra project models. No hybrid promotion, automated signals or live orders until both standalone manuals pass their source-evidence gates.
 
 
 ## Fabio source-recovery update — 2026-12-04

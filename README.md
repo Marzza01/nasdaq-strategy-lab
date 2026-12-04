@@ -1,6 +1,12 @@
 # Nasdaq Strategy Lab
 
+## Canonical project architecture — exactly three top-level models
 
+1. **Fede-inspired** — the project-level model based on Fede's methodology (legacy research label: **B**).
+2. **Fabio-inspired** — the project-level model based on Fabio's methodology (legacy research label: **A**).
+3. **Hybrid (Fede + Fabio)** — the third project-level model, combining only independently validated elements from the first two (legacy research label: **C**).
+
+**Important distinction:** Fede's definitive-2026 M1 (opening manipulation), M2 (expansion/continuation) and M3 (retracement fallback) are setup scenarios inside the Fede methodology. They are not three additional project-level models. Fabio's individual tools and method families are likewise components of the Fabio-inspired model, not separate project-level models.
 
 ## Current verified status - 2026-12-04
 
