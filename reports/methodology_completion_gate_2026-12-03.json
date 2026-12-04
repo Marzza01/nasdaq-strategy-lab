@@ -604,6 +604,18 @@
         "status": "primary_transcript_contextual",
         "confirmed": "Different frameworks for hedge fund, prop, competition and personal accounts; cost/slippage, capacity, daily/weekly caps and tail risk matter.",
         "open": "Do not collapse into universal risk settings; actual project limits need separate authorization."
+      },
+      {
+        "topic": "Auction Market Theory / value acceptance",
+        "status": "primary_guide_qualitative_single_session_nq_es_observation",
+        "confirmed": "Fabio's Orderflow Guide describes balance as acceptance inside value and out-of-balance conditions when both price and volume are accepted outside VAH/VAL; a failed break returning inside value is a hook/fakeout with order-flow confirmation. The 2026-11-09 NQ and ES observations each contain 77 completed five-minute intervals against a strictly prior developing value area, with volume and delta partitions reconciled.",
+        "open": "NQ has 29 outside closes and ES 38 in this single session each; one outside-close interval per instrument has a majority of volume inside value. These are descriptive only, not acceptance labels. No numeric duration/volume threshold is source-specified; multi-session validation and manual event adjudication remain open. Do not transfer Fabio's Nasdaq-only drift model to ES."
+      },
+      {
+        "topic": "Profile framing / developing cash profile",
+        "status": "one_session_nq_es_descriptors_multiday_merge_open",
+        "confirmed": "The causal developing-profile calculation now supports separate single-contract NQ and ES cash-session observations. ESZ6 2026-11-09 contains 78 five-minute rows, 1,444,967 RTH contracts and -15,579 delta; 71 POC/VAL/VAH migration descriptors are mixed/flat and 6 are upward. Bias and regime remain manual.",
+        "open": "One ES date does not validate the approximately two-month profile narrative, multi-day overlap/merge, LVN rebalancing, P-shape interpretation or directional continuation. The exact value-area expansion/tie-break and numeric profile merge threshold remain engineering/manual, not source-confirmed."
       }
     ],
     "gate_requirements": [

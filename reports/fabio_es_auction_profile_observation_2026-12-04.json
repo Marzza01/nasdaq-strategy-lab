@@ -1,0 +1,62 @@
+{
+  "status": "es_profile_observation_only_not_strategy_validation",
+  "instrument": "ESZ6",
+  "session_date": "2026-11-09",
+  "cutoff_et": "2026-11-09T16:00:00-05:00",
+  "timeframe_minutes": 5,
+  "developing_profile": {
+    "rows": 78,
+    "session_volume": 1444967,
+    "session_delta": -15579,
+    "value_migration_counts": {
+      "initial": 1,
+      "mixed_or_flat": 71,
+      "up": 6
+    },
+    "close_location_counts": {
+      "above": 26,
+      "inside_or_at": 52
+    },
+    "manual_bias_blank": true,
+    "manual_regime_blank": true
+  },
+  "auction_vs_prior_developing_value": {
+    "rows": 77,
+    "interval_volume": 1397035,
+    "close_location_counts": {
+      "above": 38,
+      "inside_or_at": 39
+    },
+    "outside_value_closes": 38,
+    "outside_closes_with_majority_volume_inside": 1,
+    "volume_partition_reconciles": true,
+    "delta_partition_reconciles": true,
+    "reference_is_strictly_prior": true,
+    "manual_acceptance_blank": true,
+    "manual_regime_blank": true
+  },
+  "scope_controls": {
+    "general_profile_measurement_for_es": true,
+    "fabio_nasdaq_drift_model_applied_to_es": false,
+    "es_results_validate_nq_strategy": false,
+    "smt_or_intermarket_signal_inferred": false,
+    "acceptance_threshold_inferred": false,
+    "trade_signals": 0,
+    "backtest_trades": 0,
+    "live_orders": 0
+  },
+  "limitations": [
+    "One ES session only; no multi-session auction acceptance validation.",
+    "Fabio's Nasdaq drift model is not assumed to transfer to ES.",
+    "The source defines acceptance qualitatively as price and volume outside value but gives no numeric duration/volume threshold.",
+    "Outside closes and volume partitions are descriptive observations, not acceptance labels.",
+    "The 68% value-area target is source-described; exact expansion/tie-break algorithm remains an engineering convention.",
+    "No NQ/ES SMT, directional confirmation or trade signal is inferred."
+  ],
+  "source": {
+    "file": "data\\sample\\es-nq-tick-sample-2026-11-09\\ESZ6_2026-11-09_ticks.parquet",
+    "sha256": "3621f1d2adea0ac866674b21769387ac7dbc00c7619dbfe7700a1bda0ffeeba9",
+    "tick_rows": 1481669,
+    "tick_volume": 1861062
+  }
+}

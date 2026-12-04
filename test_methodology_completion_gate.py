@@ -187,6 +187,12 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         ivb=topics["IVB Model 1 and 2"]
         self.assertIn("all first boundary returns are in the breakout minute",ivb["confirmed"])
         self.assertIn("No source-qualified retest/acceptance rule",ivb["open"])
+        auction=topics["Auction Market Theory / value acceptance"]
+        self.assertIn("both price and volume",auction["confirmed"])
+        self.assertIn("not acceptance labels",auction["open"])
+        es_profile=topics["Profile framing / developing cash profile"]
+        self.assertIn("78 five-minute rows",es_profile["confirmed"])
+        self.assertIn("multi-day overlap/merge",es_profile["open"])
 
     def test_completion_document_states_exact_gate(self):
         self.assertIn("Integration gate has not passed",self.doc)
@@ -221,6 +227,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md",self.doc)
         self.assertIn("Fede Protected High/Low and SMT lifecycle separation - 2026-12-04",self.doc)
         self.assertIn("former SMT level becomes liquidity",self.doc)
+        self.assertIn("Fabio ES cash-session profile extension - 2026-12-04",self.doc)
+        self.assertIn("FABIO_ES_AUCTION_PROFILE_OBSERVATION_2026-12-04.md",self.doc)
         self.assertIn("manual adjudications remain zero",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
