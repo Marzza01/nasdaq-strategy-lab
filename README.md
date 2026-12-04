@@ -8,8 +8,10 @@ This section supersedes older dated status summaries; historical diagnostics bel
 are retained as history.
 
 - Repository: branch `master`; no Git remote is configured. Latest local commit
-  before the current research updates: `43a3f3e`. Preserve the working tree; do not
-  restore an older bundle over these changes.
+  contains the Fede/Fabio primary-source review; use `git log -1` for its exact hash.
+  Preserve the current commit; do not restore an older bundle over it.
+- Verified local Git bundle: `../nasdaq_strategy_lab_latest.bundle` (complete history;
+  local-only, not a remote backup).
 - Full suite: `.\.venv\Scripts\python.exe -m unittest discover -q` — 943 tests,
   OK, 127.449 seconds, exit code 0. Use the project virtual environment; the global
   Python 3.14 installation lacks pandas, pyarrow and tzdata.
