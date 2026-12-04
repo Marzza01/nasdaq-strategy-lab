@@ -72,3 +72,10 @@ The sources do not establish:
 Implement only the source-supported concept as a candidate confluence: compare correlated instruments' corresponding swing/liquidity levels and preserve the one-sweeps / other-does-not condition. Do not require both instruments to sweep. Keep swing matching, timeframe synchronization, tolerance and early-exit thresholds manual/unresolved until primary 2026 confirmation.
 
 No trade signals, backtest trades or live orders were created.
+
+
+## Primary-source expiry condition - Day 26
+
+Day 26 (video l568b_-taTY) explicitly says SMT is not respected forever. At **00:17:15.470-00:18:04.110**, Fede says to keep the SMT relevant until the movement/objective being sought is reached; after that, the former SMT becomes liquidity that may be taken later. He also advises seeking SMT in favor of higher-timeframe direction and using lower timeframes for execution.
+
+This confirms the **SMT confluence's** historical expiry condition. It does not define expiry of a Protected High/Low swing, nor does it supply an objective-selection algorithm or quantitative SMT threshold. The objective for each of the six reviewed events remains a manual chart decision.

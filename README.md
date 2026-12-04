@@ -15,6 +15,7 @@
 - Fede 2025 Daily Bias: FEDE_2025_DAILY_BIAS_VERSIONED_CALCULATOR_2026-12-04.md implements the historical completed-Daily-close vs prior-day-high/low rule; it is explicitly excluded from the definitive 2026 model.
 - Fabio ORB/IVB: FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md separates range-edge returns from exact profile-level crossings on a causal 15/30/60m NQ sample; the observed same-minute returns are not qualified retests.
 - Fede structure: FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md inventories 151 wick-vs-close observations across six events without selecting causal swings, internal/external scope or BOS/CHoCH labels.
+- Fede Protected High/Low: FEDE_PROTECTED_SWING_SOURCE_PROTOCOL_2026-12-04.md separates the Day26 Protected High, 2025 Protected Low and objective-expiring SMT confluence; protected-swing lifecycle remains manual.
 ## Current verified status - 2026-12-04
 
 This section supersedes older dated status summaries; historical diagnostics below

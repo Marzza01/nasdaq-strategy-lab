@@ -129,3 +129,8 @@ The same NQZ6 2026-11-09 sample was replayed to a fixed 11:00 ET cutoff for 15m,
 ## Fede causal swing break audit - 2026-12-04
 
 A new six-event candidate audit evaluates the last two confirmed 15m/60m/240m swing candidates at pivot widths 1 and 2. It records strict wick excursions and candle closes beyond each supplied candidate at the pre-penetration freeze and IFVG decision cutoffs. The 151 decision-time candidate rows contain 58 same-bar wick+close outcomes, 17 wick-only outcomes, 18 wick-then-later-close outcomes and 58 with no strict wick breach. These are overlapping candidate sensitivities, not adjudicated swings. Zero manual causal-swing selections and zero BOS/CHoCH/MSS labels were generated. Definitive-2026 swing selection, internal/external scope and break qualification remain open. See FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md.
+
+
+## Fede Protected High/Low and SMT lifecycle separation - 2026-12-04
+
+Day 26 (00:17:15.470-00:18:04.110) explicitly defines the historical SMT-confluence expiry: retain SMT only until the intended movement/objective is reached; after that, the former SMT level becomes liquidity. This is not an expiry rule for the Protected High/Low swing itself. The Day26 Protected High example (SMT aligned with HTF trend + downside structure break + medium-timeframe FVG/POI reaction; stop above high) and the 2025 Protected Low example (low sweep + 5m FVG reaction + lower-timeframe IFVG) remain separate, versioned examples and are not assumed symmetric. A new protocol validates the six-event manual worksheet: six rows, eight decision fields and three reviewer-evidence fields per event, all blank/pending. Protected-swing automation remains disabled. See FEDE_PROTECTED_SWING_SOURCE_PROTOCOL_2026-12-04.md.
