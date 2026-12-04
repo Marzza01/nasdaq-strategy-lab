@@ -111,6 +111,12 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         breaker_area={x["topic"]:x for x in self.data["fede"]["areas"]}["Breaker Blocks"]
         self.assertIn("Day44",breaker_area["confirmed"])
         self.assertIn("retest depth",breaker_area["open"].lower())
+        topdown=sources["historical_2025_top_down_day47"]
+        self.assertEqual(topdown["video_id"],"IBQs-wdBQ6g")
+        liquidity={x["topic"]:x for x in self.data["fede"]["areas"]}["Daily external/internal liquidity"]
+        self.assertIn("internal low",liquidity["confirmed"])
+        structure={x["topic"]:x for x in self.data["fede"]["areas"]}["BOS / CHoCH / MSS"]
+        self.assertIn("causal swing",structure["confirmed"])
 
     def test_fabio_methods_are_separated_and_mbo_gap_is_explicit(self):
         topics={x["topic"]:x for x in self.data["fabio"]["areas"]}
@@ -133,6 +139,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("FEDE_CISD_PRIMARY_SOURCE_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Day18's historical OB criteria",self.doc)
+        self.assertIn("Confirm definitive 2026 external/internal swing selection",self.doc)
+        self.assertIn("FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
 

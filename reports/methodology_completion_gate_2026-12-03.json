@@ -245,14 +245,25 @@
         "caption_sha256": "e0cb7fa1ff428453c8e6fefb692298eb396155e477327153c60b8825bcbba209",
         "review": "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md",
         "scope": "Day44 Forex Breaker reaction example only; does not define formation or lifecycle"
+      },
+      "historical_2025_top_down_day47": {
+        "title": "Top-down an?lisis",
+        "video_id": "IBQs-wdBQ6g",
+        "duration_seconds": 1728.399,
+        "caption_track": "es",
+        "caption_type": "YouTube auto-caption",
+        "caption_cues": 1630,
+        "caption_sha256": "e829a4616883551353ffffda780f61f56008273b049f43e46c09bdef59a5f7a7",
+        "review": "FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md",
+        "scope": "Daily/4H/1H/15m structure hierarchy, causal swing, internal/external liquidity and POI reaction"
       }
     },
     "areas": [
       {
         "topic": "Daily external/internal liquidity",
         "status": "definition_confirmed_selection_open",
-        "confirmed": "Daily internal liquidity is a three-candle FVG; external liquidity is a relevant Daily swing high/low. Day 22 also gives a frame-scoped 4H example; preserve timeframe labels. The 2024 A+ video defines an external swing low/high relative to adjacent candles and describes price moving from external liquidity toward internal FVG liquidity or opposite-side external liquidity; treat this as the source's directional framework, not a guaranteed outcome.",
-        "open": "Which swing/FVG Fede selected on each chart/event; full history before 2026-05-26; exact range boundaries. Exact 2026 swing selection and whether the same adjacent-candle pivot definition applies remain unverified."
+        "confirmed": "Day47 explicitly distinguishes internal low from more relevant external-liquidity low; Daily swing lows are external objectives while smaller internal swings are less relevant near a major external pool. Fede says an internal liquidity sweep alone without POI reaction and trend alignment is insufficient. The 2024 A+ source describes external swing lows/highs relative to adjacent candles.",
+        "open": "Deterministic 2026 swing selector, pivot length, timeframe/dealing-range boundary, equal highs/lows and overlapping swings; whether 2024 adjacent-candle pivot rule remains current."
       },
       {
         "topic": "Daily Bias",
@@ -310,8 +321,8 @@
       {
         "topic": "BOS / CHoCH / MSS",
         "status": "historical_definition_confirmed_current_scope_open",
-        "confirmed": "Day 9: BOS is continuation; bullish HH or bearish LL continuation break; a full candle close beyond prior high/low is required, wick-only penetration is not BOS. CHoCH/MSS is described as change of character/market structure shift. The April 2024 A+ source explicitly uses 15m BOS/CHoCH with 1D/4H/1H context and says liquidity take and structure break can occur in either order; it also defines external swing examples relative to adjacent candles.",
-        "open": "Exact swing selection, timeframe hierarchy and whether the 2026 model uses the same swing/close definition need Day 32/47 chart adjudication. Whether BOS/CHoCH remains a separate required step in the definitive 2026 models and how exact chart swings are selected remains open."
+        "confirmed": "Day 9: BOS is continuation; bullish HH or bearish LL continuation break; a full candle close beyond prior high/low is required, wick-only penetration is not BOS. CHoCH/MSS is described as change of character/market structure shift. The April 2024 A+ source explicitly uses 15m BOS/CHoCH with 1D/4H/1H context and says liquidity take and structure break can occur in either order; it also defines external swing examples relative to adjacent candles. Day47 distinguishes lower-timeframe/internal breaks from Daily/4H external trend; Fede watches the swing high that caused the relevant lower low, and a break of that causal swing changes the structure interpretation. Day47 uses Daily->4H->1H/15m top-down context.",
+        "open": "Exact swing selection, timeframe hierarchy and whether the 2026 model uses the same swing/close definition need Day 32/47 chart adjudication. Whether BOS/CHoCH remains a separate required step in the definitive 2026 models and how exact chart swings are selected remains open. Exact 2026 causal-swing selection and body-close vs wick requirements by timeframe; when an internal break is promoted to external structure."
       },
       {
         "topic": "News Data High / Data Low",
@@ -377,7 +388,8 @@
       "Reconcile 19:45 chart measurement 2.55R with nearby automatic caption approximately 1:1.3 before treating example R:R as evidence.",
       "Compare the 2024 three IFVG entry patterns and A+ confirmations against the definitive 2026 models without importing historical rules automatically.",
       "Resolve CISD reference-candle and multi-candle opposing-series selection by comparing Day 34 with the July 2025 backtesting source; keep automation disabled until original chart/audio confirms the anchor.",
-      "Confirm the definitive 2026 Order Block candle-selection, zone boundary, mitigation, invalidation and expiry rules; keep Day18 historical decisional/extreme and FVG/BOS/liquidity filters version-scoped until adjudicated."
+      "Confirm the definitive 2026 Order Block candle-selection, zone boundary, mitigation, invalidation and expiry rules; keep Day18 historical decisional/extreme and FVG/BOS/liquidity filters version-scoped until adjudicated.",
+      "Confirm definitive 2026 external/internal swing selection, causal swing rules and BOS/CHoCH body-close vs wick requirements by timeframe; keep the 2024 adjacent-candle example version-scoped."
     ],
     "tool_inventory_file": "reports/fede_tool_source_inventory_2026-12-03.json",
     "tool_inventory_count": 14,
