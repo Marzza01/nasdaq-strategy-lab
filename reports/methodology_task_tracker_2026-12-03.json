@@ -485,14 +485,18 @@
         "A08",
         "A10"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "evidence": [
         "METHODOLOGY_PREWINDOW_REVIEW_AND_INTAKE_GUARD_2026-12-03.md",
         "fabio_multiday_intake.py",
-        "METHODOLOGY_EXTERNAL_SAMPLE_AUDIT_2026-12-03.md"
+        "METHODOLOGY_EXTERNAL_SAMPLE_AUDIT_2026-12-03.md",
+        "METHODOLOGY_SYNCSTER_TICK_INTAKE_2026-12-03.md",
+        "fabio_syncster_sample_audit.py",
+        "reports/fabio_syncster_sample_audit_2026-12-03.json"
       ],
       "blockers": [
-        "Full observed matched RTH pair weeks required; no new source data acquired"
+        "Full observed matched RTH pair weeks required; no new source data acquired",
+        "Syncster candidate files acquired and quarantined; root symbols, repeated timestamps, no verified aggressor field; no additional admitted signed sessions"
       ]
     },
     {

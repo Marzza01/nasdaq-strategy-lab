@@ -1,0 +1,216 @@
+{
+  "source": "https://huggingface.co/datasets/syncster-data/historical-market-data",
+  "files": [
+    {
+      "symbol": "NQ",
+      "records": 2026579,
+      "repeated_timestamp_rows": 207118,
+      "identical_extra_rows": 39803,
+      "price_less_than_ask": 2026579,
+      "price_equal_ask": 0,
+      "price_greater_than_ask": 0,
+      "sessions": [
+        {
+          "date": "2025-09-19",
+          "records": 233925,
+          "reported_volume": 375784,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-09-22",
+          "records": 218183,
+          "reported_volume": 366210,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-09-23",
+          "records": 288832,
+          "reported_volume": 472428,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-09-24",
+          "records": 259324,
+          "reported_volume": 437347,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-09-25",
+          "records": 342323,
+          "reported_volume": 555372,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-09-26",
+          "records": 272204,
+          "reported_volume": 416997,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        }
+      ],
+      "aggressor_side_verified": false,
+      "dated_contract_verified": false,
+      "sequence_verified": false,
+      "file": "NQ_tick_20250919_20250926.parquet",
+      "bytes": 9052322,
+      "sha256": "fd02f85da9eef6287fcff9a383834bbcc9352e984e3283ce5b4e7545a04c3b4c"
+    },
+    {
+      "symbol": "NQ",
+      "records": 2124959,
+      "repeated_timestamp_rows": 242512,
+      "identical_extra_rows": 45186,
+      "price_less_than_ask": 2124959,
+      "price_equal_ask": 0,
+      "price_greater_than_ask": 0,
+      "sessions": [
+        {
+          "date": "2025-09-29",
+          "records": 244592,
+          "reported_volume": 402764,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-09-30",
+          "records": 258016,
+          "reported_volume": 411303,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-10-01",
+          "records": 217407,
+          "reported_volume": 348990,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-10-02",
+          "records": 228835,
+          "reported_volume": 361132,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-10-03",
+          "records": 255094,
+          "reported_volume": 409320,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-10-06",
+          "records": 194020,
+          "reported_volume": 310157,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-10-07",
+          "records": 273568,
+          "reported_volume": 444307,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        }
+      ],
+      "aggressor_side_verified": false,
+      "dated_contract_verified": false,
+      "sequence_verified": false,
+      "file": "NQ_tick_20250928_20251007.parquet",
+      "bytes": 9561579,
+      "sha256": "5c329b6755211aea6bc327cbfe6297451b835f2108c73b1b1f1e7c01643900cf"
+    },
+    {
+      "symbol": "ES",
+      "records": 628556,
+      "repeated_timestamp_rows": 55461,
+      "identical_extra_rows": 19644,
+      "price_less_than_ask": 628556,
+      "price_equal_ask": 0,
+      "price_greater_than_ask": 0,
+      "sessions": [
+        {
+          "date": "2025-09-22",
+          "records": 221125,
+          "reported_volume": 822717,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-09-23",
+          "records": 292955,
+          "reported_volume": 1049747,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        }
+      ],
+      "aggressor_side_verified": false,
+      "dated_contract_verified": false,
+      "sequence_verified": false,
+      "file": "ES_tick_20250922_20250923.parquet",
+      "bytes": 2312878,
+      "sha256": "f912d6f6e05c2354471b7f58c94c7a222a70c819a57bd762035b4b788187f93b"
+    },
+    {
+      "symbol": "ES",
+      "records": 1132588,
+      "repeated_timestamp_rows": 108842,
+      "identical_extra_rows": 39280,
+      "price_less_than_ask": 1132588,
+      "price_equal_ask": 0,
+      "price_greater_than_ask": 0,
+      "sessions": [
+        {
+          "date": "2025-09-29",
+          "records": 273538,
+          "reported_volume": 932692,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-09-30",
+          "records": 356799,
+          "reported_volume": 1211182,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        },
+        {
+          "date": "2025-10-01",
+          "records": 273393,
+          "reported_volume": 966421,
+          "observed_minutes": 390,
+          "complete_observed_minutes": true
+        }
+      ],
+      "aggressor_side_verified": false,
+      "dated_contract_verified": false,
+      "sequence_verified": false,
+      "file": "ES_tick_20250929_20251001.parquet",
+      "bytes": 4102432,
+      "sha256": "f7b28ad48633b0440f8ba77da14a9fafe5ff572e03efb7f9208e994024547bea"
+    }
+  ],
+  "paired_observed_dates": [
+    "2025-09-22",
+    "2025-09-23",
+    "2025-09-29",
+    "2025-09-30",
+    "2025-10-01"
+  ],
+  "paired_weeks": [
+    "2025-W39",
+    "2025-W40"
+  ],
+  "raw_records": 5912682,
+  "approved_for_strategy": false,
+  "approved_for_delta": false,
+  "approved_for_dated_contract_intake": false,
+  "quarantined": true,
+  "note": "Root symbols; ask is price-like and strictly above reported price in all four files. No aggressor or event sequence assumed. Repeated timestamps and identical rows preserved; no provenance or exchange completeness certified."
+}
