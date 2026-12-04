@@ -247,11 +247,18 @@
         "fede_oct07_early_poi_target_review.py",
         "reports/fede_oct07_early_poi_target_review_2026-12-03.json",
         "METHODOLOGY_INDICATOR_AND_SYNCSTER_RECONCILIATION_2026-12-03.md",
-        "reports/methodology_indicator_source_review_2026-12-03.json"
+        "reports/methodology_indicator_source_review_2026-12-03.json",
+        "fede_b2026_target_fvg_path_audit.py",
+        "test_fede_b2026_target_fvg_path_audit.py",
+        "FEDE_B2026_TARGET_FVG_PATH_AUDIT_2026-12-03.md",
+        "reports/fede_b2026_target_inventory_2026-12-03.csv",
+        "reports/fede_b2026_target_fvg_path_audit_2026-12-03.csv",
+        "reports/fede_b2026_target_fvg_path_audit_2026-12-03.json"
       ],
       "blockers": [
         "Contextual evidence integrated; original POI and target selection remain unadjudicated",
-        "Seven exact causal contexts and strict IFVG inversions reproduced; original contextual adjudication pending"
+        "Seven exact causal contexts and strict IFVG inversions reproduced; original contextual adjudication pending",
+        "Single-FVG path audit: 6/6 primary variants have exactly one untouched geometric FVG proxy at their candidate timeframe, but visual clarity and POI relevance remain unadjudicated; the 2026-09-25 later 15m variant has one geometric FVG that is touched but not fully filled."
       ]
     },
     {
@@ -305,10 +312,17 @@
       "evidence": [
         "METHODOLOGY_PARALLEL_INTEGRATED_MANAGEMENT_2026-12-03.md",
         "fede_integrated_case_review.py",
-        "reports/fede_integrated_case_review_2026-12-03.json"
+        "reports/fede_integrated_case_review_2026-12-03.json",
+        "fede_b2026_target_fvg_path_audit.py",
+        "test_fede_b2026_target_fvg_path_audit.py",
+        "FEDE_B2026_TARGET_FVG_PATH_AUDIT_2026-12-03.md",
+        "reports/fede_b2026_target_inventory_2026-12-03.csv",
+        "reports/fede_b2026_target_fvg_path_audit_2026-12-03.csv",
+        "reports/fede_b2026_target_fvg_path_audit_2026-12-03.json"
       ],
       "blockers": [
-        "Management evidence fields explicit; no validated stops, target or BE"
+        "Management evidence fields explicit; no validated stops, target or BE",
+        "2026-07-31 target proxy PDH 28410.00 was already reached at 2026-07-30 18:03 ET, before the 10:30 IFVG. The next prior-week-high candidate 29363.50 has 2-5 untouched geometric FVGs across 1/2/3/5/15m; target reselection remains manual."
       ]
     },
     {

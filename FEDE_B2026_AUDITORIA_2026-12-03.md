@@ -42,3 +42,14 @@ Al cierre de la revisión hay cero adjudicaciones, cero señales y cero operacio
 ## Addendum - cobertura real del contexto semanal (2026-12-03)
 
 La nueva auditor?a FEDE_B2026_HTF_CONTEXT_COVERAGE_2026-12-03.md coteja los cinco paneles de cada uno de los seis gr?ficos al IFVG con las barras completadas subyacentes. Los 30 conteos coinciden y no hay barras futuras. Hallazgo: el evento del 3 de junio muestra solo una semana previa completa (W22, cuatro sesiones); no permite reconstruir una secuencia de swings semanales. Los otros cinco muestran seis semanas previas de cinco sesiones, sin que la fuente establezca un m?nimo num?rico. La muestra separada de abril contiene solo cinco d?as y queda desconectada por 46 d?as; no se usa para rellenar el hueco. No se adjudica Daily Bias ni se cambia el estado de ning?n evento.
+
+
+## Engineering audit - single FVG and liquidity target (2026-12-03)
+
+Source wording retained: the model seeks one clear FVG on the path to the liquidity objective; if several appear, change timeframe to find a clear reading. The source does not define a numeric algorithm for visual clarity, nor does it define untouched versus partially mitigated as an exact equivalent. Do not convert geometric counts into automatic source-rule passes.
+
+The existing engineering target proxy chooses the nearest favorable previous-day/week high for longs, or low for shorts. This is a reproducible candidate generator, not the full source rule for selecting relevant liquidity; external swings and visual relevance still require review. Always check whether a proposed target was already reached before the IFVG became available. If it was, mark for manual reassessment; do not silently replace it.
+
+The 2026-07-31 candidate's previous-day-high proxy (28410.00) had already been reached at 18:03 ET on the electronic session beginning 2026-07-30. The next same-side prior-week-high candidate (29363.50) was untouched, but the path contained 2-5 untouched geometric FVG zones depending on timeframe 1/2/3/5/15m. No automatic target switch or rejection is authorized. Across six unique primary sweeps, all six selected timeframes have exactly one untouched geometric FVG under the current engineering definition. The 2026-09-25 later 15m variant has one geometric FVG, touched but not fully filled. All remain visual-review-only; September 25's two timeframes are one sweep event.
+
+Reproducible outputs: FEDE_B2026_TARGET_FVG_PATH_AUDIT_2026-12-03.md; fede_b2026_target_fvg_path_audit.py; test_fede_b2026_target_fvg_path_audit.py; reports/fede_b2026_target_inventory_2026-12-03.csv; reports/fede_b2026_target_fvg_path_audit_2026-12-03.csv; reports/fede_b2026_target_fvg_path_audit_2026-12-03.json.

@@ -1,0 +1,59 @@
+{
+  "status": "causal_target_and_fvg_sensitivity_review_only",
+  "unique_sweep_groups": 6,
+  "timeframe_variants": 7,
+  "directional_prior_day_week_targets": 13,
+  "favorable_target_path_combinations": 65,
+  "all_proxy_selections_match_existing_directional_generator": true,
+  "all_source_timeframe_counts_reconcile": true,
+  "proxy_targets_already_touched_before_ifvg": 1,
+  "touched_proxy_events": [
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "first_target_touch_available_at": "2026-07-30T18:03:00-04:00"
+    }
+  ],
+  "source_timeframe_variants_with_exactly_one_geometric_fvg": 1,
+  "source_timeframe_variants_with_exactly_one_untouched_fvg": 6,
+  "source_timeframe_variants_with_exactly_one_not_fully_filled_fvg": 2,
+  "primary_unique_sweeps_with_exactly_one_untouched_fvg": 6,
+  "alternative_same_sweep_variants": 1,
+  "july31_next_same_side_target": {
+    "name": "prev_week_high",
+    "price": 29363.5,
+    "already_touched_before_ifvg": false,
+    "geometric_counts": {
+      "1": 204,
+      "2": 106,
+      "3": 79,
+      "5": 46,
+      "15": 18
+    },
+    "untouched_counts": {
+      "1": 3,
+      "2": 5,
+      "3": 4,
+      "5": 2,
+      "15": 3
+    },
+    "exactly_one_untouched_timeframes": []
+  },
+  "visual_clarity_adjudications": 0,
+  "target_adjudications": 0,
+  "signals": 0,
+  "backtest_trades": 0,
+  "target_candidate_universe": [
+    "previous_day_high/low",
+    "previous_week_high/low"
+  ],
+  "target_candidate_universe_complete": false,
+  "automatic_target_reselection": false,
+  "interpretation_limits": [
+    "The existing proxy generator chooses the nearest favorable prior-day/week high for longs or low for shorts. This is an engineering proxy, not Fede's full discretionary relevant-liquidity selection.",
+    "A target touched before IFVG availability is flagged for human reassessment; it is not automatically replaced or treated as a source-confirmed invalidation.",
+    "FVG counts are geometric intersections. Untouched and not-fully-filled are separate engineering sensitivities; the source does not define clear FVG with either exact algorithm.",
+    "Exactly one geometric/untouched FVG is not a source-rule pass. Visual clarity, relevance, POI, and target choice remain human adjudications.",
+    "The two September 25 variants are one sweep group and one opportunity, not independent trades.",
+    "No backtest, optimization, signal, P&L, or live action is performed."
+  ]
+}
