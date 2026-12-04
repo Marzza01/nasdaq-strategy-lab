@@ -80,6 +80,15 @@ earlier
         self.assertTrue(all(not source["raw_caption_text_committed"] for source in manifest["sources"]))
         self.assertTrue(all("findings" in source for source in manifest["sources"]))
 
+    def test_definitive_model_three_evidence_is_specific_but_qualified(self):
+        source = next(x for x in SOURCE_SPECS if x["source_key"] == "definitive_2026_strategy")
+        findings = " ".join(source["findings"])
+        limitations = " ".join(source["limitations"])
+        self.assertIn("neither the opening-manipulation scenario nor the expansion/continuation scenario", findings)
+        self.assertIn("low sweep, POI reaction and IFVG", findings)
+        self.assertIn("does not unambiguously establish trade direction", findings)
+        self.assertIn("not a universal countertrend rule", limitations)
+
     def test_manifest_fails_closed_if_one_source_is_missing(self):
         with tempfile.TemporaryDirectory() as temp:
             source_dir = Path(temp)

@@ -46,9 +46,9 @@ Missing: Read the marked levels and original explanation.
 
 ### F01-07 - Estrategia definitiva 2026
 Source: https://www.youtube.com/watch?v=IzV6U0RjU7k&t=810s
-Evidence: archived_caption_summary; FEDE_PRIMARY_VIDEO_RULE_AUDIT_2026-11-29.md 13:29-17:45
-Preliminary: The archived captions connect higher-timeframe context and liquidity with POI reaction and IFVG. In a continuation example a 5m FVG precedes a 1m IFVG.
-Missing: Exact instrument, levels, selected swing and original causal chart sequence.
+Evidence: timestamped Spanish auto-captions; definitive 2026 source 12:54-15:42 and 07:19-20:32; Day 47 top-down context.
+Preliminary: Model 3 is described as a fallback when neither an opening-manipulation entry nor an expansion/continuation entry appears. The stated rationale is a possible return to rebalance buyer/seller positioning. Its illustrated example includes a low sweep, POI reaction and IFVG, points toward unfilled FVGs, and describes global direction as more bearish than bullish. This is compatible with a potentially counter-direction retracement example, but does not establish the exact trade direction or a universal Daily Bias rule.
+Missing: Original audio and readable chart labels are needed for exact instrument, levels, POI boundaries, example direction, eligibility and its relationship to Daily Bias. Keep Model 3 blocked; do not generalize one captioned example.
 
 ### A01-01 - Balance y aceptacion
 Source: https://www.youtube.com/watch?v=Pz8f0wWW12M&t=1288s

@@ -168,9 +168,11 @@ La estrategia resume su núcleo en tres elementos:
 El video describe tres modelos:
 - Modelo 1: manipulación en la apertura y entrada con IFVG.
 - Modelo 2: continuación después de una expansión de apertura y un retroceso a POI.
-- Modelo 3: escenario de retroceso después de un movimiento extendido.
+- Modelo 3: escenario de retroceso cuando no aparece una entrada en los escenarios de manipulación de apertura ni de expansión/continuación.
 
-La descripción del modelo 3 no determina de forma inequívoca el disparador exacto ni su dirección respecto al Daily Bias. No se codifica hasta adjudicarlo visualmente.
+**Nueva precisión de subtítulos (12:54-15:42):** Fede explica que, si no aparece una oportunidad de manipulación ni una entrada de continuación tras la expansión, se busca un retroceso. La justificación verbal es que el mercado no habría equilibrado las posiciones compradoras/vendedoras y podría regresar a un área de equilibrio. En el ejemplo de Modelo 3 se describe un mínimo liquidado, reacción a un POI e IFVG; el objetivo ilustrado son FVG todavía no alcanzados. En ese mismo ejemplo, Fede dice que la dirección global era más bajista que alcista.
+
+**Interpretación prudente:** el ejemplo es compatible con un retroceso potencialmente contrario a la dirección global descrita, pero el subtítulo no establece inequívocamente la dirección del trade, su relación exacta con Daily Bias ni una regla universal de elegibilidad. La condición de fallback está **VERIFIED como descripción verbal de la fuente automática**; la traducción a una condición operativa completa sigue **PROVISIONAL**; la dirección/eligibilidad general, niveles y secuencia de cada gráfico siguen **PENDING**. No se codifica ni se habilita el modelo hasta la adjudicación visual y de audio original.
 
 ### Gestión de riesgo descrita
 

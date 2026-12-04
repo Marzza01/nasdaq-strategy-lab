@@ -125,8 +125,10 @@ def validate_execution_row(row: dict[str, str]) -> dict:
         model = row.get("opportunity_model", "").strip()
         if model == "retracement":
             raise ValueError(
-                "Model 3 retracement is identified in the definitive 2026 source but remains blocked "
-                "until its exact trigger and direction relative to Daily Bias are adjudicated"
+                "Model 3 retracement is source-described as a fallback after neither opening manipulation "
+                "nor expansion/continuation yields an entry; a captioned example shows a low sweep, "
+                "POI reaction and IFVG in a globally bearish context, but exact event eligibility and "
+                "direction relative to Daily Bias remain unadjudicated"
             )
         if model not in {"manipulation", "continuation"}:
             raise ValueError(

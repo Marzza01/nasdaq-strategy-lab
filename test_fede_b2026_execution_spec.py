@@ -54,8 +54,9 @@ class ExecutionSpecTests(unittest.TestCase):
         row=self.valid_row()
         row["opportunity_model"]="retracement"
         error=validate_execution_row(row)["errors"][0]
-        self.assertIn("Model 3 retracement is identified in the definitive 2026 source",error)
-        self.assertIn("trigger and direction relative to Daily Bias",error)
+        self.assertIn("source-described as a fallback",error)
+        self.assertIn("low sweep, POI reaction and IFVG",error)
+        self.assertIn("direction relative to Daily Bias remain unadjudicated",error)
 
     def test_unknown_model_remains_blocked(self):
         row=self.valid_row()
