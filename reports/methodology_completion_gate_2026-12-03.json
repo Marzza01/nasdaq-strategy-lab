@@ -278,6 +278,29 @@
         "caption_sha256": "0fcf02f451be7cd2355daedc99e997bd0c51dcad73082025cfeedb9ecab2dee9",
         "review": "FEDE_PROTECTED_HIGH_LOW_PRIMARY_REVIEW_2026-12-04.md",
         "scope": "One Protected Low example: sweep + 5m FVG reaction + lower-timeframe IFVG; negative example without sweep"
+      },
+      "historical_2025_day35_daily_bias_workflow": {
+        "title": "Complicating Things",
+        "video_id": "RkV4Op4S3CA",
+        "lesson_day": 35,
+        "duration_seconds": 458.36,
+        "caption_track": "es",
+        "caption_type": "YouTube auto-caption",
+        "caption_cues": 486,
+        "caption_sha256": "39aeddbec236bd3d7b8f92ecf4f39bce6bc3a1542946a2963d982190c7b18e12",
+        "review": "FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",
+        "scope": "Names Daily Bias but gives no formula; emphasizes 4H/1H/15m trend alignment and liquidity+POI reaction"
+      },
+      "definitive_2026_daily_bias_context": {
+        "title": "Definitive 2026 strategy primary video",
+        "video_id": "IzV6U0RjU7k",
+        "upload_date": "2026-08-27",
+        "duration_seconds": 1347.84,
+        "caption_track": "es",
+        "caption_cues": 1426,
+        "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+        "review": "FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",
+        "finding": "Caption track contains no Daily Bias, bias, previous day, yesterday, PDH, PDL or daily candle term; explicitly states 1H/4H/15m trend alignment."
       }
     },
     "areas": [
@@ -290,8 +313,8 @@
       {
         "topic": "Daily Bias",
         "status": "historical_2024_rule_confirmed_2025_2026_calculation_open",
-        "confirmed": "The 2024 public strategy video uses Previous Day Candle Close as a historical directional filter. The 2025 IFVG videos require a clear Daily Bias, and Day 35 describes Daily/4H/1H alignment with 15m confirmation, but the 2025 IFVG videos do not define the calculation. The April 2024 A+ source describes bias using Daily and 4H/1H structure, refined with 15m context; it does not establish a definitive 2026 calculation.",
-        "open": "Whether the definitive 2026 model uses Previous Day Candle Close, PDH/PDL, or another calculation. Do not hard-code the historical 2024 rule without 2026-source confirmation. Whether the definitive 2026 model uses this same structure hierarchy and exact swing selector remains open."
+        "confirmed": "2024 strategy and the 2025 four-step checklist document a historical previous-day filter; the 2025 checklist states Daily close above prior-day high supports bullish bias and close below prior-day low supports bearish bias, with 4H structure/liquidity supplementing or confirming it. Day35 names Daily Bias but gives no formula and emphasizes 4H/1H/15m trend alignment plus liquidity+POI reaction. The definitive 2026 caption track has no Daily Bias/PDH/PDL/previous-day wording and explicitly states 1H/4H/15m trend alignment.",
+        "open": "Whether Daily Bias is a separate required variable in definitive 2026; whether the 2025 prior-day-high/low formula remains current; whether 4H can override or only confirm Daily; whether 1H/4H/15m trend alignment replaces Daily Bias; and whether Model 3 can be counter-directional beyond the shown example. Keep 2024/2025 rules version-scoped."
       },
       {
         "topic": "Order Blocks",
@@ -412,7 +435,8 @@
       "Resolve CISD reference-candle and multi-candle opposing-series selection by comparing Day 34 with the July 2025 backtesting source; keep automation disabled until original chart/audio confirms the anchor.",
       "Confirm the definitive 2026 Order Block candle-selection, zone boundary, mitigation, invalidation and expiry rules; keep Day18 historical decisional/extreme and FVG/BOS/liquidity filters version-scoped until adjudicated.",
       "Confirm definitive 2026 external/internal swing selection, causal swing rules and BOS/CHoCH body-close vs wick requirements by timeframe; keep the 2024 adjacent-candle example version-scoped.",
-      "Resolve whether Day26's SMT-based Protected High and the 2025 checklist's sweep/FVG/IFVG Protected Low are symmetric or separate versioned rules; define swing selection, invalidation and expiry before enabling protected-swing automation."
+      "Resolve whether Day26's SMT-based Protected High and the 2025 checklist's sweep/FVG/IFVG Protected Low are symmetric or separate versioned rules; define swing selection, invalidation and expiry before enabling protected-swing automation.",
+      "Confirm whether definitive 2026 uses a separate Daily Bias and whether the 2025 prior-day-high/low formula remains current; do not hard-code historical PDH/PDL into 2026 until six-event adjudication."
     ],
     "tool_inventory_file": "reports/fede_tool_source_inventory_2026-12-03.json",
     "tool_inventory_count": 14,
