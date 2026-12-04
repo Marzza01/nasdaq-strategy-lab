@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "minutes": 5070,
+      "matching": {
+        "high": 3961,
+        "low": 4018,
+        "volume": 5070
+      },
+      "all_high_low_volume_matching": 3155,
+      "max_abs_difference": {
+        "high": 0.5,
+        "low": 0.5,
+        "volume": 4.547473508864641e-13
+      },
+      "published_volume": 5312111.0,
+      "raw_volume": 5312111,
+      "collapsed_volume": 5229364,
+      "collapsed_volume_match_minutes": 74,
+      "endpoints": {
+        "open": {
+          "possible_price_matches": 4182,
+          "ambiguous_price_minutes": 421
+        },
+        "close": {
+          "possible_price_matches": 4252,
+          "ambiguous_price_minutes": 209
+        }
+      },
+      "approved_for_delta": false,
+      "approved_for_backtest": false,
+      "symbol": "NQ",
+      "dates": [
+        "2025-09-19",
+        "2025-09-22",
+        "2025-09-23",
+        "2025-09-24",
+        "2025-09-25",
+        "2025-09-26",
+        "2025-09-29",
+        "2025-09-30",
+        "2025-10-01",
+        "2025-10-02",
+        "2025-10-03",
+        "2025-10-06",
+        "2025-10-07"
+      ],
+      "bar_source": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/futures/1m/NQ.parquet",
+      "bar_bytes": 41193926,
+      "bar_sha256": "35071bdad8b4abefabdf2543543d56b39c54dd56ee0ae7251ffed73107fb1681"
+    },
+    {
+      "minutes": 1950,
+      "matching": {
+        "high": 1057,
+        "low": 1036,
+        "volume": 1950
+      },
+      "all_high_low_volume_matching": 564,
+      "max_abs_difference": {
+        "high": 0.5,
+        "low": 0.5,
+        "volume": 9.094947017729282e-13
+      },
+      "published_volume": 4982759.0,
+      "raw_volume": 4982759,
+      "collapsed_volume": 4903095,
+      "collapsed_volume_match_minutes": 2,
+      "endpoints": {
+        "open": {
+          "possible_price_matches": 1658,
+          "ambiguous_price_minutes": 29
+        },
+        "close": {
+          "possible_price_matches": 1631,
+          "ambiguous_price_minutes": 13
+        }
+      },
+      "approved_for_delta": false,
+      "approved_for_backtest": false,
+      "symbol": "ES",
+      "dates": [
+        "2025-09-22",
+        "2025-09-23",
+        "2025-09-29",
+        "2025-09-30",
+        "2025-10-01"
+      ],
+      "bar_source": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/futures/1m/ES.parquet",
+      "bar_bytes": 35328227,
+      "bar_sha256": "e6320a6772fc5819b12605ffc63f88ac1861c26b8fa528d052e1b21d914438a8"
+    }
+  ],
+  "quarantined": true,
+  "independent_exchange_validation": false,
+  "source_validated": false
+}
