@@ -5,6 +5,8 @@ import pandas as pd
 from fede_b2026_ob_breaker_lifecycle_audit import (
     build_audit,
     classify_zone_lifecycle,
+    write_report,
+    SUMMARY_MD,
 )
 
 
@@ -120,6 +122,13 @@ class SourceLifecycleInventoryTests(unittest.TestCase):
                 self.assertGreaterEqual(retest, invalid)
 
     def test_no_ob_breaker_or_trade_labels_are_generated(self):
+        write_report()
+        report=SUMMARY_MD.read_text(encoding="utf-8")
+        self.assertIn("New primary-caption evidence (Days 18 and 38",report)
+        self.assertIn("The Day 38 captions",report)
+        self.assertIn("The Day 34 captions",report)
+        self.assertIn("Additional IFVG and current-strategy source cross-check",report)
+        self.assertIn("Formation, invalidation, retest and expiry remain PENDING",report)
         self.assertEqual(self.summary["source_ob_adjudications"], 0)
         self.assertEqual(self.summary["source_breaker_adjudications"], 0)
         self.assertEqual(self.summary["source_cisd_anchor_adjudications"], 0)
