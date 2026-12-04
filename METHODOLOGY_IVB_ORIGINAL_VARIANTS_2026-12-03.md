@@ -17,3 +17,20 @@ Reused fabio_opening_range_review.opening_review and raw admitted NQZ6 Nov 9 202
 
 ## Closure
 Update matrix A03 wording and source rulebook with this partial extraction. Tracker 20 active, 8 blocked, zero complete; no new admitted signed days, source labels, Fede examples, purchases, optimization or live action. Portara advertises Level 1 samples at https://portaracqg.com/futures/tto/enq/ but no files inspected here; no acquisition claim. Latest full regression 838/838 prior to last two tests; run existing tracker/fidelity/parallel checks for this documentation update.
+
+
+## Causal opening-path audit - 2026-12-04
+
+See FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md, fabio_orb_path_audit.py and reports/fabio_orb_path_audit_2026-12-04.json.
+
+A causally bounded 11:00 ET replay of the same NQZ6 2026-11-09 sample now separates the first print beyond the frozen range, the first later return to/through the range edge, and exact post-breakout POC/VAL/VAH crossings. The range-edge event is intentionally called a **boundary return**, not a qualified retest:
+
+| Opening range | First strict breakout | First boundary return | Lag | Exact profile crossings by 11:00 ET |
+|---|---|---|---:|---|
+| 15m | 09:45:15.166001 | 09:45:15.170000 | 0.003999 s | VAH only |
+| 30m | 10:10:44.447007 | 10:10:45.095000 | 0.647993 s | None |
+| 60m | 10:30:11.469011 | 10:30:11.474000 | 0.004989 s | VAH only |
+
+All three first boundary returns occur in the same one-minute bucket as their breakout. The completed one-minute bar therefore contains prints both before and after the event; its volume/delta/open-close response is not event-local and is not a source-confirmed confirmation candle. No POC or VAL crossing occurs after the first bullish breakout by the 11:00 cutoff. VAH is crossed in the 15m and 60m examples, but that isolated crossing is not proof of a Model 1 setup.
+
+This audit adds chronology and location separation, not a validated Model 1/2 trade. It does not establish a minimum delay, acceptance, retest depth, a "near POC" band, a candle duration, or a stop/target. One session remains descriptive only.

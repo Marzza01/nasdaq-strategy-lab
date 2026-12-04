@@ -169,6 +169,9 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         drift=topics["Intraday drift / trend following"]
         self.assertIn("second-box stop-to-entry",drift["confirmed"])
         self.assertIn("short-side symmetry remain unresolved",drift["open"])
+        ivb=topics["IVB Model 1 and 2"]
+        self.assertIn("all first boundary returns are in the breakout minute",ivb["confirmed"])
+        self.assertIn("No source-qualified retest/acceptance rule",ivb["open"])
 
     def test_completion_document_states_exact_gate(self):
         self.assertIn("Integration gate has not passed",self.doc)
@@ -186,6 +189,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("FEDE_PROTECTED_HIGH_LOW_PRIMARY_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Confirm whether definitive 2026 uses a separate Daily Bias",self.doc)
         self.assertIn("FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",self.doc)
+        self.assertIn("Fabio ORB/IVB causal path audit - 2026-12-04",self.doc)
+        self.assertIn("not source-qualified retests",self.doc)
         self.assertIn("FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Adjudicate all six historical events against the definitive 2026 M1/M2/M3 framework",self.doc)
         self.assertIn("FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md",self.doc)
