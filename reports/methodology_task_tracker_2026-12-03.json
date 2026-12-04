@@ -61,7 +61,15 @@
         "test_fede_b2026_htf_context_coverage_audit.py",
         "FEDE_B2026_HTF_CONTEXT_COVERAGE_2026-12-03.md",
         "reports/fede_b2026_htf_context_coverage_2026-12-03.json",
-        "reports/fede_b2026_htf_context_coverage_2026-12-03.csv"
+        "reports/fede_b2026_htf_context_coverage_2026-12-03.csv",
+        "fede_b2026_structure_poi_adjudication_packet.py",
+        "test_fede_b2026_structure_poi_adjudication_packet.py",
+        "FEDE_B2026_STRUCTURE_POI_ADJUDICATION_2026-12-03.md",
+        "reports/fede_b2026_structure_pivot_candidates_2026-12-03.csv",
+        "reports/fede_b2026_structure_range_candidates_2026-12-03.csv",
+        "reports/fede_b2026_fvg_poi_candidates_2026-12-03.csv",
+        "reports/fede_b2026_structure_poi_case_summary_2026-12-03.csv",
+        "reports/fede_b2026_structure_poi_adjudication_2026-12-03.json"
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",
@@ -74,7 +82,8 @@
         "Seven questions per track have partial answers; exact original chart levels, full audio and source-linked conclusions remain pending",
         "Evidence acquisition routes checked; source-matched examples and required authorized data still missing",
         "Seven exact causal contexts and strict IFVG inversions reproduced; original contextual adjudication pending",
-        "2026-06-03 dispone de una sola semana previa completa (W22, 4 sesiones); no hay secuencia de swings semanales en la muestra continua. La muestra aislada 2026-04-06 a 2026-04-10 no cubre el hueco de 46 d?as y no se mezcla."
+        "2026-06-03 dispone de una sola semana previa completa (W22, 4 sesiones); no hay secuencia de swings semanales en la muestra continua. La muestra aislada 2026-04-06 a 2026-04-10 no cubre el hueco de 46 d?as y no se mezcla.",
+        "Structure context now includes 1D/1W candidate pivots, but all 7 formal Fede source-review questions remain pending; 10 storyboard previews are only 320x180 and full audio is unverified."
       ]
     },
     {
@@ -104,11 +113,20 @@
         "test_fede_b2026_htf_context_coverage_audit.py",
         "FEDE_B2026_HTF_CONTEXT_COVERAGE_2026-12-03.md",
         "reports/fede_b2026_htf_context_coverage_2026-12-03.json",
-        "reports/fede_b2026_htf_context_coverage_2026-12-03.csv"
+        "reports/fede_b2026_htf_context_coverage_2026-12-03.csv",
+        "fede_b2026_structure_poi_adjudication_packet.py",
+        "test_fede_b2026_structure_poi_adjudication_packet.py",
+        "FEDE_B2026_STRUCTURE_POI_ADJUDICATION_2026-12-03.md",
+        "reports/fede_b2026_structure_pivot_candidates_2026-12-03.csv",
+        "reports/fede_b2026_structure_range_candidates_2026-12-03.csv",
+        "reports/fede_b2026_fvg_poi_candidates_2026-12-03.csv",
+        "reports/fede_b2026_structure_poi_case_summary_2026-12-03.csv",
+        "reports/fede_b2026_structure_poi_adjudication_2026-12-03.json"
       ],
       "blockers": [
         "Seleccion de rango externo y estructura original pendiente; pares candidatos no son estructura adjudicada",
-        "2026-06-03 dispone de una sola semana previa completa (W22, 4 sesiones); no hay secuencia de swings semanales en la muestra continua. La muestra aislada 2026-04-06 a 2026-04-10 no cubre el hueco de 46 d?as y no se mezcla."
+        "2026-06-03 dispone de una sola semana previa completa (W22, 4 sesiones); no hay secuencia de swings semanales en la muestra continua. La muestra aislada 2026-04-06 a 2026-04-10 no cubre el hueco de 46 d?as y no se mezcla.",
+        "Expanded 1W/1D/4H/1H/15m inventory: 674 confirmed pivot candidates and 252 candidate range pairs across six primary events. No external range is selected; pivot widths 1/2 are sensitivities only. June 3 has one prior completed week."
       ]
     },
     {
@@ -132,11 +150,20 @@
         "test_fede_b2026_htf_context_coverage_audit.py",
         "FEDE_B2026_HTF_CONTEXT_COVERAGE_2026-12-03.md",
         "reports/fede_b2026_htf_context_coverage_2026-12-03.json",
-        "reports/fede_b2026_htf_context_coverage_2026-12-03.csv"
+        "reports/fede_b2026_htf_context_coverage_2026-12-03.csv",
+        "fede_b2026_structure_poi_adjudication_packet.py",
+        "test_fede_b2026_structure_poi_adjudication_packet.py",
+        "FEDE_B2026_STRUCTURE_POI_ADJUDICATION_2026-12-03.md",
+        "reports/fede_b2026_structure_pivot_candidates_2026-12-03.csv",
+        "reports/fede_b2026_structure_range_candidates_2026-12-03.csv",
+        "reports/fede_b2026_fvg_poi_candidates_2026-12-03.csv",
+        "reports/fede_b2026_structure_poi_case_summary_2026-12-03.csv",
+        "reports/fede_b2026_structure_poi_adjudication_2026-12-03.json"
       ],
       "blockers": [
         "Se observan cruces de limites candidatos; falta seleccionar swing protegido segun fuente",
-        "2026-06-03 dispone de una sola semana previa completa (W22, 4 sesiones); no hay secuencia de swings semanales en la muestra continua. La muestra aislada 2026-04-06 a 2026-04-10 no cubre el hueco de 46 d?as y no se mezcla."
+        "2026-06-03 dispone de una sola semana previa completa (W22, 4 sesiones); no hay secuencia de swings semanales en la muestra continua. La muestra aislada 2026-04-06 a 2026-04-10 no cubre el hueco de 46 d?as y no se mezcla.",
+        "Daily/weekly and intraday opposing-side pivot candidates are inventoried, but no protected swing is selected or source-adjudicated. No automatic BOS/MSS or protected-swing label."
       ]
     },
     {
@@ -253,12 +280,21 @@
         "FEDE_B2026_TARGET_FVG_PATH_AUDIT_2026-12-03.md",
         "reports/fede_b2026_target_inventory_2026-12-03.csv",
         "reports/fede_b2026_target_fvg_path_audit_2026-12-03.csv",
-        "reports/fede_b2026_target_fvg_path_audit_2026-12-03.json"
+        "reports/fede_b2026_target_fvg_path_audit_2026-12-03.json",
+        "fede_b2026_structure_poi_adjudication_packet.py",
+        "test_fede_b2026_structure_poi_adjudication_packet.py",
+        "FEDE_B2026_STRUCTURE_POI_ADJUDICATION_2026-12-03.md",
+        "reports/fede_b2026_structure_pivot_candidates_2026-12-03.csv",
+        "reports/fede_b2026_structure_range_candidates_2026-12-03.csv",
+        "reports/fede_b2026_fvg_poi_candidates_2026-12-03.csv",
+        "reports/fede_b2026_structure_poi_case_summary_2026-12-03.csv",
+        "reports/fede_b2026_structure_poi_adjudication_2026-12-03.json"
       ],
       "blockers": [
         "Contextual evidence integrated; original POI and target selection remain unadjudicated",
         "Seven exact causal contexts and strict IFVG inversions reproduced; original contextual adjudication pending",
-        "Single-FVG path audit: 6/6 primary variants have exactly one untouched geometric FVG proxy at their candidate timeframe, but visual clarity and POI relevance remain unadjudicated; the 2026-09-25 later 15m variant has one geometric FVG that is touched but not fully filled."
+        "Single-FVG path audit: 6/6 primary variants have exactly one untouched geometric FVG proxy at their candidate timeframe, but visual clarity and POI relevance remain unadjudicated; the 2026-09-25 later 15m variant has one geometric FVG that is touched but not fully filled.",
+        "Three conservative FVG-POI evidence candidates exist (July 31, September 25, October 7). This is an FVG-only engineering screen, not source POI validation; OB/breaker/other POIs remain unreviewed."
       ]
     },
     {
@@ -292,11 +328,20 @@
         "reports/fede_oct07_opening_opportunity_review_2026-12-03.json",
         "METHODOLOGY_FEDE_OCT07_EARLY_POI_TARGET_2026-12-03.md",
         "fede_oct07_early_poi_target_review.py",
-        "reports/fede_oct07_early_poi_target_review_2026-12-03.json"
+        "reports/fede_oct07_early_poi_target_review_2026-12-03.json",
+        "fede_b2026_structure_poi_adjudication_packet.py",
+        "test_fede_b2026_structure_poi_adjudication_packet.py",
+        "FEDE_B2026_STRUCTURE_POI_ADJUDICATION_2026-12-03.md",
+        "reports/fede_b2026_structure_pivot_candidates_2026-12-03.csv",
+        "reports/fede_b2026_structure_range_candidates_2026-12-03.csv",
+        "reports/fede_b2026_fvg_poi_candidates_2026-12-03.csv",
+        "reports/fede_b2026_structure_poi_case_summary_2026-12-03.csv",
+        "reports/fede_b2026_structure_poi_adjudication_2026-12-03.json"
       ],
       "blockers": [
         "Three model hierarchy preserved; pullback source definition still incomplete; no valid case",
-        "Seven exact causal contexts and strict IFVG inversions reproduced; original contextual adjudication pending"
+        "Seven exact causal contexts and strict IFVG inversions reproduced; original contextual adjudication pending",
+        "Earlier opportunities precede later priority variants: September 25 has a 1m candidate at 09:31 ET; October 7 has 1m/2m/3m candidates at 09:38-09:39 ET. Model-priority absence remains unverified."
       ]
     },
     {

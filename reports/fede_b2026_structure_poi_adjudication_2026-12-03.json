@@ -1,0 +1,118 @@
+{
+  "status": "causal_structure_and_fvg_poi_candidate_inventory_only",
+  "variants": 7,
+  "unique_sweep_groups": 6,
+  "primary_unique_events": 6,
+  "alternative_same_sweep_variants": 1,
+  "pivot_candidate_rows": 842,
+  "primary_pivot_candidate_rows": 674,
+  "daily_weekly_pivot_candidate_rows": 420,
+  "pivot_candidates_by_timeframe": {
+    "15m": 96,
+    "1d": 360,
+    "1h": 96,
+    "1w": 60,
+    "4h": 62
+  },
+  "range_candidate_pairs": 314,
+  "primary_range_candidate_pairs": 252,
+  "daily_weekly_range_candidate_pairs": 138,
+  "range_candidates_by_timeframe": {
+    "15m": 48,
+    "1d": 132,
+    "1h": 47,
+    "1w": 6,
+    "4h": 19
+  },
+  "range_candidates_by_event_timeframe": {
+    "2026-06-03": {
+      "15m": 8,
+      "1d": 6,
+      "1h": 8,
+      "4h": 3,
+      "1w": 0
+    },
+    "2026-07-31": {
+      "15m": 8,
+      "1d": 30,
+      "1h": 8,
+      "4h": 4,
+      "1w": 0
+    },
+    "2026-08-07": {
+      "15m": 8,
+      "1d": 12,
+      "1h": 7,
+      "4h": 2,
+      "1w": 0
+    },
+    "2026-09-25": {
+      "15m": 8,
+      "1d": 36,
+      "1h": 8,
+      "1w": 6,
+      "4h": 4
+    },
+    "2026-10-07": {
+      "15m": 8,
+      "1d": 30,
+      "1h": 8,
+      "4h": 2,
+      "1w": 0
+    },
+    "2026-10-14": {
+      "15m": 8,
+      "1d": 18,
+      "1h": 8,
+      "4h": 4,
+      "1w": 0
+    }
+  },
+  "fvg_poi_evidence_rows": 478,
+  "primary_fvg_poi_evidence_rows": 336,
+  "conservative_fvg_poi_evidence_candidates": 3,
+  "conservative_fvg_poi_candidates_by_event": {
+    "2026-07-31": 1,
+    "2026-09-25": 1,
+    "2026-10-07": 1
+  },
+  "primary_events_without_conservative_fvg_poi_candidate": [
+    "2026-06-03",
+    "2026-08-07",
+    "2026-10-14"
+  ],
+  "weekly_sequence_limited_events": [
+    "2026-06-03"
+  ],
+  "all_pivots_causally_confirmed": true,
+  "all_range_bounds_causally_confirmed_before_freeze": true,
+  "no_future_bars_added": true,
+  "manual_daily_bias_labels": 0,
+  "manual_external_range_selections": 0,
+  "manual_protected_swing_selections": 0,
+  "manual_poi_adjudications": 0,
+  "manual_model_selections": 0,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0,
+  "source_preview_scope": "public YouTube storyboard previews visually inspected in preceding interrupted turn; no images distributed; exact labels or speech not verified",
+  "source_review_questions": 7,
+  "source_review_questions_still_pending": 7,
+  "source_preview_sheets": 10,
+  "october7_earlier_candidate_available_times": [
+    "2026-10-07T09:38:00-04:00",
+    "2026-10-07T09:39:00-04:00"
+  ],
+  "limitations": [
+    "Pivot widths 1 and 2 are candidate-generation sensitivities, not Fede-defined external/internal swing rules.",
+    "Candidate range pairs are not selected dealing ranges. No external range, BOS/MSS, protected swing or structure label is inferred.",
+    "The conservative FVG POI screen is an engineering evidence filter, not a source-defined POI-validity rule. Order blocks, breakers and other POIs are not covered by this FVG-only screen.",
+    "A prior far-edge touch and an opposite timeframe body close are separate evidence fields. Neither is silently converted into a universal source invalidation rule.",
+    "The June 3 sample contains only one prior completed weekly candle; a multiweek swing sequence cannot be adjudicated from the available continuous sample.",
+    "September 25 retains one sweep group with 5m and 15m priority variants; the earlier 1m candidate at 09:31 ET must be reviewed before either later alternative.",
+    "October 7 has earlier 1m/2m/3m POI/IFVG candidates available from 09:38 ET; absence of an earlier qualifying model is not verified.",
+    "August 7 penetration is recorded at 08:31 ET and reclaim at 09:58 ET, crossing the Asia/NY AM boundary; source treatment of cross-window sequence remains unverified.",
+    "July 31 prior-day-high target was already reached at 18:03 ET before the candidate IFVG; target selection remains manual.",
+    "Original Day 22/Day 32 storyboard previews are 320x180; exact labels, full audio and source-linked rationale remain unverified."
+  ]
+}

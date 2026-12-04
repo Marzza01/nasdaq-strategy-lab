@@ -62,3 +62,19 @@ The existing engineering target proxy chooses the nearest favorable previous-day
 The 2026-07-31 candidate's previous-day-high proxy (28410.00) had already been reached at 18:03 ET on the electronic session beginning 2026-07-30. The next same-side prior-week-high candidate (29363.50) was untouched, but the path contained 2-5 untouched geometric FVG zones depending on timeframe 1/2/3/5/15m. No automatic target switch or rejection is authorized. Across six unique primary sweeps, all six selected timeframes have exactly one untouched geometric FVG under the current engineering definition. The 2026-09-25 later 15m variant has one geometric FVG, touched but not fully filled. All remain visual-review-only; September 25's two timeframes are one sweep event.
 
 Reproducible outputs: FEDE_B2026_TARGET_FVG_PATH_AUDIT_2026-12-03.md; fede_b2026_target_fvg_path_audit.py; test_fede_b2026_target_fvg_path_audit.py; reports/fede_b2026_target_inventory_2026-12-03.csv; reports/fede_b2026_target_fvg_path_audit_2026-12-03.csv; reports/fede_b2026_target_fvg_path_audit_2026-12-03.json.
+
+
+## Structure/POI evidence packet (2026-12-03)
+
+The initial 15m/1h/4h-only inventory contained 254 confirmed pivot records and 114 range pairs across the six primary events. The review has now been extended to completed 1D and 1W context bars, preserving causal confirmation at the close of the right-hand confirmation candle. The expanded inventory contains 674 pivot candidates and 252 candidate range pairs across 1W/1D/4H/1H/15m (420 daily/weekly pivot records and 138 daily/weekly range pairs). These are candidate-generation sensitivities, not source-defined external ranges or protected swings. No range, structure label, Daily Bias or protected swing has been selected.
+
+The conservative FVG-only POI evidence screen yields three candidates for manual inspection:
+- 2026-07-31: 5m zone 28108.00-28109.00, formed 2026-07-30 13:00 ET, first contact 2026-07-31 10:11 ET, directional exit 10:12 ET
+- 2026-09-25: 4h zone 30870.75-30997.50, formed 2026-09-23 14:00 ET, first contact 2026-09-25 02:07 ET, directional exit 02:08 ET
+- 2026-10-07: 5m zone 31269.00-31298.50, formed 2026-10-07 07:10 ET, first contact 10:26 ET, directional exit 10:27 ET, with 38 prior touch minutes but no prior far-edge reach or timeframe-body close beyond
+
+This conservative screen is engineering evidence only. It does not establish a valid Fede POI; order blocks, breakers and other POI types are not covered. The 2026-06-03, 2026-08-07 and 2026-10-14 events have no candidate under this FVG-only screen, which is not proof that no other POI exists.
+
+The 2026-06-03 case has only one prior completed weekly candle (W22, four sessions), so no weekly swing sequence can be adjudicated. The 2026-09-25 1m candidate at 09:31 ET and 2026-10-07 1m/2m/3m candidates at 09:38-09:39 ET must be reviewed before accepting later priority variants. Seven formal Fede source-review questions remain pending; ten storyboard preview sheets are indexed at 320x180, but exact labels and full audio are not verified.
+
+Reproducible files: FEDE_B2026_STRUCTURE_POI_ADJUDICATION_2026-12-03.md; fede_b2026_structure_poi_adjudication_packet.py; test_fede_b2026_structure_poi_adjudication_packet.py; reports/fede_b2026_structure_pivot_candidates_2026-12-03.csv; reports/fede_b2026_structure_range_candidates_2026-12-03.csv; reports/fede_b2026_fvg_poi_candidates_2026-12-03.csv; reports/fede_b2026_structure_poi_case_summary_2026-12-03.csv; reports/fede_b2026_structure_poi_adjudication_2026-12-03.json.
