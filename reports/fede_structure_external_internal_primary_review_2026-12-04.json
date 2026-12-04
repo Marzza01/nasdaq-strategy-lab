@@ -1,0 +1,111 @@
+{
+  "id": "FEDE-STRUCTURE-EXTERNAL-INTERNAL-PRIMARY-REVIEW-2026-12-04",
+  "status": "historical_structure_hierarchy_partial_exact_swing_selector_open",
+  "sources": [
+    {
+      "role": "primary_top_down",
+      "lesson_day": 47,
+      "title": "Top-down análisis",
+      "video_id": "IBQs-wdBQ6g",
+      "url": "https://www.youtube.com/watch?v=IBQs-wdBQ6g",
+      "duration_seconds": 1728.399,
+      "caption_track": "es",
+      "caption_type": "YouTube auto-caption",
+      "caption_cues": 1630,
+      "sha256": "e829a4616883551353ffffda780f61f56008273b049f43e46c09bdef59a5f7a7"
+    },
+    {
+      "role": "historical_swing_definition",
+      "title": "Las 4 Mejores CONFIRMACIONES Para Un Set Up A+",
+      "video_id": "bCt1oslhvY4",
+      "duration_seconds": 445,
+      "caption_track": "es-orig",
+      "caption_cue_timestamps": 391,
+      "sha256": "a88100ae6bfe4f58fa4ace24d53f75340aad1370bb53a935de4c2134e7e26af1",
+      "review": "FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md"
+    }
+  ],
+  "confirmed": [
+    {
+      "topic": "Top-down hierarchy",
+      "timestamps": [
+        "00:01:18-00:02:22",
+        "00:09:21-00:10:35",
+        "00:19:14-00:20:07"
+      ],
+      "finding": "Daily structure/bias first, then 4H, 1H and 15m context."
+    },
+    {
+      "topic": "Internal vs external structure",
+      "timestamps": [
+        "00:02:00-00:02:18",
+        "00:25:50-00:26:10"
+      ],
+      "finding": "Lower-timeframe breaks against Daily/4H direction may be internal and do not automatically reverse higher-timeframe structure."
+    },
+    {
+      "topic": "Causal swing",
+      "timestamps": [
+        "00:09:21-00:09:35",
+        "00:23:02-00:23:21"
+      ],
+      "finding": "Fede watches the swing high that caused the relevant lower low; a break of that causal high changes the structure interpretation. The source shows timeframe-dependent 1H vs 4H context."
+    },
+    {
+      "topic": "External vs internal liquidity",
+      "timestamps": [
+        "00:03:06-00:03:18",
+        "00:19:21-00:20:07",
+        "00:21:22-00:21:42",
+        "00:22:14-00:22:32"
+      ],
+      "finding": "A daily swing low is treated as external liquidity and a meaningful objective; smaller internal swings are less important when major external liquidity is nearby."
+    },
+    {
+      "topic": "Liquidity + POI confluence",
+      "timestamps": [
+        "00:03:20-00:03:37",
+        "00:10:11-00:10:35",
+        "00:28:15-00:28:25"
+      ],
+      "finding": "A relevant liquidity take should combine with a POI reaction and trend alignment; an internal sweep alone without POI reaction is insufficient."
+    },
+    {
+      "topic": "Lower-timeframe confirmations",
+      "timestamps": [
+        "00:07:52-00:08:07",
+        "00:11:18-00:12:07"
+      ],
+      "finding": "LTF liquidity take, structure break, IFVG, CISD, FVG reaction, SMT and POI retest are contextual alternatives/additional confirmations, not all mandatory together."
+    }
+  ],
+  "historical_2024_swing_example": {
+    "source_video_id": "bCt1oslhvY4",
+    "details": [
+      "External swing low described as below adjacent candles.",
+      "External swing high described as above adjacent candles.",
+      "Daily/4H/1H structure with 15m context.",
+      "Liquidity take and BOS/CHoCH can occur in either order."
+    ],
+    "scope": "Historical adjacent-candle example; not proof of a universal three-candle pivot detector in definitive 2026."
+  },
+  "synthesis": [
+    "Daily/4H directional structure",
+    "1H/15m structure and causal swing",
+    "Separate major external liquidity from smaller internal liquidity",
+    "Prefer relevant sweep plus POI reaction and trend alignment",
+    "Use LTF structure/IFVG/CISD/FVG/SMT as contextual confirmations and execution tools"
+  ],
+  "unresolved": [
+    "Deterministic swing selection: pivot length, timeframe-specific rules, equal highs/lows and overlapping swings.",
+    "Exact external/internal boundary and whether defined by timeframe, dealing range, causal swing or liquidity hierarchy.",
+    "BOS/CHoCH body-close vs wick requirements per timeframe.",
+    "When an internal break promotes into an external structure shift.",
+    "Exact ordering of sweep, structure break and POI reaction.",
+    "Whether the 2024 adjacent-candle swing example remains part of the definitive 2026 rules."
+  ],
+  "implementation_decision": "Keep structure/liquidity selection manual. Do not hard-code a universal three-candle swing detector or promote every internal break to external structure. Await six-event chart adjudication and definitive-2026 source confirmation.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}
