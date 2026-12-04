@@ -74,7 +74,15 @@
   "smt_boundary": {
     "day26": "SMT is a confluence in the Protected High example, aligned with HTF direction and structure/POI reaction.",
     "2025_checklist": "SMT is not one of the four mandatory steps in the simplified checklist; Fede says he removed it from the older 8-10-concept checklist.",
-    "2024_definition": "Correlated-pair divergence when one takes a relevant swing/liquidity level and the other does not take its counterpart; both do not need to sweep. SMT is confluence, not a standalone trigger."
+    "2024_definition": "Correlated-pair divergence when one takes a relevant swing/liquidity level and the other does not take its counterpart; both do not need to sweep. SMT is confluence, not a standalone trigger.",
+    "day26_expiry": {
+      "timestamps": [
+        "00:17:15.470-00:18:04.110"
+      ],
+      "source_rule": "Fede says SMT is kept relevant only until the intended move/objective being sought is reached; after that, the SMT is no longer kept marked as active.",
+      "after_objective": "The former SMT level becomes liquidity that may be taken later.",
+      "scope": "This is the expiry of the SMT confluence, not a rule for invalidating or expiring the Protected High/Low swing itself."
+    }
   },
   "failed_bos_boundary": "Day26 mentions a failed-BOS/protected-high method from another mentor and explicitly says Fede does not use that method. Do not attribute it to Fede.",
   "unresolved": [
@@ -89,5 +97,11 @@
   "implementation_decision": "Preserve Day26 Protected High and 2025 Protected Low as separate versioned examples. Do not infer symmetry or merge into one formula. Keep protected-swing automation disabled pending six-event manual adjudication and definitive-2026 confirmation.",
   "trade_signals": 0,
   "backtest_trades": 0,
-  "live_orders": 0
+  "live_orders": 0,
+  "protected_swing_lifecycle": {
+    "status": "unresolved",
+    "protected_high": "Day 26 gives one bearish Protected High example and a stop reference above the high; it does not define a universal invalidation or expiry lifecycle.",
+    "protected_low": "The 2025 checklist gives one bullish Protected Low example after a low sweep, 5m FVG reaction and lower-timeframe IFVG; it does not define a universal invalidation or expiry lifecycle.",
+    "smt_expiry_is_separate": true
+  }
 }

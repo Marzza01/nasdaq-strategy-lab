@@ -539,7 +539,8 @@
         "reports/fede_bootcamp_complete_50_lesson_review_2026-12-03.json",
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md",
         "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md",
-        "FEDE_SMT_PRIMARY_REVIEW_2026-12-04.md"
+        "FEDE_SMT_PRIMARY_REVIEW_2026-12-04.md",
+        "FEDE_PROTECTED_SWING_SOURCE_PROTOCOL_2026-12-04.md; fede_protected_swing_source_protocol.py; test_fede_protected_swing_source_protocol.py; reports/fede_protected_swing_source_protocol_2026-12-04.json - Day26 source confirms SMT-confluence expiry at the intended objective (00:17:15.470-00:18:04.110), after which the former SMT level becomes liquidity; this is distinct from unresolved Protected High/Low swing expiry."
       ],
       "evidence_notes": [
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Complete caption search finds no explicit SMT divergence mention.",
@@ -548,8 +549,8 @@
         "FEDE_SMT_PRIMARY_REVIEW_2026-12-04.md ? 2024 Unicorn and 2025 ICT-mistake videos show strong SMT with SPX as discretionary early-exit/confluence usage."
       ],
       "blockers": [
-        "Original SMT mapping, relevant swing and objective expiry remain unverified",
-        "SMT candidate evidence is now visible in the six-event review gallery. NQ/ES directional mapping, the relevant protected swing, and objective-based SMT expiry remain unadjudicated; no SMT label or trade signal is generated.",
+        "Original SMT mapping and relevant swing remain unverified; source-defined SMT-confluence expiry is at the intended objective, but each event's objective level remains manual.",
+        "SMT candidate evidence is visible in the six-event review gallery. NQ/ES directional mapping, the relevant protected swing and each event's objective remain unadjudicated; no SMT label or trade signal is generated.",
         "Full regression suite: 881/881 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and ten-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
         "day26_smt_protected_swings",
         "day47_top_down",
@@ -559,7 +560,8 @@
         "The six-event gallery now embeds a Protected High/Low review panel and a link to the six-row worksheet; audit confirms eight blank decision fields per event, zero populated and all rows pending.",
         "Day 35 describes SMT as a 5m confluence alongside HTF POIs; this does not determine the relevant protected swing or objective expiry on the six events.",
         "The 2024 strategy video does not specify SMT pair selection, session alignment, divergence threshold or confirmation; no SMT rule can be inferred from this source.",
-        "The 2024 video gives no quantitative SMT threshold, swing-matching rule, pair synchronization or objective expiry rule; treat early exit as a discretionary historical observation."
+        "The 2024 video gives no quantitative SMT threshold, swing-matching rule, pair synchronization or objective expiry rule; treat early exit as a discretionary historical observation.",
+        "The objective-based SMT-confluence expiry is source-confirmed, but each event's objective level, NQ/ES swing mapping, protected swing selection, and Protected High/Low invalidation/expiry remain manual; do not transfer SMT expiry to swing expiry."
       ]
     },
     {

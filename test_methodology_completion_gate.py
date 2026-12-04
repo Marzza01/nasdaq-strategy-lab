@@ -131,6 +131,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Protected High example",protected["confirmed"])
         self.assertIn("Protected Low example",protected["confirmed"])
         self.assertIn("not proven symmetric",protected["open"])
+        self.assertIn("Day26 explicitly defines SMT-confluence expiry at the intended movement/objective",protected["confirmed"])
+        self.assertIn("Protected-swing selector",protected["open"])
         day35=sources["historical_2025_day35_daily_bias_workflow"]
         self.assertEqual(day35["video_id"],"RkV4Op4S3CA")
         current_bias=sources["definitive_2026_daily_bias_context"]
@@ -205,6 +207,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Fede causal swing break audit - 2026-12-04",self.doc)
         self.assertIn("Zero manual causal-swing selections",self.doc)
         self.assertIn("FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md",self.doc)
+        self.assertIn("Fede Protected High/Low and SMT lifecycle separation - 2026-12-04",self.doc)
+        self.assertIn("former SMT level becomes liquidity",self.doc)
         self.assertIn("manual adjudications remain zero",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 

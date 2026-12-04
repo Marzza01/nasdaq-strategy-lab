@@ -1,0 +1,104 @@
+{
+  "status": "source_separated_manual_protected_swing_review_pending",
+  "sources": [
+    {
+      "role": "protected_high_example",
+      "video_id": "l568b_-taTY",
+      "caption_track": "es",
+      "sha256": "0d1b233d56cb7f032dd11e59176f2f4f28d9ca9fec425649129f576814e545cb"
+    },
+    {
+      "role": "protected_low_example",
+      "video_id": "1lyqcNHUeo8",
+      "caption_track": "es-orig",
+      "sha256": "0fcf02f451be7cd2355daedc99e997bd0c51dcad73082025cfeedb9ecab2dee9"
+    },
+    {
+      "role": "smt_definition_context",
+      "video_id": "4_45yosNbh0",
+      "caption_track": "es-orig",
+      "sha256": "883b1afd3340a36ffb1d63c807f45f660ef3c1ffda8fff11f76710248ce3bded"
+    }
+  ],
+  "protected_high": {
+    "version": "Bootcamp Day 26 historical example",
+    "condition": [
+      "SMT in favor of higher-timeframe trend",
+      "Downside structure break",
+      "Reaction from FVG / relevant POI",
+      "Medium-timeframe POI reaction aligned with HTF direction, with SMT on lower timeframe"
+    ],
+    "result": "Fede calls the high protected and places the stop above it.",
+    "timestamps": [
+      "00:15:31-00:16:38"
+    ],
+    "rule_scope": "One historical bearish Protected High example; not a universal swing-selection or expiry rule.",
+    "symmetric_rule_confirmed": false
+  },
+  "protected_low": {
+    "version": "2025 four-step checklist historical example",
+    "positive_sequence": [
+      "Relevant low is swept",
+      "Price reacts from a 5m-or-higher FVG",
+      "Lower-timeframe IFVG forms",
+      "Fede says the swept low becomes protected"
+    ],
+    "positive_timestamps": [
+      "00:15:00-00:16:00"
+    ],
+    "negative_example": "A different low is not protected because there was no prior liquidity take; Fede questions buying without a sweep.",
+    "negative_timestamps": [
+      "00:21:00-00:22:00"
+    ],
+    "rule_scope": "One historical 2025 Protected Low condition; no symmetric Protected High or full expiry/invalidation lifecycle is established.",
+    "symmetric_rule_confirmed": false
+  },
+  "smt_confluence": {
+    "definition": "Correlated-pair divergence when one takes a relevant swing/liquidity level and the other does not take its counterpart; both do not need to sweep. SMT is confluence, not a standalone trigger.",
+    "day26_context": "SMT is a confluence in the Protected High example, aligned with HTF direction and structure/POI reaction.",
+    "expiry_timestamps": [
+      "00:17:15.470-00:18:04.110"
+    ],
+    "expiry_rule": "Fede says SMT is kept relevant only until the intended move/objective being sought is reached; after that, the SMT is no longer kept marked as active.",
+    "after_objective": "The former SMT level becomes liquidity that may be taken later.",
+    "does_not_define_protected_swing_expiry": true
+  },
+  "protected_swing_lifecycle": {
+    "status": "unresolved",
+    "high": "Day 26 gives one bearish Protected High example and a stop reference above the high; it does not define a universal invalidation or expiry lifecycle.",
+    "low": "The 2025 checklist gives one bullish Protected Low example after a low sweep, 5m FVG reaction and lower-timeframe IFVG; it does not define a universal invalidation or expiry lifecycle.",
+    "open_questions": [
+      "Symmetric Protected High rule derived by reversing the 2025 Protected Low sequence.",
+      "Symmetric Protected Low rule derived by reversing the Day26 SMT-based Protected High.",
+      "Deterministic swing selection and minimum timeframe/structure.",
+      "Whether SMT is mandatory, optional or version-specific for protected swings.",
+      "Exact invalidation condition that removes protection.",
+      "Expiry after later sweep, structure break, POI failure or session/day boundary.",
+      "Whether the 2024/2025 examples remain part of definitive 2026 method."
+    ]
+  },
+  "manual_review": {
+    "event_rows": 6,
+    "decision_fields_per_event": 8,
+    "reviewer_evidence_fields_per_event": 3,
+    "populated_manual_fields": 0,
+    "pending_rows": 6,
+    "manual_adjudication_required": true
+  },
+  "implementation_gates": {
+    "protected_swing_detector_enabled": false,
+    "smt_as_standalone_entry_enabled": false,
+    "failed_bos_other_mentor_rule_enabled": false,
+    "trade_signals": 0,
+    "backtest_trades": 0,
+    "live_orders": 0
+  },
+  "interpretation_limits": [
+    "The Day 26 Protected High and 2025 Protected Low are separate historical examples, not symmetric rules.",
+    "The Day 26 objective-based expiry applies to SMT confluence, not to the Protected High/Low swing lifecycle.",
+    "The objective level for each event and the corresponding protected swing require manual chart/audio adjudication.",
+    "The other mentor's failed-BOS method is explicitly not attributed to Fede.",
+    "Historical 2024/2025 evidence is not assumed to be definitive 2026 behavior.",
+    "No protected-swing selection, structure label, trade signal, backtest trade, P&L or live order is generated."
+  ]
+}

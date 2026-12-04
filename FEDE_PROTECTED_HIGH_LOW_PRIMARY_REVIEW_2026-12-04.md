@@ -82,3 +82,17 @@ Therefore SMT may help define a Protected High in the Day 26 example, but it is 
 - Do not use the separate mentor's failed-BOS rule as Fede's method.
 
 No trade signals, backtest trades or live orders were created.
+
+
+## SMT expiry is defined separately from protected-swing expiry
+
+The Day 26 captions add an explicit SMT lifecycle statement at **00:17:15.470-00:18:04.110**:
+
+- Fede says SMT is not kept active indefinitely.
+- It remains relevant until the intended movement/objective being sought is reached.
+- After that movement, the SMT is no longer kept marked as active; the former SMT level becomes liquidity that may be taken later.
+- He also advises looking for SMT in favor of higher-timeframe direction, with lower-timeframe execution context.
+
+This resolves the historical **SMT-confluence expiry condition**: the intended objective is reached. It does **not** resolve the invalidation or expiry of the Protected High/Protected Low swing itself. Those are separate lifecycle questions and remain open.
+
+The Day 26 Protected High condition remains its own historical example (SMT aligned with HTF trend + downside structure break + medium-timeframe FVG/POI reaction; stop above the high). The 2025 Protected Low condition remains a separate versioned example (liquidity sweep + 5m FVG reaction + lower-timeframe IFVG). Do not reverse one example to manufacture the opposite rule.
