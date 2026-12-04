@@ -11,3 +11,8 @@ fabio_candle_profile_context_review.py compares consecutive completed 1m/5m cash
 
 ## Status and reproduction
 F06, A06, A07, A08 now in progress; 15 active, 5 pending, 8 final blocked, zero complete. F08 contextual IFVG not changed in this increment. Run each new module with the project venv. Five new focused tests verify truncation, conservation, gaps, profile coverage, neutral SMT chronology and report values. All original task IDs preserved. No P&L, economic backtest, parameter optimization, mixed strategy, purchases or live trading. Two prior untracked files remain outside this work.
+
+
+## A08 - Candle Profile source-bounded gate update - 2026-12-04
+
+The IQCapital interview transcript distinguishes aggressive candle-profile scalping from the longer drift model. The reviewed sell example skips lower-value/green-candle conflict; source-bounded directional review requires value-area migration, candle direction and delta direction not to conflict. The new NQ-only audit marks three-way alignment for manual review, records POC separately, and refuses ES transfer. One NQ session: 1m 208 three-way candidates/389 pairs (73 value-candle conflicts, 44 delta conflicts); 5m 41/77 (12 value-candle conflicts, 15 delta conflicts). VAL/VAH same-sign movement is an engineering proxy, not a confirmed vendor formula. No entries/signals/backtest; independent sessions, exact settings, chart adjudication and stop/entry geometry remain open.

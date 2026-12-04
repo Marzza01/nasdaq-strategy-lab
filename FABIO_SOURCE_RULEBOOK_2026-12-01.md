@@ -271,3 +271,8 @@ DeepCharts official post: https://es.linkedin.com/posts/deepcharts_deep-frame-en
 ## ES cash-session profile extension - 2026-12-04
 
 The causal developing-profile and auction-vs-prior-value measurement now supports a separate ESZ6 contract, in addition to the existing NQZ6 sample. ES is used here only for generic US-index profile observation. Fabio explicitly describes his intraday drift model as Nasdaq-tested; this ES result does not extend that model. The 2026-11-09 ES session yields 78 five-minute profile rows and 77 causal auction intervals. 38 interval closes were above prior developing value and 39 inside; volume/delta partitions reconcile and no acceptance/regime labels are assigned. One date per instrument cannot validate the source's multi-day profile narrative or define a numeric acceptance threshold. See FABIO_ES_AUCTION_PROFILE_OBSERVATION_2026-12-04.md.
+
+
+## Candle Profile source-bounded implementation update - 2026-12-04
+
+The 2026-08-19 IQCapital interview distinguishes aggressive candle-profile scalping from the longer intraday drift model. The worked example explicitly skips a candle when value shifts lower but the candle is green, then waits for a red candle with lower value migration. Directional candle, delta and value migration must not conflict; no numeric delta-magnitude threshold is specified. The new NQ-only audit reports three-way value-area/candle/delta alignment as a manual-review candidate, records POC context separately, and does not generate entries. The one-day 2026-11-09 sample yields 208 candidates/389 comparable pairs at 1m and 41/77 at 5m. Independent sessions, original chart adjudication, exact settings, entry timing and stop geometry remain open. See FABIO_CANDLE_PROFILE_SCALP_REVIEW_2026-12-04.md.
