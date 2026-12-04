@@ -184,3 +184,8 @@ The 2026-02-17 Fabervaale ENG auto-caption transcript separates Model 1 (fixed o
 ## Fabio Deep Effort bid/ask reward diagnostic - 2026-12-04
 
 The 2026-02-21 source video describes VSA effort/result and equal buyer/seller effort with asymmetric price result. A caller-thresholded bid/ask reward helper and causal prior-20-bar VSA sensitivity study were added. On 1,710 reconstructed NQ 40-tick-span bars, central VSA produced 3 high-effort/weak-result and 382 low-effort/strong-result observations; baseline side diagnostics produced 761 balanced-effort/result-asymmetry, 59 dominant-aggression/not-rewarded and 426 dominant-aggression/rewarded. These are not passive absorption/exhaustion proof. The data are not vendor 40 Range bars and contain no MBO/order granularity. See FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md.
+
+
+## Fabio NASDAQ Effort / Deep-M Effort alias boundary - 2026-12-04
+
+The official Deep-M Effort (NQ) page updated Nov 19, 2026 confirms NQ-only 40 Range pre-optimization, purple/green path-of-least-resistance zones, dynamic MA, visual MA controls and sound/message alerts on directional-bias changes. The IQCapital interview's NASDAQ Effort label and the My Signature Orderflow Model Deep Effort have not been proven to be the same vendor product or each other. Formula, MA values, zone lifecycle, alert thresholds and authorized multi-session 40 Range data remain open. See FABIO_NASDAQ_EFFORT_NAME_RECONCILIATION_2026-12-04.md.

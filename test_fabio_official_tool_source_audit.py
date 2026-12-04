@@ -31,10 +31,27 @@ class TestFabioOfficialToolSourceAudit(unittest.TestCase):
         self.assertIn("No model coefficients",self.sources["IVB-HELP"]["limitation"])
 
     def test_effort_is_nq_40_range_preoptimized_and_proprietary(self):
-        text=self.sources["EFFORT-HELP"]["content"]
-        for item in ("NQ-specific","40 Range","Purple","green","moving average"):
+        source=self.sources["EFFORT-HELP"]
+        text=source["content"]
+        for item in ("NQ-specific","40 Range","Purple","green","moving average",
+                     "Auto Color None/Slope","directional-bias/zone-condition changes",
+                     "sound or popup message"):
             self.assertIn(item,text)
-        self.assertIn("Formula",self.sources["EFFORT-HELP"]["limitation"])
+        self.assertEqual(source["updated"],"2026-11-19")
+        self.assertIn("Formula",source["limitation"])
+        self.assertIn("not been proven to be the same indicator",source["limitation"])
+
+    def test_nasdaq_effort_vendor_alias_mapping_remains_unverified(self):
+        report_path=ROOT/"reports"/"fabio_nasdaq_effort_name_reconciliation_2026-12-04.json"
+        report=json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(report["status"],"name_mapping_not_established_keep_source_references_separate")
+        mapping=report["mapping"]
+        self.assertIsNone(mapping["nasdaq_effort_equals_deep_m_effort_nq"])
+        self.assertIsNone(mapping["deep_effort_equals_deep_m_effort_nq"])
+        self.assertIsNone(mapping["deep_effort_equals_nasdaq_effort"])
+        self.assertFalse(report["implementation_boundary"]["generic_40_tick_span_proxy_is_vendor_40_range"])
+        self.assertFalse(report["implementation_boundary"]["generic_moving_average_is_deep_m_effort"])
+        self.assertFalse(report["implementation_boundary"]["live_signal_enabled"])
 
     def test_deep_trades_requires_mbo_and_dxfeed_level_two(self):
         text=self.sources["BIG-TRADES-HELP"]["content"]

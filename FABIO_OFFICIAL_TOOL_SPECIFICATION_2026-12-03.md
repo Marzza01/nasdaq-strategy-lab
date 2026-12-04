@@ -20,7 +20,7 @@ The public page provides lesson titles and short descriptions, not the full less
 | Tool | Officially documented behavior / configuration | Source-faithful boundary |
 |---|---|---|
 | Deep-M IVB | RTH opening range 15/30/60m; 30m recommended. Protection and exit projections after breakout; optional reaction zones; neutral/positive/negative bias summary; Protection, Ext. Avg, Ext. Std-1 outputs; zone forward extension configurable. | Proprietary historical/statistical calculation is not published. These projection levels are not automatically stop-loss levels. No coefficients, acceptance rule, trigger or invalidation formula inferred. |
-| Deep-M Effort (NQ) | Proprietary NQ-only, pre-optimized for 40 Range; purple = downside path of least resistance, green = upside; built-in dynamic MA; core logic not adjustable; cosmetic settings and alerts available. | Formula, MA values, zone generation/expiry and thresholds unavailable. Do not replace with a generic MA/40-range proxy and call it Deep-M Effort. |
+| Deep-M Effort (NQ) | Proprietary NQ-only, pre-optimized for 40 Range; purple = downside path of least resistance, green = upside; built-in dynamic MA; core logic not adjustable. Visual settings include MA above/below colors, Auto Color None/Slope, line style/width and labels. Alerts can notify on directional-bias changes by sound or message. | Formula, MA period/value, zone generation/expiry and alert thresholds unavailable. The IQCapital interview term NASDAQ Effort has not been proven to be this exact vendor indicator. Do not replace with a generic MA/40-range proxy and call it Deep-M Effort. |
 | Big Trades / Deep Trades | Big Trades marks large aggressive executions. Deep Trades adds the passive side/context and interaction markers. Requires MBO: Rithmic L1/L2 or dxFeed L2; dxFeed L1 unsupported; DOM Type MBO required. Automatic filter thresholds can be computed with Big Trades Analysis; Low/Medium/Strong intensity. | Existing print-only NQ/ES sample cannot reconstruct MBO passive liquidity or proprietary markers. Max-print threshold remains only a weak proxy. |
 | Speed of Tape | Input = Volume, Orders or Trades; min/max filters; measurement interval in seconds; standard-deviation filter; bullish/bearish activity visualization. | Fabio-specific interval/filter values and exact decision rule remain unknown. |
 | Deep Print / Footprint | Price-level executed volume; total volume, Ask/Bid split, delta and imbalance views. | Exact Fabio chart template and imbalance thresholds not verified. |
@@ -125,7 +125,7 @@ This is a separate model family, not merely another name for the longer trend/dr
 - The example uses multiple targets, a partial around 50% of the intended move and a runner; an opposing area can be used as evidence of exhaustion and a reason to take profit.
 - The transcript gives one selected example cluster of 6R gross gains against 2R losses. This is not a verified expectancy, complete sample or backtest result.
 
-The official Deep-M Effort (NQ) Help Center specifies that the vendor study is pre-optimized for NQ 40 Range, with purple downside and green upside zones and a built-in dynamic moving average. The formula and thresholds remain proprietary. Do not equate the visible color zones to an exact algorithmic trigger unless the chart/audio and vendor study version are verified.
+The official Deep-M Effort (NQ) Help Center (updated Nov 19, 2026) specifies a proprietary, pre-optimized NQ 40 Range study, purple downside and green upside path-of-least-resistance zones, and a dynamically adjusted built-in moving average. It now documents sound/message alerts when directional bias changes and visual MA options (above/below colors, Auto Color None/Slope, line style/width and labels); core logic is not user-adjustable. The formula, MA period/value, zone creation/expiry and alert thresholds remain undisclosed. The IQCapital interview calls a separate confirmation NASDAQ Effort; the available sources do not prove that this name maps to the vendor product Deep-M Effort (NQ). Do not assume equivalence.
 
 ## 10. Five structural edges and portfolio-level diversity
 
@@ -276,3 +276,8 @@ See `FABIO_MBO_DATA_ACCESS_AND_SAMPLE_AUDIT_2026-12-04.md` and `reports/fabio_mb
 TicksStart advertises NQ/MNQ weekly Parquet MBO and a free sample week, but its site says sample downloads are paused until 2026-12-05. Treat this as a vendor lead only; verify license, exact date/contract coverage and data quality before use. No purchase or account access was attempted.
 
 **Gate:** do not build iceberg, queue or passive-side features from print-only/MBP-10 data. First acquire an authorized NQ/MNQ MBO sample, verify the FIX/MDP3 schema and timestamp precision (CME?s page says milliseconds in one place and nanoseconds in another), implement order lifecycle/book replay, and test sequence/snapshot recovery. An ES sample can test a generic decoder but cannot validate NQ behavior.
+
+
+## NASDAQ Effort name boundary - 2026-12-04
+
+Do not assume the interview's NASDAQ Effort confirmation is the same product as official Deep-M Effort (NQ), or that either is the Deep Effort model in My Signature Orderflow Model. The available sources provide no author/vendor alias mapping. See FABIO_NASDAQ_EFFORT_NAME_RECONCILIATION_2026-12-04.md.
