@@ -1,0 +1,49 @@
+{
+  "status": "geometric_range_nesting_inventory_only",
+  "primary_candidate_ranges": 137,
+  "unique_primary_events": 6,
+  "candidate_ranges_contained_by_any_higher_tf_candidate": 78,
+  "candidate_ranges_containing_any_lower_tf_candidate": 47,
+  "candidate_ranges_with_both_relations": 35,
+  "by_timeframe": {
+    "15m": {
+      "candidate_ranges": 48,
+      "contained_by_higher_tf_candidate": 32,
+      "contains_lower_tf_candidates": 0,
+      "both_relations": 0
+    },
+    "1h": {
+      "candidate_ranges": 47,
+      "contained_by_higher_tf_candidate": 31,
+      "contains_lower_tf_candidates": 28,
+      "both_relations": 28
+    },
+    "4h": {
+      "candidate_ranges": 19,
+      "contained_by_higher_tf_candidate": 11,
+      "contains_lower_tf_candidates": 11,
+      "both_relations": 7
+    },
+    "1d": {
+      "candidate_ranges": 22,
+      "contained_by_higher_tf_candidate": 4,
+      "contains_lower_tf_candidates": 7,
+      "both_relations": 0
+    },
+    "1w": {
+      "candidate_ranges": 1,
+      "contained_by_higher_tf_candidate": 0,
+      "contains_lower_tf_candidates": 1,
+      "both_relations": 0
+    }
+  },
+  "source_external_internal_adjudications": 0,
+  "trade_signals": 0,
+  "limitations": [
+    "A geometric containing range is not automatically the source-defined external range.",
+    "A contained range is not automatically source-defined internal structure.",
+    "Pivot widths 1 and 2 remain candidate-generation sensitivities, not Fede rules.",
+    "Several candidate ranges can contain one another; no unique range hierarchy is selected.",
+    "The June 3 event has only one prior completed weekly candle and no weekly range candidate."
+  ]
+}

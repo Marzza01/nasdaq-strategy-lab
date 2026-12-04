@@ -136,14 +136,21 @@
         "reports/fede_b2026_manual_review_6_unique_audit.json",
         "reports/fede_daily_bias_priority_review_2026-12-03.json",
         "reports/fede_smt_event_context_review_2026-12-03.json",
-        "test_fede_b2026_bias_smt_gallery.py"
+        "test_fede_b2026_bias_smt_gallery.py",
+        "fede_b2026_range_nesting_review.py",
+        "test_fede_b2026_range_nesting_review.py",
+        "test_fede_b2026_range_nesting_gallery.py",
+        "FEDE_B2026_RANGE_NESTING_REVIEW_2026-12-03.md",
+        "reports/fede_b2026_range_nesting_candidates_2026-12-03.csv",
+        "reports/fede_b2026_range_nesting_review_2026-12-03.json"
       ],
       "blockers": [
         "Seleccion de rango externo y estructura original pendiente; pares candidatos no son estructura adjudicada",
         "2026-06-03 dispone de una sola semana previa completa (W22, 4 sesiones); no hay secuencia de swings semanales en la muestra continua. La muestra aislada 2026-04-06 a 2026-04-10 no cubre el hueco de 46 d?as y no se mezcla.",
         "Expanded 1W/1D/4H/1H/15m inventory: 324 confirmed pivot candidates and 137 candidate range pairs across six primary events. No external range is selected; pivot widths 1/2 are sensitivities only. June 3 has one prior completed week.",
         "Final deduplicated HTF inventory: 324 pivot candidates and 137 candidate range pairs across 1W/1D/4H/1H/15m; 70 daily/weekly pivots and 23 daily/weekly pairs. The six-event gallery now embeds the candidates; none is selected as external range.",
-        "The gallery exposes 324 confirmed pivot candidates and 137 candidate range pairs across 1W/1D/4H/1H/15m. No external range is selected. Candidate ranges show 117/137 with at least one pre-freeze close beyond and 115/137 with at least one post-freeze close beyond; this is candidate sensitivity evidence, not external/internal adjudication."
+        "The gallery exposes 324 confirmed pivot candidates and 137 candidate range pairs across 1W/1D/4H/1H/15m. No external range is selected. Candidate ranges show 117/137 with at least one pre-freeze close beyond and 115/137 with at least one post-freeze close beyond; this is candidate sensitivity evidence, not external/internal adjudication.",
+        "Geometric nesting inventory now covers all 137 primary candidate ranges: 78 are contained by at least one higher-TF candidate, 47 contain at least one lower-TF candidate, and 35 have both relationships. This is a hierarchy aid only; it does not adjudicate external/internal structure or select a dealing range."
       ]
     },
     {

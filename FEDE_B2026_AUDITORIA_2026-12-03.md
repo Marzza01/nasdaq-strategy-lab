@@ -100,3 +100,10 @@ The structure candidate inventory contains 324 confirmed pivots and 137 range pa
 The SMT context view contains 54 primary sensitivity rows (1m/5m/15m by pivot widths 2/3/5) and 232 interval event observations across five of the six primary sweeps. These observations repeat across timeframe/width sensitivities and are not 232 independent divergences. The report retains latest prior SMT candidates and first/last events between penetration and IFVG decision. NQ/ES directional mapping remains unresolved; no Protected High/Low or objective-based SMT expiry is selected. Day 26 says SMT protects the relevant swing in the move sought and expires after the objective, but the relevant swing and target remain manual.
 
 The six-event gallery now includes structure/POI, OB/Breaker lifecycle, SMT/protected-swing candidates, and Daily Bias OHLC context. No Daily Bias, external range, protected swing, SMT direction, OB/Breaker, model, signal or trade is auto-adjudicated.
+
+
+## External/internal range hierarchy candidate review (2026-12-03)
+
+A geometric containment inventory now compares all 137 primary candidate ranges across 1W/1D/4H/1H/15m. Seventy-eight candidates are fully contained by at least one candidate range from a higher timeframe; 47 candidates contain at least one lower-timeframe candidate; 35 have both relations. By timeframe: 15m 32/48 are contained by higher candidates; 1H 31/47; 4H 11/19; Daily 4/22; Weekly 0/1. The one Weekly candidate contains lower-timeframe candidates. These relations are geometric only: they do not prove which swing defines Fede's external dealing range or which swings are internal. No unique hierarchy, external range, BOS/MSS or protected swing is selected.
+
+The nesting inventory is exported to reports/fede_b2026_range_nesting_candidates_2026-12-03.csv and reports/fede_b2026_range_nesting_review_2026-12-03.json. The six-event gallery now displays the higher-timeframe containers and lower-timeframe ranges contained by each candidate. Four unit tests and one gallery integration test passed for this addition.

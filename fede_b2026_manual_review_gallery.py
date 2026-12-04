@@ -14,6 +14,7 @@ from typing import Any
 import pandas as pd
 from fede_b2026_structure_poi_adjudication_packet import write_report as write_structure_poi_report
 from fede_b2026_ob_breaker_lifecycle_audit import write_report as write_ob_breaker_report
+from fede_b2026_range_nesting_review import build_nesting as build_range_nesting, write_report as write_range_nesting_report
 
 from fede_b2026_manual_adjudication_packet import MANUAL_DECISION_FIELDS
 
@@ -68,6 +69,21 @@ def load_structure_poi_assets(root: Path, packet: pd.DataFrame) -> dict[str, Any
     data["poi_candidates"] = data["poi"].loc[
         data["poi"].conservative_fvg_poi_evidence_candidate.astype(str).str.lower().isin({"true","1"})
     ].copy()
+    nesting, nesting_summary = build_range_nesting()
+    if len(nesting) != len(data["ranges"]):
+        raise ValueError("range nesting inventory does not match primary candidate ranges")
+    merge_keys=["event_id","timeframe_label","pivot_width","low_pivot_et","high_pivot_et"]
+    nesting_fields=[
+        "higher_tf_container_count","higher_tf_containing_timeframes",
+        "lower_tf_contained_candidate_count","lower_tf_contained_timeframes","nesting_observation"
+    ]
+    data["ranges"]=data["ranges"].merge(
+        nesting[merge_keys+nesting_fields],on=merge_keys,how="left",validate="one_to_one"
+    )
+    if data["ranges"][nesting_fields].isna().any().any():
+        raise ValueError("one or more range candidates lack nesting evidence")
+    data["range_nesting"]=nesting
+    data["range_nesting_summary"]=nesting_summary
     if (len(data["pivots"])!=summary_json["primary_pivot_candidate_rows"] or
         len(data["ranges"])!=summary_json["primary_range_candidate_pairs"] or
         len(data["poi_candidates"])!=summary_json["conservative_fvg_poi_evidence_candidates"]):
@@ -113,7 +129,9 @@ def _structure_poi_html(event_id: str, assets: dict[str, Any]) -> str:
             f"<td>{float(item.low_price):,.2f}<br><small>{html.escape(pd.Timestamp(item.low_pivot_et).strftime('%m-%d %H:%M'))}</small></td>"
             f"<td>{float(item.high_price):,.2f}<br><small>{html.escape(pd.Timestamp(item.high_pivot_et).strftime('%m-%d %H:%M'))}</small></td>"
             f"<td>{float(item.range_height_points):,.2f}</td><td>{html.escape(str(item.decision_close_location))}</td>"
-            f"<td>{html.escape(str(item.pre_last_close_location))} / {html.escape(str(item.post_last_close_location))}</td></tr>"
+            f"<td>{html.escape(str(item.pre_last_close_location))} / {html.escape(str(item.post_last_close_location))}</td>"
+            f"<td>{int(item.higher_tf_container_count)} ({html.escape(str(item.higher_tf_containing_timeframes) or '?')})</td>"
+            f"<td>{int(item.lower_tf_contained_candidate_count)} ({html.escape(str(item.lower_tf_contained_timeframes) or '?')})</td></tr>"
         )
     if pois.empty:
         poi_html=('<p class="poi-none">No hay candidato en el filtro conservador FVG-only. '
@@ -136,7 +154,8 @@ def _structure_poi_html(event_id: str, assets: dict[str, Any]) -> str:
     links=('<p class="asset-links">'
         '<a href="../fede_b2026_structure_pivot_candidates_2026-12-03.csv">CSV pivotes</a> ? '
         '<a href="../fede_b2026_structure_range_candidates_2026-12-03.csv">CSV rangos</a> ? '
-        '<a href="../fede_b2026_fvg_poi_candidates_2026-12-03.csv">CSV POI</a></p>')
+        '<a href="../fede_b2026_fvg_poi_candidates_2026-12-03.csv">CSV POI</a> | '
+        '<a href="../fede_b2026_range_nesting_candidates_2026-12-03.csv">CSV jerarquia de rangos</a></p>')
     return (
         '<section class="structure-evidence"><h3>Evidencia causal de estructura y POI (sin adjudicacion)</h3>'
         f'<p><b>Velas semanales previas:</b> {int(summary.weekly_bar_count)} ? '
@@ -144,6 +163,11 @@ def _structure_poi_html(event_id: str, assets: dict[str, Any]) -> str:
         f'<b>Pares de rango candidatos:</b> {int(summary.candidate_structure_range_pairs)} ? '
         f'<b>FVG-POI conservadores:</b> {int(summary.conservative_fvg_poi_evidence_candidates)}</p>'
         f'<p><b>Pares por temporalidad:</b> {html.escape(range_counts)}</p>'
+        f'<p><b>Contencion entre TF:</b> {assets["range_nesting_summary"]["candidate_ranges_contained_by_any_higher_tf_candidate"]}/'
+        f'{assets["range_nesting_summary"]["primary_candidate_ranges"]} rangos contenidos por candidato superior; '
+        f'{assets["range_nesting_summary"]["candidate_ranges_containing_any_lower_tf_candidate"]} contienen candidatos inferiores; '
+        f'{assets["range_nesting_summary"]["candidate_ranges_with_both_relations"]} tienen ambas relaciones.</p>'
+        '<p class="structure-note">Contencion geometrica no equivale a estructura externa/interna segun Fede.</p>'
         '<p class="structure-note">Pivotes confirmados antes de la penetracion y al cierre IFVG. '
         'Anchos 1/2 son sensibilidades de inventario, no reglas de Fede. No se selecciona rango externo, '
         'BOS/MSS ni swing protegido.</p>'
@@ -154,6 +178,7 @@ def _structure_poi_html(event_id: str, assets: dict[str, Any]) -> str:
         '<details><summary>Ver todos los pares de rango candidatos (sin seleccionar)</summary>'
         '<div class="table-wrap"><table class="structure-table"><thead><tr>'
         '<th>TF</th><th>Width</th><th>Low</th><th>High</th><th>Rango (pt)</th><th>Cierre IFVG</th><th>Ultimo cierre pre/post</th>'
+        '<th>TF superiores que contienen</th><th>Candidatos TF inferiores contenidos</th>'
         '</tr></thead><tbody>'+"".join(range_rows)+"</tbody></table></div></details>"
         '<details open><summary>Candidatos FVG-POI conservadores (no adjudicados)</summary>'
         +poi_html+'</details>'+links+
@@ -502,6 +527,10 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         "structure_poi_evidence_included": structure_poi is not None,
         "structure_pivot_candidates": int(len(structure_poi["pivots"])) if structure_poi is not None else 0,
         "structure_range_candidates": int(len(structure_poi["ranges"])) if structure_poi is not None else 0,
+        "range_nesting_candidates": int(len(structure_poi["range_nesting"])) if structure_poi is not None else 0,
+        "range_candidates_contained_by_higher_tf_candidate": int(structure_poi["range_nesting_summary"]["candidate_ranges_contained_by_any_higher_tf_candidate"]) if structure_poi is not None else 0,
+        "range_candidates_containing_lower_tf_candidates": int(structure_poi["range_nesting_summary"]["candidate_ranges_containing_any_lower_tf_candidate"]) if structure_poi is not None else 0,
+        "manual_external_range_selections": 0,
         "fvg_poi_candidates": int(len(structure_poi["poi_candidates"])) if structure_poi is not None else 0,
         "manual_structure_labels_populated": 0,
         "ob_breaker_lifecycle_evidence_included": ob_breaker is not None,
@@ -530,6 +559,7 @@ def main() -> None:
     packet = pd.read_csv(PACKET, keep_default_na=False)
     charts = pd.read_csv(CHART_INDEX, keep_default_na=False)
     write_structure_poi_report()
+    write_range_nesting_report()
     structure_poi = load_structure_poi_assets(ROOT, packet)
     ob_zones, ob_anchors, ob_summary = write_ob_breaker_report()
     ob_breaker = {"zones": ob_zones, "anchors": ob_anchors, "summary": ob_summary}
