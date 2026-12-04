@@ -39,7 +39,10 @@
         "fede_exact_variant_context.py",
         "reports/fede_exact_variant_context_2026-12-03.json",
         "fede_ifvg_geometry_verification.py",
-        "reports/fede_ifvg_geometry_verification_2026-12-03.json"
+        "reports/fede_ifvg_geometry_verification_2026-12-03.json",
+        "METHODOLOGY_PREWINDOW_REVIEW_AND_INTAKE_GUARD_2026-12-03.md",
+        "fede_prewindow_blind_review.py",
+        "reports/fede_prewindow_blind_review/evidence.json"
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",
@@ -426,8 +429,13 @@
         "A10"
       ],
       "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "METHODOLOGY_PREWINDOW_REVIEW_AND_INTAKE_GUARD_2026-12-03.md",
+        "fabio_multiday_intake.py"
+      ],
+      "blockers": [
+        "Full observed matched RTH pair weeks required; no new source data acquired"
+      ]
     },
     {
       "id": "A10",

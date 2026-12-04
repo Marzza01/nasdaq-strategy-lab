@@ -39,6 +39,8 @@ def validate_tick_file(path: Path) -> dict:
         raise ValueError(f"{path.name} missing fields: {sorted(missing)}")
     if not isinstance(frame["ts"].dtype,pd.DatetimeTZDtype):
         raise ValueError(f"{path.name} timestamps must be timezone-aware in the source file")
+    if frame.empty:
+        raise ValueError(f"{path.name} contains no executions")
     df=frame.copy()
     df["ts"]=pd.to_datetime(df["ts"],utc=True,errors="coerce")
     if df["ts"].isna().any():
@@ -129,6 +131,14 @@ def build_inventory(directory: Path) -> dict:
     dates=sorted({r["filename_date"] for r in rows if r["validation"]=="pass"})
     weeks=sorted({pd.Timestamp(d).isocalendar().year*100+pd.Timestamp(d).isocalendar().week for d in dates})
     valid_pairs=[p for p in pairs if p["same_contract_code"] and p["both_valid"]]
+    # Require matched dates with observed full ordinary RTH coverage in both instruments.
+    # Multiple contract pairs on one date or unpaired dates in other weeks do not qualify.
+    by_file={r["file"]:r for r in rows}
+    full_pairs=[p for p in valid_pairs if all(
+        by_file[p[key]]["rth_minutes_with_prints_filename_date"]==EXPECTED_RTH_MINUTES
+        for key in ("nq_file","es_file"))]
+    full_dates=sorted({p["date"] for p in full_pairs})
+    full_weeks=sorted({pd.Timestamp(d).isocalendar().year*100+pd.Timestamp(d).isocalendar().week for d in full_dates})
     if not rows: status="no_recognized_tick_files"
     elif len(dates)==1: status="one_session_only_descriptive"
     elif len(weeks)==1: status="multiple_sessions_within_one_iso_week"
@@ -140,8 +150,10 @@ def build_inventory(directory: Path) -> dict:
         "nq_es_pairs":len(pairs),"valid_same_contract_pairs":len(valid_pairs),
         "pairs":pairs,"multiple_sessions_present":len(dates)>1,
         "multiple_iso_weeks_present":len(weeks)>1,
-        "multiweek_orderflow_research_ready":len(weeks)>1 and len(valid_pairs)>1,
-        "readiness_note":"Multiple ISO weeks and paired dated-contract files are a minimum intake condition, not proof of sufficient statistical power or profitability.",
+        "full_observed_rth_pair_dates":full_dates,
+        "full_observed_rth_pair_weeks":[str(w) for w in full_weeks],
+        "multiweek_orderflow_research_ready":len(full_weeks)>1,
+        "readiness_note":"Full observed ordinary RTH paired dates across distinct ISO weeks are a minimum intake condition; not proof of feed completeness, early-close calendar coverage, statistical power or profitability.",
         "required_trade_fields":["timezone-aware ts","price","volume","bid_sz","ask_sz","trade_count","symbol/contract"],
         "additional_quote_fields_for_BBO_MBP":["ts","bid_price","ask_price","bid_size","ask_size","symbol/contract","sequence_number"],
         "data_use_limits":["Do not merge continuous ratio-adjusted OHLCV into executed-delta research.",
