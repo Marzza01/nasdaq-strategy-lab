@@ -29,6 +29,7 @@ are retained as history.
   one-sweeps/other-does-not divergence between correlated pairs. 2025 primary IFVG
   videos define continuation and rebalance variants, but they remain version-scoped.
   Daily Bias calculation, CISD anchor conflict and the distinct-but-undefined VPR/BPR terms remain unresolved.
+- Fede 2024 IFVG entry research: `FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md` documents three descriptive historical entry patterns and the A+ bias/liquidity/BOS-CHoCH/discount-POI framework. The 2024 rules remain separate from the simplified 2025 checklist and definitive 2026 model; 8 focused tests pass.
 - Fede B-2026: six unique event candidates were reviewed for chronology; only one
   has a distinct in-window sweep/reclaim/IFVG sequence. No source-specific event
   adjudication or model pass is complete. Daily Bias, HTF swings, liquidity, POI,

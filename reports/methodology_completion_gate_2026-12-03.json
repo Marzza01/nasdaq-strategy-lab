@@ -84,7 +84,9 @@
         "caption_sha256": "4c4e64d89a568092bc5f5085a4b2bb392666a063130b44b4618b16d0ad8e27ed",
         "review": "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md",
         "scope": "Historical version only; do not merge into definitive 2026 model",
-        "unresolved_terms": ["VPR"]
+        "unresolved_terms": [
+          "VPR"
+        ]
       },
       "historical_2024_unicorn_video": {
         "title": "ICT Unicorn Model x IFVG En Espanol",
@@ -153,21 +155,46 @@
         "short_entries": 7,
         "first_50_video_ids_match_caption_archive": true,
         "caption_archive_unique_video_ids": 50,
-        "linked_from_primary_video_ids": ["VKhWcTvovCc", "4pTAGalGa9U"]
+        "linked_from_primary_video_ids": [
+          "VKhWcTvovCc",
+          "4pTAGalGa9U"
+        ]
+      },
+      "historical_2024_ifvg_entry_types_video": {
+        "title": "Los 3 Tipos De Entradas IFVG Estrategia",
+        "video_id": "g_2-xiQZVOs",
+        "upload_date": "2024-04-10",
+        "duration_seconds": 593,
+        "caption_track": "es-orig",
+        "caption_cue_timestamps": 559,
+        "caption_sha256": "25ff1bd07b71b8b9ab86b5fd9f1566d63549a148e36af70573629fa48e9a5edd",
+        "review": "FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md",
+        "scope": "Historical 2024 primary captions; three descriptive entry patterns, not confirmed as definitive 2026 model families"
+      },
+      "historical_2024_a_plus_confirmations_video": {
+        "title": "Las 4 Mejores CONFIRMACIONES Para Un Set Up A+",
+        "video_id": "bCt1oslhvY4",
+        "upload_date": "2024-04-14",
+        "duration_seconds": 445,
+        "caption_track": "es-orig",
+        "caption_cue_timestamps": 391,
+        "caption_sha256": "a88100ae6bfe4f58fa4ace24d53f75340aad1370bb53a935de4c2134e7e26af1",
+        "review": "FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md",
+        "scope": "Historical 2024 A+ framework; four confirmations described in captions, IFVG is execution trigger"
       }
     },
     "areas": [
       {
         "topic": "Daily external/internal liquidity",
         "status": "definition_confirmed_selection_open",
-        "confirmed": "Daily internal liquidity is a three-candle FVG; external liquidity is a relevant Daily swing high/low. Day 22 also gives a frame-scoped 4H example; preserve timeframe labels.",
-        "open": "Which swing/FVG Fede selected on each chart/event; full history before 2026-05-26; exact range boundaries."
+        "confirmed": "Daily internal liquidity is a three-candle FVG; external liquidity is a relevant Daily swing high/low. Day 22 also gives a frame-scoped 4H example; preserve timeframe labels. The 2024 A+ video defines an external swing low/high relative to adjacent candles and describes price moving from external liquidity toward internal FVG liquidity or opposite-side external liquidity; treat this as the source's directional framework, not a guaranteed outcome.",
+        "open": "Which swing/FVG Fede selected on each chart/event; full history before 2026-05-26; exact range boundaries. Exact 2026 swing selection and whether the same adjacent-candle pivot definition applies remain unverified."
       },
       {
         "topic": "Daily Bias",
         "status": "historical_2024_rule_confirmed_2025_2026_calculation_open",
-        "confirmed": "The 2024 public strategy video uses Previous Day Candle Close as a historical directional filter. The 2025 IFVG videos require a clear Daily Bias, and Day 35 describes Daily/4H/1H alignment with 15m confirmation, but the 2025 IFVG videos do not define the calculation.",
-        "open": "Whether the definitive 2026 model uses Previous Day Candle Close, PDH/PDL, or another calculation. Do not hard-code the historical 2024 rule without 2026-source confirmation."
+        "confirmed": "The 2024 public strategy video uses Previous Day Candle Close as a historical directional filter. The 2025 IFVG videos require a clear Daily Bias, and Day 35 describes Daily/4H/1H alignment with 15m confirmation, but the 2025 IFVG videos do not define the calculation. The April 2024 A+ source describes bias using Daily and 4H/1H structure, refined with 15m context; it does not establish a definitive 2026 calculation.",
+        "open": "Whether the definitive 2026 model uses Previous Day Candle Close, PDH/PDL, or another calculation. Do not hard-code the historical 2024 rule without 2026-source confirmation. Whether the definitive 2026 model uses this same structure hierarchy and exact swing selector remains open."
       },
       {
         "topic": "Order Blocks",
@@ -200,8 +227,8 @@
       {
         "topic": "IFVG / POI path",
         "status": "core_geometry_confirmed_visual_selection_open",
-        "confirmed": "Day 28 and the July 2025 IFVG tutorial confirm body close through the FVG boundary; wick alone does not. The 2025 tutorial defines three-candle wick geometry, liquidity sweep, one unique FVG on path, market entry at IFVG invalidation close, last-swing stop and nearest-liquidity target. The August 2025 video separates continuation and rebalance models, adds minimum 5m HTF FVG reaction, lower-timeframe IFVG, Dragon Liquidity and no-obstacle target selection. The 2024 Unicorn video adds historical Breaker+FVG confluence followed by lower-timeframe IFVG; keep all versions scoped.",
-        "open": "Which FVG/POI is visually clear/relevant and source-matched for each event. The historical 2024 video also uses an undefined VPR label distinct from IFVG and MSS; preserve as unresolved and do not infer BPR."
+        "confirmed": "Day 28 and the July 2025 IFVG tutorial confirm body close through the FVG boundary; wick alone does not. The 2025 tutorial defines three-candle wick geometry, liquidity sweep, one unique FVG on path, market entry at IFVG invalidation close, last-swing stop and nearest-liquidity target. The August 2025 video separates continuation and rebalance models, adds minimum 5m HTF FVG reaction, lower-timeframe IFVG, Dragon Liquidity and no-obstacle target selection. The 2024 Unicorn video adds historical Breaker+FVG confluence followed by lower-timeframe IFVG; keep all versions scoped. The April 2024 three-entry source documents three descriptive historical patterns: 15m structure break plus discount/POI retracement and lower-timeframe IFVG; London swing-low sweep during New York with 15m/1H/4H alignment and 2m IFVG/one unique FVG path; and 15m CHoCH/retracement with liquidity take, FVG reaction and lower-timeframe IFVG. These are descriptive labels, not official model names.",
+        "open": "Which FVG/POI is visually clear/relevant and source-matched for each event. The historical 2024 video also uses an undefined VPR label distinct from IFVG and MSS; preserve as unresolved and do not infer BPR. Whether these historical patterns map to the definitive 2026 model families, and their exact chart-level entry/stop/target selections, remains open."
       },
       {
         "topic": "Definitive 2026 models and risk",
@@ -219,8 +246,8 @@
       {
         "topic": "BOS / CHoCH / MSS",
         "status": "historical_definition_confirmed_current_scope_open",
-        "confirmed": "Day 9: BOS is continuation; bullish HH or bearish LL continuation break; a full candle close beyond prior high/low is required, wick-only penetration is not BOS. CHoCH/MSS is described as change of character/market structure shift.",
-        "open": "Exact swing selection, timeframe hierarchy and whether the 2026 model uses the same swing/close definition need Day 32/47 chart adjudication."
+        "confirmed": "Day 9: BOS is continuation; bullish HH or bearish LL continuation break; a full candle close beyond prior high/low is required, wick-only penetration is not BOS. CHoCH/MSS is described as change of character/market structure shift. The April 2024 A+ source explicitly uses 15m BOS/CHoCH with 1D/4H/1H context and says liquidity take and structure break can occur in either order; it also defines external swing examples relative to adjacent candles.",
+        "open": "Exact swing selection, timeframe hierarchy and whether the 2026 model uses the same swing/close definition need Day 32/47 chart adjudication. Whether BOS/CHoCH remains a separate required step in the definitive 2026 models and how exact chart swings are selected remains open."
       },
       {
         "topic": "News Data High / Data Low",
@@ -283,7 +310,8 @@
       "No blank mandatory source decision fields",
       "50/50 caption recovery is a source inventory milestone, not chart-event adjudication; keep source-matched audio/chart selection as a separate gate.",
       "Model 3 visual review and risk-plan slide are source-confirmed; six-event gallery remains a separate manual adjudication gate.",
-      "Reconcile 19:45 chart measurement 2.55R with nearby automatic caption approximately 1:1.3 before treating example R:R as evidence."
+      "Reconcile 19:45 chart measurement 2.55R with nearby automatic caption approximately 1:1.3 before treating example R:R as evidence.",
+      "Compare the 2024 three IFVG entry patterns and A+ confirmations against the definitive 2026 models without importing historical rules automatically."
     ],
     "tool_inventory_file": "reports/fede_tool_source_inventory_2026-12-03.json",
     "tool_inventory_count": 14,

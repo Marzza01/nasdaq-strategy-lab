@@ -1,0 +1,150 @@
+{
+  "id": "FEDE-2024-IFVG-ENTRY-TYPES-A-PLUS-CONFIRMATIONS-2026-12-04",
+  "status": "primary_2024_caption_review_historical_version_only",
+  "sources": [
+    {
+      "role": "three_ifvg_entry_types",
+      "title": "Los 3 Tipos De Entradas IFVG Estrategia",
+      "video_id": "g_2-xiQZVOs",
+      "url": "https://www.youtube.com/watch?v=g_2-xiQZVOs",
+      "upload_date": "2024-04-10",
+      "duration_seconds": 593,
+      "caption_track": "es-orig",
+      "caption_cue_timestamps": 559,
+      "sha256": "25ff1bd07b71b8b9ab86b5fd9f1566d63549a148e36af70573629fa48e9a5edd"
+    },
+    {
+      "role": "four_a_plus_confirmations",
+      "title": "Las 4 Mejores CONFIRMACIONES Para Un Set Up A+",
+      "video_id": "bCt1oslhvY4",
+      "url": "https://www.youtube.com/watch?v=bCt1oslhvY4",
+      "upload_date": "2024-04-14",
+      "duration_seconds": 445,
+      "caption_track": "es-orig",
+      "caption_cue_timestamps": 391,
+      "sha256": "a88100ae6bfe4f58fa4ace24d53f75340aad1370bb53a935de4c2134e7e26af1"
+    }
+  ],
+  "three_entry_models": [
+    {
+      "id": "M1",
+      "label": "Structure break, discount retracement and IFVG",
+      "evidence_timestamps": [
+        "00:01:37-00:02:47",
+        "00:03:16-00:04:27"
+      ],
+      "sequence": [
+        "Higher-timeframe directional bias",
+        "Relevant liquidity reference (example: PDL)",
+        "15m structure break",
+        "Retracement to discount",
+        "Prefer overlap with FVG/OB/Breaker POI",
+        "Lower-timeframe IFVG execution"
+      ],
+      "example_management": "Long stop below relevant low; target a swing high.",
+      "nuance": "A separate example shows discount with only a minor liquidity take; not equivalent to a clear external sweep."
+    },
+    {
+      "id": "M2",
+      "label": "London liquidity sweep and New York continuation",
+      "evidence_timestamps": [
+        "00:04:29-00:06:05"
+      ],
+      "sequence": [
+        "London forms a higher high",
+        "New York takes the last London swing low before moving higher, aligned with bias",
+        "15m/1H/4H alignment",
+        "2m IFVG execution",
+        "One unique FVG on path to liquidity"
+      ],
+      "example_management": "Stop below IFVG-creating candle; target equal highs / first relevant 15m swing high.",
+      "nuance": "Session and timeframe details are one example, not universal requirements."
+    },
+    {
+      "id": "M3",
+      "label": "15m CHoCH, retracement, liquidity take and FVG reaction",
+      "evidence_timestamps": [
+        "00:06:05-00:08:12",
+        "00:08:12-00:09:11"
+      ],
+      "sequence": [
+        "15m CHoCH followed by retracement",
+        "Combine relevant liquidity take and FVG reaction",
+        "Lower-timeframe IFVG execution (3m example)",
+        "Target relevant liquidity"
+      ],
+      "example_management": "Long stop below relevant low or IFVG candle; bearish example uses stop above last swing high and equal-low target.",
+      "nuance": "Fede calls this his preferred context; it may be attractive outside discount when structure, impulse and liquidity/FVG context align. The final bearish London example is treated as a variant, not a fourth model."
+    }
+  ],
+  "four_a_plus_confirmations": [
+    {
+      "step": 1,
+      "name": "Bias / higher-timeframe structure",
+      "evidence_timestamps": [
+        "00:00:20-00:01:24",
+        "00:02:55-00:03:21",
+        "00:05:43-00:05:55"
+      ],
+      "details": [
+        "Daily and 4H/1H structure; 15m refines context",
+        "Distinguish external from internal structure/liquidity"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "External liquidity take",
+      "evidence_timestamps": [
+        "00:00:39-00:01:13",
+        "00:01:24-00:01:38",
+        "00:05:56-00:06:03"
+      ],
+      "details": [
+        "External swing low described as below adjacent candles; external swing high above adjacent candles",
+        "After an external take, price may seek internal FVG liquidity or opposite-side external liquidity"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "BOS / CHoCH",
+      "evidence_timestamps": [
+        "00:01:40-00:02:19",
+        "00:03:07-00:03:21",
+        "00:06:14-00:06:43"
+      ],
+      "details": [
+        "15m BOS/CHoCH used with broader 1H/4H context",
+        "Liquidity take and BOS may occur in either order; no rigid sequence is required"
+      ]
+    },
+    {
+      "step": 4,
+      "name": "Discount location and relevant POI",
+      "evidence_timestamps": [
+        "00:02:20-00:02:55",
+        "00:03:56-00:04:24",
+        "00:06:43-00:06:53"
+      ],
+      "details": [
+        "Seek retracement into discount",
+        "Confluence may be FVG, Order Block or Breaker",
+        "Captions explicitly discuss discount-side examples; symmetric premium-side short rule is not fully specified"
+      ]
+    }
+  ],
+  "execution_trigger": "Lower-timeframe IFVG is the execution trigger after the confluences, not a fifth A+ confirmation.",
+  "version_comparison": {
+    "2024_A_plus": "Bias, external liquidity, BOS/CHoCH, discount/POI; lower-timeframe IFVG is execution.",
+    "2025_simplified": "Daily Bias, liquidity sweep, reaction from 5m+ FVG, lower-timeframe IFVG; BOS/CHoCH is not a separate numbered step.",
+    "2026_boundary": "Neither historical presentation is automatically the definitive 2026 method."
+  },
+  "unverified_claims": [
+    "Fede's self-reported >80% effectiveness and 7 trades / 5 wins are not independently verified.",
+    "SMT with SPX appears in one trade example as confluence/discretionary management, not a mandatory A+ step.",
+    "No universal risk percentage, fixed R multiple, maximum trade count, objective early-exit threshold or deterministic target-ranking formula is specified."
+  ],
+  "implementation_decision": "Preserve as a versioned 2024 primary-caption reference. Do not merge into the definitive 2026 method or activate detectors without original chart/audio adjudication.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}
