@@ -572,8 +572,8 @@
       {
         "topic": "Deep Effort",
         "status": "primary_video_partial_vendor_spec",
-        "confirmed": "VSA effort/result, granular orderflow, absorption vs low-effort progress, trigger/retest areas, daily bias gate, unfilled/countertrend/timing filters; partial+runner example.",
-        "open": "Formula, input data/thresholds, exact zones/stops and current version mapping to NASDAQ Effort/Deep-M Effort."
+        "confirmed": "VSA effort/result, granular orderflow, absorption vs low-effort progress, trigger/retest areas, daily bias gate, unfilled/countertrend/timing filters; partial+runner example. A source-bounded VSA feature module now compares volume effort with price result and enforces pre-framed POI, bias alignment, retest and timing gates for manual review only; numeric thresholds remain caller-supplied.",
+        "open": "Formula, input data/thresholds, exact zones/stops and current version mapping to NASDAQ Effort/Deep-M Effort. No Fabio-defined numeric threshold is available; passive absorption still requires MBO/visual evidence. The module is descriptive only and is not the proprietary Deep-M Effort or NASDAQ Effort indicator."
       },
       {
         "topic": "Deep Trades / MBO",
