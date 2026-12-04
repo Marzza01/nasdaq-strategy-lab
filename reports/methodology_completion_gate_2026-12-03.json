@@ -203,7 +203,38 @@
         "caption_sha256": "cb0e281a28ace7c26cda1cc933c32ab5c4984859cc76811bf89a4d8300a59750",
         "review": "FEDE_CISD_PRIMARY_SOURCE_REVIEW_2026-12-04.md",
         "scope": "Primary 2025 live backtesting corroboration; last opposing candle/series and displacement beyond; exact anchor not explicit"
-      }
+      },
+      "historical_2025_order_block_day18": {
+        "title": "Order Block",
+        "video_id": "cxOu2bcgDjo",
+        "duration_seconds": 1950.32,
+        "caption_track": "es",
+        "caption_type": "YouTube auto-caption",
+        "caption_cues": 2100,
+        "caption_sha256": "28231b6a342005fb89ee3848461927df1516cb32f02643138566d49113db97c5",
+        "review": "FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md",
+        "scope": "Historical 2025 OB identification, quality criteria, decisional/extreme distinction and boundary variants; 2026 applicability open"
+      },
+      "historical_2025_order_block_poi_crosschecks": [
+        {
+          "lesson_day": 31,
+          "title": "Trading plan",
+          "video_id": "8-gG13AyuSA",
+          "duration_seconds": 1374.159,
+          "caption_track": "es",
+          "caption_cues": 1314,
+          "caption_sha256": "0228cbf748902a021f2ebe6177e70b177b84732e43802b05b38020bec39e44c1"
+        },
+        {
+          "lesson_day": 38,
+          "title": "Mi estrategia de por vida",
+          "video_id": "VYPi2B-B7aw",
+          "duration_seconds": 2279.2,
+          "caption_track": "es",
+          "caption_cues": 2350,
+          "caption_sha256": "177feda8e4380e7b0f02ee08b8af62f08dcad21e77eb886eae00a8a03ea3386b"
+        }
+      ]
     },
     "areas": [
       {
@@ -221,8 +252,8 @@
       {
         "topic": "Order Blocks",
         "status": "historical_definition_partial_current_scope_open",
-        "confirmed": "Day 18 describes last opposite candle/series before trend change; historical quality includes inefficiency/FVG, BOS->MSS, liquidity taken before return, no prior mitigation; extreme vs decisional OB.",
-        "open": "Whether these older criteria are mandatory in definitive 2026 strategy; exact body/wick and multi-candle zone boundary; event adjudication."
+        "confirmed": "Day 18 defines an OB historically as the last opposing candle before MSS/CHoCH. Its high-quality filter includes an FVG/inefficiency to revisit, BOS producing MSS, prior liquidity take before formation/return, and no prior mitigation. Day 18 distinguishes decisional OB (last opposing candle before BOS) from extreme OB (last opposing candle before the larger trend change); price may use the decisional level and continue to the extreme. The lesson first allows wick/body or full-candle rectangles, then states body-only as its current practice and recommends 4H->1H->30m refinement. Days 31/38 confirm OB as one possible HTF POI alongside FVG and Breaker.",
+        "open": "Whether Day 18's historical quality criteria remain mandatory in the definitive 2026 method; exact 2026 candle selection for multi-candle opposing series; body/wick/full-candle boundary; decisional/extreme selector; ordering of liquidity take vs OB formation/first retest; whether refinement changes mitigation; partial-fill/first-touch threshold; invalidation and expiry. Do not enable detector until chart/event adjudication."
       },
       {
         "topic": "Breaker Blocks",
@@ -334,7 +365,8 @@
       "Model 3 visual review and risk-plan slide are source-confirmed; six-event gallery remains a separate manual adjudication gate.",
       "Reconcile 19:45 chart measurement 2.55R with nearby automatic caption approximately 1:1.3 before treating example R:R as evidence.",
       "Compare the 2024 three IFVG entry patterns and A+ confirmations against the definitive 2026 models without importing historical rules automatically.",
-      "Resolve CISD reference-candle and multi-candle opposing-series selection by comparing Day 34 with the July 2025 backtesting source; keep automation disabled until original chart/audio confirms the anchor."
+      "Resolve CISD reference-candle and multi-candle opposing-series selection by comparing Day 34 with the July 2025 backtesting source; keep automation disabled until original chart/audio confirms the anchor.",
+      "Confirm the definitive 2026 Order Block candle-selection, zone boundary, mitigation, invalidation and expiry rules; keep Day18 historical decisional/extreme and FVG/BOS/liquidity filters version-scoped until adjudicated."
     ],
     "tool_inventory_file": "reports/fede_tool_source_inventory_2026-12-03.json",
     "tool_inventory_count": 14,

@@ -1,0 +1,139 @@
+{
+  "id": "FEDE-ORDER-BLOCK-PRIMARY-REVIEW-2026-12-04",
+  "status": "historical_primary_criteria_partial_2026_boundary_mitigation_open",
+  "sources": [
+    {
+      "role": "primary_definition",
+      "lesson_day": 18,
+      "title": "Order Block",
+      "video_id": "cxOu2bcgDjo",
+      "url": "https://www.youtube.com/watch?v=cxOu2bcgDjo",
+      "duration_seconds": 1950.32,
+      "caption_track": "es",
+      "caption_type": "YouTube auto-caption",
+      "caption_cues": 2100,
+      "sha256": "28231b6a342005fb89ee3848461927df1516cb32f02643138566d49113db97c5"
+    },
+    {
+      "role": "poi_crosscheck",
+      "lesson_day": 31,
+      "title": "Trading plan",
+      "video_id": "8-gG13AyuSA",
+      "duration_seconds": 1374.159,
+      "caption_track": "es",
+      "caption_type": "YouTube auto-caption",
+      "caption_cues": 1314,
+      "sha256": "0228cbf748902a021f2ebe6177e70b177b84732e43802b05b38020bec39e44c1"
+    },
+    {
+      "role": "poi_crosscheck",
+      "lesson_day": 38,
+      "title": "Mi estrategia de por vida",
+      "video_id": "VYPi2B-B7aw",
+      "duration_seconds": 2279.2,
+      "caption_track": "es",
+      "caption_type": "YouTube auto-caption",
+      "caption_cues": 2350,
+      "sha256": "177feda8e4380e7b0f02ee08b8af62f08dcad21e77eb886eae00a8a03ea3386b"
+    }
+  ],
+  "basic_identification": {
+    "rule": "Last candle opposing the new directional move before MSS/CHoCH; in a bearish shift, the example uses the last bullish candle before the bearish break, and vice versa.",
+    "timestamps": [
+      "00:02:31-00:02:50",
+      "00:03:24-00:03:46"
+    ],
+    "boundary": "Historical identification rule only; not every last opposing candle is automatically high quality."
+  },
+  "high_quality_criteria": [
+    {
+      "rule": "Leave an inefficiency / FVG expected to be revisited or filled.",
+      "timestamps": [
+        "00:05:57-00:06:35"
+      ]
+    },
+    {
+      "rule": "Lead to a BOS that produces an MSS.",
+      "timestamps": [
+        "00:06:35-00:06:42"
+      ]
+    },
+    {
+      "rule": "Liquidity should be taken before OB formation and/or before price returns to touch the OB; the captions describe both relationships, exact order requires chart adjudication.",
+      "timestamps": [
+        "00:06:42-00:06:55"
+      ]
+    },
+    {
+      "rule": "Remain unmitigated; after use, Fede says it is no longer an area of interest.",
+      "timestamps": [
+        "00:06:55-00:07:14"
+      ]
+    }
+  ],
+  "zone_boundary_variants": {
+    "early_lesson": "Draw rectangle around wick of last candle; body-only or body+wick rectangle are both mentioned as discretionary options.",
+    "timestamps": [
+      "00:02:57-00:03:09"
+    ],
+    "stated_current_practice_in_lesson": "Body-only marking.",
+    "current_practice_timestamps": [
+      "00:13:34-00:13:41"
+    ],
+    "refinement": "Refine from 4H to 1H to 30m to isolate the smaller reacting sub-zone.",
+    "refinement_timestamps": [
+      "00:13:19-00:13:34",
+      "00:16:46-00:17:03"
+    ],
+    "definitive_2026_status": "unconfirmed"
+  },
+  "block_types": {
+    "decisional": "Last opposing candle immediately before BOS.",
+    "extreme": "Last opposing candle before the larger trend change / full impulse.",
+    "timestamps": [
+      "00:07:49-00:09:58",
+      "00:14:12-00:14:32"
+    ],
+    "relationship": "Price may use/sweep the decisional block and then continue to the extreme block; these are separate candidate levels.",
+    "version_note": "Fede says the older high-timeframe extreme-block approach could produce too few trades and he no longer used that approach at the time of the lesson."
+  },
+  "cross_source_poi_role": {
+    "day31": {
+      "video_id": "8-gG13AyuSA",
+      "timestamps": [
+        "00:17:11-00:17:20"
+      ],
+      "finding": "FVG, OB and Breaker are possible HTF POIs, including 4H/1H/Daily."
+    },
+    "day38": {
+      "video_id": "VYPi2B-B7aw",
+      "timestamps": [
+        "00:09:09-00:09:20",
+        "00:12:55-00:13:28"
+      ],
+      "finding": "FVG, OB and Breaker are distinct POI options after relevant liquidity sweep; lower-timeframe refinement can isolate a smaller OB."
+    },
+    "trend_filter": "POIs should be aligned with trend and used for continuation; countertrend OBs are discouraged.",
+    "trend_filter_timestamps": [
+      "00:27:10-00:27:31"
+    ]
+  },
+  "related_concepts": {
+    "reject_block": "Reject Block is a wick-oriented rejection label in the 2022 ICT-model source; it is not interchangeable with ordinary Order Block or Breaker Block.",
+    "breaker": "The 2024 Unicorn source partially defines Breaker as the area where price previously broke structure and often rejects; separate lifecycle remains open.",
+    "fvg": "FVG, OB and Breaker are separately named POI types in Day31/Day38."
+  },
+  "unresolved": [
+    "Exact candle selection with multiple opposing candles or a multi-candle series.",
+    "Definitive 2026 zone boundary: body-only, wick/body, full candle, or model/timeframe-specific.",
+    "Deterministic decisional vs extreme selection and qualifying BOS/MSS swing.",
+    "Exact ordering of liquidity take relative to OB formation and first retest.",
+    "Mitigation threshold and whether any touch consumes the zone; refinement/partial-fill semantics.",
+    "Price invalidation, expiry and failed-reaction treatment.",
+    "Whether Day18's FVG/BOS/MSS/liquidity checklist remains mandatory in the definitive 2026 strategy."
+  ],
+  "implementation_decision": "Keep OB selection manual and version-scoped. Do not promote Day18 criteria into definitive 2026 filters without chart/event adjudication. Keep OB, Reject Block and Breaker separate. Automated OB detector remains disabled.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}

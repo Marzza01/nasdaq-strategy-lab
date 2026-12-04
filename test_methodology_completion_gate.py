@@ -100,6 +100,12 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Order Block",cisd["confirmed"])
         self.assertIn("body close",cisd["confirmed"])
         self.assertIn("multi-candle opposing series",cisd["open"])
+        ob=sources["historical_2025_order_block_day18"]
+        self.assertEqual(ob["video_id"],"cxOu2bcgDjo")
+        self.assertEqual(ob["caption_cues"],2100)
+        ob_area={x["topic"]:x for x in self.data["fede"]["areas"]}["Order Blocks"]
+        self.assertIn("decisional OB",ob_area["confirmed"])
+        self.assertIn("refinement changes mitigation",ob_area["open"])
 
     def test_fabio_methods_are_separated_and_mbo_gap_is_explicit(self):
         topics={x["topic"]:x for x in self.data["fabio"]["areas"]}
@@ -120,6 +126,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Compare the 2024 three IFVG entry patterns",self.doc)
         self.assertIn("exact CISD candle/anchor",self.doc)
         self.assertIn("FEDE_CISD_PRIMARY_SOURCE_REVIEW_2026-12-04.md",self.doc)
+        self.assertIn("FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md",self.doc)
+        self.assertIn("Day18's historical OB criteria",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
 
