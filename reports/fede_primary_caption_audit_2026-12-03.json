@@ -1,10 +1,11 @@
 {
-  "status": "five_primary_lesson_caption_sources_recovered_and_timestamp_indexed",
+  "status": "ten_primary_lesson_caption_sources_recovered_and_timestamp_indexed",
   "date": "2026-12-03",
-  "source_count": 5,
+  "source_count": 10,
   "all_expected_sources_available": true,
   "sources": [
     {
+      "source_key": "day18_order_blocks",
       "lesson_day": 18,
       "topic": "Order Blocks",
       "video_id": "cxOu2bcgDjo",
@@ -42,6 +43,7 @@
       "raw_caption_text_committed": false
     },
     {
+      "source_key": "day22_daily_bias",
       "lesson_day": 22,
       "topic": "Daily Bias",
       "video_id": "pF3-VLd0Tgg",
@@ -78,6 +80,92 @@
       "raw_caption_text_committed": false
     },
     {
+      "source_key": "day26_smt_protected_swings",
+      "lesson_day": 26,
+      "topic": "SMT y Protected High/Low",
+      "video_id": "l568b_-taTY",
+      "key_timestamps": [
+        "00:04:06",
+        "00:04:23",
+        "00:05:02",
+        "00:09:00",
+        "00:15:31",
+        "00:15:50",
+        "00:16:24",
+        "00:17:18",
+        "00:17:28",
+        "00:17:42",
+        "00:17:57"
+      ],
+      "findings": [
+        "SMT is a divergence between correlated instruments when one takes a high/low that the other does not; NQ and ES are the principal futures example.",
+        "The presenter treats SMT as an additional confluence, not a standalone entry signal.",
+        "In the illustrated bearish case, higher-timeframe direction, a lower-timeframe SMT, a structure break down and reaction to another FVG support treating the relevant high as protected; the stop belongs beyond that high.",
+        "The SMT/protected reference is relevant only through the intended move; once the target low is reached, the SMT is no longer kept active.",
+        "The presenter advises looking for SMT in the higher-timeframe direction and not forcing countertrend SMT.",
+        "A separate failed-BOS/protected-high concept from another mentor is mentioned as something studied but not used by the presenter."
+      ],
+      "limitations": [
+        "The protected-swing sequence is illustrated, not provided as a deterministic swing-selection algorithm.",
+        "The failed-BOS concept is explicitly not adopted by the presenter and must not be implemented as his rule.",
+        "Protected High/Low labels remain pending visual adjudication for the six events."
+      ],
+      "bytes": 191293,
+      "sha256": "0d1b233d56cb7f032dd11e59176f2f4f28d9ca9fec425649129f576814e545cb",
+      "cue_count": 1152,
+      "first_cue_start": "00:00:01.790",
+      "last_cue_end": "00:19:07.120",
+      "duration_seconds": 1147.12,
+      "language": "es",
+      "caption_type": "YouTube auto-caption VTT",
+      "source_file": "reports\\_source_caption_temp\\l568b_-taTY.es.vtt",
+      "source_url": "https://www.youtube.com/watch?v=l568b_-taTY",
+      "raw_caption_text_committed": false
+    },
+    {
+      "source_key": "day28_ifvg",
+      "lesson_day": 28,
+      "topic": "IFVG",
+      "video_id": "NTnjdu_rwWI",
+      "key_timestamps": [
+        "00:01:40",
+        "00:02:44",
+        "00:03:53",
+        "00:06:38",
+        "00:07:19",
+        "00:07:41",
+        "00:08:28",
+        "00:09:36",
+        "00:11:13",
+        "00:12:06",
+        "00:13:53",
+        "00:14:59"
+      ],
+      "findings": [
+        "A FVG is the three-candle imbalance between the first and third candle.",
+        "An inverse FVG is created when a candle body closes beyond the relevant FVG boundary; a wick alone does not invalidate the zone.",
+        "A respected FVG can be wicked into without being invalidated if the body does not close beyond the boundary.",
+        "The path to the intended liquidity should contain one clear FVG; if multiple gaps remain, change timeframe, and if clarity is still absent do not force the setup.",
+        "The IFVG must be visually clear and supported by the wider timeframe context, liquidity and target."
+      ],
+      "limitations": [
+        "The exact timeframe-switch direction is contextual; the source demonstrates checking different frames rather than a fixed algorithm.",
+        "Geometric counts do not determine which FVG is visually clear or relevant."
+      ],
+      "bytes": 163492,
+      "sha256": "dcd7b22bc148a19c12b4f2c475bf5ec176ead955c846f24c1db8a239c4d0f003",
+      "cue_count": 906,
+      "first_cue_start": "00:00:01.949",
+      "last_cue_end": "00:15:55.319",
+      "duration_seconds": 955.319,
+      "language": "es",
+      "caption_type": "YouTube auto-caption VTT",
+      "source_file": "reports\\_source_caption_temp\\NTnjdu_rwWI.es.vtt",
+      "source_url": "https://www.youtube.com/watch?v=NTnjdu_rwWI",
+      "raw_caption_text_committed": false
+    },
+    {
+      "source_key": "day32_internal_external_structure",
       "lesson_day": 32,
       "topic": "Estructura interna y externa",
       "video_id": "f6s15gIdifA",
@@ -112,6 +200,7 @@
       "raw_caption_text_committed": false
     },
     {
+      "source_key": "day34_cisd",
       "lesson_day": 34,
       "topic": "CISD",
       "video_id": "9p50OI_ZkOQ",
@@ -152,6 +241,51 @@
       "raw_caption_text_committed": false
     },
     {
+      "source_key": "day37_no_trade",
+      "lesson_day": 37,
+      "topic": "Cuándo no operar",
+      "video_id": "nc1xNRpbQqk",
+      "key_timestamps": [
+        "00:02:24",
+        "00:02:33",
+        "00:03:04",
+        "00:04:03",
+        "00:06:35",
+        "00:07:04",
+        "00:11:39",
+        "00:12:04",
+        "00:13:20",
+        "00:14:33",
+        "00:15:18",
+        "00:26:53",
+        "00:27:04",
+        "00:28:02"
+      ],
+      "findings": [
+        "If no entry appears in the intended higher-timeframe direction, leave the charts rather than force a countertrend trade from FOMO.",
+        "If higher-timeframe structure is unclear or split across 4H/1H/15m, do not drill down to lower timeframes merely to manufacture an entry.",
+        "Lateral/accumulation conditions are described as poor trading environments; clearer directional structure with liquidity and POI reaction is preferred.",
+        "The lesson distinguishes trading the directional impulse from trying to trade the pullback into the POI.",
+        "The presenter warns against demanding a target or continuation where the higher-timeframe context does not provide clarity."
+      ],
+      "limitations": [
+        "Bootcamp-era no-trade examples; current 2026 model rules take precedence where they differ.",
+        "The lesson does not provide a fully numeric sideways-market or split-bias threshold."
+      ],
+      "bytes": 266606,
+      "sha256": "3915ce5b483c591a515cc88a19b7d167ba4d10a7b7c4b8513adbab0b0512f4ab",
+      "cue_count": 1550,
+      "first_cue_start": "00:00:02.270",
+      "last_cue_end": "00:28:29.919",
+      "duration_seconds": 1709.919,
+      "language": "es",
+      "caption_type": "YouTube auto-caption VTT",
+      "source_file": "reports\\_source_caption_temp\\nc1xNRpbQqk.es.vtt",
+      "source_url": "https://www.youtube.com/watch?v=nc1xNRpbQqk",
+      "raw_caption_text_committed": false
+    },
+    {
+      "source_key": "day38_strategy_setup",
       "lesson_day": 38,
       "topic": "Estrategia / setup A+",
       "video_id": "VYPi2B-B7aw",
@@ -176,7 +310,7 @@
         "The lesson requires one clear FVG on the path toward the liquidity objective; if several appear, change timeframe rather than force a choice.",
         "IFVG inversion requires the candle body to close beyond the far edge.",
         "The described setup combines Daily Bias, relevant liquidity sweep, POI reaction (FVG/OB/Breaker), continuation, opposite liquidity generation, IFVG, CISD, FVG retest and SMT.",
-        "The speaker calls this an eight-step breakdown although the captioned sequence contains additional elements; preserve the sequence without imposing a rigid count.",
+        "The speaker calls this an eight-step breakdown although the sequence spoken contains additional elements; preserve the sequence without imposing a rigid count.",
         "Breaker is named as a possible POI category, but the lesson does not define a complete formation/invalidation/retest lifecycle."
       ],
       "limitations": [
@@ -193,6 +327,101 @@
       "caption_type": "YouTube auto-caption VTT",
       "source_file": "reports\\_source_caption_temp\\VYPi2B-B7aw.es.vtt",
       "source_url": "https://www.youtube.com/watch?v=VYPi2B-B7aw",
+      "raw_caption_text_committed": false
+    },
+    {
+      "source_key": "day47_top_down",
+      "lesson_day": 47,
+      "topic": "Top-down analysis",
+      "video_id": "IBQs-wdBQ6g",
+      "key_timestamps": [
+        "00:00:34",
+        "00:01:18",
+        "00:02:11",
+        "00:03:08",
+        "00:03:22",
+        "00:04:12",
+        "00:06:21",
+        "00:08:19",
+        "00:09:23",
+        "00:10:14",
+        "00:11:37",
+        "00:12:04",
+        "00:20:19",
+        "00:21:19",
+        "00:26:12"
+      ],
+      "findings": [
+        "The top-down sequence is weekly, daily, 4H, 1H, 15m, 5m and 1m.",
+        "The central idea is to unify higher-timeframe context, relevant liquidity sweep and reaction to a point of interest, then execute on lower timeframes.",
+        "The presenter describes external-liquidity targets and checks the number of FVG obstacles between entry and target.",
+        "IFVG, CISD, FVG respect/retest and SMT are discussed as possible confirmations; the lesson explicitly says no single one is obligatory in every trade.",
+        "SMT at a relevant external swing is more meaningful than forcing a divergence at an arbitrary internal swing; higher-timeframe direction remains important.",
+        "When higher and medium timeframes lack clarity or are accumulating, lower-timeframe execution becomes riskier and should not be forced."
+      ],
+      "limitations": [
+        "Bootcamp-era execution alternatives; the definitive 2026 strategy's core three-step model takes precedence.",
+        "The source does not provide a deterministic algorithm for selecting every external swing or ranking all POIs."
+      ],
+      "bytes": 281228,
+      "sha256": "e829a4616883551353ffffda780f61f56008273b049f43e46c09bdef59a5f7a7",
+      "cue_count": 1630,
+      "first_cue_start": "00:00:01.990",
+      "last_cue_end": "00:28:48.399",
+      "duration_seconds": 1728.399,
+      "language": "es",
+      "caption_type": "YouTube auto-caption VTT",
+      "source_file": "reports\\_source_caption_temp\\IBQs-wdBQ6g.es.vtt",
+      "source_url": "https://www.youtube.com/watch?v=IBQs-wdBQ6g",
+      "raw_caption_text_committed": false
+    },
+    {
+      "source_key": "definitive_2026_strategy",
+      "lesson_day": null,
+      "source_version": "definitive_2026",
+      "topic": "Estrategia definitiva 2026",
+      "video_id": "IzV6U0RjU7k",
+      "key_timestamps": [
+        "00:07:19",
+        "00:07:47",
+        "00:08:30",
+        "00:09:56",
+        "00:10:03",
+        "00:10:34",
+        "00:11:42",
+        "00:12:13",
+        "00:13:37",
+        "00:14:04",
+        "00:14:44",
+        "00:17:42",
+        "00:18:11",
+        "00:20:02",
+        "00:20:11",
+        "00:20:21"
+      ],
+      "findings": [
+        "The definitive 2026 video identifies two operating windows in New York time: Asia 08:00-09:30 and New York AM 09:30-11:00; prepare 15 minutes before and close charts when the window ends.",
+        "The core strategy is summarized as three elements: liquidity manipulation/sweep, IFVG and a clear objective.",
+        "Model 1 is the opening manipulation scenario; Model 2 is continuation after opening expansion and a pullback; Model 3 is a later retracement scenario.",
+        "The three models use the same core concepts, but the exact directional condition and model-3 boundary need chart/audio adjudication before coding.",
+        "The source describes risk of 0.5%-0.7% per trade, one trade per session, and stopping after either a take-profit or a stop-loss; trading both windows permits one trade in each.",
+        "The video emphasizes adherence to a trading plan, risk management and psychology; its performance claims are not validation evidence."
+      ],
+      "limitations": [
+        "Model 3's precise trigger and direction relative to Daily Bias remain provisional.",
+        "The three models are not event-adjudicated, and their implementation must remain separate.",
+        "No profitability or live-trading conclusion is inferred from the presenter's reported results."
+      ],
+      "bytes": 252562,
+      "sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+      "cue_count": 1426,
+      "first_cue_start": "00:00:01.070",
+      "last_cue_end": "00:22:27.840",
+      "duration_seconds": 1347.84,
+      "language": "es",
+      "caption_type": "YouTube auto-caption VTT",
+      "source_file": "reports\\_source_caption_temp\\IzV6U0RjU7k.es.vtt",
+      "source_url": "https://www.youtube.com/watch?v=IzV6U0RjU7k",
       "raw_caption_text_committed": false
     }
   ],

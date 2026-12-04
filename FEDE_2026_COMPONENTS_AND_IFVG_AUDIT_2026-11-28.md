@@ -85,3 +85,10 @@ Se corrigió la comprobación para:
 - cubrir los saltos de primavera y otoño de America/New_York con pruebas específicas.
 
 Esto evita descartar una secuencia de velas realmente consecutivas o aceptar una separación incorrecta por el cambio DST. No modifica los criterios de FVG/IFVG, los resultados de backtest ni genera señales.
+
+
+## Caption source refinement: Day 28 and definitive 2026 strategy (2026-12-03)
+
+Day 28 (01:40?02:55; 06:38?07:51; 09:36?14:15) confirms that IFVG inversion requires a candle-body close beyond the relevant FVG boundary; a wick alone does not invalidate the zone. It also repeats the one-clear-FVG-on-path requirement and says to change timeframe rather than force a selection.
+
+The definitive 2026 video (07:19?12:56; 13:37?15:42; 17:42?20:32) summarizes the strategy as manipulation/liquidity sweep, IFVG and clear objective; describes opening-manipulation, continuation-after-expansion and later-retracement models; specifies Asia 08:00?09:30 and NY AM 09:30?11:00 ET; and describes 0.5%-0.7% risk per trade with one trade per session, stopping after TP or SL. Model 3's exact trigger and direction relative to Daily Bias remain provisional. No performance claim is used as edge evidence.

@@ -52,7 +52,7 @@ earlier
             with self.assertRaisesRegex(ValueError, "not chronological"):
                 parse_vtt(path)
 
-    def test_manifest_requires_all_five_expected_source_files(self):
+    def test_manifest_requires_all_ten_expected_source_files(self):
         with tempfile.TemporaryDirectory() as temp:
             source_dir = Path(temp)
             for spec in SOURCE_SPECS:
@@ -60,11 +60,22 @@ earlier
                     VTT_TWO_CUES, encoding="utf-8"
                 )
             manifest = build_manifest(source_dir)
-        self.assertEqual(manifest["source_count"], 5)
+        self.assertEqual(manifest["source_count"], 10)
         self.assertTrue(manifest["all_expected_sources_available"])
         self.assertEqual(
-            [source["lesson_day"] for source in manifest["sources"]],
-            [18, 22, 32, 34, 38],
+            [source["source_key"] for source in manifest["sources"]],
+            [
+                "day18_order_blocks",
+                "day22_daily_bias",
+                "day26_smt_protected_swings",
+                "day28_ifvg",
+                "day32_internal_external_structure",
+                "day34_cisd",
+                "day37_no_trade",
+                "day38_strategy_setup",
+                "day47_top_down",
+                "definitive_2026_strategy",
+            ],
         )
         self.assertTrue(all(not source["raw_caption_text_committed"] for source in manifest["sources"]))
         self.assertTrue(all("findings" in source for source in manifest["sources"]))

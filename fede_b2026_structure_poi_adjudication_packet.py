@@ -32,6 +32,16 @@ OUT_JSON=REPORTS/"fede_b2026_structure_poi_adjudication_2026-12-03.json"
 OUT_MD=ROOT/"FEDE_B2026_STRUCTURE_POI_ADJUDICATION_2026-12-03.md"
 TIMEFRAMES=(("1w",10080),("1d",1440),("4h",240),("1h",60),("15m",15))
 PIVOT_WIDTHS=(1,2)
+PROTECTED_SWING_SOURCE_CHECKLIST=(
+    "Confirm the higher-timeframe direction before evaluating the candidate swing.",
+    "Select a relevant external liquidity swing, not an arbitrary internal pivot.",
+    "Check whether correlated NQ/ES instruments show SMT at that external swing.",
+    "Confirm that the SMT is aligned with the higher-timeframe direction; do not force countertrend SMT.",
+    "Inspect whether structure breaks in the intended direction and price reacts to a POI/FVG.",
+    "Record the protected high/low level and whether the stop reference belongs beyond it.",
+    "Record the intended liquidity objective and expire the SMT/protected reference once that objective is reached.",
+    "Do not import the failed-BOS/protected-high rule attributed to another mentor; Day 26 says the presenter does not use it.",
+)
 
 def _present(value):
     return value is not None and pd.notna(value) and str(value).strip() not in ("","nan","None")
@@ -326,7 +336,13 @@ def build_packet():
         trade_signals=0,backtest_trades=0,live_orders=0,
         source_preview_scope=source_index["scope"],
         source_review_questions=int(len(fede_questions)),
-        source_review_questions_still_pending=int(sum(x.get("review_status")=="pending" for x in fede_questions)),
+        source_review_questions_still_pending=int(sum(x.get("review_status") not in ("complete","closed","verified") for x in fede_questions)),
+        source_review_questions_partially_answered=int(sum(x.get("review_status")=="partial" for x in fede_questions)),
+        protected_swing_source_references=[
+            {"video_id":"l568b_-taTY","timestamps":["00:15:31","00:16:24","00:17:18","00:17:42"]},
+            {"video_id":"IBQs-wdBQ6g","timestamps":["00:20:19","00:21:19"]},
+        ],
+        protected_swing_review_checklist_items=len(PROTECTED_SWING_SOURCE_CHECKLIST),
         source_preview_sheets=int(len(fede_sheets)),
         october7_earlier_candidate_available_times=sorted({str(x["variant"]["available_et"]) for x in early}),
         limitations=[
@@ -339,7 +355,8 @@ def build_packet():
             "October 7 has earlier 1m/2m/3m POI/IFVG candidates available from 09:38 ET; absence of an earlier qualifying model is not verified.",
             "August 7 penetration is recorded at 08:31 ET and reclaim at 09:58 ET, crossing the Asia/NY AM boundary; source treatment of cross-window sequence remains unverified.",
             "July 31 prior-day-high target was already reached at 18:03 ET before the candidate IFVG; target selection remains manual.",
-            "Original Day 22/Day 32 storyboard previews are 320x180; exact labels, full audio and source-linked rationale remain unverified."
+            "Day 22/Day 32/Day 26/Day 47 storyboard previews are 320x180; timestamped auto-captions are available, but original audio and exact chart labels remain unverified.",
+            "Day 26 provides an example of a protected high with HTF direction, lower-TF SMT, structure break and FVG reaction; it does not define an automatic swing selector."
         ])
     return pivots,ranges,pois,events_df,summary
 
@@ -361,8 +378,8 @@ def write_report():
         f"- Pares candidatos de rango: {summary['primary_range_candidate_pairs']} en eventos principales",
         f"- De ellos, pares diarios/semanales: {summary['daily_weekly_range_candidate_pairs']}",
         f"- Candidatos FVG-POI bajo el filtro conservador de evidencia: {summary['conservative_fvg_poi_evidence_candidates']}",
-        f"- Preguntas originales de Fede aun pendientes: {summary['source_review_questions']}",
-        f"- Storyboard previews indexados: {summary['source_preview_sheets']} (320x180; audio no verificado)",
+        f"- Preguntas originales de Fede aun pendientes: {summary['source_review_questions_still_pending']} ({summary['source_review_questions_partially_answered']} parcialmente respondidas por captions)",
+        f"- Storyboard previews indexados: {summary['source_preview_sheets']} (320x180; audio original no verificado)",
         f"- Casos con secuencia semanal insuficiente: {', '.join(summary['weekly_sequence_limited_events'])}",
         "- Selecciones manuales de Daily Bias, rango externo, swing protegido, POI y modelo: 0",
         "","Los anchos de pivote 1/2 y los pares de rango son sensibilidades para inspeccion. No son reglas de seleccion de swing de Fede. El filtro POI solo examina FVG; no decide la validez de OB, breaker u otras zonas.",
@@ -393,6 +410,12 @@ def write_report():
                     z=q.iloc[-1]
                     return f"{z.price:.2f} @ {pd.Timestamp(z.pivot_et).strftime('%m-%d %H:%M')}"
                 lines.append(f"| {r.trading_date} | {tf_label} | {width} | {latest('pre_penetration','low')} | {latest('pre_penetration','high')} | {latest('at_decision','low')} | {latest('at_decision','high')} |")
+    lines += ["","## Protected High/Low - checklist de adjudicacion manual","",
+        "Day 26 (15:31-18:04) muestra un ejemplo con direccion HTF, SMT en temporalidad baja, quiebre estructural y reaccion a FVG; el nivel alto queda protegido y la referencia SMT expira al alcanzar el objetivo. Day 47 (20:19-21:45) refuerza que SMT en liquidez externa es mas relevante que una divergencia arbitraria en un swing interno.",
+        "Esta lista organiza la revision; no es una regla automatica ni una adjudicacion de los seis eventos:",""]
+    for item in PROTECTED_SWING_SOURCE_CHECKLIST:
+        lines.append("- [ ] "+item)
+    lines += ["","Los campos selected_protected_swing y manual_protected_swing permanecen vacios en todos los candidatos y eventos. La seleccion requiere revisar el grafico original; no se infiere del ancho de pivote.",""]
     lines += ["","## Candidatos FVG-POI conservadores","",
         "Filtro descriptivo usado: zona alineada con la direccion candidata, creada antes de la vela de penetracion, sin toque de far edge ni cierre de cuerpo mas alla antes del primer contacto, con contacto y salida direccional observables antes del IFVG, y sin cierre posterior a traves del far edge hasta la decision. No es una regla confirmada por Fede.",
         "","| Fecha | TF POI | Zona | Formacion ET | Primer contacto ET | Salida direccional ET | Contacto | Toques previos (min) |",

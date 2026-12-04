@@ -95,8 +95,13 @@
         "Structure context now includes 1D/1W candidate pivots, but all 7 formal Fede source-review questions remain pending; 10 storyboard previews are only 320x180 and full audio is unverified.",
         "The six-event visual gallery now embeds 1D/1W/4H/1H/15m pivot and range candidates; seven formal Fede source questions remain pending and full source audio is unverified.",
         "The six-event gallery now pairs prior-day/prior-week OHLC and PDCC position with prewindow/decision 15m/1H/4H completed-bar context. All 6 contexts are complete, but 4H/1H have no new completed bar between prewindow and decision on June 3 and October 14. OHLC descriptors are not Daily Bias; all manual labels remain blank.",
-        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and five-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
-        "Five Spanish auto-caption sources recovered (Days 18/22/32/34/38). Day 22 now provides timestamped PDH/PDL/PDCC evidence; event-specific Daily Bias remains manual and original chart/audio adjudication is still pending."
+        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and ten-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
+        "Ten Spanish auto-caption sources recovered (Days 18/22/26/28/32/34/37/38/47 plus definitive 2026 strategy). Day 22 now provides timestamped PDH/PDL/PDCC evidence; event-specific Daily Bias remains manual and original chart/audio adjudication is still pending.",
+        "day22_daily_bias",
+        "definitive_2026_strategy",
+        "day37_no_trade",
+        "Ten-source caption audit confirms PDH/PDL and PDCC as Daily Bias inputs and the definitive 2026 Asia/NY AM windows. Daily Bias per event remains manual; PDCC is not a standalone binary rule.",
+        "The seven F01 source questions now have timestamped caption-based partial answers from the ten-source audit; none is closed. Original audio, exact chart labels and source-matched price levels remain pending. The seven A01 questions remain unchanged."
       ]
     },
     {
@@ -151,7 +156,9 @@
         "fede_primary_caption_audit.py",
         "test_fede_primary_caption_audit.py",
         "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md",
-        "reports/fede_primary_caption_audit_2026-12-03.json"
+        "reports/fede_primary_caption_audit_2026-12-03.json",
+        "reports/methodology_source_review_questions_2026-12-03.json",
+        "reports/methodology_source_review_partial_answers_2026-12-03.json"
       ],
       "blockers": [
         "Seleccion de rango externo y estructura original pendiente; pares candidatos no son estructura adjudicada",
@@ -160,8 +167,12 @@
         "Final deduplicated HTF inventory: 324 pivot candidates and 137 candidate range pairs across 1W/1D/4H/1H/15m; 70 daily/weekly pivots and 23 daily/weekly pairs. The six-event gallery now embeds the candidates; none is selected as external range.",
         "The gallery exposes 324 confirmed pivot candidates and 137 candidate range pairs across 1W/1D/4H/1H/15m. No external range is selected. Candidate ranges show 117/137 with at least one pre-freeze close beyond and 115/137 with at least one post-freeze close beyond; this is candidate sensitivity evidence, not external/internal adjudication.",
         "Geometric nesting inventory now covers all 137 primary candidate ranges: 78 are contained by at least one higher-TF candidate, 47 contain at least one lower-TF candidate, and 35 have both relationships. This is a hierarchy aid only; it does not adjudicate external/internal structure or select a dealing range.",
-        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and five-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
-        "Day 32 source defines Daily internal liquidity as a three-candle FVG and external liquidity as a relevant Daily swing high/low. This does not select the relevant swing or dealing range for any event."
+        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and ten-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
+        "Day 32 source defines Daily internal liquidity as a three-candle FVG and external liquidity as a relevant Daily swing high/low. This does not select the relevant swing or dealing range for any event.",
+        "day32_internal_external_structure",
+        "day47_top_down",
+        "Day 32 defines Daily internal liquidity as a three-candle FVG and external liquidity as a relevant Daily swing; Day 47 adds W/D/4H/1H/15m/5m/1m top-down context. No deterministic swing-selection rule is supplied.",
+        "The structure/POI packet now carries the Day 26/Day 47 Protected High/Low source checklist and seven partial F01 source answers. Candidate ranges remain unselected; manual external-range selections remain zero."
       ]
     },
     {
@@ -204,7 +215,9 @@
         "fede_primary_caption_audit.py",
         "test_fede_primary_caption_audit.py",
         "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md",
-        "reports/fede_primary_caption_audit_2026-12-03.json"
+        "reports/fede_primary_caption_audit_2026-12-03.json",
+        "reports/methodology_source_review_questions_2026-12-03.json",
+        "reports/methodology_source_review_partial_answers_2026-12-03.json"
       ],
       "blockers": [
         "Se observan cruces de limites candidatos; falta seleccionar swing protegido segun fuente",
@@ -212,8 +225,12 @@
         "Daily/weekly and intraday opposing-side pivot candidates are inventoried, but no protected swing is selected or source-adjudicated. No automatic BOS/MSS or protected-swing label.",
         "The six-event gallery exposes confirmed opposing-side pivot candidates, but no protected swing is selected; source adjudication remains manual.",
         "The gallery exposes 54 primary SMT sensitivity rows (1m/5m/15m x widths 2/3/5) with latest prior and interval candidate events. There are 232 interval event observations across five of six primary sweeps; repeated width sensitivities are not 232 independent divergences. Directional mapping and Protected High/Low remain manual.",
-        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and five-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
-        "Days 32/38 include NQ/ES SMT examples as confluence around liquidity events; protected-swing selection and directional mapping remain unresolved and the Day 26 source remains primary for those rules."
+        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and ten-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
+        "Days 32/38 include NQ/ES SMT examples as confluence around liquidity events; protected-swing selection and directional mapping remain unresolved and the Day 26 source remains primary for those rules.",
+        "day26_smt_protected_swings",
+        "day47_top_down",
+        "Day 26 illustrates a protected high with HTF direction, lower-TF SMT, structure break and FVG reaction; the SMT reference expires at the objective. The example does not supply an automatic swing-selection algorithm.",
+        "An eight-item source-backed Protected High/Low checklist is integrated into the manual packet. It requires HTF direction, relevant external swing, SMT alignment, structure break, POI/FVG reaction, stop reference, target expiry and exclusion of the failed-BOS rule from another mentor. All selections remain blank."
       ]
     },
     {
@@ -247,9 +264,12 @@
       ],
       "blockers": [
         "Explicit geometric candidates only; original anchor and zone selection not adjudicated",
-        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and five-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
+        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and ten-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
         "Day 18 describes historical OB quality conditions: inefficiency/FVG, BOS producing MSS, prior liquidity taken before return, and no prior mitigation; it distinguishes extreme and decisional OBs. The lesson also says the older wait-for-HTF-OB approach is no longer a mandatory current entry model. Applicability to definitive 2026 strategy and body/wick boundaries remain pending.",
-        "Day 18 captions now describe the historical OB quality sequence (inefficiency/FVG, BOS producing MSS, prior liquidity before return, no prior mitigation) and extreme/decisional variants. These conditions are not encoded as B-2026 filters because their current-strategy applicability and exact body/wick boundaries remain unresolved; OB adjudication remains manual."
+        "Day 18 captions now describe the historical OB quality sequence (inefficiency/FVG, BOS producing MSS, prior liquidity before return, no prior mitigation) and extreme/decisional variants. These conditions are not encoded as B-2026 filters because their current-strategy applicability and exact body/wick boundaries remain unresolved; OB adjudication remains manual.",
+        "day18_order_blocks",
+        "day38_strategy_setup",
+        "Day 18 OB quality criteria are historical Bootcamp rules, not automatically mandatory B-2026 filters. Day 47 treats POI selection contextually; candle boundaries and current-strategy applicability remain pending."
       ]
     },
     {
@@ -284,8 +304,10 @@
       "blockers": [
         "Explicit geometric candidates only; original anchor and zone selection not adjudicated",
         "Breaker remains source-unresolved: the available rulebook names Breaker as a POI category but provides no verified formation, invalidation or retest criteria. The 24 primary close-then-overlap sequences are geometry observations only and are not labelled Breakers.",
-        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and five-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
-        "Day 38 names Breaker as a POI category but supplies no verified formation, invalidation, retest or expiry lifecycle. The geometric close-then-overlap cases remain unlabelled."
+        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and ten-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
+        "Day 38 names Breaker as a POI category but supplies no verified formation, invalidation, retest or expiry lifecycle. The geometric close-then-overlap cases remain unlabelled.",
+        "day38_strategy_setup",
+        "Ten-source review still finds no Breaker formation/invalidation/retest/expiry rule. Day 38 names Breaker only as a POI category."
       ]
     },
     {
@@ -312,12 +334,22 @@
         "fede_primary_caption_audit.py",
         "test_fede_primary_caption_audit.py",
         "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md",
-        "reports/fede_primary_caption_audit_2026-12-03.json"
+        "reports/fede_primary_caption_audit_2026-12-03.json",
+        "fede_b2026_structure_poi_adjudication_packet.py",
+        "test_fede_b2026_structure_poi_adjudication_packet.py",
+        "FEDE_B2026_STRUCTURE_POI_ADJUDICATION_2026-12-03.md",
+        "reports/fede_b2026_structure_poi_adjudication_2026-12-03.json",
+        "reports/methodology_source_review_questions_2026-12-03.json",
+        "reports/methodology_source_review_partial_answers_2026-12-03.json"
       ],
       "blockers": [
         "Original SMT mapping, relevant swing and objective expiry remain unverified",
         "SMT candidate evidence is now visible in the six-event review gallery. NQ/ES directional mapping, the relevant protected swing, and objective-based SMT expiry remain unadjudicated; no SMT label or trade signal is generated.",
-        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and five-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending."
+        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and ten-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
+        "day26_smt_protected_swings",
+        "day47_top_down",
+        "Day 26 says SMT is confluence, should align with HTF direction, and expires when the intended objective is reached. Protected swing selection remains manual; the failed-BOS concept from another mentor is explicitly not adopted.",
+        "Day 26/Day 47 source references are attached to the manual packet. SMT is treated as confluence aligned with HTF direction and expires at the objective; no SMT/protected swing is selected automatically."
       ]
     },
     {
@@ -351,9 +383,13 @@
       ],
       "blockers": [
         "Explicit geometric candidates only; original anchor and zone selection not adjudicated",
-        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and five-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
+        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and ten-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
         "Day 34 says the usual CISD anchor is the close of the last opposite candle before the first candle in the new direction, while also mentioning open/previous-close alternatives. Body close beyond the level is required; the exact universal anchor remains pending visual adjudication.",
-        "Day 34 captions say the usual CISD anchor is the close of the last opposite candle before the new-direction candle, but also mention open/previous-close alternatives. Four anchor alternatives remain compared across 48 primary rows; no universal anchor is selected pending chart adjudication."
+        "Day 34 captions say the usual CISD anchor is the close of the last opposite candle before the new-direction candle, but also mention open/previous-close alternatives. Four anchor alternatives remain compared across 48 primary rows; no universal anchor is selected pending chart adjudication.",
+        "day34_cisd",
+        "day47_top_down",
+        "definitive_2026_strategy",
+        "Day 34 retains close/open CISD anchor alternatives; Day 47 treats CISD as an optional older confirmation. Definitive 2026 strategy centers IFVG; no universal CISD anchor is selected."
       ]
     },
     {
@@ -426,7 +462,11 @@
         "The six-event gallery exposes the three FVG-POI evidence candidates and explicitly flags events with no FVG-only candidate; OB, breaker and other POI types remain unreviewed.",
         "Cross-timeframe path matrix covers 6 primary sweeps plus one same-sweep 15m alternative across 1/2/3/5/15m; 7/7 original timeframe counts reconcile. Thirteen of 30 primary rows have an incomplete HTF tail; decision-time mitigation now includes the exact 1m tail. Geometry remains target-proxy-only; no visual clarity or POI is adjudicated.",
         "Day 38 explicitly describes one clear FVG on the path to the liquidity target and changing timeframe when several appear. Visual clarity remains manual and geometric counts are not source-rule passes.",
-        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and five-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending."
+        "Full regression suite: 878/878 tests passed on 2026-12-03 (exit code 0) after integrating the decision-time FVG path audit and ten-source caption provenance audit. This validates software/data controls only; original source adjudications remain pending.",
+        "day28_ifvg",
+        "day38_strategy_setup",
+        "definitive_2026_strategy",
+        "Day 28 confirms body-close IFVG inversion and wick-only non-invalidation; Days 28/38 require one clear FVG on the path and reject forced selection. Visual clarity remains manual."
       ]
     },
     {
@@ -472,12 +512,20 @@
         "fede_b2026_manual_review_gallery.py",
         "test_fede_b2026_structure_poi_gallery.py",
         "reports/fede_b2026_manual_review_6_unique/index.html",
-        "reports/fede_b2026_manual_review_6_unique_audit.json"
+        "reports/fede_b2026_manual_review_6_unique_audit.json",
+        "fede_primary_caption_audit.py",
+        "test_fede_primary_caption_audit.py",
+        "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md",
+        "reports/fede_primary_caption_audit_2026-12-03.json"
       ],
       "blockers": [
         "Three model hierarchy preserved; pullback source definition still incomplete; no valid case",
         "Seven exact causal contexts and strict IFVG inversions reproduced; original contextual adjudication pending",
-        "Earlier opportunities precede later priority variants: September 25 has a 1m candidate at 09:31 ET; October 7 has 1m/2m/3m candidates at 09:38-09:39 ET. Model-priority absence remains unverified."
+        "Earlier opportunities precede later priority variants: September 25 has a 1m candidate at 09:31 ET; October 7 has 1m/2m/3m candidates at 09:38-09:39 ET. Model-priority absence remains unverified.",
+        "day37_no_trade",
+        "definitive_2026_strategy",
+        "day47_top_down",
+        "The definitive 2026 source defines three models (opening manipulation, continuation after expansion, later retracement), two 90-minute ET windows and a shared manipulation/IFVG/clear-objective core. Model 3 trigger/direction remain provisional; Day 37 no-trade filters remain qualitative."
       ]
     },
     {
@@ -504,12 +552,19 @@
         "test_fede_b2026_priority_path_timeframes.py",
         "FEDE_B2026_PRIORITY_PATH_TIMEFRAMES_2026-12-03.md",
         "reports/fede_b2026_priority_path_timeframes_2026-12-03.csv",
-        "reports/fede_b2026_priority_path_timeframes_2026-12-03.json"
+        "reports/fede_b2026_priority_path_timeframes_2026-12-03.json",
+        "fede_primary_caption_audit.py",
+        "test_fede_primary_caption_audit.py",
+        "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md",
+        "reports/fede_primary_caption_audit_2026-12-03.json"
       ],
       "blockers": [
         "Management evidence fields explicit; no validated stops, target or BE",
         "2026-07-31 target proxy PDH 28410.00 was already reached at 2026-07-30 18:03 ET, before the 10:30 IFVG. The next prior-week-high candidate 29363.50 has 2-5 untouched geometric FVGs across 1/2/3/5/15m; target reselection remains manual.",
-        "Cross-timeframe path matrix reuses the existing chronology target proxies; it does not select a source-valid target. The July 31 PDH proxy had been reached before IFVG and is not silently replaced."
+        "Cross-timeframe path matrix reuses the existing chronology target proxies; it does not select a source-valid target. The July 31 PDH proxy had been reached before IFVG and is not silently replaced.",
+        "definitive_2026_strategy",
+        "day47_top_down",
+        "The definitive 2026 source describes 0.5%-0.7% risk, one trade per session and stopping after TP or SL. It does not fully adjudicate structural stop placement, target selection or break-even; those remain pending."
       ]
     },
     {

@@ -1,138 +1,225 @@
-# Fede - auditoría de cinco fuentes primarias recuperadas
+# Fede - auditoría ampliada de diez fuentes primarias
 
 Fecha: 2026-12-03
 
 ## Resultado de adquisición
 
-Se recuperaron y verificaron subtítulos automáticos en español para cinco lecciones del canal oficial previamente identificadas en el proyecto:
+Se recuperaron subtítulos automáticos en español para diez fuentes del canal oficial previamente identificadas en el proyecto. La colección incluye lecciones Bootcamp y el video de la estrategia definitiva de agosto de 2026.
 
-| Lección | Tema | Duración | Cues | Video |
+| Fuente | Tema | Duración aprox. | Cues | Video |
 |---|---|---:|---:|---|
 | Día 18 | Order Blocks | 32:30 | 2.100 | https://www.youtube.com/watch?v=cxOu2bcgDjo |
 | Día 22 | Daily Bias | 35:03 | 2.292 | https://www.youtube.com/watch?v=pF3-VLd0Tgg |
+| Día 26 | SMT y Protected High/Low | 19:07 | 1.152 | https://www.youtube.com/watch?v=l568b_-taTY |
+| Día 28 | IFVG | 15:55 | 906 | https://www.youtube.com/watch?v=NTnjdu_rwWI |
 | Día 32 | Estructura interna y externa | 22:59 | 1.378 | https://www.youtube.com/watch?v=f6s15gIdifA |
 | Día 34 | CISD | 20:09 | 1.270 | https://www.youtube.com/watch?v=9p50OI_ZkOQ |
+| Día 37 | Cuándo no operar | 28:30 | 1.550 | https://www.youtube.com/watch?v=nc1xNRpbQqk |
 | Día 38 | Estrategia / setup A+ | 37:59 | 2.350 | https://www.youtube.com/watch?v=VYPi2B-B7aw |
+| Día 47 | Top-down analysis | 28:48 | 1.630 | https://www.youtube.com/watch?v=IBQs-wdBQ6g |
+| Estrategia definitiva 2026 | Tres modelos y plan operativo | 22:28 | 1.426 | https://www.youtube.com/watch?v=IzV6U0RjU7k |
 
-Estado de adquisición: **5/5 disponibles**. El manifest reproducible está en reports/fede_primary_caption_audit_2026-12-03.json; registra bytes, duración, cantidad de cues y SHA-256 por archivo. El script es fede_primary_caption_audit.py, con cinco pruebas unitarias.
+**10/10 fuentes disponibles; 16.054 cues indexados.** El manifest reproducible está en reports/fede_primary_caption_audit_2026-12-03.json. Registra bytes, duración, cantidad de cues y SHA-256 por VTT. El parser está en fede_primary_caption_audit.py y sus cinco pruebas unitarias cubren formato, cronología, ausencia de cues y cierre ante fuentes faltantes.
 
-Los subtítulos originales no se copiaron al repositorio como texto. Se conservan en reports/_source_caption_temp/ y en el archivo externo ../nasdaq-strategy-lab-source-captions-2026-12-03.zip (5 archivos; SHA-256 656C2A7C74621B9E8454750B14E463097A19887278A12A769DD179ECF064BCBE).
+Los subtítulos originales no se copiaron al repositorio como texto. Permanecen en reports/_source_caption_temp/ y en el archivo externo ../nasdaq-strategy-lab-source-captions-2026-12-03-expanded.zip (10 archivos; SHA-256 74CA46A9EA8263BB7C47115F56E2E60644764661BE33C192BD457B5DB25218C2). El ZIP anterior de cinco fuentes se conserva como checkpoint separado.
+
+## Jerarquía de fuentes
+
+La estrategia definitiva de agosto de 2026 tiene prioridad para reglas operativas actuales: horarios, modelos, riesgo y ejecución. Las lecciones Bootcamp anteriores son útiles para definir conceptos y ejemplos, pero no deben imponerse como filtros obligatorios cuando contradigan la estrategia definitiva.
+
+Los subtítulos son automáticos. Los timestamps permiten regresar al pasaje original, pero no sustituyen la revisión de audio, gráficos, niveles y ejemplos visuales.
 
 ## 1. Día 18 - Order Blocks
 
 **Marcas de tiempo:** 02:57–03:51; 05:58–06:55; 08:16–08:48; 09:58–10:25.
 
-### Evidencia de la lección
-
 - El OB se relaciona con la última vela o serie de velas contrarias antes del cambio de tendencia/desplazamiento.
 - La explicación distingue un OB extremo, previo al movimiento completo, de un OB decisional, inmediatamente antes del BOS.
 - Para el modelo antiguo de OB de alta calidad, Fede enumera condiciones: dejar una ineficiencia/FVG, liderar a un BOS que produzca MSS, haber tomado liquidez antes de volver a la zona y no haber sido mitigado previamente.
 - Después de un uso, la zona deja de ser considerada el mismo punto de interés para una nueva reacción.
-- El dibujo del rectángulo y el límite exacto entre cuerpo y mecha no quedan estandarizados de forma inequívoca.
+- El dibujo del rectángulo y el límite exacto entre cuerpo y mecha no quedan estandarizados.
+- La misma lección dice que el enfoque anterior de esperar obligatoriamente el regreso a un OB HTF podía producir muy pocas operaciones y hacer perder reacciones en FVG; no se presenta como condición obligatoria del enfoque actual.
 
-### Matiz temporal importante
-
-La misma lección explica que el enfoque anterior de esperar obligatoriamente el regreso a un OB de temporalidad alta podía producir muy pocas operaciones y hacer perder reacciones válidas en FVG. Fede dice que ya no opera ese enfoque antiguo como condición obligatoria.
-
-**Clasificación:** VERIFIED como descripción histórica del concepto de OB en la lección. PENDING para decidir qué condiciones siguen siendo obligatorias en la estrategia definitiva 2026. No añadir estos filtros antiguos automáticamente al modelo B-2026.
+**Estado:** VERIFIED como descripción histórica del concepto. PENDING para decidir qué condiciones siguen siendo obligatorias en la estrategia definitiva 2026. No añadir los filtros antiguos automáticamente al modelo B-2026.
 
 ## 2. Día 22 - Daily Bias
 
 **Marcas de tiempo:** 10:21–11:51; 12:46–13:53; 14:45–15:55; 16:36–17:12.
 
-### Evidencia de la lección
-
-- En Daily, PDH y PDL son referencias de liquidez tomadas del máximo y mínimo de la vela diaria anterior.
+- PDH y PDL son referencias de liquidez tomadas del máximo y mínimo de la vela diaria anterior.
 - PDCC significa el cierre de la vela diaria anterior.
 - La lectura compara ese cierre y el desplazamiento conseguido —o fallido— respecto a los extremos del día anterior y otros swings relevantes.
-- En premarket se pregunta a qué lado de liquidez tiene más sentido que se dirija el precio; la proximidad por sí sola no es una orden de compra o venta.
-- El sweep y la confirmación estructural en temporalidades inferiores pueden aportar la confluencia para continuar o revertir.
+- En premarket se pregunta a qué lado de liquidez tiene más sentido que se dirija el precio; la proximidad por sí sola no es una orden.
+- El sweep y la confirmación estructural en temporalidades inferiores pueden aportar confluencia para continuar o revertir.
 - La lección describe liquidez externa diaria como máximos/mínimos relevantes y liquidez interna diaria como FVGs.
 
-**Clasificación:** VERIFIED como explicación de PDH/PDL y PDCC. PENDING para asignar un Daily Bias a cualquiera de los seis eventos: la explicación no reemplaza la adjudicación del gráfico y del contexto de cada fecha.
+**Estado:** VERIFIED como explicación de PDH/PDL y PDCC. PENDING para asignar Daily Bias a cualquiera de los seis eventos; cada fecha requiere adjudicación del gráfico y contexto.
 
-## 3. Día 32 - Estructura interna y externa
+## 3. Día 26 - SMT y Protected High/Low
+
+**Marcas de tiempo:** 04:06–05:21; 09:00–10:51; 15:31–18:04.
+
+- SMT es una divergencia entre instrumentos correlacionados: uno toma un máximo/mínimo que el otro no alcanza. NQ/ES es el ejemplo principal para futuros.
+- Fede trata SMT como confluencia adicional, no como señal de entrada independiente.
+- En el ejemplo bajista, la dirección HTF, una SMT en temporalidad baja, un quiebre estructural bajista y la reacción a otro FVG respaldan tratar el máximo relevante como protegido; el stop se coloca más allá de ese máximo.
+- La referencia SMT/Protected Swing es válida para el movimiento buscado. Cuando se alcanza el objetivo —en el ejemplo, el low— deja de mantenerse activa.
+- Fede recomienda buscar SMT a favor de la dirección de temporalidades superiores y no forzar divergencias contratendencia.
+- Se menciona un concepto de failed BOS/protected high de otro mentor, pero Fede aclara que lo estudió y no lo utiliza.
+
+**Estado:** VERIFIED como descripción del ejemplo y de la expiración de la SMT al alcanzar el objetivo. PROVISIONAL como regla universal de selección de Protected High/Low: la fuente ilustra una secuencia, pero no da un algoritmo determinista para seleccionar el swing. No implementar el concepto de failed BOS ajeno a Fede.
+
+## 4. Día 28 - IFVG
+
+**Marcas de tiempo:** 01:40–02:55; 03:53–04:21; 06:38–07:51; 09:36–10:02; 11:13–14:15.
+
+- Un FVG es el desequilibrio de tres velas entre la primera y la tercera.
+- Un IFVG se forma cuando el cuerpo de una vela cierra más allá del límite relevante del FVG; una mecha por sí sola no invalida la zona.
+- Un FVG puede recibir una mecha y seguir respetado mientras el cuerpo no cierre más allá de su límite.
+- El camino hacia la liquidez objetivo debe contener un único FVG claro. Si hay varios, se cambia de temporalidad; si no se obtiene claridad, no se fuerza la operación.
+- El IFVG debe ser visualmente claro y estar respaldado por contexto de temporalidades superiores, liquidez y objetivo.
+
+**Estado:** VERIFIED para el cierre corporal y la necesidad de claridad del IFVG. PENDING para adjudicar qué gap es visualmente claro y relevante en cada evento.
+
+## 5. Día 32 - Estructura interna y externa
 
 **Marcas de tiempo:** 00:30–01:11; 01:43–02:45; 03:21–04:05; 06:12–06:36.
 
-### Evidencia de la lección
-
-Fede enmarca explícitamente estas definiciones en la temporalidad diaria:
-
-- Liquidez interna: FVG de tres velas dentro del rango diario.
-- Liquidez externa: swing high o swing low diario que sea relevante.
+En el marco diario:
+- Liquidez interna: FVG de tres velas.
+- Liquidez externa: swing high o swing low diario relevante.
 - Los ejemplos describen desplazamientos entre liquidez externa e interna y después hacia otro extremo externo.
 - Al combinar temporalidades, una zona interna en un marco puede contener movimientos que sean estructura externa en un marco inferior.
+- También se muestran SMT entre NQ y ES como confluencia alrededor de eventos de liquidez externa.
 
-La lección también muestra SMT entre NQ y ES como confluencia alrededor de eventos de liquidez externa.
+**Estado:** VERIFIED como definición diaria. PENDING para elegir cuál de los múltiples swings candidatos define el rango externo de cada evento.
 
-**Clasificación:** VERIFIED como definición diaria expresada en la fuente. PENDING para elegir cuál de los múltiples swings candidatos define el rango externo de cada evento. Los 137 pares geométricos del inventario no se convierten por ello en rangos externos adjudicados.
-
-## 4. Día 34 - CISD
+## 6. Día 34 - CISD
 
 **Marcas de tiempo:** 00:30–01:55; 02:37–02:58; 03:43–04:36; 05:06–06:40; 09:37–09:55.
 
-### Evidencia de la lección
-
-- CISD significa Change in State of Delivery y describe un cambio en el flujo/estado de entrega del precio.
+- CISD significa Change in State of Delivery y describe un cambio en el estado de entrega del precio.
 - La secuencia explicada incluye toma de liquidez en un nivel relevante y reversión.
 - Fede dice que normalmente marca el cierre de la última vela contraria antes de la primera vela que avanza en la nueva dirección.
-- También menciona la apertura de la vela relevante o el cierre de la vela anterior como alternativas. La transcripción no establece una única ancla universal.
-- La confirmación requiere que el cuerpo de la vela cierre más allá del nivel; una mecha que solo lo alcance no es suficiente.
-- El CISD puede aparecer sin un CHOCH/BOS completo. Por tanto, no se debe etiquetar automáticamente como ruptura estructural confirmada.
+- También menciona la apertura de la vela relevante o el cierre de la vela anterior como alternativas; no establece una única ancla universal.
+- La confirmación requiere que el cuerpo cierre más allá del nivel; una mecha no es suficiente.
+- CISD puede aparecer sin un CHOCH/BOS completo, por lo que no equivale automáticamente a ruptura estructural confirmada.
 
-Los subtítulos automáticos reconocen el acrónimo de distintas maneras (SIST/SIB/SIS). Se interpreta como CISD por el título de la lección y la expansión hablada del término, no por una coincidencia literal perfecta del acrónimo.
+Los subtítulos automáticos reconocen el acrónimo de distintas maneras (SIST/SIB/SIS). Se interpreta como CISD por el título de la lección y la expansión hablada.
 
-**Clasificación:** VERIFIED para el requisito de cierre corporal y para la relación con la última vela/serie opuesta. PROVISIONAL para el ancla preferida. PENDING para elegir entre cierre, apertura y una posible serie de velas mediante revisión de los gráficos originales.
+**Estado:** VERIFIED para el cierre corporal y la relación con la última vela/serie opuesta. PROVISIONAL para el ancla preferida. PENDING para elegir entre cierre, apertura y serie de velas mediante revisión de gráficos.
 
-## 5. Día 38 - Estrategia y setup A+
+## 7. Día 37 - Cuándo no operar
+
+**Marcas de tiempo:** 02:24–04:47; 06:35–09:20; 11:39–14:36; 15:18–20:29; 26:53–28:14.
+
+- Si no aparece una entrada a favor de la dirección de temporalidades superiores, Fede recomienda retirarse de los gráficos en vez de forzar una operación contratendencia por FOMO.
+- Si la estructura superior está poco clara o dividida entre 4H/1H/15m, no se debe bajar de temporalidad únicamente para fabricar una entrada.
+- Los periodos laterales/de acumulación son descritos como entornos desfavorables; se prefiere claridad direccional, toma de liquidez y reacción a POI.
+- La lección diferencia operar el impulso direccional de intentar operar el retroceso hacia el POI.
+- No se debe exigir al precio un objetivo o continuación que el contexto HTF no respalda.
+
+**Estado:** VERIFIED como reglas descriptivas de disciplina y no-forzar. PROVISIONAL para traducirlas a filtros numéricos; el video no define umbrales objetivos para lateralidad o sesgo dividido. Las reglas de los modelos definitivos 2026 prevalecen si existe conflicto.
+
+## 8. Día 38 - Estrategia / setup A+
 
 **Marcas de tiempo:** 03:31–05:04; 08:34–09:59; 15:23–16:46.
 
-### Evidencia de la lección
-
 - Se marcan áreas de liquidez cercanas a la apertura y se espera una toma de liquidez relevante.
-- En el camino al objetivo debe existir un único FVG claro. Si aparecen varios, se cambia de temporalidad hasta obtener una lectura clara; no se debe forzar un gap.
+- En el camino al objetivo debe existir un único FVG claro. Si aparecen varios, se cambia de temporalidad; no se fuerza un gap.
 - La inversión de un FVG exige un cierre corporal más allá del extremo lejano.
-- El esquema descrito combina Daily Bias, sweep relevante, reacción a POI (FVG/OB/Breaker), continuación de estructura, liquidez contraria generada, IFVG, CISD, retesteo de FVG y SMT.
-- El presentador lo llama un desglose de ocho pasos, aunque la secuencia hablada enumera más elementos. Se conserva la secuencia, sin inventar un conteo rígido.
-- El stop se explica alrededor de la vela del IFVG o de un swing relevante; el objetivo se relaciona con la siguiente liquidez clara. El ejemplo de break-even no define un trigger universal.
-- Breaker se nombra como una posible categoría de POI, pero no se explican condiciones completas de formación, invalidación y retesteo.
+- El esquema hablado combina Daily Bias, sweep, reacción a POI (FVG/OB/Breaker), continuación, liquidez contraria, IFVG, CISD, retesteo de FVG y SMT.
+- El presentador llama al desglose ocho pasos aunque la secuencia hablada contiene más elementos; no se impone un conteo rígido.
+- Breaker se nombra como posible categoría de POI, pero no se explican condiciones completas de formación, invalidación y retesteo.
 
-**Clasificación:** VERIFIED para la regla descriptiva de un FVG claro en el camino y el requisito de cierre corporal del IFVG. PENDING para la claridad visual, la elección del POI y la definición del ciclo de vida de Breaker.
+**Estado:** VERIFIED para la regla descriptiva de un FVG claro y el cierre corporal del IFVG. PENDING para claridad visual, selección del POI y ciclo de vida de Breaker. La estrategia definitiva 2026 tiene prioridad.
 
-El Día 38 pertenece al material Bootcamp 2025. El video de estrategia definitiva de agosto de 2026 conserva prioridad cuando existan diferencias de horario, riesgo, gestión o modelos.
+## 9. Día 47 - Top-down analysis
 
-## Síntesis para el desarrollo
+**Marcas de tiempo:** 00:34–02:22; 03:08–04:54; 06:21–08:03; 08:19–12:12; 20:19–21:45; 26:12–28:25.
 
-| Área | Lo que la fuente permite afirmar | Lo que sigue pendiente |
+- El análisis top-down recorre semanal, diario, 4H, 1H, 15m, 5m y 1m.
+- La idea central es unir contexto HTF, toma de liquidez relevante y reacción a un punto de interés, y después ejecutar en temporalidades inferiores.
+- Se consideran objetivos de liquidez externa y se revisan los FVG que actúan como obstáculos entre entrada y objetivo.
+- IFVG, CISD, respeto/retest de FVG y SMT se discuten como confirmaciones posibles; la lección dice que ninguna de ellas es obligatoria en cada operación.
+- SMT en un swing externo relevante es más significativa que forzar una divergencia en un swing interno arbitrario; la dirección HTF sigue siendo importante.
+- Si temporalidades superiores y medias no ofrecen claridad o están acumulando, la ejecución en temporalidades bajas es más riesgosa y no debe forzarse.
+
+**Estado:** VERIFIED como descripción del proceso top-down y de las confluencias opcionales de esa lección. La estrategia definitiva 2026 prevalece para el modelo operativo actual; la selección del swing externo sigue siendo manual.
+
+## 10. Estrategia definitiva 2026
+
+**Marcas de tiempo:** 07:19–08:48; 09:24–12:56; 13:37–15:42; 17:42–20:32.
+
+### Horarios
+
+La fuente define dos ventanas en hora de Nueva York:
+- Asia: 08:00–09:30.
+- New York AM: 09:30–11:00.
+
+Recomienda conectarse 15 minutos antes para preparar el análisis y cerrar los gráficos al terminar la ventana.
+
+### Núcleo y modelos
+
+La estrategia resume su núcleo en tres elementos:
+1. Manipulación/toma de liquidez.
+2. IFVG.
+3. Objetivo claro.
+
+El video describe tres modelos:
+- Modelo 1: manipulación en la apertura y entrada con IFVG.
+- Modelo 2: continuación después de una expansión de apertura y un retroceso a POI.
+- Modelo 3: escenario de retroceso después de un movimiento extendido.
+
+La descripción del modelo 3 no determina de forma inequívoca el disparador exacto ni su dirección respecto al Daily Bias. No se codifica hasta adjudicarlo visualmente.
+
+### Gestión de riesgo descrita
+
+- Riesgo indicado: 0,5%–0,7% por operación.
+- Una operación por sesión.
+- Después de un TP o un SL, se termina esa sesión.
+- Si se operan ambas ventanas, el límite es una operación en cada una.
+
+Estos son parámetros expresados en la fuente, no una autorización para operar dinero real ni una validación de edge. Las afirmaciones de rendimiento del presentador no se usan como evidencia estadística.
+
+**Estado:** VERIFIED para ventanas horarias, núcleo de tres elementos y plan de riesgo expresado. PROVISIONAL para los límites exactos del modelo 3. PENDING para adjudicar los tres modelos sobre eventos históricos y validar su ejecución.
+
+## Síntesis y consecuencias técnicas
+
+| Área | Evidencia actual | Pendiente |
 |---|---|---|
-| OB | Hay condiciones históricas de calidad y distinción extremo/decisional | Aplicabilidad al modelo 2026, límites de zona y selección visual |
-| Daily Bias | PDH/PDL y PDCC forman parte de la lectura diaria | Etiqueta por evento y objetivo realmente elegido |
-| Estructura | En Daily, FVG es liquidez interna y swing relevante es externa | Selección del swing/rango externo |
-| CISD | Sweep/reversión y cierre corporal más allá del nivel | Ancla única y serie exacta de velas |
-| Breaker | Se admite como categoría de POI | Formación, invalidación, retesteo y expiración |
-| IFVG | Cierre corporal más allá del extremo lejano | Claridad del FVG en el camino y adjudicación del POI |
+| Daily Bias | PDH/PDL, PDCC y lectura de desplazamiento | Daily Bias por evento |
+| Estructura externa/interna | Daily FVG interno y swing relevante externo | Selección del swing y rango por evento |
+| SMT / Protected Swing | Divergencia correlacionada; ejemplo con SMT, BOS y reacción FVG; expira al alcanzar objetivo | Selección visual y dirección exacta por evento |
+| OB | Criterios históricos de calidad y extremo/decisional | Aplicabilidad a la estrategia 2026 y límites de zona |
+| Breaker | Solo aparece como categoría de POI en las fuentes recuperadas | Formación, invalidación, retesteo y expiración |
+| CISD | Cierre corporal y ancla usual en última vela contraria | Ancla universal |
+| IFVG | Cierre corporal más allá del FVG; mecha sola no invalida | Adjudicación de claridad por evento |
+| No-trade | No forzar entrada, evitar HTF dividido y lateralidad | Umbrales numéricos y compatibilidad exacta con Modelo 3 |
+| Top-down | W/D/4H/1H/15m/5m/1m; contexto + sweep + POI | Selección objetiva de POI y objetivo |
+| Modelos 2026 | Manipulación, continuación y retroceso; dos ventanas | Trigger exacto y adjudicación del Modelo 3 |
 
-### Consecuencias técnicas
+### Reglas para el desarrollo
 
-1. No convertir los criterios históricos de OB del Día 18 en filtros obligatorios de la estrategia 2026.
-2. Mantener Daily Bias, rango externo y swings protegidos como decisiones manuales hasta revisar los ejemplos originales.
-3. Mantener las cuatro alternativas de ancla CISD en el paquete de revisión; no seleccionar una por conveniencia estadística.
-4. No etiquetar las 24 secuencias geométricas de cierre más allá de una zona y reentrada como Breakers.
-5. Mantener el filtro de un único FVG claro como requisito de revisión visual, no como un simple conteo automático de zonas geométricas.
+1. La estrategia definitiva 2026 manda en horarios, modelos y riesgo; las lecciones Bootcamp sirven como definiciones y ejemplos, no como filtros automáticos si contradicen la fuente actual.
+2. No convertir los criterios históricos de OB del Día 18 en filtros obligatorios.
+3. Mantener Protected High/Low y rango externo como decisiones manuales hasta revisar los gráficos.
+4. Mantener las cuatro alternativas de ancla CISD; no elegir una por conveniencia estadística.
+5. No etiquetar las 24 secuencias geométricas de cierre más allá de una zona y reentrada como Breakers.
+6. Mantener el filtro de un único FVG claro como requisito de revisión visual, no como simple conteo geométrico.
+7. No tratar SMT, CISD ni un retest aislado como señal autónoma; el contexto y el objetivo siguen siendo necesarios.
+8. No implementar el Modelo 3 hasta resolver su trigger y dirección mediante evidencia visual.
 
-## Estado final de esta auditoría
+## Estado final
 
-- 5/5 archivos VTT recuperados y con hash verificado.
-- 9.390 cues indexados en total.
-- 5/5 pruebas del parser aprobadas.
+- 10/10 archivos VTT recuperados, ordenados y con SHA-256 registrado; los 10 archivos del ZIP coinciden con el manifest.
+- 16.054 cues indexados.
+- 5/5 pruebas focalizadas del parser aprobadas.
 - Suite completa: 878/878 pruebas aprobadas (c?digo de salida 0); git diff --check correcto.
 - No se rellenó ninguna decisión manual.
 - Cero señales, cero operaciones de backtest y cero órdenes reales.
 
-VERIFIED: procedencia local, disponibilidad de las cinco fuentes, timestamps y descripciones expresadas en los subtítulos.
+VERIFIED: disponibilidad/procedencia local, timestamps y descripciones expresadas en los subtítulos.
 
-PROVISIONAL: interpretación de términos donde el reconocimiento automático confunde siglas o vocabulario.
+PROVISIONAL: interpretación de siglas mal reconocidas, límites del modelo 3 y algunos ejemplos de estructura/protección.
 
-PENDING: validación de los gráficos originales, selección por evento y reglas no explicadas por las fuentes recuperadas.
+PENDING: gráficos originales, selección por evento, reglas de Breaker y cualquier decisión visual no expresada inequívocamente en las fuentes.

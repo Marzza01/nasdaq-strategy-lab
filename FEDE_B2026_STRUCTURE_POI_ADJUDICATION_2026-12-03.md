@@ -11,8 +11,8 @@ Fecha: 2026-12-03
 - Pares candidatos de rango: 137 en eventos principales
 - De ellos, pares diarios/semanales: 23
 - Candidatos FVG-POI bajo el filtro conservador de evidencia: 3
-- Preguntas originales de Fede aun pendientes: 7
-- Storyboard previews indexados: 10 (320x180; audio no verificado)
+- Preguntas originales de Fede aun pendientes: 7 (7 parcialmente respondidas por captions)
+- Storyboard previews indexados: 10 (320x180; audio original no verificado)
 - Casos con secuencia semanal insuficiente: 2026-06-03
 - Selecciones manuales de Daily Bias, rango externo, swing protegido, POI y modelo: 0
 
@@ -108,6 +108,23 @@ Cada fila muestra el ultimo pivote confirmado de cada lado antes de la penetraci
 | 2026-10-14 | 1h | 2 | 30705.75 @ 10-14 02:00 | 30862.00 @ 10-14 04:00 | 30705.75 @ 10-14 02:00 | 30862.00 @ 10-14 04:00 |
 | 2026-10-14 | 15m | 1 | 30716.00 @ 10-14 07:00 | 30804.75 @ 10-14 06:15 | 30716.00 @ 10-14 07:00 | 30860.00 @ 10-14 08:15 |
 | 2026-10-14 | 15m | 2 | 30716.00 @ 10-14 07:00 | 30804.75 @ 10-14 06:15 | 30716.00 @ 10-14 07:00 | 30804.75 @ 10-14 06:15 |
+
+## Protected High/Low - checklist de adjudicacion manual
+
+Day 26 (15:31-18:04) muestra un ejemplo con direccion HTF, SMT en temporalidad baja, quiebre estructural y reaccion a FVG; el nivel alto queda protegido y la referencia SMT expira al alcanzar el objetivo. Day 47 (20:19-21:45) refuerza que SMT en liquidez externa es mas relevante que una divergencia arbitraria en un swing interno.
+Esta lista organiza la revision; no es una regla automatica ni una adjudicacion de los seis eventos:
+
+- [ ] Confirm the higher-timeframe direction before evaluating the candidate swing.
+- [ ] Select a relevant external liquidity swing, not an arbitrary internal pivot.
+- [ ] Check whether correlated NQ/ES instruments show SMT at that external swing.
+- [ ] Confirm that the SMT is aligned with the higher-timeframe direction; do not force countertrend SMT.
+- [ ] Inspect whether structure breaks in the intended direction and price reacts to a POI/FVG.
+- [ ] Record the protected high/low level and whether the stop reference belongs beyond it.
+- [ ] Record the intended liquidity objective and expire the SMT/protected reference once that objective is reached.
+- [ ] Do not import the failed-BOS/protected-high rule attributed to another mentor; Day 26 says the presenter does not use it.
+
+Los campos selected_protected_swing y manual_protected_swing permanecen vacios en todos los candidatos y eventos. La seleccion requiere revisar el grafico original; no se infiere del ancho de pivote.
+
 
 ## Candidatos FVG-POI conservadores
 

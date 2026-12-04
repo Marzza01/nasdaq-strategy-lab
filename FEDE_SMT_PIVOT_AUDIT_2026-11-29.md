@@ -83,3 +83,10 @@ Focused tests: 34/34 pass across the SMT context-rule and pivot-audit modules. T
 ## Next research gate
 
 Review the official Day 26 SMT examples and the 2026 primary video against the event-level charts, then manually adjudicate a small source-traceable set of reference pairs. Only after the swing definition, direction mapping and external target are verified should the candidate be tested against the 132-session data. The 132 sessions have already been used for research and are not a clean future holdout. A separate chronological holdout and prospective paper test remain mandatory.
+
+
+## Caption source refinement: Day 26 and Day 47 (2026-12-03)
+
+Day 26 (04:06?05:21; 15:31?18:04) describes SMT as divergence between correlated instruments, with NQ/ES as the principal example. It is a confluence, not a standalone entry. In the bearish example, higher-timeframe direction, lower-timeframe SMT, a structure break down and reaction to an FVG support treating the relevant high as protected; the stop is beyond that high. The reference is no longer active after the intended low objective is reached. The presenter explicitly advises against forcing countertrend SMT. A failed-BOS/protected-high concept from another mentor is mentioned but expressly not adopted.
+
+Day 47 (20:19?21:45) reinforces that SMT at relevant external liquidity is more meaningful than an arbitrary internal swing and that higher-timeframe direction matters. These are source descriptions and examples, not a deterministic swing-selection algorithm. The 54 sensitivity rows and 232 repeated interval observations remain candidates only; no protected swing is selected for the six events.

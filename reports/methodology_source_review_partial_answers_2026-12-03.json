@@ -1,5 +1,5 @@
 {
-  "scope": "Preliminary concept-level answers only; no final source example adjudications",
+  "scope": "Partial source answers updated from ten timestamped Spanish auto-caption VTT sources (Days 18/22/26/28/32/34/37/38/47 plus definitive 2026 strategy). Captions provide verbal rule evidence only; exact chart levels, original audio verification and event adjudications remain pending.",
   "new_preview_sheets": [
     {
       "video_id": "pF3-VLd0Tgg",
@@ -226,11 +226,11 @@
     {
       "id": "F01-01",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=60s",
-      "evidence_kind": "archived_caption_summary",
-      "evidence_reference": "FEDE_PRIMARY_RULEBOOK_2026-11-28.md section 2",
-      "provisional_answer": "Weekly context, then daily, 4H and 1H. The archive describes greater weight on daily/4H when weekly conflicts. It does not identify the exact external swing in this exercise.",
-      "missing_evidence": "Identify exact selected swing and spoken justification.",
+      "source_url": "https://www.youtube.com/watch?v=IBQs-wdBQ6g&t=34s",
+      "evidence_kind": "timestamped_auto_caption",
+      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: Day 47 00:34-04:54; Day 32 00:30-01:11",
+      "provisional_answer": "Day 47 describes a top-down sequence of weekly, daily, 4H, 1H, 15m, 5m and 1m. Day 32 defines Daily external liquidity as a relevant swing high/low and Daily internal liquidity as a three-candle FVG. Neither transcript selects the exact external swing for this specific example.",
+      "missing_evidence": "Exact selected swing and price, chart labels, and spoken rationale in the original example; verify which swing caused the relevant displacement.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -242,16 +242,38 @@
       "exact_reference_levels": null,
       "source_matched_replay_verified": false,
       "final_conclusion": null,
-      "eligible_for_trade_signal": false
+      "eligible_for_trade_signal": false,
+      "additional_source_urls": [
+        "https://www.youtube.com/watch?v=f6s15gIdifA&t=30s"
+      ],
+      "caption_references": [
+        {
+          "video_id": "IBQs-wdBQ6g",
+          "timestamps": [
+            "00:00:34",
+            "00:01:18",
+            "00:02:11",
+            "00:03:08"
+          ]
+        },
+        {
+          "video_id": "f6s15gIdifA",
+          "timestamps": [
+            "00:00:30",
+            "00:00:48",
+            "00:00:54"
+          ]
+        }
+      ]
     },
     {
       "id": "F01-02",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=600s",
-      "evidence_kind": "archived_caption_summary",
-      "evidence_reference": "FEDE_PRIMARY_RULEBOOK_2026-11-28.md section 2",
-      "provisional_answer": "PDH, PDL and previous daily close are context references; structure, liquidity and reaction are also required. Daily close alone cannot settle bias.",
-      "missing_evidence": "Which level was selected in this particular example, when and why?",
+      "source_url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=621s",
+      "evidence_kind": "timestamped_auto_caption",
+      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: Day 22 10:21-17:12",
+      "provisional_answer": "Day 22 defines PDH/PDL as the previous daily candle high/low and PDCC as its close. The premarket read compares the close and displacement (or failure to displace) with prior-day extremes and relevant swings. PDCC alone is not a binary Daily Bias rule.",
+      "missing_evidence": "Which exact level was selected in the chart example, when it became relevant, and why; verify the source-matched price levels.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -263,16 +285,30 @@
       "exact_reference_levels": null,
       "source_matched_replay_verified": false,
       "final_conclusion": null,
-      "eligible_for_trade_signal": false
+      "eligible_for_trade_signal": false,
+      "caption_references": [
+        {
+          "video_id": "pF3-VLd0Tgg",
+          "timestamps": [
+            "00:10:21",
+            "00:11:10",
+            "00:12:46",
+            "00:13:03",
+            "00:14:45",
+            "00:15:40",
+            "00:16:36"
+          ]
+        }
+      ]
     },
     {
       "id": "F01-03",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=1140s",
-      "evidence_kind": "archived_caption_summary",
-      "evidence_reference": "FEDE_PRIMARY_RULEBOOK_2026-11-28.md section 2 and 6",
-      "provisional_answer": "POI reaction must be read in higher-timeframe context. The selected original frames show a decline and an overhead zone; exact type and relevance are not readable.",
-      "missing_evidence": "Exact POI, timeframe, price, reaction and decision sequence.",
+      "source_url": "https://www.youtube.com/watch?v=IBQs-wdBQ6g&t=188s",
+      "evidence_kind": "timestamped_auto_caption",
+      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: Day 47 03:08-12:12; Day 38 08:34-09:59; definitive 2026 07:19-12:56",
+      "provisional_answer": "Day 47 describes higher-timeframe context, a relevant liquidity sweep and reaction to POI before lower-timeframe execution. Day 38 lists FVG/OB/Breaker as POI categories. The definitive 2026 strategy centers the current model on manipulation, IFVG and a clear objective.",
+      "missing_evidence": "Exact POI type, timeframe, price, reaction and causal decision sequence for this event; chart labels remain necessary.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -284,16 +320,48 @@
       "exact_reference_levels": null,
       "source_matched_replay_verified": false,
       "final_conclusion": null,
-      "eligible_for_trade_signal": false
+      "eligible_for_trade_signal": false,
+      "additional_source_urls": [
+        "https://www.youtube.com/watch?v=VYPi2B-B7aw&t=511s",
+        "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=439s"
+      ],
+      "caption_references": [
+        {
+          "video_id": "IBQs-wdBQ6g",
+          "timestamps": [
+            "00:03:08",
+            "00:04:12",
+            "00:06:21",
+            "00:08:19",
+            "00:11:37"
+          ]
+        },
+        {
+          "video_id": "VYPi2B-B7aw",
+          "timestamps": [
+            "00:08:34",
+            "00:09:04",
+            "00:09:29"
+          ]
+        },
+        {
+          "video_id": "IzV6U0RjU7k",
+          "timestamps": [
+            "00:07:19",
+            "00:07:47",
+            "00:08:30"
+          ]
+        }
+      ]
     },
     {
       "id": "F01-04",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=1680s",
-      "evidence_kind": "archived_caption_summary",
-      "evidence_reference": "FEDE_PRIMARY_RULEBOOK_2026-11-28.md section 2",
-      "provisional_answer": "A lower-timeframe counter-move may fill higher-timeframe inefficiency without reversing primary structure. The archive offers no mechanical swing selector.",
-      "missing_evidence": "Which external reference invalidates the structure and how the author identifies it.",
+      "source_url": "https://www.youtube.com/watch?v=f6s15gIdifA&t=30s",
+      "evidence_kind": "timestamped_auto_caption",
+      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: Day 32 00:30-02:45; Day 47 00:34-04:54",
+      "provisional_answer": "Day 32 explicitly describes Daily internal liquidity as a three-candle FVG and Daily external liquidity as a relevant swing high/low, with examples moving external-to-internal-to-external. Day 47 places this inside a weekly-to-1m top-down hierarchy. Neither supplies a deterministic swing selector.",
+      "missing_evidence": "Which external reference invalidates structure in each original chart, the selected price level, and the author's visual rationale.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -305,16 +373,35 @@
       "exact_reference_levels": null,
       "source_matched_replay_verified": false,
       "final_conclusion": null,
-      "eligible_for_trade_signal": false
+      "eligible_for_trade_signal": false,
+      "caption_references": [
+        {
+          "video_id": "f6s15gIdifA",
+          "timestamps": [
+            "00:00:30",
+            "00:00:48",
+            "00:00:54",
+            "00:01:43"
+          ]
+        },
+        {
+          "video_id": "IBQs-wdBQ6g",
+          "timestamps": [
+            "00:00:34",
+            "00:02:11",
+            "00:03:08"
+          ]
+        }
+      ]
     },
     {
       "id": "F01-05",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=nc1xNRpbQqk&t=240s",
-      "evidence_kind": "archived_caption_summary",
-      "evidence_reference": "FEDE_PRIMARY_RULEBOOK_2026-11-28.md Day 37 section",
-      "provisional_answer": "When bias is divided or internal structure unclear, avoid forcing an entry; additional confluence may matter. No universal count or deterministic threshold.",
-      "missing_evidence": "Exact reasoning in the negative example, including whether bias is withheld or revised.",
+      "source_url": "https://www.youtube.com/watch?v=nc1xNRpbQqk&t=144s",
+      "evidence_kind": "timestamped_auto_caption",
+      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: Day 37 02:24-04:47 and 11:39-14:36; definitive 2026 model section",
+      "provisional_answer": "Day 37 says not to force a lower-timeframe entry when 4H/1H/15m context is split or unclear, and to leave when no aligned setup appears. This is qualitative; the definitive 2026 strategy defines a later retracement model, so the older no-countertrend examples cannot be imposed over that model without resolving its direction.",
+      "missing_evidence": "Exact reasoning and chart levels in the negative example, plus the definitive Model 3 trigger and direction relative to Daily Bias.",
       "preview_references": [
         {
           "video_id": "nc1xNRpbQqk",
@@ -330,16 +417,41 @@
       "exact_reference_levels": null,
       "source_matched_replay_verified": false,
       "final_conclusion": null,
-      "eligible_for_trade_signal": false
+      "eligible_for_trade_signal": false,
+      "additional_source_urls": [
+        "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=810s"
+      ],
+      "caption_references": [
+        {
+          "video_id": "nc1xNRpbQqk",
+          "timestamps": [
+            "00:02:24",
+            "00:02:33",
+            "00:03:04",
+            "00:04:03",
+            "00:11:39",
+            "00:12:04",
+            "00:13:20"
+          ]
+        },
+        {
+          "video_id": "IzV6U0RjU7k",
+          "timestamps": [
+            "00:11:42",
+            "00:12:13",
+            "00:13:37"
+          ]
+        }
+      ]
     },
     {
       "id": "F01-06",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=f6s15gIdifA&t=360s",
-      "evidence_kind": "visual_only",
-      "evidence_reference": "reports/methodology_source_visual_index_2026-12-03.json",
-      "provisional_answer": "Two chart views show local oscillations and highlighted boundaries. Exact external range and timeframe cannot be resolved.",
-      "missing_evidence": "Read the marked levels and original explanation.",
+      "source_url": "https://www.youtube.com/watch?v=f6s15gIdifA&t=30s",
+      "evidence_kind": "timestamped_auto_caption_plus_visual_preview",
+      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: Day 32 00:30-01:43; Day 47 00:34-04:54; reports/methodology_source_visual_index_2026-12-03.json",
+      "provisional_answer": "The captions establish the Daily internal/external definitions and the top-down timeframe hierarchy. The two original chart views still do not expose readable labels or exact boundaries in the available preview.",
+      "missing_evidence": "Read the marked levels and original chart explanation; identify the exact enclosing external range in each view.",
       "preview_references": [
         {
           "video_id": "f6s15gIdifA",
@@ -351,16 +463,38 @@
       "exact_reference_levels": null,
       "source_matched_replay_verified": false,
       "final_conclusion": null,
-      "eligible_for_trade_signal": false
+      "eligible_for_trade_signal": false,
+      "additional_source_urls": [
+        "https://www.youtube.com/watch?v=IBQs-wdBQ6g&t=34s"
+      ],
+      "caption_references": [
+        {
+          "video_id": "f6s15gIdifA",
+          "timestamps": [
+            "00:00:30",
+            "00:00:48",
+            "00:00:54",
+            "00:01:43"
+          ]
+        },
+        {
+          "video_id": "IBQs-wdBQ6g",
+          "timestamps": [
+            "00:00:34",
+            "00:01:18",
+            "00:02:11"
+          ]
+        }
+      ]
     },
     {
       "id": "F01-07",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=810s",
-      "evidence_kind": "archived_caption_summary",
-      "evidence_reference": "FEDE_PRIMARY_VIDEO_RULE_AUDIT_2026-11-29.md 13:29-17:45",
-      "provisional_answer": "The archived captions connect higher-timeframe context and liquidity with POI reaction and IFVG. In a continuation example a 5m FVG precedes a 1m IFVG.",
-      "missing_evidence": "Exact instrument, levels, selected swing and original causal chart sequence.",
+      "source_url": "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=439s",
+      "evidence_kind": "timestamped_auto_caption",
+      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: definitive 2026 07:19-20:32; Day 47 00:34-12:12",
+      "provisional_answer": "The definitive 2026 strategy states the core as manipulation/liquidity sweep, IFVG and a clear objective; it defines Asia 08:00-09:30 and NY AM 09:30-11:00 ET and describes opening-manipulation, continuation-after-expansion and later-retracement models. Day 47 supplies older top-down context and POI examples. Model 3 trigger/direction remains provisional.",
+      "missing_evidence": "Exact instrument, levels, selected swing and source-matched chart sequence for each model; resolve Model 3 trigger/direction before coding.",
       "preview_references": [
         {
           "video_id": "IzV6U0RjU7k",
@@ -376,7 +510,31 @@
       "exact_reference_levels": null,
       "source_matched_replay_verified": false,
       "final_conclusion": null,
-      "eligible_for_trade_signal": false
+      "eligible_for_trade_signal": false,
+      "caption_references": [
+        {
+          "video_id": "IzV6U0RjU7k",
+          "timestamps": [
+            "00:07:19",
+            "00:07:47",
+            "00:08:30",
+            "00:09:56",
+            "00:11:42",
+            "00:12:13",
+            "00:13:37",
+            "00:17:42",
+            "00:18:11"
+          ]
+        },
+        {
+          "video_id": "IBQs-wdBQ6g",
+          "timestamps": [
+            "00:00:34",
+            "00:03:08",
+            "00:08:19"
+          ]
+        }
+      ]
     },
     {
       "id": "A01-01",

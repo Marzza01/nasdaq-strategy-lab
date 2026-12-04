@@ -1,6 +1,6 @@
-﻿import unittest
+import unittest
 import pandas as pd
-from fede_b2026_structure_poi_adjudication_packet import _location,_fvg_poi_screen,build_packet
+from fede_b2026_structure_poi_adjudication_packet import _location,_fvg_poi_screen,build_packet,PROTECTED_SWING_SOURCE_CHECKLIST
 
 class StructurePOIAdjudicationPacketTests(unittest.TestCase):
     def test_price_location_is_descriptive_only(self):
@@ -41,6 +41,13 @@ class StructurePOIAdjudicationPacketTests(unittest.TestCase):
         june_weekly=pivots.loc[(pivots.trading_date.astype(str)=="2026-06-03") & pivots.timeframe_label.eq("1w")]
         self.assertTrue(june_weekly.empty)
         self.assertEqual(s["source_review_questions"],7)
+        self.assertEqual(s["source_review_questions_still_pending"],7)
+        self.assertEqual(s["source_review_questions_partially_answered"],7)
+        self.assertEqual(s["protected_swing_review_checklist_items"],8)
+        self.assertEqual([x["video_id"] for x in s["protected_swing_source_references"]], ["l568b_-taTY","IBQs-wdBQ6g"])
+        self.assertEqual(len(PROTECTED_SWING_SOURCE_CHECKLIST),8)
+        self.assertTrue((pivots.selected_protected_swing=="").all())
+        self.assertTrue((ranges.selected_protected_swing=="").all())
         self.assertEqual(s["source_preview_sheets"],10)
         self.assertEqual(s["conservative_fvg_poi_evidence_candidates"],3)
         self.assertEqual(s["conservative_fvg_poi_candidates_by_event"],

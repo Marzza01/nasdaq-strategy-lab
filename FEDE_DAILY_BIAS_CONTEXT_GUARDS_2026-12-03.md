@@ -18,3 +18,8 @@ Rebuilt all 264 historical date/window records from existing parquet files: 264/
 ## PENDING
 
 Day 22 and 32 visual review, exact swing selection, Daily Bias formula, distinction between price-structure Order Flow and actual aggressor-side/depth data remain unresolved. No model classifications, signals, backtests, P&L or live execution. Six priority Fede events still unadjudicated; Fabio and Mixta unchanged.
+
+
+## Caption source refinement: PDCC, operating windows and no-trade (2026-12-03)
+
+Day 22 (10:21?17:12) describes PDH/PDL and PDCC (the previous daily candle close) as inputs to the premarket liquidity read; PDCC is not a standalone binary bias. Day 37 says not to force an entry when higher-timeframe direction is split or no aligned setup appears. The definitive 2026 strategy video sets two New York-time windows: Asia 08:00?09:30 and New York AM 09:30?11:00, with preparation 15 minutes before and charts closed at the window end. Daily Bias remains a manual label for each of the six events; OHLC descriptors are not substituted for it.
