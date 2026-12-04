@@ -184,6 +184,7 @@ def build_packet():
 
     pivot_output=[]
     context_range_rows=[]
+    context_done=set()
     for record in swing_rows:
         event_id=record["event_id"]
         if event_id not in exec_map or event_id not in chron_map:
@@ -198,27 +199,30 @@ def build_packet():
             for side in ("low","high"):
                 for i,pivot in enumerate(record[key][side],start=1):
                     pivot_output.append(_pivot_row(event,meta,record,snapshot,side,i,pivot,cutoff,weekly))
-            context_event=pd.Series(dict(event_id=event_id,trading_date=event["trading_date"],
-                ifvg_available_at=cutoff.isoformat()))
-            context=_daily_weekly_bars_as_of(context_event,daily_frame,daily_count=12,weekly_count=6)
-            for label,tf_minutes,bars in (("1d",1440,context["daily"]),("1w",10080,context["weekly"])):
-                for width in PIVOT_WIDTHS:
-                    candidates=_confirmed_context_pivots(bars,width,width)
-                    context_record=dict(timeframe_minutes=tf_minutes,timeframe_label=label,
-                        pivot_width=width,context_bar_count=len(bars))
-                    for side in ("low","high"):
-                        for i,pivot in enumerate(candidates[side],start=1):
-                            pivot_output.append(_pivot_row(event,meta,context_record,snapshot,side,i,pivot,cutoff,weekly))
-                    if snapshot=="pre_penetration":
-                        freeze=pd.Timestamp(record["pre_penetration_cutoff"])
-                        decision=pd.Timestamp(record["decision_cutoff"])
-                        for low in candidates["low"]:
-                            for high in candidates["high"]:
-                                if float(low["price"])>=float(high["price"]):continue
-                                rr=range_review(minute,low,high,freeze,decision)
-                                rr.update(event_id=event_id,timeframe_minutes=tf_minutes,
-                                    timeframe_label=label,pivot_width=width)
-                                context_range_rows.append(rr)
+            context_key=(event_id,snapshot)
+            if context_key not in context_done:
+                context_done.add(context_key)
+                context_event=pd.Series(dict(event_id=event_id,trading_date=event["trading_date"],
+                    ifvg_available_at=cutoff.isoformat()))
+                context=_daily_weekly_bars_as_of(context_event,daily_frame,daily_count=12,weekly_count=6)
+                for label,tf_minutes,bars in (("1d",1440,context["daily"]),("1w",10080,context["weekly"])):
+                    for width in PIVOT_WIDTHS:
+                        candidates=_confirmed_context_pivots(bars,width,width)
+                        context_record=dict(timeframe_minutes=tf_minutes,timeframe_label=label,
+                            pivot_width=width,context_bar_count=len(bars))
+                        for side in ("low","high"):
+                            for i,pivot in enumerate(candidates[side],start=1):
+                                pivot_output.append(_pivot_row(event,meta,context_record,snapshot,side,i,pivot,cutoff,weekly))
+                        if snapshot=="pre_penetration":
+                            freeze=pd.Timestamp(record["pre_penetration_cutoff"])
+                            decision=pd.Timestamp(record["decision_cutoff"])
+                            for low in candidates["low"]:
+                                for high in candidates["high"]:
+                                    if float(low["price"])>=float(high["price"]):continue
+                                    rr=range_review(minute,low,high,freeze,decision)
+                                    rr.update(event_id=event_id,timeframe_minutes=tf_minutes,
+                                        timeframe_label=label,pivot_width=width)
+                                    context_range_rows.append(rr)
 
     range_output=[]
     for row in range_doc["rows"]+context_range_rows:

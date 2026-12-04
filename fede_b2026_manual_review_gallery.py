@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+from fede_b2026_structure_poi_adjudication_packet import write_report as write_structure_poi_report
 
 from fede_b2026_manual_adjudication_packet import MANUAL_DECISION_FIELDS
 
@@ -29,7 +30,138 @@ def _text(value: Any) -> str:
     return str(value)
 
 
-def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output_dir: Path) -> dict[str, Any]:
+
+STRUCTURE_ASSETS = {
+    "pivots": Path("reports/fede_b2026_structure_pivot_candidates_2026-12-03.csv"),
+    "ranges": Path("reports/fede_b2026_structure_range_candidates_2026-12-03.csv"),
+    "poi": Path("reports/fede_b2026_fvg_poi_candidates_2026-12-03.csv"),
+    "summary": Path("reports/fede_b2026_structure_poi_case_summary_2026-12-03.csv"),
+}
+
+
+def load_structure_poi_assets(root: Path, packet: pd.DataFrame) -> dict[str, Any]:
+    """Load causal candidate inventories for the six unique primary events."""
+    data = {key: pd.read_csv(root / path, keep_default_na=False) for key, path in STRUCTURE_ASSETS.items()}
+    summary_json=json.loads((root/"reports/fede_b2026_structure_poi_adjudication_2026-12-03.json").read_text(encoding="utf-8"))
+    expected = set(packet.event_id.astype(str))
+    if set(data["summary"].event_id.astype(str)) != expected:
+        raise ValueError("structure/POI case summary does not match six-event packet")
+    for key in ("pivots", "ranges", "poi"):
+        frame = data[key]
+        if "is_primary_variant" not in frame or "event_id" not in frame:
+            raise ValueError(f"{key} evidence missing primary/event identity")
+        frame = frame.loc[frame.is_primary_variant.astype(str).str.lower().isin({"true","1"})].copy()
+        if not expected.issubset(set(frame.event_id.astype(str))):
+            missing = sorted(expected-set(frame.event_id.astype(str)))
+            if key != "poi":
+                raise ValueError(f"{key} evidence missing primary events: {missing}")
+        data[key] = frame
+    for key, columns in {
+        "pivots":["selected_external_swing","selected_protected_swing","manual_structure_label"],
+        "ranges":["selected_external_range","selected_protected_swing","manual_structure_label"],
+        "poi":["manual_poi_adjudication"],
+    }.items():
+        for column in columns:
+            if column in data[key] and data[key][column].fillna("").astype(str).str.strip().ne("").any():
+                raise ValueError(f"{key} contains a selection in {column}")
+    data["poi_candidates"] = data["poi"].loc[
+        data["poi"].conservative_fvg_poi_evidence_candidate.astype(str).str.lower().isin({"true","1"})
+    ].copy()
+    if (len(data["pivots"])!=summary_json["primary_pivot_candidate_rows"] or
+        len(data["ranges"])!=summary_json["primary_range_candidate_pairs"] or
+        len(data["poi_candidates"])!=summary_json["conservative_fvg_poi_evidence_candidates"]):
+        raise ValueError("structure/POI CSVs are stale; regenerate the adjudication packet first")
+    return data
+
+
+def _structure_poi_html(event_id: str, assets: dict[str, Any]) -> str:
+    summary_rows = assets["summary"].loc[assets["summary"].event_id.astype(str).eq(event_id)]
+    if len(summary_rows) != 1:
+        raise ValueError(f"{event_id}: expected one structure/POI summary row")
+    summary = summary_rows.iloc[0]
+    pivots = assets["pivots"].loc[assets["pivots"].event_id.astype(str).eq(event_id)]
+    ranges = assets["ranges"].loc[assets["ranges"].event_id.astype(str).eq(event_id)]
+    pois = assets["poi_candidates"].loc[assets["poi_candidates"].event_id.astype(str).eq(event_id)]
+
+    def latest(snapshot: str, side: str, tf: str, width: int) -> str:
+        q = pivots.loc[
+            pivots.snapshot.eq(snapshot) & pivots.side.eq(side) &
+            pivots.timeframe_label.eq(tf) & pivots.pivot_width.astype(int).eq(width)
+        ].sort_values("ordinal_from_oldest", key=lambda col: col.astype(int))
+        if q.empty:return "?"
+        item=q.iloc[-1]
+        stamp=pd.Timestamp(item.pivot_et).strftime("%m-%d %H:%M")
+        return f'{float(item.price):,.2f} @ {stamp}'
+
+    pivot_rows=[]
+    for tf in ("1w","1d","4h","1h","15m"):
+        for width in (1,2):
+            pivot_rows.append(
+                "<tr>"+f"<td>{tf}</td><td>{width}</td>"
+                f"<td>{html.escape(latest('pre_penetration','low',tf,width))}</td>"
+                f"<td>{html.escape(latest('pre_penetration','high',tf,width))}</td>"
+                f"<td>{html.escape(latest('at_decision','low',tf,width))}</td>"
+                f"<td>{html.escape(latest('at_decision','high',tf,width))}</td></tr>"
+            )
+    counts=ranges.groupby("timeframe_label").size().to_dict()
+    range_counts=" | ".join(f"{tf}: {int(counts.get(tf,0))}" for tf in ("1w","1d","4h","1h","15m"))
+    range_rows=[]
+    for item in ranges.itertuples():
+        range_rows.append(
+            "<tr>"+f"<td>{html.escape(str(item.timeframe_label))}</td><td>{int(item.pivot_width)}</td>"
+            f"<td>{float(item.low_price):,.2f}<br><small>{html.escape(pd.Timestamp(item.low_pivot_et).strftime('%m-%d %H:%M'))}</small></td>"
+            f"<td>{float(item.high_price):,.2f}<br><small>{html.escape(pd.Timestamp(item.high_pivot_et).strftime('%m-%d %H:%M'))}</small></td>"
+            f"<td>{float(item.range_height_points):,.2f}</td><td>{html.escape(str(item.decision_close_location))}</td>"
+            f"<td>{html.escape(str(item.pre_last_close_location))} / {html.escape(str(item.post_last_close_location))}</td></tr>"
+        )
+    if pois.empty:
+        poi_html=('<p class="poi-none">No hay candidato en el filtro conservador FVG-only. '
+                  'Esto no prueba ausencia de POI: OB, breaker y otras zonas no estan cubiertos.</p>')
+    else:
+        poi_rows=[]
+        for item in pois.itertuples():
+            poi_rows.append(
+                "<tr>"+f"<td>{int(item.poi_tf)}m</td>"
+                f"<td>{float(item.lower):,.2f}-{float(item.upper):,.2f}</td>"
+                f"<td>{html.escape(str(item.formed_et))}</td>"
+                f"<td>{html.escape(str(item.first_contact_available_et))}</td>"
+                f"<td>{html.escape(str(item.first_later_directional_exit_close_et))}</td>"
+                f"<td>{int(item.prior_touch_minutes)}</td></tr>"
+            )
+        poi_html=('<div class="table-wrap"><table class="structure-table"><thead><tr>'
+            '<th>TF</th><th>Zona</th><th>Formacion ET</th><th>Contacto ET</th>'
+            '<th>Salida ET</th><th>Toques previos (min)</th></tr></thead><tbody>'
+            +"".join(poi_rows)+"</tbody></table></div>")
+    links=('<p class="asset-links">'
+        '<a href="../fede_b2026_structure_pivot_candidates_2026-12-03.csv">CSV pivotes</a> ? '
+        '<a href="../fede_b2026_structure_range_candidates_2026-12-03.csv">CSV rangos</a> ? '
+        '<a href="../fede_b2026_fvg_poi_candidates_2026-12-03.csv">CSV POI</a></p>')
+    return (
+        '<section class="structure-evidence"><h3>Evidencia causal de estructura y POI (sin adjudicacion)</h3>'
+        f'<p><b>Velas semanales previas:</b> {int(summary.weekly_bar_count)} ? '
+        f'<b>Estado semanal:</b> {html.escape(str(summary.weekly_context_status))} ? '
+        f'<b>Pares de rango candidatos:</b> {int(summary.candidate_structure_range_pairs)} ? '
+        f'<b>FVG-POI conservadores:</b> {int(summary.conservative_fvg_poi_evidence_candidates)}</p>'
+        f'<p><b>Pares por temporalidad:</b> {html.escape(range_counts)}</p>'
+        '<p class="structure-note">Pivotes confirmados antes de la penetracion y al cierre IFVG. '
+        'Anchos 1/2 son sensibilidades de inventario, no reglas de Fede. No se selecciona rango externo, '
+        'BOS/MSS ni swing protegido.</p>'
+        '<details><summary>Ver pivotes candidatos mas recientes</summary>'
+        '<div class="table-wrap"><table class="structure-table"><thead><tr>'
+        '<th>TF</th><th>Width</th><th>Pre: low</th><th>Pre: high</th><th>IFVG: low</th><th>IFVG: high</th>'
+        '</tr></thead><tbody>'+"".join(pivot_rows)+"</tbody></table></div></details>"
+        '<details><summary>Ver todos los pares de rango candidatos (sin seleccionar)</summary>'
+        '<div class="table-wrap"><table class="structure-table"><thead><tr>'
+        '<th>TF</th><th>Width</th><th>Low</th><th>High</th><th>Rango (pt)</th><th>Cierre IFVG</th><th>Ultimo cierre pre/post</th>'
+        '</tr></thead><tbody>'+"".join(range_rows)+"</tbody></table></div></details>"
+        '<details open><summary>Candidatos FVG-POI conservadores (no adjudicados)</summary>'
+        +poi_html+'</details>'+links+
+        '<p class="structure-note">Un candidato FVG-POI es evidencia para inspeccion, no un POI valido por regla. '
+        'La ausencia en este filtro no descarta OB, breaker u otra zona.</p></section>'
+    )
+
+def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output_dir: Path,
+                  structure_poi: dict[str, Any] | None = None) -> dict[str, Any]:
     required_packet = {
         "event_id", "source_event_ids", "trading_date", "chronology_class",
         "penetration_available_at_et", "reclaim_available_at_et",
@@ -103,6 +235,7 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
     cards: list[str] = []
     for row in packet.sort_values(["review_rank", "trading_date"]).to_dict(orient="records"):
         primary = str(row["event_id"])
+        structure_html = _structure_poi_html(primary, structure_poi) if structure_poi is not None else ""
         chart_cards = []
         for chart in sorted(grouped[primary], key=lambda item: item["event_id"] != primary):
             chart_id = html.escape(str(chart["event_id"]))
@@ -131,6 +264,7 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
             f'<p><b>Temporalidades candidatas:</b> {html.escape(_text(row["alternative_ifvg_timeframes_minutes"]))}m · '
             f'<b>Contexto:</b> {html.escape(_text(row["event_time_context_status"]))}</p>'
             f'<p class="warning">No completar por inferencia: Daily Bias, POI, IFVG, objetivo real, entrada, stop, BE y TP requieren evidencia y adjudicación manual.</p>'
+            f'{structure_html}'
             f'<div class="charts">{"".join(chart_cards)}</div>'
             '</article>'
         )
@@ -145,6 +279,13 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         '.chart{border:1px solid #e2e7ef;border-radius:8px;padding:12px;min-width:0}'
         '.chart img{display:block;width:100%;height:auto;margin-top:10px}.warning{background:#fff6df;'
         'padding:10px;border-left:4px solid #c58a16}.muted{color:#536176}'
+        '.structure-evidence{margin:16px 0;padding:14px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc}'
+        '.structure-evidence h3{margin:0 0 8px;font-size:16px}.structure-note,.poi-none{font-size:12px;color:#536176}'
+        '.structure-table{border-collapse:collapse;width:100%;background:#fff;font-size:11px;min-width:760px}'
+        '.structure-table th,.structure-table td{border:1px solid #d9e0ea;padding:6px;text-align:left;vertical-align:top}'
+        '.structure-table small{color:#64748b}.structure-evidence details{margin:8px 0;border:1px solid #d9e0ea;border-radius:6px;background:#fff}'
+        '.structure-evidence summary{padding:8px;font-weight:600;cursor:pointer}.table-wrap{overflow-x:auto;padding:8px}'
+        '.asset-links{font-size:12px}.asset-links a{color:#2457a7}'
         '@media(min-width:1000px){.charts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body><main>'
         '<h1>Fede B-2026 · revisión manual deduplicada</h1>'
         '<p class="muted">La vista inicial termina al cierre del IFVG primario. Registra su evaluación antes de abrir '
@@ -163,6 +304,11 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         "chart_files_verified": int(len(charts)),
         "manual_decision_fields": int(len(MANUAL_DECISION_FIELDS) * len(packet)),
         "manual_decision_fields_populated": populated,
+        "structure_poi_evidence_included": structure_poi is not None,
+        "structure_pivot_candidates": int(len(structure_poi["pivots"])) if structure_poi is not None else 0,
+        "structure_range_candidates": int(len(structure_poi["ranges"])) if structure_poi is not None else 0,
+        "fvg_poi_candidates": int(len(structure_poi["poi_candidates"])) if structure_poi is not None else 0,
+        "manual_structure_labels_populated": 0,
         "all_chart_files_exist": True,
         "trade_signals": 0,
         "backtest_trades": 0,
@@ -175,7 +321,9 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
 def main() -> None:
     packet = pd.read_csv(PACKET, keep_default_na=False)
     charts = pd.read_csv(CHART_INDEX, keep_default_na=False)
-    audit = build_gallery(packet, charts, ROOT, OUTPUT_DIR)
+    write_structure_poi_report()
+    structure_poi = load_structure_poi_assets(ROOT, packet)
+    audit = build_gallery(packet, charts, ROOT, OUTPUT_DIR, structure_poi)
     OUTPUT_JSON.write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(audit, indent=2, ensure_ascii=False))
 

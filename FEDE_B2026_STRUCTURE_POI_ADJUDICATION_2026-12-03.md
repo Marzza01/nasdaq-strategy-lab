@@ -6,10 +6,10 @@ Fecha: 2026-12-03
 
 - Eventos principales unicos: 6
 - Variantes temporales: 7 (1 alternativa del mismo barrido)
-- Pivotes confirmados inventariados: 674 en eventos principales
-- De ellos, pivotes diarios/semanales: 420
-- Pares candidatos de rango: 252 en eventos principales
-- De ellos, pares diarios/semanales: 138
+- Pivotes confirmados inventariados: 324 en eventos principales
+- De ellos, pivotes diarios/semanales: 70
+- Pares candidatos de rango: 137 en eventos principales
+- De ellos, pares diarios/semanales: 23
 - Candidatos FVG-POI bajo el filtro conservador de evidencia: 3
 - Preguntas originales de Fede aun pendientes: 7
 - Storyboard previews indexados: 10 (320x180; audio no verificado)
@@ -22,12 +22,12 @@ Los anchos de pivote 1/2 y los pares de rango son sensibilidades para inspeccion
 
 | Fecha | Direccion | Ventana | Penetracion -> reclaim | Reclaim -> IFVG | Semanas previas | Pares rango | Candidatos FVG-POI |
 |---|---|---|---:|---:|---:|---:|---:|
-| 2026-06-03 | short | ny_am | 0 min | 5 min | 1 | 25 | 0 |
-| 2026-07-31 | long | ny_am | 14 min | 9 min | 6 | 50 | 1 |
-| 2026-08-07 | short | ny_am | 87 min | 2 min | 6 | 29 | 0 |
-| 2026-09-25 | short | ny_am | 478 min | 35 min | 6 | 62 | 1 |
-| 2026-10-07 | short | ny_am | 0 min | 2 min | 6 | 48 | 1 |
-| 2026-10-14 | long | asia | 0 min | 11 min | 6 | 38 | 0 |
+| 2026-06-03 | short | ny_am | 0 min | 5 min | 1 | 20 | 0 |
+| 2026-07-31 | long | ny_am | 14 min | 9 min | 6 | 25 | 1 |
+| 2026-08-07 | short | ny_am | 87 min | 2 min | 6 | 19 | 0 |
+| 2026-09-25 | short | ny_am | 478 min | 35 min | 6 | 27 | 1 |
+| 2026-10-07 | short | ny_am | 0 min | 2 min | 6 | 23 | 1 |
+| 2026-10-14 | long | asia | 0 min | 11 min | 6 | 23 | 0 |
 
 ## Pares de rango candidatos por caso y temporalidad
 
@@ -35,12 +35,12 @@ Conteo de pares generados a partir de pivotes confirmados antes de la penetracio
 
 | Fecha | 1w | 1d | 4h | 1h | 15m |
 |---|---:|---:|---:|---:|---:|
-| 2026-06-03 | 0 | 6 | 3 | 8 | 8 |
-| 2026-07-31 | 0 | 30 | 4 | 8 | 8 |
-| 2026-08-07 | 0 | 12 | 2 | 7 | 8 |
-| 2026-09-25 | 6 | 36 | 4 | 8 | 8 |
-| 2026-10-07 | 0 | 30 | 2 | 8 | 8 |
-| 2026-10-14 | 0 | 18 | 4 | 8 | 8 |
+| 2026-06-03 | 0 | 1 | 3 | 8 | 8 |
+| 2026-07-31 | 0 | 5 | 4 | 8 | 8 |
+| 2026-08-07 | 0 | 2 | 2 | 7 | 8 |
+| 2026-09-25 | 1 | 6 | 4 | 8 | 8 |
+| 2026-10-07 | 0 | 5 | 2 | 8 | 8 |
+| 2026-10-14 | 0 | 3 | 4 | 8 | 8 |
 
 ## Pivotes candidatos mas recientes
 

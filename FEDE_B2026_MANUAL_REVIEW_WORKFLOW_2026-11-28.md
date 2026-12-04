@@ -74,7 +74,7 @@ Reproducible outputs: FEDE_B2026_TARGET_FVG_PATH_AUDIT_2026-12-03.md; fede_b2026
 
 ## Structure/POI evidence packet (2026-12-03)
 
-The initial 15m/1h/4h-only inventory contained 254 confirmed pivot records and 114 range pairs across the six primary events. The review has now been extended to completed 1D and 1W context bars, preserving causal confirmation at the close of the right-hand confirmation candle. The expanded inventory contains 674 pivot candidates and 252 candidate range pairs across 1W/1D/4H/1H/15m (420 daily/weekly pivot records and 138 daily/weekly range pairs). These are candidate-generation sensitivities, not source-defined external ranges or protected swings. No range, structure label, Daily Bias or protected swing has been selected.
+The initial 15m/1h/4h-only inventory contained 254 confirmed pivot records and 114 range pairs across the six primary events. The review has now been extended to completed 1D and 1W context bars, preserving causal confirmation at the close of the right-hand confirmation candle. After deduplicating daily/weekly context once per event and snapshot, the final inventory contains 324 pivot candidates and 137 candidate range pairs across 1W/1D/4H/1H/15m (70 daily/weekly pivot records and 23 daily/weekly range pairs). These are candidate-generation sensitivities, not source-defined external ranges or protected swings. No range, structure label, Daily Bias or protected swing has been selected.
 
 The conservative FVG-only POI evidence screen yields three candidates for manual inspection:
 - 2026-07-31: 5m zone 28108.00-28109.00, formed 2026-07-30 13:00 ET, first contact 2026-07-31 10:11 ET, directional exit 10:12 ET
@@ -86,3 +86,12 @@ This conservative screen is engineering evidence only. It does not establish a v
 The 2026-06-03 case has only one prior completed weekly candle (W22, four sessions), so no weekly swing sequence can be adjudicated. The 2026-09-25 1m candidate at 09:31 ET and 2026-10-07 1m/2m/3m candidates at 09:38-09:39 ET must be reviewed before accepting later priority variants. Seven formal Fede source-review questions remain pending; ten storyboard preview sheets are indexed at 320x180, but exact labels and full audio are not verified.
 
 Reproducible files: FEDE_B2026_STRUCTURE_POI_ADJUDICATION_2026-12-03.md; fede_b2026_structure_poi_adjudication_packet.py; test_fede_b2026_structure_poi_adjudication_packet.py; reports/fede_b2026_structure_pivot_candidates_2026-12-03.csv; reports/fede_b2026_structure_range_candidates_2026-12-03.csv; reports/fede_b2026_fvg_poi_candidates_2026-12-03.csv; reports/fede_b2026_structure_poi_case_summary_2026-12-03.csv; reports/fede_b2026_structure_poi_adjudication_2026-12-03.json.
+
+
+## Structure/POI evidence packet (2026-12-03) - final deduplicated counts
+
+A quality-control pass found that the first 1D/1W expansion repeated the same completed context pivots for each intraday timeframe/width record. Those preliminary counts (674 pivots / 252 range pairs) are superseded and must not be used. The final packet deduplicates 1D/1W context once per event and snapshot: **324 confirmed pivot candidates and 137 candidate range pairs** across 1W/1D/4H/1H/15m. Of these, 70 are daily/weekly pivot records and 23 are daily/weekly range pairs. The original 15m/1H/4H inventory remains 254 pivots and 114 range pairs.
+
+The six-event visual gallery now embeds the candidate pivot table, all candidate range pairs (collapsed by default), the three conservative FVG-POI evidence candidates, and links to the CSV inventories. It verifies six unique events, seven source chart IDs, and 210 manual decision fields still blank. The gallery is evidence-only; no Daily Bias, external range, protected swing, POI, model or trade is selected.
+
+Visual review gallery: reports/fede_b2026_manual_review_6_unique/index.html (six unique events, seven causal chart IDs, candidate HTF pivots/ranges and FVG-POI evidence embedded).
