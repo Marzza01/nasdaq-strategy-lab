@@ -558,7 +558,7 @@ def validate_generated_outputs() -> dict[str, Any]:
     missing_fields = sorted(set(METADATA_FIELDS + FIELDS) - set(template.columns))
     if missing_fields:
         raise ValueError(f"review template is missing fields: {missing_fields}")
-    if not template[FIELDS].fillna("").astype(str).apply(
+    if not template[FIELDS].astype(object).fillna("").astype(str).apply(
         lambda column: column.str.strip().eq("")
     ).all().all():
         raise ValueError("manual adjudication fields must remain blank in the generated template")

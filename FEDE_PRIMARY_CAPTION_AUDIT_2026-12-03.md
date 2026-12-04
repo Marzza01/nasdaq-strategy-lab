@@ -214,7 +214,7 @@ Estos son parámetros expresados en la fuente, no una autorización para operar 
 - 10/10 archivos VTT recuperados, ordenados y con SHA-256 registrado; los 10 archivos del ZIP coinciden con el manifest.
 - 16.054 cues indexados.
 - 5/5 pruebas focalizadas del parser aprobadas.
-- Suite completa: 878/878 pruebas aprobadas (c?digo de salida 0); git diff --check correcto.
+- Suite completa: 879/879 pruebas aprobadas (c?digo de salida 0); git diff --check correcto.
 - No se rellenó ninguna decisión manual.
 - Cero señales, cero operaciones de backtest y cero órdenes reales.
 
