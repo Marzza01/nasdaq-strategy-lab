@@ -374,14 +374,20 @@
         "fede_b2026_manual_review_gallery.py",
         "test_fede_b2026_structure_poi_gallery.py",
         "reports/fede_b2026_manual_review_6_unique/index.html",
-        "reports/fede_b2026_manual_review_6_unique_audit.json"
+        "reports/fede_b2026_manual_review_6_unique_audit.json",
+        "fede_b2026_priority_path_timeframes.py",
+        "test_fede_b2026_priority_path_timeframes.py",
+        "FEDE_B2026_PRIORITY_PATH_TIMEFRAMES_2026-12-03.md",
+        "reports/fede_b2026_priority_path_timeframes_2026-12-03.csv",
+        "reports/fede_b2026_priority_path_timeframes_2026-12-03.json"
       ],
       "blockers": [
         "Contextual evidence integrated; original POI and target selection remain unadjudicated",
         "Seven exact causal contexts and strict IFVG inversions reproduced; original contextual adjudication pending",
         "Single-FVG path audit: 6/6 primary variants have exactly one untouched geometric FVG proxy at their candidate timeframe, but visual clarity and POI relevance remain unadjudicated; the 2026-09-25 later 15m variant has one geometric FVG that is touched but not fully filled.",
         "Three conservative FVG-POI evidence candidates exist (July 31, September 25, October 7). This is an FVG-only engineering screen, not source POI validation; OB/breaker/other POIs remain unreviewed.",
-        "The six-event gallery exposes the three FVG-POI evidence candidates and explicitly flags events with no FVG-only candidate; OB, breaker and other POI types remain unreviewed."
+        "The six-event gallery exposes the three FVG-POI evidence candidates and explicitly flags events with no FVG-only candidate; OB, breaker and other POI types remain unreviewed.",
+        "Cross-timeframe path matrix covers 6 primary sweeps plus one same-sweep 15m alternative across 1/2/3/5/15m; 7/7 original timeframe counts reconcile. Thirteen of 30 primary rows have an incomplete HTF tail; decision-time mitigation now includes the exact 1m tail. Geometry remains target-proxy-only; no visual clarity or POI is adjudicated."
       ]
     },
     {
@@ -454,11 +460,17 @@
         "FEDE_B2026_TARGET_FVG_PATH_AUDIT_2026-12-03.md",
         "reports/fede_b2026_target_inventory_2026-12-03.csv",
         "reports/fede_b2026_target_fvg_path_audit_2026-12-03.csv",
-        "reports/fede_b2026_target_fvg_path_audit_2026-12-03.json"
+        "reports/fede_b2026_target_fvg_path_audit_2026-12-03.json",
+        "fede_b2026_priority_path_timeframes.py",
+        "test_fede_b2026_priority_path_timeframes.py",
+        "FEDE_B2026_PRIORITY_PATH_TIMEFRAMES_2026-12-03.md",
+        "reports/fede_b2026_priority_path_timeframes_2026-12-03.csv",
+        "reports/fede_b2026_priority_path_timeframes_2026-12-03.json"
       ],
       "blockers": [
         "Management evidence fields explicit; no validated stops, target or BE",
-        "2026-07-31 target proxy PDH 28410.00 was already reached at 2026-07-30 18:03 ET, before the 10:30 IFVG. The next prior-week-high candidate 29363.50 has 2-5 untouched geometric FVGs across 1/2/3/5/15m; target reselection remains manual."
+        "2026-07-31 target proxy PDH 28410.00 was already reached at 2026-07-30 18:03 ET, before the 10:30 IFVG. The next prior-week-high candidate 29363.50 has 2-5 untouched geometric FVGs across 1/2/3/5/15m; target reselection remains manual.",
+        "Cross-timeframe path matrix reuses the existing chronology target proxies; it does not select a source-valid target. The July 31 PDH proxy had been reached before IFVG and is not silently replaced."
       ]
     },
     {
