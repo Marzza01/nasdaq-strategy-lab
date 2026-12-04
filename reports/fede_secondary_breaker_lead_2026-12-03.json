@@ -35,7 +35,12 @@
     "caption_track": "es-orig",
     "caption_cues": 500,
     "sha256": "1768db1e3ce87d873761c58fdbc967954836ec697a2ce3a11926879683576e8c",
-    "timestamps": ["00:00:09-00:00:48", "00:04:52-00:05:08", "00:05:19-00:05:38", "00:06:52-00:07:08"],
+    "timestamps": [
+      "00:00:09-00:00:48",
+      "00:04:52-00:05:08",
+      "00:05:19-00:05:38",
+      "00:06:52-00:07:08"
+    ],
     "confirmed": [
       "Breaker is the exact block/area where price previously broke structure and is expected to act as a rejection area.",
       "Not every block that coincides with an FVG is a relevant Breaker.",
@@ -48,11 +53,18 @@
       "Whether the 2024 definition remains part of the definitive 2026 strategy."
     ],
     "scope": "Primary auto-caption evidence plus selected 720p chart frames; original audio not independently transcribed; historical 2024 only.",
-    "visual_frames_reviewed": ["00:05:19", "00:05:28", "00:05:38", "00:06:55", "00:07:05", "00:07:15"],
+    "visual_frames_reviewed": [
+      "00:05:19",
+      "00:05:28",
+      "00:05:38",
+      "00:06:55",
+      "00:07:05",
+      "00:07:15"
+    ],
     "visual_review": "Frames show horizontal level references on MNQ 1m/15m/1h and a 50% retracement marker in the entry example, but no deterministic candle/zone boundary."
   },
   "secondary_version_conflicts": {
-    "cisd_anchor": "The mirror's CISD section says to use the open of the order-block candle. The 2025 Day 34 primary caption usually describes the close of the last opposite candle as the anchor, while mentioning opening/previous-close alternatives. Preserve this as an unresolved historical-version conflict; do not select a canonical anchor from the mirror."
+    "cisd_anchor": "The 2024 course-text mirror says to use the open of the order-block candle (secondary evidence). The 2025 Day 34 primary source also explicitly refers to the open of the Order Block candle, but later gives a bearish example using the close of the last opposite candle (the last bullish candle before the first bearish candle); the July 2025 backtest refers to the last opposing candle/series and displacement beyond. These formulations may describe adjacent boundaries in a particular sequence, but exact candle/series selection is not adjudicated. Do not use the secondary mirror to resolve the primary ambiguity."
   },
   "provisional_secondary_description": [
     "A Breaker is described as a buy/sell zone formed when market structure continues after an order block is broken and retested from the opposite side.",
