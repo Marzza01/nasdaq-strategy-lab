@@ -1248,7 +1248,8 @@
         "reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-03.json",
         "FABIO_DEEP_EFFORT_VSA_FEATURE_MODULE_2026-12-04.md",
         "fabio_deep_effort_vsa.py",
-        "test_fabio_deep_effort_vsa.py"
+        "test_fabio_deep_effort_vsa.py",
+        "FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md; fabio_deep_effort_side_study.py; reports/fabio_deep_effort_side_study_2026-12-04.json; reports/fabio_deep_effort_side_events_2026-12-04.csv; reports/fabio_deep_effort_side_sensitivity_2026-12-04.csv; test_fabio_deep_effort_side_study.py - adds caller-thresholded bid/ask reward asymmetry and a causal prior-20-bar VSA sensitivity review on 1,710 reconstructed NQ 40-tick-span bars. Central VSA: 3 high-effort/weak-result, 382 low-effort/strong-result. Baseline side: 761 balanced-effort/result-asymmetry, 59 dominant-aggression/not-rewarded, 426 dominant-aggression/rewarded. No passive absorption, exhaustion proof or trades."
       ],
       "evidence_notes": [
         "FABIO_DEEP_EFFORT_VSA_FEATURE_MODULE_2026-12-04.md; fabio_deep_effort_vsa.py; test_fabio_deep_effort_vsa.py ? source-bounded VSA effort/result observations and manual context gate implemented; no proprietary thresholds or signals."
@@ -1256,7 +1257,8 @@
       "blockers": [
         "Executed aggression/result only; no passive absorption or exhaustion label",
         "Fabio explicitly warns not to trade every absorption in a compressed/conflicting regime and rejects absorption signals against combined options bias and pressure. This is context gating, not a source-defined passive-absorption/exhaustion classifier; MBO/visual evidence remains required.",
-        "The new VSA helper uses explicit caller-supplied thresholds and cannot prove passive absorption. Authorized NQ MBO plus validated order-book replay is still required for passive-side/iceberg confirmation."
+        "The new VSA helper uses explicit caller-supplied thresholds and cannot prove passive absorption. Authorized NQ MBO plus validated order-book replay is still required for passive-side/iceberg confirmation.",
+        "The new bid/ask helper only describes executed-side reward asymmetry; it cannot identify passive resting orders, queue changes or iceberg replenishment. The sample is one day of reconstructed 40-tick spans, not the vendor 40 Range chart; no MBO, source thresholds, POI/bias labels or multi-session validation."
       ]
     },
     {

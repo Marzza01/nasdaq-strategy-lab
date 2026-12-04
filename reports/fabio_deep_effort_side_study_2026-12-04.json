@@ -1,0 +1,166 @@
+{
+  "status": "one_session_descriptive_effort_result_sensitivity_not_backtest",
+  "source_video": {
+    "title": "My Signature Orderflow Model",
+    "author": "Fabervaale ENG",
+    "published": "2026-02-21",
+    "url": "https://www.youtube.com/watch?v=Khgj5q1-ln8",
+    "transcript_url": "https://aivideotranscript.com/video/my-signature-orderflow-model-Khgj5q1-ln8",
+    "transcript_status": "YouTube auto-generated English captions; original audio/chart not manually verified"
+  },
+  "method": "Causal, per-completed-bar VSA and bid/ask reward diagnostics; prior-20 median excludes current bar.",
+  "summary": {
+    "status": "one_session_descriptive_effort_result_sensitivity_not_backtest",
+    "instrument": "NQZ6",
+    "session_date": "2026-11-09",
+    "source_rows": 1711,
+    "completed_bars": 1710,
+    "incomplete_tail_bars_excluded": 1,
+    "reference_volume": "median total volume of the prior 20 completed bars; current bar excluded",
+    "vsa_evaluable_bars": 1690,
+    "vsa_warmup_bars": 20,
+    "central_vsa_observation_counts": {
+      "unclassified_effort_result": 1305,
+      "low_effort_strong_result": 382,
+      "high_effort_weak_result": 3
+    },
+    "baseline_side_observation_counts": {
+      "balanced_effort_result_asymmetry": 761,
+      "mixed_effort_directional_result": 450,
+      "dominant_aggression_rewarded": 426,
+      "dominant_aggression_not_rewarded": 59,
+      "dominant_aggression_weak_result": 4,
+      "balanced_effort_weak_result": 8,
+      "unclassified_side_effort_result": 2
+    },
+    "vsa_sensitivity_configurations": 3,
+    "side_effort_sensitivity_configurations": 12,
+    "passive_absorption_proven": 0,
+    "exhaustion_proven": 0,
+    "trade_signals": 0,
+    "backtest_trades": 0,
+    "live_orders": 0,
+    "limitations": [
+      "Only one NQZ6 session is available; no multi-session validation.",
+      "40-tick high-low span bars are reconstructed from prints and are not the vendor's proprietary DeepCharts 40 Range bars.",
+      "The source's proprietary Deep Effort uses order granularity; this study has executed bid/ask aggregates only.",
+      "Executed-side asymmetry cannot identify passive resting orders, queue changes or iceberg replenishment.",
+      "All total-effort, balance, dominance and price-result thresholds are caller-supplied sensitivity parameters, not Fabio rules.",
+      "No POI labels, profile/IVB daily bias labels or original chart-by-chart manual adjudications are available in this sample.",
+      "No future returns, executable fills, stops, targets, P&L or expectancy are calculated."
+    ],
+    "outputs": [
+      "reports\\fabio_deep_effort_side_events_2026-12-04.csv",
+      "reports\\fabio_deep_effort_side_sensitivity_2026-12-04.csv"
+    ]
+  },
+  "vsa_configurations": [
+    {
+      "name": "conservative",
+      "high_effort_ratio": 2.0,
+      "low_effort_ratio": 0.5,
+      "weak_result_ticks": 1,
+      "strong_result_ticks": 16
+    },
+    {
+      "name": "central",
+      "high_effort_ratio": 1.5,
+      "low_effort_ratio": 0.65,
+      "weak_result_ticks": 2,
+      "strong_result_ticks": 8
+    },
+    {
+      "name": "permissive",
+      "high_effort_ratio": 1.25,
+      "low_effort_ratio": 0.8,
+      "weak_result_ticks": 4,
+      "strong_result_ticks": 8
+    }
+  ],
+  "side_configurations": [
+    {
+      "name": "balance_0.80_1.25_dominance_1.50_result_2",
+      "balanced_effort_low": 0.8,
+      "balanced_effort_high": 1.25,
+      "dominant_effort_ratio": 1.5,
+      "min_result_ticks": 2
+    },
+    {
+      "name": "balance_0.80_1.25_dominance_1.50_result_4",
+      "balanced_effort_low": 0.8,
+      "balanced_effort_high": 1.25,
+      "dominant_effort_ratio": 1.5,
+      "min_result_ticks": 4
+    },
+    {
+      "name": "balance_0.80_1.25_dominance_1.50_result_8",
+      "balanced_effort_low": 0.8,
+      "balanced_effort_high": 1.25,
+      "dominant_effort_ratio": 1.5,
+      "min_result_ticks": 8
+    },
+    {
+      "name": "balance_0.80_1.25_dominance_2.00_result_2",
+      "balanced_effort_low": 0.8,
+      "balanced_effort_high": 1.25,
+      "dominant_effort_ratio": 2.0,
+      "min_result_ticks": 2
+    },
+    {
+      "name": "balance_0.80_1.25_dominance_2.00_result_4",
+      "balanced_effort_low": 0.8,
+      "balanced_effort_high": 1.25,
+      "dominant_effort_ratio": 2.0,
+      "min_result_ticks": 4
+    },
+    {
+      "name": "balance_0.80_1.25_dominance_2.00_result_8",
+      "balanced_effort_low": 0.8,
+      "balanced_effort_high": 1.25,
+      "dominant_effort_ratio": 2.0,
+      "min_result_ticks": 8
+    },
+    {
+      "name": "balance_0.90_1.10_dominance_1.50_result_2",
+      "balanced_effort_low": 0.9,
+      "balanced_effort_high": 1.1,
+      "dominant_effort_ratio": 1.5,
+      "min_result_ticks": 2
+    },
+    {
+      "name": "balance_0.90_1.10_dominance_1.50_result_4",
+      "balanced_effort_low": 0.9,
+      "balanced_effort_high": 1.1,
+      "dominant_effort_ratio": 1.5,
+      "min_result_ticks": 4
+    },
+    {
+      "name": "balance_0.90_1.10_dominance_1.50_result_8",
+      "balanced_effort_low": 0.9,
+      "balanced_effort_high": 1.1,
+      "dominant_effort_ratio": 1.5,
+      "min_result_ticks": 8
+    },
+    {
+      "name": "balance_0.90_1.10_dominance_2.00_result_2",
+      "balanced_effort_low": 0.9,
+      "balanced_effort_high": 1.1,
+      "dominant_effort_ratio": 2.0,
+      "min_result_ticks": 2
+    },
+    {
+      "name": "balance_0.90_1.10_dominance_2.00_result_4",
+      "balanced_effort_low": 0.9,
+      "balanced_effort_high": 1.1,
+      "dominant_effort_ratio": 2.0,
+      "min_result_ticks": 4
+    },
+    {
+      "name": "balance_0.90_1.10_dominance_2.00_result_8",
+      "balanced_effort_low": 0.9,
+      "balanced_effort_high": 1.1,
+      "dominant_effort_ratio": 2.0,
+      "min_result_ticks": 8
+    }
+  ]
+}
