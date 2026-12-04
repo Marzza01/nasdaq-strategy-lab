@@ -89,3 +89,14 @@ The new causal inventory uses 14 zone-review rows representing six independent s
 The six-event manual-review gallery now embeds these lifecycle and anchor alternatives. Ten focused lifecycle tests and six gallery/structure integration tests passed in the latest targeted run. Source chart/audio adjudication remains pending; F04, F05 and F07 stay in progress.
 
 Reproducible outputs: FEDE_B2026_OB_BREAKER_LIFECYCLE_2026-12-03.md; fede_b2026_ob_breaker_lifecycle_audit.py; test_fede_b2026_ob_breaker_lifecycle_audit.py; test_fede_b2026_ob_breaker_gallery.py; reports/fede_b2026_ob_breaker_zone_lifecycle_2026-12-03.csv; reports/fede_b2026_ob_breaker_anchor_lifecycle_2026-12-03.csv; reports/fede_b2026_ob_breaker_lifecycle_2026-12-03.json.
+
+
+## Daily Bias, external/internal structure and SMT-protected swing evidence (2026-12-03)
+
+The six primary events now have a paired prewindow/IFVG context view. The review includes previous-day and previous-week OHLC, PDCC close position, and the latest completed 15m/1H/4H bars at prewindow and decision. All six prewindow contexts are complete. A new 4H/1H candle does not complete between prewindow and IFVG decision on June 3 and October 14; 15m does complete in all six cases. These are OHLC context descriptors, not Daily Bias labels. All 15 manual Daily Bias annotations per event remain blank.
+
+The structure candidate inventory contains 324 confirmed pivots and 137 range pairs across 1W/1D/4H/1H/15m. Of the 137 primary candidate range pairs, 117 have at least one pre-freeze close beyond a bound and 115 have at least one post-freeze close beyond a bound. These are range-sensitivity observations only; no external/internal range or protected swing is selected. The source defines external liquidity as the relevant swing defining the range and internal liquidity as movement within it, but the exact swing selection still needs source-linked visual adjudication.
+
+The SMT context view contains 54 primary sensitivity rows (1m/5m/15m by pivot widths 2/3/5) and 232 interval event observations across five of the six primary sweeps. These observations repeat across timeframe/width sensitivities and are not 232 independent divergences. The report retains latest prior SMT candidates and first/last events between penetration and IFVG decision. NQ/ES directional mapping remains unresolved; no Protected High/Low or objective-based SMT expiry is selected. Day 26 says SMT protects the relevant swing in the move sought and expires after the objective, but the relevant swing and target remain manual.
+
+The six-event gallery now includes structure/POI, OB/Breaker lifecycle, SMT/protected-swing candidates, and Daily Bias OHLC context. No Daily Bias, external range, protected swing, SMT direction, OB/Breaker, model, signal or trade is auto-adjudicated.

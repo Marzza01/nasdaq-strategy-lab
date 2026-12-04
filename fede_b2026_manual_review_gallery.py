@@ -163,6 +163,120 @@ def _structure_poi_html(event_id: str, assets: dict[str, Any]) -> str:
 
 
 
+
+
+def load_daily_bias_context(root: Path, packet: pd.DataFrame) -> dict[str, Any]:
+    path = root / "reports/fede_daily_bias_priority_review_2026-12-03.json"
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    expected = set(packet.event_id.astype(str))
+    if len(rows) != 6 or {str(row["event_id"]) for row in rows} != expected:
+        raise ValueError("Daily Bias context does not match six primary events")
+    result = {}
+    for row in rows:
+        if row["prewindow_context_status"] != "complete":
+            raise ValueError(f'{row["event_id"]}: incomplete prewindow context')
+        if any(str(value).strip() for value in row["manual_annotations"].values()):
+            raise ValueError(f'{row["event_id"]}: manual Daily Bias annotation unexpectedly populated')
+        if row["gate"]["eligible_for_trade_signal"] or row["gate"]["backtest_eligible"]:
+            raise ValueError(f'{row["event_id"]}: Daily Bias context must remain review-only')
+        decision = pd.Timestamp(row["decision_at"])
+        for tf in ("15", "60", "240"):
+            context = row["timeframes"][tf]
+            if pd.Timestamp(context["decision_end"]) > decision:
+                raise ValueError(f'{row["event_id"]}: future {tf}m context')
+        result[str(row["event_id"])] = row
+    return result
+
+
+def load_smt_context(root: Path, packet: pd.DataFrame) -> dict[str, Any]:
+    path = root / "reports/fede_smt_event_context_review_2026-12-03.json"
+    source = json.loads(path.read_text(encoding="utf-8"))
+    expected = set(packet.event_id.astype(str))
+    rows = [row for row in source["rows"] if str(row["event_id"]) in expected]
+    if len(rows) != 54 or {str(row["event_id"]) for row in rows} != expected:
+        raise ValueError("SMT candidate context does not match six primary events")
+    if any(row.get("manual_smt_direction") is not None or
+           row.get("manual_protected_swing") is not None or
+           row.get("manual_expiry") is not None or row.get("eligible_for_trade_signal")
+           for row in rows):
+        raise ValueError("SMT source adjudication or trade eligibility unexpectedly populated")
+    return {"summary": source["summary"], "rows": rows}
+
+
+def _daily_bias_context_html(event_id: str, contexts: dict[str, Any]) -> str:
+    row = contexts.get(event_id)
+    if row is None:
+        raise ValueError(f"{event_id}: Daily Bias context missing")
+    def ohlc(values: list[float]) -> str:
+        return " / ".join(f"{float(value):,.2f}" for value in values)
+    lines = []
+    for tf, label in (("240", "4H"), ("60", "1H"), ("15", "15m")):
+        item = row["timeframes"][tf]
+        lines.append(
+            "<tr>"
+            f"<td>{label}</td>"
+            f"<td>{html.escape(pd.Timestamp(item['prewindow_end']).strftime('%m-%d %H:%M'))}</td>"
+            f"<td>{html.escape(ohlc(item['prewindow_ohlc']))}</td>"
+            f"<td>{html.escape(pd.Timestamp(item['decision_end']).strftime('%m-%d %H:%M'))}</td>"
+            f"<td>{html.escape(ohlc(item['decision_ohlc']))}</td>"
+            f"<td>{'Si' if item['new_completed_bar'] else 'No'}</td>"
+            "</tr>"
+        )
+    return (
+        '<section class="structure-evidence">'
+        '<h3>Daily Bias: contexto OHLC para revision (sin etiqueta)</h3>'
+        f'<p><b>Vela diaria anterior O/H/L/C:</b> {html.escape(ohlc(row["prior_day"]))}<br>'
+        f'<b>Vela semanal anterior O/H/L/C:</b> {html.escape(ohlc(row["prior_week"]))}<br>'
+        f'<b>Posicion del cierre diario anterior:</b> {float(row["pdcc_position"]):.3f} '
+        '(0 = extremo bajo; 1 = extremo alto)</p>'
+        '<div class="table-wrap"><table class="structure-table"><thead><tr>'
+        '<th>TF</th><th>Prewindow cerrado ET</th><th>OHLC prewindow</th>'
+        '<th>Decision cerrado ET</th><th>OHLC decision</th><th>Nueva vela completa</th>'
+        '</tr></thead><tbody>' + "".join(lines) + '</tbody></table></div>'
+        '<p class="structure-note">Direccion de velas y posicion de cierre son descriptores OHLC, no Daily Bias, tendencia ni estructura protegida. '
+        'La secuencia semanal/diaria y la claridad HTF siguen requiriendo adjudicacion visual.</p>'
+        '</section>'
+    )
+
+
+def _smt_protected_swing_html(event_id: str, context: dict[str, Any]) -> str:
+    rows = [row for row in context["rows"] if str(row["event_id"]) == event_id]
+    if len(rows) != 9:
+        raise ValueError(f"{event_id}: expected nine SMT timeframe/width sensitivities")
+    def describe(item: dict[str, Any] | None) -> str:
+        if not item:
+            return "?"
+        stamp = pd.Timestamp(item["available_at_utc"]).tz_convert("America/New_York").strftime("%m-%d %H:%M")
+        return f'{stamp}: {item["pattern"]} ? {item["swept_market"]} ? {item["pivot_side"]}'
+    table = []
+    for item in sorted(rows, key=lambda value: (value["tf"], value["width"])):
+        interval = item["events_between_penetration_and_decision"]
+        first = interval[0] if interval else None
+        last = interval[-1] if interval else None
+        table.append(
+            "<tr>"
+            f'<td>{int(item["tf"])}m</td><td>{int(item["width"])}</td>'
+            f'<td>{int(item["before_penetration_count"])}</td>'
+            f'<td>{html.escape(describe(item["latest_prior_event"]))}</td>'
+            f'<td>{len(interval)}</td><td>{html.escape(describe(first))}</td>'
+            f'<td>{html.escape(describe(last))}</td></tr>'
+        )
+    interval_count = sum(len(item["events_between_penetration_and_decision"]) for item in rows)
+    return (
+        '<section class="structure-evidence">'
+        '<h3>SMT y Protected High / Protected Low: candidatos (sin adjudicacion)</h3>'
+        f'<p><b>Observaciones SMT entre penetracion e IFVG:</b> {interval_count} en nueve combinaciones de TF/anchos.</p>'
+        '<div class="table-wrap"><table class="structure-table"><thead><tr>'
+        '<th>TF</th><th>Ancho</th><th>SMT previas</th><th>Ultima previa</th>'
+        '<th>Entre sweep e IFVG</th><th>Primera intervalo</th><th>Ultima intervalo</th>'
+        '</tr></thead><tbody>' + "".join(table) + '</tbody></table></div>'
+        '<p class="structure-note">Anchos 2/3/5 son sensibilidades del detector, no parametros confirmados por Fede. '
+        'El mapeo direccional NQ/ES permanece sin asignar; ningun pivot_side se convierte automaticamente en Protected High/Low. '
+        'La expiracion SMT al alcanzar el objetivo no se evalua porque el objetivo relevante sigue sin adjudicacion manual.</p>'
+        '</section>'
+    )
+
+
 def _ob_breaker_lifecycle_html(event_id: str, audit: dict[str, Any]) -> str:
     primary = audit["zones"].loc[audit["zones"].event_id.astype(str).eq(event_id)]
     if primary.empty or primary.sweep_group_id.nunique() != 1:
@@ -228,13 +342,15 @@ def _ob_breaker_lifecycle_html(event_id: str, audit: dict[str, Any]) -> str:
         '</tr></thead><tbody>' + "".join(anchor_rows) + '</tbody></table></div></details>'
         + links +
         '<p class="structure-note">Cierre mas alla + solapamiento posterior no equivale a Breaker validado. '
-        'No se selecciona ancla CISD, OB, Breaker ni se?al.</p></section>'
+        'No se selecciona ancla CISD, OB, Breaker ni senal.</p></section>'
     )
 
 
 def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output_dir: Path,
                   structure_poi: dict[str, Any] | None = None,
-                  ob_breaker: dict[str, Any] | None = None) -> dict[str, Any]:
+                  ob_breaker: dict[str, Any] | None = None,
+                  daily_bias_context: dict[str, Any] | None = None,
+                  smt_context: dict[str, Any] | None = None) -> dict[str, Any]:
     required_packet = {
         "event_id", "source_event_ids", "trading_date", "chronology_class",
         "penetration_available_at_et", "reclaim_available_at_et",
@@ -310,6 +426,8 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         primary = str(row["event_id"])
         structure_html = _structure_poi_html(primary, structure_poi) if structure_poi is not None else ""
         ob_breaker_html = _ob_breaker_lifecycle_html(primary, ob_breaker) if ob_breaker is not None else ""
+        daily_bias_html = _daily_bias_context_html(primary, daily_bias_context) if daily_bias_context is not None else ""
+        smt_html = _smt_protected_swing_html(primary, smt_context) if smt_context is not None else ""
         chart_cards = []
         for chart in sorted(grouped[primary], key=lambda item: item["event_id"] != primary):
             chart_id = html.escape(str(chart["event_id"]))
@@ -340,6 +458,8 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
             f'<p class="warning">No completar por inferencia: Daily Bias, POI, IFVG, objetivo real, entrada, stop, BE y TP requieren evidencia y adjudicación manual.</p>'
             f'{structure_html}'
             f'{ob_breaker_html}'
+            f'{smt_html}'
+            f'{daily_bias_html}'
             f'<div class="charts">{"".join(chart_cards)}</div>'
             '</article>'
         )
@@ -387,8 +507,16 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         "ob_breaker_lifecycle_evidence_included": ob_breaker is not None,
         "ob_breaker_zone_rows": int(len(ob_breaker["zones"].loc[ob_breaker["zones"].is_primary_variant])) if ob_breaker is not None else 0,
         "ob_breaker_anchor_rows": int(len(ob_breaker["anchors"].loc[ob_breaker["anchors"].is_primary_variant])) if ob_breaker is not None else 0,
+        "ob_breaker_zone_rows_all_variants": int(len(ob_breaker["zones"])) if ob_breaker is not None else 0,
+        "ob_breaker_anchor_rows_all_variants": int(len(ob_breaker["anchors"])) if ob_breaker is not None else 0,
         "source_ob_adjudications": 0,
         "source_breaker_adjudications": 0,
+        "smt_protected_swing_context_included": smt_context is not None,
+        "smt_primary_sensitivity_rows": int(len(smt_context["rows"])) if smt_context is not None else 0,
+        "smt_interval_event_observations": int(sum(len(row["events_between_penetration_and_decision"]) for row in smt_context["rows"])) if smt_context is not None else 0,
+        "manual_protected_swing_adjudications": 0,
+        "daily_bias_ohlc_context_included": daily_bias_context is not None,
+        "daily_bias_manual_labels": 0,
         "all_chart_files_exist": True,
         "trade_signals": 0,
         "backtest_trades": 0,
@@ -405,7 +533,10 @@ def main() -> None:
     structure_poi = load_structure_poi_assets(ROOT, packet)
     ob_zones, ob_anchors, ob_summary = write_ob_breaker_report()
     ob_breaker = {"zones": ob_zones, "anchors": ob_anchors, "summary": ob_summary}
-    audit = build_gallery(packet, charts, ROOT, OUTPUT_DIR, structure_poi, ob_breaker)
+    daily_bias_context = load_daily_bias_context(ROOT, packet)
+    smt_context = load_smt_context(ROOT, packet)
+    audit = build_gallery(packet, charts, ROOT, OUTPUT_DIR, structure_poi, ob_breaker,
+                          daily_bias_context, smt_context)
     OUTPUT_JSON.write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(audit, indent=2, ensure_ascii=False))
 

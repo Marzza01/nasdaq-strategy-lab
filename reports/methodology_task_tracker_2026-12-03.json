@@ -73,7 +73,9 @@
         "fede_b2026_manual_review_gallery.py",
         "test_fede_b2026_structure_poi_gallery.py",
         "reports/fede_b2026_manual_review_6_unique/index.html",
-        "reports/fede_b2026_manual_review_6_unique_audit.json"
+        "reports/fede_b2026_manual_review_6_unique_audit.json",
+        "reports/fede_smt_event_context_review_2026-12-03.json",
+        "test_fede_b2026_bias_smt_gallery.py"
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",
@@ -88,7 +90,8 @@
         "Seven exact causal contexts and strict IFVG inversions reproduced; original contextual adjudication pending",
         "2026-06-03 dispone de una sola semana previa completa (W22, 4 sesiones); no hay secuencia de swings semanales en la muestra continua. La muestra aislada 2026-04-06 a 2026-04-10 no cubre el hueco de 46 d?as y no se mezcla.",
         "Structure context now includes 1D/1W candidate pivots, but all 7 formal Fede source-review questions remain pending; 10 storyboard previews are only 320x180 and full audio is unverified.",
-        "The six-event visual gallery now embeds 1D/1W/4H/1H/15m pivot and range candidates; seven formal Fede source questions remain pending and full source audio is unverified."
+        "The six-event visual gallery now embeds 1D/1W/4H/1H/15m pivot and range candidates; seven formal Fede source questions remain pending and full source audio is unverified.",
+        "The six-event gallery now pairs prior-day/prior-week OHLC and PDCC position with prewindow/decision 15m/1H/4H completed-bar context. All 6 contexts are complete, but 4H/1H have no new completed bar between prewindow and decision on June 3 and October 14. OHLC descriptors are not Daily Bias; all manual labels remain blank."
       ]
     },
     {
@@ -130,13 +133,17 @@
         "fede_b2026_manual_review_gallery.py",
         "test_fede_b2026_structure_poi_gallery.py",
         "reports/fede_b2026_manual_review_6_unique/index.html",
-        "reports/fede_b2026_manual_review_6_unique_audit.json"
+        "reports/fede_b2026_manual_review_6_unique_audit.json",
+        "reports/fede_daily_bias_priority_review_2026-12-03.json",
+        "reports/fede_smt_event_context_review_2026-12-03.json",
+        "test_fede_b2026_bias_smt_gallery.py"
       ],
       "blockers": [
         "Seleccion de rango externo y estructura original pendiente; pares candidatos no son estructura adjudicada",
         "2026-06-03 dispone de una sola semana previa completa (W22, 4 sesiones); no hay secuencia de swings semanales en la muestra continua. La muestra aislada 2026-04-06 a 2026-04-10 no cubre el hueco de 46 d?as y no se mezcla.",
         "Expanded 1W/1D/4H/1H/15m inventory: 324 confirmed pivot candidates and 137 candidate range pairs across six primary events. No external range is selected; pivot widths 1/2 are sensitivities only. June 3 has one prior completed week.",
-        "Final deduplicated HTF inventory: 324 pivot candidates and 137 candidate range pairs across 1W/1D/4H/1H/15m; 70 daily/weekly pivots and 23 daily/weekly pairs. The six-event gallery now embeds the candidates; none is selected as external range."
+        "Final deduplicated HTF inventory: 324 pivot candidates and 137 candidate range pairs across 1W/1D/4H/1H/15m; 70 daily/weekly pivots and 23 daily/weekly pairs. The six-event gallery now embeds the candidates; none is selected as external range.",
+        "The gallery exposes 324 confirmed pivot candidates and 137 candidate range pairs across 1W/1D/4H/1H/15m. No external range is selected. Candidate ranges show 117/137 with at least one pre-freeze close beyond and 115/137 with at least one post-freeze close beyond; this is candidate sensitivity evidence, not external/internal adjudication."
       ]
     },
     {
@@ -172,13 +179,17 @@
         "fede_b2026_manual_review_gallery.py",
         "test_fede_b2026_structure_poi_gallery.py",
         "reports/fede_b2026_manual_review_6_unique/index.html",
-        "reports/fede_b2026_manual_review_6_unique_audit.json"
+        "reports/fede_b2026_manual_review_6_unique_audit.json",
+        "reports/fede_daily_bias_priority_review_2026-12-03.json",
+        "reports/fede_smt_event_context_review_2026-12-03.json",
+        "test_fede_b2026_bias_smt_gallery.py"
       ],
       "blockers": [
         "Se observan cruces de limites candidatos; falta seleccionar swing protegido segun fuente",
         "2026-06-03 dispone de una sola semana previa completa (W22, 4 sesiones); no hay secuencia de swings semanales en la muestra continua. La muestra aislada 2026-04-06 a 2026-04-10 no cubre el hueco de 46 d?as y no se mezcla.",
         "Daily/weekly and intraday opposing-side pivot candidates are inventoried, but no protected swing is selected or source-adjudicated. No automatic BOS/MSS or protected-swing label.",
-        "The six-event gallery exposes confirmed opposing-side pivot candidates, but no protected swing is selected; source adjudication remains manual."
+        "The six-event gallery exposes confirmed opposing-side pivot candidates, but no protected swing is selected; source adjudication remains manual.",
+        "The gallery exposes 54 primary SMT sensitivity rows (1m/5m/15m x widths 2/3/5) with latest prior and interval candidate events. There are 232 interval event observations across five of six primary sweeps; repeated width sensitivities are not 232 independent divergences. Directional mapping and Protected High/Low remain manual."
       ]
     },
     {
@@ -254,10 +265,16 @@
         "reports/fede_smt_event_context_review_2026-12-03.json",
         "METHODOLOGY_FEDE_OCT07_CASE_ADJUDICATION_2026-12-03.md",
         "fede_oct07_case_adjudication.py",
-        "reports/fede_oct07_case_adjudication_2026-12-03.json"
+        "reports/fede_oct07_case_adjudication_2026-12-03.json",
+        "reports/fede_daily_bias_priority_review_2026-12-03.json",
+        "test_fede_b2026_bias_smt_gallery.py",
+        "fede_b2026_manual_review_gallery.py",
+        "reports/fede_b2026_manual_review_6_unique/index.html",
+        "reports/fede_b2026_manual_review_6_unique_audit.json"
       ],
       "blockers": [
-        "Original SMT mapping, relevant swing and objective expiry remain unverified"
+        "Original SMT mapping, relevant swing and objective expiry remain unverified",
+        "SMT candidate evidence is now visible in the six-event review gallery. NQ/ES directional mapping, the relevant protected swing, and objective-based SMT expiry remain unadjudicated; no SMT label or trade signal is generated."
       ]
     },
     {
