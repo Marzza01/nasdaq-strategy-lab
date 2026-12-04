@@ -1,0 +1,193 @@
+{
+  "fede": [
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "same_window": true,
+      "aligned_fvg_candidate_count": 0,
+      "proxy_target_prior_reached_minutes": 0,
+      "review_priority_only": false,
+      "manual_bias": null,
+      "manual_model": null,
+      "manual_target": null,
+      "source_validated": false,
+      "eligible_for_backtest": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "same_window": true,
+      "aligned_fvg_candidate_count": 1,
+      "proxy_target_prior_reached_minutes": 0,
+      "review_priority_only": true,
+      "manual_bias": null,
+      "manual_model": null,
+      "manual_target": null,
+      "source_validated": false,
+      "eligible_for_backtest": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "same_window": true,
+      "aligned_fvg_candidate_count": 0,
+      "proxy_target_prior_reached_minutes": 0,
+      "review_priority_only": false,
+      "manual_bias": null,
+      "manual_model": null,
+      "manual_target": null,
+      "source_validated": false,
+      "eligible_for_backtest": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "same_window": true,
+      "aligned_fvg_candidate_count": 1,
+      "proxy_target_prior_reached_minutes": 860,
+      "review_priority_only": false,
+      "manual_bias": null,
+      "manual_model": null,
+      "manual_target": null,
+      "source_validated": false,
+      "eligible_for_backtest": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "same_window": false,
+      "aligned_fvg_candidate_count": 0,
+      "proxy_target_prior_reached_minutes": 0,
+      "review_priority_only": false,
+      "manual_bias": null,
+      "manual_model": null,
+      "manual_target": null,
+      "source_validated": false,
+      "eligible_for_backtest": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "same_window": false,
+      "aligned_fvg_candidate_count": 1,
+      "proxy_target_prior_reached_minutes": 0,
+      "review_priority_only": false,
+      "manual_bias": null,
+      "manual_model": null,
+      "manual_target": null,
+      "source_validated": false,
+      "eligible_for_backtest": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "decision_et": "2026-09-25T10:15:00-04:00",
+      "same_window": false,
+      "aligned_fvg_candidate_count": 1,
+      "proxy_target_prior_reached_minutes": 0,
+      "review_priority_only": false,
+      "manual_bias": null,
+      "manual_model": null,
+      "manual_target": null,
+      "source_validated": false,
+      "eligible_for_backtest": false
+    }
+  ],
+  "fabio": [
+    {
+      "start": "2026-11-09T10:00:00-05:00",
+      "end": "2026-11-09T10:05:00-05:00",
+      "open": 27785.0,
+      "close": 27761.5,
+      "volume": 14516,
+      "delta": -368,
+      "volume_peak": {
+        "price": 27769.0,
+        "volume": 353,
+        "bid": 54,
+        "ask": 299,
+        "delta": 245
+      },
+      "max_delta_level": {
+        "price": 27769.0,
+        "volume": 353,
+        "bid": 54,
+        "ask": 299,
+        "delta": 245
+      },
+      "min_delta_level": {
+        "price": 27768.75,
+        "volume": 138,
+        "bid": 97,
+        "ask": 41,
+        "delta": -56
+      },
+      "book_absorption": null,
+      "source_validated": false,
+      "eligible_for_trade_signal": false
+    },
+    {
+      "start": "2026-11-09T10:05:00-05:00",
+      "end": "2026-11-09T10:10:00-05:00",
+      "open": 27761.25,
+      "close": 27756.25,
+      "volume": 12318,
+      "delta": -330,
+      "volume_peak": {
+        "price": 27744.0,
+        "volume": 146,
+        "bid": 108,
+        "ask": 38,
+        "delta": -70
+      },
+      "max_delta_level": {
+        "price": 27750.5,
+        "volume": 100,
+        "bid": 25,
+        "ask": 75,
+        "delta": 50
+      },
+      "min_delta_level": {
+        "price": 27744.0,
+        "volume": 146,
+        "bid": 108,
+        "ask": 38,
+        "delta": -70
+      },
+      "book_absorption": null,
+      "source_validated": false,
+      "eligible_for_trade_signal": false
+    },
+    {
+      "start": "2026-11-09T10:10:00-05:00",
+      "end": "2026-11-09T10:15:00-05:00",
+      "open": 27756.25,
+      "close": 27811.25,
+      "volume": 10133,
+      "delta": 231,
+      "volume_peak": {
+        "price": 27800.0,
+        "volume": 161,
+        "bid": 60,
+        "ask": 101,
+        "delta": 41
+      },
+      "max_delta_level": {
+        "price": 27787.5,
+        "volume": 83,
+        "bid": 19,
+        "ask": 64,
+        "delta": 45
+      },
+      "min_delta_level": {
+        "price": 27795.75,
+        "volume": 92,
+        "bid": 67,
+        "ask": 25,
+        "delta": -42
+      },
+      "book_absorption": null,
+      "source_validated": false,
+      "eligible_for_trade_signal": false
+    }
+  ]
+}
