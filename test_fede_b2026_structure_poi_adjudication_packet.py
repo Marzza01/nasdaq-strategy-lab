@@ -49,6 +49,7 @@ class StructurePOIAdjudicationPacketTests(unittest.TestCase):
         self.assertTrue((pivots.selected_protected_swing=="").all())
         self.assertTrue((ranges.selected_protected_swing=="").all())
         self.assertEqual(s["source_preview_sheets"],10)
+        self.assertIn("ten timestamped Spanish auto-caption VTT sources indexed",s["source_preview_scope"])
         self.assertEqual(s["conservative_fvg_poi_evidence_candidates"],3)
         self.assertEqual(s["conservative_fvg_poi_candidates_by_event"],
             {"2026-07-31":1,"2026-09-25":1,"2026-10-07":1})
