@@ -54,3 +54,8 @@ La direccion OHLC se muestra solo como descripcion; no se convierte en Daily Bia
 Se endureció `fede_b2026_review_validation.py`: una revisión puede estar completa y concluir correctamente que todos los eventos son `adjudicated_invalid`, pero eso ya no abre la puerta de backtest. En ese escenario el resultado conserva `status=complete` y expone `backtest_gate=blocked_no_valid_candidates`. La puerta solo puede pasar si existe al menos un candidato adjudicado válido; los modelos pullback siguen bloqueados por definición insuficiente.
 
 Prueba de regresión: dos adjudicaciones finales no-trade completas producen cero candidatos válidos y mantienen bloqueado el backtest. Pruebas del validador: 19/19 aprobadas. Esta comprobación no añade etiquetas a los casos reales ni implica rentabilidad.
+
+
+## Comprobaci?n adicional de cobertura semanal (2026-12-03)
+
+Antes de registrar Daily Bias, consultar reports/fede_b2026_htf_context_coverage_2026-12-03.csv. Para 2026-06-03 solo existe una semana previa completa de cuatro sesiones: no adjudicar secuencia de swings semanales a partir de una vela. Mantener esa dimensi?n como no disponible/pendiente y solicitar historia continua anterior al 26-05-2026 si es necesaria. El archivo aislado del 06-10 de abril no se mezcla con la muestra continua. Los otros cinco eventos muestran seis semanas previas, pero esto no produce Daily Bias autom?tico ni establece un m?nimo de barras; la lectura estructural sigue siendo manual.

@@ -37,3 +37,8 @@ Abrir primero la [galería al IFVG](reports/fede_b2026_manual_review_6_unique/in
 La suite inicial pasó 718/718. Tras las correcciones pasaron las 95 pruebas focalizadas y la suite completa de 724, ambas con código de salida 0. Se comprobaron los siete SVG de decisión, cada uno con cinco paneles HTF. El validador de la plantilla histórica todavía espera siete referencias. La unidad de investigación sigue siendo el barrido deduplicado.
 
 Al cierre de la revisión hay cero adjudicaciones, cero señales y cero operaciones de backtest en la cohorte. La estimación de ventaja estadística continúa pendiente. Fabio y Mixta conservan sus evaluaciones independientes.
+
+
+## Addendum - cobertura real del contexto semanal (2026-12-03)
+
+La nueva auditor?a FEDE_B2026_HTF_CONTEXT_COVERAGE_2026-12-03.md coteja los cinco paneles de cada uno de los seis gr?ficos al IFVG con las barras completadas subyacentes. Los 30 conteos coinciden y no hay barras futuras. Hallazgo: el evento del 3 de junio muestra solo una semana previa completa (W22, cuatro sesiones); no permite reconstruir una secuencia de swings semanales. Los otros cinco muestran seis semanas previas de cinco sesiones, sin que la fuente establezca un m?nimo num?rico. La muestra separada de abril contiene solo cinco d?as y queda desconectada por 46 d?as; no se usa para rellenar el hueco. No se adjudica Daily Bias ni se cambia el estado de ning?n evento.

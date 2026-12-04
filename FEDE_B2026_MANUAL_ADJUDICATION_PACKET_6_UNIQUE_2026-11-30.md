@@ -46,3 +46,8 @@ El paquete conserva todos los campos de decisión vacíos. La creación del paqu
 ## Integridad del paquete (2026-12-01)
 
 El generador ahora falla de forma cerrada si las filas de temporalidades alternativas difieren en fecha, ventana candidata, dirección, nivel/precio de liquidez o timestamp de recuperación. También exige que el `event_id` del contexto temporal coincida con el evento primario elegido para el gráfico y la plantilla manual. Dos pruebas de regresión verifican las discrepancias de dirección y de gráfico/contexto. Esta es una protección de ingeniería, no una regla adicional atribuida a Fede.
+
+
+## Cobertura HTF verificada (2026-12-03)
+
+Consultar FEDE_B2026_HTF_CONTEXT_COVERAGE_2026-12-03.md y el CSV asociado antes de completar Daily Bias. El caso del 03-jun tiene una sola semana previa completa (W22, cuatro sesiones); no se puede revisar una secuencia de swings semanales con esa muestra. Los otros cinco tienen seis semanas previas. Ning?n campo de adjudicaci?n se rellena autom?ticamente.
