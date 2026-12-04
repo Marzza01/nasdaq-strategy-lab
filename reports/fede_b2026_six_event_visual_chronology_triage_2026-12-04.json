@@ -25,7 +25,8 @@
     "protected_swing_adjudications": 0,
     "trade_signals": 0,
     "backtest_trades": 0,
-    "live_trading_authorized": false
+    "live_trading_authorized": false,
+    "chronology_only_visual_crosschecks": 1
   },
   "event_reviews": [
     {
@@ -121,8 +122,38 @@
       "target_proxy_price": 28410.0,
       "target_proxy_distance_points": 159.25,
       "visual_chronology_status": "chronology_only_pass_candidate",
-      "visual_note": "Penetration, reclaim and IFVG all occur inside NY AM on distinct bars. A separate 1m context chart confirms the 10:07 sweep below 28212.50, 10:21 reclaim, and 10:30 5m IFVG close at 28250.75. HTF bias, POI selection, source-specific IFVG rule, entry, stop and actual target remain unadjudicated.",
-      "source_rule_adjudication": "pending"
+      "visual_note": "A separate 1m context chart and the 5m decision chart visually confirm the 10:07 penetration below 28212.50, 10:21 reclaim and 10:30 5m IFVG close at 28250.75 on distinct bars. Target proxy is previous-day high 28410.00, not confirmed as Fede's target. HTF bias, FVG/POI selection, definitive-2026 IFVG rule, actual entry, stop and target remain unadjudicated.",
+      "source_rule_adjudication": "pending",
+      "visual_crosscheck": {
+        "review": "FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md",
+        "status": "chronology_only_not_manual_model_adjudication",
+        "charts": [
+          {
+            "role": "5m_decision_chart",
+            "file": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_5m_197.svg",
+            "sha256": "b6a6420beab7fc59818673faaca6e342ddf6e6f5c0df35f895ec293b8ddf4af4"
+          },
+          {
+            "role": "1m_context_chart",
+            "file": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197.svg",
+            "sha256": "1cbf478b6b3a1995b8a8cd3af2b7884d5bfe18fd429f9969b4e5239de2171a92"
+          }
+        ],
+        "visual_facts": [
+          "Penetration 10:07 ET below previous-week low 28212.50.",
+          "Reclaim 10:21 ET, 14 minutes later, on a distinct bar.",
+          "5m IFVG available at 10:30 ET; chart inversion close 28250.75.",
+          "Previous-day high 28410.00 is only a target proxy, 159.25 points from inversion close."
+        ],
+        "unresolved": [
+          "1H/4H/15m trend context.",
+          "Whether event fits M1 or M3; Model3 fallback prerequisites and Model1 opening context are not established.",
+          "Fede's actual POI/FVG selection and 2026 IFVG invalidation rule.",
+          "Actual entry, stop and target."
+        ],
+        "source_rule_adjudication": "pending",
+        "manual_adjudication_increment": 0
+      }
     },
     {
       "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
