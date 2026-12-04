@@ -16,8 +16,9 @@ class TestFabioOfficialToolSourceAudit(unittest.TestCase):
 
     def test_required_official_tool_sources_are_present(self):
         required={"WCE-COURSE","IVB-HELP","EFFORT-HELP","BIG-TRADES-HELP","SPEED-TAPE-HELP","DEEP-PRINT-HELP","DEEP-PROFILE-HELP","CVD-HELP","REGRESSION-HELP","DYNAMIC-WALLS-HELP"}
+        required.update({"CME-MBO-FIX-DOCUMENTATION","CME-DATAMINE-DELIVERY","TICKSSTART-NQ-MBO-SAMPLE"})
         self.assertTrue(required.issubset(self.sources))
-        self.assertEqual(len(self.sources),40)
+        self.assertEqual(len(self.sources),43)
         for key in required:
             self.assertTrue(self.sources[key]["url"].startswith("https://"),key)
             self.assertTrue(self.sources[key]["content"].strip(),key)
@@ -45,8 +46,8 @@ class TestFabioOfficialToolSourceAudit(unittest.TestCase):
         self.assertIn("2026-11-25",reversal["content"])
         self.assertIn("80 Range",reversal["content"])
         self.assertIn("GEX",reversal["content"])
-        self.assertIn("original English audio",reversal["limitation"])
-        self.assertIn("auto-translated",reversal["limitation"])
+        self.assertIn("original audio",reversal["limitation"])
+        self.assertIn("original audio",reversal["limitation"])
         self.assertIn("Linear Regression 50",reversal["content"])
         families={x["id"]:x for x in self.data["method_families"]}
         self.assertEqual(families["F-REVERSAL-GEX"]["status"],"partial_vendor_live_demo")
@@ -54,6 +55,10 @@ class TestFabioOfficialToolSourceAudit(unittest.TestCase):
 
     def test_deep_frame_engine_official_vendor_post_is_primary_but_formula_is_open(self):
         source=self.sources["DEEP-FRAME-ENGINE-LINKEDIN"]
+        presentation=self.sources["DEEP-FRAME-ENGINE-PRESENTATION"]
+        self.assertIn("2,943 cues",presentation["content"])
+        self.assertIn("five-minute/time chart",presentation["content"])
+        self.assertIn("Five Candle Rule",presentation["limitation"])
         self.assertIn("more than five years",source["content"])
         self.assertIn("weekly updates",source["content"])
         self.assertIn("3.3 sessions",source["content"])

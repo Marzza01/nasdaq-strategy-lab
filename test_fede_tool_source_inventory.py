@@ -18,7 +18,12 @@ class TestFedeToolSourceInventory(unittest.TestCase):
     def test_primary_indicator_video_confirms_exact_public_script_and_settings_scope(self):
         tool=self.tools["ICT-KILLZONE-PIVOTS"]
         self.assertIn("ONLY Indicator I Use",tool["primary_video_title"])
-        self.assertEqual(tool["source_authority"],"primary_video_auto_caption_and_timestamped_settings_review")
+        self.assertEqual(tool["source_authority"],"primary_video_auto_caption_and_official_tradingview_listing")
+        self.assertEqual(tool["official_script_page"],"https://www.tradingview.com/script/nW5oGfdO-ICT-Killzones-Pivots-TFO/")
+        self.assertEqual(tool["official_script_author"],"tradeforopp")
+        self.assertTrue(tool["official_script_open_source"])
+        self.assertIn("hit-rate statistics", " ".join(tool["official_script_features"]))
+        self.assertIn("independently licensed market data",tool["data_use_boundary"])
         self.assertIn("Trade Forop",tool["documented_purpose"])
         self.assertIn("Asia high",tool["personal_configuration"]["visible_levels"])
         self.assertIn("True Day Open / New York Midnight Open",tool["personal_configuration"]["visible_levels"])

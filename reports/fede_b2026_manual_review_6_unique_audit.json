@@ -43,5 +43,18 @@
   "trade_signals": 0,
   "backtest_trades": 0,
   "live_trading_authorized": false,
-  "output": "reports\\fede_b2026_manual_review_6_unique\\index.html"
+  "output": "reports\\fede_b2026_manual_review_6_unique\\index.html",
+  "visual_chronology_triage_status": "visual_chronology_triage_completed_source_adjudication_open",
+  "visual_chronology_triage": {
+    "unique_events": 6,
+    "source_chart_rows": 7,
+    "within_window_distinct_bar_sequence": 1,
+    "within_window_same_bar_order_ambiguous": 3,
+    "outside_candidate_window_penetration": 2,
+    "alternative_timeframe_duplicate_groups": 1,
+    "manual_decisions_populated": 0,
+    "report": "FEDE_B2026_SIX_EVENT_VISUAL_CHRONOLOGY_TRIAGE_2026-12-04.md",
+    "json": "reports/fede_b2026_six_event_visual_chronology_triage_2026-12-04.json",
+    "additional_1m_context_chart": "reports\\fede_b2026_chart_review_v2\\at_ifvg\\2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197.svg"
+  }
 }

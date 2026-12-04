@@ -1,0 +1,80 @@
+{
+  "review_id": "FEDE-DEFINITIVE-2026-VISUAL-REVIEW-2026-12-03",
+  "status": "primary_video_visual_review_partial",
+  "source": {
+    "title": "Estrategia definitiva 2026",
+    "url": "https://www.youtube.com/watch?v=IzV6U0RjU7k",
+    "published": "2026-08-27",
+    "duration_seconds": 1347.84,
+    "caption_cue_count": 1426,
+    "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+    "video_file": "reports/_source_video_temp/definitive_2026_strategy.f137.mp4",
+    "video_file_sha256": "b3abc7416f27123e24a1b1023e8521d10fc3d032e4105badee6d306dd6880465",
+    "video_format": "1080p video-only stream (format 137); audio not included in this local copy"
+  },
+  "verified_visual_findings": [
+    {
+      "timestamp": "00:09:56",
+      "finding": "The slide explicitly labels Model 2 as continuation and illustrates a higher-timeframe FVG point of interest with a lower-timeframe IFVG workflow."
+    },
+    {
+      "timestamp": "00:14:04-00:15:39",
+      "finding": "The chart sequence is consistent with the spoken Model 3 example: a prior low is taken without a close below, price recovers, reacts at a POI/FVG and produces an IFVG. The speaker describes the broader context as more bearish, while the displayed retracement example is long/counter-directional."
+    },
+    {
+      "timestamp": "00:19:45",
+      "finding": "The 1m NQ chart measurement displays a 37-point stop (0.125%), a 94.25-point target (0.318%) and 2.55R. This is a single chart example, not a fixed strategy parameter."
+    },
+    {
+      "timestamp": "00:20:11",
+      "finding": "The plan slide visibly states 0.5%-0.7% risk per trade, one trade per day, one TP and leave, one SL and leave, and one trade per session if both sessions are traded."
+    }
+  ],
+  "caption_and_visual_reconciliation": [
+    "At 19:49 the automatic caption appears to say approximately 1:1.3, while the 19:45 chart measurement reads 2.55R. Do not choose one as the universal R:R; the example-level discrepancy remains unresolved.",
+    "The slide clarifies the daily/session limit: one trade/day by default; if both 08:00-09:30 Asia and 09:30-11:00 New York AM windows are traded, one trade in each session. After a TP or SL, stop seeking additional variables in that session.",
+    "For the continuation example, the speaker describes moving to break-even at the first intermediate swing that is not the final target; exact stop adjustment mechanics remain discretionary."
+  ],
+  "frame_evidence": [
+    {
+      "timestamp": "00:09:56",
+      "path": "reports/_source_video_temp/frames/000956_chart.jpg",
+      "sha256": "742d95e836cd5e8d31729bb72f37b51f1b44df1dc829ff21f38b1b9a17894e43",
+      "observation": "The slide explicitly labels Model 2 as continuation and illustrates an FVG point of interest / lower-timeframe IFVG workflow."
+    },
+    {
+      "timestamp": "00:14:04-00:15:39",
+      "path": "reports/_source_video_temp/frames/001404_chart.jpg; 001501_chart.jpg; 001531_chart.jpg",
+      "sha256": "c7f52ca446ec7ca86dabd432acb1660af565c8d3d8d818b7b6fe0e69e7ba6707; 4132978cb48845785cc6eb4ae9ff0a0ff8d44b2e2616e615425c6435384d2f02; aeb9329e74bb92211c3fb0e29b5451a9c1765c174aa601edda07cd19d3007c44",
+      "observation": "Chart sequence is consistent with the spoken Model 3 example: low sweep / POI reaction / IFVG and a retracement setup; exact candle/zone boundaries still need full-frame adjudication."
+    },
+    {
+      "timestamp": "00:19:45",
+      "path": "reports/_source_video_temp/frames/001945_chart.jpg",
+      "sha256": "ed697e9e2f597e26584453ebbe16dafa45fea7a9f9109f102590f4ea9583a7aa",
+      "observation": "A 1m NQ chart risk tool displays a 37-point stop, 94.25-point target and 2.55 risk/reward ratio in this example."
+    },
+    {
+      "timestamp": "00:20:11",
+      "path": "reports/_source_video_temp/frames/002011.jpg",
+      "sha256": "8748b33952b6fd63e43c6dda56c103588fbb64454fadd36ee443fb2d71450ba4",
+      "observation": "The plan slide visually states 0.5%-0.7% per trade, one trade per day, one TP then leave, one SL then leave, and one trade per session if both sessions are traded."
+    }
+  ],
+  "confirmed_model3_sequence": [
+    "Use Model 3 only after neither the opening-manipulation nor the expansion/continuation scenario has produced a valid entry.",
+    "A low is swept but price fails to close below it; the example then recovers above the relevant high.",
+    "Require a POI/FVG reaction; the FVG is described as a three-candle gap where first/third candle wicks do not overlap.",
+    "An FVG that is invalidated rather than respected becomes the IFVG entry trigger.",
+    "The example targets unfilled FVG/POI areas."
+  ],
+  "limitations": [
+    "The local 1080p source copy is video-only; the original audio was not manually transcribed. Spanish automatic captions can misrecognize technical terms and numerical R:R.",
+    "The Model 3 long against broader bearish context is one example, not a universal countertrend rule.",
+    "The six-event manual review gallery remains pending; this video example does not adjudicate the six independent event candidates.",
+    "No profitability, win-rate or backtest conclusion is inferred."
+  ],
+  "no_signals": true,
+  "no_backtest_trades": true,
+  "no_live_orders": true
+}

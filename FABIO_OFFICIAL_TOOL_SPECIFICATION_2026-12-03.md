@@ -1,6 +1,6 @@
 # Fabio - official tool and methodology source audit
 
-Date: 2026-12-03
+Date: 2026-12-04 (updated)
 Status: expanded source inventory; not a declaration that all methodologies are fully specified.
 
 ## Scope and interpretation
@@ -42,7 +42,7 @@ Official references:
 
 ## 3. Additional distinct method found: Deep Trades Reversal / options-GEX
 
-A DeepCharts-hosted live stream featuring Fabio was published/streamed 2026-11-25: **This Indicator Puts Deep Trades on St*roids**. The available public chapter description gives the following sequence:
+A DeepCharts-hosted live stream featuring Fabio was published/streamed 2026-11-25: **This Indicator Puts Deep Trades on St*roids**. Its full 41:06 English `en-orig` automatic-caption track has now been recovered and timestamp-reviewed (2,018 cues; SHA-256 `787c0958846b91eaf11ff837cf76f0d73731af526a2f24c44ff91887aa9ce2e7`); see `FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-04.md`. The captions support the following sequence:
 
 1. Option-flow context before treating the indicator as a trigger.
 2. GEX level and Dynamic Wall; example includes negative gamma and a put wall.
@@ -58,7 +58,7 @@ Sources:
 - Related official Dynamic Walls specification: https://helpdesk.deepcharts.com/portal/en/kb/articles/option-dynamic-walls
 - Related official Linear Regression specification: https://www.deepcharts.com/helpcenter/article/linear-regression
 
-**Evidence limitation:** the accessible mirror exposes a chaptered description, not a verified full transcript or full audio. The 80 Range setting is a chart shown in this particular demonstration, not yet a universal setting. No exact GEX calculation, contract/expiry aggregation, level filter, regression input/length, flip rule, entry, stop or target is inferred. Treat this as a separate vendor-supported options/GEX method family; do not merge it into Fabio's futures orderflow models without explicit source evidence.
+**Evidence limitation:** the recovered track is automatic speech recognition, not a manually verified original-audio transcript or chart adjudication. The 80 Range setting is the demonstrated/optimized chart in this live session, not a universal setting. No exact GEX calculation, contract/expiry aggregation, level filter, regression input/length, flip rule, entry, stop or target is inferred. Treat this as a separate vendor-supported options/GEX method family; do not merge it into Fabio's futures orderflow models without explicit source evidence.
 
 ## 4. Fabio's method families must remain separate
 
@@ -81,7 +81,7 @@ Sources:
 
 ## 6. Exact remaining Fabio evidence requests
 
-1. Full audio/transcript and replay of the 2026-11-25 Deep Trades Reversal live; capture the GEX instrument/expiry scope, Dynamic Wall state, level filter, regression input/length/timeframe and actual flip/entry/exit sequence.
+1. Original-audio/chart review and replay of the 2026-11-25 Deep Trades Reversal live; the English en-orig captions are recovered. Verify the GEX instrument/expiry scope, Dynamic Wall state, level filter, regression input/length/timeframe and actual flip/entry/exit sequence.
 2. Full WCE lesson media for Profile Framing, IVB I/II, Candle Profile and Live Charting; the public course page exposes only titles and short descriptions.
 3. Fabio's actual templates/settings for Speed of Tape, Candle Profile and Deep Trades/Big Trades thresholds.
 4. A source-authorized multi-session NQ executed footprint/MBO sample if the goal is to validate his orderflow layers rather than merely document them.
@@ -226,8 +226,53 @@ The existence of these presets does not justify reconstructing Fabio's chart lay
 
 ## 15. Deep Trades Reversal ? primary vendor-stream captions recovered
 
-Primary video: https://www.youtube.com/watch?v=Ft0UiVoCXwc (DeepCharts, streamed 2026-11-25). A 41:06 Spanish auto-translated caption track from the English source was recovered; see `FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-03.md` and `reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-03.json`. Fabio describes three layers: (1) CBOE options-flow bias, main GEX level and Dynamic Wall pressure; (2) an automatically filtered decision level; and (3) Deep Trades Reversal granular-orderflow confirmation read with Linear Regression. In the NQ demonstration he uses an 80 Range chart, says the study auto-adjusts, and says he usually selects Linear Regression length 50. The 80 Range / length-50 combination is a source-specific live-demo setting, not a universal default. Fabio attributes granular Deep Trades data to CME and options-flow data to CBOE.
+Primary video: https://www.youtube.com/watch?v=Ft0UiVoCXwc (DeepCharts, streamed 2026-11-25). The original English `en-orig` auto-caption track (2,018 cues; SHA-256 `787c0958846b91eaf11ff837cf76f0d73731af526a2f24c44ff91887aa9ce2e7`) supersedes the earlier Spanish translation; see `FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-04.md` and `reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-04.json`. Fabio describes three layers: (1) CBOE options-flow bias, main GEX level and Dynamic Wall pressure; (2) an automatically filtered decision level; and (3) Deep Trades Reversal granular-orderflow confirmation read with Linear Regression. In the NQ demonstration he uses an 80 Range chart, says the study auto-adjusts, and says he usually selects Linear Regression length 50. The 80 Range / length-50 combination is a source-specific live-demo setting, not a universal default. Fabio attributes granular Deep Trades data to CME and options-flow data to CBOE.
 
 He rejects counter-bias setups, waits for regression flip/retest when options bias and level align but regression does not, and avoids taking every absorption in compressed/conflicting conditions. He describes the tool as timing/confirmation, not a standalone strategy or entry system. One long example uses the confirmation-candle low as a stop reference and discusses several R:R possibilities, but no universal stop, target, R multiple or sizing rule is specified.
 
 Limitations: Spanish auto-translation may mistranslate technical terms; original English audio and chart frames remain unreviewed. Proprietary DTR signal/level formulas, data fields/thresholds, exact options study/expiry, SPX-to-NQ mapping, Linear Regression input/timeframe/flip rule and entry-line geometry remain unknown. No backtest or trading signal was created.
+
+
+## 9. Deep Frame Engine: full primary presentation-caption review (2026-12-04)
+
+The full 59:18 DeepCharts presentation *Fabervaale - Deep Frame Engine* (2026-11-13) has now been recovered from the English original automatic-caption track (2,943 cues; SHA-256 `9f79eb989fa0f1c1b907a71f849b0eea5e6d22ab81f5a3fce7ba22cf69a452fb`). See `FABIO_DEEP_FRAME_ENGINE_PRIMARY_CAPTION_REVIEW_2026-12-04.md` and `reports/fabio_deep_frame_engine_primary_caption_review_2026-12-04.json`.
+
+### Additional source-confirmed details
+- DFE is presented as automated profile framing / directional-bias guidance using TPO plus Volume Profile and relevant points; ?drift? is persistent directional pressure from accepted value and can be bullish or bearish.
+- The visible chart has six months loaded while Fabio says the statistics were tested over more than five years. The vendor separately states weekly updates.
+- The output is described as per-session probability of reaching/touching a projected level; examples include 59%, 68%, 70-73% and 75%. Fabio calls outputs above 60% a strong bias and says the indicator suppresses projections around 50%/coin-flip conditions. These are historical level-reach statistics, not trade win rates.
+- RTH projections are described as stronger than ETH; Fabio prefers RTH/New York because most volume trades there and says Asia/London have more fakeouts/value rotation. He says he has tested ES and NQ, not DAX/London.
+- Average drift streak examples include about four RTH sessions on the upside, 4.4 in a one-year sample, and about three for a mean-reverting short against an upward-skewed drift. These are sample descriptions, not fixed holding periods.
+- VWAP is described as one of seven internal scoring systems; COT inclusion would make eight. The other components, weights and aggregation formula are not disclosed.
+- DFE statistics are not built for range charts. Fabio says to pair the five-minute/time chart with the range chart; Nasdaq Effort is the separate range-chart overlay.
+- The official chapter list labels a ?Five Candle Rule? at 11:57, but the auto-caption is incomplete around 11:59-12:07; the exact condition remains unknown.
+
+### Updated boundary
+The presentation transcript gap is closed at the automatic-caption level, but A01/A02 methodology is not complete: the original chart/audio, full calculation manual, profile distribution, touch/acceptance event, forecast horizon, seven/eight scoring formulas and probability calibration remain unavailable. Keep DFE as a statistical framing/regime filter, separate from Nasdaq Effort, Deep Pattern Builder and the developing weekly-gap model.
+
+
+## 10. Deep Trades Reversal: original English caption review (2026-12-04)
+
+The Nov 25 2026 DeepCharts live presentation now has its English `en-orig` automatic-caption track recovered (2,018 cues; SHA-256 `787c0958846b91eaf11ff837cf76f0d73731af526a2f24c44ff91887aa9ce2e7`). See `FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-04.md` and `reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-04.json`. This supersedes the earlier Spanish auto-translated caption as the terminology source.
+
+### Confirmed by the English track
+- Full-model architecture: bias system + position-management system + trigger; the trigger is only the final confirmation.
+- Bias layer: CBOE options flow, main GEX level and Dynamic Wall pressure filter.
+- Level layer: automatically filtered decision level/area.
+- Confirmation layer: Deep Trades Reversal granular order-flow confirmation read with Linear Regression.
+- Live demonstration: NQ, 80 Range (called the most stable frame and the chart the study is built/optimized for), transparent candles, grey subgraph, Linear Regression length 50. The 80 Range template auto-configures; minute-chart transfer is possible but not claimed equivalent.
+- DTR order-flow data is attributed to CME Group; options flow to CBOE.
+- Counter-bias setups, compression/every-absorption trades and London-before-RTH option-flow assumptions are explicitly cautioned against.
+- One long example places the stop below the confirmation candle and discusses 1:1/1:2/1:3 or a limit at the confirmation line; this is not a universal management rule.
+
+### Still unresolved
+DTR level/aggregation formula, fields/thresholds, option study/expiry and SPX-to-NQ mapping, Linear Regression input/timeframe/flip rule, confirmation-line geometry, universal stop/target/position sizing and independent performance validation remain undisclosed. Original audio and chart frames have not been manually adjudicated.
+
+
+## 11. MBO data acquisition and parser gate (2026-12-04)
+
+See `FABIO_MBO_DATA_ACCESS_AND_SAMPLE_AUDIT_2026-12-04.md` and `reports/fabio_mbo_data_access_audit_2026-12-04.json`. The official CME MBO FIX specification confirms full-depth per-order book events and stable FIX Tag 37 order IDs until cancel/fill. It also distinguishes MBO FIX/FAST from Top-of-Book and Time & Sales post-trade feeds. The public sample table links ES, not NQ; no NQ sample or decoder exists in the repository.
+
+TicksStart advertises NQ/MNQ weekly Parquet MBO and a free sample week, but its site says sample downloads are paused until 2026-12-05. Treat this as a vendor lead only; verify license, exact date/contract coverage and data quality before use. No purchase or account access was attempted.
+
+**Gate:** do not build iceberg, queue or passive-side features from print-only/MBP-10 data. First acquire an authorized NQ/MNQ MBO sample, verify the FIX/MDP3 schema and timestamp precision (CME?s page says milliseconds in one place and nanoseconds in another), implement order lifecycle/book replay, and test sequence/snapshot recovery. An ES sample can test a generic decoder but cannot validate NQ behavior.

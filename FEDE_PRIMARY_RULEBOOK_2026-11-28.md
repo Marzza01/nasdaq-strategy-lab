@@ -37,7 +37,7 @@ Fede resume la estrategia en tres elementos: **toma de liquidez, IFVG y objetivo
 La explicación de la tercera variable es menos mecánica que las dos primeras en los subtítulos disponibles. No se debe codificar como «operar siempre un retroceso»: requiere contexto, zona y confirmación. El creador dice que si las condiciones generales del día son malas, no opera.
 
 ### Gestión y límite diario 2026
-- Riesgo indicado: 0,5 %–0,7 % por operación.
+- Riesgo indicado: 0,5 %-0,7 % por operaci?n. El plan visual dice un trade por d?a por defecto; un TP y salir o un SL y salir. Si se operan ambas ventanas, un trade por sesi?n.
 - Un trade por sesión; un take profit y salir, o un stop loss y salir.
 - Si se operan ambas ventanas, máximo un trade en cada sesión.
 - En ejemplos menciona mover a break-even al alcanzar un primer swing que no es el objetivo; no define una regla universal única para todos los escenarios.
@@ -132,7 +132,7 @@ El video de agosto de 2026 es la especificación de estrategia más reciente. Lo
 2. Implementar componentes aislados y testeables: filtro SMT a favor de HTF y con expiración por objetivo; confirmación CISD por cierre del cuerpo una vez suministrados sweep y nivel ancla.
 3. No automatizar la detección de swings/ancla CISD hasta resolver las ambigüedades con ejemplos visuales del video.
 4. Conseguir histórico sincronizado ES/NQ que incluya sesión Asia, premarket, sesión completa y barras para D/4H/1H/15m; no comprar datos sin autorización.
-5. Construir candidato B-2026 separado, con los tres modelos y riesgo 0,5–0,7 % / una operación por sesión; mantener B-2025 solo como referencia histórica.
+5. Construir candidato B-2026 separado, con los tres modelos y riesgo 0,5 %-0,7 %; un trade por d?a por defecto y uno por sesi?n si se operan ambas ventanas. Mantener B-2025 solo como referencia hist?rica.
 6. Reservar un holdout cronológico intacto y luego hacer paper trading prospectivo antes de considerar cualquier dinero real.
 
 ## Estado
@@ -151,9 +151,9 @@ Detalles reforzados:
 - La toma de liquidez ilustrada incluye una penetracion de un minimo sin cierre por debajo y recuperacion del nivel. El swing exacto debe revisarse visualmente.
 - En un ejemplo de continuacion, el POI es un FVG de 5m y el IFVG de entrada aparece en 1m; no se debe exigir que ambos tengan el mismo timeframe.
 - El break-even aparece como una practica frecuente despues de alcanzar un primer swing intermedio que no es el TP, pero no como regla universal con trigger mecanico definido.
-- El creador dice que los modelos 1 y 2 idealmente vayan a favor de la tendencia. No extiende esa frase con la misma claridad al modelo 3. La direccion del modelo 3 sigue manual hasta confirmar sus ejemplos.
+- El creador dice que los modelos 1 y 2 idealmente vayan a favor de la tendencia. La revisi?n visual confirma un ejemplo de Model 3 contradirreccional en contexto global bajista; no demuestra que todos los Model 3 deban ir contra la tendencia.
 
-El motor mantiene el filtro direccional conservador para modelos 1 y 2. Para modelo 3, un posible desacuerdo de direccion ya no produce rechazo automatico: el resultado permanece manual_review_required y no es elegible para backtest porque la tercera variable sigue subdefinida. Riesgo 0,5%-0,7% y maximo un trade por ventana se confirman en 20:05-20:30.
+El motor mantiene el filtro direccional conservador para modelos 1 y 2. Model 3 ya tiene una secuencia fuente m?s precisa (barrido de m?nimo sin cierre por debajo, reacci?n POI/FVG, IFVG como entrada y FVG no alcanzados como objetivo), pero los candidatos independientes siguen manual_review_required hasta completar la galer?a de seis eventos. Riesgo 0,5 %-0,7 %; un trade/d?a por defecto, un trade por sesi?n si se operan ambas ventanas; un TP o SL y salir.
 
 
 ## Engineering audit - single FVG and liquidity target (2026-12-03)
@@ -165,3 +165,29 @@ The existing engineering target proxy chooses the nearest favorable previous-day
 The 2026-07-31 candidate's previous-day-high proxy (28410.00) had already been reached at 18:03 ET on the electronic session beginning 2026-07-30. The next same-side prior-week-high candidate (29363.50) was untouched, but the path contained 2-5 untouched geometric FVG zones depending on timeframe 1/2/3/5/15m. No automatic target switch or rejection is authorized. Across six unique primary sweeps, all six selected timeframes have exactly one untouched geometric FVG under the current engineering definition. The 2026-09-25 later 15m variant has one geometric FVG, touched but not fully filled. All remain visual-review-only; September 25's two timeframes are one sweep event.
 
 Reproducible outputs: FEDE_B2026_TARGET_FVG_PATH_AUDIT_2026-12-03.md; fede_b2026_target_fvg_path_audit.py; test_fede_b2026_target_fvg_path_audit.py; reports/fede_b2026_target_inventory_2026-12-03.csv; reports/fede_b2026_target_fvg_path_audit_2026-12-03.csv; reports/fede_b2026_target_fvg_path_audit_2026-12-03.json.
+
+
+## Historical Bootcamp source expansion (2026-12-03) - keep separate from definitive 2026 model
+
+The source audit now covers 31/50 Bootcamp lessons (Spanish auto-captions). Detailed timestamped notes are in `FEDE_HISTORICAL_BOOTCAMP_METHODS_2026-12-03.md`; raw VTT files remain in the local caption cache and are not committed. Additional source-backed historical points:
+
+- **BOS / CHoCH (Day 9):** BOS is continuation; a candle must close fully beyond the relevant prior high/low. A wick-only excursion is not a BOS. CHoCH/MSS is described as a change of character / market structure shift.
+- **Data High / Data Low (Day 24):** high-impact red-folder releases (CPI, PPI, FOMC, NFP) can leave upper/lower wick extremes that become liquidity reference levels. Fede aligns these with trend/context and may use a post-news liquidity sweep plus FVG/IFVG entry. The untouched opposite extreme can be a target, but not a guaranteed magnet.
+- **Quarter Theory (Day 30):** annual/monthly/weekly/daily/session cycles are divided into four quarters; intraday session quarters are 90 minutes. The New York example places Q2 around 07:30-09:00 ET and calls its open the True Open. Two different quarter sequences are described, so this remains a framework/heuristic, not a deterministic cycle.
+- **2025 operating plan (Days 31/38):** 0.5% risk/trade, maximum two trades/day, 1% total daily risk, two-loss stop, and a 09:30-11:00 ET New York window are described. This is version-specific historical Bootcamp guidance. The definitive 2026 strategy instead documents 0.5%-0.7% risk, one trade/day by default, and one trade per session if both 90-minute windows are traded. Do not merge these versions.
+- **Tooling:** Day 4 primary captions identify TradingView as the preferred futures chart platform and introduce FX Replay, Notion, Forex Factory and MetaTrader. Day 40 demonstrates Apex Trade Copier and mentions a MyFundFutures replicator not yet tested. Day 41 uses FX Replay for futures backtesting. The June 2025 ICT Killzone & Pivots video is located, but exact script/settings and current 2026 usage remain pending.
+
+These additional lessons do not close the six-event visual adjudication, exact protected swing selection, canonical CISD anchor or Breaker lifecycle. They are retained as historical source material until reconciled with the definitive 2026 source.
+
+
+## 10. Visual adjudication of definitive 2026 video (2026-12-03)
+
+Primary source: https://www.youtube.com/watch?v=IzV6U0RjU7k. A local 1080p video-only stream was reviewed at key timestamps; see `FEDE_DEFINITIVE_2026_VISUAL_REVIEW_2026-12-03.md` and `reports/fede_definitive_2026_visual_review_2026-12-03.json`.
+
+- **Model 3:** the speaker describes a liquidity sweep as price taking a prior low but failing to close below it, then recovering above the relevant high. The sequence requires a POI/FVG reaction; he defines FVG as a three-candle gap where the first/third candle wicks do not overlap. If price invalidates the FVG rather than respecting it, the IFVG becomes the entry trigger. The objective is an unfilled FVG/POI.
+- **Model 3 direction:** the chart example is a long retracement while the speaker describes the broader market as more bearish. This confirms one counter-direction example, not a universal countertrend rule.
+- **Continuation management:** in the Model 2 example he describes moving the stop to break-even when price reaches the first intermediate swing that is not the final target. The exact adjustment is not fully mechanical.
+- **Risk plan:** the 20:11 slide visually confirms 0.5%-0.7% risk per trade, one trade per day, one TP and leave, one SL and leave; if both sessions are traded, one trade in each session.
+- **Example R:R discrepancy:** the 19:45 chart measurement shows 37 points of stop, 94.25 points of target and 2.55R, while the nearby auto-caption appears to say approximately 1:1.3. Keep the example R:R unresolved; do not hardcode it.
+
+The visual review does not adjudicate the six independent event candidates and does not constitute a backtest. The original audio is not manually transcribed; the full event gallery, CISD anchor and SMT protected-swing selection remain open.

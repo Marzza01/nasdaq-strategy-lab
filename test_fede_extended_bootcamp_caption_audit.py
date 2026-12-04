@@ -37,6 +37,12 @@ class TestFedeExtendedBootcampCaptionAudit(unittest.TestCase):
         self.assertGreater(self.data["keyword_totals"]["breaker"],0)
         self.assertIn("no primary lesson defines the formation",self.doc.lower())
         self.assertIn("Breaker detector remains disabled",self.doc)
+        review=json.loads((ROOT/"reports"/"fede_bootcamp_complete_50_lesson_review_2026-12-03.json").read_text(encoding="utf-8"))
+        breaker=review["breaker_primary_evidence"]
+        self.assertEqual(breaker["lessons"],[31,38,44])
+        self.assertEqual([x["lesson_day"] for x in breaker["timestamped_mentions"]],[31,38,44])
+        self.assertIn("POI category",breaker["confirmed"])
+        self.assertIn("No primary caption defines",breaker["unresolved"])
 
     def test_complete_review_covers_new_lessons_and_version_conflicts(self):
         review=json.loads((ROOT/"reports"/"fede_bootcamp_complete_50_lesson_review_2026-12-03.json").read_text(encoding="utf-8"))

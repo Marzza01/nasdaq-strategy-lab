@@ -1,6 +1,6 @@
 {
   "audit_id": "FABIO-OFFICIAL-TOOLS-2026-12-03",
-  "status": "primary_dtr_caption_review_and_official_dfe_vendor_post_added",
+  "status": "primary_dfe_dtr_english_caption_reviews_and_mbo_data_access_audit_added",
   "source_scope": "Official WCE curriculum, official DeepCharts Help Center, Fabio-authored public videos and DeepCharts-hosted live presentation featuring Fabio.",
   "principle": "Product documentation establishes what a tool displays and its published configuration; it does not by itself establish Fabio's full discretionary trading rule or prove a profitable strategy.",
   "sources": [
@@ -76,13 +76,15 @@
     },
     {
       "id": "DEEP-TRADES-REVERSAL-LIVE",
-      "authority": "vendor_hosted_primary_video_auto_translated_caption",
+      "authority": "primary_fabio_authored_video_english_original_auto_caption",
       "url": "https://www.youtube.com/watch?v=Ft0UiVoCXwc",
-      "transcript_or_index": "reports/_source_caption_temp/fabio/Ft0UiVoCXwc.en-US.es.vtt",
-      "content": "Streamed 2026-11-25; full 41:06 caption track recovered. Fabio explains trigger vs full model; CBOE options-flow bias; main GEX level and Dynamic Wall; negative-GEX/put-wall example; automatically filtered levels on NQ 80 Range; Linear Regression 50 in this demonstration; three-step bias/level/confirmation; counter-bias exclusions and wait-for-regression-flip/retest. Fabio attributes granular DTR flow to CME and options flow to CBOE. See FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-03.md.",
-      "limitation": "Spanish auto-translated caption track recovered, but original English audio and chart frames remain unverified. Exact proprietary DTR formula/level criteria/thresholds, option study/expiry and SPX-to-NQ mapping, regression input/timeframe/flip rule, confirmation-line geometry and universal entry/stop/target remain undisclosed. 80 Range and Linear Regression length 50 are settings from this live demonstration only.",
-      "caption_sha256": "10e1ad98df63d861762d8d464f178202a70721e8f97b13edb2c0fe2ec7206a05",
-      "caption_track": "Spanish auto-translated captions from en-US source; not manually corrected"
+      "transcript_or_index": "reports/_source_caption_temp/fabio/Ft0UiVoCXwc.en-US.en-orig.vtt",
+      "content": "2026-11-25 DeepCharts live presentation; English en-orig automatic captions recovered (2,018 cues; SHA-256 787c0958846b91eaf11ff837cf76f0d73731af526a2f24c44ff91887aa9ce2e7), superseding the earlier Spanish translation. Fabio explains full-model architecture (bias + position management + trigger), CBOE options-flow/GEX/Dynamic Wall bias, automatically filtered levels, DTR granular order-flow confirmation with Linear Regression, NQ 80 Range optimization and Linear Regression 50 (length 50) demo setting, counter-bias/compression filters, and CME Group vs CBOE data provenance. See FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-04.md.",
+      "limitation": "English auto-captions are not manually checked against original audio/chart frames. Exact proprietary DTR aggregation/level formula, fields/thresholds, option study/expiry and SPX-to-NQ mapping, regression input/timeframe/flip rule, confirmation-line geometry and universal entry/stop/target remain undisclosed. 80 Range and Linear Regression length 50 are settings from this live demonstration only.",
+      "caption_sha256": "787c0958846b91eaf11ff837cf76f0d73731af526a2f24c44ff91887aa9ce2e7",
+      "caption_track": "English (Original) automatic captions, en-orig; supersedes Spanish auto-translation",
+      "caption_cues": 2018,
+      "caption_bytes": 329955
     },
     {
       "id": "FABIO-ORDERFLOW-GUIDE",
@@ -147,11 +149,11 @@
     },
     {
       "id": "DEEP-FRAME-ENGINE-PRESENTATION",
-      "authority": "official_vendor_video_plus_official_vendor_post_and_secondary_capture_analysis",
+      "authority": "primary_fabio_authored_presentation_english_auto_caption_plus_official_vendor_post",
       "url": "https://www.youtube.com/watch?v=rqNVsUcgroU",
       "secondary_reference": "https://orderflowfutures.com/en/deepcharts/deep-frame-engine",
-      "content": "DeepCharts published the 59:19 Fabervaale - Deep Frame Engine presentation on 2026-11-13. An official vendor post confirms per-level session touch probabilities based on more than five years of Nasdaq tick data and weekly updates, plus directional-bias persistence/average streak; it gives an RTH long example of 3.3 sessions and says no levels are drawn around 50% separation. Secondary capture analysis reports RTH/ETH long/short hold rates of 70-76%, average streaks 3.3-4.1 and about 60 sessions; these extra figures remain secondary.",
-      "limitation": "Full presentation transcript and official calculation manual remain inaccessible. The official post does not disclose profile distribution, touch/hold/streak definitions, sample windows, calibration or exact level generation. Secondary hold rates are not win rates.",
+      "content": "Full 59:18 DeepCharts presentation uploaded 2026-11-13 recovered from English en-orig auto captions (2,943 cues; SHA-256 9f79eb989fa0f1c1b907a71f849b0eea5e6d22ab81f5a3fce7ba22cf69a452fb). Fabio describes DFE as automated profile framing/session directional-bias and per-session level-reach probability. He gives examples of >60% strong bias, no projection around 50%, RTH stronger than ETH, average directional streak, VWAP one of seven scoring systems (eight with COT), and says DFE is not built for range charts; pair five-minute/time chart with range chart for the separate Nasdaq Effort overlay. Official vendor post separately confirms >5 years Nasdaq tick data and weekly updates. See FABIO_DEEP_FRAME_ENGINE_PRIMARY_CAPTION_REVIEW_2026-12-04.md.",
+      "limitation": "Automatic captions are not original-audio adjudication. The Five Candle Rule wording is incomplete; seven/eight scoring components and weights, profile distribution, touch/acceptance event, forecast horizon and calibration formulas remain proprietary/undisclosed. Video/chart frames were not visually adjudicated in this pass.",
       "official_vendor_post": "https://es.linkedin.com/posts/deepcharts_deep-frame-engine-activity-7529500412362760192-tduT"
     },
     {
@@ -308,6 +310,27 @@
       "related_video": "https://www.youtube.com/watch?v=rqNVsUcgroU",
       "content": "DeepCharts official post says Deep Frame Engine plots per-level session touch probabilities based on more than five years of Nasdaq tick-by-tick data and weekly updates. It also measures directional-bias persistence/average consecutive-session streak; the post gives an RTH long example of 3.3 sessions and says it draws no levels around 50% separation. The vendor calls the levels historical probabilities, not predictions, and recommends combining with VWAP, Dynamic Walls, GEX or delta. See FABIO_DEEP_FRAME_ENGINE_OFFICIAL_SOURCE_REVIEW_2026-12-03.md.",
       "limitation": "Post does not disclose profile-distribution formula, touch event/horizon, probability calibration, hold/streak definition, sample windows or weekly rolling mechanics. The 70-76% hold rates and 3.3-4.1 streaks across about 60 sessions come from secondary presentation-capture analysis, not official calculation documentation or trade win rates."
+    },
+    {
+      "id": "CME-MBO-FIX-DOCUMENTATION",
+      "authority": "official_exchange_data_specification",
+      "url": "https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457223111",
+      "content": "CME describes MBO FIX as the messages needed to recreate the book, with every level of every order and trade data for CME Globex products. The MBO FIX page states full depth of book and per-order messages. CME states Order ID (FIX Tag 37) should remain the same for an order until cancelled or filled; modifications other than cancel/fill keep the same order ID. A daily Security Definition file accompanies MBO data. MBO is produced from CME Globex Market Data Platform FIX/FAST feeds; Top-of-Book and Time & Sales come from a different internal post-trade source, so their timestamp granularity/source must not be assumed identical. CME electronic MBO availability begins 2017-05-13. The public MBO FIX sample list links an E-mini S&P 500 futures file (`xcme_md_es_fut.gz`); it does not expose an NQ sample in that table. The same CME page says timestamped to milliseconds in the overview and nanosecond granularity in the FAQ; resolve this against the actual schema/sample before relying on precision. CME says average MBO files can exceed 1 GB.",
+      "limitation": "The visible public sample is ES, not NQ. The ES sample was not downloaded or parsed; an authorized remote HEAD request returned HTTP 403. Documentation has an internal ms-vs-ns timestamp precision discrepancy. This source does not prove the exact data format or schema used inside Fabio?s proprietary Deep Trades tool."
+    },
+    {
+      "id": "CME-DATAMINE-DELIVERY",
+      "authority": "official_exchange_data_access_documentation",
+      "url": "https://cmegroupclientsite.atlassian.net/wiki/display/EPICSANDBOX/CME%2BDataMine%2BPost-Purchase%2BInformation",
+      "content": "CME DataMine delivery options include REST API, SFTP and automatic S3 transfer. REST and SFTP delivery require a CME Group Login and API ID; S3 delivery requires the user?s own bucket. Entitled file access is tied to the user?s DataMine account.",
+      "limitation": "No purchase, entitlement, API credential or account access was used. This documents the official route only."
+    },
+    {
+      "id": "TICKSSTART-NQ-MBO-SAMPLE",
+      "authority": "third_party_vendor_product_page",
+      "url": "https://ticksstart.com/",
+      "content": "The vendor advertises NQ+MNQ historical MBO/L3 order-book data, weekly Parquet files, order IDs and individual add/modify/cancel/trade/fill events. The vendor claims futures history starts in 2021 and offers one free sample week per market. The page currently says free samples/downloads are paused during maintenance and are expected back on 2026-12-05. The vendor says redistribution is restricted by its license and exchange terms.",
+      "limitation": "These are vendor claims, not independent data-quality validation. The sample is paused on 2026-12-04, no file has been acquired, contract/date coverage must be verified and license terms must be reviewed before use."
     }
   ],
   "method_families": [
@@ -433,16 +456,24 @@
     {
       "id": "F-DEEP-FRAME-ENGINE",
       "name": "Deep Frame Engine statistical profile framing",
-      "status": "official_vendor_post_partial",
-      "source": "DeepCharts official LinkedIn post; 2026-11-13 vendor presentation; secondary capture guide",
+      "status": "primary_presentation_caption_reviewed_formula_and_visual_review_open",
+      "source": "DeepCharts official LinkedIn post; full 2026-11-13 Fabio presentation English auto-caption; secondary capture guide",
       "must_keep_separate": true,
       "verified_details": [
-        "Per-level session-touch probabilities based on >5 years of NQ tick data, updated weekly.",
-        "Directional-bias persistence and average consecutive-session streak; RTH long example 3.3 sessions.",
-        "No levels around 50% separation; vendor says levels are historical probabilities, not predictions."
+        "Per-session projected level-reach/touch probability; examples 59%, 68%, 70-73%, 75%; >60% called strong bias in the presentation.",
+        "More than five years of internal statistics stated by Fabio; visible chart has six months loaded; official vendor post says weekly updates.",
+        "RTH projections described as stronger than ETH; Fabio says ES and NQ are tested, not DAX/London.",
+        "Average drift streak examples: about four RTH upside sessions; 4.4 in a one-year sample; about three for a mean-reverting short against upward skew. Descriptive, not fixed holding periods.",
+        "No projection around 50%/coin-flip conditions; used as no-edge/regime filter, not automatic reversal.",
+        "TPO + Volume Profile + relevant points; accepted value/drift context; delta, VWAP, Dynamic Wall, GEX and NQ-tuned absorption are contextual confluences.",
+        "VWAP is one of seven internal scoring methods; COT inclusion would make eight. Other scoring components/weights are not disclosed.",
+        "DFE statistics are not built for range charts; Fabio says pair five-minute/time chart with range chart for separate Nasdaq Effort overlay."
       ],
       "unresolved": [
-        "Profile distribution, touch and hold formulas; probability calibration; sample windows and exact level generation."
+        "Profile distribution and directional-bias formula; touch/acceptance definition and forecast horizon.",
+        "Seven/eight scoring component identities, weights and aggregation formula; probability calibration and rolling sample windows.",
+        "Exact Five Candle Rule: official chapter label exists at 11:57, but automatic captions are incomplete at the rule.",
+        "Original audio/chart visual adjudication and official calculation manual."
       ]
     }
   ],
@@ -458,9 +489,11 @@
     "The Five Edges video is a high-level overview; full operational specifications for post-earnings drift, political filings, option premium harvesting and Bitcoin MVRV accumulation are not in the NQ orderflow curriculum and require separate research.",
     "Risk Protocol video distinguishes hedge-fund, prop, competition and personal-account risk objectives; exact numeric limits shown are examples for those contexts and are not a universal strategy risk setting.",
     "Official DeepGamma tool specifications are now available for option flow, option delta, GEX profiles/heatmaps, walls, envelopes, expected move and hedging profiles; the Nov 25 Fabio live description does not identify which exact studies, data source, expiry filter or thresholds he used.",
-    "The official platform template catalogue now lists multiple Orderflow presets (Simple/Advanced/Ultra Delta/Dynamic Flow/SMC Boosted/Market Profiling), TPO, Deep Profile Values, VWAP Envelopes, Important Levels, Session Marker, Imbalance Tracker and On Candle Stats; Fabio-specific preset selection and exact parameterization remain unverified."
+    "The official platform template catalogue now lists multiple Orderflow presets (Simple/Advanced/Ultra Delta/Dynamic Flow/SMC Boosted/Market Profiling), TPO, Deep Profile Values, VWAP Envelopes, Important Levels, Session Marker, Imbalance Tracker and On Candle Stats; Fabio-specific preset selection and exact parameterization remain unverified.",
+    "Deep Frame Engine 59:18 English en-orig caption review confirms the five-minute/time-chart versus range-chart separation and RTH/ETH scope; the 11:57 Five Candle Rule wording is incomplete and must not be reconstructed by guess."
   ],
   "no_signals": true,
   "no_backtest_trades": true,
-  "no_live_orders": true
+  "no_live_orders": true,
+  "source_count": 43
 }

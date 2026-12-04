@@ -1,0 +1,78 @@
+{
+  "review_id": "FABIO-MBO-DATA-ACCESS-AUDIT-2026-12-04",
+  "status": "official_mbo_schema_confirmed_nq_sample_and_parser_blocked",
+  "sources": [
+    {
+      "id": "CME-MBO-FIX-DOCUMENTATION",
+      "authority": "official_exchange_data_specification",
+      "url": "https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457223111",
+      "findings": [
+        "CME describes MBO FIX as the messages needed to recreate the book, with every level of every order and trade data for CME Globex products.",
+        "The MBO FIX page states full depth of book and per-order messages.",
+        "CME states Order ID (FIX Tag 37) should remain the same for an order until cancelled or filled; modifications other than cancel/fill keep the same order ID.",
+        "A daily Security Definition file accompanies MBO data.",
+        "MBO is produced from CME Globex Market Data Platform FIX/FAST feeds; Top-of-Book and Time & Sales come from a different internal post-trade source, so their timestamp granularity/source must not be assumed identical.",
+        "CME electronic MBO availability begins 2017-05-13.",
+        "The public MBO FIX sample list links an E-mini S&P 500 futures file (`xcme_md_es_fut.gz`); it does not expose an NQ sample in that table.",
+        "The same CME page says timestamped to milliseconds in the overview and nanosecond granularity in the FAQ; resolve this against the actual schema/sample before relying on precision.",
+        "CME says average MBO files can exceed 1 GB."
+      ],
+      "sample_file_url": "https://www.cmegroup.com/market-data/datamine-historical-data/files/xcme_md_es_fut.gz",
+      "limitation": "The visible public sample is ES, not NQ. The ES sample was not downloaded or parsed; an authorized remote HEAD request returned HTTP 403. Documentation has an internal ms-vs-ns timestamp precision discrepancy. This source does not prove the exact data format or schema used inside Fabio?s proprietary Deep Trades tool."
+    },
+    {
+      "id": "CME-DATAMINE-DELIVERY",
+      "authority": "official_exchange_data_access_documentation",
+      "url": "https://cmegroupclientsite.atlassian.net/wiki/display/EPICSANDBOX/CME%2BDataMine%2BPost-Purchase%2BInformation",
+      "findings": [
+        "CME DataMine delivery options include REST API, SFTP and automatic S3 transfer.",
+        "REST and SFTP delivery require a CME Group Login and API ID; S3 delivery requires the user?s own bucket.",
+        "Entitled file access is tied to the user?s DataMine account."
+      ],
+      "limitation": "No purchase, entitlement, API credential or account access was used. This documents the official route only."
+    },
+    {
+      "id": "TICKSSTART-NQ-MBO-SAMPLE",
+      "authority": "third_party_vendor_product_page",
+      "url": "https://ticksstart.com/",
+      "findings": [
+        "The vendor advertises NQ+MNQ historical MBO/L3 order-book data, weekly Parquet files, order IDs and individual add/modify/cancel/trade/fill events.",
+        "The vendor claims futures history starts in 2021 and offers one free sample week per market.",
+        "The page currently says free samples/downloads are paused during maintenance and are expected back on 2026-12-05.",
+        "The vendor says redistribution is restricted by its license and exchange terms."
+      ],
+      "limitation": "These are vendor claims, not independent data-quality validation. The sample is paused on 2026-12-04, no file has been acquired, contract/date coverage must be verified and license terms must be reviewed before use."
+    }
+  ],
+  "repo_inventory": {
+    "python_files_with_mbo_parser_symbols": 0,
+    "mbo_related_data_files_found": 0,
+    "search_terms": [
+      "Market By Order",
+      "MBO",
+      "Tag 37",
+      "OrderID",
+      "MDIncrementalRefreshOrderBook47"
+    ],
+    "result": "No MBO decoder/parser implementation or identifiable MBO sample data file was found in the repository scan. Existing order-flow features are not an MBO event replay implementation."
+  },
+  "sample_acquisition_status": {
+    "cme_public_sample": "ES MBO FIX link identified; download blocked with HTTP 403 from the authorized remote environment; no file acquired.",
+    "nq_public_sample": "No official NQ sample link found in the CME public sample table.",
+    "third_party_nq_sample": "TicksStart advertises a free NQ/MNQ sample week but has paused samples until 2026-12-05.",
+    "purchase_or_account_access": "not authorized or attempted"
+  },
+  "next_required_steps": [
+    "Obtain an authorized NQ/MNQ MBO sample (preferably the free sample when the vendor says it reopens on 2026-12-05, or a user-authorized CME DataMine entitlement).",
+    "Confirm the license and exact contract/date coverage before placing any data in the repository.",
+    "Resolve the timestamp precision discrepancy from the actual MDP 3.0 schema and sample messages.",
+    "Implement a decoder/replay layer that preserves order IDs, sequence, side, price, size, add/modify/cancel/fill, snapshots/recovery and security definitions.",
+    "Test lifecycle invariants and book reconstruction on the sample before attempting iceberg, queue, passive-side or absorption inference.",
+    "Do not reconstruct MBO/iceberg/queue features from print-only or MBP-10 data. An ES parser test does not validate NQ strategy behavior."
+  ],
+  "no_data_downloaded": true,
+  "no_parser_created": true,
+  "no_backtest_trades": true,
+  "no_signals": true,
+  "no_live_orders": true
+}

@@ -1,0 +1,196 @@
+{
+  "review_id": "FABIO-DTR-PRIMARY-ENGLISH-CAPTION-REVIEW-2026-12-04",
+  "status": "primary_english_auto_caption_reviewed_method_and_proprietary_formula_partial",
+  "source": {
+    "title": "This Indicator Puts Deep Trades on St*roids",
+    "channel": "DeepCharts",
+    "url": "https://www.youtube.com/watch?v=Ft0UiVoCXwc",
+    "streamed": "2026-11-25",
+    "duration_seconds": 2466.189,
+    "caption_duration_seconds": 2466.618,
+    "caption_file": "reports/_source_caption_temp/fabio/Ft0UiVoCXwc.en-US.en-orig.vtt",
+    "caption_track": "English (Original) automatic captions, en-orig; replaces the earlier Spanish auto-translated track",
+    "caption_cues": 2018,
+    "caption_bytes": 329955,
+    "caption_sha256": "787c0958846b91eaf11ff837cf76f0d73731af526a2f24c44ff91887aa9ce2e7",
+    "previous_spanish_translation": {
+      "caption_file": "reports/_source_caption_temp/fabio/Ft0UiVoCXwc.en-US.es-orig.vtt",
+      "caption_track": "Spanish auto-translated track used in the 2026-12-03 preliminary review",
+      "caption_cues": 2083,
+      "caption_bytes": 358786,
+      "caption_sha256": "10e1ad98df63d861762d8d464f178202a70721e8f97b13edb2c0fe2ec7206a05"
+    }
+  },
+  "verified_findings": [
+    {
+      "timestamp": "00:00:53-00:01:12",
+      "topic": "Study identity",
+      "finding": "Fabio introduces Deep Trades Reversal as an advanced version of Deep Trades and the second study in that family."
+    },
+    {
+      "timestamp": "00:02:22-00:03:48",
+      "topic": "Full-model architecture",
+      "finding": "He distinguishes a trigger from a full model: a complete model needs a bias system, a proper position-management system and a trigger; the trigger is only the final confirmation. He says options flow helped him build daily directional bias and improve entry precision."
+    },
+    {
+      "timestamp": "00:03:30-00:04:47",
+      "topic": "Options bias, GEX and Dynamic Wall",
+      "finding": "Fabio identifies CBOE options-flow data as the first session-qualification layer. He marks the main GEX level (example 6,990 on SPX) and uses Dynamic Wall as a pressure filter to identify whether buyers or sellers dominate the auction."
+    },
+    {
+      "timestamp": "00:04:52-00:07:44",
+      "topic": "Negative GEX and put-wall example",
+      "finding": "In this specific short-side example, he describes seller dominance, negative GEX amplifying the move and a breached put-wall/threshold. He expects a revisit of a decision level and wants to see downside aggression on the retest before continuation toward the session maximum GEX level. This is a contextual example, not a universal rule."
+    },
+    {
+      "timestamp": "00:08:59-00:09:26",
+      "topic": "Chart and display settings",
+      "finding": "For the Nasdaq example he uses an 80 Range chart, transparent candles and a grey subgraph for a cleaner display."
+    },
+    {
+      "timestamp": "00:09:34-00:10:21",
+      "topic": "Overnight pressure and Linear Regression",
+      "finding": "He combines overnight selling pressure and Dynamic Wall with Linear Regression. He selects length 50 in this demonstration and describes Linear Regression as a proxy for which side dominates the current-day bias; length 50 is not stated as a vendor default or universal parameter."
+    },
+    {
+      "timestamp": "00:10:21-00:11:45",
+      "topic": "Filtered levels and directional setups",
+      "finding": "When Deep Trades Reversal and Linear Regression flip, he prefers directional setups over balanced ones. DTR automatically filters levels; he hides the display area because otherwise the chart can show hundreds of levels."
+    },
+    {
+      "timestamp": "00:12:06-00:12:49",
+      "topic": "Three-step confirmation sequence",
+      "finding": "He states the sequence explicitly: (1) options-flow bias, (2) automatically filtered level, (3) Deep Trades confirmation. He calls an example ?triple A? when CBOE pressure and Linear Regression also align. Bias context informs risk management."
+    },
+    {
+      "timestamp": "00:13:01-00:14:39",
+      "topic": "Confirmation line and risk/reward context",
+      "finding": "The line marks when the setup is confirmed. When Linear Regression and options-pressure expansion align with the trade direction, he favors higher R:R; when mean-reverting or facing lower expansion, he describes lower R:R and warns that counter-bias setups can fail. He does not define a universal numeric R:R rule."
+    },
+    {
+      "timestamp": "00:14:04-00:15:22",
+      "topic": "Reject counter-auction reversals",
+      "finding": "He rejects a local setup that opposes CBOE options pressure and the broader upward auction even if a trigger appears. He warns against trying to catch the exact reversal while the auction is pushing the other way."
+    },
+    {
+      "timestamp": "00:15:57-00:17:01",
+      "topic": "Not a standalone entry method",
+      "finding": "He says the trigger is not intended to build an algorithm; it helps a discretionary trader identify when they are aligned with bias and whether the market is drifting or in a retracement phase."
+    },
+    {
+      "timestamp": "00:17:09-00:18:03",
+      "topic": "Compression and absorption filter",
+      "finding": "When price repeatedly taps the put wall in a tight range, he says not to trade directionally. He warns that clicking every absorption in efficient ES/Nasdaq markets without regime and location context does not create an edge."
+    },
+    {
+      "timestamp": "00:18:11-00:19:39",
+      "topic": "Failed setup and cost filter",
+      "finding": "He shows a confirmation candle and a potential limit at the confirmation line, but rejects it because options bias and Linear Regression oppose the trade. Even a nominal 1:1 that might have profited is not worth the commission and risk when the setup fights dominant pressure."
+    },
+    {
+      "timestamp": "00:20:27-00:20:55",
+      "topic": "Additional filter claim",
+      "finding": "He says the added filter reduced the many potential 80 Range opportunities and improved the win-rate side of the study, but gives no sample size, quantified win rate or out-of-sample result. Compression is a no-edge context in this example."
+    },
+    {
+      "timestamp": "00:21:16-00:22:55",
+      "topic": "Buyer levels and RTH option-pressure limitation",
+      "finding": "DTR identifies buyer levels plus aggression, but he rejects an otherwise attractive reversal when Linear Regression/options pressure do not support it. In the London example, regular trading hours are not yet open and the options-pressure layer is unavailable; he says not to use the same confirmation logic without it."
+    },
+    {
+      "timestamp": "00:23:35-00:24:10",
+      "topic": "Illustrative stop and R multiples",
+      "finding": "In one long example with bullish options activity and bullish Linear Regression, he places the stop loss below the confirmation candle and discusses 1:1, 1:2 or 1:3, or a limit at the confirmation line. The example limit would have remained unfilled. These are examples, not a universal stop/target rule."
+    },
+    {
+      "timestamp": "00:24:15-00:25:06",
+      "topic": "Avoid overfitting mean-reversion exceptions",
+      "finding": "He warns that adding mean-reversion trades against the prior directional bias because one example worked inflates apparent metrics through overfitting. He describes the counter-bias move as a short-term reversal and says the probability of acceleration against the trader is higher when bias conflicts."
+    },
+    {
+      "timestamp": "00:25:40-00:27:39",
+      "topic": "Confirmation candle, limit and retest",
+      "finding": "When options flow and confirmation align but the market is moving too quickly, buying the confirmation candle may require a lower R:R example around 1:2; a discounted limit may improve R:R but can remain unfilled. If options flow/level align but Linear Regression has not flipped, he waits for the flip and retest. He says the logic weakens when options flow fades later in the day."
+    },
+    {
+      "timestamp": "00:27:49-00:28:34",
+      "topic": "Layered filter recap",
+      "finding": "He recaps three layers: options flow as the deepest bias context, a filtered level, and confirmation/level fill; then filter again for dominant pressure. The purpose is to reduce hundreds of raw absorption/level candidates."
+    },
+    {
+      "timestamp": "00:29:00-00:31:28",
+      "topic": "Instrument and chart scope",
+      "finding": "He says the study is developed for Nasdaq. The live template is built and optimized for 80 Range; he says it can be transferred to a minute chart, but that is not the chart type he studied/optimized. The 80 Range template is intended to auto-configure."
+    },
+    {
+      "timestamp": "00:31:39-00:33:25",
+      "topic": "Auction value and anti-counter-bias",
+      "finding": "He combines acceptance above Value Area High, GEX reaction and Dynamic Wall pressure. After a failed put-wall break and aggressive upside pressure, he rejects shorts and absorption trades against the overall bias."
+    },
+    {
+      "timestamp": "00:34:21-00:36:27",
+      "topic": "DTR aggregation and data provenance",
+      "finding": "He says the main GEX level can change after volume is released. Dynamic Wall indicates buyer/seller dominance. DTR aggregates granular order flow and summarizes it into filtered levels, including a short-term filter. He attributes DTR order-flow data to CME Group and options-flow data to CBOE."
+    },
+    {
+      "timestamp": "00:35:27-00:36:10",
+      "topic": "Battle plan and opportunity frequency",
+      "finding": "He frames the daily battle plan as identifying whether buyers or sellers dominate and taking the main direction. DTR answers ?when? and is paired with discretionary areas and auction-market theory. He estimates four or five opportunities per day, which is his unvalidated estimate, not measured frequency."
+    },
+    {
+      "timestamp": "00:37:04-00:37:28",
+      "topic": "Adjacent product separation",
+      "finding": "He names Profile Framing, Deep Zone and Deep Trades Reversal separately, and mentions future Deep Dome studies such as order-flow toxicity. Do not merge these into DTR functionality."
+    },
+    {
+      "timestamp": "00:40:01-00:40:52",
+      "topic": "Macro context and risk warning",
+      "finding": "He says COT data also needs broader macro-bias understanding and that multiple datasets are used together. He recommends trade simulation until confident and not risking capital before building a personal edge."
+    }
+  ],
+  "live_demo_configuration": {
+    "instrument_context": "Nasdaq futures (NQ)",
+    "chart": "80 Range",
+    "chart_scope": "Fabio calls 80 Range the most stable frame and says this is the chart he studied/optimized; minute chart transfer is possible but not validated as equivalent",
+    "chart_presentation": "transparent candles and grey subgraph",
+    "linear_regression_length": 50,
+    "level_filter": "automatic filtered levels; display area can be hidden to avoid hundreds of levels",
+    "internal_DTR_parameters": "not exposed; 80 Range template intended to auto-configure",
+    "scope": "Nov 25 2026 live demonstration only"
+  },
+  "method_sequence": [
+    "CBOE options-flow/day bias, main GEX level and Dynamic Wall pressure filter",
+    "Automatically filtered decision level / area",
+    "Deep Trades Reversal granular-orderflow confirmation with Linear Regression",
+    "Discretionary check of regime, location, session, value acceptance and direction"
+  ],
+  "management_observations": [
+    "Trend-aligned options bias + filtered level + DTR confirmation + Linear Regression and expansion support considering higher R:R in the examples.",
+    "Mean-reversion/lower-expansion or counter-bias examples call for lower R:R or rejection; no universal numeric R:R rule.",
+    "One long example places the stop loss below the confirmation candle and discusses 1:1, 1:2, 1:3 or a limit at the confirmation line; not a universal rule.",
+    "If options flow and level align but Linear Regression has not flipped, wait for the flip and retest.",
+    "Reject counter-bias signals and avoid every-absorption trading in compression/conflicting regimes.",
+    "Options pressure is unavailable before RTH in the London example and weakens later in the day; do not assume identical signal quality in those windows."
+  ],
+  "source_data_distinction": {
+    "DTR_granular_orderflow": "Fabio explicitly attributes DTR order-flow data to CME Group at 00:36:12-00:36:19.",
+    "options_flow": "Fabio explicitly attributes options-flow data to CBOE at 00:36:21-00:36:27."
+  },
+  "limitations": [
+    "The English en-orig track is automatic speech recognition, not manually checked against original audio or video frames.",
+    "The proprietary DTR aggregation, filtered-level criteria, data fields, thresholds and confirmation-line geometry are not disclosed.",
+    "The exact CBOE option study, expiry, dealer-positioning calculation and SPX-to-NQ mapping remain unknown.",
+    "Linear Regression length 50 is a live-demo setting; the input series, timeframe, calculation and flip/confirmation rule are not fully specified.",
+    "80 Range is the demonstrated and optimized chart. Fabio says minute charts are possible, but he does not claim equivalent validation on them.",
+    "The exact entry/limit, stop placement beyond one example, target selection, position sizing and universal R:R rules remain unspecified.",
+    "The London example lacks RTH options-pressure data; later-day weakening of options flow is also stated. Session applicability outside the demonstrated NQ/RTH context is not established.",
+    "The claimed improvement to win rate and four-to-five opportunities/day are not accompanied by sample size, full trade log, expectancy or out-of-sample validation.",
+    "The ?ES? mention around 29:00 is ASR-ambiguous; the speaker explicitly says the demonstrated study is studied for Nasdaq. Do not claim ES support from this caption.",
+    "The original Spanish/translated caption remains a secondary aid only; English en-orig is the primary caption track for terminology."
+  ],
+  "no_signals": true,
+  "no_backtest_trades": true,
+  "no_live_orders": true,
+  "original_audio_reviewed": false,
+  "chart_frames_visually_adjudicated": false
+}

@@ -110,3 +110,8 @@ He advises simulation until confident and not risking capital before establishin
 - Confirmation-line geometry, universal stop/target, R multiple and sizing.
 - Original English audio/chart frames still need review; translated captions may mistranslate technical terms.
 - No backtest, signal engine, trade or order created.
+
+
+## Superseded by primary English-caption review ? 2026-12-04
+
+The original English `en-orig` automatic-caption track is now recovered (2,018 cues; SHA-256 `787c0958846b91eaf11ff837cf76f0d73731af526a2f24c44ff91887aa9ce2e7`). Use `FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-04.md` and `reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-04.json` as the canonical review. The earlier Spanish translation is retained only as a comparison aid. The English track confirms the 80 Range optimization, Linear Regression 50 demo setting, 3-layer bias/level/confirmation flow, and CME-vs-CBOE source distinction. It also clarifies that one long example uses a stop below the confirmation candle.

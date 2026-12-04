@@ -1,18 +1,25 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "status": "primary_caption_verified_tool_inventory_expanded",
   "tools": [
     {
       "id": "ICT-KILLZONE-PIVOTS",
-      "name": "ICT Killzone & Pivots",
+      "name": "ICT Killzones + Pivots [TFO]",
       "category": "chart_indicator",
-      "source_authority": "primary_video_auto_caption_and_timestamped_settings_review",
+      "source_authority": "primary_video_auto_caption_and_official_tradingview_listing",
       "primary_video": "https://www.youtube.com/watch?v=rYrrDLdnge4",
       "primary_video_title": "ICT Killzone & Pivots - The ONLY Indicator I Use (and Why)",
+      "official_script_page": "https://www.tradingview.com/script/nW5oGfdO-ICT-Killzones-Pivots-TFO/",
+      "official_script_title": "ICT Killzones + Pivots [TFO]",
+      "official_script_author": "tradeforopp",
+      "official_script_open_source": true,
+      "official_script_features": ["five configurable killzones/sessions", "session highs/lows stored and extended until traded through", "custom opening prices and timestamps", "later range levels and per-level hit-rate statistics", "New York timezone option in addition to fixed GMT offsets"],
+      "version_boundary": "The current listing includes later range-level and hit-rate-statistics features; Fede's June 2025 video confirms his personal display settings but not that he used those later features.",
+      "data_use_boundary": "TradingView terms restrict non-display use of its market data, charts, alerts and webhooks for algorithmic decision-making; project automation must use independently licensed market data.",
       "published": "2025-06-22",
       "secondary_reference": "https://www.marketframework.com/traders/fede-esses",
-      "documented_purpose": "Fede explicitly names the public TradingView indicator ICT Killzone and Pivots by TFO/Trade Forop. It segments Asia, London, New York AM and New York PM on 30m; he uses session highs/lows as liquidity references and retains True Day Open as contextual information.",
-      "limitation": "Exact script source/version, timezone/DST, session clock boundaries, pivot calculation/mitigation semantics, and current 2026 usage remain unverified. Auto captions require visual confirmation.",
+      "documented_purpose": "Fede explicitly names the public TradingView indicator ICT Killzone and Pivots by TFO/Trade Forop. On 30m it segments Asia, London, New York AM and New York PM; he uses session highs/lows as liquidity references and retains True Day Open as contextual information. The official listing describes fully configurable sessions and highs/lows extended until traded through.",
+      "limitation": "Script identity and author are verified. Fede's saved timezone/DST, session clock boundaries, exact historical revision, pivot body/wick and mitigation semantics, and current 2026 usage remain unverified. Later range-level/statistics features are not proven to be part of his 2025 setup.",
       "personal_configuration": {
         "visible_levels": [
           "Asia high",
@@ -188,11 +195,11 @@
   ],
   "source_scope_notes": [
     "Fede's official bootcamp page currently advertises 50 lessons in five modules; its module sequence covers reading the market, entry models/risk, psychology and system/backtesting/scaling: https://fedeesses.com/bootcamp.",
-    "The June 2025 ICT Killzone & Pivots video is a primary source by title, but its full audio/transcript/settings have not yet been retrieved.",
+    "The June 2025 ICT Killzone & Pivots video is a primary source and its full Spanish auto-caption VTT has been recovered/reviewed; original audio and the exact historical settings revision remain unverified.",
     "Do not infer that every beginner platform mentioned in Day 4 is used by Fede personally or remains part of his 2026 workflow.",
     "Day 4 Platforms & Broker and Day 40 funded accounts/copier captions were retrieved from the original YouTube videos. The earlier AI-generated Day 4 summary is superseded for tool identification.",
     "Day 40 course-catalog page is labeled lesson 40, but the video introduction self-identifies as Bootcamp Day 41 and states the recording date as 2025-03-28. The catalog/video numbering discrepancy is retained rather than silently renumbered.",
-    "The June 2025 primary indicator video has now been captioned: Fede explicitly names ICT Killzone and Pivots by TFO/Trade Forop and gives timestamped personal display preferences. Exact pivot math/session timezone and current 2026 use remain open.",
+    "The June 2025 primary indicator video has been captioned and cross-checked against the official open-source TradingView listing for ICT Killzones + Pivots [TFO] by tradeforopp. Fede's personal display preferences are timestamped; exact historical revision, pivot math/session timezone and current 2026 use remain open.",
     "The inventory is grounded in original YouTube videos and official lesson captions; this remains distinct from proof of current 2026 personal use."
   ],
   "no_signals": true,

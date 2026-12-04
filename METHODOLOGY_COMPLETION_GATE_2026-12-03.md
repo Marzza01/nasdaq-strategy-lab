@@ -1,6 +1,6 @@
 # Fede + Fabio methodology completion gate
 
-Date: 2026-12-03
+Date: 2026-12-04
 
 **Status: research in progress. Integration gate has not passed.**
 
@@ -9,37 +9,37 @@ This register consolidates source evidence and remaining dependencies. It is not
 ## Fede - current source state
 
 - All 50 of the 50 Spanish Bootcamp lessons now have timestamped auto-captions (100%, 65,814 cues); the 19 previously missing lessons added 24,338 cues. A verified 50-caption archive is stored at `../fede_caption_sources_2026-12-03_50videos.zip` (SHA-256 `2ce712fd7cfa721d8bb26782b0bbe7132b0d8821708ddcde93b46c1423c488cb`). A separate 2026 definitive strategy video is also captioned. Caption recovery is not equivalent to chart/audio adjudication.
-- Primary captions now confirm TradingView as Fede's preferred futures chart platform, Tradovate as his chosen Apex connection (Rithmic as alternative), NinjaTrader for account replication, Position Size for risk sizing, FX Replay for backtesting, Notion for journaling, Forex Factory for news, MetaTrader as a forex alternative, Apex Trade Copier and a MyFundFutures/Topstep replicator he intended to test. The exact ICT Killzone & Pivots script/settings remain pending. The official bootcamp page exposes 50 lessons across five modules.
-- Fede tool inventory now includes the primary June 2025 ICT Killzone & Pivots video plus the Day 4 platform lesson summary: TradingView, FX Replay, Notion, Forex Factory, MetaTrader and TradeSyncer. Day 4 and Day 40 now have primary Spanish auto-captions; the 2025 beginner platform lesson and current 2026 stack are still kept distinct.
+- Primary captions now confirm TradingView as Fede's preferred futures chart platform, Tradovate as his chosen Apex connection (Rithmic as alternative), NinjaTrader for account replication, Position Size for risk sizing, FX Replay for backtesting, Notion for journaling, Forex Factory for news, MetaTrader as a forex alternative, Apex Trade Copier and a MyFundFutures/Topstep replicator he intended to test. The primary video and official TradingView listing now confirm ICT Killzones + Pivots [TFO] by tradeforopp; Fede's saved timezone/session times, exact historical script revision and pivot body/wick semantics remain pending. The official bootcamp page exposes 50 lessons across five modules.
+- Fede tool inventory now includes the primary June 2025 ICT Killzone & Pivots video plus the Day 4 platform lesson summary: TradingView, FX Replay, Notion, Forex Factory and MetaTrader. TradeSyncer remains a secondary profile reference, not a confirmed primary-caption tool. Day 4 and Day 40 now have primary Spanish auto-captions; the 2025 beginner platform lesson and current 2026 stack are still kept distinct.
 - Daily external/internal definitions, historical OB criteria, BOS/CHoCH close requirement, SMT confluence/expiry, IFVG inversion, Data High/Low news context, Quarter Theory and core 2026 model architecture now have source-supported partial rules. Historical 2025 risk/time rules differ from the definitive 2026 risk/window rules and remain separate.
-- Breaker is named as a POI category in Day 38. A secondary user-uploaded copy of Fede's 2024 course text gives a provisional broken-OB/opposite-side-retest definition and FVG+BB Unicorn confluence, but source provenance is unverified and it does not establish invalidation/expiry or the 2026 rule. The ten primary-caption search contains no lifecycle definition.
+- Breaker is named as a POI category in primary Days 31/38 and shown in a separate Forex reaction example on Day 44; all 50 Bootcamp captions were searched and none defines its lifecycle. A 133-page third-party Scribd mirror (uploader marcialelian18) contains a provisional broken-OB/opposite-side-retest definition and FVG+BB Unicorn confluence; its included plan is internally dated 2024-03-01, but authorship/completeness are unverified. It does not establish close-vs-wick, exact zone boundary, retest acceptance, invalidation, expiry or the 2026 rule; keep the detector disabled. The same mirror's CISD open-anchor statement conflicts with the 2025 Day 34 primary caption's usual last-opposite-candle close.
 - Six-event review still has zero manual adjudications. Full-resolution chart labels/audio and source-matched selections remain required.
 - Daily FVG inventory: 88 geometric candidates and 242 pre-decision contexts; source history starts 2026-05-26, so older gaps remain unavailable.
 
 ## Fabio - current source state
 
 - Official WCE outline exposes 12 lesson topics; full lesson media is not public in the retrieval path.
-- Six full caption transcripts reviewed: IQCapital interview, The Simplest Orderflow Trading Model, The Only Orderflow Guide, My Signature Orderflow Model, 5 Edges that refuse to die, and Exposing my Risk Management Protocol.
+- Eight full caption transcripts reviewed: IQCapital interview, The Simplest Orderflow Trading Model, The Only Orderflow Guide, My Signature Orderflow Model, 5 Edges that refuse to die, Exposing my Risk Management Protocol, Deep Frame Engine (59:18; 2,943 English en-orig cues) and Deep Trades Reversal (41:06; 2,018 English en-orig cues).
 - Official DeepCharts Help Center specifications now cover IVB, Deep-M Effort, Big Trades/Deep Trades, Speed of Tape, Deep Print, Deep Profile, CVD, Linear Regression, Dynamic Walls, 12 DeepGamma/option studies and nine additional charting/profile docs (TPO, VWAP Envelopes, Important Levels, Session Marker, Orderflow templates, etc.). Several CBOE-backed studies are SPX-only; exact studies used in Fabio's NQ/80 Range demo are not identified.
 - Additional separate method families: Deep Effort, Deep Trades Reversal/GEX, Deep Frame Engine, five portfolio-level structural edges and context-specific risk protocols.
 - Deep Trades passive-side reconstruction requires MBO data; current prints-only sample is insufficient.
-- Deep Frame Engine and Nov 25 Deep Trades Reversal full video/transcript/manual remain unavailable in this pass.
+- Deep Frame Engine (59:18) and Nov 25 Deep Trades Reversal (41:06) full English `en-orig` automatic-caption tracks have been recovered and reviewed. Official calculation manuals, original audio/chart adjudication, proprietary formulas and exact settings remain unavailable.
 
 ## Exact closure gates
 
 ### Fede
 
 1. Full-resolution original chart frames/audio for the six events.
-2. Retrieve the ICT Killzone & Pivots video transcript/settings and verify exact script/version; verify Day 4 platform/tool details against original audio.
-3. Explicit manual external/internal swing, protected swing, SMT, POI, IFVG, CISD and target selections with source timestamps/rationale.
-4. Verify the secondary 2024 Breaker definition against the original course video/audio and obtain formation, retest, invalidation and expiry rules; otherwise retain it as unverified, never infer generic rules.
+2. The ICT Killzones + Pivots [TFO] script identity/author and Fede's 2025 video transcript are recovered; verify his exact historical script revision, saved settings, timezone/session boundaries and pivot semantics against original visuals/audio. Verify Day 4 platform/tool details against original audio.
+3. Explicit manual external/internal swing, protected swing, SMT, POI, IFVG, CISD and target selections with source timestamps/rationale; resolve or preserve the 2024-secondary CISD open-anchor vs 2025-primary Day 34 close-anchor conflict.
+4. Obtain primary-source verification of the third-party 2024 course-text Breaker definition, including formation, break, retest, invalidation and expiry; otherwise retain it as unverified and keep the detector disabled.
 5. Resolve whether historical OB criteria remain mandatory in the definitive 2026 model.
 6. Complete Daily history before 2026-05-26 and adjudicate FVG relevance/lifecycle.
 
 ### Fabio
 
 1. Full WCE lesson media for Profile Framing, IVB I/II, Candle Profile and Live Charting.
-2. Full source transcript/manual for Deep Frame Engine and Deep Trades Reversal.
+2. Official calculation manuals and original audio/chart adjudication for Deep Frame Engine and Deep Trades Reversal; their full English `en-orig` auto-caption tracks are already recovered/reviewed.
 3. Versioned settings/templates for Speed of Tape, Candle Profile, Deep Trades and Deep Effort.
 4. MBO-capable historical sample for passive-liquidity/iceberg analysis.
 5. Proprietary IVB/Effort/Deep Frame/Deep Trades calculation details, or explicitly keep them black-box vendor tools.
@@ -50,8 +50,41 @@ This register consolidates source evidence and remaining dependencies. It is not
 No Fede/Fabio combined model, unrelated strategy expansion, automated signals or live orders until both standalone manuals pass their source-evidence gates.
 
 
-## Fabio source-recovery update ? 2026-12-03
+## Fabio source-recovery update — 2026-12-04
 
-- Recovered the full 41:06 Spanish auto-translated caption track for the DeepCharts Nov 25 Deep Trades Reversal stream. Timestamped review confirms the bias ? filtered level ? confirmation sequence, NQ 80 Range, Linear Regression length 50 in that demo, counter-bias exclusions, wait-for-regression-flip/retest logic, and Fabio's CME-vs-CBOE data distinction. Original English audio/chart and proprietary formulas remain open.
+- Recovered and reviewed the full 41:06 English `en-orig` auto-caption track for the DeepCharts Nov 25 Deep Trades Reversal stream (2,018 cues); it supersedes the earlier Spanish auto-translation. Timestamped review confirms the bias → filtered level → confirmation sequence, NQ 80 Range in that demo, Linear Regression length 50 in that demo, counter-bias exclusions, wait-for-regression-flip/retest logic, and Fabio's CME-vs-CBOE data distinction. Original audio/chart adjudication and proprietary formulas remain open.
 - Added a primary official DeepCharts LinkedIn source for Deep Frame Engine: per-level session-touch probabilities from more than five years of NQ tick data, updated weekly; average directional-bias streak (RTH long example 3.3 sessions); no levels around 50% separation; historical probabilities are not predictions. Secondary 70-76%/3.3-4.1 capture values remain labeled secondary and are not win rates.
 - A01/A05/A07/A10 and A02 now reference this evidence. None is marked complete; MBO samples, proprietary formulas, original visual/audio adjudication and multiday validation remain blockers. No signals, backtests, trades, purchases or live orders were created.
+
+
+## Fede definitive-2026 visual-review and chronology update — 2026-12-04
+
+- Downloaded and reviewed key 1080p frames from the primary definitive-2026 video. The Model 3 example now has a more precise sequence: prior low swept without a close below, recovery above the relevant high, POI/FVG reaction, FVG invalidation/IFVG entry and unfilled FVG/POI objective. One chart example is a long retracement against broader bearish context; do not generalize it as a universal countertrend rule.
+- The 20:11 slide visually confirms 0.5%-0.7% risk per trade, one trade/day by default, one TP then leave, one SL then leave, and one trade per session if both sessions are traded. Model 2 example describes moving to break-even at the first intermediate swing that is not the final target.
+- The 19:45 chart measurement shows 2.55R (37-point stop / 94.25-point target), while nearby auto-caption appears to say approximately 1:1.3. This discrepancy remains unresolved; neither value is promoted to a general rule.
+- Six-event visual chronology triage is complete, but source-specific manual adjudication remains pending; original audio check, exact swing/POI boundaries and CISD/SMT adjudication remain separate blockers.
+
+
+## Deep Frame Engine ? primary caption review 2026-12-04
+
+The 59:18 English `en-orig` automatic-caption track is now recovered and timestamp-reviewed (2,943 cues). This closes the presentation-transcript retrieval gap but **does not close A01**: original audio/chart adjudication, the exact Five Candle Rule, the seven/eight scoring formulas, profile/touch/acceptance definitions, probability calibration and rolling sample boundaries remain unavailable. See `FABIO_DEEP_FRAME_ENGINE_PRIMARY_CAPTION_REVIEW_2026-12-04.md`.
+
+
+## Fede B-2026 six-event chronology triage ? 2026-12-04
+
+Seven chart rows were visually reviewed for six unique sweep events. Only one candidate (2026-07-31) has distinct in-window penetration, reclaim and IFVG chronology; three events have same-bar penetration/reclaim and unresolved intrabar order; two penetrate outside the candidate window. The 2026-09-25 5m/15m rows are one event. This does not close manual adjudication: all 210 source decision fields remain blank and no event is a confirmed Fede-model pass. See `FEDE_B2026_SIX_EVENT_VISUAL_CHRONOLOGY_TRIAGE_2026-12-04.md`.
+
+
+## Deep Trades Reversal ? original English-caption review 2026-12-04
+
+The 41:06 Nov 25 presentation now has its English `en-orig` auto-caption track recovered (2,018 cues), superseding the Spanish translation. This closes the translated-caption terminology gap, not the proprietary-method gate. The three-layer bias/level/confirmation structure, NQ 80 Range optimization, Linear Regression 50 demo setting, CME-vs-CBOE data distinction and anti-counter-bias/compression rules are timestamped. Exact DTR aggregation/level formula, option expiry/SPX-to-NQ mapping, regression flip rule, universal management and independent performance remain open. See `FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-04.md`.
+
+
+## Fabio MBO data-access audit ? 2026-12-04
+
+CME?s official MBO FIX documentation confirms full-depth per-order messages and stable order IDs, but the public sample located is ES, not NQ. No NQ sample or MBO parser exists in the repository. TicksStart advertises a free NQ/MNQ sample week but says downloads are paused until 2026-12-05. A05 (Big Trades passive-side validation) and A09 (historical tick-data expansion) remain blocked until an authorized NQ/MNQ MBO sample is acquired, licensed, decoded and replayed. A01 (Auction Market Theory) has separate source-definition requirements and is not blocked by MBO. Do not infer MBO/icebergs/queue from print-only or MBP-10 data. See `FABIO_MBO_DATA_ACCESS_AND_SAMPLE_AUDIT_2026-12-04.md`.
+
+
+## Breaker Block primary role cross-check ? 2026-12-04
+
+Across all 50 Bootcamp captions, Breaker appears in Days 31, 38 and 44. Day 31 (00:13:27-00:13:33; 00:17:11-00:17:21) lists it as a POI and says POIs can be 4H/1H/Daily; Day 38 (00:09:09-00:09:15; 00:12:53-00:13:00) shows a liquidity sweep followed by reaction to a POI including Breaker; Day 44 (00:26:10-00:26:18) shows a separate EUR/USD Forex reaction example. This confirms the POI role, not the Breaker lifecycle. Formation, close-vs-wick, zone boundary, opposite-side retest, invalidation, mitigation and expiry remain undefined by primary sources; detector remains disabled.

@@ -101,9 +101,20 @@ earlier
         findings = " ".join(source["findings"])
         limitations = " ".join(source["limitations"])
         self.assertIn("neither the opening-manipulation scenario nor the expansion/continuation scenario", findings)
-        self.assertIn("low sweep, POI reaction and IFVG", findings)
-        self.assertIn("does not unambiguously establish trade direction", findings)
+        self.assertIn("prior low but fails to close below it", findings)
+        self.assertIn("failed displacement/liquidity sweep", findings)
+        self.assertIn("three-candle gap", findings)
+        self.assertIn("counter-directional", findings)
         self.assertIn("not a universal countertrend rule", limitations)
+
+    def test_definitive_video_visual_review_confirms_plan_and_flags_rr_conflict(self):
+        source = next(x for x in SOURCE_SPECS if x["source_key"] == "definitive_2026_strategy")
+        review = source["visual_review"]
+        self.assertEqual(review["status"],"partial_primary_video_frame_review")
+        self.assertIn("0.5%-0.7%", " ".join(x["observation"] for x in review["frames"]))
+        self.assertIn("2.55", " ".join(x["observation"] for x in review["frames"]))
+        self.assertEqual(review["six_event_gallery_status"],"still_pending")
+        self.assertIn("one trade per day", " ".join(source["findings"]))
 
     def test_manifest_fails_closed_if_one_source_is_missing(self):
         with tempfile.TemporaryDirectory() as temp:

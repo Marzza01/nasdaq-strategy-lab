@@ -57,3 +57,10 @@ Primary captions now mention Breaker in Days 31 and 38 as a POI category and sho
 
 ## Limits
 All 50 public lesson captions are recovered and indexed, but automatic captions can misrecognize technical terms. Original chart/audio and the six 2026 event selections remain separate adjudication tasks. Historical Bootcamp rules are not silently promoted to definitive 2026 rules. No signals, backtests, trades or live orders were generated.
+
+
+## Breaker Block primary role cross-check ? 2026-12-04
+
+The full 50/50 Bootcamp caption archive was searched again. The 15 Breaker keyword hits are confined to Days 31, 38 and 44. Timestamped primary evidence: Day 31 00:13:27-00:13:33 and 00:17:11-00:17:21 lists Breaker Block as a POI and places POIs on 4H/1H/Daily; Day 38 00:09:09-00:09:15 lists FVG/OB/Breaker as POI types and 00:12:53-00:13:00 illustrates a liquidity sweep followed by reaction to a POI; Day 44 00:26:10-00:26:18 shows a Breaker reaction in a separate EUR/USD Forex backtest.
+
+This strengthens the primary-source evidence for the **role** of Breaker Block (a POI category) but does not define its lifecycle. No primary caption defines the qualifying OB break, body-close vs wick, zone boundary, opposite-side retest/acceptance, invalidation, mitigation or expiry. The Day 44 example is Forex and must not be promoted to a definitive NQ rule. No primary lesson defines the formation. Breaker detector remains disabled.

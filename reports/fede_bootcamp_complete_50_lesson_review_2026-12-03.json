@@ -126,8 +126,39 @@
       38,
       44
     ],
-    "confirmed": "Breaker Block appears as a POI category in Days 31 and 38; Day 44 shows a reaction example.",
-    "unresolved": "No primary caption supplies formation, close-vs-wick break, zone boundary, opposite-side retest, invalidation, expiry or mandatory confluence. Keep the detector disabled."
+    "confirmed": "Across Days 31, 38 and 44, primary captions confirm Breaker Block is used as a POI category. Day 31 places POIs on 4H/1H/Daily; Day 38 illustrates a relevant liquidity sweep followed by reaction to a POI such as FVG/OB/Breaker; Day 44 shows a Forex backtest reaction example. None defines Breaker formation or lifecycle.",
+    "unresolved": "No primary caption defines the formation or lifecycle; no primary lesson defines the formation: the qualifying OB break, close-vs-wick rule, exact zone boundary, opposite-side retest/acceptance, invalidation, mitigation, expiry or mandatory confluence remain unknown. Day 44 is a Forex backtest and not a definitive 2026 NQ rule. Keep detector disabled.",
+    "timestamped_mentions": [
+      {
+        "lesson_day": 31,
+        "title": "Trading plan",
+        "url": "https://www.youtube.com/watch?v=8-gG13AyuSA",
+        "timestamps": [
+          "00:13:27.20-00:13:33.00",
+          "00:17:11.80-00:17:21.00"
+        ],
+        "finding": "Lists Breaker Block as one of the POI types after higher-timeframe context; says POIs may be 4H, 1H or Daily. This is a role/timeframe statement, not a formation/lifecycle definition."
+      },
+      {
+        "lesson_day": 38,
+        "title": "Mi estrategia de por vida",
+        "url": "https://www.youtube.com/watch?v=VYPi2B-B7aw",
+        "timestamps": [
+          "00:09:09.28-00:09:15.16",
+          "00:12:53.36-00:13:00.80"
+        ],
+        "finding": "Lists FVG, OB and Breaker Block as interchangeable POI categories. In the illustrated model, the relevant liquidity sweep has already occurred before price reacts to the selected POI. This does not specify how the Breaker was formed."
+      },
+      {
+        "lesson_day": 44,
+        "title": "Backtesting My Forex Strategy",
+        "url": "https://www.youtube.com/watch?v=2AX0Qx054CQ",
+        "timestamps": [
+          "00:26:10.88-00:26:18.80"
+        ],
+        "finding": "Shows a reaction to a Breaker Block in a separate EUR/USD Forex backtest. The caption does not explain the zone boundary or lifecycle; this is historical Forex evidence, not a definitive NQ rule."
+      }
+    ]
   },
   "limitations": [
     "Spanish auto-captions can misrecognize trading acronyms and chart labels.",

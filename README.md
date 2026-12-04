@@ -2,33 +2,44 @@
 
 
 
-## Current verified status - 2026-12-01
+## Current verified status - 2026-12-04
 
 This section supersedes older dated status summaries; historical diagnostics below
 are retained as history.
 
-- Repository: branch master; no Git remote is configured. See `git log` for the
-  latest local commit.
-- Latest full suite: `py -3 -m unittest discover -q` — 691 tests, OK, observed
-  duration 89.921 seconds, exit code 0.
-- Fabio tick intake: 11/11 focused tests pass. It now rejects non-positive prices and
-  fractional contract/count values, and measures RTH minute coverage only on the
-  filename's ET date. Extra RTH dates force `needs_review`; the sample remains one
-  paired NQZ6/ESZ6 session (2026-11-09), so the multiweek gate stays false.
-- Fede B-2026: 423 candidates retained; 0 source-adjudicated ready execution specs;
-  0 historical scenarios replayed. P&L remains blocked pending per-case adjudication
-  of Daily Bias, sweep, POI, liquidity target, IFVG visual clarity and execution.
-- Fabio: one executed-tick session for NQZ6/ESZ6 (2026-11-09). Executed-trade
-  observables and descriptive profiles exist, but primary IVB extraction, proprietary
-  NASDAQ Effort, multi-session/multi-year ticks and MBO/queue evidence are missing.
-  Absorption and Big Trades remain explicitly labeled proxies. None of the four
-  variants is eligible for P&L backtesting.
-- Mixed model: blocked until Fede and Fabio are independently validated.
-- Fabio Profile Framing: a source-linked manual review generator now records measured daily-profile facts and prompts for human review of regime, profile shape, merges, POC/value migration, rejections, LVNs and hooks. It does not generate bias, signals or P&L.
-- Safety: live trading and real-money execution disabled; no historical P&L is
-  authorized as definitive validation.
-- Local Git bundle and data ZIP were verified on 2026-12-01. They are local backups,
-  not a remote backup; no Git remote is configured.
+- Repository: branch `master`; no Git remote is configured. Latest local commit
+  before the current research updates: `43a3f3e`. Preserve the working tree; do not
+  restore an older bundle over these changes.
+- Full suite: `.\.venv\Scripts\python.exe -m unittest discover -q` — 943 tests,
+  OK, 127.449 seconds, exit code 0. Use the project virtual environment; the global
+  Python 3.14 installation lacks pandas, pyarrow and tzdata.
+- Fede source research: 50/50 official Bootcamp lesson caption tracks recovered
+  (65,814 cues); the definitive 2026 video is separately captioned and partially
+  reviewed visually. Fourteen tools/platforms are inventoried. ICT Killzones + Pivots
+  [TFO] by tradeforopp is identified from Fede's primary video and the official
+  TradingView listing; his exact historical revision, saved session times/timezone,
+  pivot body/wick semantics and current 2026 usage remain open.
+- Fede methodology: historical OB rules are partially documented. Primary captions
+  identify Breaker as a POI but do not define its lifecycle; a third-party Scribd
+  mirror contains a provisional 2024 description, not primary verification. The
+  Breaker detector remains disabled. The 2024 mirror's CISD open-anchor statement
+  conflicts with the 2025 Day 34 primary caption; keep the version conflict open.
+- Fede B-2026: six unique event candidates were reviewed for chronology; only one
+  has a distinct in-window sweep/reclaim/IFVG sequence. No source-specific event
+  adjudication or model pass is complete. Daily Bias, HTF swings, liquidity, POI,
+  Breaker/OB, IFVG, entry, stop and target decisions remain unfilled.
+- Fabio source research: 43 official tool/method source records, 12 DeepGamma studies
+  and 9 official DeepCharts catalogue pages. Full English auto-caption tracks have
+  been recovered/reviewed for Deep Frame Engine (2,943 cues) and Deep Trades Reversal
+  (2,018 cues). Official calculation manuals, proprietary formulas, original
+  audio/chart adjudication and full WCE lesson media remain unavailable.
+- Fabio MBO: no suitable NQ/MNQ MBO sample or validated parser yet. The vendor sample
+  is awaited for 2026-12-05, or use separately authorized CME data. Keep MBO-based
+  Deep Trades validation blocked until real source data are available.
+- Integration remains blocked until Fede and Fabio independently meet their
+  methodology/evidence gates. No signals, backtest trades or live orders are enabled.
+- Safety: live trading and real-money execution remain disabled; historical P&L is
+  not authorized as definitive validation.
 
 The NQZ6 2026-11-09 Fabio profile-alignment diagnostic records 204/390 one-minute
 bars and 41/78 five-minute bars with strict alignment. These are bar descriptors,

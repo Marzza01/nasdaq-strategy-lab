@@ -1,0 +1,85 @@
+{
+  "id": "FEDE-SECONDARY-BREAKER-LEAD-2024",
+  "status": "secondary_unverified_historical_course_text",
+  "source_type": "user_uploaded_course_text_mirror_not_primary_video_or_audio",
+  "sources": [
+    {
+      "url": "https://es.scribd.com/document/843552995/Curso-Fede-Esses-Completo",
+      "title": "Curso Fede Esses Completo",
+      "relevant_section": "Module 4, lesson 10 - Breaker Block"
+    },
+    {
+      "url": "https://es.scribd.com/document/1055571713/Curso-Fede-Esses-Completo-2-1",
+      "title": "Curso Fede Esses Completo 2",
+      "relevant_section": "Module 4, lesson 10 - Breaker Block; Module 7 - current IFVG strategy"
+    }
+  ],
+  "source_provenance": {
+    "platform": "Scribd third-party upload",
+    "document_title": "Curso Completo de Trading Fede Esses",
+    "uploader": "marcialelian18",
+    "page_count": 133,
+    "page_metadata": "17K views, 18 votes; Scribd marks the title/description as AI-enhanced and displays © All Rights Reserved.",
+    "internally_stated_plan_date": "2024-03-01",
+    "date_interpretation": "The text calls its included trading plan dated 01/03/2024; this does not establish the upload date or prove authorship.",
+    "current_official_bootcamp": "https://fedeesses.com/bootcamp (5 modules / 50 lessons)",
+    "version_boundary": "The mirror presents a distinct historical multi-module course, not the current official 50-lesson Bootcamp or the definitive 2026 strategy.",
+    "primary_author_verified": false
+  },
+  "secondary_version_conflicts": {
+    "cisd_anchor": "The mirror's CISD section says to use the open of the order-block candle. The 2025 Day 34 primary caption usually describes the close of the last opposite candle as the anchor, while mentioning opening/previous-close alternatives. Preserve this as an unresolved historical-version conflict; do not select a canonical anchor from the mirror."
+  },
+  "provisional_secondary_description": [
+    "A Breaker is described as a buy/sell zone formed when market structure continues after an order block is broken and retested from the opposite side.",
+    "The text describes the last low that caused a higher high (or last high that caused a lower low) being broken, after which that area is used as a POI.",
+    "The Unicorn Model is described as alignment of an FVG with a Breaker Block; this is a historical secondary-course description, not a verified 2026 entry rule."
+  ],
+  "not_verified": [
+    "Authenticity, completeness and exact transcription of the uploaded course notes.",
+    "Whether the description is still part of Fede's definitive 2026 strategy.",
+    "Exact OB/BB zone boundary (body, wick, full candle or multi-candle range).",
+    "Whether break requires a body close or wick penetration.",
+    "Exact retest/acceptance requirement.",
+    "Invalidation and expiry after formation.",
+    "Relationship to BOS, MSS, liquidity sweep and timeframe hierarchy in the current method."
+  ],
+  "primary_crosscheck": {
+    "days": [
+      {
+        "lesson_day": 31,
+        "title": "Trading plan",
+        "url": "https://www.youtube.com/watch?v=8-gG13AyuSA",
+        "timestamps": [
+          "00:13:27.20-00:13:33.00",
+          "00:17:11.80-00:17:21.00"
+        ],
+        "finding": "Lists Breaker Block as one of the POI types after higher-timeframe context; says POIs may be 4H, 1H or Daily. This is a role/timeframe statement, not a formation/lifecycle definition."
+      },
+      {
+        "lesson_day": 38,
+        "title": "Mi estrategia de por vida",
+        "url": "https://www.youtube.com/watch?v=VYPi2B-B7aw",
+        "timestamps": [
+          "00:09:09.28-00:09:15.16",
+          "00:12:53.36-00:13:00.80"
+        ],
+        "finding": "Lists FVG, OB and Breaker Block as interchangeable POI categories. In the illustrated model, the relevant liquidity sweep has already occurred before price reacts to the selected POI. This does not specify how the Breaker was formed."
+      },
+      {
+        "lesson_day": 44,
+        "title": "Backtesting My Forex Strategy",
+        "url": "https://www.youtube.com/watch?v=2AX0Qx054CQ",
+        "timestamps": [
+          "00:26:10.88-00:26:18.80"
+        ],
+        "finding": "Shows a reaction to a Breaker Block in a separate EUR/USD Forex backtest. The caption does not explain the zone boundary or lifecycle; this is historical Forex evidence, not a definitive NQ rule."
+      }
+    ],
+    "finding": "Primary captions confirm the role of Breaker Block as a higher-timeframe POI category and show one Forex reaction example, but no primary source defines formation/lifecycle. The 2024 text definition remains an unverified secondary lead."
+  },
+  "implementation_decision": "Do not encode a Breaker detector or label the 24 close-then-overlap geometry cases as Breakers until a primary lesson/audio/chart verifies the rule.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0,
+  "primary_role_status": "primary_poi_role_confirmed_lifecycle_unresolved"
+}

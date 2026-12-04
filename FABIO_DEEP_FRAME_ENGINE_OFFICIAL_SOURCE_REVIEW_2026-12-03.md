@@ -27,3 +27,8 @@ Deep Frame Engine appears to operationalize part of profile framing as statistic
 - Weekly update mechanics and rolling sample boundaries.
 - Full presentation transcript, original chart frames and official calculation manual.
 - No strategy engine, signal, backtest or live order created.
+
+
+## Primary English-caption review ? 2026-12-04
+
+The full 59:18 DeepCharts presentation was recovered and reviewed from its English `en-orig` automatic-caption track (2,943 cues; SHA-256 `9f79eb989fa0f1c1b907a71f849b0eea5e6d22ab81f5a3fce7ba22cf69a452fb`). See `FABIO_DEEP_FRAME_ENGINE_PRIMARY_CAPTION_REVIEW_2026-12-04.md` and `reports/fabio_deep_frame_engine_primary_caption_review_2026-12-04.json`. The presentation adds timestamped evidence for the DFE's session-level level-reach probabilities, RTH/ETH distinction, directional drift persistence, no-edge filter, seven/eight-score reference and the five-minute/time-chart versus range-chart separation. It does not disclose the proprietary profile, touch/acceptance, scoring or calibration formulas. The 11:57 chapter is titled ?Five Candle Rule?, but the automatic caption is incomplete at the exact rule; do not infer its condition.

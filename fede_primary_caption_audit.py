@@ -229,18 +229,36 @@ SOURCE_SPECS = (
             "The definitive 2026 video identifies two operating windows in New York time: Asia 08:00-09:30 and New York AM 09:30-11:00; prepare 15 minutes before and close charts when the window ends.",
             "The core strategy is summarized as three elements: liquidity manipulation/sweep, IFVG and a clear objective.",
             "Model 1 is the opening manipulation scenario; Model 2 is continuation after opening expansion and a pullback; Model 3 is a later retracement scenario.",
-            "Model 3 is considered when neither the opening-manipulation scenario nor the expansion/continuation scenario has produced an entry; the source says to seek a retracement because buyer/seller positioning may need to rebalance.",
-            "One illustrated Model 3 example describes global direction as more bearish than bullish, then a low sweep, POI reaction and IFVG; the source points toward unfilled FVGs as objectives.",
-            "The captioned example is consistent with a potentially counter-direction retracement, but it does not unambiguously establish trade direction or a universal rule relative to Daily Bias.",
-            "The models share the manipulation/liquidity, POI/FVG reaction, IFVG and objective concepts; model-specific eligibility and direction still require chart/audio adjudication before coding.",
-            "The source describes risk of 0.5%-0.7% per trade, one trade per session, and stopping after either a take-profit or a stop-loss; trading both windows permits one trade in each.",
+            "Model 3 is the fallback retracement when neither the opening-manipulation scenario nor the expansion/continuation scenario has produced an entry; Fabio explains it as a possible return toward an area that can rebalance buyer/seller positioning.",
+            "In the Model 3 example, price takes a prior low but fails to close below it, then closes above the relevant high; the speaker calls this a failed displacement/liquidity sweep rather than a confirmed bearish break.",
+            "The FVG is explained as a three-candle gap where the first and third candle wicks do not overlap. If price invalidates the FVG instead of respecting it, the resulting IFVG is used as the entry trigger; unfilled FVG/POI areas are the objectives.",
+            "The visual chart example appears to be a long retracement against the broader bearish context stated by the speaker. This confirms that one Model 3 example is counter-directional, not that every Model 3 must be countertrend.",
+            "Once one variable produces a trade, the speaker says to leave after either TP or SL rather than keep searching for another variable in that session; if the day's conditions are poor, do not trade.",
+            "For the continuation example, he describes moving the stop to break-even when price reaches the first intermediate swing that is not the final target; this is a described practice, not a fully specified universal algorithm.",
+            "The visual plan slide confirms 0.5%-0.7% risk per trade, one trade per day by default, one TP and exit or one SL and exit; if both sessions are traded, take one trade in each session.",
             "The video emphasizes adherence to a trading plan, risk management and psychology; its performance claims are not validation evidence.",
         ],
         "limitations": [
-            "Model 3's fallback condition is verbally described, but exact eligibility, chart boundary and direction relative to Daily Bias remain provisional; the low-sweep example is not a universal countertrend rule.",
+            "The Model 3 chart example and plan slide were visually reviewed, but the full six-event gallery is not adjudicated; the example is not a universal countertrend rule.",
+            "At 19:49 the auto-caption appears to say approximately 1:1.3, while the 19:45 chart measurement displays 2.55R (37-point stop / 94.25-point target). Treat the R:R of this example as unresolved until original audio and frame timing are reconciled.",
+            "The exact stop/target selection for Model 3 and the mechanical trigger for the break-even move are not fully specified.",
             "The three models are not event-adjudicated, and their implementation must remain separate.",
             "No profitability or live-trading conclusion is inferred from the presenter's reported results.",
         ],
+        "visual_review": {
+            "status": "partial_primary_video_frame_review",
+            "video_file": "reports/_source_video_temp/definitive_2026_strategy.f137.mp4",
+            "video_file_sha256": "b3abc7416f27123e24a1b1023e8521d10fc3d032e4105badee6d306dd6880465",
+            "video_format": "1080p video-only stream (format 137); audio not included in this local copy",
+            "frames": [
+                {"timestamp":"00:09:56","path":"reports/_source_video_temp/frames/000956_chart.jpg","sha256":"742d95e836cd5e8d31729bb72f37b51f1b44df1dc829ff21f38b1b9a17894e43","observation":"The slide explicitly labels Model 2 as continuation and illustrates an FVG point of interest / lower-timeframe IFVG workflow."},
+                {"timestamp":"00:14:04-00:15:39","path":"reports/_source_video_temp/frames/001404_chart.jpg; 001501_chart.jpg; 001531_chart.jpg","sha256":"c7f52ca446ec7ca86dabd432acb1660af565c8d3d8d818b7b6fe0e69e7ba6707; 4132978cb48845785cc6eb4ae9ff0a0ff8d44b2e2616e615425c6435384d2f02; aeb9329e74bb92211c3fb0e29b5451a9c1765c174aa601edda07cd19d3007c44","observation":"Chart sequence is consistent with the spoken Model 3 example: low sweep / POI reaction / IFVG and a retracement setup; exact candle/zone boundaries still need full-frame adjudication."},
+                {"timestamp":"00:19:45","path":"reports/_source_video_temp/frames/001945_chart.jpg","sha256":"ed697e9e2f597e26584453ebbe16dafa45fea7a9f9109f102590f4ea9583a7aa","observation":"A 1m NQ chart risk tool displays a 37-point stop, 94.25-point target and 2.55 risk/reward ratio in this example."},
+                {"timestamp":"00:20:11","path":"reports/_source_video_temp/frames/002011.jpg","sha256":"8748b33952b6fd63e43c6dda56c103588fbb64454fadd36ee443fb2d71450ba4","observation":"The plan slide visually states 0.5%-0.7% per trade, one trade per day, one TP then leave, one SL then leave, and one trade per session if both sessions are traded."}
+            ],
+            "audio_review_status": "auto-caption transcript reviewed; original audio not manually transcribed",
+            "six_event_gallery_status": "still_pending"
+        }
     },
 )
 

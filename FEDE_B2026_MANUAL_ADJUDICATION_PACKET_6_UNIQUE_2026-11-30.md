@@ -87,3 +87,8 @@ A quality-control pass found that the first 1D/1W expansion repeated the same co
 The six-event visual gallery now embeds the candidate pivot table, all candidate range pairs (collapsed by default), the three conservative FVG-POI evidence candidates, and links to the CSV inventories. It verifies six unique events, seven source chart IDs, and 210 manual decision fields still blank. The gallery is evidence-only; no Daily Bias, external range, protected swing, POI, model or trade is selected.
 
 Visual review gallery: reports/fede_b2026_manual_review_6_unique/index.html (six unique events, seven causal chart IDs, candidate HTF pivots/ranges and FVG-POI evidence embedded).
+
+
+## Visual chronology triage ? 2026-12-04
+
+The seven at-IFVG chart rows were visually reviewed and deduplicated to six events. One event (2026-07-31) has distinct in-window penetration/reclaim before IFVG; three are same-bar ambiguous; two have penetration outside the candidate window. The 2026-09-25 5m/15m alternatives are one event. No source-specific decision fields were filled. See `FEDE_B2026_SIX_EVENT_VISUAL_CHRONOLOGY_TRIAGE_2026-12-04.md`.

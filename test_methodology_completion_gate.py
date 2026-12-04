@@ -28,6 +28,11 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         lead=json.loads((ROOT/"reports"/"fede_secondary_breaker_lead_2026-12-03.json").read_text(encoding="utf-8"))
         self.assertEqual(lead["status"],"secondary_unverified_historical_course_text")
         self.assertEqual(lead["trade_signals"],0)
+        self.assertEqual(lead["source_provenance"]["uploader"],"marcialelian18")
+        self.assertEqual(lead["source_provenance"]["internally_stated_plan_date"],"2024-03-01")
+        self.assertFalse(lead["source_provenance"]["primary_author_verified"])
+        self.assertIn("open of the order-block candle",lead["secondary_version_conflicts"]["cisd_anchor"])
+        self.assertIn("close of the last opposite candle",lead["secondary_version_conflicts"]["cisd_anchor"])
         self.assertEqual(self.data["fede"]["source_inventory"]["primary_caption_videos"],50)
         self.assertEqual(self.data["fede"]["source_inventory"]["bootcamp_caption_coverage"],1.0)
         self.assertEqual(self.data["fede"]["source_inventory"]["bootcamp_caption_cues"],65814)
@@ -42,18 +47,24 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Quarter Theory",topics)
         self.assertIn("Trend recognition / HH-HL / LL-LH (Day 8)",topics)
         self.assertIn("Simplified Daily Bias process (Day 35)",topics)
+        self.assertIn("Definitive 2026 video visual review",topics)
+        self.assertEqual(self.data["fede"]["definitive_2026_visual_review_status"],"partial_primary_video_frame_review_six_event_gallery_still_pending")
         self.assertIn("BOS / CHoCH / MSS",topics)
 
     def test_fabio_methods_are_separated_and_mbo_gap_is_explicit(self):
         topics={x["topic"]:x for x in self.data["fabio"]["areas"]}
-        self.assertEqual(topics["Deep Trades / MBO"]["status"],"vendor_spec_confirmed_data_blocked")
-        self.assertIn("No MBO sample",topics["Deep Trades / MBO"]["open"])
-        self.assertEqual(topics["Deep Frame Engine"]["status"],"official_vendor_post_primary_partial_secondary_capture_crosscheck")
+        self.assertEqual(topics["Deep Trades / MBO"]["status"],"vendor_spec_confirmed_nq_sample_and_parser_blocked")
+        self.assertIn("No NQ/MNQ MBO sample",topics["Deep Trades / MBO"]["open"])
+        self.assertEqual(topics["Deep Frame Engine"]["status"],"primary_presentation_caption_reviewed_formula_and_visual_review_open")
+        reviewed=self.data["fabio"]["source_inventory"]["full_transcript_sources_reviewed"]
+        self.assertIn("Deep Frame Engine Nov 13 presentation (full 59:18 English en-orig auto-caption track)",reviewed)
+        self.assertIn("Deep Trades Reversal Nov 25 live (full 41:06 English en-orig auto-caption track; supersedes Spanish translation)",reviewed)
+        self.assertIn("official calculation manual",self.data["fabio"]["source_inventory"]["full_transcript_or_official_manual_missing"][0])
         self.assertEqual(topics["Five structural edges"]["status"],"high_level_primary_overview")
 
     def test_completion_document_states_exact_gate(self):
         self.assertIn("Integration gate has not passed",self.doc)
-        self.assertIn("Verify the secondary 2024 Breaker definition",self.doc)
+        self.assertIn("Obtain primary-source verification of the third-party 2024 course-text Breaker definition",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
 
