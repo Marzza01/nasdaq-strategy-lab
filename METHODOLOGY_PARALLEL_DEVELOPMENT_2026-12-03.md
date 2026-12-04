@@ -38,3 +38,8 @@ The 2026-02-17 Fabervaale ENG English auto-caption transcript (24:45; 4,377 word
 ## A03/A04: Model 1 bullish VAL-to-POC location audit
 
 The primary-video source describes the bullish Model 1 reload region between VAL and POC. The audit now records the first post-breakout print inside that interval and the first completed 1m close below VAL as a timeframe-unspecified engineering proxy. On NQZ6 2026-11-09, the 15m interval is 27457.00-27540.00, 30m 27481.25-27540.00, and 60m 27602.25-27761.50; no post-breakout print entered any interval and no completed 1m close below VAL was observed by 11:00 ET. The local 68% value-area fraction is not Fabio-confirmed; no tolerance or short-side symmetry is inferred.
+
+
+## Superseded operating policy ? 2026-12-04
+
+This document remains historical evidence of earlier parallel technical work. Its instruction to keep Fede and Fabio tracks active in parallel is superseded by the user-approved phased protocol in METHODOLOGY_EXECUTION_ACCELERATION_2026-12-04.md: Fede -> Fabio -> Mixto, maximum two active task IDs, with all queued research preserved.

@@ -24,3 +24,8 @@ fabio_layered_context.py connects existing raw-print profile, anchored profile, 
 5. Mixed stays blocked; live and real-money execution disabled. Legacy negative proxy results retained unchanged.
 
 No new trade, P&L, historical strategy simulation, or parameter optimization was performed.
+
+
+## Execution acceleration protocol ? 2026-12-04
+
+The user approved a phased execution model: Fede first, Fabio second, Mixed third. The previous parallel two-track development policy is superseded for active work. Only F01 and F02 are active initially; all other non-blocked tasks are queued while preserving their evidence. Each work block must produce a bounded source-backed rule, tested executable change, reproducible adjudication or precise blocker, followed by a commit. See METHODOLOGY_EXECUTION_ACCELERATION_2026-12-04.md.
