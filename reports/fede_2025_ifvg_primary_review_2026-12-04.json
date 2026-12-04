@@ -1,0 +1,96 @@
+{
+  "id": "FEDE-2025-IFVG-PRIMARY-REVIEW-2026-12-04",
+  "status": "primary_2025_ifvg_rules_recovered_version_scoped",
+  "sources": [
+    {
+      "title": "Que es un iFVG y como usarlo para mejorar tus entradas?",
+      "video_id": "VKhWcTvovCc",
+      "url": "https://www.youtube.com/watch?v=VKhWcTvovCc",
+      "uploader": "Fede Esses",
+      "upload_date": "2025-07-07",
+      "duration_seconds": 1415,
+      "caption_track": "es-orig",
+      "caption_cues": 1457,
+      "last_caption_timestamp": "00:23:34.039",
+      "sha256": "0c512affa9d0cd7bfa3dc538099af18bcf9077631dcd740ce7a3d44137660491"
+    },
+    {
+      "title": "Las 2 formas mas efectivas de operar con IFVG",
+      "video_id": "4pTAGalGa9U",
+      "url": "https://www.youtube.com/watch?v=4pTAGalGa9U",
+      "uploader": "Fede Esses",
+      "upload_date": "2025-08-28",
+      "duration_seconds": 932,
+      "caption_track": "es-orig",
+      "caption_cues": 1035,
+      "last_caption_timestamp": "00:15:31.399",
+      "sha256": "6985bc7ad266c284e30a37597c509a8829aab426ff5bed096b57c47dcb38d3dc"
+    },
+    {
+      "title": "The Checklist That Will Make Me Rich",
+      "video_id": "1lyqcNHUeo8",
+      "url": "https://www.youtube.com/watch?v=1lyqcNHUeo8",
+      "uploader": "Fede Esses",
+      "duration_seconds": 1423,
+      "caption_track": "es-orig",
+      "caption_cues": 1414,
+      "last_caption_timestamp": "00:23:34",
+      "sha256": "0fcf02f451be7cd2355daedc99e997bd0c51dcad73082025cfeedb9ecab2dee9",
+      "review": "FEDE_2025_FOUR_STEP_CHECKLIST_PRIMARY_REVIEW_2026-12-04.md"
+    }
+  ],
+  "confirmed_ifvg_rules": [
+    "FVG is a three-candle imbalance where the relevant first- and third-candle wicks do not overlap.",
+    "IFVG forms when a candle body closes through the FVG zone; wick-only penetration is insufficient.",
+    "The inversion points toward the nearest relevant liquidity area.",
+    "A liquidity take from a relevant area is required in the described entry model.",
+    "One unique FVG must remain on the path to the target; change execution timeframe if multiple gaps remain, and do not force the setup.",
+    "The July tutorial enters at the close of the IFVG invalidation candle.",
+    "For longs, the preferred stop is below the last swing low; the IFVG-creating candle is mentioned as an alternative. Reverse for shorts.",
+    "IFVG trades must align with Daily Bias; the 2025 four-step checklist defines it using Previous Day Candle Close plus 4H structure/liquidity, but the definitive 2026 calculation still requires confirmation."
+  ],
+  "continuation_model": {
+    "source_video_id": "4pTAGalGa9U",
+    "sequence": [
+      "Establish clear Daily Bias and select Dragon Liquidity (examples: London High, PDH or PDL).",
+      "Take opposing liquidity.",
+      "React from a relevant higher-timeframe FVG/POI of at least 5 minutes.",
+      "On lower timeframe, take internal liquidity and form an IFVG.",
+      "Require one unique FVG on the path to Dragon Liquidity.",
+      "Enter at the close of the invalidation candle and target a clear swing/liquidity area without intervening obstacles."
+    ]
+  },
+  "rebalance_model": {
+    "source_video_id": "4pTAGalGa9U",
+    "sequence": [
+      "Use only after Dragon Liquidity has been reached without relevant inefficiencies being rebalanced and liquidity has accumulated.",
+      "Wait for liquidity to be taken around the target area.",
+      "Require reaction from a relevant FVG of at least 5 minutes.",
+      "Wait for an internal liquidity take and a lower-timeframe IFVG.",
+      "Target the first clear 5m FVG/inefficiency with no obstacle in the path."
+    ],
+    "cautions": [
+      "Do not use rebalance as a fallback just because no continuation trade appeared.",
+      "Do not force the model on 30-second charts; Fede attributes three of four August losses to poor rebalance selection.",
+      "The video says these trades may not offer 1:3 or 1:4; this is not a universal performance guarantee."
+    ]
+  },
+  "additional_terms": {
+    "dragon_liquidity": "Fede's selected daily target; examples include London High, PDH and PDL. No single formula is specified.",
+    "obstacles": "Intervening FVGs/POIs that may cause price to react before reaching the target.",
+    "cisd": "The August 2025 video mentions change in state of delivery as a possible additional confirmation, but does not define the rule or anchor."
+  },
+  "unresolved": [
+    "The July/August IFVG videos do not define Daily Bias; the 2025 checklist defines Previous Day Candle Close plus 4H structure/liquidity, but the definitive 2026 calculation remains to be confirmed.",
+    "The 2024 Previous Day Candle Close rule is historical and is not confirmed as the 2025/2026 calculation.",
+    "The exact threshold for a 'relevant' HTF FVG/POI beyond the stated minimum 5m reaction is not fully formalized.",
+    "The no-obstacle target selection is contextual; no deterministic ranking formula is given.",
+    "The 15-20 one-minute-candle slow-invalidation example is qualitative, not a hard time limit.",
+    "CISD is mentioned but not defined in the two-model video.",
+    "These 2025 rules are not confirmed as the definitive 2026 model."
+  ],
+  "implementation_decision": "Preserve as a versioned 2025 IFVG model. Do not copy into the definitive 2026 detector or generate trades without explicit 2026 source confirmation.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}

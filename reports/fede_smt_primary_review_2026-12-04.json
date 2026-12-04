@@ -1,0 +1,80 @@
+{
+  "id": "FEDE-SMT-PRIMARY-REVIEW-2026-12-04",
+  "status": "primary_historical_definition_recovered_thresholds_open",
+  "sources": [
+    {
+      "title": "99% of Traders Don't Know This - SMT",
+      "video_id": "4_45yosNbh0",
+      "url": "https://www.youtube.com/watch?v=4_45yosNbh0",
+      "uploader": "Fede Esses",
+      "upload_date": "2024-02-03",
+      "duration_seconds": 372,
+      "caption_track": "es-orig",
+      "caption_cues": 333,
+      "last_caption_timestamp": "00:06:10.560",
+      "sha256": "883b1afd3340a36ffb1d63c807f45f660ef3c1ffda8fff11f76710248ce3bded"
+    },
+    {
+      "title": "ICT Unicorn Model x IFVG En Espanol",
+      "video_id": "o--7Hb4dloA",
+      "url": "https://www.youtube.com/watch?v=o--7Hb4dloA",
+      "uploader": "Fede Esses",
+      "upload_date": "2024-06-09",
+      "duration_seconds": 460,
+      "caption_track": "es-orig",
+      "caption_cues": 500,
+      "sha256": "1768db1e3ce87d873761c58fdbc967954836ec697a2ce3a11926879683576e8c"
+    },
+    {
+      "title": "This is the mistake made by the vast majority of ICT traders",
+      "video_id": "auWJG31y8dg",
+      "url": "https://www.youtube.com/watch?v=auWJG31y8dg",
+      "uploader": "Fede Esses",
+      "upload_date": "2025-11-13",
+      "duration_seconds": 1722,
+      "caption_track": "es-orig",
+      "caption_cues": 1467,
+      "last_caption_timestamp": "00:28:40.480",
+      "sha256": "0a2ca2a576166ec420cabfd60791e244aa0fd4b25b57d87f05bac4de8c2fb2b4"
+    }
+  ],
+  "confirmed_rule": {
+    "definition": "SMT is divergence between correlated instruments when one takes a relevant swing high/low or liquidity level and the other fails to take its corresponding level.",
+    "correlated_pairs": [
+      "NQ and ES",
+      "EUR/USD and GBP/USD"
+    ],
+    "forex_inverse_reference": "Fede also references the inverse relationship between DXY and EUR/USD.",
+    "example": "NQ takes a low while ES does not; the divergence itself is the SMT. Both instruments do not need to sweep.",
+    "role": "Confluence for an IFVG/liquidity-based entry, not a standalone entry trigger."
+  },
+  "historical_management_observation": {
+    "finding": "Fede says he closed a trade early because of strong SMT with the S&P 500; he says strong SMT often means price may not reach target or may take longer.",
+    "timestamps": [
+      "00:01:31-00:01:40",
+      "00:05:40-00:05:50"
+    ],
+    "classification": "Discretionary historical observation, not a quantified exit rule."
+  },
+  "2025_practical_examples": {
+    "finding": "The 2025 ICT-mistake video shows SMT examples with the S&P 500 and discusses using SMT when bearish strength appears.",
+    "timestamps": [
+      "00:19:52-00:20:22",
+      "00:24:23-00:25:50"
+    ],
+    "classification": "Corroborating usage, not a formal threshold."
+  },
+  "unresolved": [
+    "Deterministic corresponding swing-high/low selection across instruments.",
+    "Required timeframe matching and tolerance for non-identical swing timestamps.",
+    "Numeric SMT strength threshold.",
+    "Minimum divergence size or distance.",
+    "Which comparison pair is mandatory for each strategy version.",
+    "Objective early-exit threshold; strong-SMT exit remains discretionary.",
+    "Whether 2024/2025 rules remain unchanged in the definitive 2026 model."
+  ],
+  "implementation_decision": "Use the source-supported one-sweeps/other-does-not divergence as a candidate confluence; do not require both instruments to sweep. Keep swing matching, timeframe synchronization, tolerance and early-exit thresholds manual/unresolved until primary 2026 confirmation.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}

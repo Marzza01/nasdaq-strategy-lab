@@ -1,0 +1,100 @@
+{
+  "id": "FEDE-2024-IFVG-STRATEGY-PRIMARY-2026-12-04",
+  "status": "primary_auto_caption_reviewed_historical_version_only",
+  "source": {
+    "platform": "YouTube",
+    "video_id": "rg6Pk9doyAU",
+    "url": "https://www.youtube.com/watch?v=rg6Pk9doyAU",
+    "title": "La Mejor Estrategia Para Hacer Day Trading En 2024 - ICT x SMC",
+    "uploader": "Fede Esses",
+    "upload_date": "2023-12-27",
+    "duration_seconds": 1461,
+    "caption_track": "es-orig",
+    "caption_type": "Spanish original automatic captions",
+    "cue_count": 1287,
+    "last_caption_timestamp": "00:24:18.919",
+    "sha256": "4c4e64d89a568092bc5f5085a4b2bb392666a063130b44b4618b16d0ad8e27ed"
+  },
+  "historical_rules": [
+    {
+      "topic": "Session",
+      "timestamp": "00:01:00-00:01:20",
+      "rule": "Preferred New York trading window is 09:30-11:00 ET."
+    },
+    {
+      "topic": "HTF context",
+      "timestamp": "00:01:15-00:02:20",
+      "rule": "Use higher-timeframe structure and discount; 4H/1H FVG or Order Block can be POI. 65-78% retracement is mentioned but not favored; Fede prefers 0-50% discount."
+    },
+    {
+      "topic": "Daily Bias",
+      "timestamp": "00:02:20-00:03:00",
+      "rule": "Previous Day Candle Close: current daily candle closes above the prior daily candle for bullish bias and below for bearish bias. Do not equate this automatically with PDH/PDL."
+    },
+    {
+      "topic": "Liquidity",
+      "timestamp": "00:03:00-00:04:20",
+      "rule": "Take BSL or SSL in confluence with HTF bias; examples include daily/weekly swing highs, equal highs/lows and internal/external liquidity."
+    },
+    {
+      "topic": "IFVG",
+      "timestamp": "00:04:15-00:06:40",
+      "rule": "After liquidity is taken, seek MSS/CHoCH and an IFVG. The clear statement is that the candle body must close through the FVG; wick-only penetration is insufficient. A new FVG in the reversal direction is preferred."
+    },
+    {
+      "topic": "Entry variants",
+      "timestamp": "00:06:30-00:08:00; 00:16:00-00:18:00",
+      "rule": "Conservative variant waits for MSS; aggressive variant can enter after the FVG is closed through before full MSS. Fede presents these as alternatives to test."
+    },
+    {
+      "topic": "Entry location",
+      "timestamp": "00:07:20-00:08:20",
+      "rule": "After MSS, seek a retracement to 50% of an FVG or OB in discount; limit entry at 50% or lower-timeframe reaction are alternatives."
+    },
+    {
+      "topic": "Trade management",
+      "timestamp": "00:12:00-00:15:00",
+      "rule": "Take partials at nearby liquidity, move stop to break-even at TP1, and target next liquidity. The 1:3 and +3% example are not universal rules."
+    },
+    {
+      "topic": "Single clear FVG",
+      "timestamp": "00:16:00-00:17:00",
+      "rule": "A later example prefers one clear imbalance on the selected execution timeframe; 3m shows one clearer imbalance while 1m shows multiple. Treat as example-specific preference."
+    }
+  ],
+  "not_mentioned": [
+    "Breaker Block",
+    "CISD",
+    "SMT divergence",
+    "Unicorn Model"
+  ],
+  "unresolved_terms": [
+    {
+      "term": "VPR",
+      "timestamps": ["00:12:00", "00:16:04", "00:16:41", "00:18:18"],
+      "meaning": "VPR recurs in five primary videos in the official 27-video IFVG playlist. The 5 Examples video separately captions BPR at 00:10:49 and VPR at 00:11:22, suggesting they are distinct labels. Neither acronym is expanded or given deterministic geometry. Do not equate VPR with BPR or implement either without original audio/chart confirmation."
+    }
+  ],
+  "caption_ambiguities": [
+    {
+      "timestamp": "00:20:07-00:21:00",
+      "issue": "Auto-caption appears to allow a wick closing above the imbalance, conflicting with the clearer 00:06:13-00:06:23 body-close-only statement. Require original audio/chart review."
+    }
+  ],
+  "version_comparison": {
+    "historical_2024": "Previous-day candle-close bias, 09:30-11:00 ET, HTF discount/POI, liquidity sweep, IFVG body-close inversion, optional MSS confirmation, 50% FVG/OB entry and liquidity targets.",
+    "2025_bootcamp": "Additional historical topics including SMT and CISD; retain version-specific evidence.",
+    "definitive_2026": "Separate model/risk examples; remains governing 2026 source. Do not backfill its gaps with 2024 settings.",
+    "scribd_course_text": "Shares broad IFVG approach but adds Breaker/CISD lesson content absent from this public 2024 strategy video; remains third-party, unverified secondary evidence."
+  },
+  "limitations": [
+    "Review is based on the original Spanish auto-caption track, not manually verified audio.",
+    "Original chart frames were not reviewed in this pass.",
+    "Exact swing selection, HTF POI boundaries and entry-price calculations remain example-dependent.",
+    "One later wick-related caption is ambiguous and conflicts with the clear body-close rule."
+  ],
+  "implementation_decision": "Historical reference only. Do not use this video to close 2026 manual adjudications, enable a Breaker detector, select a canonical CISD anchor or generate trade signals.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}

@@ -1,6 +1,6 @@
 {
   "id": "FEDE-SECONDARY-BREAKER-LEAD-2024",
-  "status": "secondary_unverified_historical_course_text",
+  "status": "primary_partial_definition_secondary_lifecycle_details_unverified",
   "source_type": "user_uploaded_course_text_mirror_not_primary_video_or_audio",
   "sources": [
     {
@@ -25,6 +25,31 @@
     "current_official_bootcamp": "https://fedeesses.com/bootcamp (5 modules / 50 lessons)",
     "version_boundary": "The mirror presents a distinct historical multi-module course, not the current official 50-lesson Bootcamp or the definitive 2026 strategy.",
     "primary_author_verified": false
+  },
+  "primary_source_partial_definition": {
+    "review_file": "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md",
+    "video_id": "o--7Hb4dloA",
+    "title": "ICT Unicorn Model x IFVG En Espanol",
+    "upload_date": "2024-06-09",
+    "duration_seconds": 460,
+    "caption_track": "es-orig",
+    "caption_cues": 500,
+    "sha256": "1768db1e3ce87d873761c58fdbc967954836ec697a2ce3a11926879683576e8c",
+    "timestamps": ["00:00:09-00:00:48", "00:04:52-00:05:08", "00:05:19-00:05:38", "00:06:52-00:07:08"],
+    "confirmed": [
+      "Breaker is the exact block/area where price previously broke structure and is expected to act as a rejection area.",
+      "Not every block that coincides with an FVG is a relevant Breaker.",
+      "The historical Unicorn model combines Breaker plus FVG confluence with a lower-timeframe IFVG and a single clear gap on the path to liquidity."
+    ],
+    "not_confirmed": [
+      "Whether the Breaker must be the last opposing candle or a specific Order Block.",
+      "Qualifying swing/structure break and close-versus-wick rule.",
+      "Exact zone boundary, retest/acceptance, invalidation, mitigation and expiry.",
+      "Whether the 2024 definition remains part of the definitive 2026 strategy."
+    ],
+    "scope": "Primary auto-caption evidence plus selected 720p chart frames; original audio not independently transcribed; historical 2024 only.",
+    "visual_frames_reviewed": ["00:05:19", "00:05:28", "00:05:38", "00:06:55", "00:07:05", "00:07:15"],
+    "visual_review": "Frames show horizontal level references on MNQ 1m/15m/1h and a 50% retracement marker in the entry example, but no deterministic candle/zone boundary."
   },
   "secondary_version_conflicts": {
     "cisd_anchor": "The mirror's CISD section says to use the open of the order-block candle. The 2025 Day 34 primary caption usually describes the close of the last opposite candle as the anchor, while mentioning opening/previous-close alternatives. Preserve this as an unresolved historical-version conflict; do not select a canonical anchor from the mirror."
@@ -75,11 +100,11 @@
         "finding": "Shows a reaction to a Breaker Block in a separate EUR/USD Forex backtest. The caption does not explain the zone boundary or lifecycle; this is historical Forex evidence, not a definitive NQ rule."
       }
     ],
-    "finding": "Primary captions confirm the role of Breaker Block as a higher-timeframe POI category and show one Forex reaction example, but no primary source defines formation/lifecycle. The 2024 text definition remains an unverified secondary lead."
+    "finding": "The 2024 Unicorn primary video partially defines Breaker as the exact block/area where price previously broke structure and notes its rejection tendency; it warns that not every FVG-overlapping block is relevant. It describes Breaker+FVG confluence with lower-timeframe IFVG. Days 31/38 confirm the POI role and Day 44 shows a Forex reaction. The complete lifecycle and boundaries remain undefined."
   },
-  "implementation_decision": "Do not encode a Breaker detector or label the 24 close-then-overlap geometry cases as Breakers until a primary lesson/audio/chart verifies the rule.",
+  "implementation_decision": "Keep the Breaker detector disabled. Do not label the 24 close-then-overlap geometry cases as Breakers until qualifying structure break, exact zone boundary, retest/acceptance and invalidation/expiry are primary-source verified.",
   "trade_signals": 0,
   "backtest_trades": 0,
   "live_orders": 0,
-  "primary_role_status": "primary_poi_role_confirmed_lifecycle_unresolved"
+  "primary_role_status": "primary_partial_structure_break_rejection_definition_confirmed_lifecycle_unresolved"
 }

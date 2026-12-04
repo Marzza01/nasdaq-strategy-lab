@@ -1,0 +1,81 @@
+{
+  "id": "FEDE-UNICORN-BREAKER-PRIMARY-2026-12-04",
+  "status": "primary_partial_definition_full_lifecycle_open",
+  "source": {
+    "platform": "YouTube",
+    "video_id": "o--7Hb4dloA",
+    "url": "https://www.youtube.com/watch?v=o--7Hb4dloA",
+    "title": "ICT Unicorn Model x IFVG En Espanol",
+    "uploader": "Fede Esses",
+    "upload_date": "2024-06-09",
+    "duration_seconds": 460,
+    "caption_track": "es-orig",
+    "caption_type": "Spanish original automatic captions",
+    "cue_count": 500,
+    "last_caption_timestamp": "00:07:38",
+    "sha256": "1768db1e3ce87d873761c58fdbc967954836ec697a2ce3a11926879683576e8c"
+  },
+  "visual_review": {
+    "frames_reviewed": ["00:05:19", "00:05:28", "00:05:38", "00:06:55", "00:07:05", "00:07:15"],
+    "resolution": "720p",
+    "observations": [
+      "MNQ June 2024 1-minute chart shows a horizontal level near the prior structure area, not a fully bounded candle rectangle labelled Breaker.",
+      "MNQ June 2024 15-minute and 1-hour charts show horizontal reference levels around the structure area but do not identify exact body/wick boundaries.",
+      "The final example shows MNQ 1-minute and ES daily panels, a position box and a 50% retracement marker; these are example visuals, not universal entry/stop rules."
+    ],
+    "conclusion": "Visuals support a structure-break level/area interpretation but do not establish deterministic candle selection or exact zone boundaries. Original audio remains untranscribed."
+  },
+  "primary_findings": [
+    {
+      "topic": "Unicorn model",
+      "timestamp": "00:00:09-00:01:58",
+      "finding": "Fede says he combines his IFVG entry model with Breaker Block and Fair Value Gap confluence; he says the Unicorn Model comes from ICT but he combines it with his own IFVG entry model."
+    },
+    {
+      "topic": "Breaker relevance",
+      "timestamp": "00:04:52-00:05:08",
+      "finding": "He warns viewers not to use just any Breaker Block. A block can coincide with an FVG and still not be a very relevant Breaker."
+    },
+    {
+      "topic": "Partial Breaker definition",
+      "timestamp": "00:05:19-00:05:38",
+      "finding": "He identifies the Breaker as the exact block/area where price previously broke structure and says price often rejects strongly from that area; he describes it as a magnet for rejection."
+    },
+    {
+      "topic": "Breaker plus FVG entry sequence",
+      "timestamp": "00:06:52-00:07:08",
+      "finding": "When price touches the Breaker Block and aligns with an FVG, seek an IFVG on lower timeframes with a single gap on the path to liquidity; this becomes the entry opportunity."
+    },
+    {
+      "topic": "Example target",
+      "timestamp": "00:07:08-00:07:18",
+      "finding": "He describes the first 15-minute swing low as a target in the example; one trade closed around 1:3 R:R. Treat as example-specific."
+    },
+    {
+      "topic": "SMT management",
+      "timestamp": "00:01:31-00:01:40; 00:05:40-00:05:50",
+      "finding": "He says he closed a trade early due to strong SMT with the S&P 500 and that strong SMT often means price does not reach target or takes longer. This is a discretionary historical observation, not a quantified threshold."
+    }
+  ],
+  "confirmed_breaker_attributes": [
+    "Area/block where price previously broke structure",
+    "Expected to act as a rejection area",
+    "Not every block that overlaps with an FVG is relevant",
+    "Used as a confluence with FVG in the historical Unicorn model"
+  ],
+  "unresolved_breaker_lifecycle": [
+    "Whether the Breaker must be the last opposing candle or a specific Order Block",
+    "Which swing/structure break qualifies",
+    "Close-versus-wick qualification",
+    "Exact zone boundary (open/close/body/wick)",
+    "Retest depth, touch tolerance and acceptance",
+    "Invalidation, mitigation and expiry",
+    "Objective relevance criteria versus coincidental FVG overlap",
+    "Whether the 2024 rule remains in the definitive 2026 strategy"
+  ],
+  "secondary_course_text_boundary": "The third-party 2024 course-text mirror adds a broken-Order-Block/opposite-side-retest description. The primary video supports a prior-structure-break area and rejection behavior, but does not explicitly confirm the complete secondary lifecycle.",
+  "implementation_decision": "Upgrade Breaker from POI-only mention to primary-supported partial definition. Keep the detector disabled until qualifying break, exact boundary, retest and invalidation/expiry are primary-source verified. Keep the 2024 Unicorn model separate from the definitive 2026 model.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}
