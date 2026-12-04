@@ -144,3 +144,8 @@ A new source-separation protocol distinguishes the Day18 Order Block zone from t
 ## Fede Breaker partial primary definition - 2026-12-04
 
 The 2024 Unicorn primary video partially supports a Breaker as the prior-structure-break area that often acts as rejection. Fede explicitly warns that not every block overlapping an FVG is relevant. The historical Unicorn sequence combines Breaker+FVG and seeks a lower-timeframe IFVG with one clear gap toward liquidity. Day31/38 POI mentions and Day44's Forex reaction do not define lifecycle. The existing engineering inventory has 24 strict-close-then-later-overlap observations, but zero source-labelled Breakers. Qualifying swing, close-vs-wick, exact boundary, retest/acceptance, invalidation/mitigation/expiry and definitive-2026 applicability remain open; detector disabled. See FEDE_BREAKER_SOURCE_GATE_2026-12-04.md.
+
+
+## Fabio Auction Market Theory: causal value-area observation - 2026-12-04
+
+A small causal guard compares 77 completed five-minute NQZ6 intervals from 2026-11-09 with the prior completed developing-profile value area. Above/inside-or-at/below volume partitions reconcile to total volume, delta partitions reconcile, and the reference snapshot strictly precedes each decision. There are 29 closes above value; one of those has a majority of interval volume inside value. This is descriptive only, not a Fabio-defined acceptance threshold. Manual acceptance and regime labels remain blank; no acceptance, failed-auction or regime classifier is enabled. Only one NQ session is covered and the source provides no numeric duration/volume threshold. Six fast causal/unit tests pass; the archive/guard row-count expectations were corrected from 78 to 77 after the actual source run.
