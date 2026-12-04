@@ -75,6 +75,12 @@ class TestMethodologyCompletionGate(unittest.TestCase):
     def test_fede_event_selection_and_daily_history_are_open(self):
         topics={x["topic"]:x for x in self.data["fede"]["areas"]}
         self.assertEqual(topics["Six historical event adjudications"]["status"],"not_closed")
+        external=topics["Daily external/internal liquidity"]
+        self.assertIn("151 confirmed-pivot candidate observations",external["confirmed"])
+        self.assertIn("zero source-adjudicated causal-swing selections",external["open"])
+        bos=topics["BOS / CHoCH / MSS"]
+        self.assertIn("wick-only, same-bar wick+close",bos["confirmed"])
+        self.assertIn("Definitive-2026 BOS/CHoCH wick-vs-close qualification",bos["open"])
         self.assertIn("2026-05-26",topics["Six historical event adjudications"]["open"])
         self.assertIn("News Data High / Data Low",topics)
         self.assertIn("Quarter Theory",topics)
@@ -196,6 +202,9 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("FEDE_B2026_SUBMINUTE_DATA_AVAILABILITY_AUDIT_2026-12-04.md",self.doc)
         self.assertIn("do not infer intrabar order",self.doc.lower())
+        self.assertIn("Fede causal swing break audit - 2026-12-04",self.doc)
+        self.assertIn("Zero manual causal-swing selections",self.doc)
+        self.assertIn("FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md",self.doc)
         self.assertIn("manual adjudications remain zero",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
