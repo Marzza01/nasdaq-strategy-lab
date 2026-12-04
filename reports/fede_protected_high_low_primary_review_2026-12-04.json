@@ -1,0 +1,93 @@
+{
+  "id": "FEDE-PROTECTED-HIGH-LOW-PRIMARY-REVIEW-2026-12-04",
+  "status": "primary_examples_confirmed_symmetric_lifecycle_open",
+  "sources": [
+    {
+      "role": "protected_high_example",
+      "lesson_day": 26,
+      "title": "SMT",
+      "video_id": "l568b_-taTY",
+      "url": "https://www.youtube.com/watch?v=l568b_-taTY",
+      "duration_seconds": 1147.12,
+      "caption_track": "es",
+      "caption_type": "YouTube auto-caption",
+      "caption_cues": 1152,
+      "sha256": "0d1b233d56cb7f032dd11e59176f2f4f28d9ca9fec425649129f576814e545cb"
+    },
+    {
+      "role": "protected_low_example",
+      "title": "The Checklist That Will Make Me Rich",
+      "video_id": "1lyqcNHUeo8",
+      "url": "https://www.youtube.com/watch?v=1lyqcNHUeo8",
+      "upload_date": "2025-07-12",
+      "duration_seconds": 1423,
+      "caption_track": "es-orig",
+      "caption_cue_timestamps": 1414,
+      "sha256": "0fcf02f451be7cd2355daedc99e997bd0c51dcad73082025cfeedb9ecab2dee9"
+    },
+    {
+      "role": "smt_definition_context",
+      "title": "99% of Traders Don't Know This - SMT",
+      "video_id": "4_45yosNbh0",
+      "upload_date": "2024-02-03",
+      "duration_seconds": 372,
+      "caption_track": "es-orig",
+      "caption_cues": 333,
+      "sha256": "883b1afd3340a36ffb1d63c807f45f660ef3c1ffda8fff11f76710248ce3bded"
+    }
+  ],
+  "protected_high": {
+    "source_video_id": "l568b_-taTY",
+    "condition": [
+      "SMT in favor of higher-timeframe trend",
+      "Downside structure break",
+      "Reaction from FVG / relevant POI",
+      "Medium-timeframe POI reaction aligned with HTF direction, with SMT on lower timeframe"
+    ],
+    "result": "Fede calls the high protected and places the stop above it.",
+    "timestamps": [
+      "00:15:31-00:16:38"
+    ],
+    "scope": "One historical bearish Protected High example; not a universal swing-selection or expiry rule."
+  },
+  "protected_low": {
+    "source_video_id": "1lyqcNHUeo8",
+    "positive_example": {
+      "sequence": [
+        "Relevant low is swept",
+        "Price reacts from a 5m-or-higher FVG",
+        "Lower-timeframe IFVG forms",
+        "Fede says the swept low becomes protected"
+      ],
+      "timestamps": [
+        "00:15:00-00:16:00"
+      ]
+    },
+    "negative_example": {
+      "finding": "A different low is not protected because there was no prior liquidity take; Fede questions buying without a sweep.",
+      "timestamps": [
+        "00:21:00-00:22:00"
+      ]
+    },
+    "scope": "One historical 2025 Protected Low condition; no symmetric Protected High or full expiry/invalidation lifecycle is established."
+  },
+  "smt_boundary": {
+    "day26": "SMT is a confluence in the Protected High example, aligned with HTF direction and structure/POI reaction.",
+    "2025_checklist": "SMT is not one of the four mandatory steps in the simplified checklist; Fede says he removed it from the older 8-10-concept checklist.",
+    "2024_definition": "Correlated-pair divergence when one takes a relevant swing/liquidity level and the other does not take its counterpart; both do not need to sweep. SMT is confluence, not a standalone trigger."
+  },
+  "failed_bos_boundary": "Day26 mentions a failed-BOS/protected-high method from another mentor and explicitly says Fede does not use that method. Do not attribute it to Fede.",
+  "unresolved": [
+    "Symmetric Protected High rule derived by reversing the 2025 Protected Low sequence.",
+    "Symmetric Protected Low rule derived by reversing the Day26 SMT-based Protected High.",
+    "Deterministic swing selection and minimum timeframe/structure.",
+    "Whether SMT is mandatory, optional or version-specific for protected swings.",
+    "Exact invalidation condition that removes protection.",
+    "Expiry after later sweep, structure break, POI failure or session/day boundary.",
+    "Whether the 2024/2025 examples remain part of definitive 2026 method."
+  ],
+  "implementation_decision": "Preserve Day26 Protected High and 2025 Protected Low as separate versioned examples. Do not infer symmetry or merge into one formula. Keep protected-swing automation disabled pending six-event manual adjudication and definitive-2026 confirmation.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}

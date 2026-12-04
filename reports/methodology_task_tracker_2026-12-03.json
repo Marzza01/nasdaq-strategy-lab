@@ -309,7 +309,8 @@
         "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197.svg",
         "reports/fede_secondary_breaker_lead_2026-12-03.json",
         "FEDE_B2026_SIX_EVENT_VISUAL_CHRONOLOGY_TRIAGE_2026-12-04.md ? 1/6 unique events has distinct in-window penetration/reclaim before IFVG; 3/6 are same-bar ambiguous; 2/6 penetrate outside the candidate window. This is chronology only, not source adjudication.",
-        "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. References daily/weekly swing highs, equal highs/lows and internal/external liquidity."
+        "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. References daily/weekly swing highs, equal highs/lows and internal/external liquidity.",
+        "FEDE_PROTECTED_HIGH_LOW_PRIMARY_REVIEW_2026-12-04.md; reports/fede_protected_high_low_primary_review_2026-12-04.json ? Day26 gives one SMT + downside structure break + FVG/POI Protected High example; 2025 checklist gives one sweep + 5m FVG reaction + LTF IFVG Protected Low example and a negative no-sweep example."
       ],
       "blockers": [
         "Se observan cruces de limites candidatos; falta seleccionar swing protegido segun fuente",
@@ -328,7 +329,8 @@
         "Day 8 adds trend/swing context, but does not provide deterministic protected-swing selection for the six source events.",
         "Six-event visual chronology triage completed: 1/6 unique candidates has distinct in-window penetration/reclaim before IFVG (2026-07-31); 3/6 are same-bar intrabar-order ambiguous; 2/6 have penetration outside the candidate window; 2026-09-25 5m/15m are one duplicate event. A new 1m context chart confirms 2026-07-31 chronology only. All 210 source decision fields remain blank; no Fede-model event is fully adjudicated.",
         "Breaker primary-source cross-check expanded across all 50 Bootcamp captions: Days 31/38 confirm Breaker Block as a POI category (Day31 places POIs on 4H/1H/Daily; Day38 shows sweep then POI reaction); Day44 shows a Forex reaction example. Formation/lifecycle remains undefined; 2024 course text stays secondary/unverified and detector disabled.",
-        "The 2024 video does not define Protected High/Protected Low formation or the protected-swing rule; keep the 2026 selection unresolved."
+        "The 2024 SMT explainer defines SMT but not protected swings. Day26 gives one 2025 Protected High example and the 2025 checklist gives one Protected Low example; they are not proven symmetric and do not establish definitive 2026 formation/lifecycle.",
+        "Exact swing selection, invalidation/expiry and whether SMT is required for every Protected High remain open. Do not infer symmetry from the two historical examples."
       ]
     },
     {

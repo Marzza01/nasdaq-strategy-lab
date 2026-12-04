@@ -117,6 +117,14 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("internal low",liquidity["confirmed"])
         structure={x["topic"]:x for x in self.data["fede"]["areas"]}["BOS / CHoCH / MSS"]
         self.assertIn("causal swing",structure["confirmed"])
+        ph=sources["historical_2025_protected_high_day26"]
+        self.assertEqual(ph["video_id"],"l568b_-taTY")
+        pl=sources["historical_2025_protected_low_checklist"]
+        self.assertEqual(pl["video_id"],"1lyqcNHUeo8")
+        protected={x["topic"]:x for x in self.data["fede"]["areas"]}["SMT / protected swings"]
+        self.assertIn("Protected High example",protected["confirmed"])
+        self.assertIn("Protected Low example",protected["confirmed"])
+        self.assertIn("not proven symmetric",protected["open"])
 
     def test_fabio_methods_are_separated_and_mbo_gap_is_explicit(self):
         topics={x["topic"]:x for x in self.data["fabio"]["areas"]}
@@ -141,6 +149,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Day18's historical OB criteria",self.doc)
         self.assertIn("Confirm definitive 2026 external/internal swing selection",self.doc)
         self.assertIn("FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md",self.doc)
+        self.assertIn("Resolve whether Day26's SMT-based Protected High",self.doc)
+        self.assertIn("FEDE_PROTECTED_HIGH_LOW_PRIMARY_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
 
