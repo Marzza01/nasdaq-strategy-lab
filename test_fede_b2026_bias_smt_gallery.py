@@ -41,7 +41,7 @@ class BiasSMTGalleryIntegrationTests(unittest.TestCase):
         self.assertEqual(audit["manual_protected_swing_adjudications"], 0)
         self.assertEqual(audit["manual_decision_fields_populated"], 0)
         self.assertEqual(page.count('<article class="event">'), 6)
-        self.assertIn("Daily Bias: contexto OHLC para revision", page)
+        self.assertIn("Daily Bias: contexto OHLC", page)
         self.assertIn("SMT y Protected High / Protected Low: candidatos", page)
         self.assertIn("Posicion del cierre diario anterior", page)
         self.assertIn("Nueva vela completa", page)

@@ -107,3 +107,10 @@ The six-event gallery now includes structure/POI, OB/Breaker lifecycle, SMT/prot
 A geometric containment inventory now compares all 137 primary candidate ranges across 1W/1D/4H/1H/15m. Seventy-eight candidates are fully contained by at least one candidate range from a higher timeframe; 47 candidates contain at least one lower-timeframe candidate; 35 have both relations. By timeframe: 15m 32/48 are contained by higher candidates; 1H 31/47; 4H 11/19; Daily 4/22; Weekly 0/1. The one Weekly candidate contains lower-timeframe candidates. These relations are geometric only: they do not prove which swing defines Fede's external dealing range or which swings are internal. No unique hierarchy, external range, BOS/MSS or protected swing is selected.
 
 The nesting inventory is exported to reports/fede_b2026_range_nesting_candidates_2026-12-03.csv and reports/fede_b2026_range_nesting_review_2026-12-03.json. The six-event gallery now displays the higher-timeframe containers and lower-timeframe ranges contained by each candidate. Four unit tests and one gallery integration test passed for this addition.
+
+
+## Regression verification after cross-domain gallery integration (2026-12-03)
+
+The integrated six-event review gallery was regenerated after the Daily Bias, SMT, OB/Breaker and geometric range-nesting additions. Its audit confirms six primary event cards, seven source chart IDs, 36 primary OB/Breaker zone-geometry rows, 48 primary CISD anchor candidates, 54 primary SMT sensitivity rows with 232 repeated interval observations, and 137 primary range-nesting candidates. Each of the six cards contains the four evidence sections; all manual decisions remain blank and no signal, backtest trade or live order is produced.
+
+A focused regression run across 11 modules completed with **59 tests passing**. This verifies implementation, timestamp causality, data integrity, gallery integration and fail-closed manual gates. It does not certify Fede's source methodology: external/internal selection, Protected High/Low, Daily Bias, OB anchor, Breaker formation/expiry and the three models remain subject to original chart/audio adjudication.
