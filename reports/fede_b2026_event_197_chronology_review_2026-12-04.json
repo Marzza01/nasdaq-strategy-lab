@@ -1,0 +1,62 @@
+{
+  "id": "FEDE-B2026-EVENT-197-CHRONOLOGY-REVIEW-2026-12-04",
+  "status": "chronology_only_reviewed_model_assignment_pending",
+  "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+  "trading_date": "2026-07-31",
+  "candidate_window": "ny_am_0930_1100",
+  "level_name": "prev_week_low",
+  "level_price": 28212.5,
+  "direction_from_sweep_geometry": "long",
+  "charts": [
+    {
+      "role": "5m_decision_chart",
+      "visual_review_status": "visually_reviewed",
+      "file": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_5m_197.svg",
+      "sha256": "b6a6420beab7fc59818673faaca6e342ddf6e6f5c0df35f895ec293b8ddf4af4"
+    },
+    {
+      "role": "1m_context_chart",
+      "visual_review_status": "file_and_hash_verified_not_visually_reviewed",
+      "file": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197.svg",
+      "sha256": "1cbf478b6b3a1995b8a8cd3af2b7884d5bfe18fd429f9969b4e5239de2171a92",
+      "bar_count": 35
+    }
+  ],
+  "chronology": {
+    "penetration_at_et": "2026-07-31T10:07:00-04:00",
+    "reclaim_at_et": "2026-07-31T10:21:00-04:00",
+    "penetration_to_reclaim_minutes": 14,
+    "same_bar_penetration_reclaim": false,
+    "ifvg_available_at_et": "2026-07-31T10:30:00-04:00",
+    "ifvg_timeframe_minutes": 5,
+    "inversion_close": 28250.75
+  },
+  "target_proxy": {
+    "name": "prev_day_high",
+    "price": 28410,
+    "distance_points_from_inversion_close": 159.25,
+    "status": "geometric_proxy_not_confirmed_fede_target"
+  },
+  "model_assignment": {
+    "status": "pending",
+    "possible_models": [
+      "M1 opening manipulation",
+      "M3 retracement fallback"
+    ],
+    "reason": "The event is within NY AM and has a long-side sweep/reclaim/IFVG sequence, but the chart does not establish opening-manipulation context, prior failure of M1/M2, recovery above the relevant high, or 1H/4H/15m trend required to distinguish M1 from M3. M2 cannot be assessed without HTF trend context."
+  },
+  "missing_evidence": [
+    "1H/4H/15m trend and directional context.",
+    "Exact FVG/POI selected by Fede and its timeframe.",
+    "Definitive 2026 IFVG invalidation rule.",
+    "Actual entry price, stop placement and invalidation.",
+    "Whether prev_day_high 28410.00 is Fede's actual target or only a chart proxy.",
+    "Source-video/chart match and any earlier M1/M2 attempts."
+  ],
+  "visual_chronology_status": "chronology_only_pass_candidate",
+  "source_rule_adjudication": "pending",
+  "manual_adjudication_increment": 0,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}

@@ -140,6 +140,12 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         models={x["topic"]:x for x in self.data["fede"]["areas"]}["Definitive 2026 models and risk"]
         self.assertIn("M1 opening manipulation",models["confirmed"])
         self.assertIn("Six independent events",models["open"])
+        event197=sources["historical_2026_event_197_chronology_review"]
+        self.assertEqual(event197["event_id"],"2026-07-31|ny_am_0930_1100|prev_week_low|5m|197")
+        self.assertEqual(event197["manual_adjudication_increment"],0)
+        events={x["topic"]:x for x in self.data["fede"]["areas"]}["Six historical event adjudications"]
+        self.assertIn("10:07 penetration",events["confirmed"])
+        self.assertIn("M1-vs-M3",events["open"])
 
     def test_fabio_methods_are_separated_and_mbo_gap_is_explicit(self):
         topics={x["topic"]:x for x in self.data["fabio"]["areas"]}
@@ -170,6 +176,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Adjudicate all six historical events against the definitive 2026 M1/M2/M3 framework",self.doc)
+        self.assertIn("FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md",self.doc)
+        self.assertIn("manual adjudications remain zero",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
 
