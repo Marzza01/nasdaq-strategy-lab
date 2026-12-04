@@ -116,7 +116,8 @@
         "reports/fede_daily_bias_htf_context_review_2026-12-04.json",
         "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md",
         "fede_2026_htf_alignment.py",
-        "test_fede_2026_htf_alignment.py"
+        "test_fede_2026_htf_alignment.py",
+        "FEDE_2025_DAILY_BIAS_VERSIONED_CALCULATOR_2026-12-04.md; fede_daily_bias_2025.py; test_fede_daily_bias_2025.py - exact historical 2025 PDH/PDL close rule implemented with completed-candle guards; explicitly not applied to definitive 2026."
       ],
       "evidence_notes": [
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
@@ -160,7 +161,8 @@
         "The 2024 Previous Day Candle Close rule is historical; do not assume it remains the definitive 2026 Daily Bias without confirmation from the 2026 source.",
         "Daily Bias calculation remains unresolved for 2025/2026. Do not assume the historical 2024 Previous Day Candle Close rule remains current.",
         "The 2024 A+ source uses Daily/4H/1H/15m structure context but does not resolve the definitive 2026 Daily Bias calculation; preserve the version boundary.",
-        "Do not hard-code the 2024/2025 previous-day-high/low Daily Bias formula into definitive 2026: the reviewed 2026 primary captions do not mention Daily Bias/PDH/PDL and instead state 1H/4H/15m trend alignment. Confirm with six-event chart adjudication."
+        "Do not hard-code the 2024/2025 previous-day-high/low Daily Bias formula into definitive 2026: the reviewed 2026 primary captions do not mention Daily Bias/PDH/PDL and instead state 1H/4H/15m trend alignment. Confirm with six-event chart adjudication.",
+        "Definitive 2026 Daily Bias formula remains unresolved. The 2025 calculator is version-scoped historical behavior only; the current 1H/4H/15m alignment gate remains a separate source-supported context input."
       ]
     },
     {

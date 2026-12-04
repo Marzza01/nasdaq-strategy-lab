@@ -131,6 +131,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertEqual(current_bias["video_id"],"IzV6U0RjU7k")
         daily={x["topic"]:x for x in self.data["fede"]["areas"]}["Daily Bias"]
         self.assertIn("1H/4H/15m trend alignment",daily["confirmed"])
+        self.assertIn("historical 2025 four-step checklist PDH/PDL close rule",daily["confirmed"])
+        self.assertIn("not applicable to the definitive 2026 model",daily["open"])
         self.assertIn("prior-day-high/low formula",daily["open"])
         framework=sources["definitive_2026_model_framework_poi_review"]
         self.assertEqual(framework["video_id"],"IzV6U0RjU7k")
