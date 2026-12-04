@@ -13,6 +13,7 @@ from typing import Any
 
 import pandas as pd
 from fede_b2026_structure_poi_adjudication_packet import write_report as write_structure_poi_report
+from fede_b2026_ob_breaker_lifecycle_audit import write_report as write_ob_breaker_report
 
 from fede_b2026_manual_adjudication_packet import MANUAL_DECISION_FIELDS
 
@@ -160,8 +161,80 @@ def _structure_poi_html(event_id: str, assets: dict[str, Any]) -> str:
         'La ausencia en este filtro no descarta OB, breaker u otra zona.</p></section>'
     )
 
+
+
+def _ob_breaker_lifecycle_html(event_id: str, audit: dict[str, Any]) -> str:
+    primary = audit["zones"].loc[audit["zones"].event_id.astype(str).eq(event_id)]
+    if primary.empty or primary.sweep_group_id.nunique() != 1:
+        raise ValueError(f"{event_id}: missing unique OB/Breaker sweep group")
+    group_id = str(primary.sweep_group_id.iloc[0])
+    zones = audit["zones"].loc[audit["zones"].sweep_group_id.astype(str).eq(group_id)].copy()
+    anchors = audit["anchors"].loc[audit["anchors"].sweep_group_id.astype(str).eq(group_id)].copy()
+    zones = zones.sort_values(["ifvg_timeframe_minutes", "review_timeframe_minutes", "zone_geometry"])
+    anchors = anchors.sort_values(["ifvg_timeframe_minutes", "review_timeframe_minutes", "anchor_variant"])
+
+    def stamp(value: Any) -> str:
+        if pd.isna(value) or value is None or str(value).strip() == "":
+            return "?"
+        return pd.Timestamp(value).strftime("%m-%d %H:%M")
+
+    zone_rows = []
+    for item in zones.itertuples():
+        variant = f'{int(item.ifvg_timeframe_minutes)}m ' + ("principal" if item.is_primary_variant else "alternativa")
+        zone_rows.append(
+            "<tr>"
+            f"<td>{html.escape(variant)}</td><td>{int(item.review_timeframe_minutes)}m</td>"
+            f"<td>{html.escape(str(item.zone_geometry))}</td>"
+            f"<td>{float(item.lower):,.2f}-{float(item.upper):,.2f}</td>"
+            f"<td>{html.escape(stamp(item.first_touch_available_et))}</td>"
+            f"<td>{html.escape(stamp(item.first_strict_opposite_close_available_et))}</td>"
+            f"<td>{html.escape(stamp(item.first_later_overlap_available_et))}</td>"
+            f"<td>{html.escape(str(item.lifecycle_observation))}</td>"
+            "</tr>"
+        )
+    anchor_rows = []
+    for item in anchors.itertuples():
+        variant = f'{int(item.ifvg_timeframe_minutes)}m ' + ("principal" if item.is_primary_variant else "alternativa")
+        level = "?" if pd.isna(item.anchor_level) else f"{float(item.anchor_level):,.2f}"
+        anchor_rows.append(
+            "<tr>"
+            f"<td>{html.escape(variant)}</td><td>{int(item.review_timeframe_minutes)}m</td>"
+            f"<td>{html.escape(str(item.anchor_variant))}</td><td>{level}</td>"
+            f"<td>{html.escape(stamp(item.first_postfreeze_close_beyond_available_et))}</td>"
+            f"<td>{html.escape(str(item.anchor_status))}</td>"
+            "</tr>"
+        )
+    links = (
+        '<p class="asset-links">'
+        '<a href="../fede_b2026_ob_breaker_zone_lifecycle_2026-12-03.csv">CSV ciclo de zonas</a> ? '
+        '<a href="../fede_b2026_ob_breaker_anchor_lifecycle_2026-12-03.csv">CSV anclas CISD</a>'
+        '</p>'
+    )
+    return (
+        '<section class="structure-evidence">'
+        '<h3>Order Block / Breaker: evidencia de ciclo (sin adjudicacion)</h3>'
+        '<p class="structure-note">Series opuestas candidatas previas al freeze; los nombres de geometria y los cierres/reentradas '
+        'son observaciones de ingenieria, no etiquetas de OB o Breaker de Fede. La variante 15m del 25-sep se muestra '
+        'como alternativa del mismo barrido.</p>'
+        '<details><summary>Ver ciclo de las zonas candidatas</summary>'
+        '<div class="table-wrap"><table class="structure-table"><thead><tr>'
+        '<th>IFVG</th><th>TF zona</th><th>Geometria</th><th>Rango</th><th>Primer toque ET</th>'
+        '<th>Cierre mas alla ET</th><th>Solapamiento posterior ET</th><th>Observacion</th>'
+        '</tr></thead><tbody>' + "".join(zone_rows) + '</tbody></table></div></details>'
+        '<details><summary>Comparar las cuatro anclas CISD candidatas</summary>'
+        '<div class="table-wrap"><table class="structure-table"><thead><tr>'
+        '<th>IFVG</th><th>TF zona</th><th>Ancla candidata</th><th>Nivel</th>'
+        '<th>Primer cierre posterior al freeze ET</th><th>Estado</th>'
+        '</tr></thead><tbody>' + "".join(anchor_rows) + '</tbody></table></div></details>'
+        + links +
+        '<p class="structure-note">Cierre mas alla + solapamiento posterior no equivale a Breaker validado. '
+        'No se selecciona ancla CISD, OB, Breaker ni se?al.</p></section>'
+    )
+
+
 def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output_dir: Path,
-                  structure_poi: dict[str, Any] | None = None) -> dict[str, Any]:
+                  structure_poi: dict[str, Any] | None = None,
+                  ob_breaker: dict[str, Any] | None = None) -> dict[str, Any]:
     required_packet = {
         "event_id", "source_event_ids", "trading_date", "chronology_class",
         "penetration_available_at_et", "reclaim_available_at_et",
@@ -236,6 +309,7 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
     for row in packet.sort_values(["review_rank", "trading_date"]).to_dict(orient="records"):
         primary = str(row["event_id"])
         structure_html = _structure_poi_html(primary, structure_poi) if structure_poi is not None else ""
+        ob_breaker_html = _ob_breaker_lifecycle_html(primary, ob_breaker) if ob_breaker is not None else ""
         chart_cards = []
         for chart in sorted(grouped[primary], key=lambda item: item["event_id"] != primary):
             chart_id = html.escape(str(chart["event_id"]))
@@ -265,6 +339,7 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
             f'<b>Contexto:</b> {html.escape(_text(row["event_time_context_status"]))}</p>'
             f'<p class="warning">No completar por inferencia: Daily Bias, POI, IFVG, objetivo real, entrada, stop, BE y TP requieren evidencia y adjudicación manual.</p>'
             f'{structure_html}'
+            f'{ob_breaker_html}'
             f'<div class="charts">{"".join(chart_cards)}</div>'
             '</article>'
         )
@@ -309,6 +384,11 @@ def build_gallery(packet: pd.DataFrame, charts: pd.DataFrame, root: Path, output
         "structure_range_candidates": int(len(structure_poi["ranges"])) if structure_poi is not None else 0,
         "fvg_poi_candidates": int(len(structure_poi["poi_candidates"])) if structure_poi is not None else 0,
         "manual_structure_labels_populated": 0,
+        "ob_breaker_lifecycle_evidence_included": ob_breaker is not None,
+        "ob_breaker_zone_rows": int(len(ob_breaker["zones"].loc[ob_breaker["zones"].is_primary_variant])) if ob_breaker is not None else 0,
+        "ob_breaker_anchor_rows": int(len(ob_breaker["anchors"].loc[ob_breaker["anchors"].is_primary_variant])) if ob_breaker is not None else 0,
+        "source_ob_adjudications": 0,
+        "source_breaker_adjudications": 0,
         "all_chart_files_exist": True,
         "trade_signals": 0,
         "backtest_trades": 0,
@@ -323,7 +403,9 @@ def main() -> None:
     charts = pd.read_csv(CHART_INDEX, keep_default_na=False)
     write_structure_poi_report()
     structure_poi = load_structure_poi_assets(ROOT, packet)
-    audit = build_gallery(packet, charts, ROOT, OUTPUT_DIR, structure_poi)
+    ob_zones, ob_anchors, ob_summary = write_ob_breaker_report()
+    ob_breaker = {"zones": ob_zones, "anchors": ob_anchors, "summary": ob_summary}
+    audit = build_gallery(packet, charts, ROOT, OUTPUT_DIR, structure_poi, ob_breaker)
     OUTPUT_JSON.write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(audit, indent=2, ensure_ascii=False))
 

@@ -1,0 +1,233 @@
+{
+  "status": "causal_ob_breaker_geometry_lifecycle_inventory_only",
+  "source_zone_review_rows": 14,
+  "unique_event_variants": 7,
+  "unique_sweep_groups": 6,
+  "primary_event_variants": 6,
+  "primary_zone_geometry_rows": 36,
+  "alternative_zone_geometry_rows": 6,
+  "zone_geometry_rows": 42,
+  "primary_zone_lifecycle_counts": {
+    "strict_opposite_close_then_later_overlap": 24,
+    "touched_no_strict_opposite_close": 9,
+    "untouched_through_decision": 3
+  },
+  "primary_lifecycle_by_event_timeframe": {
+    "2026-06-03|1m": {
+      "direction": "short",
+      "opposite_series_candles": 2,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "touched_no_strict_opposite_close": 3
+      }
+    },
+    "2026-06-03|5m": {
+      "direction": "short",
+      "opposite_series_candles": 1,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "touched_no_strict_opposite_close": 3
+      }
+    },
+    "2026-07-31|1m": {
+      "direction": "long",
+      "opposite_series_candles": 5,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "strict_opposite_close_then_later_overlap": 3
+      }
+    },
+    "2026-07-31|5m": {
+      "direction": "long",
+      "opposite_series_candles": 1,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "strict_opposite_close_then_later_overlap": 3
+      }
+    },
+    "2026-08-07|1m": {
+      "direction": "short",
+      "opposite_series_candles": 5,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "strict_opposite_close_then_later_overlap": 3
+      }
+    },
+    "2026-08-07|5m": {
+      "direction": "short",
+      "opposite_series_candles": 1,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "strict_opposite_close_then_later_overlap": 3
+      }
+    },
+    "2026-09-25|1m": {
+      "direction": "short",
+      "opposite_series_candles": 1,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "strict_opposite_close_then_later_overlap": 3
+      }
+    },
+    "2026-09-25|5m": {
+      "direction": "short",
+      "opposite_series_candles": 1,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "strict_opposite_close_then_later_overlap": 3
+      }
+    },
+    "2026-10-07|1m": {
+      "direction": "short",
+      "opposite_series_candles": 1,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "touched_no_strict_opposite_close": 3
+      }
+    },
+    "2026-10-07|5m": {
+      "direction": "short",
+      "opposite_series_candles": 2,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "untouched_through_decision": 3
+      }
+    },
+    "2026-10-14|1m": {
+      "direction": "long",
+      "opposite_series_candles": 2,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "strict_opposite_close_then_later_overlap": 3
+      }
+    },
+    "2026-10-14|5m": {
+      "direction": "long",
+      "opposite_series_candles": 1,
+      "zone_geometry_count": 3,
+      "lifecycle_counts": {
+        "strict_opposite_close_then_later_overlap": 3
+      }
+    }
+  },
+  "primary_anchor_variant_rows": 48,
+  "primary_anchor_status_counts": {
+    "level_unavailable": 1,
+    "no_postfreeze_close_beyond_by_decision": 22,
+    "postfreeze_close_beyond": 25
+  },
+  "primary_anchor_status_by_event_timeframe": {
+    "2026-06-03|1m": {
+      "ifvg_timeframe_minutes": 1,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "postfreeze_close_beyond": 4
+      }
+    },
+    "2026-06-03|5m": {
+      "ifvg_timeframe_minutes": 1,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "postfreeze_close_beyond": 4
+      }
+    },
+    "2026-07-31|1m": {
+      "ifvg_timeframe_minutes": 5,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "postfreeze_close_beyond": 2,
+        "no_postfreeze_close_beyond_by_decision": 2
+      }
+    },
+    "2026-07-31|5m": {
+      "ifvg_timeframe_minutes": 5,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "postfreeze_close_beyond": 2,
+        "no_postfreeze_close_beyond_by_decision": 2
+      }
+    },
+    "2026-08-07|1m": {
+      "ifvg_timeframe_minutes": 5,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "postfreeze_close_beyond": 3,
+        "no_postfreeze_close_beyond_by_decision": 1
+      }
+    },
+    "2026-08-07|5m": {
+      "ifvg_timeframe_minutes": 5,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "no_postfreeze_close_beyond_by_decision": 4
+      }
+    },
+    "2026-09-25|1m": {
+      "ifvg_timeframe_minutes": 5,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "postfreeze_close_beyond": 4
+      }
+    },
+    "2026-09-25|5m": {
+      "ifvg_timeframe_minutes": 5,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "postfreeze_close_beyond": 2,
+        "no_postfreeze_close_beyond_by_decision": 2
+      }
+    },
+    "2026-10-07|1m": {
+      "ifvg_timeframe_minutes": 1,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "postfreeze_close_beyond": 4
+      }
+    },
+    "2026-10-07|5m": {
+      "ifvg_timeframe_minutes": 1,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "no_postfreeze_close_beyond_by_decision": 3,
+        "level_unavailable": 1
+      }
+    },
+    "2026-10-14|1m": {
+      "ifvg_timeframe_minutes": 1,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "no_postfreeze_close_beyond_by_decision": 4
+      }
+    },
+    "2026-10-14|5m": {
+      "ifvg_timeframe_minutes": 1,
+      "anchor_variant_count": 4,
+      "anchor_status_counts": {
+        "no_postfreeze_close_beyond_by_decision": 4
+      }
+    }
+  },
+  "anchor_variant_rows": 56,
+  "opposite_series_length_counts": {
+    "1": 7,
+    "2": 3,
+    "5": 2
+  },
+  "source_ob_rule_evidence": "Day 34 transcript extraction relates the CISD anchor to the last opposite candle/series before displacement and calls it an Order Block. The exact anchor is ambiguous: last opposite close versus next candle open/zone extent.",
+  "source_breaker_rule_evidence": "The reviewed rulebook mentions Breaker as a POI category but does not provide a verified formation, invalidation, or retest rule in the available extraction.",
+  "engineering_proxy_definition": "The source zone review inventories the last consecutive opposite-candle series before freeze, three geometric extents, first overlap, strict close beyond the full extent, and later overlap through the decision. This is not a source-defined OB or Breaker detector.",
+  "source_ob_adjudications": 0,
+  "source_breaker_adjudications": 0,
+  "source_cisd_anchor_adjudications": 0,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0,
+  "limitations": [
+    "The original Day 34 chart/audio anchor selection remains unverified.",
+    "The current geometric inventory does not test a source-defined displacement or BOS condition.",
+    "A strict close beyond a candidate zone followed by later overlap is only a lifecycle observation, not a Breaker label.",
+    "Three candidate zone extents (last candle full range, last candle body, consecutive series full range) are sensitivities, not interchangeable source rules.",
+    "The 2026-09-25 15m variant is an alternative within the same sweep group and is not a second independent event.",
+    "No manual OB, Breaker, CISD anchor, external range, protected swing, Daily Bias, model, or trade decision is populated."
+  ]
+}

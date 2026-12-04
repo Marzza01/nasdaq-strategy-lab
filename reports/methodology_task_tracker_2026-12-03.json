@@ -193,10 +193,21 @@
       "evidence": [
         "METHODOLOGY_PARALLEL_ZONES_AND_LARGE_EXECUTIONS_2026-12-03.md",
         "fede_zone_anchor_review.py",
-        "reports/fede_zone_anchor_review_2026-12-03.json"
+        "reports/fede_zone_anchor_review_2026-12-03.json",
+        "fede_b2026_ob_breaker_lifecycle_audit.py",
+        "test_fede_b2026_ob_breaker_lifecycle_audit.py",
+        "test_fede_b2026_ob_breaker_gallery.py",
+        "FEDE_B2026_OB_BREAKER_LIFECYCLE_2026-12-03.md",
+        "reports/fede_b2026_ob_breaker_lifecycle_2026-12-03.json",
+        "reports/fede_b2026_ob_breaker_zone_lifecycle_2026-12-03.csv",
+        "reports/fede_b2026_ob_breaker_anchor_lifecycle_2026-12-03.csv",
+        "fede_b2026_manual_review_gallery.py",
+        "reports/fede_b2026_manual_review_6_unique/index.html",
+        "reports/fede_b2026_manual_review_6_unique_audit.json"
       ],
       "blockers": [
-        "Explicit geometric candidates only; original anchor and zone selection not adjudicated"
+        "Explicit geometric candidates only; original anchor and zone selection not adjudicated",
+        "New causal lifecycle inventory covers 36 primary zone geometries across six independent sweeps: 24 strict-close-then-later-overlap observations, 9 touches without strict opposite close, 3 untouched. These are not source-adjudicated OBs; Day 34 anchor ambiguity and original chart/audio remain unresolved. No displacement/BOS condition is encoded."
       ]
     },
     {
@@ -211,10 +222,21 @@
       "evidence": [
         "METHODOLOGY_PARALLEL_ZONES_AND_LARGE_EXECUTIONS_2026-12-03.md",
         "fede_zone_anchor_review.py",
-        "reports/fede_zone_anchor_review_2026-12-03.json"
+        "reports/fede_zone_anchor_review_2026-12-03.json",
+        "fede_b2026_ob_breaker_lifecycle_audit.py",
+        "test_fede_b2026_ob_breaker_lifecycle_audit.py",
+        "test_fede_b2026_ob_breaker_gallery.py",
+        "FEDE_B2026_OB_BREAKER_LIFECYCLE_2026-12-03.md",
+        "reports/fede_b2026_ob_breaker_lifecycle_2026-12-03.json",
+        "reports/fede_b2026_ob_breaker_zone_lifecycle_2026-12-03.csv",
+        "reports/fede_b2026_ob_breaker_anchor_lifecycle_2026-12-03.csv",
+        "fede_b2026_manual_review_gallery.py",
+        "reports/fede_b2026_manual_review_6_unique/index.html",
+        "reports/fede_b2026_manual_review_6_unique_audit.json"
       ],
       "blockers": [
-        "Explicit geometric candidates only; original anchor and zone selection not adjudicated"
+        "Explicit geometric candidates only; original anchor and zone selection not adjudicated",
+        "Breaker remains source-unresolved: the available rulebook names Breaker as a POI category but provides no verified formation, invalidation or retest criteria. The 24 primary close-then-overlap sequences are geometry observations only and are not labelled Breakers."
       ]
     },
     {
@@ -250,10 +272,21 @@
       "evidence": [
         "METHODOLOGY_PARALLEL_ZONES_AND_LARGE_EXECUTIONS_2026-12-03.md",
         "fede_zone_anchor_review.py",
-        "reports/fede_zone_anchor_review_2026-12-03.json"
+        "reports/fede_zone_anchor_review_2026-12-03.json",
+        "fede_b2026_ob_breaker_lifecycle_audit.py",
+        "test_fede_b2026_ob_breaker_lifecycle_audit.py",
+        "test_fede_b2026_ob_breaker_gallery.py",
+        "FEDE_B2026_OB_BREAKER_LIFECYCLE_2026-12-03.md",
+        "reports/fede_b2026_ob_breaker_lifecycle_2026-12-03.json",
+        "reports/fede_b2026_ob_breaker_zone_lifecycle_2026-12-03.csv",
+        "reports/fede_b2026_ob_breaker_anchor_lifecycle_2026-12-03.csv",
+        "fede_b2026_manual_review_gallery.py",
+        "reports/fede_b2026_manual_review_6_unique/index.html",
+        "reports/fede_b2026_manual_review_6_unique_audit.json"
       ],
       "blockers": [
-        "Explicit geometric candidates only; original anchor and zone selection not adjudicated"
+        "Explicit geometric candidates only; original anchor and zone selection not adjudicated",
+        "Four CISD anchor alternatives are retained separately across 48 primary candidate rows: 25 have a post-freeze close beyond by decision, 22 do not, and one next-candle-open level is unavailable. No anchor is selected pending original Day 34 chart/audio review."
       ]
     },
     {

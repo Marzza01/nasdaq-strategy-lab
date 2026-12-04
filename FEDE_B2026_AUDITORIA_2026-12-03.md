@@ -78,3 +78,14 @@ A quality-control pass found that the first 1D/1W expansion repeated the same co
 The six-event visual gallery now embeds the candidate pivot table, all candidate range pairs (collapsed by default), the three conservative FVG-POI evidence candidates, and links to the CSV inventories. It verifies six unique events, seven source chart IDs, and 210 manual decision fields still blank. The gallery is evidence-only; no Daily Bias, external range, protected swing, POI, model or trade is selected.
 
 Visual review gallery: reports/fede_b2026_manual_review_6_unique/index.html (six unique events, seven causal chart IDs, candidate HTF pivots/ranges and FVG-POI evidence embedded).
+
+
+## Order Block / Breaker lifecycle evidence (2026-12-03)
+
+The primary rulebook extraction for Day 34 relates the CISD anchor to the last opposite candle/series before displacement and calls it an Order Block. It does not resolve consistently whether the actionable anchor is the last opposite close, the next candle open, or the full extent of a multi-candle series. Day 38 names FVG/OB/Breaker as POI categories, but the available extracted material does not establish a source-verified Breaker formation, invalidation or retest rule.
+
+The new causal inventory uses 14 zone-review rows representing six independent sweeps and one alternative 15m variant of the September 25 sweep. Across the six primary events it records 36 geometric candidates: 24 strict-close-then-later-overlap observations, 9 touches without a strict opposite close, and 3 untouched zones. It also retains 48 primary CISD anchor alternatives: 25 post-freeze closes beyond by the decision, 22 without such a close, and one unavailable next-candle-open level. These are engineering observations only, not OB/Breaker labels, CISD validation, signals or trades.
+
+The six-event manual-review gallery now embeds these lifecycle and anchor alternatives. Ten focused lifecycle tests and six gallery/structure integration tests passed in the latest targeted run. Source chart/audio adjudication remains pending; F04, F05 and F07 stay in progress.
+
+Reproducible outputs: FEDE_B2026_OB_BREAKER_LIFECYCLE_2026-12-03.md; fede_b2026_ob_breaker_lifecycle_audit.py; test_fede_b2026_ob_breaker_lifecycle_audit.py; test_fede_b2026_ob_breaker_gallery.py; reports/fede_b2026_ob_breaker_zone_lifecycle_2026-12-03.csv; reports/fede_b2026_ob_breaker_anchor_lifecycle_2026-12-03.csv; reports/fede_b2026_ob_breaker_lifecycle_2026-12-03.json.
