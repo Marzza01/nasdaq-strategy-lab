@@ -1,0 +1,154 @@
+{
+  "status": "ob_zone_and_cisd_reference_separated_anchor_unresolved",
+  "source_identity": {
+    "order_block_day18": {
+      "video_id": "cxOu2bcgDjo",
+      "caption_track": "es",
+      "sha256": "28231b6a342005fb89ee3848461927df1516cb32f02643138566d49113db97c5"
+    },
+    "cisd_day34": {
+      "video_id": "9p50OI_ZkOQ",
+      "caption_track": "es",
+      "sha256": "3ced6c0631b3bc6f7a0ffad16049c63a0b35159a1f7428494edb9c0e4baa58c7"
+    },
+    "live_backtest_2025": {
+      "video_id": "QurhLU2tpns",
+      "caption_track": "es-orig",
+      "sha256": "cb0e281a28ace7c26cda1cc933c32ab5c4984859cc76811bf89a4d8300a59750"
+    }
+  },
+  "ob_zone": {
+    "historical_identification": "Last candle opposing the new directional move before MSS/CHoCH; in a bearish shift, the example uses the last bullish candle before the bearish break, and vice versa.",
+    "boundary_variants": "Draw rectangle around wick of last candle; body-only or body+wick rectangle are both mentioned as discretionary options.",
+    "stated_practice_in_day18": "Body-only marking.",
+    "refinement": "Refine from 4H to 1H to 30m to isolate the smaller reacting sub-zone.",
+    "definitive_2026_status": "unconfirmed",
+    "decisional_vs_extreme": {
+      "decisional": "Last opposing candle immediately before BOS.",
+      "extreme": "Last opposing candle before the larger trend change / full impulse.",
+      "timestamps": [
+        "00:07:49-00:09:58",
+        "00:14:12-00:14:32"
+      ],
+      "relationship": "Price may use/sweep the decisional block and then continue to the extreme block; these are separate candidate levels.",
+      "version_note": "Fede says the older high-timeframe extreme-block approach could produce too few trades and he no longer used that approach at the time of the lesson."
+    },
+    "high_quality_criteria": [
+      {
+        "rule": "Leave an inefficiency / FVG expected to be revisited or filled.",
+        "timestamps": [
+          "00:05:57-00:06:35"
+        ]
+      },
+      {
+        "rule": "Lead to a BOS that produces an MSS.",
+        "timestamps": [
+          "00:06:35-00:06:42"
+        ]
+      },
+      {
+        "rule": "Liquidity should be taken before OB formation and/or before price returns to touch the OB; the captions describe both relationships, exact order requires chart adjudication.",
+        "timestamps": [
+          "00:06:42-00:06:55"
+        ]
+      },
+      {
+        "rule": "Remain unmitigated; after use, Fede says it is no longer an area of interest.",
+        "timestamps": [
+          "00:06:55-00:07:14"
+        ]
+      }
+    ],
+    "zone_geometry_candidates": [
+      "last_full",
+      "last_body",
+      "series_full"
+    ],
+    "zone_geometry_is_not_cisd_anchor": true
+  },
+  "cisd_reference": {
+    "meaning": "Bullish-to-bearish or bearish-to-bullish change in price delivery/order flow.",
+    "order_block_relationship": "The Day 34 source says the reference is taken from the open of the candle identified as the Order Block, not simply the last candle before a conventional structure close.",
+    "body_close_requirement": "For the bullish example, candle body must close above the CISD reference; reverse for bearish context.",
+    "alternate_description": "For a bearish example, Fede usually marks the close of the last bullish candle before the first bearish candle; bullish case is inverse.",
+    "cisd_vs_choch": "CISD is a faster/earlier signal tied to key levels. CHoCH requires a clear swing-structure break. CISD can appear without CHoCH.",
+    "source_timestamps": [
+      "00:00:28-00:00:36",
+      "00:00:50-00:01:15",
+      "00:01:44-00:01:51",
+      "00:02:33-00:02:44",
+      "00:03:36-00:03:57",
+      "00:05:59-00:07:07",
+      "00:12:31-00:13:17"
+    ],
+    "live_backtest_timestamps": [
+      "00:21:06-00:21:27",
+      "00:37:22-00:37:49",
+      "00:45:59-00:46:03",
+      "00:50:35-00:51:07",
+      "00:51:49-00:52:07"
+    ],
+    "candidate_anchor_variants": [
+      "Open of the Order Block candle (Day 34, 00:01:08-00:01:15).",
+      "Close of the last bullish candle before the first bearish candle in a bearish example; bullish inverse (Day 34, 00:03:36-00:03:57).",
+      "Last opposing candle or series before liquidity take, followed by displacement beyond it (backtesting session, 00:21:13-00:21:27)."
+    ],
+    "anchor_reconciliation_status": "unresolved",
+    "anchor_reconciliation_note": "The variants may describe adjacent boundaries in a particular candle sequence, but equivalence is not established without original chart/audio. Multi-candle opposing-series selection remains open."
+  },
+  "candidate_mapping": {
+    "open_of_ob_candle": {
+      "engineering_candidate": "last_opposite_open",
+      "status": "candidate_only_not_source_adjudicated"
+    },
+    "close_of_last_opposing_candle": {
+      "engineering_candidate": "last_opposite_close",
+      "status": "candidate_only_not_source_adjudicated"
+    },
+    "first_opposing_candle_open": {
+      "engineering_candidate": "first_opposite_open",
+      "status": "not_selected_as_canonical_by_primary_source"
+    },
+    "next_completed_candle_open": {
+      "engineering_candidate": "next_completed_candle_open",
+      "status": "engineering_sensitivity_only"
+    },
+    "multi_candle_opposing_series": {
+      "engineering_candidate": "series_boundary_not_uniquely_defined",
+      "status": "unresolved"
+    }
+  },
+  "engineering_inventory": {
+    "zone_geometry_rows": 42,
+    "primary_zone_geometry_rows": 36,
+    "anchor_variant_rows": 56,
+    "primary_anchor_variant_rows": 48,
+    "source_ob_adjudications": 0,
+    "source_cisd_anchor_adjudications": 0,
+    "source_breaker_adjudications": 0
+  },
+  "separation_gate": {
+    "cisd_reference_is_not_ob_zone_boundary": true,
+    "cisd_body_close_rule_is_not_zone_mitigation_rule": true,
+    "ob_zone_body_only_preference_is_not_canonical_2026_rule": true,
+    "canonical_ob_zone_boundary_confirmed": false,
+    "canonical_cisd_anchor_confirmed": false,
+    "breaker_lifecycle_inferred_from_ob_or_cisd": false
+  },
+  "implementation_gates": {
+    "ob_detector_enabled": false,
+    "cisd_detector_enabled": false,
+    "breaker_detector_enabled": false,
+    "trade_signals": 0,
+    "backtest_trades": 0,
+    "live_orders": 0
+  },
+  "interpretation_limits": [
+    "Day18's body-only marking preference concerns the OB zone in that historical lesson; it is not a definitive 2026 boundary.",
+    "Day34's OB-open and last-opposing-close descriptions concern the CISD reference anchor; the primary source does not reconcile them.",
+    "A CISD close beyond its reference is not equivalent to an OB zone being mitigated or invalidated.",
+    "The 2025 live backtest's opposing-candle-series wording does not select a unique anchor.",
+    "Do not infer Breaker formation or lifecycle from OB/CISD geometric overlap.",
+    "No canonical candle, zone, anchor, OB, CISD or Breaker is selected from the six-event engineering inventory."
+  ]
+}
