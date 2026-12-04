@@ -256,6 +256,28 @@
         "caption_sha256": "e829a4616883551353ffffda780f61f56008273b049f43e46c09bdef59a5f7a7",
         "review": "FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md",
         "scope": "Daily/4H/1H/15m structure hierarchy, causal swing, internal/external liquidity and POI reaction"
+      },
+      "historical_2025_protected_high_day26": {
+        "title": "SMT",
+        "video_id": "l568b_-taTY",
+        "duration_seconds": 1147.12,
+        "caption_track": "es",
+        "caption_type": "YouTube auto-caption",
+        "caption_cues": 1152,
+        "caption_sha256": "0d1b233d56cb7f032dd11e59176f2f4f28d9ca9fec425649129f576814e545cb",
+        "review": "FEDE_PROTECTED_HIGH_LOW_PRIMARY_REVIEW_2026-12-04.md",
+        "scope": "One Protected High example: SMT + downside structure break + FVG/POI reaction aligned with HTF trend"
+      },
+      "historical_2025_protected_low_checklist": {
+        "title": "The Checklist That Will Make Me Rich",
+        "video_id": "1lyqcNHUeo8",
+        "upload_date": "2025-07-12",
+        "duration_seconds": 1423,
+        "caption_track": "es-orig",
+        "caption_cue_timestamps": 1414,
+        "caption_sha256": "0fcf02f451be7cd2355daedc99e997bd0c51dcad73082025cfeedb9ecab2dee9",
+        "review": "FEDE_PROTECTED_HIGH_LOW_PRIMARY_REVIEW_2026-12-04.md",
+        "scope": "One Protected Low example: sweep + 5m FVG reaction + lower-timeframe IFVG; negative example without sweep"
       }
     },
     "areas": [
@@ -296,8 +318,8 @@
       {
         "topic": "SMT / protected swings",
         "status": "concept_confirmed_swing_selection_open",
-        "confirmed": "The 2024 SMT primary video defines divergence between correlated instruments when one takes a relevant swing/liquidity level and the other fails to take its counterpart; both do not need to sweep. NQ/ES and EUR/USD/GBP/USD are examples; DXY/EURUSD inverse relationship is also referenced. SMT is confluence, not a standalone trigger. Day 26 illustrated protected high with SMT + structure break + FVG reaction. The 2024 Unicorn and 2025 ICT-mistake videos show strong SMT with SPX as a discretionary early-exit/confluence observation; no numeric threshold is given.",
-        "open": "Deterministic swing selection and actual protected high/low on six events; original chart/audio adjudication."
+        "confirmed": "The 2024 SMT primary video defines correlated-pair divergence when one instrument takes a relevant swing/liquidity level and the other fails to take its counterpart; both do not need to sweep. SMT is confluence, not a standalone trigger. Day26 gives one Protected High example: SMT aligned with HTF trend + downside structure break + FVG/POI reaction; the high is treated as protected and stop is placed above it. The 2025 four-step checklist gives one Protected Low example: low sweep + 5m FVG reaction + lower-timeframe IFVG; a low without prior liquidity take is explicitly not protected.",
+        "open": "The Day26 Protected High and 2025 Protected Low are different source/version examples and are not proven symmetric. Exact swing selector, whether SMT is required for all protected highs, Protected Low symmetry, invalidation/expiry and whether definitive 2026 uses either rule remain open. Six event rows still require manual chart/audio adjudication."
       },
       {
         "topic": "IFVG / POI path",
@@ -389,7 +411,8 @@
       "Compare the 2024 three IFVG entry patterns and A+ confirmations against the definitive 2026 models without importing historical rules automatically.",
       "Resolve CISD reference-candle and multi-candle opposing-series selection by comparing Day 34 with the July 2025 backtesting source; keep automation disabled until original chart/audio confirms the anchor.",
       "Confirm the definitive 2026 Order Block candle-selection, zone boundary, mitigation, invalidation and expiry rules; keep Day18 historical decisional/extreme and FVG/BOS/liquidity filters version-scoped until adjudicated.",
-      "Confirm definitive 2026 external/internal swing selection, causal swing rules and BOS/CHoCH body-close vs wick requirements by timeframe; keep the 2024 adjacent-candle example version-scoped."
+      "Confirm definitive 2026 external/internal swing selection, causal swing rules and BOS/CHoCH body-close vs wick requirements by timeframe; keep the 2024 adjacent-candle example version-scoped.",
+      "Resolve whether Day26's SMT-based Protected High and the 2025 checklist's sweep/FVG/IFVG Protected Low are symmetric or separate versioned rules; define swing selection, invalidation and expiry before enabling protected-swing automation."
     ],
     "tool_inventory_file": "reports/fede_tool_source_inventory_2026-12-03.json",
     "tool_inventory_count": 14,
