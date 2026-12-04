@@ -290,3 +290,10 @@ The ORB path audit separates the first strict range-breakout print, the first im
 ## IVB Model 1 VAL-to-POC bullish reload interval - 2026-12-04
 
 Fabervaale ENG's 2026-02-17 auto-caption transcript describes the bullish Model 1 reload region between VAL and POC, with acceptance/candle close below VAL as an example invalidation. The audit records the first post-breakout trade print inside the inclusive VAL-to-POC interval and the first completed 1m close below VAL as a timeframe-unspecified proxy. In the one NQZ6 2026-11-09 sample, neither event occurs for 15m, 30m or 60m ranges by 11:00 ET. The measured intervals are 27457.00-27540.00, 27481.25-27540.00 and 27602.25-27761.50 respectively. The local 68% value-area fraction is not confirmed as Fabio's setting; no tick tolerance, short-side symmetry or source candle duration is inferred. See reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json and FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md.
+
+
+## Deep Effort bid/ask reward diagnostic - 2026-12-04
+
+Fabervaale ENG's 2026-02-21 My Signature Orderflow Model video describes effort/result: volume is effort and price is result; heavy effort with weak result can indicate a potential absorption/decision area, while low effort with strong result suggests path of least resistance. It also describes equal buyer/seller effort with asymmetric result (one side rewarded, the other absorbed), pre-framed POI retests, daily Profile Framing/IVB bias gating, skipping counter-bias/unfilled/late setups, and an opposing area as contextual exhaustion/profit-taking information. The proprietary script adds order granularity; executed bid/ask totals alone cannot reproduce it or prove passive absorption.
+
+The new helper reports side reward asymmetry only as a caller-thresholded candidate. The one-day NQZ6 2026-11-09 study uses reconstructed 40-tick high-low spans, not vendor 40 Range bars; it has no MBO or manual POI/bias labels. No numeric thresholds, passive absorption or exhaustion classifier are source-confirmed. See FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md.

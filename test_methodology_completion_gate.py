@@ -179,10 +179,13 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         reviewed=self.data["fabio"]["source_inventory"]["full_transcript_sources_reviewed"]
         self.assertIn("Deep Frame Engine Nov 13 presentation (full 59:18 English en-orig auto-caption track)",reviewed)
         self.assertIn("Deep Trades Reversal Nov 25 live (full 41:06 English en-orig auto-caption track; supersedes Spanish translation)",reviewed)
+        self.assertIn("My Signature Orderflow Model (Fabervaale ENG, 11:32 English auto-caption transcript; 2026-02-21; original audio/chart not manually verified)",reviewed)
         self.assertIn("official calculation manual",self.data["fabio"]["source_inventory"]["full_transcript_or_official_manual_missing"][0])
         self.assertEqual(topics["Five structural edges"]["status"],"high_level_primary_overview")
         self.assertIn("source-bounded VSA feature module",topics["Deep Effort"]["confirmed"])
+        self.assertIn("caller-thresholded executed bid/ask reward asymmetry",topics["Deep Effort"]["confirmed"])
         self.assertIn("not the proprietary Deep-M Effort",topics["Deep Effort"]["open"])
+        self.assertIn("does not prove passive absorption or exhaustion",topics["Deep Effort"]["open"])
         drift=topics["Intraday drift / trend following"]
         self.assertIn("second-box stop-to-entry",drift["confirmed"])
         self.assertIn("short-side symmetry remain unresolved",drift["open"])
@@ -226,6 +229,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Fabio ORB/IVB causal path audit - 2026-12-04",self.doc)
         self.assertIn("Fabio IVB primary-video source separation - 2026-12-04",self.doc)
+        self.assertIn("Fabio Deep Effort bid/ask reward diagnostic - 2026-12-04",self.doc)
+        self.assertIn("FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md",self.doc)
         self.assertIn("The Model 1 bullish VAL-to-POC interval was also audited",self.doc)
         self.assertIn("reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json",self.doc)
         self.assertIn("not source-qualified retests",self.doc)

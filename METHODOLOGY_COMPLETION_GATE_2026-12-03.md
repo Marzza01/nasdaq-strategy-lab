@@ -179,3 +179,8 @@ The updated ORB path audit separates first breakout print, immediate boundary re
 ## Fabio IVB primary-video source separation - 2026-12-04
 
 The 2026-02-17 Fabervaale ENG auto-caption transcript separates Model 1 (fixed opening-range profile, bullish VAL-to-POC reload region and VAL invalidation example) from Model 2 (post-breakout/pullback orderflow confirmation at POC via zero-result aggressive sellers/absorption or seller exhaustion plus buyer momentum). In-range mean reversion is separate. The presenter quotes 65-70% Protection reach, an author claim rather than independent project validation. Official DeepCharts documentation lists 15/30/60m, 30m recommended, Protection, Ext. Avg, Ext. Std-1, Zones and daily bias. Exact thresholds, candle duration and proprietary formulas remain open. See reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json.
+
+
+## Fabio Deep Effort bid/ask reward diagnostic - 2026-12-04
+
+The 2026-02-21 source video describes VSA effort/result and equal buyer/seller effort with asymmetric price result. A caller-thresholded bid/ask reward helper and causal prior-20-bar VSA sensitivity study were added. On 1,710 reconstructed NQ 40-tick-span bars, central VSA produced 3 high-effort/weak-result and 382 low-effort/strong-result observations; baseline side diagnostics produced 761 balanced-effort/result-asymmetry, 59 dominant-aggression/not-rewarded and 426 dominant-aggression/rewarded. These are not passive absorption/exhaustion proof. The data are not vendor 40 Range bars and contain no MBO/order granularity. See FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md.

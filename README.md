@@ -1,3 +1,4 @@
+- Fabio Deep Effort: FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md adds executed bid/ask reward-asymmetry diagnostics and causal VSA sensitivity; no passive-absorption proof or proprietary Deep Effort reproduction.
 # Nasdaq Strategy Lab
 
 ## Canonical project architecture — exactly three top-level models

@@ -1,6 +1,10 @@
 import unittest
 
-from fabio_deep_effort_vsa import classify_effort_result, evaluate_context_gate
+from fabio_deep_effort_vsa import (
+    classify_effort_result,
+    classify_aggressor_reward,
+    evaluate_context_gate,
+)
 
 
 class FabioDeepEffortVSATests(unittest.TestCase):
@@ -48,6 +52,58 @@ class FabioDeepEffortVSATests(unittest.TestCase):
                 weak_result_ticks=5,
                 strong_result_ticks=4,
             )
+
+    def side_result(self, bid, ask, progress, **overrides):
+        params = {
+            "balanced_effort_low": 0.8,
+            "balanced_effort_high": 1.25,
+            "dominant_effort_ratio": 1.5,
+            "min_result_ticks": 4,
+        }
+        params.update(overrides)
+        return classify_aggressor_reward(bid, ask, progress, **params)
+
+    def test_balanced_effort_with_upward_result_marks_buyers_rewarded_candidate(self):
+        result = self.side_result(100, 100, 8)
+        self.assertEqual(result["effort_state"], "balanced")
+        self.assertEqual(result["observation"], "balanced_effort_result_asymmetry")
+        self.assertEqual(result["rewarded_side"], "buyers")
+        self.assertEqual(result["unrewarded_side_candidate"], "sellers")
+        self.assertFalse(result["passive_absorption_proven"])
+        self.assertFalse(result["trade_signal"])
+
+    def test_balanced_effort_with_downward_result_marks_sellers_rewarded_candidate(self):
+        result = self.side_result(100, 100, -8)
+        self.assertEqual(result["rewarded_side"], "sellers")
+        self.assertEqual(result["unrewarded_side_candidate"], "buyers")
+        self.assertEqual(result["interpretation"], "sellers_rewarded_buyers_not_rewarded_candidate")
+
+    def test_dominant_buy_aggression_against_downward_result_is_not_rewarded(self):
+        result = self.side_result(100, 200, -8)
+        self.assertEqual(result["effort_state"], "buyers_dominant")
+        self.assertEqual(result["observation"], "dominant_aggression_not_rewarded")
+        self.assertEqual(result["unrewarded_side_candidate"], "buyers")
+        self.assertFalse(result["passive_absorption_proven"])
+        self.assertFalse(result["order_granularity_available"])
+
+    def test_dominant_seller_aggression_with_downward_result_is_rewarded(self):
+        result = self.side_result(200, 100, -8)
+        self.assertEqual(result["effort_state"], "sellers_dominant")
+        self.assertEqual(result["observation"], "dominant_aggression_rewarded")
+        self.assertEqual(result["rewarded_side"], "sellers")
+
+    def test_dominant_aggression_with_weak_result_is_only_a_candidate(self):
+        result = self.side_result(100, 200, 1)
+        self.assertEqual(result["observation"], "dominant_aggression_weak_result")
+        self.assertEqual(result["interpretation"], "potential_absorption_or_decision_area_not_proven")
+
+    def test_side_effort_thresholds_and_sizes_are_validated(self):
+        with self.assertRaisesRegex(ValueError, "at least one executed side"):
+            self.side_result(0, 0, 0)
+        with self.assertRaisesRegex(ValueError, "integer quantities"):
+            self.side_result(10.5, 10, 8)
+        with self.assertRaisesRegex(ValueError, "balanced effort bounds"):
+            self.side_result(100, 100, 8, balanced_effort_high=1.6)
 
     def test_context_gate_requires_all_four_source_conditions(self):
         result = evaluate_context_gate(

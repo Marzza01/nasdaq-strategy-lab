@@ -512,7 +512,8 @@
         "5 Edges that refuse to die",
         "Exposing my Risk Management Protocol",
         "Deep Frame Engine Nov 13 presentation (full 59:18 English en-orig auto-caption track)",
-        "Deep Trades Reversal Nov 25 live (full 41:06 English en-orig auto-caption track; supersedes Spanish translation)"
+        "Deep Trades Reversal Nov 25 live (full 41:06 English en-orig auto-caption track; supersedes Spanish translation)",
+        "My Signature Orderflow Model (Fabervaale ENG, 11:32 English auto-caption transcript; 2026-02-21; original audio/chart not manually verified)"
       ],
       "full_transcript_or_official_manual_missing": [
         "Deep Frame Engine official calculation manual and original audio/chart adjudication",
@@ -571,9 +572,9 @@
       },
       {
         "topic": "Deep Effort",
-        "status": "primary_video_partial_vendor_spec",
-        "confirmed": "VSA effort/result, granular orderflow, absorption vs low-effort progress, trigger/retest areas, daily bias gate, unfilled/countertrend/timing filters; partial+runner example. A source-bounded VSA feature module now compares volume effort with price result and enforces pre-framed POI, bias alignment, retest and timing gates for manual review only; numeric thresholds remain caller-supplied.",
-        "open": "Formula, input data/thresholds, exact zones/stops and current version mapping to NASDAQ Effort/Deep-M Effort. No Fabio-defined numeric threshold is available; passive absorption still requires MBO/visual evidence. The module is descriptive only and is not the proprietary Deep-M Effort or NASDAQ Effort indicator."
+        "status": "primary_video_vendor_spec_and_side_effort_sensitivity_partial",
+        "confirmed": "VSA effort/result, granular orderflow, absorption vs low-effort progress, trigger/retest areas, daily bias gate, unfilled/countertrend/timing filters; partial+runner example. A source-bounded VSA feature module now compares volume effort with price result and enforces pre-framed POI, bias alignment, retest and timing gates for manual review only; numeric thresholds remain caller-supplied. The VSA module now includes caller-thresholded executed bid/ask reward asymmetry. On 1,710 complete reconstructed NQ 40-tick-span bars, the central VSA setting reports 3 high-effort/weak-result and 382 low-effort/strong-result observations; the baseline side setting reports 761 balanced-effort/result-asymmetry, 59 dominant-aggression/not-rewarded and 426 dominant-aggression/rewarded. Sensitivity ranges are recorded.",
+        "open": "Formula, input data/thresholds, exact zones/stops and current version mapping to NASDAQ Effort/Deep-M Effort. No Fabio-defined numeric threshold is available; passive absorption still requires MBO/visual evidence. The module is descriptive only and is not the proprietary Deep-M Effort or NASDAQ Effort indicator. This is not the vendor 40 Range chart and uses no MBO/order granularity. Executed-side asymmetry does not prove passive absorption or exhaustion. One session only; numeric thresholds, POI/bias labels, source chart adjudication and multi-session validation remain open."
       },
       {
         "topic": "Deep Trades / MBO",
