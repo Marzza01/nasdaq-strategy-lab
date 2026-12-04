@@ -2,7 +2,7 @@
   "summary": {
     "variants": 7,
     "sweeps": 6,
-    "exact_htf_context": 6,
+    "exact_htf_context": 7,
     "gate_status": {
       "needs_manual_evidence": 7
     },
@@ -15627,9 +15627,9 @@
         "level_price": 30827.5,
         "ifvg_body_close_confirmed": true
       },
-      "context_reference_et": "2026-09-25T10:05:00-04:00",
-      "context_event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
-      "context_is_exact_decision": false,
+      "context_reference_et": "2026-09-25T10:15:00-04:00",
+      "context_event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "context_is_exact_decision": true,
       "prior_day": [
         30780.0,
         30827.5,
@@ -15645,7 +15645,7 @@
       "htf_observations": {
         "15": {
           "prewindow_end": "2026-09-25T09:30:00-04:00",
-          "decision_end": "2026-09-25T10:00:00-04:00",
+          "decision_end": "2026-09-25T10:15:00-04:00",
           "prewindow_ohlc": [
             30898.75,
             30900.0,
@@ -15653,10 +15653,10 @@
             30819.5
           ],
           "decision_ohlc": [
-            30876.75,
-            30926.25,
-            30847.75,
-            30900.0
+            30899.5,
+            30906.0,
+            30735.0,
+            30741.25
           ],
           "new_completed_bar": true
         },

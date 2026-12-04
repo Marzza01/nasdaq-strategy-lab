@@ -10,7 +10,7 @@ def inputs():
     def csv(name):return pd.read_csv(R/name,keep_default_na=False).to_dict("records")
     def read(name):return json.loads((R/name).read_text(encoding="utf-8"))
     return [csv("fede_b2026_priority_chronology_audit_2026-11-30.csv"),
-        read("fede_daily_bias_priority_review_2026-12-03.json"),
+        read("fede_exact_variant_context_2026-12-03.json"),
         csv("fede_b2026_poi_contact_summary_2026-12-03.csv"),
         read("fede_smt_event_context_review_2026-12-03.json")["rows"],
         read("fede_zone_anchor_review_2026-12-03.json"),
@@ -25,7 +25,7 @@ class IntegratedTests(unittest.TestCase):
         self.assertEqual(a,json.loads(OUT.read_text())["rows"])
         self.assertEqual(len(a),7)
         self.assertEqual(len({r["sweep_group_id"] for r in a}),6)
-        self.assertEqual(sum(r["context_is_exact_decision"] for r in a),6)
+        self.assertEqual(sum(r["context_is_exact_decision"] for r in a),7)
         for r in a:
             self.assertLessEqual(pd.Timestamp(r["context_reference_et"]),pd.Timestamp(r["decision_et"]))
             self.assertTrue(all(v is None for v in r["manual_review"].values()))

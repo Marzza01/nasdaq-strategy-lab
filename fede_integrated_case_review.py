@@ -27,7 +27,8 @@ def unique(rows,key):
 
 def build(events,bias,poi,smt,zones,structure,targets,entry):
     by_event=unique(events,"event_id")
-    b=unique(bias,"sweep_group_id")
+    b=unique(bias,"event_id")
+    if set(b)!=set(by_event):raise ValueError("exact bias cohort mismatch")
     t=unique(targets,"event_id")
     e=unique(entry,"event_id")
     if set(t)!=set(by_event) or set(e)!=set(by_event):
@@ -38,15 +39,15 @@ def build(events,bias,poi,smt,zones,structure,targets,entry):
     output=[]
     for event_id,a in by_event.items():
         cut=stamp(a["ifvg_available_at_et"])
-        ctx=b[a["sweep_group_id"]]
+        ctx=b[event_id]
+        if ctx["sweep_group_id"]!=a["sweep_group_id"]:raise ValueError("sweep mismatch")
         target=t[event_id]; boundary=e[event_id]
         if stamp(target["decision"])!=cut or stamp(boundary["candidate_timestamp"])!=cut:
             raise ValueError("decision mismatch")
-        if stamp(ctx["decision_at"])>cut:
-            raise ValueError("shared context from future")
+        if stamp(ctx["decision_at"])!=cut:
+            raise ValueError("exact decision context required")
         if any(stamp(x["decision_end"])>cut for x in ctx["timeframes"].values()):
             raise ValueError("future HTF candle")
-        # The earlier primary context is retained with its own timestamp, not relabeled as current.
         obs={}
         for name,collection,k in (("poi",poi,"decision_et"),("smt",smt,"decision"),("zones",zones,"decision"),("structure",structure,"decision_et")):
             rows=[r for r in collection if r["event_id"]==event_id]
@@ -76,7 +77,7 @@ def main():
     def csv(name):return pd.read_csv(R/name,keep_default_na=False).to_dict("records")
     def read(name):return json.loads((R/name).read_text(encoding="utf-8"))
     rows=build(csv("fede_b2026_priority_chronology_audit_2026-11-30.csv"),
-        read("fede_daily_bias_priority_review_2026-12-03.json"),csv("fede_b2026_poi_contact_summary_2026-12-03.csv"),
+        read("fede_exact_variant_context_2026-12-03.json"),csv("fede_b2026_poi_contact_summary_2026-12-03.csv"),
         read("fede_smt_event_context_review_2026-12-03.json")["rows"],read("fede_zone_anchor_review_2026-12-03.json"),
         read("fede_structure_range_review_2026-12-03.json")["rows"],read("fede_b2026_decision_target_review/evidence.json"),
         csv("fede_b2026_priority_entry_boundary_audit_2026-11-29.csv"))
