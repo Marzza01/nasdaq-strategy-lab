@@ -130,9 +130,15 @@
       "matrix_ids": [
         "F06"
       ],
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "in_progress",
+      "evidence": [
+        "METHODOLOGY_PARALLEL_SMT_RANGE_CANDLE_2026-12-03.md",
+        "fede_smt_event_context_review.py",
+        "reports/fede_smt_event_context_review_2026-12-03.json"
+      ],
+      "blockers": [
+        "Original SMT mapping, relevant swing and objective expiry remain unverified"
+      ]
     },
     {
       "id": "F07",
@@ -325,12 +331,16 @@
       "matrix_ids": [
         "A12"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "evidence": [
-        "METHODOLOGY_F01_A01_PREVIEW_AND_VENDOR_EVIDENCE_2026-12-03.md"
+        "METHODOLOGY_F01_A01_PREVIEW_AND_VENDOR_EVIDENCE_2026-12-03.md",
+        "METHODOLOGY_PARALLEL_SMT_RANGE_CANDLE_2026-12-03.md",
+        "fabio_range40_effort_review.py",
+        "reports/fabio_range40_effort_review_2026-12-03.json"
       ],
       "blockers": [
-        "Vendor documentation located; source dependency only, task remains pending in original order"
+        "Vendor documentation located; source dependency only, task remains pending in original order",
+        "Experimental 40-tick span only; proprietary zones and moving average unavailable"
       ]
     },
     {
@@ -341,9 +351,15 @@
       "matrix_ids": [
         "A13"
       ],
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "in_progress",
+      "evidence": [
+        "METHODOLOGY_PARALLEL_SMT_RANGE_CANDLE_2026-12-03.md",
+        "fabio_range40_effort_review.py",
+        "reports/fabio_range40_effort_review_2026-12-03.json"
+      ],
+      "blockers": [
+        "Executed aggression/result only; no passive absorption or exhaustion label"
+      ]
     },
     {
       "id": "A08",
@@ -353,9 +369,15 @@
       "matrix_ids": [
         "A09"
       ],
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "in_progress",
+      "evidence": [
+        "METHODOLOGY_PARALLEL_SMT_RANGE_CANDLE_2026-12-03.md",
+        "fabio_candle_profile_context_review.py",
+        "reports/fabio_candle_profile_context_review_2026-12-03.json"
+      ],
+      "blockers": [
+        "Adjacent profile descriptors; original trigger and multi-session evidence pending"
+      ]
     },
     {
       "id": "A09",
