@@ -112,6 +112,10 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         ob_area={x["topic"]:x for x in self.data["fede"]["areas"]}["Order Blocks"]
         self.assertIn("decisional OB",ob_area["confirmed"])
         self.assertIn("refinement changes mitigation",ob_area["open"])
+        self.assertIn("Day18 OB zone geometry and Day34 CISD reference anchor are separate",ob_area["confirmed"])
+        self.assertIn("CISD anchor evidence does not settle the OB zone boundary",ob_area["open"])
+        self.assertIn("body close beyond the CISD reference is not an OB mitigation/invalidation rule",cisd["confirmed"])
+        self.assertIn("do not use either to set OB zone geometry or mitigation",cisd["open"])
         breaker_source=sources["historical_2025_breaker_poi_crosscheck"]
         self.assertEqual(breaker_source["video_id"],"2AX0Qx054CQ")
         breaker_area={x["topic"]:x for x in self.data["fede"]["areas"]}["Breaker Blocks"]
@@ -191,6 +195,9 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("FEDE_CISD_PRIMARY_SOURCE_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Day18's historical OB criteria",self.doc)
+        self.assertIn("Fede Order Block zone vs CISD reference - 2026-12-04",self.doc)
+        self.assertIn("42 zone geometries and 56 anchor variants",self.doc)
+        self.assertIn("FEDE_OB_CISD_ANCHOR_SEPARATION_2026-12-04.md",self.doc)
         self.assertIn("Confirm definitive 2026 external/internal swing selection",self.doc)
         self.assertIn("FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Resolve whether Day26's SMT-based Protected High",self.doc)
