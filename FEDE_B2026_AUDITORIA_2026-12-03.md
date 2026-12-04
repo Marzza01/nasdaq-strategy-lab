@@ -143,3 +143,8 @@ The execution validator distinguishes the source-described Model 3 retracement f
 ## Protected High/Low event worksheet (2026-12-03)
 
 A six-event manual worksheet is now generated from the primary event packet and linked in the six-event gallery. It contains eight source-grounded review fields plus source-frame, source-audio and reviewer-rationale fields. All 6 rows remain pending and all reviewer fields are blank; this is a review aid, not a protected-swing selection. The gallery integration tests verify the worksheet is present and fail closed if any manual field is populated.
+
+
+## Breaker source-scope cross-check (2026-12-03)
+
+A keyword search across the ten recovered Spanish auto-caption VTTs found "Breaker/Breaker block" only in Day 38 (09:09-09:13 and 12:55-12:57), where it is named as a possible POI category. No reviewed caption defines formation, invalidation, retest or expiry. This bounds the current source search; it does not establish that unreviewed lessons or original audio contain no further rules. The 24 close-then-overlap observations remain unlabelled geometry, not validated Breakers.

@@ -224,8 +224,9 @@ def build_audit():
             "opposite close versus next candle open/zone extent."
         ),
         "source_breaker_rule_evidence": (
-            "The reviewed rulebook mentions Breaker as a POI category but does not provide a verified "
-            "formation, invalidation, or retest rule in the available extraction."
+            "A cross-caption search of all ten recovered Spanish VTT sources found Breaker/Breaker block only in Day 38 "
+            "(09:09-09:13 and 12:55-12:57), where it is named as a possible POI category. No reviewed caption defines "
+            "formation, invalidation, retest, or expiry; unreviewed lessons and original audio may contain additional rules."
         ),
         "engineering_proxy_definition": (
             "The source zone review inventories the last consecutive opposite-candle series before freeze, "
@@ -240,6 +241,7 @@ def build_audit():
         "live_orders": 0,
         "limitations": [
             "The original Day 34 chart/audio anchor selection remains unverified.",
+            "The ten-source Breaker keyword scan covers recovered Spanish auto-captions only; unreviewed lessons and original audio may contain additional lifecycle rules.",
             "The current geometric inventory does not test a source-defined displacement or BOS condition.",
             "A strict close beyond a candidate zone followed by later overlap is only a lifecycle observation, not a Breaker label.",
             "Three candidate zone extents (last candle full range, last candle body, consecutive series full range) are sensitivities, not interchangeable source rules.",
@@ -354,7 +356,7 @@ def write_report():
         "",
         "The recovered Day 18 Spanish captions (02:57-03:51; 05:58-06:55; 08:16-08:48) describe the historical OB model as the last opposite candle or candle series before the change in trend. Its older high-quality criteria include an associated inefficiency/FVG, a BOS that produces MSS, liquidity taken before price returns to the zone, and no prior mitigation. The lesson distinguishes an extreme OB before the full move from a decisional OB immediately before BOS. The speaker later says he no longer uses the old wait-for-HTF-OB approach as a mandatory entry model because it can leave too few opportunities. These are source-described historical criteria, not automatically imposed B-2026 filters. Exact body/wick boundaries remain visually dependent.",
         "",
-        "The Day 38 captions (09:04-09:16) name FVG, OB and Breaker as possible POI categories, with emphasis on FVG/OB. They do not define Breaker formation, invalidation, retest or expiry. The 24 close-then-overlap observations remain geometry candidates only and are not labelled Breakers.",
+        "A cross-source keyword audit of all ten recovered Spanish auto-caption VTTs finds Breaker/Breaker block only in Day 38 at 09:09-09:13 and 12:55-12:57. Both contexts list it as a possible POI category, not a lifecycle definition; the other nine recovered captions contain no matching term. This search is limited to the ten recovered VTTs and does not prove that unreviewed lessons or original audio contain no further rules. The 24 close-then-overlap observations remain geometry candidates only and are not labelled Breakers.",
         "",
         "The Day 34 captions (03:43-05:31) add that Fede usually marks the close of the last opposite candle before the first candle in the new direction, while also mentioning opening/previous-close alternatives. Body close beyond the level is required. This narrows the source evidence but does not select one universal anchor; the four existing alternatives remain in the manual packet.",
         "",
