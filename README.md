@@ -18,6 +18,7 @@
 - Fede Protected High/Low: FEDE_PROTECTED_SWING_SOURCE_PROTOCOL_2026-12-04.md separates the Day26 Protected High, 2025 Protected Low and objective-expiring SMT confluence; protected-swing lifecycle remains manual.
 - Fede OB/CISD: FEDE_OB_CISD_ANCHOR_SEPARATION_2026-12-04.md separates Day18 Order Block zone geometry from Day34 CISD reference-anchor variants; neither boundary is canonical for definitive 2026.
 - Fede Breaker: FEDE_BREAKER_SOURCE_GATE_2026-12-04.md records the partial prior-structure-break/rejection definition; FVG overlap and close-then-overlap geometry alone do not qualify a Breaker.
+- Fabio Auction Market Theory: FABIO_AUCTION_ACCEPTANCE_CAUSAL_GUARD_2026-12-04.md records a causal 77-interval NQ value-area observation; no acceptance or failed-auction classifier is enabled.
 ## Current verified status - 2026-12-04
 
 This section supersedes older dated status summaries; historical diagnostics below
