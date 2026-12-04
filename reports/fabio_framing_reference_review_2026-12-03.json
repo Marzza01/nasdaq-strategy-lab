@@ -1,0 +1,38 @@
+{
+  "target_date": "2026-11-10",
+  "decision_cutoff_et": "2026-11-10T09:30:00-05:00",
+  "selected_dates": [
+    "2026-11-09"
+  ],
+  "profiles": [
+    {
+      "session_date": "2026-11-09",
+      "symbol": "NQZ6",
+      "print_records": 488749,
+      "contracts": 526348,
+      "bid_executed_volume": 263825,
+      "ask_executed_volume": 262523,
+      "net_delta": -1302,
+      "rth_minutes_with_prints": 390,
+      "rth_minute_print_coverage_pct": 100.0,
+      "first_print_et": "2026-11-09T09:30:00-05:00",
+      "last_print_et": "2026-11-09T15:59:59.999006-05:00",
+      "profile_available_at_et": "2026-11-09T16:00:00-05:00",
+      "profile_high": 28129.25,
+      "profile_low": 27316.25,
+      "poc": 27940.0,
+      "val": 27799.5,
+      "vah": 28087.5,
+      "value_area_fraction": 0.68,
+      "price_levels": 3241
+    }
+  ],
+  "comparisons": [],
+  "composite": null,
+  "status": "one_prior_profile_only",
+  "coverage_note": "390 observed print minutes per selected ordinary cash session; not independent feed completeness",
+  "merge_requested": false,
+  "regime_manual": null,
+  "bias_manual": null,
+  "eligible_for_trade_signal": false
+}

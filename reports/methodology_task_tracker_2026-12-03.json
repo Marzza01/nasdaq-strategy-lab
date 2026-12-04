@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "policy": "Lista literal numeral 5; orden conservado por grupo; estudio de dependencias permitido sin cerrar tareas fuera de orden; ninguna tarea completa sin evidencia y criterio de aceptacion; no P&L ni live hasta validacion",
+  "version": 2,
+  "policy": "Lista literal numeral 5; orden de IDs y validacion final conservados; investigacion y desarrollo tecnico paralelos autorizados; ninguna tarea completa sin evidencia y criterio de aceptacion; no P&L ni live hasta validacion",
   "tasks": [
     {
       "id": "F01",
@@ -57,9 +57,15 @@
         "F02",
         "F03"
       ],
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "in_progress",
+      "evidence": [
+        "METHODOLOGY_PARALLEL_DEVELOPMENT_2026-12-03.md",
+        "fede_structure_range_review.py",
+        "reports/fede_structure_range_review_2026-12-03.json"
+      ],
+      "blockers": [
+        "Seleccion de rango externo y estructura original pendiente; pares candidatos no son estructura adjudicada"
+      ]
     },
     {
       "id": "F03",
@@ -70,9 +76,15 @@
         "F02",
         "F06"
       ],
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "in_progress",
+      "evidence": [
+        "METHODOLOGY_PARALLEL_DEVELOPMENT_2026-12-03.md",
+        "fede_structure_range_review.py",
+        "reports/fede_structure_range_review_2026-12-03.json"
+      ],
+      "blockers": [
+        "Se observan cruces de limites candidatos; falta seleccionar swing protegido segun fuente"
+      ]
     },
     {
       "id": "F04",
@@ -219,9 +231,15 @@
       "matrix_ids": [
         "A02"
       ],
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "in_progress",
+      "evidence": [
+        "METHODOLOGY_PARALLEL_DEVELOPMENT_2026-12-03.md",
+        "fabio_framing_reference_review.py",
+        "reports/fabio_framing_reference_review_2026-12-03.json"
+      ],
+      "blockers": [
+        "Una sola sesion real; seleccion de fusiones y migracion multisesion pendientes"
+      ]
     },
     {
       "id": "A03",
@@ -231,9 +249,15 @@
       "matrix_ids": [
         "A04"
       ],
-      "status": "pending",
-      "evidence": [],
-      "blockers": []
+      "status": "in_progress",
+      "evidence": [
+        "METHODOLOGY_PARALLEL_DEVELOPMENT_2026-12-03.md",
+        "fabio_opening_range_review.py",
+        "reports/fabio_opening_range_review_2026-12-03.json"
+      ],
+      "blockers": [
+        "Geometria y perfil observables; reglas ORB originales pendientes"
+      ]
     },
     {
       "id": "A04",
@@ -243,12 +267,16 @@
       "matrix_ids": [
         "A03"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "evidence": [
-        "METHODOLOGY_F01_A01_PREVIEW_AND_VENDOR_EVIDENCE_2026-12-03.md"
+        "METHODOLOGY_F01_A01_PREVIEW_AND_VENDOR_EVIDENCE_2026-12-03.md",
+        "METHODOLOGY_PARALLEL_DEVELOPMENT_2026-12-03.md",
+        "fabio_opening_range_review.py",
+        "reports/fabio_opening_range_review_2026-12-03.json"
       ],
       "blockers": [
-        "Vendor documentation located; source dependency only, task remains pending in original order"
+        "Vendor documentation located; source dependency only, task remains pending in original order",
+        "IVB parcial: proyecciones, proteccion, zonas y sesgo propietario no implementados"
       ]
     },
     {
