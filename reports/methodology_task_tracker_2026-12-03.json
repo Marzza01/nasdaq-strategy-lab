@@ -1336,7 +1336,8 @@
         "reports/methodology_completion_gate_2026-12-03.json",
         "FABIO_MBO_DATA_ACCESS_AND_SAMPLE_AUDIT_2026-12-04.md",
         "METHODOLOGY_FABIO_PUBLIC_MBO_BOUNDARY_2026-12-04.md",
-        "test_import_databento_mbo_boundary.py"
+        "test_import_databento_mbo_boundary.py",
+        "test_import_databento_mbo_boundary.py now asserts that the 11 T-only public-excerpt records remain 11 separate executions (17 contracts) despite identical timestamps/sequence, with individual sizes and bid/ask totals preserved; mixed T/F input still rejects atomically. Five focused MBO boundary/access tests pass. Synthetic regression only, not acquired NQ history or full MBO replay."
       ],
       "evidence_notes": [
         "FABIO_MBO_DATA_ACCESS_AND_SAMPLE_AUDIT_2026-12-04.md ? no source-authorized NQ/MNQ MBO sample or validated parser is available; awaiting the vendor sample on 2026-12-05 or separately authorized CME data."
