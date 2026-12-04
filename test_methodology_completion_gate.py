@@ -88,6 +88,19 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("exact block/area where price previously broke structure",breaker["confirmed"])
         self.assertIn("invalidation, mitigation or expiry",breaker["open"])
 
+    def test_cisd_primary_source_rule_is_partial_and_anchor_open(self):
+        sources=self.data["fede"]["source_inventory"]
+        day34=sources["historical_2025_cisd_day34_video"]
+        self.assertEqual(day34["video_id"],"9p50OI_ZkOQ")
+        backtest=sources["historical_2025_cisd_backtesting_video"]
+        self.assertEqual(backtest["video_id"],"QurhLU2tpns")
+        self.assertEqual(backtest["caption_cue_timestamps"],2956)
+        cisd={x["topic"]:x for x in self.data["fede"]["areas"]}["CISD"]
+        self.assertEqual(cisd["status"],"partial_anchor_unresolved")
+        self.assertIn("Order Block",cisd["confirmed"])
+        self.assertIn("body close",cisd["confirmed"])
+        self.assertIn("multi-candle opposing series",cisd["open"])
+
     def test_fabio_methods_are_separated_and_mbo_gap_is_explicit(self):
         topics={x["topic"]:x for x in self.data["fabio"]["areas"]}
         self.assertEqual(topics["Deep Trades / MBO"]["status"],"vendor_spec_confirmed_nq_sample_and_parser_blocked")
@@ -105,6 +118,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Confirm the definitive 2026 Daily Bias calculation",self.doc)
         self.assertIn("2025 continuation/rebalance IFVG models",self.doc)
         self.assertIn("Compare the 2024 three IFVG entry patterns",self.doc)
+        self.assertIn("exact CISD candle/anchor",self.doc)
+        self.assertIn("FEDE_CISD_PRIMARY_SOURCE_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
 

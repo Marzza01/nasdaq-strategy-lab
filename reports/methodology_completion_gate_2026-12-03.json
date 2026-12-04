@@ -181,6 +181,28 @@
         "caption_sha256": "a88100ae6bfe4f58fa4ace24d53f75340aad1370bb53a935de4c2134e7e26af1",
         "review": "FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md",
         "scope": "Historical 2024 A+ framework; four confirmations described in captions, IFVG is execution trigger"
+      },
+      "historical_2025_cisd_day34_video": {
+        "title": "CISD",
+        "video_id": "9p50OI_ZkOQ",
+        "duration_seconds": 1208.84,
+        "caption_track": "es",
+        "caption_type": "YouTube auto-caption",
+        "caption_cues": 1270,
+        "caption_sha256": "3ced6c0631b3bc6f7a0ffad16049c63a0b35159a1f7428494edb9c0e4baa58c7",
+        "review": "FEDE_CISD_PRIMARY_SOURCE_REVIEW_2026-12-04.md",
+        "scope": "Primary 2025 definition; OB-related reference and body-close rule partial; anchor/candle selection unresolved"
+      },
+      "historical_2025_cisd_backtesting_video": {
+        "title": "Sesion de Backtesting Day Trading 80% WinRate (2025)",
+        "video_id": "QurhLU2tpns",
+        "upload_date": "2025-07-20",
+        "duration_seconds": 3325,
+        "caption_track": "es-orig",
+        "caption_cue_timestamps": 2956,
+        "caption_sha256": "cb0e281a28ace7c26cda1cc933c32ab5c4984859cc76811bf89a4d8300a59750",
+        "review": "FEDE_CISD_PRIMARY_SOURCE_REVIEW_2026-12-04.md",
+        "scope": "Primary 2025 live backtesting corroboration; last opposing candle/series and displacement beyond; exact anchor not explicit"
       }
     },
     "areas": [
@@ -214,8 +236,8 @@
       {
         "topic": "CISD",
         "status": "partial_anchor_unresolved",
-        "confirmed": "Day 34: usual anchor is close of last opposite candle before first candle in new direction; body close beyond level required; opening/previous-close alternatives mentioned. The August 2025 IFVG two-model video mentions Change in State of Delivery as a possible additional confirmation but does not define its anchor.",
-        "open": "Which anchor is canonical and how a multi-candle opposite series is selected; chart-by-chart validation. A third-party Scribd mirror of a course text with an internally dated 2024-03-01 plan says to use the open of the OB candle, while the 2025 Day 34 primary caption usually describes the close of the last opposite candle; retain a version conflict until primary audio/chart evidence resolves it.",
+        "confirmed": "Day 34 defines CISD/SIST as a bullish/bearish change in delivery/order flow linked to an Order Block; the reference is described as the OB candle open and a body close beyond the reference is required. A bearish example also marks the close of the last bullish candle before the first bearish candle (bullish inverse). CISD is faster/earlier than CHoCH and may occur without a full swing-structure break. The July 2025 backtest describes the last opposing candle/series before a liquidity take and displacement beyond it; it supports CISD as HTF-POI + low-TF manipulation confluence, not a standalone entry.",
+        "open": "Which exact candle/zone anchor is canonical across the OB-open and last-opposing-candle-close descriptions; whether those boundaries coincide in Fede's chart; selection of a multi-candle opposing series; invalidation/expiry; and whether definitive 2026 still requires CISD. Original chart/audio adjudication remains required.",
         "secondary_lead_file": "reports/fede_secondary_breaker_lead_2026-12-03.json"
       },
       {
@@ -311,7 +333,8 @@
       "50/50 caption recovery is a source inventory milestone, not chart-event adjudication; keep source-matched audio/chart selection as a separate gate.",
       "Model 3 visual review and risk-plan slide are source-confirmed; six-event gallery remains a separate manual adjudication gate.",
       "Reconcile 19:45 chart measurement 2.55R with nearby automatic caption approximately 1:1.3 before treating example R:R as evidence.",
-      "Compare the 2024 three IFVG entry patterns and A+ confirmations against the definitive 2026 models without importing historical rules automatically."
+      "Compare the 2024 three IFVG entry patterns and A+ confirmations against the definitive 2026 models without importing historical rules automatically.",
+      "Resolve CISD reference-candle and multi-candle opposing-series selection by comparing Day 34 with the July 2025 backtesting source; keep automation disabled until original chart/audio confirms the anchor."
     ],
     "tool_inventory_file": "reports/fede_tool_source_inventory_2026-12-03.json",
     "tool_inventory_count": 14,
