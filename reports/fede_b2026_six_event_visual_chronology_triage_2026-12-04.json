@@ -9,9 +9,10 @@
     "decision_charts_reviewed": 7,
     "one_minute_context_chart_added": "reports\\fede_b2026_chart_review_v2\\at_ifvg\\2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197.svg",
     "one_minute_context_chart_sha256": "1cbf478b6b3a1995b8a8cd3af2b7884d5bfe18fd429f9969b4e5239de2171a92",
-    "review_method": "Rendered all seven at-IFVG decision SVGs at native 1400x760 and visually reviewed them; added a 1m price-context chart for the 2026-07-31 5m IFVG event.",
+    "review_method": "Rendered all seven at-IFVG decision SVGs at native 1400x760 and visually reviewed them; added a 1m price-context chart for the 2026-07-31 event, but its visual rendering did not complete.",
     "one_minute_context_bar_count": 35,
-    "one_minute_context_event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197"
+    "one_minute_context_event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+    "one_minute_context_visual_review_status": "file_and_sha256_verified_not_visually_rendered"
   },
   "summary": {
     "within_candidate_window_distinct_bar_sequence": 1,
@@ -26,7 +27,8 @@
     "trade_signals": 0,
     "backtest_trades": 0,
     "live_trading_authorized": false,
-    "chronology_only_visual_crosschecks": 1
+    "chronology_only_visual_crosschecks": 1,
+    "same_bar_ambiguities_without_local_subminute_data": 3
   },
   "event_reviews": [
     {
@@ -122,7 +124,7 @@
       "target_proxy_price": 28410.0,
       "target_proxy_distance_points": 159.25,
       "visual_chronology_status": "chronology_only_pass_candidate",
-      "visual_note": "A separate 1m context chart and the 5m decision chart visually confirm the 10:07 penetration below 28212.50, 10:21 reclaim and 10:30 5m IFVG close at 28250.75 on distinct bars. Target proxy is previous-day high 28410.00, not confirmed as Fede's target. HTF bias, FVG/POI selection, definitive-2026 IFVG rule, actual entry, stop and target remain unadjudicated.",
+      "visual_note": "The 5m decision chart visually confirms the 10:07 penetration below 28212.50, 10:21 reclaim and 10:30 5m IFVG close at 28250.75 on distinct bars. The 1m context chart file/hash verified but not visually rendered. Target proxy is previous-day high 28410.00, not confirmed as Fede's target. HTF bias, FVG/POI selection, definitive-2026 IFVG rule, actual entry, stop and target remain unadjudicated.",
       "source_rule_adjudication": "pending",
       "visual_crosscheck": {
         "review": "FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md",
@@ -131,19 +133,22 @@
           {
             "role": "5m_decision_chart",
             "file": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_5m_197.svg",
-            "sha256": "b6a6420beab7fc59818673faaca6e342ddf6e6f5c0df35f895ec293b8ddf4af4"
+            "sha256": "b6a6420beab7fc59818673faaca6e342ddf6e6f5c0df35f895ec293b8ddf4af4",
+            "visual_review_status": "visually_reviewed"
           },
           {
             "role": "1m_context_chart",
             "file": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197.svg",
-            "sha256": "1cbf478b6b3a1995b8a8cd3af2b7884d5bfe18fd429f9969b4e5239de2171a92"
+            "sha256": "1cbf478b6b3a1995b8a8cd3af2b7884d5bfe18fd429f9969b4e5239de2171a92",
+            "visual_review_status": "file_and_hash_verified_not_visually_rendered"
           }
         ],
         "visual_facts": [
           "Penetration 10:07 ET below previous-week low 28212.50.",
           "Reclaim 10:21 ET, 14 minutes later, on a distinct bar.",
           "5m IFVG available at 10:30 ET; chart inversion close 28250.75.",
-          "Previous-day high 28410.00 is only a target proxy, 159.25 points from inversion close."
+          "Previous-day high 28410.00 is only a target proxy, 159.25 points from inversion close.",
+          "The 1m context chart file/hash is registered but visual rendering did not complete."
         ],
         "unresolved": [
           "1H/4H/15m trend context.",
@@ -230,5 +235,18 @@
   ],
   "no_signals": true,
   "no_backtest_trades": true,
-  "no_live_orders": true
+  "no_live_orders": true,
+  "data_availability_audit": {
+    "review": "FEDE_B2026_SUBMINUTE_DATA_AVAILABILITY_AUDIT_2026-12-04.md",
+    "status": "no_relevant_subminute_data_for_six_events",
+    "same_bar_ambiguous_dates": [
+      "2026-06-03",
+      "2026-10-07",
+      "2026-10-14"
+    ],
+    "relevant_subminute_files_for_six_dates": [],
+    "unrelated_tick_data_date": "2026-11-09",
+    "finding": "The local data folder contains only 1m/5m/15m data for the candidate sample; the only tick/tape-seconds sample is 2026-11-09 and cannot resolve the six event dates.",
+    "manual_adjudications": 0
+  }
 }
