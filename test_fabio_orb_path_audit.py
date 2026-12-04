@@ -46,6 +46,27 @@ class FabioORBPathAuditTests(unittest.TestCase):
         self.assertGreater(event["seconds_after_breakout"], 0)
         self.assertFalse(event["source_qualified_retest"])
 
+    def test_model1_bullish_val_to_poc_region_and_val_close_are_separate_observations(self):
+        result = self.audit()
+        model = result["model_1_bullish_location_observations"]
+        region = model["reload_region"]
+        self.assertEqual(region["lower_val"], 99.75)
+        self.assertEqual(region["upper_poc"], 100.5)
+        self.assertFalse(region["exact_entry_tolerance_source_defined"])
+        self.assertFalse(model["profile_fraction_source_confirmed"])
+        self.assertFalse(model["short_side_symmetry_source_defined"])
+        entry = model["first_post_breakout_tick_in_region"]
+        self.assertIsNotNone(entry)
+        self.assertEqual(entry["timestamp_et"], f"{DATE}T09:51:00-04:00")
+        self.assertGreaterEqual(entry["price"], region["lower_val"])
+        self.assertLessEqual(entry["price"], region["upper_poc"])
+        invalidation_proxy = model["first_post_breakout_completed_1m_close_below_val"]
+        self.assertIsNotNone(invalidation_proxy)
+        self.assertEqual(invalidation_proxy["bar_available_et"], f"{DATE}T09:55:00-04:00")
+        self.assertLess(invalidation_proxy["close"], region["lower_val"])
+        self.assertFalse(invalidation_proxy["is_source_confirmed_candle_duration"])
+        self.assertFalse(model["trade_signal"])
+
     def test_preclose_boundary_return_is_not_counted_as_post_acceptance_retest(self):
         raw = synthetic_tape()
         extras = pd.DataFrame({
@@ -173,6 +194,12 @@ class FabioORBPathAuditTests(unittest.TestCase):
             self.assertIsNotNone(acceptance)
             self.assertTrue(acceptance["bar_available_et"] <= row["as_of_et"])
             self.assertFalse(acceptance["is_source_confirmed_candle_duration"])
+            model_1 = row["model_1_bullish_location_observations"]
+            self.assertLessEqual(model_1["reload_region"]["lower_val"], model_1["reload_region"]["upper_poc"])
+            self.assertFalse(model_1["profile_fraction_source_confirmed"])
+            self.assertFalse(model_1["short_side_symmetry_source_defined"])
+            self.assertIsNone(model_1["first_post_breakout_tick_in_region"])
+            self.assertIsNone(model_1["first_post_breakout_completed_1m_close_below_val"])
             post_acceptance = path["first_post_acceptance_boundary_return"]
             if row["opening_range_minutes"] == 15:
                 self.assertIsNone(post_acceptance)

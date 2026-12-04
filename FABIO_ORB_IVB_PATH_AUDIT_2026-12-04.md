@@ -59,7 +59,7 @@ The one-minute completed-close test is an engineering acceptance proxy only. It 
 
 All three immediate boundary returns occurred in the same one-minute bucket as the first breakout and before the first completed-close availability. After the close-based proxy, the 15m case did not return to the edge by the cutoff; the 30m case returned 7.4 seconds later and the 60m case 93.136 seconds later. The 60m post-acceptance path subsequently crossed VAH; no post-acceptance POC or VAL crossing occurred in these observations.
 
-The new implementation and report are in fabio_orb_path_audit.py and reports/fabio_orb_path_audit_2026-12-04.json. Fifteen focused ORB/SYNCSTER tests and six source-reconciliation tests pass; the combined 39-test ORB/IVB, vendor-source and completion-gate run is green. No signal, backtest, P&L or live order is generated.
+The new implementation and report are in fabio_orb_path_audit.py and reports/fabio_orb_path_audit_2026-12-04.json. Sixteen focused ORB/SYNCSTER tests and six source-reconciliation tests pass; the combined 40-test ORB/IVB, vendor-source and completion-gate run is green. No signal, backtest, P&L or live order is generated.
 
 ### Remaining evidence boundary
 
@@ -71,3 +71,21 @@ One NQ session cannot validate an ORB/IVB rule. The original sources do not yet 
 The English auto-caption transcript of Fabervaale ENG's 2026-02-17 video now sharpens the two variants. Model 1 is the fixed opening-range profile: in the bullish example, the reload region is between VAL and POC, and acceptance below VAL/candle close below the relevant area is an example invalidation. Model 2 is breakout/pullback orderflow confirmation: aggressive sellers with zero result at POC (absorption) or seller exhaustion with aggressive buyer momentum. No thresholds or candle duration are supplied. The in-range mean-reversion fade is separate from both breakout models. The presenter quotes roughly 65-70% reach for the Protection target and a lower-probability TP2; this remains an author claim, not project validation. The vendor manual independently lists 15/30/60m (30 recommended), Protection, Ext. Avg, Ext. Std-1, Zones and daily bias, but does not disclose calculations.
 
 See reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json. The transcript is an auto-caption mirror; original audio/chart adjudication remains incomplete.
+
+
+## Model 1 bullish VAL-to-POC location audit - 2026-12-04
+
+The primary-video transcript describes the bullish Model 1 reload area as the region between value-area low and POC, and describes acceptance/candle close below VAL as an example invalidation. The audit now reports this interval separately from Model 2's orderflow path:
+- first observed post-breakout print inside the inclusive VAL-to-POC interval;
+- first completed one-minute close below VAL after the breakout, reported only as a timeframe-unspecified engineering proxy;
+- explicit statement that the reviewed source does not establish short-side symmetry or an exact tick tolerance.
+
+### One-session NQZ6 observation (2026-11-09, cutoff 11:00 ET)
+
+| Opening range | Bullish VAL-to-POC interval | First post-breakout print inside interval | First completed 1m close below VAL |
+|---|---:|---|---|
+| 15m | 27457.00-27540.00 | None observed | None observed |
+| 30m | 27481.25-27540.00 | None observed | None observed |
+| 60m | 27602.25-27761.50 | None observed | None observed |
+
+The local profile uses a 68% value-area fraction as an engineering setting; this is not confirmed as Fabio's personal setting. Exact price prints are counted only; no extra tolerance is invented. No observed event in this single session does not establish a universal absence of Model 1 opportunities. No entry, stop, target, trade or P&L is generated.

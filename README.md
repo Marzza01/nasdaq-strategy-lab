@@ -13,7 +13,7 @@
 - Fede 2026 HTF: FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md adds a conservative, manually annotated 1H/4H/15m alignment gate for M1/M2; M3 stays manual and historical PDH/PDL is not imported.
 - Fabio NQ drift management: FABIO_NQ_DRIFT_BOX_TRAIL_MANAGEMENT_2026-12-04.md encodes the documented second-box risk-to-zero and subsequent prior-box trail as a manual-input review; box geometry remains unverified.
 - Fede 2025 Daily Bias: FEDE_2025_DAILY_BIAS_VERSIONED_CALCULATOR_2026-12-04.md implements the historical completed-Daily-close vs prior-day-high/low rule; it is explicitly excluded from the definitive 2026 model.
-- Fabio ORB/IVB: FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md separates breakout ticks, immediate edge returns, completed-1m-close acceptance proxies, post-acceptance returns and profile crossings; only one NQ session, no qualified retest or signal.
+- Fabio ORB/IVB: FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md separates breakout/acceptance/return events and audits the source-described bullish VAL-to-POC Model 1 reload interval; one NQ session only, no qualified retest or signal.
 - Fabio IVB source reconciliation: reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json distinguishes Model 1 VAL-to-POC location, Model 2 orderflow confirmation and in-range mean reversion; proprietary thresholds/formulas remain open.
 - Fede structure: FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md inventories 151 wick-vs-close observations across six events without selecting causal swings, internal/external scope or BOS/CHoCH labels.
 - Fede Protected High/Low: FEDE_PROTECTED_SWING_SOURCE_PROTOCOL_2026-12-04.md separates the Day26 Protected High, 2025 Protected Low and objective-expiring SMT confluence; protected-swing lifecycle remains manual.

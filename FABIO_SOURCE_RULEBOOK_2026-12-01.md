@@ -16,6 +16,11 @@
 5. Secondary structured notes of Fabio's "if I started from zero" video:
    https://thetrademethod.com/auction-market-theory.html
    Use as a locator/interpretation aid, not as primary authority.
+6. Fabio-authored video, "The Simplest Orderflow Trading Model" (Fabervaale ENG, 24:45, published 2026-02-17):
+   https://www.youtube.com/watch?v=cUTsoU-15Tc
+   English auto-caption mirror:
+   https://aivideotranscript.com/video/the-simplest-orderflow-trading-model-cUTsoU-15Tc
+   Transcript is auto-generated and has not been manually checked against the original audio/chart.
 
 ## Critical correction: Fabio does not teach one undifferentiated order-flow strategy
 The public materials describe distinct market regimes and execution approaches. They must not be merged into one signal.
@@ -281,3 +286,7 @@ The 2026-08-19 IQCapital interview distinguishes aggressive candle-profile scalp
 ## ORB / IVB close-acceptance diagnostic - 2026-12-04
 
 The ORB path audit separates the first strict range-breakout print, the first immediate range-edge return, a completed one-minute close outside the frozen range, and a subsequent edge return after that close becomes available. The completed 1m close is an engineering proxy only, not a source-confirmed Fabio candle duration or acceptance rule. On one NQZ6 2026-11-09 session, the 15m range had no post-close return by 11:00 ET; 30m returned 7.4s after availability; 60m returned 93.136s after. All immediate returns occurred before close availability. Do not call any of these qualified retests or trade signals. Exact IVB Protection/Ext.Avg/Ext.Std-1 calculations, Model 1 reload band and Model 2 confirmation thresholds remain undisclosed. See FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md.
+
+## IVB Model 1 VAL-to-POC bullish reload interval - 2026-12-04
+
+Fabervaale ENG's 2026-02-17 auto-caption transcript describes the bullish Model 1 reload region between VAL and POC, with acceptance/candle close below VAL as an example invalidation. The audit records the first post-breakout trade print inside the inclusive VAL-to-POC interval and the first completed 1m close below VAL as a timeframe-unspecified proxy. In the one NQZ6 2026-11-09 sample, neither event occurs for 15m, 30m or 60m ranges by 11:00 ET. The measured intervals are 27457.00-27540.00, 27481.25-27540.00 and 27602.25-27761.50 respectively. The local 68% value-area fraction is not confirmed as Fabio's setting; no tick tolerance, short-side symmetry or source candle duration is inferred. See reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json and FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md.

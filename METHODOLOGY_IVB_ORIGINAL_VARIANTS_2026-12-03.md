@@ -60,3 +60,8 @@ Source: Fabervaale ENG, The Simplest Orderflow Trading Model (2026-02-17, 24:45)
 The local profile fraction 0.68 is not confirmed as Fabio's personal setting. The VAL-to-POC interval is retained as a source-described bullish location region, not a complete entry band. The local one-minute completed-close test is an engineering proxy only. No proprietary statistical formula, probability calibration, entry trigger, retest tolerance, exact invalidation candle duration or mirrored short-side rule is inferred.
 
 Structured reconciliation: reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json.
+
+
+## Model 1 bullish VAL-to-POC interval observation - 2026-12-04
+
+The audit encodes the source-described bullish reload region as the inclusive interval from VAL to POC and separately records the first post-breakout print inside it and the first completed 1m close below VAL. On the single NQZ6 2026-11-09 sample, neither event occurs for 15m, 30m or 60m ranges by 11:00 ET. The exact tick interval is only an observable proxy because the source says the area is sensitive but supplies no tolerance; the local 68% value-area fraction is not source-confirmed. Short-side symmetry and the candle duration for VAL invalidation remain open.
