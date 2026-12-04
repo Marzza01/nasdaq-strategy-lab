@@ -400,8 +400,8 @@
       {
         "topic": "Definitive 2026 models and risk",
         "status": "caption_and_primary_frame_review_partial",
-        "confirmed": "The 2026 primary video presents three distinct scenarios: M1 opening manipulation, M2 expansion/continuation, M3 retracement fallback. Shared framework is liquidity take + FVG/POI reaction + IFVG entry; explicit trend alignment is 1H/4H/15m. The existing visual review records the 2026 risk slide separately.",
-        "open": "Six independent events remain unadjudicated. Confirm eligibility and direction of M3, exact POI/FVG selection, 2026 IFVG invalidation rule, target ranking and discretionary break-even treatment against the six event charts. Do not equate the 2026 three scenarios with 2024 three entry types or 2025 continuation/rebalance."
+        "confirmed": "The 2026 primary video presents three distinct scenarios: M1 opening manipulation, M2 expansion/continuation, M3 retracement fallback. Shared framework is liquidity take + FVG/POI reaction + IFVG entry; explicit trend alignment is 1H/4H/15m. The existing visual review records the 2026 risk slide separately. A new source-ordered manual precedence gate encodes M1 first, M2 only if M1 has no valid entry, and M3 only if neither M1 nor M2 has a valid entry; unknown earlier statuses block later scenario priority.",
+        "open": "Six independent events remain unadjudicated. Confirm eligibility and direction of M3, exact POI/FVG selection, 2026 IFVG invalidation rule, target ranking and discretionary break-even treatment against the six event charts. Do not equate the 2026 three scenarios with 2024 three entry types or 2025 continuation/rebalance. The precedence helper accepts manual tri-state adjudications only; it does not detect setups or validate entries. The six event-specific M1/M2/M3 decisions, direction, POI, IFVG, stop and target remain pending."
       },
       {
         "topic": "Six historical event adjudications",

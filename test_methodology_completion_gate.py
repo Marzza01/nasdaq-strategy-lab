@@ -157,6 +157,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         models={x["topic"]:x for x in self.data["fede"]["areas"]}["Definitive 2026 models and risk"]
         self.assertIn("M1 opening manipulation",models["confirmed"])
         self.assertIn("Six independent events",models["open"])
+        self.assertIn("M1 first, M2 only if M1 has no valid entry",models["confirmed"])
+        self.assertIn("manual tri-state adjudications only",models["open"])
         event197=sources["historical_2026_event_197_chronology_review"]
         self.assertEqual(event197["event_id"],"2026-07-31|ny_am_0930_1100|prev_week_low|5m|197")
         self.assertEqual(event197["manual_adjudication_increment"],0)
@@ -228,6 +230,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Fede Protected High/Low and SMT lifecycle separation - 2026-12-04",self.doc)
         self.assertIn("former SMT level becomes liquidity",self.doc)
         self.assertIn("Fabio ES cash-session profile extension - 2026-12-04",self.doc)
+        self.assertIn("Fede definitive 2026 M1/M2/M3 precedence - 2026-12-04",self.doc)
+        self.assertIn("FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md",self.doc)
         self.assertIn("FABIO_ES_AUCTION_PROFILE_OBSERVATION_2026-12-04.md",self.doc)
         self.assertIn("manual adjudications remain zero",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)

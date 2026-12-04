@@ -816,7 +816,8 @@
         "reports/fede_b2026_subminute_data_availability_audit_2026-12-04.json",
         "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md",
         "fede_2026_htf_alignment.py",
-        "test_fede_2026_htf_alignment.py"
+        "test_fede_2026_htf_alignment.py",
+        "FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md; fede_2026_scenario_precedence.py; test_fede_2026_scenario_precedence.py - source-ordered manual gate: M1 first, M2 only after M1 no valid entry, M3 only after neither M1 nor M2 produces a valid entry; unresolved earlier scenario blocks later priority; no trade authorization."
       ],
       "evidence_notes": [
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Adds a historical 2024 version for comparison; explicitly marked not to merge into the definitive 2026 model.",
@@ -845,7 +846,8 @@
         "Six-event manual validation remains zero. Assign each event to M1/M2/M3 and verify trend, liquidity, FVG/POI, IFVG trigger, stop and target; Model3's counter-directional example must not be generalized.",
         "No ranked FVG/OB/Breaker POI hierarchy is given in the definitive 2026 source; keep POI selection manual until chart adjudication.",
         "Event197 is chronology-only, not a manual pass: no 1H/4H/15m context, exact POI, M1/M3 classification, actual entry/stop/target or source-matched IFVG rule. Manual adjudication count remains zero.",
-        "The three same-bar penetration/reclaim events cannot be ordered from local OHLC. No relevant tick/sub-minute data exists for their dates; do not infer intrabar order. Require correctly dated tick data or source-matched original chart/audio."
+        "The three same-bar penetration/reclaim events cannot be ordered from local OHLC. No relevant tick/sub-minute data exists for their dates; do not infer intrabar order. Require correctly dated tick data or source-matched original chart/audio.",
+        "The precedence order is now encoded, but each of the six 2026 events still needs manual source-chart adjudication for whether M1/M2 produced a valid entry and whether an M3 fallback candidate exists. The gate does not detect setups or validate entries."
       ]
     },
     {
