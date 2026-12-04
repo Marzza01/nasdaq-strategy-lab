@@ -26,6 +26,22 @@ class DevelopingTimelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"boundary"):
             timeline(self.fixture(),"2026-11-09T14:42:00Z")
 
+    def test_es_profile_measurement_is_supported_without_changing_strategy_scope(self):
+        raw=self.fixture()
+        raw["symbol"]="ESZ6"
+        rows=timeline(raw,"2026-11-09T14:45:00Z")
+        self.assertEqual(rows.symbol.unique().tolist(),["ESZ6"])
+        self.assertEqual(len(rows),3)
+        self.assertTrue((rows.manual_bias=="").all())
+        self.assertTrue((rows.manual_regime=="").all())
+        self.assertFalse(rows.eligible_for_trade_signal.any())
+
+    def test_mixed_index_contracts_are_rejected(self):
+        raw=self.fixture()
+        raw.loc[raw.index[-2],"symbol"]="ESZ6"
+        with self.assertRaisesRegex(ValueError,"single NQ or ES index contract"):
+            timeline(raw,"2026-11-09T14:45:00Z")
+
     def test_real_timeline_matches_independent_snapshot(self):
         rows=pd.read_csv(OUTPUT,keep_default_na=False)
         snap=json.loads(OUT.read_text(encoding="utf-8"))["direction"]["developing_cash_profile"]

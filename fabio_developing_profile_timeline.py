@@ -26,8 +26,8 @@ def timeline(raw, cutoff, tf=5):
         raise ValueError("cutoff must be a completed cash candle boundary")
     ts = pd.to_datetime(raw.ts,utc=True)
     observed = raw.loc[(ts>=start)&(ts<cutoff)].copy()
-    if observed.empty or observed.symbol.astype(str).nunique()!=1 or not observed.symbol.iloc[0].startswith("NQ"):
-        raise ValueError("single NQ contract required")
+    if observed.empty or observed.symbol.astype(str).nunique()!=1 or not str(observed.symbol.iloc[0]).startswith(("NQ","ES")):
+        raise ValueError("single NQ or ES index contract required")
     fp,bars = build(observed,tf)
     expected = pd.date_range(start,cutoff,freq=f"{tf}min",inclusive="left")
     if not pd.DatetimeIndex(bars.bucket).equals(expected) or not bars.complete_minute_coverage.all():

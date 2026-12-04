@@ -974,7 +974,8 @@
         "reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-04.json",
         "FABIO_MBO_DATA_ACCESS_AND_SAMPLE_AUDIT_2026-12-04.md",
         "reports/fabio_mbo_data_access_audit_2026-12-04.json",
-        "FABIO_AUCTION_ACCEPTANCE_CAUSAL_GUARD_2026-12-04.md; fabio_auction_acceptance_causal_guard.py; test_fabio_auction_acceptance_review.py; reports/fabio_auction_acceptance_causal_guard_2026-12-04.json - 77 five-minute NQZ6 intervals on 2026-11-09 compared with prior completed developing VA; volume/delta partitions reconcile, reference is strictly prior, and acceptance/regime remain blank."
+        "FABIO_AUCTION_ACCEPTANCE_CAUSAL_GUARD_2026-12-04.md; fabio_auction_acceptance_causal_guard.py; test_fabio_auction_acceptance_review.py; reports/fabio_auction_acceptance_causal_guard_2026-12-04.json - 77 five-minute NQZ6 intervals on 2026-11-09 compared with prior completed developing VA; volume/delta partitions reconcile, reference is strictly prior, and acceptance/regime remain blank.",
+        "FABIO_ES_AUCTION_PROFILE_OBSERVATION_2026-12-04.md; fabio_es_auction_profile_observation.py; test_fabio_es_auction_profile_observation.py; reports/fabio_es_auction_profile_observation_2026-12-04.json - ESZ6 2026-11-09 adds 77 five-minute causal intervals against the prior developing value area; 38 closes above and 39 inside, with volume/delta partitions reconciled and manual acceptance/regime blank. NQ comparison remains 29 above/48 inside. Neither instrument receives an automated acceptance label."
       ],
       "blockers": [
         "Criterios de aceptacion y balance no adjudicados; una sola sesion de ticks",
@@ -992,7 +993,8 @@
         "Deep Frame Engine 59:18 primary English en-orig captions recovered and timestamp-reviewed (2,943 cues). New findings: RTH/ETH distinction, >60% strong-bias example, no-projection near 50%, VWAP one of seven scoring methods/eight with COT, and five-minute/time-chart vs range-chart Nasdaq Effort separation. Still open: exact Five Candle Rule, original audio/chart review, profile/touch/acceptance/scoring/calibration formulas and rolling samples.",
         "Deep Trades Reversal original English en-orig caption track now recovered and reviewed (2,018 cues; SHA-256 787c0958846b91eaf11ff837cf76f0d73731af526a2f24c44ff91887aa9ce2e7), superseding the Spanish translation. Confirms CBOE/GEX/Dynamic Wall bias, filtered levels, DTR+Linear Regression confirmation, NQ 80 Range and demo LR 50, CME vs CBOE data, anti-counter-bias/compression filters and example stop below confirmation candle. Still open: original audio/chart, proprietary aggregation/level formula, option expiry/SPX-NQ mapping, LR timeframe/flip, universal management and independent performance.",
         "MBO data-access audit completed: official CME MBO FIX confirms full-depth per-order events and stable Tag 37 order IDs, but the public sample link is ES only; no NQ sample or parser exists locally. CME ES sample download returned HTTP 403. TicksStart advertises free NQ/MNQ sample week but pauses downloads until 2026-12-05. Still blocked pending authorized NQ sample, license, FIX/MDP3 decoder, sequence/recovery and order-book replay; do not infer MBO from prints/MBP-10.",
-        "Only one NQ session has been audited; source supplies no numeric duration/volume threshold for acceptance. An outside close or volume-majority-inside observation is descriptive only; no acceptance, failed-auction or regime classifier."
+        "Only one NQ session has been audited; source supplies no numeric duration/volume threshold for acceptance. An outside close or volume-majority-inside observation is descriptive only; no acceptance, failed-auction or regime classifier.",
+        "NQ and ES observations cover one session each only. Fabio's source gives no numeric acceptance duration/volume threshold; outside closes and volume distribution remain descriptive. ES profile context does not validate or extend the Nasdaq-only drift model."
       ]
     },
     {
@@ -1024,14 +1026,16 @@
         "reports/methodology_completion_gate_2026-12-03.json",
         "FABIO_DEEP_FRAME_ENGINE_OFFICIAL_SOURCE_REVIEW_2026-12-03.md",
         "reports/fabio_deep_frame_engine_official_source_review_2026-12-03.json",
-        "FABIO_DEEP_FRAME_ENGINE_PRIMARY_CAPTION_REVIEW_2026-12-04.md"
+        "FABIO_DEEP_FRAME_ENGINE_PRIMARY_CAPTION_REVIEW_2026-12-04.md",
+        "reports/fabio_es_developing_profile_timeline_2026-12-04.csv; ESZ6 2026-11-09 has 78 completed 5m developing-profile rows; session volume 1,444,967, delta -15,579; 71 mixed/flat and 6 upward POC/VAL/VAH migration descriptors; manual bias and regime remain blank."
       ],
       "evidence_notes": [
         "FABIO_DEEP_FRAME_ENGINE_PRIMARY_CAPTION_REVIEW_2026-12-04.md ? full 59:18 English en-orig automatic-caption track recovered and reviewed (2,943 cues); original audio/chart review and official formula manual remain open."
       ],
       "blockers": [
         "Una sola sesion real; seleccion de fusiones y migracion multisesion pendientes",
-        "Official DeepCharts post and 2,943-cue English en-orig caption track are reviewed; original audio/chart adjudication, official calculation manual and exact profile/touch/hold/streak formulas remain unavailable. Full WCE lesson media also remains unavailable."
+        "Official DeepCharts post and 2,943-cue English en-orig caption track are reviewed; original audio/chart adjudication, official calculation manual and exact profile/touch/hold/streak formulas remain unavailable. Full WCE lesson media also remains unavailable.",
+        "ES adds a second instrument but still only one date; it does not satisfy Fabio's approximately two-month profile-framing example, multi-session overlap/merge review, LVN rebalancing or P-shape continuation adjudication."
       ]
     },
     {
