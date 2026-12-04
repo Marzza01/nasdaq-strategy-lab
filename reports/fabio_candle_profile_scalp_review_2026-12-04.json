@@ -1,0 +1,74 @@
+{
+  "status": "one_session_source_bounded_candle_profile_review_not_backtest",
+  "source_video": "https://prepublish.ai/youtube-transcript/HUYBdYnXUNc",
+  "instrument": "NQZ6",
+  "session_date": "2026-11-09",
+  "summaries": [
+    {
+      "source_file": "data\\derived\\fabio_orderflow\\NQZ6_2026-11-09_1m_cvd_vwap.parquet",
+      "output_file": "reports\\fabio_candle_profile_scalp_review_2026-12-04_1m.csv",
+      "summary": {
+        "instrument": "NQZ6",
+        "timeframe_minutes": 1,
+        "bars": 390,
+        "comparable_adjacent_pairs": 389,
+        "excluded_cross_session_pairs": 0,
+        "excluded_incomplete_pairs": 0,
+        "excluded_timestamp_gap_pairs": 0,
+        "value_candle_aligned_before_delta_check": 252,
+        "value_candle_conflict_skip": 73,
+        "delta_conflict_after_value_candle_alignment": 44,
+        "delta_neutral_after_value_candle_alignment": 0,
+        "unchanged_or_mixed_value_area": 58,
+        "manual_review_candidates_three_way": 208,
+        "candidate_poc_opposed": 3,
+        "strict_area_candle_delta_alignment": 208,
+        "trade_signals": 0,
+        "backtest_trades": 0,
+        "live_orders": 0
+      }
+    },
+    {
+      "source_file": "data\\derived\\fabio_orderflow\\NQZ6_2026-11-09_5m_cvd_vwap.parquet",
+      "output_file": "reports\\fabio_candle_profile_scalp_review_2026-12-04_5m.csv",
+      "summary": {
+        "instrument": "NQZ6",
+        "timeframe_minutes": 5,
+        "bars": 78,
+        "comparable_adjacent_pairs": 77,
+        "excluded_cross_session_pairs": 0,
+        "excluded_incomplete_pairs": 0,
+        "excluded_timestamp_gap_pairs": 0,
+        "value_candle_aligned_before_delta_check": 56,
+        "value_candle_conflict_skip": 12,
+        "delta_conflict_after_value_candle_alignment": 15,
+        "delta_neutral_after_value_candle_alignment": 0,
+        "unchanged_or_mixed_value_area": 9,
+        "manual_review_candidates_three_way": 41,
+        "candidate_poc_opposed": 0,
+        "strict_area_candle_delta_alignment": 41,
+        "trade_signals": 0,
+        "backtest_trades": 0,
+        "live_orders": 0
+      }
+    }
+  ],
+  "source_interpretation": {
+    "explicit_skip_rule": "Do not take a candle when value area shifts lower but the candle is green; wait for a red candle with lower value migration.",
+    "candidate_scope": "Value-area migration, candle direction and executed-delta direction all align; candidate is for manual review only.",
+    "operational_definition": "Area direction is an engineering proxy: VAL and VAH must both shift strictly in the same direction; mixed/flat shifts are unclassified and POC is reported separately.",
+    "delta_and_absorption": "Delta direction must not conflict with value migration and candle direction; no universal numeric magnitude threshold is specified, and passive absorption remains separate manual/MBO evidence.",
+    "poc": "POC migration is reported separately; the reviewed example does not establish that POC, VAL and VAH must all move together as a universal entry gate.",
+    "model_separation": "Aggressive candle-profile scalping is distinct from the longer intraday drift model.",
+    "management": "The source describes mostly 1:1 scalps and sometimes 1:2 with absorption, but exact entry, stop and target mechanics are not simulated."
+  },
+  "limitations": [
+    "Only one NQ session is available; multi-session validation remains open.",
+    "Original chart-by-chart visual adjudication is still required.",
+    "No proprietary NASDAQ Effort formula or passive absorption is inferred from executed prints.",
+    "The same-sign VAL/VAH movement definition is a reproducible engineering proxy, not a confirmed proprietary Candle Profile formula or setting.",
+    "No exact numeric profile migration threshold, entry timing, stop or target formula is source-specified here.",
+    "No trade signals, entries, stops, targets, fills, P&L or expectancy are generated."
+  ],
+  "live_authorized": false
+}

@@ -195,6 +195,9 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         es_profile=topics["Profile framing / developing cash profile"]
         self.assertIn("78 five-minute rows",es_profile["confirmed"])
         self.assertIn("multi-day overlap/merge",es_profile["open"])
+        candle=topics["Candle-profile scalping"]
+        self.assertIn("three-way value-area/candle/delta alignment",candle["confirmed"])
+        self.assertIn("Only one NQ session",candle["open"])
 
     def test_completion_document_states_exact_gate(self):
         self.assertIn("Integration gate has not passed",self.doc)
@@ -230,6 +233,10 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Fede Protected High/Low and SMT lifecycle separation - 2026-12-04",self.doc)
         self.assertIn("former SMT level becomes liquidity",self.doc)
         self.assertIn("Fabio ES cash-session profile extension - 2026-12-04",self.doc)
+        self.assertIn("Fabio aggressive Candle Profile source-bounded gate - 2026-12-04",self.doc)
+        self.assertIn("FABIO_CANDLE_PROFILE_SCALP_REVIEW_2026-12-04.md",self.doc)
+        self.assertIn("same-sign VAL/VAH movement definition",self.doc)
+        self.assertIn("A08 - Candle Profile source-bounded gate update - 2026-12-04",self.doc)
         self.assertIn("Fede definitive 2026 M1/M2/M3 precedence - 2026-12-04",self.doc)
         self.assertIn("FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md",self.doc)
         self.assertIn("FABIO_ES_AUCTION_PROFILE_OBSERVATION_2026-12-04.md",self.doc)

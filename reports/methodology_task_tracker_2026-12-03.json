@@ -1216,10 +1216,13 @@
         "FABIO_OFFICIAL_TOOL_SPECIFICATION_2026-12-03.md",
         "reports/fabio_official_tool_source_audit_2026-12-03.json",
         "METHODOLOGY_COMPLETION_GATE_2026-12-03.md",
-        "reports/methodology_completion_gate_2026-12-03.json"
+        "reports/methodology_completion_gate_2026-12-03.json",
+        "FABIO_CANDLE_PROFILE_SCALP_REVIEW_2026-12-04.md; fabio_candle_profile_scalp_review.py; test_fabio_candle_profile_scalp_review.py; reports/fabio_candle_profile_scalp_review_2026-12-04.json; reports/fabio_candle_profile_scalp_review_2026-12-04_1m.csv; reports/fabio_candle_profile_scalp_review_2026-12-04_5m.csv - source-bounded NQ candle-profile review separates explicit value/candle conflict skips, delta conflicts, and three-way manual-review candidates. 1m: 389 pairs, 73 value/candle conflicts, 44 delta conflicts, 208 three-way candidates. 5m: 77 pairs, 12 value/candle conflicts, 15 delta conflicts, 41 three-way candidates. No trades/signals."
       ],
       "blockers": [
-        "Adjacent profile descriptors; original trigger and multi-session evidence pending"
+        "Adjacent profile descriptors; original trigger and multi-session evidence pending",
+        "Only one NQ session (2026-11-09) is available. Independent multi-session validation and original chart-by-chart adjudication remain open; exact indicator settings, entry timing and stop geometry are not specified by the reviewed interview captions.",
+        "VAL/VAH same-sign migration is an explicit reproducible engineering proxy, not a confirmed WCE Candle Profile calculation; vendor settings and original visual/chart review are still needed."
       ]
     },
     {

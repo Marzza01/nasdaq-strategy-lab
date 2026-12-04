@@ -159,3 +159,13 @@ The developing cash-session profile and auction-vs-prior-value measurement now a
 ## Fede definitive 2026 M1/M2/M3 precedence - 2026-12-04
 
 The definitive 2026 primary framework explicitly orders the scenarios: M1 opening manipulation is first; M2 expansion/continuation is considered only if M1 produces no valid entry; M3 retracement is a fallback only after neither M1 nor M2 produces a valid entry. A new manual tri-state gate encodes that order and blocks later scenario priority whenever an earlier scenario remains unresolved. It does not detect setups, validate entries, set direction or authorize execution. The six historical event decisions remain manual. See FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md.
+
+
+## Fabio aggressive Candle Profile source-bounded gate - 2026-12-04
+
+The 2026-08-19 IQCapital interview separates aggressive candle-profile scalping from the longer intraday drift model. It describes candle-by-candle value-area migration, skips a lower-value/green-candle conflict, and discusses directional value/candle/delta alignment. A new NQ-only 1m/5m audit marks three-way agreement for manual review, skips value/candle or delta/value conflicts, and reports POC separately rather than imposing an unverified universal POC/VAL/VAH rule. The 2026-11-09 sample contains 208 three-way manual-review candidates from 389 one-minute pairs and 41 from 77 five-minute pairs. These are not trades. The same-sign VAL/VAH movement definition is an engineering proxy, not a confirmed vendor formula. Multi-session evidence, original visual adjudication, exact WCE indicator settings, entry timing and stop geometry remain open. See FABIO_CANDLE_PROFILE_SCALP_REVIEW_2026-12-04.md.
+
+
+## A08 - Candle Profile source-bounded gate update - 2026-12-04
+
+The source-bounded implementation uses a manual-review gate requiring value-area, candle and delta directions to align; it explicitly skips value/candle and delta/value conflicts. POC remains a separate diagnostic. The VAL/VAH same-sign movement definition is an engineering proxy. One NQ session only; original chart adjudication and multi-session validation remain open. See FABIO_CANDLE_PROFILE_SCALP_REVIEW_2026-12-04.md.

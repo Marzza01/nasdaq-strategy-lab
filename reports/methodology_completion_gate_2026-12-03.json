@@ -553,9 +553,9 @@
       },
       {
         "topic": "Candle-profile scalping",
-        "status": "primary_transcript_partial",
-        "confirmed": "Per-candle value migration/delta alignment; 1:1 base, sometimes 1:2 with absorption; skip value/candle conflict; wait for realignment after target.",
-        "open": "Exact candle-profile indicator/settings, stop geometry and independent session examples."
+        "status": "primary_transcript_partial_source_bounded_candidate_gate_added",
+        "confirmed": "Per-candle value migration/delta alignment; 1:1 base, sometimes 1:2 with absorption; skip value/candle conflict; wait for realignment after target. The 2026-08-19 IQCapital interview separates aggressive candle-profile scalping from the longer intraday drift model. The new NQ audit treats three-way value-area/candle/delta alignment as a manual-review candidate, explicitly skips value/candle or delta/value conflicts, and records POC separately. On the single NQ session, 1m has 208 three-way candidates from 389 pairs and 5m has 41 from 77.",
+        "open": "Exact candle-profile indicator/settings, stop geometry and independent session examples. Only one NQ session is available; independent session examples, original chart adjudication, exact WCE indicator settings, entry timing and stop geometry remain open. The audit creates no trade signals or backtest. The VAL/VAH same-sign migration test is a reproducible engineering proxy, not a verified vendor formula or setting."
       },
       {
         "topic": "Balance mean reversion",
