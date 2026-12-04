@@ -132,6 +132,14 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         daily={x["topic"]:x for x in self.data["fede"]["areas"]}["Daily Bias"]
         self.assertIn("1H/4H/15m trend alignment",daily["confirmed"])
         self.assertIn("prior-day-high/low formula",daily["open"])
+        framework=sources["definitive_2026_model_framework_poi_review"]
+        self.assertEqual(framework["video_id"],"IzV6U0RjU7k")
+        poi={x["topic"]:x for x in self.data["fede"]["areas"]}["IFVG / POI path"]
+        self.assertIn("FVG as the POI example",poi["confirmed"])
+        self.assertIn("No ranked hierarchy",poi["open"])
+        models={x["topic"]:x for x in self.data["fede"]["areas"]}["Definitive 2026 models and risk"]
+        self.assertIn("M1 opening manipulation",models["confirmed"])
+        self.assertIn("Six independent events",models["open"])
 
     def test_fabio_methods_are_separated_and_mbo_gap_is_explicit(self):
         topics={x["topic"]:x for x in self.data["fabio"]["areas"]}
@@ -160,6 +168,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("FEDE_PROTECTED_HIGH_LOW_PRIMARY_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Confirm whether definitive 2026 uses a separate Daily Bias",self.doc)
         self.assertIn("FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",self.doc)
+        self.assertIn("FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md",self.doc)
+        self.assertIn("Adjudicate all six historical events against the definitive 2026 M1/M2/M3 framework",self.doc)
         self.assertIn("MBO-capable historical sample",self.doc)
 
 

@@ -301,6 +301,17 @@
         "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
         "review": "FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",
         "finding": "Caption track contains no Daily Bias, bias, previous day, yesterday, PDH, PDL or daily candle term; explicitly states 1H/4H/15m trend alignment."
+      },
+      "definitive_2026_model_framework_poi_review": {
+        "title": "Estrategia definitiva 2026",
+        "video_id": "IzV6U0RjU7k",
+        "upload_date": "2026-08-27",
+        "duration_seconds": 1347.84,
+        "caption_track": "es",
+        "caption_cues": 1426,
+        "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+        "review": "FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md",
+        "scope": "M1 opening manipulation, M2 expansion/continuation, M3 retracement fallback; FVG explicit POI, IFVG entry; POI ranking and six-event validation open"
       }
     },
     "areas": [
@@ -347,20 +358,20 @@
       {
         "topic": "IFVG / POI path",
         "status": "core_geometry_confirmed_visual_selection_open",
-        "confirmed": "Day 28 and the July 2025 IFVG tutorial confirm body close through the FVG boundary; wick alone does not. The 2025 tutorial defines three-candle wick geometry, liquidity sweep, one unique FVG on path, market entry at IFVG invalidation close, last-swing stop and nearest-liquidity target. The August 2025 video separates continuation and rebalance models, adds minimum 5m HTF FVG reaction, lower-timeframe IFVG, Dragon Liquidity and no-obstacle target selection. The 2024 Unicorn video adds historical Breaker+FVG confluence followed by lower-timeframe IFVG; keep all versions scoped. The April 2024 three-entry source documents three descriptive historical patterns: 15m structure break plus discount/POI retracement and lower-timeframe IFVG; London swing-low sweep during New York with 15m/1H/4H alignment and 2m IFVG/one unique FVG path; and 15m CHoCH/retracement with liquidity take, FVG reaction and lower-timeframe IFVG. These are descriptive labels, not official model names.",
-        "open": "Which FVG/POI is visually clear/relevant and source-matched for each event. The historical 2024 video also uses an undefined VPR label distinct from IFVG and MSS; preserve as unresolved and do not infer BPR. Whether these historical patterns map to the definitive 2026 model families, and their exact chart-level entry/stop/target selections, remains open."
+        "confirmed": "The definitive 2026 video explicitly uses FVG as the POI example, IFVG as the entry trigger after FVG invalidation, unfilled FVG/POI areas as targets, and one unique FVG on the path in the Model2 example. The 2025 tutorial separately defines three-candle wick geometry, body-close inversion, 5m+ HTF FVG reaction and lower-timeframe IFVG; keep version-scoped. The 2024 A+ review separately documents three descriptive historical patterns; those are not confirmed as the definitive 2026 model families.",
+        "open": "No ranked hierarchy between FVG, Order Block and Breaker is given in the 2026 video. Exact FVG choice when multiple gaps exist, whether 2026 IFVG inversion requires body close, and whether older OB/Breaker/CISD/SMT/BOS/CHoCH are excluded or merely omitted remain open. Six-event chart adjudication required."
       },
       {
         "topic": "Definitive 2026 models and risk",
         "status": "caption_and_primary_frame_review_partial",
-        "confirmed": "Three alternatives: opening manipulation, expansion/continuation, fallback retracement. Model 3 example: prior low swept without close below, POI/FVG reaction, IFVG invalidation as entry and unfilled FVG/POI target; example is long against broader bearish context, not a universal countertrend rule. Visual plan confirms 0.5%-0.7%, one trade/day, one TP/SL then stop, one per session if both windows.",
-        "open": "Six independent event candidates still require visual adjudication; exact swing/POI boundaries and Model 3 direction eligibility across events remain open. 19:45 chart measurement 2.55R conflicts with nearby auto-caption 1:1.3; original audio review needed. Six-event visual chronology triage now narrows the candidate set to one distinct-bar in-window chronology; same-bar and outside-window events remain excluded/ambiguous, and source adjudication is still zero."
+        "confirmed": "The 2026 primary video presents three distinct scenarios: M1 opening manipulation, M2 expansion/continuation, M3 retracement fallback. Shared framework is liquidity take + FVG/POI reaction + IFVG entry; explicit trend alignment is 1H/4H/15m. The existing visual review records the 2026 risk slide separately.",
+        "open": "Six independent events remain unadjudicated. Confirm eligibility and direction of M3, exact POI/FVG selection, 2026 IFVG invalidation rule, target ranking and discretionary break-even treatment against the six event charts. Do not equate the 2026 three scenarios with 2024 three entry types or 2025 continuation/rebalance."
       },
       {
         "topic": "Six historical event adjudications",
         "status": "not_closed",
-        "confirmed": "Six unique candidate events represented by seven chart rows were visually reviewed for chronology. One has distinct in-window penetration/reclaim before IFVG (2026-07-31); three have same-bar penetration/reclaim and unresolved intrabar order; two penetrate outside their candidate window. The 2026-09-25 5m/15m charts are one event.",
-        "open": "All source-specific daily-bias, HTF swing, external/internal liquidity, POI, OB/Breaker, IFVG, entry, stop and target decisions remain blank. The one chronology-valid candidate is not yet a Fede-model pass. Daily history before 2026-05-26 remains unavailable.",
+        "confirmed": "Six unique candidate events represented by seven chart rows were visually reviewed for chronology. One has distinct in-window penetration/reclaim before IFVG (2026-07-31); three have same-bar penetration/reclaim and unresolved intrabar order; two penetrate outside their candidate window. The 2026-09-25 5m/15m charts are one event. The 2026 M1/M2/M3 framework and FVG/IFVG POI path are now documented as the comparison rubric.",
+        "open": "All source-specific daily-bias, HTF swing, external/internal liquidity, POI, OB/Breaker, IFVG, entry, stop and target decisions remain blank. The one chronology-valid candidate is not yet a Fede-model pass. Daily history before 2026-05-26 remains unavailable. Each event must be assigned to M1, M2 or M3 with source-matched FVG/POI, liquidity event, IFVG trigger, stop and target; no event is manually adjudicated yet.",
         "visual_chronology_triage_status": "visual_chronology_triage_completed_source_adjudication_open"
       },
       {
@@ -436,7 +447,8 @@
       "Confirm the definitive 2026 Order Block candle-selection, zone boundary, mitigation, invalidation and expiry rules; keep Day18 historical decisional/extreme and FVG/BOS/liquidity filters version-scoped until adjudicated.",
       "Confirm definitive 2026 external/internal swing selection, causal swing rules and BOS/CHoCH body-close vs wick requirements by timeframe; keep the 2024 adjacent-candle example version-scoped.",
       "Resolve whether Day26's SMT-based Protected High and the 2025 checklist's sweep/FVG/IFVG Protected Low are symmetric or separate versioned rules; define swing selection, invalidation and expiry before enabling protected-swing automation.",
-      "Confirm whether definitive 2026 uses a separate Daily Bias and whether the 2025 prior-day-high/low formula remains current; do not hard-code historical PDH/PDL into 2026 until six-event adjudication."
+      "Confirm whether definitive 2026 uses a separate Daily Bias and whether the 2025 prior-day-high/low formula remains current; do not hard-code historical PDH/PDL into 2026 until six-event adjudication.",
+      "Adjudicate all six historical events against the definitive 2026 M1/M2/M3 framework; resolve relevant FVG/POI selection, IFVG invalidation and Model3 eligibility before integrating the three models."
     ],
     "tool_inventory_file": "reports/fede_tool_source_inventory_2026-12-03.json",
     "tool_inventory_count": 14,
