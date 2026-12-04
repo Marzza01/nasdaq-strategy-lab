@@ -46,6 +46,31 @@ class FabioORBPathAuditTests(unittest.TestCase):
         self.assertGreater(event["seconds_after_breakout"], 0)
         self.assertFalse(event["source_qualified_retest"])
 
+    def test_preclose_boundary_return_is_not_counted_as_post_acceptance_retest(self):
+        raw = synthetic_tape()
+        extras = pd.DataFrame({
+            "ts": [
+                pd.Timestamp(f"{DATE} 09:47:10", tz="America/New_York").tz_convert("UTC"),
+                pd.Timestamp(f"{DATE} 09:47:50", tz="America/New_York").tz_convert("UTC"),
+            ],
+            "price": [101.75, 102.5], "volume": [3, 4],
+            "bid_sz": [2, 2], "ask_sz": [1, 2], "trade_count": [1, 1],
+            "symbol": ["NQZ5", "NQZ5"], "exchange": ["CME", "CME"],
+        })
+        raw = pd.concat([raw, extras], ignore_index=True).sort_values("ts").reset_index(drop=True)
+        bullish = self.audit(raw)["directional_path_observations"]["bullish"]
+        immediate = bullish["first_range_edge_return"]
+        acceptance = bullish["first_completed_minute_close_beyond_range"]
+        post_acceptance = bullish["first_post_acceptance_boundary_return"]
+        self.assertEqual(immediate["timestamp_et"], f"{DATE}T09:47:10-04:00")
+        self.assertEqual(acceptance["minute_start_et"], f"{DATE}T09:47:00-04:00")
+        self.assertEqual(acceptance["bar_available_et"], f"{DATE}T09:48:00-04:00")
+        self.assertEqual(acceptance["close"], 102.5)
+        self.assertEqual(post_acceptance["timestamp_et"], f"{DATE}T09:49:00-04:00")
+        self.assertEqual(post_acceptance["seconds_after_acceptance"], 60.0)
+        self.assertFalse(post_acceptance["source_qualified_retest"])
+        self.assertFalse(acceptance["is_source_confirmed_candle_duration"])
+
     def test_profile_level_crossings_are_separate_from_range_retest(self):
         result = self.audit()
         bullish = result["directional_path_observations"]["bullish"]
@@ -81,6 +106,13 @@ class FabioORBPathAuditTests(unittest.TestCase):
         self.assertEqual(bearish["first_breakout"]["price"], 99.5)
         self.assertEqual(bearish["first_range_edge_return"]["price"], 100.0)
         self.assertTrue(bearish["breakout_then_boundary_return_observed"])
+        acceptance = bearish["first_completed_minute_close_beyond_range"]
+        self.assertIsNotNone(acceptance)
+        self.assertLess(acceptance["close"], 99.75)
+        post_acceptance = bearish["first_post_acceptance_boundary_return"]
+        self.assertIsNotNone(post_acceptance)
+        self.assertGreaterEqual(post_acceptance["price"], 99.75)
+        self.assertGreater(post_acceptance["seconds_after_acceptance"], 0)
 
     def test_no_breakout_has_no_retest(self):
         raw = synthetic_tape()
@@ -91,7 +123,10 @@ class FabioORBPathAuditTests(unittest.TestCase):
         ]
         result = self.audit(raw)
         for direction in ("bullish", "bearish"):
-            self.assertIsNone(result["directional_path_observations"][direction]["first_breakout"])
+            path = result["directional_path_observations"][direction]
+            self.assertIsNone(path["first_breakout"])
+            self.assertIsNone(path["first_completed_minute_close_beyond_range"])
+            self.assertIsNone(path["first_post_acceptance_boundary_return"])
 
     def test_naive_cutoff_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "timezone-aware"):
@@ -117,7 +152,7 @@ class FabioORBPathAuditTests(unittest.TestCase):
         self.assertFalse(result["eligible_for_backtest"])
         self.assertFalse(result["live_authorized"])
         self.assertIn("no near-tolerance band", result["model_separation"]["model_1_profile_reload"])
-        self.assertIn("separate from profile crossings", result["model_separation"]["model_2_breakout_retest"])
+        self.assertIn("separately from profile crossings", result["model_separation"]["model_2_breakout_retest"])
 
 
     def test_signed_nq_sample_returns_are_same_minute_not_qualified_retests(self):
@@ -134,6 +169,21 @@ class FabioORBPathAuditTests(unittest.TestCase):
             minute = event["completed_minute_observation"]
             self.assertTrue(minute["includes_prints_before_event"])
             self.assertTrue(minute["includes_prints_after_event"])
+            acceptance = path["first_completed_minute_close_beyond_range"]
+            self.assertIsNotNone(acceptance)
+            self.assertTrue(acceptance["bar_available_et"] <= row["as_of_et"])
+            self.assertFalse(acceptance["is_source_confirmed_candle_duration"])
+            post_acceptance = path["first_post_acceptance_boundary_return"]
+            if row["opening_range_minutes"] == 15:
+                self.assertIsNone(post_acceptance)
+            else:
+                self.assertIsNotNone(post_acceptance)
+                expected_post_lags = {30: 7.4, 60: 93.136}
+                self.assertAlmostEqual(
+                    post_acceptance["seconds_after_acceptance"],
+                    expected_post_lags[row["opening_range_minutes"]], places=6
+                )
+                self.assertFalse(post_acceptance["source_qualified_retest"])
             self.assertFalse(row["eligible_for_trade_signal"])
         for row in report["rows"]:
             crossings = row["directional_path_observations"]["bullish"]["first_profile_level_crossings"]

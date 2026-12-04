@@ -34,3 +34,29 @@ A causally bounded 11:00 ET replay of the same NQZ6 2026-11-09 sample now separa
 All three first boundary returns occur in the same one-minute bucket as their breakout. The completed one-minute bar therefore contains prints both before and after the event; its volume/delta/open-close response is not event-local and is not a source-confirmed confirmation candle. No POC or VAL crossing occurs after the first bullish breakout by the 11:00 cutoff. VAH is crossed in the 15m and 60m examples, but that isolated crossing is not proof of a Model 1 setup.
 
 This audit adds chronology and location separation, not a validated Model 1/2 trade. It does not establish a minimum delay, acceptance, retest depth, a "near POC" band, a candle duration, or a stop/target. One session remains descriptive only.
+
+
+## Completed-close / post-acceptance separation - 2026-12-04
+
+The causal path audit now separates first strict breakout tick, immediate boundary return, first completed 1m close outside the frozen range, and the first boundary return after that close becomes available. It also records profile-level crossings independently. On the single NQZ6 2026-11-09 session, all three immediate returns occurred in the breakout minute before the close-based proxy was available. The 15m case had no later edge return by 11:00 ET; 30m returned 7.4 seconds after close availability; 60m returned 93.136 seconds after. This makes the observed immediate touch distinct from a later pullback, but does not establish a source-qualified retest.
+
+The completed one-minute close is only a reproducible engineering proxy, not Fabio's documented candle duration or acceptance rule. No exact entry, invalidation, reload tolerance, or proprietary IVB projection/protection formula is inferred. The one-session results are descriptive, not validation. See FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md.
+
+
+## Primary-video transcript reconciliation - 2026-12-04
+
+Source: Fabervaale ENG, The Simplest Orderflow Trading Model (2026-02-17, 24:45), https://www.youtube.com/watch?v=cUTsoU-15Tc. The public transcript mirror exposes 4,377 words of English YouTube auto-captions; this is a transcript-level review, not manual verification of the original audio or chart.
+
+### Source-confirmed separation
+
+- **ORB (01:54; replay 10:43 and 16:02):** opening-range high/low over 15/30/60 minutes; the first side to break is described as the side that won the opening battle. The range keeps updating until the selected interval closes. The live replay uses 30 minutes.
+- **IVB Model 1 (03:49-05:59):** fixed profile over the opening-range A/B interval. POC and value area provide the location framework. In the bullish example, the region between VAL and POC is the sensitive reload area after balance transitions to out-of-balance and price retraces. Acceptance below VAL, including a candle close below the relevant area, invalidates that example. No exact tick tolerance, candle duration, or universal entry rule is stated.
+- **IVB Model 2 (06:53-07:42):** after breakout and pullback, use orderflow interaction as confirmation. Aggressive sellers with zero result at POC are described as absorption and a potential long trigger. The alternative is seller exhaustion with aggressive buyer momentum. The source does not quantify zero result, aggression, exhaustion or retest depth.
+- **Statistical output (08:16; replay 11:41, 16:55, 21:12):** the presenter says Protection is a high-probability TP1 and quotes roughly 65-70% target reach, with a lower-probability TP2. This is an author claim, not an independently calibrated project result. Protection is a destination/exit target, not the VAL invalidation stop. Official DeepCharts documentation lists Protection, Ext. Avg and Ext. Std-1, plus optional reaction Zones and a daily bias summary; it recommends 30m while supporting 15/30/60m.
+- **Mean reversion (09:55):** fading range top/bottom with absorption or exhaustion while price remains inside and direction is unclear is a separate in-range mode, not a third breakout IVB model.
+
+### Engineering boundaries
+
+The local profile fraction 0.68 is not confirmed as Fabio's personal setting. The VAL-to-POC interval is retained as a source-described bullish location region, not a complete entry band. The local one-minute completed-close test is an engineering proxy only. No proprietary statistical formula, probability calibration, entry trigger, retest tolerance, exact invalidation candle duration or mirrored short-side rule is inferred.
+
+Structured reconciliation: reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json.

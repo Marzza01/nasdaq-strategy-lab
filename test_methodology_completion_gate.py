@@ -188,7 +188,9 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("short-side symmetry remain unresolved",drift["open"])
         ivb=topics["IVB Model 1 and 2"]
         self.assertIn("all first boundary returns are in the breakout minute",ivb["confirmed"])
+        self.assertIn("VAL-to-POC reload region",ivb["confirmed"])
         self.assertIn("No source-qualified retest/acceptance rule",ivb["open"])
+        self.assertIn("auto-caption mirror",ivb["open"])
         auction=topics["Auction Market Theory / value acceptance"]
         self.assertIn("both price and volume",auction["confirmed"])
         self.assertIn("not acceptance labels",auction["open"])
@@ -221,6 +223,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Confirm whether definitive 2026 uses a separate Daily Bias",self.doc)
         self.assertIn("FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Fabio ORB/IVB causal path audit - 2026-12-04",self.doc)
+        self.assertIn("Fabio IVB primary-video source separation - 2026-12-04",self.doc)
+        self.assertIn("reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json",self.doc)
         self.assertIn("not source-qualified retests",self.doc)
         self.assertIn("FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md",self.doc)
         self.assertIn("Adjudicate all six historical events against the definitive 2026 M1/M2/M3 framework",self.doc)

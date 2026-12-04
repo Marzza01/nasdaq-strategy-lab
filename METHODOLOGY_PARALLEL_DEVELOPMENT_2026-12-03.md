@@ -21,3 +21,15 @@ fabio_framing_reference_review.py wraps existing volume-profile calculations. On
 ## Reproduction and gates
 
 Run fabio_opening_range_review.py, fede_structure_range_review.py and fabio_framing_reference_review.py with the project venv. The five new tests cover causal truncation, explicit selection, coverage, half-open boundaries and real archive reconciliation. The 28 task IDs and original ordering remain; F01-F03 and A01-A04 in progress, 13 pending, eight final blocked, zero complete. F01/A01 source blockers unchanged. No purchase or account creation. Subsequent work can address Order Blocks/Breakers and explicit candidate CISD anchors without claiming fidelity; proprietary Effort remains unavailable.
+
+
+## A03/A04: completed-close and post-acceptance path audit
+
+fabio_orb_path_audit.py now separates the first strict range breakout print, first later range-edge return, first completed 1m close outside the frozen range (known only at bar end), and the first subsequent edge return after close availability. Exact profile-level crossings remain separate. This is an engineering acceptance proxy, not a source-confirmed Fabio candle or acceptance rule.
+
+On NQZ6 2026-11-09 through 11:00 ET, all immediate returns occurred in the breakout minute before close availability. After the completed-close proxy, 15m had no edge return by cutoff; 30m returned 7.4s later; 60m returned 93.136s later. No post-acceptance POC/VAL crossings occurred; 60m later crossed VAH. Fifteen focused ORB/SYNCSTER tests and six source-reconciliation tests pass; the combined 39-test ORB/IVB, vendor-source and completion-gate run is green. The sample remains one-session descriptive evidence only; source-qualified retest, Model 1 reload tolerance, Model 2 trigger and proprietary IVB outputs remain open. A03/A04 remain in progress.
+
+
+## A03/A04: primary-video Model 1 / Model 2 rule separation
+
+The 2026-02-17 Fabervaale ENG English auto-caption transcript (24:45; 4,377 words) has been cross-checked against the official Deep-M IVB Help Center. Model 1 uses the fixed opening-range profile; the bullish example identifies the VAL-to-POC region as a reload location and acceptance/candle close below VAL as invalidation. Model 2 uses orderflow after breakout/pullback: aggressive sellers with zero result at POC or seller exhaustion with aggressive buyer momentum. The separate in-range mean-reversion mode is not a third breakout model. The author quotes roughly 65-70% for the Protection target and lower probability for TP2; this is not independent validation. Official settings are 15/30/60m, 30m recommended, Protection/Ext.Avg/Ext.Std-1, Zones and daily bias. Proprietary formulas, thresholds and candle duration remain unknown. See reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json.
