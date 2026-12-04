@@ -169,3 +169,13 @@ The 2026-08-19 IQCapital interview separates aggressive candle-profile scalping 
 ## A08 - Candle Profile source-bounded gate update - 2026-12-04
 
 The source-bounded implementation uses a manual-review gate requiring value-area, candle and delta directions to align; it explicitly skips value/candle and delta/value conflicts. POC remains a separate diagnostic. The VAL/VAH same-sign movement definition is an engineering proxy. One NQ session only; original chart adjudication and multi-session validation remain open. See FABIO_CANDLE_PROFILE_SCALP_REVIEW_2026-12-04.md.
+
+
+## Fabio ORB / IVB completed-close diagnostic - 2026-12-04
+
+The updated ORB path audit separates first breakout print, immediate boundary return, first completed one-minute close outside the frozen range, and the first edge return after close availability. This close-based acceptance proxy is engineering-only, not a Fabio source rule. On one NQZ6 session, 15m had no post-close return by 11:00 ET; 30m returned 7.4s after availability; 60m returned 93.136s after. All immediate returns were before close availability. Fifteen focused ORB/SYNCSTER tests plus six source-reconciliation tests pass; the combined 39-test ORB/IVB, vendor-source and completion-gate run is green. Source-qualified retest, Model 1 reload tolerance, Model 2 confirmation and proprietary IVB formulas remain open. See FABIO_ORB_IVB_PATH_AUDIT_2026-12-04.md.
+
+
+## Fabio IVB primary-video source separation - 2026-12-04
+
+The 2026-02-17 Fabervaale ENG auto-caption transcript separates Model 1 (fixed opening-range profile, bullish VAL-to-POC reload region and VAL invalidation example) from Model 2 (post-breakout/pullback orderflow confirmation at POC via zero-result aggressive sellers/absorption or seller exhaustion plus buyer momentum). In-range mean reversion is separate. The presenter quotes 65-70% Protection reach, an author claim rather than independent project validation. Official DeepCharts documentation lists 15/30/60m, 30m recommended, Protection, Ext. Avg, Ext. Std-1, Zones and daily bias. Exact thresholds, candle duration and proprietary formulas remain open. See reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json.

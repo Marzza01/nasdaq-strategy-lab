@@ -41,3 +41,33 @@ See `reports/fabio_orb_path_audit_2026-12-04.json`.
 ## Verification
 
 Run `python -m unittest test_fabio_orb_path_audit test_fabio_syncster_opening_context`.
+
+
+## Completed-close and post-acceptance path audit - 2026-12-04
+
+A new causal observation separates four events that were previously conflated: (1) first strict tick beyond the frozen opening-range edge; (2) first later tick returning to/through that edge; (3) first completed one-minute bar closing strictly outside the range, available only at the bar end; and (4) first subsequent tick returning to/through the edge after that completed-close availability. Exact POC/VAL/VAH crossings are retained as a separate location family.
+
+The one-minute completed-close test is an engineering acceptance proxy only. It is not a source-confirmed Fabio candle duration, acceptance rule, qualified pullback or entry condition. The post-acceptance return is not automatically a valid retest.
+
+### One-session NQZ6 observation (2026-11-09, cutoff 11:00 ET)
+
+| Opening range | First strict breakout | First immediate edge return | First completed 1m close beyond range (available) | Post-acceptance edge return |
+|---|---|---|---|---|
+| 15m | 09:45:15.166 | 09:45:15.170 | 09:46 bar; 09:47 available, close 27692.25, delta -85 | None by 11:00 |
+| 30m | 10:10:44.447 | 10:10:45.095 | 10:10 bar; 10:11 available, close 27809.75, delta +518 | 10:11:07.400; 7.4s after availability |
+| 60m | 10:30:11.469 | 10:30:11.474 | 10:31 bar; 10:32 available, close 27867.75, delta +11 | 10:33:33.136; 93.136s after availability |
+
+All three immediate boundary returns occurred in the same one-minute bucket as the first breakout and before the first completed-close availability. After the close-based proxy, the 15m case did not return to the edge by the cutoff; the 30m case returned 7.4 seconds later and the 60m case 93.136 seconds later. The 60m post-acceptance path subsequently crossed VAH; no post-acceptance POC or VAL crossing occurred in these observations.
+
+The new implementation and report are in fabio_orb_path_audit.py and reports/fabio_orb_path_audit_2026-12-04.json. Fifteen focused ORB/SYNCSTER tests and six source-reconciliation tests pass; the combined 39-test ORB/IVB, vendor-source and completion-gate run is green. No signal, backtest, P&L or live order is generated.
+
+### Remaining evidence boundary
+
+One NQ session cannot validate an ORB/IVB rule. The original sources do not yet specify the 1m candle duration, acceptance/retest qualification, minimum pullback delay/depth, Model 1 profile reload tolerance, exact Model 2 orderflow threshold, entry/invalidation or proprietary IVB Protection/Ext.Avg/Ext.Std-1 formula. These remain explicit blockers.
+
+
+## Primary-source rule separation - 2026-12-04
+
+The English auto-caption transcript of Fabervaale ENG's 2026-02-17 video now sharpens the two variants. Model 1 is the fixed opening-range profile: in the bullish example, the reload region is between VAL and POC, and acceptance below VAL/candle close below the relevant area is an example invalidation. Model 2 is breakout/pullback orderflow confirmation: aggressive sellers with zero result at POC (absorption) or seller exhaustion with aggressive buyer momentum. No thresholds or candle duration are supplied. The in-range mean-reversion fade is separate from both breakout models. The presenter quotes roughly 65-70% reach for the Protection target and a lower-probability TP2; this remains an author claim, not project validation. The vendor manual independently lists 15/30/60m (30 recommended), Protection, Ext. Avg, Ext. Std-1, Zones and daily bias, but does not disclose calculations.
+
+See reports/fabio_orb_ivb_source_reconciliation_2026-12-04.json. The transcript is an auto-caption mirror; original audio/chart adjudication remains incomplete.

@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-04",
+  "status": "primary_video_auto_caption_reconciled_with_official_vendor_spec_partial",
+  "primary_video": {
+    "title": "The Simplest Orderflow Trading Model",
+    "author": "Fabervaale ENG",
+    "url": "https://www.youtube.com/watch?v=cUTsoU-15Tc",
+    "published": "2026-02-17",
+    "duration": "24:45",
+    "transcript_url": "https://aivideotranscript.com/video/the-simplest-orderflow-trading-model-cUTsoU-15Tc",
+    "transcript": {
+      "language": "English",
+      "status": "YouTube auto-generated captions mirrored by a third party",
+      "word_count": 4377,
+      "original_audio_manually_verified": false,
+      "source_chart_adjudication_complete": false
+    }
+  },
+  "source_reconciliation": {
+    "orb": {
+      "timestamps": [
+        "01:54",
+        "10:43",
+        "16:02"
+      ],
+      "confirmed_description": [
+        "Opening range high/low over 15, 30 or 60 minutes of the New York cash session.",
+        "The first strict side to break is described as the side that won the opening battle and provides directional context.",
+        "The live replay waits for the selected opening interval to finish; the range continues to update until the selected interval closes.",
+        "The video demonstrates a 30-minute range."
+      ],
+      "not_established": [
+        "A deterministic breakout acceptance rule or minimum close count.",
+        "A source-confirmed candle duration for retest or invalidation.",
+        "A universal stop or entry formula."
+      ]
+    },
+    "ivb_model_1": {
+      "timestamps": [
+        "03:49",
+        "04:35",
+        "05:21",
+        "05:59"
+      ],
+      "confirmed_description": [
+        "A fixed volume profile is drawn over the opening-range A/B interval.",
+        "POC and value area are used as the location framework.",
+        "The bullish example identifies the area between value-area low and POC as the sensitive reload region after price moves from balance to out-of-balance and retraces.",
+        "The example treats acceptance below VAL, including a candle close below the relevant area, as invalidation."
+      ],
+      "engineering_translation_boundary": [
+        "VAL-to-POC is recorded as a source-described bullish location interval, not as a fully specified exact entry band.",
+        "No tick tolerance, profile percentage, candle timeframe, or exact close acceptance rule is specified.",
+        "The source does not fully establish a mirrored short-side reload rule.",
+        "The profile fraction 0.68 in the local tick audit is a conventional engineering setting, not a Fabio-confirmed setting."
+      ]
+    },
+    "ivb_model_2": {
+      "timestamps": [
+        "06:53",
+        "07:42",
+        "17:54",
+        "18:52",
+        "19:30"
+      ],
+      "confirmed_description": [
+        "The model is presented as orderflow confirmation after breakout and pullback, distinct from Model 1's location-first profile framing.",
+        "At the POC interaction, aggressive sellers with zero price result are described as absorption and a potential long confirmation.",
+        "An exhaustion alternative is described: sellers stop interacting while aggressive buyers show momentum at the top.",
+        "Later examples distinguish rewarded buyers from absorbed sellers and use orderflow interaction to assess whether buyers protect the reload area.",
+        "A demonstration uses a stop below the interaction area and the statistical Protection level as destination."
+      ],
+      "not_established": [
+        "A numeric aggression/volume threshold or zero-result window.",
+        "A deterministic absorption/exhaustion classifier.",
+        "A universal entry, stop buffer or retest depth.",
+        "The source does not specify the 1-minute aggregation used in the local engineering audit."
+      ]
+    },
+    "protection_and_projections": {
+      "timestamps": [
+        "08:16",
+        "11:41",
+        "16:55",
+        "21:12"
+      ],
+      "author_claim": "The presenter says the Protection target is reached with approximately 65-70% probability and describes a lower-probability TP2.",
+      "interpretation": "This is the author's statement about the vendor statistical output, not independently calibrated project performance. Protection is described as a target/exit destination, not the entry invalidation stop.",
+      "official_vendor_reference": "https://www.deepcharts.com/helpcenter/article/deep-m-ivb",
+      "official_settings": [
+        "RTH Opening Range options 15/30/60 minutes; 30 minutes recommended by the vendor.",
+        "Enable Protection plots statistical protection/exit levels after the range breaks.",
+        "Enable Zones plots breakout reaction zones.",
+        "Summary panel reports neutral/positive/negative daily bias.",
+        "Projection order: Protection (highest probability target), Ext. Avg (second target), Ext. Std-1 (third/final target)."
+      ],
+      "not_disclosed": [
+        "Underlying historical sample, features, algorithm coefficients and probability calibration.",
+        "Exact probability horizon or touch/acceptance event.",
+        "Exact calculation for Protection, Ext. Avg, Ext. Std-1 or reaction zones."
+      ]
+    },
+    "mean_reversion": {
+      "timestamps": [
+        "09:55"
+      ],
+      "confirmed_description": "While price remains inside the IVB range and direction is unclear, the video describes separate mean-reversion fades at range top/bottom using absorption or exhaustion.",
+      "classification": "Separate in-range mean-reversion mode, not a third breakout IVB model."
+    }
+  },
+  "separation_rules": [
+    "Model 1: profile-derived location and invalidation context; do not force an orderflow trigger as a mandatory Model 1 gate.",
+    "Model 2: post-breakout/pullback orderflow confirmation; do not force the Model 1 reload-band geometry as its only trigger.",
+    "Mean reversion: separate while price remains inside the range and directional resolution is unclear.",
+    "Statistical Protection target is not the same object as the VAL-based example invalidation.",
+    "The 1m close/post-acceptance path audit is an engineering observation only, not a source-defined acceptance rule."
+  ],
+  "validation_state": {
+    "one_session_nq_tick_sample": "2026-11-09 only",
+    "multi_session_validation": false,
+    "proprietary_formula_reconstructed": false,
+    "original_audio_manually_verified": false,
+    "trade_signals": 0,
+    "backtest_trades": 0,
+    "live_orders": 0
+  }
+}

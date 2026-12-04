@@ -46,6 +46,28 @@ def _first_event(frame, mask, bars, level_name=None, level_price=None):
     return _event(selected.iloc[0], level_name, level_price, bars)
 
 
+def _first_completed_minute_acceptance(bars, boundary, direction):
+    """Return first completed 1m close outside the range; engineering proxy only."""
+    mask = bars.close > boundary if direction == "bullish" else bars.close < boundary
+    accepted = bars.loc[mask]
+    if accepted.empty:
+        return None
+    minute_start = pd.Timestamp(accepted.index[0]).tz_convert(NY)
+    row = accepted.iloc[0]
+    available = minute_start + pd.Timedelta(minutes=1)
+    return {
+        "minute_start_et": minute_start.isoformat(),
+        "bar_available_et": available.isoformat(),
+        "open": float(row.open), "high": float(row.high),
+        "low": float(row.low), "close": float(row.close),
+        "volume": int(row.volume), "bid_executed_volume": int(row.bid),
+        "ask_executed_volume": int(row.ask), "delta": int(row.delta),
+        "price_change_ticks": float((row.close - row.open) / TICK_SIZE),
+        "is_source_confirmed_candle_duration": False,
+        "is_source_rule_or_trade_signal": False,
+    }
+
+
 def audit_opening_path(raw: pd.DataFrame, session_date: str, minutes: int, as_of: str) -> dict:
     """Measure distinct ORB/profile retest locations without creating a setup.
 
@@ -93,8 +115,12 @@ def audit_opening_path(raw: pd.DataFrame, session_date: str, minutes: int, as_of
             if breakout_rows.empty:
                 directional[direction] = {
                     "first_breakout": None, "first_range_edge_return": None,
+                    "first_completed_minute_close_beyond_range": None,
+                    "first_post_acceptance_boundary_return": None,
+                    "first_post_acceptance_profile_level_crossings": {k: None for k in LEVELS},
                     "first_profile_level_crossings": {k: None for k in LEVELS},
                     "breakout_then_boundary_return_observed": False,
+                    "post_acceptance_boundary_return_observed": False,
                 }
                 continue
             breakout = breakout_rows.iloc[0]
@@ -116,18 +142,61 @@ def audit_opening_path(raw: pd.DataFrame, session_date: str, minutes: int, as_of
                 level_events[level_name] = _first_event(
                     after, mask, bars, level_name, level_price
                 )
+
+            range_edge = high if direction == "bullish" else low
+            acceptance = _first_completed_minute_acceptance(bars, range_edge, direction)
+            post_acceptance_boundary = None
+            post_acceptance_levels = {k: None for k in LEVELS}
+            if acceptance is not None:
+                available = pd.Timestamp(acceptance["bar_available_et"])
+                after_acceptance = post.loc[post.ts >= available.tz_convert("UTC")]
+                if not after_acceptance.empty:
+                    return_mask = (
+                        after_acceptance.price <= range_edge if direction == "bullish"
+                        else after_acceptance.price >= range_edge
+                    )
+                    post_acceptance_boundary = _first_event(
+                        after_acceptance, return_mask, bars, "opening_range_edge", range_edge
+                    )
+                    if post_acceptance_boundary is not None:
+                        return_time = pd.Timestamp(post_acceptance_boundary["timestamp_et"])
+                        post_acceptance_boundary["seconds_after_acceptance"] = (
+                            return_time - available
+                        ).total_seconds()
+                        post_acceptance_boundary["same_minute_as_acceptance_available"] = (
+                            return_time.floor("min") == available.floor("min")
+                        )
+                        post_acceptance_boundary["source_qualified_retest"] = False
+                    for level_name in LEVELS:
+                        level_price = float(opening[level_name])
+                        level_mask = (
+                            after_acceptance.price <= level_price if direction == "bullish"
+                            else after_acceptance.price >= level_price
+                        )
+                        post_acceptance_levels[level_name] = _first_event(
+                            after_acceptance, level_mask, bars, level_name, level_price
+                        )
+
             directional[direction] = {
                 "first_breakout": _event(breakout, bars=bars),
                 "first_range_edge_return": boundary,
+                "first_completed_minute_close_beyond_range": acceptance,
+                "first_post_acceptance_boundary_return": post_acceptance_boundary,
+                "first_post_acceptance_profile_level_crossings": post_acceptance_levels,
                 "first_profile_level_crossings": level_events,
                 "breakout_then_boundary_return_observed": boundary is not None,
+                "post_acceptance_boundary_return_observed": post_acceptance_boundary is not None,
             }
     else:
         directional = {
             direction: {
                 "first_breakout": None, "first_range_edge_return": None,
+                "first_completed_minute_close_beyond_range": None,
+                "first_post_acceptance_boundary_return": None,
+                "first_post_acceptance_profile_level_crossings": {k: None for k in LEVELS},
                 "first_profile_level_crossings": {k: None for k in LEVELS},
                 "breakout_then_boundary_return_observed": False,
+                "post_acceptance_boundary_return_observed": False,
             }
             for direction in ("bullish", "bearish")
         }
@@ -153,9 +222,11 @@ def audit_opening_path(raw: pd.DataFrame, session_date: str, minutes: int, as_of
                 "no near-tolerance band or entry rule is inferred."
             ),
             "model_2_breakout_retest": (
-                "First print beyond the opening-range edge and first later boundary return "
-                "are separate from profile crossings; no source-defined acceptance "
-                "or retest-qualification rule is inferred."
+                "First print beyond the opening-range edge, first completed one-minute close "
+                "outside the range, immediate boundary return, and post-close boundary return "
+                "are reported as distinct events and separately from profile crossings. The one-minute close is an engineering "
+                "acceptance proxy, not a source-confirmed candle duration or Fabio rule; "
+                "no retest-qualification rule is inferred."
             ),
             "orderflow": (
                 "Completed one-minute tape-bar delta and price response are raw "
@@ -163,7 +234,8 @@ def audit_opening_path(raw: pd.DataFrame, session_date: str, minutes: int, as_of
             ),
         },
         "limits": [
-            "The 1-minute aggregation is an engineering observation, not a source-confirmed candle duration.",
+            "The 1-minute aggregation and completed-close acceptance proxy are engineering observations, not a source-confirmed candle duration or Fabio rule.",
+            "A post-acceptance boundary return is not automatically a qualified pullback or trade setup.",
             "The exact Model 1 reload band and candle invalidation boundary remain unresolved.",
             "The Model 2 aggression/result threshold and acceptance/retest rule remain unresolved.",
             "IVB statistical protection/projection and probability formula are not reconstructed.",
@@ -184,6 +256,15 @@ def build_sample_report() -> dict:
     return {
         "status": "one_session_causal_path_observation_not_strategy_validation",
         "sample_file": "data/sample/es-nq-tick-sample-2026-11-09/NQZ6_2026-11-09_ticks.parquet",
+        "acceptance_proxy_definition": (
+            "First completed one-minute bar after range completion whose close is strictly outside "
+            "the frozen range; availability is the bar end. This is an engineering proxy, not a "
+            "source-confirmed Fabio candle duration or acceptance rule."
+        ),
+        "post_acceptance_return_definition": (
+            "First observed tick at or back through the relevant opening-range edge at or after "
+            "the completed-close availability timestamp. It is not automatically a qualified retest."
+        ),
         "rows": rows,
         "sample_limitations": [
             "One NQ contract/session only; no multi-session inference.",
