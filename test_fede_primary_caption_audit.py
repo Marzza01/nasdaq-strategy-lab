@@ -1,0 +1,84 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from fede_primary_caption_audit import SOURCE_SPECS, build_manifest, parse_vtt
+
+
+VTT_TWO_CUES = """WEBVTT
+
+00:00:00.000 --> 00:00:01.000
+<v Speaker>Daily Bias</v>
+
+00:00:01.000 --> 00:00:02.500
+Previous day candle close
+"""
+
+
+class PrimaryCaptionAuditTests(unittest.TestCase):
+    def test_parse_vtt_counts_cues_and_records_duration_without_text(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "sample.es.vtt"
+            path.write_text(VTT_TWO_CUES, encoding="utf-8")
+            result = parse_vtt(path)
+        self.assertEqual(result["cue_count"], 2)
+        self.assertEqual(result["first_cue_start"], "00:00:00.000")
+        self.assertEqual(result["last_cue_end"], "00:00:02.500")
+        self.assertEqual(result["duration_seconds"], 2.5)
+        self.assertEqual(result["language"], "es")
+        self.assertEqual(result["caption_type"], "YouTube auto-caption VTT")
+        self.assertNotIn("transcript_text", result)
+        self.assertEqual(len(result["sha256"]), 64)
+
+    def test_parse_vtt_rejects_missing_timestamped_cues(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "empty.es.vtt"
+            path.write_text("WEBVTT\n\nno cue timestamps\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "no timestamped caption cues"):
+                parse_vtt(path)
+
+    def test_parse_vtt_rejects_nonchronological_cues(self):
+        text = """WEBVTT
+
+00:00:02.000 --> 00:00:03.000
+later
+
+00:00:01.000 --> 00:00:02.000
+earlier
+"""
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "unordered.es.vtt"
+            path.write_text(text, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "not chronological"):
+                parse_vtt(path)
+
+    def test_manifest_requires_all_five_expected_source_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source_dir = Path(temp)
+            for spec in SOURCE_SPECS:
+                (source_dir / f"{spec['video_id']}.es.vtt").write_text(
+                    VTT_TWO_CUES, encoding="utf-8"
+                )
+            manifest = build_manifest(source_dir)
+        self.assertEqual(manifest["source_count"], 5)
+        self.assertTrue(manifest["all_expected_sources_available"])
+        self.assertEqual(
+            [source["lesson_day"] for source in manifest["sources"]],
+            [18, 22, 32, 34, 38],
+        )
+        self.assertTrue(all(not source["raw_caption_text_committed"] for source in manifest["sources"]))
+        self.assertTrue(all("findings" in source for source in manifest["sources"]))
+
+    def test_manifest_fails_closed_if_one_source_is_missing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source_dir = Path(temp)
+            for spec in SOURCE_SPECS[:-1]:
+                (source_dir / f"{spec['video_id']}.es.vtt").write_text(
+                    VTT_TWO_CUES, encoding="utf-8"
+                )
+            with self.assertRaisesRegex(FileNotFoundError, "missing caption source"):
+                build_manifest(source_dir)
+
+
+if __name__ == "__main__":
+    unittest.main()

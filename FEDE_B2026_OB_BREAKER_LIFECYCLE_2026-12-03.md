@@ -86,3 +86,12 @@ Se comparan cuatro niveles candidatos: cierre de la ultima vela opuesta, apertur
 
 Cero adjudicaciones manuales OB/Breaker/CISD; cero señales, operaciones de backtest u ordenes reales.
 La proxima validacion requiere evidencia visual/audio original del Día 34 y ejemplos del Día 38; no se rellenan las brechas por conocimiento generico.
+
+
+## New primary-caption evidence (Days 18 and 38, 2026-12-03)
+
+The recovered Day 18 Spanish captions (02:57?03:51; 05:58?06:55; 08:16?08:48) describe the historical OB model as the last opposite candle or candle series before the change in trend. Its older high-quality criteria include an associated inefficiency/FVG, a BOS that produces MSS, liquidity taken before price returns to the zone, and no prior mitigation. The lesson distinguishes an extreme OB before the full move from a decisional OB immediately before BOS. The speaker later says he no longer uses the old wait-for-HTF-OB approach as a mandatory entry model because it can leave too few opportunities. These are source-described historical criteria, not automatically imposed B-2026 filters. Exact body/wick boundaries remain visually dependent. The full suite passed 878/878 tests after adding the timestamped caption audit; no OB/Breaker/CISD adjudication was populated.
+
+The Day 38 captions (09:04?09:16) name FVG, OB and Breaker as possible POI categories, with emphasis on FVG/OB. They do not define Breaker formation, invalidation, retest or expiry. The 24 close-then-overlap observations remain geometry candidates only and are not labelled Breakers.
+
+The Day 34 captions (03:43?05:31) add that Fede usually marks the close of the last opposite candle before the first candle in the new direction, while also mentioning opening/previous-close alternatives. Body close beyond the level is required. This narrows the source evidence but does not select one universal anchor; the four existing alternatives remain in the manual packet.
