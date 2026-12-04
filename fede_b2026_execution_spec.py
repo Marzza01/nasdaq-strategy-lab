@@ -123,8 +123,16 @@ def validate_execution_row(row: dict[str, str]) -> dict:
         if row.get("review_status", "").strip() != "adjudicated_valid":
             raise ValueError("only adjudicated_valid cases can receive an execution spec")
         model = row.get("opportunity_model", "").strip()
+        if model == "retracement":
+            raise ValueError(
+                "Model 3 retracement is identified in the definitive 2026 source but remains blocked "
+                "until its exact trigger and direction relative to Daily Bias are adjudicated"
+            )
         if model not in {"manipulation", "continuation"}:
-            raise ValueError("pullback/unknown model remains blocked by the source definition")
+            raise ValueError(
+                "opportunity_model must be manipulation or continuation; Model 3 retracement "
+                "remains blocked pending source adjudication"
+            )
         direction = row.get("trade_direction", "").strip()
         if direction not in {"long", "short"}:
             raise ValueError("trade_direction must be long or short")

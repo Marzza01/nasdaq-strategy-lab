@@ -50,10 +50,17 @@ class ExecutionSpecTests(unittest.TestCase):
         row["entry_timestamp"]=row["candidate_timestamp"]
         self.assertIn("retest must occur after",validate_execution_row(row)["errors"][0])
 
-    def test_pullback_remains_blocked(self):
+    def test_model_3_retracement_is_source_known_but_blocked(self):
+        row=self.valid_row()
+        row["opportunity_model"]="retracement"
+        error=validate_execution_row(row)["errors"][0]
+        self.assertIn("Model 3 retracement is identified in the definitive 2026 source",error)
+        self.assertIn("trigger and direction relative to Daily Bias",error)
+
+    def test_unknown_model_remains_blocked(self):
         row=self.valid_row()
         row["opportunity_model"]="pullback"
-        self.assertIn("pullback/unknown model remains blocked",validate_execution_row(row)["errors"][0])
+        self.assertIn("must be manipulation or continuation",validate_execution_row(row)["errors"][0])
 
     def test_target_must_match_adjudicated_target_type(self):
         row=self.valid_row()

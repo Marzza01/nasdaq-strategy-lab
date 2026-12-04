@@ -51,3 +51,8 @@ Validar especificaciones completadas:
 \`py -3 fede_b2026_execution_spec.py --validate reports/fede_b2026_execution_template_423.csv\`
 
 La hoja conserva el contexto original, importa solo anotaciones explícitas y deja vacíos todos los precios y costes no proporcionados. La importación no adjudica, no valida rentabilidad y no ejecuta el replay.
+
+
+## Source update: Model 3 retracement (2026-12-03)
+
+The recovered definitive 2026 strategy captions identify three model families: opening manipulation, continuation after expansion, and a later retracement. The execution validator now recognizes the literal model label `retracement` as source-known but deliberately blocks it until its exact trigger and direction relative to Daily Bias are adjudicated. The older generic `pullback` label is not accepted as a substitute. This is a fail-closed source-alignment update; it does not enable a new execution model or populate any event.
