@@ -1,0 +1,760 @@
+{
+  "rows": [
+    {
+      "prior_dates": [
+        "2025-09-22",
+        "2025-09-23"
+      ],
+      "target": "2025-09-24",
+      "reference_available_at": "2025-09-23T16:00:00-04:00",
+      "opening_observation_available_at": "2025-09-24T10:00:00-04:00",
+      "published_rows": {
+        "daily": [
+          {
+            "date": "2025-09-22",
+            "records": 218183,
+            "volume": 366210,
+            "poc": 24991.25,
+            "val": 24911.5,
+            "vah": 25023.25,
+            "value_area_volume": 249192,
+            "price_levels": 854,
+            "delta": null
+          },
+          {
+            "date": "2025-09-23",
+            "records": 288832,
+            "volume": 472428,
+            "poc": 24955.5,
+            "val": 24830.75,
+            "vah": 25009.5,
+            "value_area_volume": 322066,
+            "price_levels": 917,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 507015,
+          "volume": 838638,
+          "poc": 24955.5,
+          "val": 24875.75,
+          "vah": 25019.75,
+          "value_area_volume": 570676,
+          "price_levels": 988,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 98.0,
+        "adjacent_overlap_points": [
+          98.0
+        ],
+        "opening_volume": 69522,
+        "opening_against_last": {
+          "below": 28038,
+          "inside": 41484,
+          "above": 0
+        },
+        "opening_against_composite": {
+          "below": 65865,
+          "inside": 3657,
+          "above": 0
+        },
+        "opening_delta": null
+      },
+      "exact_row_collapse_sensitivity": {
+        "daily": [
+          {
+            "date": "2025-09-22",
+            "records": 213763,
+            "volume": 360757,
+            "poc": 24991.25,
+            "val": 24911.5,
+            "vah": 25023.25,
+            "value_area_volume": 245723,
+            "price_levels": 854,
+            "delta": null
+          },
+          {
+            "date": "2025-09-23",
+            "records": 283061,
+            "volume": 465380,
+            "poc": 24955.5,
+            "val": 24830.75,
+            "vah": 25009.5,
+            "value_area_volume": 316826,
+            "price_levels": 917,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 496824,
+          "volume": 826137,
+          "poc": 24955.5,
+          "val": 24875.75,
+          "vah": 25019.75,
+          "value_area_volume": 561813,
+          "price_levels": 988,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 98.0,
+        "adjacent_overlap_points": [
+          98.0
+        ],
+        "opening_volume": 68507,
+        "opening_against_last": {
+          "below": 27531,
+          "inside": 40976,
+          "above": 0
+        },
+        "opening_against_composite": {
+          "below": 64906,
+          "inside": 3601,
+          "above": 0
+        },
+        "opening_delta": null
+      },
+      "manual_merge": null,
+      "manual_regime": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "prior_dates": [
+        "2025-09-23",
+        "2025-09-24"
+      ],
+      "target": "2025-09-25",
+      "reference_available_at": "2025-09-24T16:00:00-04:00",
+      "opening_observation_available_at": "2025-09-25T10:00:00-04:00",
+      "published_rows": {
+        "daily": [
+          {
+            "date": "2025-09-23",
+            "records": 288832,
+            "volume": 472428,
+            "poc": 24955.5,
+            "val": 24830.75,
+            "vah": 25009.5,
+            "value_area_volume": 322066,
+            "price_levels": 917,
+            "delta": null
+          },
+          {
+            "date": "2025-09-24",
+            "records": 259324,
+            "volume": 437347,
+            "poc": 24815.0,
+            "val": 24714.25,
+            "vah": 24875.0,
+            "value_area_volume": 298018,
+            "price_levels": 1090,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 548156,
+          "volume": 909775,
+          "poc": 24815.0,
+          "val": 24759.75,
+          "vah": 24964.75,
+          "value_area_volume": 618901,
+          "price_levels": 1532,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 44.25,
+        "adjacent_overlap_points": [
+          44.25
+        ],
+        "opening_volume": 100328,
+        "opening_against_last": {
+          "below": 100328,
+          "inside": 0,
+          "above": 0
+        },
+        "opening_against_composite": {
+          "below": 100328,
+          "inside": 0,
+          "above": 0
+        },
+        "opening_delta": null
+      },
+      "exact_row_collapse_sensitivity": {
+        "daily": [
+          {
+            "date": "2025-09-23",
+            "records": 283061,
+            "volume": 465380,
+            "poc": 24955.5,
+            "val": 24830.75,
+            "vah": 25009.5,
+            "value_area_volume": 316826,
+            "price_levels": 917,
+            "delta": null
+          },
+          {
+            "date": "2025-09-24",
+            "records": 253823,
+            "volume": 430884,
+            "poc": 24815.0,
+            "val": 24714.25,
+            "vah": 24875.0,
+            "value_area_volume": 293277,
+            "price_levels": 1090,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 536884,
+          "volume": 896264,
+          "poc": 24815.0,
+          "val": 24759.75,
+          "vah": 24965.0,
+          "value_area_volume": 609842,
+          "price_levels": 1532,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 44.25,
+        "adjacent_overlap_points": [
+          44.25
+        ],
+        "opening_volume": 98650,
+        "opening_against_last": {
+          "below": 98650,
+          "inside": 0,
+          "above": 0
+        },
+        "opening_against_composite": {
+          "below": 98650,
+          "inside": 0,
+          "above": 0
+        },
+        "opening_delta": null
+      },
+      "manual_merge": null,
+      "manual_regime": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "prior_dates": [
+        "2025-09-22",
+        "2025-09-23",
+        "2025-09-24"
+      ],
+      "target": "2025-09-25",
+      "reference_available_at": "2025-09-24T16:00:00-04:00",
+      "opening_observation_available_at": "2025-09-25T10:00:00-04:00",
+      "published_rows": {
+        "daily": [
+          {
+            "date": "2025-09-22",
+            "records": 218183,
+            "volume": 366210,
+            "poc": 24991.25,
+            "val": 24911.5,
+            "vah": 25023.25,
+            "value_area_volume": 249192,
+            "price_levels": 854,
+            "delta": null
+          },
+          {
+            "date": "2025-09-23",
+            "records": 288832,
+            "volume": 472428,
+            "poc": 24955.5,
+            "val": 24830.75,
+            "vah": 25009.5,
+            "value_area_volume": 322066,
+            "price_levels": 917,
+            "delta": null
+          },
+          {
+            "date": "2025-09-24",
+            "records": 259324,
+            "volume": 437347,
+            "poc": 24815.0,
+            "val": 24714.25,
+            "vah": 24875.0,
+            "value_area_volume": 298018,
+            "price_levels": 1090,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 766339,
+          "volume": 1275985,
+          "poc": 24955.5,
+          "val": 24812.25,
+          "vah": 25019.75,
+          "value_area_volume": 869419,
+          "price_levels": 1603,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 0.0,
+        "adjacent_overlap_points": [
+          98.0,
+          44.25
+        ],
+        "opening_volume": 100328,
+        "opening_against_last": {
+          "below": 100328,
+          "inside": 0,
+          "above": 0
+        },
+        "opening_against_composite": {
+          "below": 100328,
+          "inside": 0,
+          "above": 0
+        },
+        "opening_delta": null
+      },
+      "exact_row_collapse_sensitivity": {
+        "daily": [
+          {
+            "date": "2025-09-22",
+            "records": 213763,
+            "volume": 360757,
+            "poc": 24991.25,
+            "val": 24911.5,
+            "vah": 25023.25,
+            "value_area_volume": 245723,
+            "price_levels": 854,
+            "delta": null
+          },
+          {
+            "date": "2025-09-23",
+            "records": 283061,
+            "volume": 465380,
+            "poc": 24955.5,
+            "val": 24830.75,
+            "vah": 25009.5,
+            "value_area_volume": 316826,
+            "price_levels": 917,
+            "delta": null
+          },
+          {
+            "date": "2025-09-24",
+            "records": 253823,
+            "volume": 430884,
+            "poc": 24815.0,
+            "val": 24714.25,
+            "vah": 24875.0,
+            "value_area_volume": 293277,
+            "price_levels": 1090,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 750647,
+          "volume": 1257021,
+          "poc": 24955.5,
+          "val": 24812.25,
+          "vah": 25019.75,
+          "value_area_volume": 856094,
+          "price_levels": 1603,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 0.0,
+        "adjacent_overlap_points": [
+          98.0,
+          44.25
+        ],
+        "opening_volume": 98650,
+        "opening_against_last": {
+          "below": 98650,
+          "inside": 0,
+          "above": 0
+        },
+        "opening_against_composite": {
+          "below": 98650,
+          "inside": 0,
+          "above": 0
+        },
+        "opening_delta": null
+      },
+      "manual_merge": null,
+      "manual_regime": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "prior_dates": [
+        "2025-09-25",
+        "2025-09-26"
+      ],
+      "target": "2025-09-29",
+      "reference_available_at": "2025-09-26T16:00:00-04:00",
+      "opening_observation_available_at": "2025-09-29T10:00:00-04:00",
+      "published_rows": {
+        "daily": [
+          {
+            "date": "2025-09-25",
+            "records": 342323,
+            "volume": 555372,
+            "poc": 24620.0,
+            "val": 24531.75,
+            "vah": 24664.25,
+            "value_area_volume": 377865,
+            "price_levels": 1099,
+            "delta": null
+          },
+          {
+            "date": "2025-09-26",
+            "records": 272204,
+            "volume": 416997,
+            "poc": 24725.0,
+            "val": 24604.5,
+            "vah": 24735.0,
+            "value_area_volume": 283789,
+            "price_levels": 869,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 614527,
+          "volume": 972369,
+          "poc": 24620.0,
+          "val": 24538.75,
+          "vah": 24684.0,
+          "value_area_volume": 661255,
+          "price_levels": 1260,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 59.75,
+        "adjacent_overlap_points": [
+          59.75
+        ],
+        "opening_volume": 61804,
+        "opening_against_last": {
+          "below": 0,
+          "inside": 0,
+          "above": 61804
+        },
+        "opening_against_composite": {
+          "below": 0,
+          "inside": 0,
+          "above": 61804
+        },
+        "opening_delta": null
+      },
+      "exact_row_collapse_sensitivity": {
+        "daily": [
+          {
+            "date": "2025-09-25",
+            "records": 335597,
+            "volume": 547419,
+            "poc": 24620.0,
+            "val": 24531.75,
+            "vah": 24664.0,
+            "value_area_volume": 372334,
+            "price_levels": 1099,
+            "delta": null
+          },
+          {
+            "date": "2025-09-26",
+            "records": 266886,
+            "volume": 410666,
+            "poc": 24725.0,
+            "val": 24604.5,
+            "vah": 24735.0,
+            "value_area_volume": 279523,
+            "price_levels": 869,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 602483,
+          "volume": 958085,
+          "poc": 24620.0,
+          "val": 24538.75,
+          "vah": 24684.0,
+          "value_area_volume": 651594,
+          "price_levels": 1260,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 59.5,
+        "adjacent_overlap_points": [
+          59.5
+        ],
+        "opening_volume": 60640,
+        "opening_against_last": {
+          "below": 0,
+          "inside": 0,
+          "above": 60640
+        },
+        "opening_against_composite": {
+          "below": 0,
+          "inside": 0,
+          "above": 60640
+        },
+        "opening_delta": null
+      },
+      "manual_merge": null,
+      "manual_regime": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "prior_dates": [
+        "2025-09-29",
+        "2025-09-30"
+      ],
+      "target": "2025-10-01",
+      "reference_available_at": "2025-09-30T16:00:00-04:00",
+      "opening_observation_available_at": "2025-10-01T10:00:00-04:00",
+      "published_rows": {
+        "daily": [
+          {
+            "date": "2025-09-29",
+            "records": 244592,
+            "volume": 402764,
+            "poc": 24838.0,
+            "val": 24800.75,
+            "vah": 24893.25,
+            "value_area_volume": 273987,
+            "price_levels": 781,
+            "delta": null
+          },
+          {
+            "date": "2025-09-30",
+            "records": 258016,
+            "volume": 411303,
+            "poc": 24780.0,
+            "val": 24754.0,
+            "vah": 24835.75,
+            "value_area_volume": 279767,
+            "price_levels": 768,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 502608,
+          "volume": 814067,
+          "poc": 24845.0,
+          "val": 24763.75,
+          "vah": 24867.0,
+          "value_area_volume": 554041,
+          "price_levels": 1014,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 35.0,
+        "adjacent_overlap_points": [
+          35.0
+        ],
+        "opening_volume": 66507,
+        "opening_against_last": {
+          "below": 10470,
+          "inside": 54784,
+          "above": 1253
+        },
+        "opening_against_composite": {
+          "below": 17473,
+          "inside": 49034,
+          "above": 0
+        },
+        "opening_delta": null
+      },
+      "exact_row_collapse_sensitivity": {
+        "daily": [
+          {
+            "date": "2025-09-29",
+            "records": 238494,
+            "volume": 395624,
+            "poc": 24837.5,
+            "val": 24801.25,
+            "vah": 24892.5,
+            "value_area_volume": 269060,
+            "price_levels": 781,
+            "delta": null
+          },
+          {
+            "date": "2025-09-30",
+            "records": 252719,
+            "volume": 404751,
+            "poc": 24765.0,
+            "val": 24754.0,
+            "vah": 24836.0,
+            "value_area_volume": 275685,
+            "price_levels": 768,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 491213,
+          "volume": 800375,
+          "poc": 24845.0,
+          "val": 24764.0,
+          "vah": 24867.0,
+          "value_area_volume": 544504,
+          "price_levels": 1014,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 34.75,
+        "adjacent_overlap_points": [
+          34.75
+        ],
+        "opening_volume": 65167,
+        "opening_against_last": {
+          "below": 10284,
+          "inside": 53810,
+          "above": 1073
+        },
+        "opening_against_composite": {
+          "below": 17390,
+          "inside": 47777,
+          "above": 0
+        },
+        "opening_delta": null
+      },
+      "manual_merge": null,
+      "manual_regime": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "prior_dates": [
+        "2025-10-01",
+        "2025-10-02",
+        "2025-10-03"
+      ],
+      "target": "2025-10-06",
+      "reference_available_at": "2025-10-03T16:00:00-04:00",
+      "opening_observation_available_at": "2025-10-06T10:00:00-04:00",
+      "published_rows": {
+        "daily": [
+          {
+            "date": "2025-10-01",
+            "records": 217407,
+            "volume": 348990,
+            "poc": 25025.0,
+            "val": 24883.0,
+            "vah": 25035.5,
+            "value_area_volume": 237380,
+            "price_levels": 1245,
+            "delta": null
+          },
+          {
+            "date": "2025-10-02",
+            "records": 228835,
+            "volume": 361132,
+            "poc": 25063.0,
+            "val": 25022.5,
+            "vah": 25093.25,
+            "value_area_volume": 245635,
+            "price_levels": 704,
+            "delta": null
+          },
+          {
+            "date": "2025-10-03",
+            "records": 255094,
+            "volume": 409320,
+            "poc": 25005.0,
+            "val": 24958.5,
+            "vah": 25117.25,
+            "value_area_volume": 279137,
+            "price_levels": 980,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 701336,
+          "volume": 1119442,
+          "poc": 25025.0,
+          "val": 24991.5,
+          "vah": 25142.75,
+          "value_area_volume": 762055,
+          "price_levels": 1774,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 13.0,
+        "adjacent_overlap_points": [
+          13.0,
+          70.75
+        ],
+        "opening_volume": 57220,
+        "opening_against_last": {
+          "below": 0,
+          "inside": 33,
+          "above": 57187
+        },
+        "opening_against_composite": {
+          "below": 0,
+          "inside": 8563,
+          "above": 48657
+        },
+        "opening_delta": null
+      },
+      "exact_row_collapse_sensitivity": {
+        "daily": [
+          {
+            "date": "2025-10-01",
+            "records": 212210,
+            "volume": 342807,
+            "poc": 25025.0,
+            "val": 24883.0,
+            "vah": 25035.25,
+            "value_area_volume": 233469,
+            "price_levels": 1245,
+            "delta": null
+          },
+          {
+            "date": "2025-10-02",
+            "records": 223562,
+            "volume": 354794,
+            "poc": 25063.0,
+            "val": 25022.25,
+            "vah": 25093.25,
+            "value_area_volume": 241635,
+            "price_levels": 704,
+            "delta": null
+          },
+          {
+            "date": "2025-10-03",
+            "records": 249441,
+            "volume": 402708,
+            "poc": 25005.0,
+            "val": 24958.5,
+            "vah": 25117.0,
+            "value_area_volume": 274034,
+            "price_levels": 980,
+            "delta": null
+          }
+        ],
+        "composite": {
+          "records": 685213,
+          "volume": 1100309,
+          "poc": 25025.0,
+          "val": 24991.5,
+          "vah": 25142.5,
+          "value_area_volume": 748453,
+          "price_levels": 1774,
+          "delta": null
+        },
+        "all_session_common_overlap_points": 13.0,
+        "adjacent_overlap_points": [
+          13.0,
+          71.0
+        ],
+        "opening_volume": 56277,
+        "opening_against_last": {
+          "below": 0,
+          "inside": 25,
+          "above": 56252
+        },
+        "opening_against_composite": {
+          "below": 0,
+          "inside": 8283,
+          "above": 47994
+        },
+        "opening_delta": null
+      },
+      "manual_merge": null,
+      "manual_regime": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    }
+  ],
+  "quarantined": true,
+  "source_validated": false,
+  "approved_for_delta": false,
+  "approved_for_backtest": false
+}
