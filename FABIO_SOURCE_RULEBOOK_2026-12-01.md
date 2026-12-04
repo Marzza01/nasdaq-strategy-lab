@@ -233,3 +233,7 @@ Engineering consequence:
   reviewer notes. It does not generate signals, P&L or live permissions.
 - The current one-session dataset cannot demonstrate any of the multi-day
   sequences above. The packet therefore contains one pending NQZ6 session only.
+
+## IVB original variants - partial clarification 2026-12-03
+
+See METHODOLOGY_IVB_ORIGINAL_VARIANTS_2026-12-03.md for timestamped source review, public visual evidence and signed-sample contrast. Model 1 uses the initial range and volume-profile reload location with example VAL invalidation. Model 2 adds active order-flow confirmation on breakout/retest or momentum. Statistical protection is the first intended destination in the public replay, not a mechanically inferred stop. Neutral range mean reversion remains separate. Do not set a candle duration, band boundary, exact trigger, short mirror or protection/projection formula from these incomplete examples. No new validated trade.
