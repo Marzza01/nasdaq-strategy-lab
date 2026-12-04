@@ -1,0 +1,75 @@
+{
+  "status": "primary_partial_breaker_definition_lifecycle_unresolved",
+  "source": {
+    "video_id": "o--7Hb4dloA",
+    "upload_date": "2024-06-09",
+    "caption_track": "es-orig",
+    "caption_cues": 500,
+    "sha256": "1768db1e3ce87d873761c58fdbc967954836ec697a2ce3a11926879683576e8c",
+    "visual_frames_reviewed": [
+      "00:05:19",
+      "00:05:28",
+      "00:05:38",
+      "00:06:55",
+      "00:07:05",
+      "00:07:15"
+    ]
+  },
+  "primary_supported": {
+    "structure_area": "He identifies the Breaker as the exact block/area where price previously broke structure and says price often rejects strongly from that area; he describes it as a magnet for rejection.",
+    "relevance_filter": "He warns viewers not to use just any Breaker Block. A block can coincide with an FVG and still not be a very relevant Breaker.",
+    "rejection_role": "The prior-structure-break area is expected to act as a rejection zone.",
+    "unicorn_sequence": "When price touches the Breaker Block and aligns with an FVG, seek an IFVG on lower timeframes with a single gap on the path to liquidity; this becomes the entry opportunity.",
+    "attributes": [
+      "Area/block where price previously broke structure",
+      "Expected to act as a rejection area",
+      "Not every block that overlaps with an FVG is relevant",
+      "Used as a confluence with FVG in the historical Unicorn model"
+    ]
+  },
+  "cross_source": {
+    "day31": "Lists FVG, Order Block and Breaker Block as possible higher-timeframe POIs, including 4H, 1H and Daily areas.",
+    "day38": "Lists FVG, Order Block and Breaker as distinct POI options. After a relevant liquidity sweep, price may react to one of these POIs; lower-timeframe refinement can isolate a smaller OB.",
+    "day44": "A Forex backtesting example says price is reacting to a Breaker Block; it demonstrates POI use but does not define Breaker formation, zone boundary or lifecycle.",
+    "distinct_from_order_block": true
+  },
+  "secondary_only": {
+    "broken_order_block_opposite_side_retest": "The third-party 2024 course-text mirror adds a broken-Order-Block/opposite-side-retest description. The primary video supports a prior-structure-break area and rejection behavior, but does not explicitly confirm the complete secondary lifecycle.",
+    "primary_confirmation": false
+  },
+  "unresolved_lifecycle": [
+    "Whether the Breaker must be the last opposing candle or a specific Order Block",
+    "Which swing/structure break qualifies",
+    "Close-versus-wick qualification",
+    "Exact zone boundary (open/close/body/wick)",
+    "Retest depth, touch tolerance and acceptance",
+    "Invalidation, mitigation and expiry",
+    "Objective relevance criteria versus coincidental FVG overlap",
+    "Whether the 2024 rule remains in the definitive 2026 strategy"
+  ],
+  "engineering_inventory": {
+    "geometry_rows": 42,
+    "anchor_variant_rows": 56,
+    "source_breaker_adjudications": 0,
+    "close_then_overlap_geometry_cases": 24,
+    "geometry_cases_are_breakers": false
+  },
+  "implementation_gates": {
+    "breaker_detector_enabled": false,
+    "ob_detector_enabled": false,
+    "cisd_detector_enabled": false,
+    "fvg_overlap_alone_qualifies": false,
+    "trade_signals": 0,
+    "backtest_trades": 0,
+    "live_orders": 0
+  },
+  "limits": [
+    "The 2024 primary source supports a prior-structure-break area and rejection behavior, not a full lifecycle.",
+    "Not every FVG-overlapping block is a relevant Breaker.",
+    "The secondary broken-OB/opposite-side-retest description is not upgraded to a primary rule.",
+    "The qualifying swing, close-versus-wick rule, exact zone, retest, invalidation, mitigation and expiry remain unresolved.",
+    "Day31/38 category mentions and Day44 reaction do not close the lifecycle.",
+    "The 24 close-then-overlap observations are geometry only, not Breaker labels.",
+    "The 2024 Unicorn method is not assumed to be definitive 2026 behavior."
+  ]
+}

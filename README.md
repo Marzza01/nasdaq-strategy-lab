@@ -17,6 +17,7 @@
 - Fede structure: FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md inventories 151 wick-vs-close observations across six events without selecting causal swings, internal/external scope or BOS/CHoCH labels.
 - Fede Protected High/Low: FEDE_PROTECTED_SWING_SOURCE_PROTOCOL_2026-12-04.md separates the Day26 Protected High, 2025 Protected Low and objective-expiring SMT confluence; protected-swing lifecycle remains manual.
 - Fede OB/CISD: FEDE_OB_CISD_ANCHOR_SEPARATION_2026-12-04.md separates Day18 Order Block zone geometry from Day34 CISD reference-anchor variants; neither boundary is canonical for definitive 2026.
+- Fede Breaker: FEDE_BREAKER_SOURCE_GATE_2026-12-04.md records the partial prior-structure-break/rejection definition; FVG overlap and close-then-overlap geometry alone do not qualify a Breaker.
 ## Current verified status - 2026-12-04
 
 This section supersedes older dated status summaries; historical diagnostics below
