@@ -1154,11 +1154,13 @@
         "METHODOLOGY_COMPLETION_GATE_2026-12-03.md",
         "reports/methodology_completion_gate_2026-12-03.json",
         "FABIO_DEEP_TRADES_REVERSAL_PRIMARY_REVIEW_2026-12-03.md",
-        "reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-03.json"
+        "reports/fabio_deep_trades_reversal_primary_caption_review_2026-12-03.json",
+        "FABIO_DEEP_EFFORT_VSA_FEATURE_MODULE_2026-12-04.md; fabio_deep_effort_vsa.py; test_fabio_deep_effort_vsa.py ? source-bounded VSA effort/result observations and manual context gate implemented; no proprietary thresholds or signals."
       ],
       "blockers": [
         "Executed aggression/result only; no passive absorption or exhaustion label",
-        "Fabio explicitly warns not to trade every absorption in a compressed/conflicting regime and rejects absorption signals against combined options bias and pressure. This is context gating, not a source-defined passive-absorption/exhaustion classifier; MBO/visual evidence remains required."
+        "Fabio explicitly warns not to trade every absorption in a compressed/conflicting regime and rejects absorption signals against combined options bias and pressure. This is context gating, not a source-defined passive-absorption/exhaustion classifier; MBO/visual evidence remains required.",
+        "The new VSA helper uses explicit caller-supplied thresholds and cannot prove passive absorption. Authorized NQ MBO plus validated order-book replay is still required for passive-side/iceberg confirmation."
       ]
     },
     {

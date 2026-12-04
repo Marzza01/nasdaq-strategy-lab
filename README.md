@@ -8,6 +8,8 @@
 
 **Important distinction:** Fede's definitive-2026 M1 (opening manipulation), M2 (expansion/continuation) and M3 (retracement fallback) are setup scenarios inside the Fede methodology. They are not three additional project-level models. Fabio's individual tools and method families are likewise components of the Fabio-inspired model, not separate project-level models.
 
+- Fabio Deep Effort: FABIO_DEEP_EFFORT_VSA_FEATURE_MODULE_2026-12-04.md adds source-bounded VSA effort/result observations and a POI/bias/retest/timing gate for manual review; thresholds remain caller-supplied and no signals are generated.
+
 ## Current verified status - 2026-12-04
 
 This section supersedes older dated status summaries; historical diagnostics below

@@ -162,6 +162,8 @@ class TestMethodologyCompletionGate(unittest.TestCase):
         self.assertIn("Deep Trades Reversal Nov 25 live (full 41:06 English en-orig auto-caption track; supersedes Spanish translation)",reviewed)
         self.assertIn("official calculation manual",self.data["fabio"]["source_inventory"]["full_transcript_or_official_manual_missing"][0])
         self.assertEqual(topics["Five structural edges"]["status"],"high_level_primary_overview")
+        self.assertIn("source-bounded VSA feature module",topics["Deep Effort"]["confirmed"])
+        self.assertIn("not the proprietary Deep-M Effort",topics["Deep Effort"]["open"])
 
     def test_completion_document_states_exact_gate(self):
         self.assertIn("Integration gate has not passed",self.doc)
