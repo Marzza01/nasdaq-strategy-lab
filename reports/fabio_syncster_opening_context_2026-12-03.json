@@ -1,0 +1,1171 @@
+{
+  "rows": [
+    {
+      "target": "2025-09-24",
+      "prior_dates": [
+        "2025-09-22",
+        "2025-09-23"
+      ],
+      "duration": 15,
+      "available_at": "2025-09-24T09:45:00-04:00",
+      "cutoff": "2025-09-24T11:00:00-04:00",
+      "high": 24899.25,
+      "low": 24823.25,
+      "range_points": 76.0,
+      "opening": {
+        "records": 26498,
+        "volume": 41359,
+        "poc": 24840.0,
+        "val": 24829.75,
+        "vah": 24854.25,
+        "value_area_volume": 28167,
+        "price_levels": 305,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 2842,
+        "inside": 38517,
+        "above": 0
+      },
+      "opening_vs_composite": {
+        "below": 37702,
+        "inside": 3657,
+        "above": 0
+      },
+      "first_observed_print_above": null,
+      "first_observed_print_below": "2025-09-24T13:48:13.091689+00:00",
+      "first_closed_minute_outside": {
+        "above": null,
+        "below": "2025-09-24T09:50:00-04:00"
+      },
+      "outside_close_counts": {
+        "inside": 17,
+        "ambiguous": 1,
+        "below": 57
+      },
+      "return_inside_range": [
+        {
+          "prior_side": "below",
+          "outside_close_minutes": 14,
+          "return_available": "2025-09-24T10:04:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "below",
+          "outside_close_minutes": 2,
+          "return_available": "2025-09-24T10:08:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "below",
+          "outside_close_minutes": 6,
+          "return_available": "2025-09-24T10:15:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "below",
+          "outside_close_minutes": 1,
+          "return_available": "2025-09-24T10:17:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "below",
+          "outside_close_minutes": 4,
+          "return_available": "2025-09-24T10:26:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "below",
+          "outside_close_minutes": 5,
+          "return_available": "2025-09-24T10:32:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "below",
+          "outside_close_minutes": 17,
+          "return_available": "2025-09-24T10:50:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "below",
+          "outside_close_minutes": 1,
+          "return_available": "2025-09-24T10:52:00-04:00",
+          "source_failed_auction": null
+        }
+      ],
+      "ambiguous_side_minutes": 1,
+      "post_volume": {
+        "below": 72104,
+        "inside": 24834,
+        "above": 0
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-09-24",
+      "prior_dates": [
+        "2025-09-22",
+        "2025-09-23"
+      ],
+      "duration": 30,
+      "available_at": "2025-09-24T10:00:00-04:00",
+      "cutoff": "2025-09-24T11:00:00-04:00",
+      "high": 24899.25,
+      "low": 24784.5,
+      "range_points": 114.75,
+      "opening": {
+        "records": 44485,
+        "volume": 69522,
+        "poc": 24835.0,
+        "val": 24809.75,
+        "vah": 24854.0,
+        "value_area_volume": 47370,
+        "price_levels": 460,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 28038,
+        "inside": 41484,
+        "above": 0
+      },
+      "opening_vs_composite": {
+        "below": 65865,
+        "inside": 3657,
+        "above": 0
+      },
+      "first_observed_print_above": null,
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": null,
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 60
+      },
+      "return_inside_range": [],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 68775,
+        "above": 0
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-09-24",
+      "prior_dates": [
+        "2025-09-22",
+        "2025-09-23"
+      ],
+      "duration": 60,
+      "available_at": "2025-09-24T10:30:00-04:00",
+      "cutoff": "2025-09-24T11:00:00-04:00",
+      "high": 24899.25,
+      "low": 24784.5,
+      "range_points": 114.75,
+      "opening": {
+        "records": 68592,
+        "volume": 107718,
+        "poc": 24815.0,
+        "val": 24808.25,
+        "vah": 24841.0,
+        "value_area_volume": 73322,
+        "price_levels": 460,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 58983,
+        "inside": 48735,
+        "above": 0
+      },
+      "opening_vs_composite": {
+        "below": 104061,
+        "inside": 3657,
+        "above": 0
+      },
+      "first_observed_print_above": null,
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": null,
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 30
+      },
+      "return_inside_range": [],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 30579,
+        "above": 0
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-09-25",
+      "prior_dates": [
+        "2025-09-23",
+        "2025-09-24"
+      ],
+      "duration": 15,
+      "available_at": "2025-09-25T09:45:00-04:00",
+      "cutoff": "2025-09-25T11:00:00-04:00",
+      "high": 24578.75,
+      "low": 24422.25,
+      "range_points": 156.5,
+      "opening": {
+        "records": 33933,
+        "volume": 50807,
+        "poc": 24540.0,
+        "val": 24473.0,
+        "vah": 24575.0,
+        "value_area_volume": 34554,
+        "price_levels": 627,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 50807,
+        "inside": 0,
+        "above": 0
+      },
+      "opening_vs_composite": {
+        "below": 50807,
+        "inside": 0,
+        "above": 0
+      },
+      "first_observed_print_above": "2025-09-25T14:10:56.850165+00:00",
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": "2025-09-25T10:11:00-04:00",
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 28,
+        "above": 47
+      },
+      "return_inside_range": [
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 2,
+          "return_available": "2025-09-25T10:13:00-04:00",
+          "source_failed_auction": null
+        }
+      ],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 86978,
+        "above": 81455
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-09-25",
+      "prior_dates": [
+        "2025-09-23",
+        "2025-09-24"
+      ],
+      "duration": 30,
+      "available_at": "2025-09-25T10:00:00-04:00",
+      "cutoff": "2025-09-25T11:00:00-04:00",
+      "high": 24578.75,
+      "low": 24422.25,
+      "range_points": 156.5,
+      "opening": {
+        "records": 65305,
+        "volume": 100328,
+        "poc": 24460.0,
+        "val": 24426.5,
+        "vah": 24495.5,
+        "value_area_volume": 68318,
+        "price_levels": 627,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 100328,
+        "inside": 0,
+        "above": 0
+      },
+      "opening_vs_composite": {
+        "below": 100328,
+        "inside": 0,
+        "above": 0
+      },
+      "first_observed_print_above": "2025-09-25T14:10:56.850165+00:00",
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": "2025-09-25T10:11:00-04:00",
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 13,
+        "above": 47
+      },
+      "return_inside_range": [
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 2,
+          "return_available": "2025-09-25T10:13:00-04:00",
+          "source_failed_auction": null
+        }
+      ],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 37457,
+        "above": 81455
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-09-25",
+      "prior_dates": [
+        "2025-09-23",
+        "2025-09-24"
+      ],
+      "duration": 60,
+      "available_at": "2025-09-25T10:30:00-04:00",
+      "cutoff": "2025-09-25T11:00:00-04:00",
+      "high": 24641.75,
+      "low": 24422.25,
+      "range_points": 219.5,
+      "opening": {
+        "records": 110801,
+        "volume": 173648,
+        "poc": 24460.0,
+        "val": 24425.0,
+        "vah": 24548.75,
+        "value_area_volume": 118161,
+        "price_levels": 879,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 173648,
+        "inside": 0,
+        "above": 0
+      },
+      "opening_vs_composite": {
+        "below": 173648,
+        "inside": 0,
+        "above": 0
+      },
+      "first_observed_print_above": "2025-09-25T14:42:44.833273+00:00",
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": "2025-09-25T10:43:00-04:00",
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 24,
+        "above": 6
+      },
+      "return_inside_range": [
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 1,
+          "return_available": "2025-09-25T10:44:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 2,
+          "return_available": "2025-09-25T10:51:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 3,
+          "return_available": "2025-09-25T10:59:00-04:00",
+          "source_failed_auction": null
+        }
+      ],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 36434,
+        "above": 9158
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-09-25",
+      "prior_dates": [
+        "2025-09-22",
+        "2025-09-23",
+        "2025-09-24"
+      ],
+      "duration": 15,
+      "available_at": "2025-09-25T09:45:00-04:00",
+      "cutoff": "2025-09-25T11:00:00-04:00",
+      "high": 24578.75,
+      "low": 24422.25,
+      "range_points": 156.5,
+      "opening": {
+        "records": 33933,
+        "volume": 50807,
+        "poc": 24540.0,
+        "val": 24473.0,
+        "vah": 24575.0,
+        "value_area_volume": 34554,
+        "price_levels": 627,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 50807,
+        "inside": 0,
+        "above": 0
+      },
+      "opening_vs_composite": {
+        "below": 50807,
+        "inside": 0,
+        "above": 0
+      },
+      "first_observed_print_above": "2025-09-25T14:10:56.850165+00:00",
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": "2025-09-25T10:11:00-04:00",
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 28,
+        "above": 47
+      },
+      "return_inside_range": [
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 2,
+          "return_available": "2025-09-25T10:13:00-04:00",
+          "source_failed_auction": null
+        }
+      ],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 86978,
+        "above": 81455
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-09-25",
+      "prior_dates": [
+        "2025-09-22",
+        "2025-09-23",
+        "2025-09-24"
+      ],
+      "duration": 30,
+      "available_at": "2025-09-25T10:00:00-04:00",
+      "cutoff": "2025-09-25T11:00:00-04:00",
+      "high": 24578.75,
+      "low": 24422.25,
+      "range_points": 156.5,
+      "opening": {
+        "records": 65305,
+        "volume": 100328,
+        "poc": 24460.0,
+        "val": 24426.5,
+        "vah": 24495.5,
+        "value_area_volume": 68318,
+        "price_levels": 627,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 100328,
+        "inside": 0,
+        "above": 0
+      },
+      "opening_vs_composite": {
+        "below": 100328,
+        "inside": 0,
+        "above": 0
+      },
+      "first_observed_print_above": "2025-09-25T14:10:56.850165+00:00",
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": "2025-09-25T10:11:00-04:00",
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 13,
+        "above": 47
+      },
+      "return_inside_range": [
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 2,
+          "return_available": "2025-09-25T10:13:00-04:00",
+          "source_failed_auction": null
+        }
+      ],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 37457,
+        "above": 81455
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-09-25",
+      "prior_dates": [
+        "2025-09-22",
+        "2025-09-23",
+        "2025-09-24"
+      ],
+      "duration": 60,
+      "available_at": "2025-09-25T10:30:00-04:00",
+      "cutoff": "2025-09-25T11:00:00-04:00",
+      "high": 24641.75,
+      "low": 24422.25,
+      "range_points": 219.5,
+      "opening": {
+        "records": 110801,
+        "volume": 173648,
+        "poc": 24460.0,
+        "val": 24425.0,
+        "vah": 24548.75,
+        "value_area_volume": 118161,
+        "price_levels": 879,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 173648,
+        "inside": 0,
+        "above": 0
+      },
+      "opening_vs_composite": {
+        "below": 173648,
+        "inside": 0,
+        "above": 0
+      },
+      "first_observed_print_above": "2025-09-25T14:42:44.833273+00:00",
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": "2025-09-25T10:43:00-04:00",
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 24,
+        "above": 6
+      },
+      "return_inside_range": [
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 1,
+          "return_available": "2025-09-25T10:44:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 2,
+          "return_available": "2025-09-25T10:51:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 3,
+          "return_available": "2025-09-25T10:59:00-04:00",
+          "source_failed_auction": null
+        }
+      ],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 36434,
+        "above": 9158
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-09-29",
+      "prior_dates": [
+        "2025-09-25",
+        "2025-09-26"
+      ],
+      "duration": 15,
+      "available_at": "2025-09-29T09:45:00-04:00",
+      "cutoff": "2025-09-29T11:00:00-04:00",
+      "high": 24917.25,
+      "low": 24848.0,
+      "range_points": 69.25,
+      "opening": {
+        "records": 22405,
+        "volume": 32784,
+        "poc": 24875.0,
+        "val": 24864.25,
+        "vah": 24890.0,
+        "value_area_volume": 22463,
+        "price_levels": 278,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 0,
+        "inside": 0,
+        "above": 32784
+      },
+      "opening_vs_composite": {
+        "below": 0,
+        "inside": 0,
+        "above": 32784
+      },
+      "first_observed_print_above": "2025-09-29T13:45:00.676850+00:00",
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": "2025-09-29T09:46:00-04:00",
+        "below": null
+      },
+      "outside_close_counts": {
+        "above": 75
+      },
+      "return_inside_range": [],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 776,
+        "above": 98529
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-09-29",
+      "prior_dates": [
+        "2025-09-25",
+        "2025-09-26"
+      ],
+      "duration": 30,
+      "available_at": "2025-09-29T10:00:00-04:00",
+      "cutoff": "2025-09-29T11:00:00-04:00",
+      "high": 24955.5,
+      "low": 24848.0,
+      "range_points": 107.5,
+      "opening": {
+        "records": 40844,
+        "volume": 61804,
+        "poc": 24940.0,
+        "val": 24880.25,
+        "vah": 24954.75,
+        "value_area_volume": 42122,
+        "price_levels": 430,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 0,
+        "inside": 0,
+        "above": 61804
+      },
+      "opening_vs_composite": {
+        "below": 0,
+        "inside": 0,
+        "above": 61804
+      },
+      "first_observed_print_above": "2025-09-29T14:00:31.826642+00:00",
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": "2025-09-29T10:08:00-04:00",
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 45,
+        "above": 15
+      },
+      "return_inside_range": [
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 1,
+          "return_available": "2025-09-29T10:09:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 3,
+          "return_available": "2025-09-29T10:13:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 2,
+          "return_available": "2025-09-29T10:17:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 7,
+          "return_available": "2025-09-29T10:31:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 2,
+          "return_available": "2025-09-29T10:50:00-04:00",
+          "source_failed_auction": null
+        }
+      ],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 53792,
+        "above": 16493
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-09-29",
+      "prior_dates": [
+        "2025-09-25",
+        "2025-09-26"
+      ],
+      "duration": 60,
+      "available_at": "2025-09-29T10:30:00-04:00",
+      "cutoff": "2025-09-29T11:00:00-04:00",
+      "high": 24975.5,
+      "low": 24848.0,
+      "range_points": 127.5,
+      "opening": {
+        "records": 68455,
+        "volume": 105342,
+        "poc": 24940.0,
+        "val": 24916.0,
+        "vah": 24970.5,
+        "value_area_volume": 71708,
+        "price_levels": 511,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 0,
+        "inside": 0,
+        "above": 105342
+      },
+      "opening_vs_composite": {
+        "below": 0,
+        "inside": 0,
+        "above": 105342
+      },
+      "first_observed_print_above": null,
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": null,
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 30
+      },
+      "return_inside_range": [],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 26747,
+        "above": 0
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-10-01",
+      "prior_dates": [
+        "2025-09-29",
+        "2025-09-30"
+      ],
+      "duration": 15,
+      "available_at": "2025-10-01T09:45:00-04:00",
+      "cutoff": "2025-10-01T11:00:00-04:00",
+      "high": 24841.75,
+      "low": 24742.75,
+      "range_points": 99.0,
+      "opening": {
+        "records": 24696,
+        "volume": 34708,
+        "poc": 24829.25,
+        "val": 24804.25,
+        "vah": 24839.0,
+        "value_area_volume": 23635,
+        "price_levels": 391,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 3145,
+        "inside": 30310,
+        "above": 1253
+      },
+      "opening_vs_composite": {
+        "below": 5781,
+        "inside": 28927,
+        "above": 0
+      },
+      "first_observed_print_above": "2025-10-01T14:18:00.951494+00:00",
+      "first_observed_print_below": "2025-10-01T13:49:40.847916+00:00",
+      "first_closed_minute_outside": {
+        "above": "2025-10-01T10:19:00-04:00",
+        "below": "2025-10-01T09:50:00-04:00"
+      },
+      "outside_close_counts": {
+        "inside": 32,
+        "below": 1,
+        "above": 42
+      },
+      "return_inside_range": [
+        {
+          "prior_side": "below",
+          "outside_close_minutes": 1,
+          "return_available": "2025-10-01T09:51:00-04:00",
+          "source_failed_auction": null
+        }
+      ],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 3562,
+        "inside": 50552,
+        "above": 50204
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-10-01",
+      "prior_dates": [
+        "2025-09-29",
+        "2025-09-30"
+      ],
+      "duration": 30,
+      "available_at": "2025-10-01T10:00:00-04:00",
+      "cutoff": "2025-10-01T11:00:00-04:00",
+      "high": 24841.75,
+      "low": 24726.0,
+      "range_points": 115.75,
+      "opening": {
+        "records": 46716,
+        "volume": 66507,
+        "poc": 24829.25,
+        "val": 24772.25,
+        "vah": 24839.0,
+        "value_area_volume": 45241,
+        "price_levels": 464,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 10470,
+        "inside": 54784,
+        "above": 1253
+      },
+      "opening_vs_composite": {
+        "below": 17473,
+        "inside": 49034,
+        "above": 0
+      },
+      "first_observed_print_above": "2025-10-01T14:18:00.951494+00:00",
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": "2025-10-01T10:19:00-04:00",
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 18,
+        "above": 42
+      },
+      "return_inside_range": [],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 22315,
+        "above": 50204
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-10-01",
+      "prior_dates": [
+        "2025-09-29",
+        "2025-09-30"
+      ],
+      "duration": 60,
+      "available_at": "2025-10-01T10:30:00-04:00",
+      "cutoff": "2025-10-01T11:00:00-04:00",
+      "high": 24893.0,
+      "low": 24726.0,
+      "range_points": 167.0,
+      "opening": {
+        "records": 73841,
+        "volume": 107548,
+        "poc": 24810.0,
+        "val": 24760.0,
+        "vah": 24838.25,
+        "value_area_volume": 73250,
+        "price_levels": 669,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 10492,
+        "inside": 76317,
+        "above": 20739
+      },
+      "opening_vs_composite": {
+        "below": 17609,
+        "inside": 77376,
+        "above": 12563
+      },
+      "first_observed_print_above": "2025-10-01T14:30:33.610171+00:00",
+      "first_observed_print_below": null,
+      "first_closed_minute_outside": {
+        "above": "2025-10-01T10:35:00-04:00",
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 16,
+        "above": 14
+      },
+      "return_inside_range": [
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 6,
+          "return_available": "2025-10-01T10:41:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 1,
+          "return_available": "2025-10-01T10:44:00-04:00",
+          "source_failed_auction": null
+        },
+        {
+          "prior_side": "above",
+          "outside_close_minutes": 1,
+          "return_available": "2025-10-01T10:53:00-04:00",
+          "source_failed_auction": null
+        }
+      ],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 0,
+        "inside": 17529,
+        "above": 13949
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-10-06",
+      "prior_dates": [
+        "2025-10-01",
+        "2025-10-02",
+        "2025-10-03"
+      ],
+      "duration": 15,
+      "available_at": "2025-10-06T09:45:00-04:00",
+      "cutoff": "2025-10-06T11:00:00-04:00",
+      "high": 25221.75,
+      "low": 25116.75,
+      "range_points": 105.0,
+      "opening": {
+        "records": 25547,
+        "volume": 36152,
+        "poc": 25160.25,
+        "val": 25153.75,
+        "vah": 25195.0,
+        "value_area_volume": 24614,
+        "price_levels": 421,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 0,
+        "inside": 33,
+        "above": 36119
+      },
+      "opening_vs_composite": {
+        "below": 0,
+        "inside": 5165,
+        "above": 30987
+      },
+      "first_observed_print_above": null,
+      "first_observed_print_below": "2025-10-06T14:42:32.492862+00:00",
+      "first_closed_minute_outside": {
+        "above": null,
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 75
+      },
+      "return_inside_range": [],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 833,
+        "inside": 86098,
+        "above": 0
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-10-06",
+      "prior_dates": [
+        "2025-10-01",
+        "2025-10-02",
+        "2025-10-03"
+      ],
+      "duration": 30,
+      "available_at": "2025-10-06T10:00:00-04:00",
+      "cutoff": "2025-10-06T11:00:00-04:00",
+      "high": 25221.75,
+      "low": 25116.75,
+      "range_points": 105.0,
+      "opening": {
+        "records": 40121,
+        "volume": 57220,
+        "poc": 25150.0,
+        "val": 25137.5,
+        "vah": 25177.75,
+        "value_area_volume": 38921,
+        "price_levels": 421,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 0,
+        "inside": 33,
+        "above": 57187
+      },
+      "opening_vs_composite": {
+        "below": 0,
+        "inside": 8563,
+        "above": 48657
+      },
+      "first_observed_print_above": null,
+      "first_observed_print_below": "2025-10-06T14:42:32.492862+00:00",
+      "first_closed_minute_outside": {
+        "above": null,
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 60
+      },
+      "return_inside_range": [],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 833,
+        "inside": 65030,
+        "above": 0
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    },
+    {
+      "target": "2025-10-06",
+      "prior_dates": [
+        "2025-10-01",
+        "2025-10-02",
+        "2025-10-03"
+      ],
+      "duration": 60,
+      "available_at": "2025-10-06T10:30:00-04:00",
+      "cutoff": "2025-10-06T11:00:00-04:00",
+      "high": 25221.75,
+      "low": 25116.75,
+      "range_points": 105.0,
+      "opening": {
+        "records": 62310,
+        "volume": 90174,
+        "poc": 25150.0,
+        "val": 25143.5,
+        "vah": 25175.25,
+        "value_area_volume": 61531,
+        "price_levels": 421,
+        "delta": null
+      },
+      "opening_vs_last": {
+        "below": 0,
+        "inside": 33,
+        "above": 90141
+      },
+      "opening_vs_composite": {
+        "below": 0,
+        "inside": 10701,
+        "above": 79473
+      },
+      "first_observed_print_above": null,
+      "first_observed_print_below": "2025-10-06T14:42:32.492862+00:00",
+      "first_closed_minute_outside": {
+        "above": null,
+        "below": null
+      },
+      "outside_close_counts": {
+        "inside": 30
+      },
+      "return_inside_range": [],
+      "ambiguous_side_minutes": 0,
+      "post_volume": {
+        "below": 833,
+        "inside": 32076,
+        "above": 0
+      },
+      "ivb_bias": null,
+      "ivb_protection": null,
+      "ivb_projection": null,
+      "manual_acceptance": null,
+      "eligible_for_backtest": false
+    }
+  ],
+  "quarantined": true,
+  "approved_for_delta": false,
+  "source_validated": false,
+  "eligible_for_backtest": false
+}
