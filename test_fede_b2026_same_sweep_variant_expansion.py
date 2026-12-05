@@ -124,6 +124,19 @@ class SameSweepVariantExpansionTests(unittest.TestCase):
         self.assertEqual(row["panel_counts"]["weekly"], 1)
         self.assertIn("una sola vela completa", row["visual_inspection_note"])
 
+    def test_six_sample_events_are_not_misattributed_to_the_fede_source_video(self):
+        packet = self.report["packet"]
+        self.assertEqual(len(packet), 6)
+        self.assertTrue(packet["source_video_match_status"].eq(
+            "not_matched_in_reviewed_definitive_2026_video"
+        ).all())
+        self.assertTrue(packet["source_video_timestamp"].isna().all())
+        self.assertTrue(packet["evidence_quality"].str.contains(
+            "not source-video matched"
+        ).all())
+        self.assertEqual(self.report["summary"]["source_video_matched_events"], 0)
+        self.assertEqual(self.report["summary"]["source_video_unmatched_events"], 6)
+
     def test_manual_adjudications_remain_blank_and_trading_disabled(self):
         packet = self.report["packet"]
         populated = int(

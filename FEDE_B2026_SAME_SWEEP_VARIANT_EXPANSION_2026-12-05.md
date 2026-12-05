@@ -7,6 +7,8 @@ Fecha: 2026-12-05
 - Inventario visual de candidatos: 41 filas.
 - Variantes reconciliadas en los seis grupos: 11.
 - Eventos de liquidez únicos en el paquete: 6.
+- Eventos con replay cotejado contra el video original de Fede: 0/6.
+- Eventos sin replay emparejado en el video original: 6/6.
 - Variantes preservadas en el paquete: 11.
 - Variantes del mismo barrido aún omitidas: 0.
 - Grupos con empate de disponibilidad IFVG más temprana: 1.
@@ -18,6 +20,11 @@ Fecha: 2026-12-05
 - Campos de decisión manual completados: 0.
 
 El paquete conserva seis eventos de liquidez, no once operaciones. Las once filas son variantes IFVG asociadas a esos seis barridos/reclaims.
+
+## Procedencia de los eventos y cotejo con el video
+
+Los seis eventos son una muestra independiente reconstruida localmente a partir de datos MNQ y snapshots OHLC causales. El video definitivo 2026 revisado (publicado el 27-ago-2026) se usa como fuente metodológica, pero sus ejemplos visuales revisados corresponden a otros gráficos/fechas (17, 19 y 20-ago-2026); ninguno de estos seis eventos tiene replay emparejado con el video. Por eso source_video_timestamp permanece vacío deliberadamente y source_video_match_status queda como not_matched_in_reviewed_definitive_2026_video. No atribuir estos seis ejemplos a Fede.
+
 
 ## Cronología completa de las once variantes
 
