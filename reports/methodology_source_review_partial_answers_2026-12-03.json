@@ -907,8 +907,8 @@
       "source_url": "https://www.youtube.com/watch?v=nc1xNRpbQqk&t=144s",
       "evidence_kind": "primary_audio_acquired_descript_english_export_plus_full_resolution_visual_plus_spanish_automatic_caption_track",
       "evidence_reference": "FEDE_BOOTCAMP_DAY37_PRIMARY_AUDIO_VISUAL_REVIEW_2026-12-05.md; reports/fede_day37_primary_visual_evidence_2026-12-05/manifest.json; reports/_source_caption_temp/nc1xNRpbQqk.es.vtt; Descript project https://web.descript.com/72c330d7-6e53-495b-b640-c23a59a2f8c5",
-      "provisional_answer": "Day37 establishes a negative case: price opens, falls toward a low and does not return to produce the contemplated entry; Fede calls it a no-trade day. He says that if no trend-aligned entry appears, leave rather than force a countertrend pullback out of FOMO. In a separate bearish example, he does not want to trade the retracement toward the OB; he wants the impulse after price reaches the POI, toward a low. Many days are retracement days and this is normal. In the split-bias example, 4H has broken down but failed to continue making lower lows while 1H and 15m are bullish and 4H remains bearish. He checks the ES companion chart/SMT and 15m reaction, but says the market may continue accumulating/manipulating and asks for more confirmation such as a 5m CISD that has not yet appeared. If 4H remains unclear, he will not descend to lower timeframes to manufacture an execution. Powell speaking is a reason not to take that particular candidate, not a universal news rule. A later same-lesson cross-check shows a cautious trade can still be considered in split/confused context after 15m FVG respect and a 1m IFVG sequence, with a limited first-swing-high objective; this is not a universal trigger.",
-      "missing_evidence": "Human-verified Spanish verbatim transcript; exact selected swing, OB/POI and price levels in the examples; source-matched replay to establish exact sequence and invalidation; a general rule for when split bias becomes tradable. The definitive 2026 Model 3 trigger/eligibility/direction relative to Daily Bias is tracked separately in F01-07.",
+      "provisional_answer": "Day37's split-bias example: 4H broke down but failed to make a new lower low, while 1H/15m were bullish and 4H remained bearish. Fede checked ES/SMT and 15m reaction, but said the market could continue accumulating/manipulating and wanted more confirmation such as 5m CISD, which had not appeared. If 4H was unclear, he would not descend to lower timeframes to manufacture an entry; he declined that candidate, also noting Powell was about to speak (example-specific, not a universal news rule). A later same-lesson example checks 15m FVG respect and 1m FVG/IFVG behavior; after the expected 1m IFVG sell does not appear and price respects an FVG, he considers a cautious long only toward the first swing high because the market is split/confused and inside internal structure. Day22 shows that a Daily swing-high take and failure to make a higher high did not by itself reverse the broader bullish bias; the captions say no bearish structure break occurred, and Fede considers movement toward PDL. Day9 adds the historical distinction: BOS continuation vs CHoCH/MSS trend change; in its examples a BOS requires full candle close beyond the relevant high/low plus displacement, while wick-only reach is a false break/liquidity event. Bounded synthesis: preserve bias through a sweep/failed extension alone; change only on a qualified structural event in the relevant timeframe; if higher-timeframe bias is split/unclear and required confirmation is absent, leave bias unresolved and do not force a lower-timeframe trade. These are 2025 examples, not a universal definitive-2026 Daily Bias formula.",
+      "missing_evidence": "Human-verbatim Spanish audio review; exact selected 4H/1H causal swing, FVG/OB/POI and price levels; source-matched replay of both Day37 examples and Day22 failed-extension example; general rule for when split bias becomes tradable; whether the 2026 strategy defines any separate Daily Bias formula. Day9 close-plus-displacement remains historical and must not be imported as a universal 2026 rule.",
       "preview_references": [
         {
           "video_id": "nc1xNRpbQqk",
@@ -1095,7 +1095,58 @@
           "file": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_002802.jpg",
           "scope": "supplementary"
         }
-      ]
+      ],
+      "day37_day22_day9_bias_crosscheck": {
+        "sources": [
+          {
+            "day": 37,
+            "title": "Cuándo NO hacer Trading",
+            "video_id": "nc1xNRpbQqk",
+            "url": "https://www.youtube.com/watch?v=nc1xNRpbQqk",
+            "caption_file": "reports/_source_caption_temp/nc1xNRpbQqk.es.vtt",
+            "cue_count": 1550,
+            "caption_sha256": "3915ce5b483c591a515cc88a19b7d167ba4d10a7b7c4b8513adbab0b0512f4ab",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          },
+          {
+            "day": 22,
+            "title": "Daily Bias",
+            "video_id": "pF3-VLd0Tgg",
+            "url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg",
+            "caption_file": "reports/_source_caption_temp/pF3-VLd0Tgg.es.vtt",
+            "cue_count": 2292,
+            "caption_sha256": "5c5d995d3da8d973886442a0e126e06fc278ae62dd73e7247e46ce77aa12d9f9",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          },
+          {
+            "day": 9,
+            "title": "Quiebre de Estructuras",
+            "video_id": "SuJNZM2pzmI",
+            "url": "https://www.youtube.com/watch?v=SuJNZM2pzmI",
+            "caption_file": "reports/_source_caption_temp/SuJNZM2pzmI.es.vtt",
+            "cue_count": 1280,
+            "caption_sha256": "afcc42c3fe7d596fed0b588faa6a1c1287b87234df87d9ab4206d3c5ef92c188",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          }
+        ],
+        "timestamps": {
+          "day37": [
+            "11:39-12:22",
+            "12:22-14:35",
+            "19:12-20:23"
+          ],
+          "day22": [
+            "14:42-15:17",
+            "16:36-17:53"
+          ],
+          "day9": [
+            "03:47-04:25",
+            "05:04-05:27"
+          ]
+        },
+        "bounded_conclusion": "sweep/failed extension alone does not flip bias; unclear 4H with missing confirmation means no forced lower-timeframe execution in the Day37 example; later limited Day37 long is a separate example",
+        "version_scope": "historical 2025; not a definitive-2026 universal Daily Bias formula"
+      }
     },
     {
       "id": "F01-06",

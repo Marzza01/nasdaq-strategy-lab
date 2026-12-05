@@ -120,3 +120,8 @@ Day9 (Quiebre de Estructuras; SuJNZM2pzmI; Spanish automatic captions) explicitl
 ### F01-01 / F01-02 / F01-03 / F01-06 - Day13, Day22 and Day26 liquidity hierarchy cross-check (2026-12-05)
 
 Day22 independently defines Daily internal liquidity as Daily FVGs and Daily external liquidity as Daily highs/lows; its example combines PDH/PDL/PDCC context, failed displacement, 1H/4H structure breaks and reactions to 4H/Daily FVGs. Day13 says liquidity sits above swing highs and below swing lows, and describes internal liquidity inside a causal high-to-lower-low range; its example waits for a lower-timeframe structure break after the sweep. Day26 says a 3m swing low may be less relevant than a previous-day low/Daily swing. These 2025 automatic-caption examples strengthen timeframe and causal relevance but do not supply a universal swing selector, numeric relevance score or event-level price map. F01 remains partial.
+
+
+### F01-05 - Day37 / Day22 / Day9 bias-preservation cross-check (2026-12-05)
+
+Day37's split-bias example has 4H bearish but failing to make lower lows while 1H/15m are bullish; Fede asks for more confirmation such as 5m CISD and says not to descend to lower timeframes if 4H is unclear. A later separate Day37 example considers a limited long toward the first swing high after 15m FVG respect and 1m FVG behavior. Day22 shows that a swing-high take and failure to make a higher high did not itself break Daily structure down; the broader bias remains bullish in that example. Day9's close-plus-displacement BOS rule is historical 2025, not a definitive-2026 universal rule. F01-05 remains partial.
