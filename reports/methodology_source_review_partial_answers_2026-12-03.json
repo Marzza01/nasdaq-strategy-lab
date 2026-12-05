@@ -618,11 +618,11 @@
     {
       "id": "F01-03",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=b3J2WrpJVa8&t=169s",
-      "evidence_kind": "primary_video_visual_plus_automatic_caption_plus_original_audio_acquired_not_transcribed",
-      "evidence_reference": "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md; reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json; reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json",
-      "provisional_answer": "The June checklist places reaction to POI (FVG/OB), liquidity sweep on 15m/1H/4H, continuation with structure, opposing liquidity, IFVG, CISD/FVG retest and SMT in the entry process. The July screen sequence is Daily Bias Claro -> Liquidity Sweep -> Reaction to FVG (minimum 5m) -> IFVG; its example shows a 5m FVG reaction followed by a 1m IFVG entry. Day22 provides a separate multi-timeframe example: 1H and 4H structure breaks, reaction to a 4H FVG and a Daily FVG, with Daily internal liquidity as the objective. Day13 illustrates waiting for a lower-timeframe structure break after a liquidity take before considering the sell. Day32/Day22 define Daily FVGs as Daily internal liquidity. These sources support source-specific sequences, not a complete universal FVG lifecycle or POI-ranking algorithm.",
-      "missing_evidence": "Exact FVG/IFVG geometric boundaries, mitigation/expiry/invalidation rules across timeframes, exact selected 4H/Daily POIs in the Day22 example, and source-matched event replay with exact chart levels. Do not import generic ICT geometry beyond what the source explicitly states.",
+      "source_url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=1140s",
+      "evidence_kind": "primary Day22 video: automatic Descript ASR + automatic Spanish captions + original visual frames; supplementary 2025 source captions/visuals; supplementary June/July original audio acquired but not transcribed",
+      "evidence_reference": "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md; reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json; reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json; FEDE_F01_03_F01_07_POI_REACTION_TIMEFRAME_CROSSCHECK_2026-12-05.md; reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json visual_adjudication",
+      "provisional_answer": "The June checklist places reaction to POI (FVG/OB), liquidity sweep on 15m/1H/4H, continuation with structure, opposing liquidity, IFVG, CISD/FVG retest and SMT in the entry process. The July screen sequence is Daily Bias Claro -> Liquidity Sweep -> Reaction to FVG (minimum 5m) -> IFVG; its example shows a 5m FVG reaction followed by a 1m IFVG entry. Day22 provides a separate multi-timeframe example: 1H and 4H structure breaks, reaction to a 4H FVG and a Daily FVG, with Daily internal liquidity as the objective. Day13 illustrates waiting for a lower-timeframe structure break after a liquidity take before considering the sell. Day32/Day22 define Daily FVGs as Daily internal liquidity. These sources support source-specific sequences, not a complete universal FVG lifecycle or POI-ranking algorithm. A new manual visual pass corrected the Day22 manifest: the 17:22 frame is 1H, 17:42 is 4H, and 20:00 is 15m. The supplementary 17:20-17:53 caption span describes 1H BOS, 4H BOS, reaction to a 4H FVG and a Daily FVG, then Daily internal liquidity as the objective. Within the formal 19:00-25:00 window, 19:21-19:37 describes a liquidity take, FVG invalidation and continued reference to 4H/1H structure; 24:50 contrasts a 15m bullish break with bearish 4H/1H context and looks toward previous-day lows. The 17:20-17:53 span is supplementary context, not a silent change to the formal question window.",
+      "missing_evidence": "Exact FVG/IFVG geometric boundaries, mitigation/expiry/invalidation rules across timeframes, exact selected 4H/Daily POIs in the Day22 example, and source-matched event replay with exact chart levels. Do not import generic ICT geometry beyond what the source explicitly states. The corrected frame labels do not reveal exact numeric POI boundaries. Day22 Descript transcript is automatic ASR, not human-verified; the June/July supplementary original audio remains untranscribed. Exact source-matched event replay remains open.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -784,6 +784,43 @@
           }
         },
         "version_scope": "historical 2025 Bootcamp; automatic captions; not definitive-2026 universal rules"
+      },
+      "supplementary_source_urls": [
+        "https://www.youtube.com/watch?v=b3J2WrpJVa8",
+        "https://www.youtube.com/watch?v=66XrQphkgbE",
+        "https://www.youtube.com/watch?v=1lyqcNHUeo8"
+      ],
+      "visual_timeframe_crosscheck": {
+        "formal_question_window": "19:00-25:00; unchanged",
+        "supplementary_day22_context_window": "17:20-17:53",
+        "verified_frame_timeframes": [
+          {
+            "timestamp": "17:22",
+            "timeframe": "1H",
+            "file": "frames/day22_001722.jpg",
+            "sha256": "f4f46b48d80b31122622c84340a47d789d33417dc2187d8dd47cfbd5339129de",
+            "previous_description": "4H chart shown during the spoken 4H structure-break and FVG-POI discussion.",
+            "verified_description": "1H chart shown during the spoken 1H structure-break discussion; the grey POI zone is visible."
+          },
+          {
+            "timestamp": "17:42",
+            "timeframe": "4H",
+            "file": "frames/day22_001742.jpg",
+            "sha256": "c5aae211ffaadef8760546ee666ef68c828147ea9269bcfd8ac969b2cf334232",
+            "previous_description": "1H chart revisited as the speaker links Daily/4H/1H FVG and structure context.",
+            "verified_description": "4H chart shown during the spoken 4H structure-break and FVG-POI discussion."
+          },
+          {
+            "timestamp": "20:00",
+            "timeframe": "15m",
+            "file": "frames/day22_002000.jpg",
+            "sha256": "b043d3457a7d7327755cc9042a9661650c9471017348d5c768d893cb5f409953",
+            "previous_description": "1m chart with a risk/reward measurement visible; execution illustration after the speaker says the higher-timeframe bias is already clear.",
+            "verified_description": "15m chart shown during the execution/context illustration after the speaker says the higher-timeframe bias is already clear."
+          }
+        ],
+        "caption_sha256": "5c5d995d3da8d973886442a0e126e06fc278ae62dd73e7247e46ce77aa12d9f9",
+        "audio_human_verified": false
       }
     },
     {
@@ -1395,9 +1432,9 @@
       "task": "F01",
       "source_url": "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=808s",
       "evidence_kind": "primary_2026_audio_descript_asr_plus_4k_2160p_m3_and_m2_visual_crosschecks_plus_secondary_2025_day47_historical_context",
-      "evidence_reference": "FEDE_F01_07_HTF_POI_SOURCE_REVIEW_2026-12-05.md; FEDE_DEFINITIVE_2026_MODEL3_PRIMARY_VISUAL_REVIEW_2026-12-05.md; reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json; reports/fede_definitive_2026_model3_context_sequence_2026-12-05/manifest.json (9 original 4K frames); reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json (11 original 4K frames); FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md; reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json (historical 2025 only)",
-      "provisional_answer": "The definitive 2026 source says that even with a 1m entry the trader must understand 1H, 4H and 15m trend/context first; the examples do not show a continuous 1H/4H replay or a deterministic weighting rule. M1 and M2 are trend-direction scenarios; M3 is a retracement fallback after M1/M2 do not produce a valid entry. New 4K Model2 frames at 17:24-17:30 confirm a 5m FVG POI, price entering that area, then a 1m IFVG sell reference at 17:33-17:42; the speaker also highlights one unique FVG on the path to target. New 4K M3 frames at 15:20/15:25 show a 30s long on 20-Aug-2026: target 35 points, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84. At 15:28 the audio says approximately 1:1 and the speaker describes global direction as more bearish than bullish. Thus one M3 example is a counter-directional long retracement, but this does not establish a universal countertrend rule or Daily Bias override. The 15:31 1m short overlay (stop 37, target 94.25, R:R 2.55, P&L -37) is dated 19-Aug-2026 and is a separate chart context, not the 20-Aug M3 trade. Day47 (2025) is historical only: Daily Bias/PDCC checklist; 1H bearish FVG POI; Asia lows; 1m CISD/BOS; 5m IFVG; first 15m swing high target. PDCC is not mandatory for definitive 2026.",
-      "missing_evidence": "Human-verbatim audio review; exact 1H/4H swing and trend context matched to the 2026 lower-timeframe examples; exact price labels and selected POI/FVG boundaries; general method for choosing among multiple FVGs; whether 2026 IFVG invalidation requires body close; general M3 eligibility and direction/conflict rules relative to a separate Daily Bias; exact model assignment of the separate 15:31 19-Aug short overlay; source-matched replay of the six formal event cases; exact definition of the Model1 QIM acronym. Do not import Day47 PDCC as a mandatory 2026 filter.",
+      "evidence_reference": "FEDE_F01_07_HTF_POI_SOURCE_REVIEW_2026-12-05.md; FEDE_DEFINITIVE_2026_MODEL3_PRIMARY_VISUAL_REVIEW_2026-12-05.md; reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json; reports/fede_definitive_2026_model3_context_sequence_2026-12-05/manifest.json (9 original 4K frames); reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json (11 original 4K frames); FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md; reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json (historical 2025 only); FEDE_F01_03_F01_07_POI_REACTION_TIMEFRAME_CROSSCHECK_2026-12-05.md",
+      "provisional_answer": "The definitive 2026 source says that even with a 1m entry the trader must understand 1H, 4H and 15m trend/context first; the examples do not show a continuous 1H/4H replay or a deterministic weighting rule. M1 and M2 are trend-direction scenarios; M3 is a retracement fallback after M1/M2 do not produce a valid entry. New 4K Model2 frames at 17:24-17:30 confirm a 5m FVG POI, price entering that area, then a 1m IFVG sell reference at 17:33-17:42; the speaker also highlights one unique FVG on the path to target. New 4K M3 frames at 15:20/15:25 show a 30s long on 20-Aug-2026: target 35 points, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84. At 15:28 the audio says approximately 1:1 and the speaker describes global direction as more bearish than bullish. Thus one M3 example is a counter-directional long retracement, but this does not establish a universal countertrend rule or Daily Bias override. The 15:31 1m short overlay (stop 37, target 94.25, R:R 2.55, P&L -37) is dated 19-Aug-2026 and is a separate chart context, not the 20-Aug M3 trade. Day47 (2025) is historical only: Daily Bias/PDCC checklist; 1H bearish FVG POI; Asia lows; 1m CISD/BOS; 5m IFVG; first 15m swing high target. PDCC is not mandatory for definitive 2026. A new manual inspection of the original 4K Model 3 frames confirms the chart sequence 14:04 1m -> 14:12 5m -> 14:32 5m -> 14:48 1m -> 15:01 30s -> 15:11 1m. This confirms the chart views around the worked POI/entry sequence, but still does not show a continuous 1H/4H replay matched to the entry or readable numeric POI boundaries; no FVG ranking rule is inferred.",
+      "missing_evidence": "Human-verbatim audio review; exact 1H/4H swing and trend context matched to the 2026 lower-timeframe examples; exact price labels and selected POI/FVG boundaries; general method for choosing among multiple FVGs; whether 2026 IFVG invalidation requires body close; general M3 eligibility and direction/conflict rules relative to a separate Daily Bias; exact model assignment of the separate 15:31 19-Aug short overlay; source-matched replay of the six formal event cases; exact definition of the Model1 QIM acronym. Do not import Day47 PDCC as a mandatory 2026 filter. The 14:04-15:11 4K sequence confirms only the displayed execution-chart timeframe changes; exact HTF replay, selected numeric POI boundaries and general FVG selection remain unresolved.",
       "preview_references": [
         {
           "video_id": "IzV6U0RjU7k",
@@ -1811,6 +1848,55 @@
         "entry_reference": "IFVG for sell",
         "unique_fvg_on_path_to_target": true,
         "evidence_manifest": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json"
+      },
+      "visual_timeframe_crosscheck": {
+        "source_video_id": "IzV6U0RjU7k",
+        "model3_chart_sequence": [
+          {
+            "timestamp": "14:04",
+            "timeframe": "1m",
+            "file": "frames_4k/def2026_4k_001404.jpg",
+            "sha256": "77559a8dbc5eb3d8e895f77dcee30c0a806c9fb295f7ca9b162547fd72a9890e",
+            "resolution": "3840x2160"
+          },
+          {
+            "timestamp": "14:12",
+            "timeframe": "5m",
+            "file": "frames_4k/def2026_4k_001412.jpg",
+            "sha256": "92918ba507b9091ed55e4f66d193038dcd995b35c021952b6d440ee3815924cc",
+            "resolution": "3840x2160"
+          },
+          {
+            "timestamp": "14:32",
+            "timeframe": "5m",
+            "file": "frames_4k/def2026_4k_001432.jpg",
+            "sha256": "a0bd6e7e1fc5e0c748189311c70333ab8c34aa1debeb18b306eed15c5444fdb6",
+            "resolution": "3840x2160"
+          },
+          {
+            "timestamp": "14:48",
+            "timeframe": "1m",
+            "file": "frames_4k/def2026_4k_001448.jpg",
+            "sha256": "bf8561c8e085724a7e146e7d13b84e0a2625d471e4cfd379dac214c428f31d0d",
+            "resolution": "3840x2160"
+          },
+          {
+            "timestamp": "15:01",
+            "timeframe": "30s",
+            "file": "frames_4k/def2026_4k_001501.jpg",
+            "sha256": "5c34d48771dce54757fd2b0f4f93ce1c3a20406c5c92f9951c513922c3a5acf5",
+            "resolution": "3840x2160"
+          },
+          {
+            "timestamp": "15:11",
+            "timeframe": "1m",
+            "file": "frames_4k/def2026_4k_001511.jpg",
+            "sha256": "d29d9addb2a32d771d519ee5f5c9acb765db1c82b0f28da44e43d26ad62315e7",
+            "resolution": "3840x2160"
+          }
+        ],
+        "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+        "interpretation": "The sequence confirms chart-timeframe switching in one Model 3 illustration; it does not supply a continuous 1H/4H replay matched to that entry or a deterministic POI ranking."
       }
     },
     {

@@ -141,7 +141,8 @@
         "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md",
         "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json",
         "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json",
-        "test_fede_daily_bias_2025_source_review.py"
+        "test_fede_daily_bias_2025_source_review.py",
+        "F01-03/07 POI timeframe cross-check: Day22 source frames corrected after visual review (17:22=1H, 17:42=4H, 20:00=15m); captions describe 1H/4H BOS -> 4H/Daily FVG reaction -> Daily internal-liquidity objective, and 19:21-19:37 liquidity take + FVG invalidation + 4H/1H structure. 2026 M3 4K frames show 1m->5m->5m->1m->30s->1m; no matched 1H/4H replay. No universal POI ranking inferred."
       ],
       "evidence_notes": [
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
@@ -240,7 +241,8 @@
         "2025 PDCC calculator implements only the previous-Daily-close vs PDH/PDL rule; its 4H input is a manual coarse context label. The 4H trend/liquidity/causal-swing method is not automated; source allows conjunction but exact swing selection and conflict precedence remain unresolved.",
         "Day47 shows a prior Daily candle close above a reference high while Daily structure remains bearish and Fede says to follow structure. PDCC is a component, not a complete Daily Bias classifier; Daily/4H structure and external liquidity remain part of the read.",
         "F01-06 Day32 defines Daily internal liquidity as a three-candle FVG and external liquidity as a relevant Daily swing. The 08:13 caption-aligned frame scopes the internal-range narration to active MNQ Daily; MES Daily has no matching labelled FVG boundary pair in the excerpt. Exact levels, audio verification and six-event replay remain open.",
-        "Protected High/Low invalidation and expiry remain undefined; the two historical examples are not proven symmetric, and the exact external swing selector remains manual."
+        "Protected High/Low invalidation and expiry remain undefined; the two historical examples are not proven symmetric, and the exact external swing selector remains manual.",
+        "F01-03/07 remain partial: Day22 audio ASR is not human-verified, June/July 2025 original audio is untranscribed due to exhausted Descript monthly allowance, exact POI boundaries and six-event source-matched replay remain open."
       ]
     },
     {

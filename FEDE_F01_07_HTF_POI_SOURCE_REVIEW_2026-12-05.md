@@ -82,3 +82,8 @@ Day47 (2025) shows a historical Daily Bias/PDCC checklist and a journal example 
 - Keep Day47 PDCC/1H-POI evidence historical and version-scoped.
 - Do not enable automatic POI selection, M3 countertrend eligibility, a trade signal, a backtest trade or a live order from this review.
 - F01-07 remains partial pending human-verbatim audio, exact levels, and source-matched event replay.
+
+
+## Additional original 4K chart-timeframe cross-check (2026-12-05)
+
+The 20-Aug-2026 Model 3 chart frames show the sequence 14:04 1m, 14:12 5m, 14:32 5m, 14:48 1m, 15:01 30s and 15:11 1m. This confirms that the worked example changes chart timeframes around its POI and lower-timeframe execution discussion. It does not show a continuous 1H/4H replay matched to the same entry and does not make the exact 1H/4H context or POI boundaries independently readable. The six original frame paths and SHA-256 values are recorded in FEDE_F01_03_F01_07_POI_REACTION_TIMEFRAME_CROSSCHECK_2026-12-05.md. F01-07 remains partial.

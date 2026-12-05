@@ -162,3 +162,8 @@ The frame manifest includes per-image SHA-256 hashes and byte sizes. The full 15
 - Keep event-level Daily Bias labels manual until original chart levels, swing selection, POI and rationale are adjudicated.
 - F01 remains in_progress; F02 remains pending.
 - No detector, signal, backtest trade, P&L claim or live execution was enabled.
+
+
+## 2026-12-05 correction - source-frame timeframe labels
+
+Manual inspection of the original screenshots against the visible TradingView title and timeframe control corrects three manifest descriptions: 17:22 is 1H (not 4H); 17:42 is 4H (not 1H); and 20:00 is 15m (not 1m). The 19:21 frame is 1H and 24:50 is 4H. The original frames and SHA-256 values are unchanged. The corrected descriptions and verification method are recorded in reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json under visual_adjudication. See FEDE_F01_03_F01_07_POI_REACTION_TIMEFRAME_CROSSCHECK_2026-12-05.md.
