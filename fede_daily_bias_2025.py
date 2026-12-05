@@ -8,6 +8,8 @@ from math import isfinite
 
 
 H4_CONTEXT = {"bullish", "bearish", "ranging", "unclear", "unavailable"}
+H4_METHOD_STATUS = "manual_context_only_not_calculated"
+H4_OVERRIDE_POLICY = "no_automatic_override_source_precedence_unresolved"
 
 
 def _price(name: str, value) -> float:
@@ -34,8 +36,12 @@ def classify_fede_2025_daily_bias(
     """Apply the explicitly documented 2025 close-vs-prior-day-range rule.
 
     A close above prior-day high is bullish; below prior-day low is bearish.
-    A close between or exactly on either boundary is non-directional. 4H
-    context is reported as supplementary and never overrides the daily label.
+    A close between or exactly on either boundary is non-directional. The
+    July 2025 source says PDCC and 4H trend/liquidity methods can act together.
+    Here the caller supplies only a coarse manual 4H context label: this
+    function does not calculate 4H swings, structure or liquidity. The
+    no-automatic-override behavior is an engineering safeguard, not a
+    source-established precedence rule.
     """
     if type(current_daily_complete) is not bool or type(previous_day_complete) is not bool:
         raise TypeError("daily completeness flags must be booleans")
@@ -49,6 +55,9 @@ def classify_fede_2025_daily_bias(
             "daily_bias": "unavailable",
             "h4_context": h4_context,
             "h4_context_alignment": "not_evaluated",
+            "daily_bias_methods_can_act_together": True,
+            "h4_method_status": H4_METHOD_STATUS,
+            "h4_context_override_policy": H4_OVERRIDE_POLICY,
             "applicable_to_definitive_2026_model": False,
             "trade_signal": False,
         }
@@ -59,6 +68,9 @@ def classify_fede_2025_daily_bias(
             "daily_bias": "unavailable",
             "h4_context": h4_context,
             "h4_context_alignment": "not_evaluated",
+            "daily_bias_methods_can_act_together": True,
+            "h4_method_status": H4_METHOD_STATUS,
+            "h4_context_override_policy": H4_OVERRIDE_POLICY,
             "applicable_to_definitive_2026_model": False,
             "trade_signal": False,
         }
@@ -94,6 +106,9 @@ def classify_fede_2025_daily_bias(
         "previous_day_low": prior_low,
         "h4_context": h4_context,
         "h4_context_alignment": alignment,
+        "daily_bias_methods_can_act_together": True,
+        "h4_method_status": H4_METHOD_STATUS,
+        "h4_context_override_policy": H4_OVERRIDE_POLICY,
         "h4_context_overrides_daily_bias": False,
         "applicable_to_definitive_2026_model": False,
         "trade_signal": False,
