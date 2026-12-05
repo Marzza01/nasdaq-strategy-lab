@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "policy": "Orden de IDs y validaci?n final conservados; ejecuci?n secuencial por fases Fede -> Fabio -> Mixto; m?ximo dos tareas activas; evidencia previa siempre se conserva al pausar; ninguna tarea completa sin evidencia y criterio de aceptaci?n; sin P&L ni live hasta validaci?n.",
+  "policy": "Un solo trader a la vez: completar Fede (F01-F10 y validacion independiente) antes de iniciar Fabio; despues el modelo mixto. Maximo una tarea metodologica activa. Evidencia, notas y bloqueos se conservan al pausar. Ninguna tarea se completa sin fuente, criterio de aceptacion y pruebas; sin P&L ni ejecucion real antes de validacion.",
   "tasks": [
     {
       "id": "F01",
@@ -178,7 +178,7 @@
         "F02",
         "F03"
       ],
-      "status": "in_progress",
+      "status": "pending",
       "evidence": [
         "METHODOLOGY_PARALLEL_DEVELOPMENT_2026-12-03.md",
         "fede_structure_range_review.py",
@@ -1521,10 +1521,9 @@
       "Mixto"
     ],
     "active_task_ids": [
-      "F01",
-      "F02"
+      "F01"
     ],
-    "max_active_tasks": 2,
+    "max_active_tasks": 1,
     "phase_1": {
       "name": "Fede",
       "task_ids": [
@@ -1539,7 +1538,7 @@
         "F09",
         "F10"
       ],
-      "activation_rule": "F01 and F02 active first; promote the next dependency-ready task only when an active task is closed or explicitly blocked."
+      "activation_rule": "Una sola tarea activa. Empezar por F01 y continuar por F02-F10 segun dependencias; no activar otra hasta cerrar la actual o registrar un bloqueo verificable y seleccionar la siguiente tarea Fede independiente. Nunca ejecutar dos tareas ni dos traders en paralelo."
     },
     "phase_2": {
       "name": "Fabio",
@@ -1555,14 +1554,14 @@
         "A09",
         "A10"
       ],
-      "activation_rule": "Start after Fede's core model is source-adjudicated and independently reproducible; retain existing Fabio research as queued evidence."
+      "activation_rule": "No iniciar Fabio hasta que F01-F10 esten cerradas, el inventario de herramientas/metodologias de Fede este reconciliado (integrado, externo/no reconstruible, no aplicable o bloqueado con evidencia), los ejemplos originales esten adjudicados y Fede tenga backtest independiente y validacion fuera de muestra. Toda la evidencia Fabio existente permanece en cola sin borrarse."
     },
     "phase_3": {
       "name": "Mixto",
       "task_ids": [
         "V07"
       ],
-      "activation_rule": "Only after Fede and Fabio models are separately frozen and independently validated."
+      "activation_rule": "Solo despues de que Fede y Fabio esten completos, congelados y validados de forma independiente."
     },
     "final_validation_task_ids": [
       "V01",
@@ -1576,13 +1575,90 @@
     ],
     "queued_evidence_policy": "pending means not in the active work queue; all previously recorded evidence, notes and blockers remain intact.",
     "work_unit_policy": [
-      "one bounded deliverable per block",
-      "run focused tests immediately",
-      "commit verified changes before starting the next block",
-      "no long uncheckpointed operations",
-      "stop source searches when evidence is unavailable and record the exact blocker",
-      "prioritize executable methodology rules over new descriptive reports"
+      "un solo trader y una sola tarea metodologica activa",
+      "un entregable acotado por bloque; dividir investigacion, implementacion y validacion",
+      "no depender de una llamada larga: la espera remota sincrona es de hasta 3 segundos; si un proceso sigue, registrar PID, salida en archivo y consultarlo antes de relanzar",
+      "escribir artefactos parciales en disco antes de iniciar otro entregable",
+      "ejecutar pruebas enfocadas inmediatamente",
+      "actualizar checkpoint durable despues de cada entregable",
+      "verificar git diff --check y crear commit de cada bloque verificado",
+      "no lanzar suites extensas ni procesos monoliticos innecesarios",
+      "si hay interrupcion, comprobar proceso, git status, ultimo commit y checkpoint; reanudar sin repetir trabajo que siga activo",
+      "detener busquedas cuando falte evidencia y registrar el bloqueo exacto",
+      "priorizar reglas operativas ejecutables e integracion de herramientas existentes sobre nuevos reportes descriptivos"
     ],
-    "safety_boundary": "No trade signals, P&L claims, parameter optimization or live execution before source-backed rules and independent validation."
+    "safety_boundary": "No trade signals, P&L claims, parameter optimization or live execution before source-backed rules and independent validation.",
+    "phase_1_exit_gate": {
+      "required_task_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10"
+      ],
+      "required_validation_task_ids": [
+        "V01",
+        "V04",
+        "V06"
+      ],
+      "requirements": [
+        "cada metodologia, herramienta, indicador y configuracion identificada y clasificada con fuente",
+        "cada regla operativa implementada o documentada como capacidad externa/no aplicable/bloqueada con razon",
+        "integracion completa de contexto, setup, trigger, entrada, stop, objetivos, gestion y riesgo",
+        "ejemplos originales de Fede adjudicados con trazabilidad",
+        "backtest independiente y validacion fuera de muestra sin anticipacion de datos y con costes"
+      ],
+      "Fabio_note": "No iniciar Fabio antes de superar este gate."
+    },
+    "cancellation_recovery": [
+      "comprobar procesos y sesiones activas antes de reintentar",
+      "consultar reports/fede_serial_execution_checkpoint_2026-12-04.json",
+      "comprobar git status y ultimo commit",
+      "reutilizar artefactos parciales verificados",
+      "no relanzar un proceso que aun tenga PID activo",
+      "guardar y confirmar el siguiente entregable antes de continuar"
+    ]
+  },
+  "serial_execution": {
+    "effective_date": "2026-12-04",
+    "selected_trader": "Fede",
+    "active_task_id": "F01",
+    "active_task_ids": [
+      "F01"
+    ],
+    "max_active_tasks": 1,
+    "queued_fede_task_ids": [
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "F09",
+      "F10"
+    ],
+    "paused_trader": "Fabio",
+    "paused_task_ids": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10"
+    ],
+    "hybrid": "queued_after_fede_and_fabio_validation",
+    "checkpoint_path": "reports/fede_serial_execution_checkpoint_2026-12-04.json",
+    "checkpoint_utility": "methodology_checkpoint.py",
+    "recovery_protocol": "FEDE_SERIAL_EXECUTION_AND_RECOVERY_PROTOCOL_2026-12-04.md"
   }
 }
