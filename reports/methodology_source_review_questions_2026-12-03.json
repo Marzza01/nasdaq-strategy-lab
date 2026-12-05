@@ -46,11 +46,31 @@
       "question": "Que reaccion en POI usa para mantener o cambiar su lectura?",
       "acceptance": "Anotar zona, temporalidad, confirmacion y orden causal.",
       "review_status": "partial",
-      "source_frame_reference": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json and reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json :: fede_2025_checklist_july_0831.jpg, fede_2025_checklist_july_0908.jpg, fede_2025_checklist_july_1519.jpg, fede_2025_checklist_july_1540.jpg, fede_2025_entry_methods_june_0548.jpg, fede_2025_entry_methods_june_0638.jpg, fede_2025_entry_methods_june_1243.jpg, fede_2025_entry_methods_june_2618.jpg; Day13/Day22/Day26 Spanish automatic caption sources: reports/_source_caption_temp/66XrQphkgbE.es.vtt (SHA-256 6fd3c781056d66beacb9fcd59348d991959645e91eafc1004c0babbbb6dae217), reports/_source_caption_temp/pF3-VLd0Tgg.es.vtt (SHA-256 5c5d995d3da8d973886442a0e126e06fc278ae62dd73e7247e46ce77aa12d9f9), reports/_source_caption_temp/l568b_-taTY.es.vtt (SHA-256 0d1b233d56cb7f032dd11e59176f2f4f28d9ca9fec425649129f576814e545cb)",
-      "source_rationale": "Day22 provides a multi-timeframe example with 1H/4H structure breaks, reaction to 4H and Daily FVG POIs, and Daily internal liquidity as the objective. Day13 gives a sweep followed by lower-timeframe structure break before considering a sell. Day32/Day22 both define Daily FVGs as internal liquidity. These examples do not define a universal FVG lifecycle or POI ranking.",
+      "source_frame_reference": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json and reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json :: fede_2025_checklist_july_0831.jpg, fede_2025_checklist_july_0908.jpg, fede_2025_checklist_july_1519.jpg, fede_2025_checklist_july_1540.jpg, fede_2025_entry_methods_june_0548.jpg, fede_2025_entry_methods_june_0638.jpg, fede_2025_entry_methods_june_1243.jpg, fede_2025_entry_methods_june_2618.jpg; Day13/Day22/Day26 Spanish automatic caption sources: reports/_source_caption_temp/66XrQphkgbE.es.vtt (SHA-256 6fd3c781056d66beacb9fcd59348d991959645e91eafc1004c0babbbb6dae217), reports/_source_caption_temp/pF3-VLd0Tgg.es.vtt (SHA-256 5c5d995d3da8d973886442a0e126e06fc278ae62dd73e7247e46ce77aa12d9f9), reports/_source_caption_temp/l568b_-taTY.es.vtt (SHA-256 0d1b233d56cb7f032dd11e59176f2f4f28d9ca9fec425649129f576814e545cb); Day22 visual timeframe corrections 17:22=1H, 17:42=4H, 20:00=15m; frame SHA-256 values and verification in reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json visual_adjudication.",
+      "source_rationale": "Day22 provides a multi-timeframe example with 1H/4H structure breaks, reaction to 4H and Daily FVG POIs, and Daily internal liquidity as the objective. Day13 gives a sweep followed by lower-timeframe structure break before considering a sell. Day32/Day22 both define Daily FVGs as internal liquidity. These examples do not define a universal FVG lifecycle or POI ranking. Preserve the formal 19:00-25:00 question window; use Day22 17:20-17:53 only as supplementary HTF context. Manual frame review corrected 17:22=1H, 17:42=4H and 20:00=15m. Within the formal window, 19:21-19:37 describes liquidity take + FVG invalidation + 4H/1H structure, and 24:50 shows a 15m bullish break against bearish 4H/1H context.",
       "reference_levels": null,
       "information_available_at": null,
-      "reviewer_conclusion": null
+      "reviewer_conclusion": null,
+      "supplementary_source_spans": [
+        {
+          "source": "pF3-VLd0Tgg",
+          "start": "17:20",
+          "end": "17:53",
+          "reason": "Supplementary 1H/4H structure and 4H/Daily FVG-POI context; formal question window remains 19:00-25:00."
+        },
+        {
+          "source": "pF3-VLd0Tgg",
+          "start": "19:21",
+          "end": "19:37",
+          "reason": "Formal window: liquidity take, FVG invalidation and continued reference to 4H/1H structure."
+        },
+        {
+          "source": "pF3-VLd0Tgg",
+          "start": "24:50",
+          "end": "25:00",
+          "reason": "Formal window: 4H/1H bearish context despite a 15m bullish structure break."
+        }
+      ]
     },
     {
       "id": "F01-04",

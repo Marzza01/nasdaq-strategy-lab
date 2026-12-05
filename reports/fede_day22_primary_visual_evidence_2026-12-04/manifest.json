@@ -149,7 +149,7 @@
         "file": "frames/day22_001722.jpg",
         "bytes": 165203,
         "sha256": "f4f46b48d80b31122622c84340a47d789d33417dc2187d8dd47cfbd5339129de",
-        "description": "4H chart shown during the spoken 4H structure-break and FVG-POI discussion."
+        "description": "1H chart shown during the spoken 1H structure-break discussion; the grey POI zone is visible."
       },
       {
         "timestamp": "17:42",
@@ -157,7 +157,7 @@
         "file": "frames/day22_001742.jpg",
         "bytes": 159609,
         "sha256": "c5aae211ffaadef8760546ee666ef68c828147ea9269bcfd8ac969b2cf334232",
-        "description": "1H chart revisited as the speaker links Daily/4H/1H FVG and structure context."
+        "description": "4H chart shown during the spoken 4H structure-break and FVG-POI discussion."
       },
       {
         "timestamp": "19:21",
@@ -173,7 +173,7 @@
         "file": "frames/day22_002000.jpg",
         "bytes": 153551,
         "sha256": "b043d3457a7d7327755cc9042a9661650c9471017348d5c768d893cb5f409953",
-        "description": "1m chart with a risk/reward measurement visible; execution illustration after the speaker says the higher-timeframe bias is already clear."
+        "description": "15m chart shown during the execution/context illustration after the speaker says the higher-timeframe bias is already clear."
       },
       {
         "timestamp": "23:50",
@@ -248,5 +248,36 @@
     "The Day 27:15 bearish-bias explanation is a response to a visible audience chat question and is not promoted to a universal algorithm.",
     "The three-candle FVG statement is explicit, but exact wick/body boundary and consecutiveness rules are not fully specified by this lesson.",
     "Automatic transcripts are not human-verbatim; uncertain terminology remains source-scoped."
-  ]
+  ],
+  "visual_adjudication": {
+    "review_date": "2026-12-05",
+    "method": "Manual inspection of original 1920x1080 source frames; timeframe verified from visible TradingView chart title and selected timeframe control.",
+    "frame_timeframe_corrections": [
+      {
+        "timestamp": "17:22",
+        "timeframe": "1H",
+        "file": "frames/day22_001722.jpg",
+        "sha256": "f4f46b48d80b31122622c84340a47d789d33417dc2187d8dd47cfbd5339129de",
+        "previous_description": "4H chart shown during the spoken 4H structure-break and FVG-POI discussion.",
+        "verified_description": "1H chart shown during the spoken 1H structure-break discussion; the grey POI zone is visible."
+      },
+      {
+        "timestamp": "17:42",
+        "timeframe": "4H",
+        "file": "frames/day22_001742.jpg",
+        "sha256": "c5aae211ffaadef8760546ee666ef68c828147ea9269bcfd8ac969b2cf334232",
+        "previous_description": "1H chart revisited as the speaker links Daily/4H/1H FVG and structure context.",
+        "verified_description": "4H chart shown during the spoken 4H structure-break and FVG-POI discussion."
+      },
+      {
+        "timestamp": "20:00",
+        "timeframe": "15m",
+        "file": "frames/day22_002000.jpg",
+        "sha256": "b043d3457a7d7327755cc9042a9661650c9471017348d5c768d893cb5f409953",
+        "previous_description": "1m chart with a risk/reward measurement visible; execution illustration after the speaker says the higher-timeframe bias is already clear.",
+        "verified_description": "15m chart shown during the execution/context illustration after the speaker says the higher-timeframe bias is already clear."
+      }
+    ],
+    "note": "Earlier manifest descriptions reversed the 17:22/17:42 timeframe labels and described 20:00 as 1m. Source images and hashes are unchanged."
+  }
 }
