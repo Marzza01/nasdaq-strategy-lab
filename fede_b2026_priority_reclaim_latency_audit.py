@@ -103,8 +103,14 @@ def _timeframe_bar(
     }
 
 
-def audit_priority_candidates(*, write_outputs: bool = True) -> dict[str, Any]:
-    template = pd.read_csv(TEMPLATE, dtype=str, keep_default_na=False)
+def audit_priority_candidates(*, write_outputs: bool = True, event_ids: list[str] | None = None) -> dict[str, Any]:
+    if event_ids is None:
+        template = pd.read_csv(TEMPLATE, dtype=str, keep_default_na=False)
+        selected_event_ids = template["event_id"].astype(str).tolist()
+    else:
+        selected_event_ids = [str(value) for value in event_ids]
+    if not selected_event_ids or len(selected_event_ids) != len(set(selected_event_ids)):
+        raise ValueError("event_ids must be a non-empty unique sequence")
     manifest = pd.read_csv(CANDIDATES)
     event_log = pd.read_parquet(LEVEL_EVENTS)
     one_minute, source_summary = load_symbol("MNQ")
@@ -112,12 +118,10 @@ def audit_priority_candidates(*, write_outputs: bool = True) -> dict[str, Any]:
     one_minute["trading_date"] = one_minute["trading_date"].astype(str)
     frames = _load_timeframe_frames(one_minute)
 
-    if len(template) != 7 or template["event_id"].duplicated().any():
-        raise ValueError("expected exactly seven unique priority event IDs in the manual template")
     candidate_by_id = manifest.set_index("event_id")
     output: list[dict[str, Any]] = []
 
-    for event_id in template["event_id"].tolist():
+    for event_id in selected_event_ids:
         if event_id not in candidate_by_id.index:
             raise ValueError(f"priority event missing from source candidate manifest: {event_id}")
         candidate = candidate_by_id.loc[event_id]

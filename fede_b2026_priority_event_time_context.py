@@ -1,4 +1,4 @@
-﻿"""Build event-time, no-lookahead HTF context for Fede B-2026 priority sweeps.
+"""Build event-time, no-lookahead HTF context for Fede B-2026 priority sweeps.
 
 The output is a causal evidence packet only. It does not infer Daily Bias,
 validate a POI, create a signal, execute a trade or authorize backtesting.
@@ -250,6 +250,18 @@ def build_event_record(
     return record
 
 
+def select_group_primary_candidates(chronology: pd.DataFrame) -> pd.DataFrame:
+    """Select each group's earliest IFVG availability; timeframe is only a tie-breaker."""
+    required = {"sweep_group_id", "ifvg_available_at_et", "ifvg_timeframe_minutes"}
+    missing = required - set(chronology.columns)
+    if missing:
+        raise ValueError(f"chronology missing primary-selection fields: {sorted(missing)}")
+    ordered = chronology.sort_values(
+        ["sweep_group_id", "ifvg_available_at_et", "ifvg_timeframe_minutes"]
+    )
+    return ordered.groupby("sweep_group_id", sort=False, as_index=False).head(1).reset_index(drop=True)
+
+
 def build_report() -> tuple[pd.DataFrame, dict[str, Any]]:
     chronology = pd.read_csv(CHRONOLOGY)
     daily = pd.read_parquet(DAILY_CONTEXT)
@@ -260,12 +272,12 @@ def build_report() -> tuple[pd.DataFrame, dict[str, Any]]:
     if not chart_index.empty and {"event_id", "chart_path"}.issubset(chart_index.columns):
         chart_lookup = dict(zip(chart_index["event_id"], chart_index["chart_path"]))
 
-    chronology = chronology.sort_values(["sweep_group_id", "ifvg_timeframe_minutes"])
-    grouped = chronology.groupby("sweep_group_id", sort=False)
+    primary_rows = select_group_primary_candidates(chronology)
     records = []
-    for group_id, group in grouped:
-        candidate = group.iloc[0].to_dict()
-        candidate["sweep_group_id"] = group_id
+    for _, primary_row in primary_rows.iterrows():
+        candidate = primary_row.to_dict()
+        group_id = str(candidate["sweep_group_id"])
+        group = chronology.loc[chronology["sweep_group_id"].astype(str) == group_id]
         alternatives = ";".join(
             str(int(value)) for value in sorted(group["ifvg_timeframe_minutes"].unique())
         )

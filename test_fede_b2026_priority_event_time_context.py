@@ -1,8 +1,9 @@
-﻿import unittest
+import unittest
 import pandas as pd
 
 from fede_b2026_priority_event_time_context import (
-    as_utc, build_event_record, numeric_match, select_latest_completed_bar
+    as_utc, build_event_record, numeric_match, select_latest_completed_bar,
+    select_group_primary_candidates
 )
 
 
@@ -147,6 +148,23 @@ class EventTimeContextTests(unittest.TestCase):
         self.assertTrue(numeric_match(30827.5, 30827.5))
         self.assertFalse(numeric_match(30827.5, 30827.75))
         self.assertIsNone(numeric_match(None, 30827.5))
+
+
+    def test_group_primary_uses_earliest_ifvg_availability_before_timeframe(self):
+        chronology = pd.DataFrame([
+            {"sweep_group_id": "sep", "event_id": "sep|5m",
+             "ifvg_available_at_et": "2026-09-25T10:05:00-04:00", "ifvg_timeframe_minutes": 5},
+            {"sweep_group_id": "sep", "event_id": "sep|1m",
+             "ifvg_available_at_et": "2026-09-25T09:31:00-04:00", "ifvg_timeframe_minutes": 1},
+            {"sweep_group_id": "aug", "event_id": "aug|15m",
+             "ifvg_available_at_et": "2026-08-07T10:00:00-04:00", "ifvg_timeframe_minutes": 15},
+            {"sweep_group_id": "aug", "event_id": "aug|5m",
+             "ifvg_available_at_et": "2026-08-07T10:00:00-04:00", "ifvg_timeframe_minutes": 5},
+        ])
+        selected = select_group_primary_candidates(chronology)
+        chosen = dict(zip(selected.sweep_group_id, selected.event_id))
+        self.assertEqual(chosen["sep"], "sep|1m")
+        self.assertEqual(chosen["aug"], "aug|5m")  # stable representative only; tie is preserved elsewhere
 
 
 if __name__ == "__main__":
