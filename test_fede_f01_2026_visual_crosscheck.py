@@ -17,7 +17,7 @@ class FedeF01VisualCrosscheckTests(unittest.TestCase):
         self.assertTrue(audio.is_file())
         self.assertEqual(audio.stat().st_size, source["audio_bytes"])
         self.assertEqual(hashlib.sha256(audio.read_bytes()).hexdigest(), source["audio_sha256"])
-        self.assertEqual(source["audio_review_status"], "asset_present_not_independently_listened_or_transcribed")
+        self.assertEqual(source["audio_review_status"], "Descript automatic Spanish ASR transcript available; not human-verified")
 
     def test_video_and_caption_hashes(self):
         for key in ("video_path", "captions_path"):
