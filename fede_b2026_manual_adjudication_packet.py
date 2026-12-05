@@ -1,4 +1,4 @@
-﻿"""Create a deduplicated, source-linked manual adjudication packet for B-2026."""
+"""Create a deduplicated, source-linked manual adjudication packet for B-2026."""
 from __future__ import annotations
 
 import hashlib
@@ -60,7 +60,7 @@ def build_packet(
     required = {
         "sweep_group_id", "event_id", "trading_date", "ifvg_timeframe_minutes", "review_rank",
         "chronology_class", "penetration_available_at_et", "penetration_window",
-        "same_window_sequence", "reclaim_available_at_et", "candidate_window",
+        "same_window_sequence", "reclaim_available_at_et", "ifvg_available_at_et", "candidate_window",
         "candidate_trade_direction", "level_name", "level_price",
     }
     if required - set(chronology.columns):
@@ -72,7 +72,7 @@ def build_packet(
 
     rows: list[dict[str, Any]] = []
     for group_id, group in chronology.groupby("sweep_group_id", sort=False):
-        group = group.sort_values("ifvg_timeframe_minutes")
+        group = group.sort_values(["ifvg_available_at_et", "ifvg_timeframe_minutes"])
         primary = group.iloc[0].to_dict()
         invariant_fields = [
             "trading_date", "candidate_window", "candidate_trade_direction",

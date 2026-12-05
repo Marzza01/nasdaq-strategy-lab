@@ -1,0 +1,236 @@
+{
+  "summary": {
+    "status": "needs_priority_order_review",
+    "broader_candidate_rows": 41,
+    "priority_index_rows": 7,
+    "priority_unique_sweep_groups": 6,
+    "manual_packet_unique_events": 6,
+    "manual_packet_priority_variants": 7,
+    "deferred_same_sweep_candidates": 2,
+    "earlier_unselected_candidates": 1,
+    "same_time_unselected_candidates": 1,
+    "unselected_same_sweep_candidates": 4,
+    "packet_primary_mismatches_vs_broader_earliest": 1,
+    "manual_packet_variants_needed_for_full_same_sweep_coverage": 11,
+    "manual_decision_fields_filled": 0,
+    "trade_signals": 0,
+    "backtest_trades": 0,
+    "live_trading_authorized": false
+  },
+  "groups": [
+    {
+      "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00",
+      "primary_event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "priority_variant_ids": [
+        "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954"
+      ],
+      "broader_candidate_ids": [
+        "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954"
+      ],
+      "earliest_priority_ifvg_available_at_et": "2026-06-03T09:55:00-04:00",
+      "earliest_broader_candidate_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "packet_primary_matches_earliest_priority": true,
+      "packet_primary_matches_earliest_broader_candidate": true
+    },
+    {
+      "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00",
+      "primary_event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "priority_variant_ids": [
+        "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197"
+      ],
+      "broader_candidate_ids": [
+        "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+        "2026-07-31|ny_am_0930_1100|prev_week_low|1m|995"
+      ],
+      "earliest_priority_ifvg_available_at_et": "2026-07-31T10:30:00-04:00",
+      "earliest_broader_candidate_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "packet_primary_matches_earliest_priority": true,
+      "packet_primary_matches_earliest_broader_candidate": true
+    },
+    {
+      "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00",
+      "primary_event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "priority_variant_ids": [
+        "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191"
+      ],
+      "broader_candidate_ids": [
+        "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+        "2026-08-07|ny_am_0930_1100|prev_day_high|15m|63",
+        "2026-08-07|ny_am_0930_1100|prev_day_high|1m|964"
+      ],
+      "earliest_priority_ifvg_available_at_et": "2026-08-07T10:00:00-04:00",
+      "earliest_broader_candidate_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "packet_primary_matches_earliest_priority": true,
+      "packet_primary_matches_earliest_broader_candidate": true
+    },
+    {
+      "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00",
+      "primary_event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "priority_variant_ids": [
+        "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+        "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64"
+      ],
+      "broader_candidate_ids": [
+        "2026-09-25|ny_am_0930_1100|prev_day_high|1m|930",
+        "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+        "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64"
+      ],
+      "earliest_priority_ifvg_available_at_et": "2026-09-25T10:05:00-04:00",
+      "earliest_broader_candidate_id": "2026-09-25|ny_am_0930_1100|prev_day_high|1m|930",
+      "packet_primary_matches_earliest_priority": true,
+      "packet_primary_matches_earliest_broader_candidate": false
+    },
+    {
+      "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00",
+      "primary_event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "priority_variant_ids": [
+        "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987"
+      ],
+      "broader_candidate_ids": [
+        "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987"
+      ],
+      "earliest_priority_ifvg_available_at_et": "2026-10-07T10:28:00-04:00",
+      "earliest_broader_candidate_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "packet_primary_matches_earliest_priority": true,
+      "packet_primary_matches_earliest_broader_candidate": true
+    },
+    {
+      "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00",
+      "primary_event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "priority_variant_ids": [
+        "2026-10-14|asia_0800_0930|prev_day_low|1m|886"
+      ],
+      "broader_candidate_ids": [
+        "2026-10-14|asia_0800_0930|prev_day_low|1m|886"
+      ],
+      "earliest_priority_ifvg_available_at_et": "2026-10-14T08:47:00-04:00",
+      "earliest_broader_candidate_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "packet_primary_matches_earliest_priority": true,
+      "packet_primary_matches_earliest_broader_candidate": true
+    }
+  ],
+  "deferred_candidates": [
+    {
+      "primary_event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "primary_ifvg_timeframe_minutes": 5,
+      "primary_ifvg_available_at_et": "2026-07-31T10:30:00-04:00",
+      "candidate_event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|1m|995",
+      "candidate_ifvg_timeframe_minutes": 1,
+      "candidate_ifvg_available_at_et": "2026-07-31T10:36:00-04:00",
+      "minutes_after_primary": 6.0,
+      "same_sweep_group": true,
+      "candidate_is_in_priority_index": false,
+      "candidate_visual_review_priority": "standard_review",
+      "candidate_target_name_proxy": "prev_day_high",
+      "candidate_target_price_proxy": 28410.0,
+      "candidate_fvg_lower": 28259.0,
+      "candidate_fvg_upper": 28264.25,
+      "candidate_inversion_close": 28280.75,
+      "candidate_fvg_path_count_geometric": 25,
+      "candidate_fvg_path_count_untouched": 0,
+      "candidate_fvg_path_count_not_fully_filled": 0,
+      "candidate_chart_path": "reports\\fede_b2026_visual_review\\charts\\2026-07-31__ny_am_0930_1100__prev_week_low__1m__995.svg",
+      "candidate_chart_exists": true,
+      "candidate_chart_sha256": "419af6d0d7db431acaa135192542804817074a6c2431476359bfaf98e03c20f6"
+    },
+    {
+      "primary_event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "primary_ifvg_timeframe_minutes": 5,
+      "primary_ifvg_available_at_et": "2026-08-07T10:00:00-04:00",
+      "candidate_event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|1m|964",
+      "candidate_ifvg_timeframe_minutes": 1,
+      "candidate_ifvg_available_at_et": "2026-08-07T10:05:00-04:00",
+      "minutes_after_primary": 5.0,
+      "same_sweep_group": true,
+      "candidate_is_in_priority_index": false,
+      "candidate_visual_review_priority": "standard_review",
+      "candidate_target_name_proxy": "prev_day_low",
+      "candidate_target_price_proxy": 29241.0,
+      "candidate_fvg_lower": 29623.25,
+      "candidate_fvg_upper": 29630.5,
+      "candidate_inversion_close": 29619.25,
+      "candidate_fvg_path_count_geometric": 117,
+      "candidate_fvg_path_count_untouched": 7,
+      "candidate_fvg_path_count_not_fully_filled": 10,
+      "candidate_chart_path": "reports\\fede_b2026_visual_review\\charts\\2026-08-07__ny_am_0930_1100__prev_day_high__1m__964.svg",
+      "candidate_chart_exists": true,
+      "candidate_chart_sha256": "9e880a58f2d726d69cf1079c9b0bf040569f42e81a0e243d5251679aabcc4e1a"
+    }
+  ],
+  "earlier_unselected_candidates": [
+    {
+      "primary_event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "primary_ifvg_timeframe_minutes": 5,
+      "primary_ifvg_available_at_et": "2026-09-25T10:05:00-04:00",
+      "candidate_event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|1m|930",
+      "candidate_ifvg_timeframe_minutes": 1,
+      "candidate_ifvg_available_at_et": "2026-09-25T09:31:00-04:00",
+      "minutes_after_primary": -34.0,
+      "same_sweep_group": true,
+      "candidate_is_in_priority_index": false,
+      "candidate_visual_review_priority": "standard_review",
+      "candidate_target_name_proxy": "prev_day_low",
+      "candidate_target_price_proxy": 30370.75,
+      "candidate_fvg_lower": 30809.25,
+      "candidate_fvg_upper": 30820.25,
+      "candidate_inversion_close": 30804.25,
+      "candidate_fvg_path_count_geometric": 92,
+      "candidate_fvg_path_count_untouched": 3,
+      "candidate_fvg_path_count_not_fully_filled": 3,
+      "candidate_chart_path": "reports\\fede_b2026_visual_review\\charts\\2026-09-25__ny_am_0930_1100__prev_day_high__1m__930.svg",
+      "candidate_chart_exists": true,
+      "candidate_chart_sha256": "699e1aaf2a5ecd97b69b2787d3a36469a90df268003b0f65013cc69541614ff7"
+    }
+  ],
+  "same_time_unselected_candidates": [
+    {
+      "primary_event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "primary_ifvg_timeframe_minutes": 5,
+      "primary_ifvg_available_at_et": "2026-08-07T10:00:00-04:00",
+      "candidate_event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|15m|63",
+      "candidate_ifvg_timeframe_minutes": 15,
+      "candidate_ifvg_available_at_et": "2026-08-07T10:00:00-04:00",
+      "minutes_after_primary": 0.0,
+      "same_sweep_group": true,
+      "candidate_is_in_priority_index": false,
+      "candidate_visual_review_priority": "standard_review",
+      "candidate_target_name_proxy": "prev_day_low",
+      "candidate_target_price_proxy": 29241.0,
+      "candidate_fvg_lower": 29685.5,
+      "candidate_fvg_upper": 29801.75,
+      "candidate_inversion_close": 29678.75,
+      "candidate_fvg_path_count_geometric": 6,
+      "candidate_fvg_path_count_untouched": 0,
+      "candidate_fvg_path_count_not_fully_filled": 3,
+      "candidate_chart_path": "reports\\fede_b2026_visual_review\\charts\\2026-08-07__ny_am_0930_1100__prev_day_high__15m__63.svg",
+      "candidate_chart_exists": true,
+      "candidate_chart_sha256": "95a60dd085db79313f8b185aef8e8ab7c7996a908a1d3d3006a316c3b5aa6c7d"
+    }
+  ],
+  "july_31_primary_target_proxy": {
+    "target_name": "prev_day_high",
+    "target_price": 28410.0,
+    "touched_before_ifvg": true,
+    "minutes_before_ifvg": 860,
+    "first_touch_available_at_et": "2026-07-30T18:03:00-04:00",
+    "alternative_prev_week_high": 29363.5,
+    "alternative_distance_points": 1112.75
+  },
+  "july_31_htf_coverage": {
+    "weekly_bars": 6,
+    "daily_bars": 12,
+    "four_hour_bars": 12,
+    "one_hour_bars": 12,
+    "fifteen_minute_bars": 12,
+    "all_selected_bars_pre_event": true
+  },
+  "visual_review": {
+    "primary_chart_path": "reports\\fede_b2026_visual_review\\charts\\2026-07-31__ny_am_0930_1100__prev_week_low__5m__197.svg",
+    "primary_chart_sha256": "aff8be0a4d11ae8a42e4f0cf3826bbd17771ded735e68c54976e026bc5f52151",
+    "primary_chart_manually_inspected": true,
+    "deferred_chart_path": "reports\\fede_b2026_visual_review\\charts\\2026-07-31__ny_am_0930_1100__prev_week_low__1m__995.svg",
+    "deferred_chart_sha256": "419af6d0d7db431acaa135192542804817074a6c2431476359bfaf98e03c20f6",
+    "deferred_chart_manually_inspected": false,
+    "note": "Generated local MNQ review charts; not an original Fede source-video chart."
+  }
+}

@@ -1,4 +1,4 @@
-﻿"""Chronology and session-alignment audit for Fede B-2026 priority cases.
+"""Chronology and session-alignment audit for Fede B-2026 priority cases.
 
 This is an evidence triage layer, not a Fede rule, signal, trade or backtest.
 Cross-window cases are flagged for manual source review, never auto-rejected.
@@ -183,7 +183,7 @@ def build_audit(source: dict) -> pd.DataFrame:
     out["same_sweep_timeframe_count"] = counts.astype(int)
     out["same_sweep_alternative_timeframe"] = counts > 1
     out = out.sort_values(
-        ["review_rank", "trading_date", "penetration_available_at_et", "ifvg_timeframe_minutes"]
+        ["review_rank", "trading_date", "penetration_available_at_et", "ifvg_available_at_et", "ifvg_timeframe_minutes"]
     ).reset_index(drop=True)
     return out
 
