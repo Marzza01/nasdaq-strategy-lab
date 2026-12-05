@@ -88,6 +88,10 @@ class Fede2025DailyBiasTests(unittest.TestCase):
         self.assertFalse(result["applicable_to_definitive_2026_model"])
         self.assertFalse(result["trade_signal"])
         self.assertEqual(result["model_version"], "Fede_2025_four_step_checklist")
+        self.assertEqual(result["pdcc_component_bias"], "bullish")
+        self.assertFalse(result["daily_bias_complete"])
+        self.assertEqual(result["classification_scope"],
+                         "pdcc_component_only_not_full_daily_bias")
 
     def test_invalid_previous_day_range_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "below previous_day_high"):

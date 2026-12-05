@@ -36,8 +36,11 @@ def classify_fede_2025_daily_bias(
     """Apply the explicitly documented 2025 close-vs-prior-day-range rule.
 
     A close above prior-day high is bullish; below prior-day low is bearish.
-    A close between or exactly on either boundary is non-directional. The
-    July 2025 source says PDCC and 4H trend/liquidity methods can act together.
+    A close between or exactly on either boundary is non-directional. This
+    returns only the PDCC component, not a complete Daily Bias decision. Day47
+    shows Daily structure can remain bearish despite a prior Daily close above
+    a reference high. The July 2025 source says PDCC and 4H trend/liquidity
+    methods can act together.
     Here the caller supplies only a coarse manual 4H context label: this
     function does not calculate 4H swings, structure or liquidity. The
     no-automatic-override behavior is an engineering safeguard, not a
@@ -53,6 +56,9 @@ def classify_fede_2025_daily_bias(
             "model_version": "Fede_2025_four_step_checklist",
             "status": "unavailable_previous_day_incomplete",
             "daily_bias": "unavailable",
+            "pdcc_component_bias": "unavailable",
+            "daily_bias_complete": False,
+            "classification_scope": "pdcc_component_only_not_full_daily_bias",
             "h4_context": h4_context,
             "h4_context_alignment": "not_evaluated",
             "daily_bias_methods_can_act_together": True,
@@ -66,6 +72,9 @@ def classify_fede_2025_daily_bias(
             "model_version": "Fede_2025_four_step_checklist",
             "status": "unavailable_current_daily_candle_incomplete",
             "daily_bias": "unavailable",
+            "pdcc_component_bias": "unavailable",
+            "daily_bias_complete": False,
+            "classification_scope": "pdcc_component_only_not_full_daily_bias",
             "h4_context": h4_context,
             "h4_context_alignment": "not_evaluated",
             "daily_bias_methods_can_act_together": True,
@@ -101,6 +110,9 @@ def classify_fede_2025_daily_bias(
         "model_version": "Fede_2025_four_step_checklist",
         "status": "historical_rule_calculated",
         "daily_bias": bias,
+        "pdcc_component_bias": bias,
+        "daily_bias_complete": False,
+        "classification_scope": "pdcc_component_only_not_full_daily_bias",
         "current_daily_close": close,
         "previous_day_high": prior_high,
         "previous_day_low": prior_low,

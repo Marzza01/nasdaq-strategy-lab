@@ -69,6 +69,11 @@ class FedeDailyBias2025SourceReviewTests(unittest.TestCase):
         self.assertIn("does not state a mandatory candle-close condition", self.report)
         self.assertNotIn("failing to displace/close below it", self.report)
 
+    def test_day47_cross_check_prevents_pdcc_only_bias_claim(self):
+        self.assertIn("prior Daily candle had closed above a reference high", self.report)
+        self.assertIn("describes Daily structure as bearish", self.report)
+        self.assertIn("not, by itself, the complete Daily Bias decision", self.report)
+
     def test_f01_answers_remain_partial_and_not_signal_eligible(self):
         for aid in ["F01-01", "F01-02", "F01-03", "F01-04"]:
             x = next(a for a in self.answers["answers"] if a["id"] == aid)

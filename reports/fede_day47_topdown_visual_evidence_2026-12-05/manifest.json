@@ -31,7 +31,7 @@
   },
   "frame_extraction": {
     "tool": "imageio-ffmpeg ffmpeg",
-    "frame_count": 14,
+    "frame_count": 18,
     "frames": [
       {
         "timestamp": "00:34",
@@ -144,6 +144,38 @@
         "bytes": 164803,
         "sha256": "87dec2070ab3ea2fe5517fdf7c1f2d755865429e9798c36f856887d69d7d711a",
         "description": "Chart view near the end of the referenced top-down example."
+      },
+      {
+        "timestamp": "02:02",
+        "offset_seconds": 122,
+        "file": "frames/day47_000202.jpg",
+        "bytes": 130849,
+        "sha256": "16af4808928f6344d04bb663e5b5bc9476a7b1c444dd7da4c7923403ba30e337",
+        "description": "4H structure example; lower-timeframe breaks described as internal and causal high reference."
+      },
+      {
+        "timestamp": "09:21",
+        "offset_seconds": 561,
+        "file": "frames/day47_000921.jpg",
+        "bytes": 127313,
+        "sha256": "8ec6a875955ac91145f627fdb25cfbb9887e22c03d3153b074c05c4f1a7fa700",
+        "description": "1H causal swing high break distinguished from the still-bearish 4H trend."
+      },
+      {
+        "timestamp": "19:31",
+        "offset_seconds": 1171,
+        "file": "frames/day47_001931.jpg",
+        "bytes": 190128,
+        "sha256": "1f2047242637d33fcf1ad7e36fe6315621ce572e809acfed9ffcc13995e116c3",
+        "description": "4H bearish context, previous-day high identified as a relevant 4H swing high/external-liquidity area."
+      },
+      {
+        "timestamp": "22:16",
+        "offset_seconds": 1336,
+        "file": "frames/day47_002216.jpg",
+        "bytes": 205800,
+        "sha256": "6e947d094f0153502a5dd5a694ef73328099fd627ce9866e17dd7f6cdf96ccb6",
+        "description": "Daily close below previous-day low and search for a Daily external swing-low objective."
       }
     ]
   },
