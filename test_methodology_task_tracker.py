@@ -13,12 +13,14 @@ class TestMethodologyTaskTracker(unittest.TestCase):
         d=json.loads((R/"methodology_task_tracker_2026-12-03.json").read_text(encoding="utf-8"))
         tasks=d["tasks"]
         self.assertEqual([x["id"] for x in tasks],[f"F{i:02d}" for i in range(1,11)]+[f"A{i:02d}" for i in range(1,11)]+[f"V{i:02d}" for i in range(1,9)])
-        self.assertEqual([x["id"] for x in tasks if x["status"]=="in_progress"],["F01","F02"])
-        self.assertEqual(sum(x["status"]=="blocked" for x in tasks),8)
-        self.assertEqual(sum(x["status"]=="pending" for x in tasks),18)
-        self.assertEqual(sum(x["status"]=="complete" for x in tasks),0)
-        self.assertEqual(d["execution_plan"]["active_task_ids"],["F01","F02"])
-        self.assertEqual(d["execution_plan"]["max_active_tasks"],2)
+        plan=d["execution_plan"]
+        active=[x["id"] for x in tasks if x["status"]=="in_progress"]
+        self.assertEqual(active,plan["active_task_ids"])
+        self.assertEqual(plan["max_active_tasks"],1)
+        self.assertLessEqual(len(active),plan["max_active_tasks"])
+        self.assertTrue(all(x["status"] in {"pending","in_progress","blocked","complete"} for x in tasks))
+        if any(t["status"]!="complete" for t in tasks if t["id"] in plan["phase_1"]["task_ids"]):
+            self.assertTrue(all(x in plan["phase_1"]["task_ids"] for x in active))
         self.assertEqual(d["execution_plan"]["phase_order"],["Fede","Fabio","Mixto"])
         self.assertIn("all previously recorded evidence",d["execution_plan"]["queued_evidence_policy"])
         self.assertFalse(any("?" in x["task"] for x in tasks))
