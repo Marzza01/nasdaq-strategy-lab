@@ -119,7 +119,10 @@
         "test_fede_2026_htf_alignment.py",
         "FEDE_2025_DAILY_BIAS_VERSIONED_CALCULATOR_2026-12-04.md",
         "fede_daily_bias_2025.py",
-        "test_fede_daily_bias_2025.py"
+        "test_fede_daily_bias_2025.py",
+        "FEDE_BOOTCAMP_DAY22_DESCRIPT_PRIMARY_TRANSCRIPT_2026-12-05.md",
+        "FEDE_BOOTCAMP_DAY22_DAILY_BIAS_PRIMARY_AUDIO_REVIEW_2026-12-05.md",
+        "test_fede_day22_audio_review.py"
       ],
       "evidence_notes": [
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
@@ -132,7 +135,8 @@
         "FEDE_2025_DAILY_BIAS_VERSIONED_CALCULATOR_2026-12-04.md; fede_daily_bias_2025.py; test_fede_daily_bias_2025.py - exact historical 2025 PDH/PDL close rule implemented with completed-candle guards; explicitly not applied to definitive 2026.",
         "Focused F01 version-boundary verification: 27 tests pass across test_fede_2026_htf_alignment, test_fede_daily_bias_2025 and test_fede_daily_bias_htf_context_review. The 2025 PDH/PDL close calculator remains version-scoped and explicitly inapplicable to definitive 2026; the 2026 1H/4H/15m alignment gate accepts only manual reviewed annotations and keeps M3 manual. This verifies code boundaries, not the unresolved six-event Daily Bias adjudication.",
         "F01 2026 visual cross-check: FEDE_F01_2026_VISUAL_CROSSCHECK_2026-12-04.md and reports/fede_f01_2026_visual_crosscheck_2026-12-04.json. Reviewed source frames at 09:56, 14:04, 15:01 and 15:31; the frames support one Model 3 example but do not establish a 2026 Daily Bias formula or mandatory PDH/PDL filter. The separate .m4a audio asset exists and is hash-verified, but has not been independently listened to/transcribed. F01 remains open.",
-        "Descript ASR transcript saved at FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md (22:25.94, paragraph timecodes). Cross-checked against official YouTube ES VTT. ASR confuses IFVG->IFBG and FVG->'fair value up'; normalize only with source context. New rule extraction/cross-check at FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md. 2026 source confirms 1H/4H/15m context and M1/M2 alignment preference, but no standalone Daily Bias formula or mandatory PDH/PDL/PDCC filter. F01 stays in progress; F02 remains queued."
+        "Descript ASR transcript saved at FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md (22:25.94, paragraph timecodes). Cross-checked against official YouTube ES VTT. ASR confuses IFVG->IFBG and FVG->'fair value up'; normalize only with source context. New rule extraction/cross-check at FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md. 2026 source confirms 1H/4H/15m context and M1/M2 alignment preference, but no standalone Daily Bias formula or mandatory PDH/PDL/PDCC filter. F01 stays in progress; F02 remains queued.",
+        "Day 22 primary audio independently downloaded (YT format 140; 34,005,970 bytes; SHA-256 21C4D63AA0C5584519CEAE615F5F0EAF4099DD5B3FA70FB930B1E25F379B9D52), uploaded to Descript and transcribed (35:01.17). Full timestamped transcript: FEDE_BOOTCAMP_DAY22_DESCRIPT_PRIMARY_TRANSCRIPT_2026-12-05.md; source review: FEDE_BOOTCAMP_DAY22_DAILY_BIAS_PRIMARY_AUDIO_REVIEW_2026-12-05.md. Day22 audio clarifies historical Bootcamp method: Weekly broad context; Daily PDH/PDL/PDCC and Daily FVG/internal vs Daily swing high/low/external; 4H/1H structure; 15m order flow and lower TF execution only when HTF clear. Weekly conflict defers to Daily/4H. This strengthens historical 2025 Daily Bias evidence but does NOT prove the same PDH/PDL/PDCC formula is mandatory in definitive 2026. F01 stays in_progress; F02 pending."
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",

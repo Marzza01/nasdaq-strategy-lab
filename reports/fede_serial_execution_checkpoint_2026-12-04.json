@@ -3,13 +3,14 @@
   "mode": "single_trader_serial",
   "selected_trader": "Fede",
   "active_task_id": "F01",
-  "stage": "descript_crosscheck_committed",
+  "stage": "day22_primary_audio_transcribed_and_reviewed",
   "status": "in_progress",
   "last_commit": "18ace82",
-  "note": "Descript transcript and source cross-check committed as 18ace82. 35 focused tests passed. Transcript is preserved in repository; key ASR confusions documented. F01 remains open because 2026 Daily Bias formula is not defined in this source; F02 remains queued.",
+  "note": "Downloaded original public Day22 audio, verified SHA-256, transcribed in Descript, and wrote full timestamped transcript plus source review. Historical Bootcamp Daily Bias now better specified; definitive 2026 PDH/PDL/PDCC rule remains unconfirmed. F01 active; F02 queued.",
   "artifacts": [
-    "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md",
-    "FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md"
+    "FEDE_BOOTCAMP_DAY22_DESCRIPT_PRIMARY_TRANSCRIPT_2026-12-05.md",
+    "FEDE_BOOTCAMP_DAY22_DAILY_BIAS_PRIMARY_AUDIO_REVIEW_2026-12-05.md",
+    "test_fede_day22_audio_review.py"
   ],
   "history": [
     {
@@ -83,7 +84,20 @@
         "FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md"
       ],
       "commit": "18ace82"
+    },
+    {
+      "timestamp_utc": "2026-12-05T01:16:56.872009+00:00",
+      "task_id": "F01",
+      "stage": "day22_primary_audio_transcribed_and_reviewed",
+      "status": "in_progress",
+      "note": "Downloaded original public Day22 audio, verified SHA-256, transcribed in Descript, and wrote full timestamped transcript plus source review. Historical Bootcamp Daily Bias now better specified; definitive 2026 PDH/PDL/PDCC rule remains unconfirmed. F01 active; F02 queued.",
+      "artifacts": [
+        "FEDE_BOOTCAMP_DAY22_DESCRIPT_PRIMARY_TRANSCRIPT_2026-12-05.md",
+        "FEDE_BOOTCAMP_DAY22_DAILY_BIAS_PRIMARY_AUDIO_REVIEW_2026-12-05.md",
+        "test_fede_day22_audio_review.py"
+      ],
+      "commit": null
     }
   ],
-  "last_updated_utc": "2026-12-05T01:07:19.745783+00:00"
+  "last_updated_utc": "2026-12-05T01:16:56.872009+00:00"
 }
