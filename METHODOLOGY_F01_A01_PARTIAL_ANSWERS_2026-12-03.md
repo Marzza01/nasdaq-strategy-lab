@@ -11,7 +11,7 @@ Fabio's public automatic transcripts were reopened for the order-flow guide and 
 ### F01-01 - Jerarquia de temporalidades
 Source: https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=60s
 Evidence: archived_caption_summary; FEDE_PRIMARY_RULEBOOK_2026-11-28.md section 2
-Preliminary: Weekly context, then daily, 4H and 1H. The archive describes greater weight on daily/4H when weekly conflicts. It does not identify the exact external swing in this exercise.
+Preliminary: Day22 written notes contain an unresolved Weekly/Daily priority conflict. Day47's spoken top-down example starts with Daily structure, then 4H, 1H and 15m. It treats a relevant Daily swing low as external liquidity, calls the previous-day high a very relevant 4H swing high/external-liquidity area, and watches the 1H causal high that caused the relevant lower low. A 1H break can change the 1H read while 4H remains bearish. Exact external-swing selection in each formal chart case remains open; the 2024 adjacent-candle example is not a universal selector.
 Missing: Identify exact selected swing and spoken justification.
 
 ### F01-02 - PDH, PDL y PDCC
@@ -29,7 +29,7 @@ Missing: Exact POI, timeframe, price, reaction and decision sequence.
 ### F01-04 - Estructura y continuacion
 Source: https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=1680s
 Evidence: Day 22 auto-captions 27:15-32:22; Day 32 00:00:30-07:10; Day 47 top-down 00:34-04:54.
-Preliminary: Day 22 says not to trade against the demonstrated trend merely to predict a reversal. In its 4H example, the relevant 4H low is external liquidity and the movement inside the last relevant 4H high/low is internal. A countertrend buy should wait for a relevant 1H/4H structure break, or a 15m break from a very relevant zone. Day 32 separately defines Daily external liquidity as a relevant Daily swing high/low and Daily internal liquidity as a three-candle Daily FVG. These labels must retain their timeframe; neither lesson gives a deterministic swing selector.
+Preliminary: Day22 says not to trade against the demonstrated trend merely to predict a reversal; its 4H example distinguishes an external 4H low from internal movement inside the relevant 4H high/low. Day32 separately defines Daily external liquidity as a relevant Daily swing high/low and Daily internal liquidity as a three-candle Daily FVG. Day47 confirms that lower-timeframe breaks against Daily/4H may be internal, follows the causal high that caused the lower low, and distinguishes a 1H break from a still-bearish 4H trend. These labels must retain their timeframe; none of the lessons gives a deterministic universal swing selector.
 Missing: Exact swing prices, chart boundaries, and the precise structure-break level in the original example. The six event charts remain unadjudicated.
 
 ### F01-05 - Bias partido

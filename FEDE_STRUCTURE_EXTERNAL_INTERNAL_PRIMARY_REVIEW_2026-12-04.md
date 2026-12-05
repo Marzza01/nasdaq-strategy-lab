@@ -21,6 +21,10 @@ Date: 2026-12-04
 - VTT SHA-256: \`a88100ae6bfe4f58fa4ace24d53f75340aad1370bb53a935de4c2134e7e26af1\`
 - Full review: \`FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md\`
 
+## Visual evidence cross-check
+
+The primary Day47 video now has 18 timestamped, SHA-256-indexed frames in reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json. Four additional frames were extracted from the original 1080p source at 02:02, 09:21, 19:31 and 22:16. They show, respectively, the 4H chart/checklist, the 1H/4H comparison, the later 4H/1H context and the Daily chart context. The captions are automatic and are not a human-verified transcript. The spoken/caption interpretation supplies the named causal swing and external-liquidity labels; the screenshots do not make every spoken level label independently legible.
+
 ## What Day 47 confirms
 
 ### Top-down structure hierarchy
@@ -31,7 +35,7 @@ Date: 2026-12-04
 ### External vs internal liquidity
 - The video explicitly distinguishes an internal low from a more important external-liquidity low (00:03:06–00:03:18).
 - A small internal liquidity take without reaction from a POI and without alignment to trend is rejected as insufficient reason to take the opposite-side trade (00:03:20–00:03:37).
-- The daily swing low is treated as external liquidity and a meaningful objective; smaller internal swings are less important when a major external pool is nearby (00:19:21–00:20:07; 00:21:22–00:21:42; 00:22:14–00:22:32).
+- The daily swing low is treated as external liquidity and a meaningful objective; smaller internal swings are less important when a major external pool is nearby. In another top-down example, the previous-day high is called a very relevant 4H swing high / external-liquidity area; a 15m structure break and POI retest are considered while aiming toward the more relevant external low (00:19:21-00:20:07). (00:19:21–00:20:07; 00:21:22–00:21:42; 00:22:14–00:22:32).
 - The source's repeated decision rule is to combine a relevant liquidity take with a reaction from a point of interest, then use lower timeframes for execution (00:03:20–00:03:37; 00:10:11–00:10:35; 00:28:15–00:28:25).
 
 ### Internal confirmation and execution

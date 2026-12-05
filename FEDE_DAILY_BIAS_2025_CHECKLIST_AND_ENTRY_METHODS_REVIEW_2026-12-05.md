@@ -81,7 +81,22 @@ At 21:46-23:23, the source identifies Previous Week High (PWH) and Previous Week
 
 At 26:18, the captions discuss 1H swing-high liquidity and POI reaction. The chart examples support multi-timeframe liquidity/POI analysis but do not fully define which exact swing is selected in every case.
 
-## 4. What this adds to the Day 22 Weekly/Daily inconsistency
+## 4. Day47 top-down cross-check for F01-01
+
+Day47 provides a more explicit timeframe-scoped hierarchy, using Spanish YouTube auto-captions and the timestamped visual manifest:
+
+- At 01:18-02:22, Fede begins with Daily structure/bias and then checks 4H.
+- At 01:28-01:58, the prior Daily candle had closed above a reference high, but Fede still describes Daily structure as bearish and says to follow structure. This shows that a PDCC/close-vs-level observation is not, by itself, the complete Daily Bias decision.
+- At 02:02-02:16, the 4H structure is also bearish; lower-timeframe bullish breaks are described as internal, while Fede watches the high that caused the relevant lower low.
+- At 09:21-09:35, the causal high is broken on 1H even though 4H may remain bearish. A 1H structure change therefore does not automatically reverse the 4H read.
+- At 19:21-20:07, the speaker calls the previous-day high a very relevant 4H swing high / external-liquidity area, then uses a 15m structure break and POI retest while targeting a more relevant external low.
+- At 22:16-22:32, a Daily close below the previous day's low is followed by a search for a Daily external swing low as the liquidity objective.
+
+This supports timeframe-specific external-liquidity references: relevant Daily swing highs/lows, a particularly relevant 4H swing high in the cited example, and a causal 1H swing high that caused a lower low. It does not define a universal swing selector for every timeframe. The 2024 A+ adjacent-candle example remains a historical candidate definition only, not a universal 2026 rule.
+
+The Day47 captions are automatic, not a human-verified transcript. The added frames show the 4H, 1H and Daily chart contexts, but not every spoken level label is legible. Keep the findings source-scoped and provisional where caption interpretation is required.
+
+## 5. What this adds to the Day 22 Weekly/Daily inconsistency
 
 Day 22 (2025-03-10) contains conflicting screen-shared notes:
 - one written statement says Weekly governs when Daily BOS opposes Weekly;
@@ -91,14 +106,14 @@ The June and July 2025 sources are later and consistently place Daily Bias (PDCC
 
 This strengthens the interpretation that the later 2025 operational workflow uses Daily/4H for the working bias and treats weekly highs/lows as liquidity references. It does not erase or authenticate the earlier contradictory Day 22 note. Keep the conflict visible and version-scoped.
 
-## 5. Relationship to the definitive 2026 strategy
+## 6. Relationship to the definitive 2026 strategy
 
 The definitive 2026 source independently emphasizes 1H/4H/15m context before lower-timeframe execution. It does not establish a mandatory PDCC-based Daily Bias formula. Therefore:
 - preserve the June/July 2025 PDCC methods as historical 2025 source rules;
 - do not automatically import them as a mandatory 2026 filter;
 - keep the 2026 1H/4H/15m alignment gate separate.
 
-## 6. Independent visual cross-check and remaining blockers
+## 7. Independent visual cross-check and remaining blockers
 
 An additional manual reopen of 13 full-resolution source frames was completed across the two videos: July 02:40, 02:57, 05:08, 06:20, 07:31, 08:31, 09:08 and 15:19; June 02:25, 02:49, 07:14, 22:24 and 23:23. The images corroborate the visible PDCC/4H checklist, the 5m-FVG/1m-IFVG example, and the PDH/PWH/PDL/PWL liquidity labels. They do not supply all exact numeric levels or a deterministic swing selector.
 
@@ -111,11 +126,11 @@ Remaining blockers:
 6. PWH/PWL are confirmed as liquidity areas in the June lesson, but no general rule says Weekly trend overrides Daily Bias.
 7. The 2026 source does not establish PDCC as a mandatory current-strategy filter.
 
-## 7. F01 decision
+## 8. F01 decision
 
 - Add the June/July 2025 methods as source-backed historical Daily Bias approaches; the July source explicitly says the PDCC and 4H methods can act in conjunction.
-- Keep PDCC, PDH/PDL and DOL as contextual inputs, not standalone binary entry signals.
-- Treat the 4H causal-swing/FVG example as a source-specific historical method, refined by 1H/30m context; do not infer a universal swing selector.
+- Keep PDCC, PDH/PDL and DOL as contextual inputs, not standalone binary entry signals; Day47 shows Daily structure can remain bearish despite a prior Daily close above a reference high.
+- Treat the 4H causal-swing/FVG example and Day47's 1H causal-high example as timeframe-scoped historical evidence; do not infer a universal swing selector.
 - Treat PWH/PWL as liquidity references in the June lesson, not as proven directional override.
 - Preserve the Day 22 contradiction.
 - Keep exact swing selection and all event-level Daily Bias labels manual.

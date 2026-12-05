@@ -107,5 +107,28 @@
   "implementation_decision": "Keep structure/liquidity selection manual. Do not hard-code a universal three-candle swing detector or promote every internal break to external structure. Await six-event chart adjudication and definitive-2026 source confirmation.",
   "trade_signals": 0,
   "backtest_trades": 0,
-  "live_orders": 0
+  "live_orders": 0,
+  "visual_evidence": {
+    "manifest": "reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json",
+    "frame_count": 18,
+    "additional_frames": [
+      {
+        "timestamp": "02:02",
+        "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000202.jpg"
+      },
+      {
+        "timestamp": "09:21",
+        "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000921.jpg"
+      },
+      {
+        "timestamp": "19:31",
+        "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001931.jpg"
+      },
+      {
+        "timestamp": "22:16",
+        "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_002216.jpg"
+      }
+    ],
+    "limitations": "Visuals corroborate timeframe labels and chart context; spoken causal-swing/external-liquidity labels are primarily caption-supported and exact selected levels remain unadjudicated."
+  }
 }
