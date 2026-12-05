@@ -67,8 +67,8 @@ class FedeDay22VisualAdjudicationTests(unittest.TestCase):
             self.assertIsNone(a["final_conclusion"])
         f01_01 = next(x for x in self.answers["answers"] if x["id"] == "F01-01")
         f01_03 = next(x for x in self.answers["answers"] if x["id"] == "F01-03")
-        self.assertEqual(f01_01["source_url"], "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=60s")
-        self.assertEqual(f01_03["source_url"], "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=1140s")
+        self.assertEqual(f01_01["source_url"], "https://www.youtube.com/watch?v=1lyqcNHUeo8&t=160s")
+        self.assertEqual(f01_03["source_url"], "https://www.youtube.com/watch?v=b3J2WrpJVa8&t=169s")
         self.assertTrue(f01_01["original_audio_acquired"])
         self.assertFalse(f01_01["audio_human_verified"])
 

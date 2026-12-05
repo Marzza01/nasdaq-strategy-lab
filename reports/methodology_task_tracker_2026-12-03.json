@@ -135,7 +135,11 @@
         "test_fede_model3_primary_visual_review.py",
         "FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md",
         "FEDE_F01_2026_VISUAL_CROSSCHECK_2026-12-04.md",
-        "reports/fede_f01_2026_visual_crosscheck_2026-12-04.json"
+        "reports/fede_f01_2026_visual_crosscheck_2026-12-04.json",
+        "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md",
+        "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json",
+        "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json",
+        "test_fede_daily_bias_2025_source_review.py"
       ],
       "evidence_notes": [
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
@@ -161,7 +165,11 @@
         "Definitive 2026 source is available in 4K 2160p VP9 at approx. 18.6 Mbps; 32 4K frames and 27 secondary 1080p frames preserved with hashes. Day22/Day37/Day47 sources max out at 1080p; Day47 has 14 full-resolution frames.",
         "2026 top-down rule: even with 1m execution, understand 1H/4H/15m first. Model3 components: liquidity take, FVG/POI reaction, IFVG entry reference, target unfilled FVGs; Model1->Model2->Model3 precedence, but poor overall conditions still mean no trade.",
         "Critical 4K correction: 15:31 frame is a 1m short-position tool, stop above/target below, Stop 37, Target 94.25, R:R 2.55, closed P&L -37. The audio at 15:28 says 1:1. Withdraw prior 1080p classification as a long/countertrend example; no universal countertrend permission. Superseding 4K review: 15:31 shows a short in a more-bearish global context, not a countertrend long.",
-        "15:01 30s chart shows 20-Aug-2026 while 15:31 1m chart shows 19-Aug-2026; do not merge as one continuous trade. Day47 (2025) is separate historical context: PDCC checklist, 1H bearish FVG, Asia low sweep, 1m CISD/BOS, 5m IFVG, first 15m swing high. No mandatory PDCC 2026 rule."
+        "15:01 30s chart shows 20-Aug-2026 while 15:31 1m chart shows 19-Aug-2026; do not merge as one continuous trade. Day47 (2025) is separate historical context: PDCC checklist, 1H bearish FVG, Asia low sweep, 1m CISD/BOS, 5m IFVG, first 15m swing high. No mandatory PDCC 2026 rule.",
+        "July 2025 checklist (1lyqcNHUeo8) adds two Daily Bias methods: PDCC/previous Daily close relative to PDH/PDL, and 4H trend plus 4H liquidity/swing structure refined through 1H/30m POIs. Ten 1080p timestamped frames hashed.",
+        "June 2025 entry-method video (b3J2WrpJVa8) 4K screen checklist labels Daily Bias (PDCC), DOL Asia/London/PDH/PDL, POI FVG/OB, 15m/1H/4H liquidity sweep, continuation with structure, opposing liquidity, IFVG, CISD/FVG retest and SMT. PWH/PWL are relevant liquidity areas, not an explicit directional override. Ten 4K frames hashed.",
+        "Original June/July audio files acquired and SHA-256 verified, but Descript import was unavailable because monthly transcription allowance was exhausted. Captions are automatic; no human-verbatim transcript claimed. July 05:08-05:44 PDL close segment is ambiguous and not encoded as a rule.",
+        "Later June/July 2025 sources support Daily/4H operational bias and weekly highs/lows as liquidity objectives; they do not erase the conflicting Weekly-dominance sentence in Day22 screen-shared notes. 2026 definitive source still does not make PDCC mandatory."
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",
@@ -208,7 +216,11 @@
         "Descript transcript is automatic ASR and not human-verbatim verified; no human audio check completed.",
         "Model3 is a retracement setup, but the universal direction relative to a separate Daily Bias is not established; 15:31 visible example is short in a more-bearish global context.",
         "Audio says 1:1 at 15:28 while 4K position overlay shows 2.55 and closed P&L -37; preserve discrepancy and do not encode fixed R:R.",
-        "Day47 PDCC/HTF POI example is historical 2025 context, not evidence of a mandatory 2026 PDCC filter."
+        "Day47 PDCC/HTF POI example is historical 2025 context, not evidence of a mandatory 2026 PDCC filter.",
+        "June/July 2025 original audio is acquired but not human-transcribed; Descript monthly transcription allowance was exhausted. Automatic captions remain provisional.",
+        "July 2025 PDL close caption segment at 05:08-05:44 is ambiguous; do not encode a deterministic target rule without an independent transcript.",
+        "Exact Daily external swing and 4H/1H protected-swing selection remain unspecified; F02 structure adjudication is still required.",
+        "Day22 written Weekly-dominance note conflicts with later Daily/4H priority. June/July 2025 sources use PWH/PWL as liquidity areas, not a directional override; preserve versioned conflict."
       ]
     },
     {
