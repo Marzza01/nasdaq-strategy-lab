@@ -3,17 +3,14 @@
   "mode": "single_trader_serial",
   "selected_trader": "Fede",
   "active_task_id": "F01",
-  "stage": "resume_existing_evidence",
+  "stage": "serial_policy_committed",
   "status": "in_progress",
-  "last_commit": "062b42f",
-  "note": "Retomar F01 desde la evidencia existente. Resolver Daily Bias de la versión definitiva 2026 sin importar por inferencia reglas históricas 2024/2025; mantener separado el gate de alineación HTF 1H/4H/15m.",
+  "last_commit": "8579a9b89891d7df9effe9910472017619b733b6",
+  "note": "Single-trader serial mode is committed. F01 is the only active task; F02-F10 are queued, Fabio and Hybrid remain paused. Four checkpoint utility tests pass. Resume F01 from existing Daily Bias evidence.",
   "artifacts": [
-    "FEDE_PRIMARY_RULEBOOK_2026-11-28.md",
-    "FEDE_BOOTCAMP_COMPLETE_50_LESSON_REVIEW_2026-12-03.md",
-    "FEDE_DEFINITIVE_2026_VISUAL_REVIEW_2026-12-03.md",
-    "FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",
-    "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md",
-    "reports/methodology_task_tracker_2026-12-03.json"
+    "FEDE_SERIAL_EXECUTION_AND_RECOVERY_PROTOCOL_2026-12-04.md",
+    "reports/methodology_task_tracker_2026-12-03.json",
+    "methodology_checkpoint.py"
   ],
   "history": [
     {
@@ -24,6 +21,20 @@
       "note": "Punto de reanudación creado desde commit 062b42f; no se descarta evidencia previa.",
       "artifacts": [],
       "commit": "062b42f"
+    },
+    {
+      "timestamp_utc": "2026-12-05T00:48:16.706689+00:00",
+      "task_id": "F01",
+      "stage": "serial_policy_committed",
+      "status": "in_progress",
+      "note": "Single-trader serial mode is committed. F01 is the only active task; F02-F10 are queued, Fabio and Hybrid remain paused. Four checkpoint utility tests pass. Resume F01 from existing Daily Bias evidence.",
+      "artifacts": [
+        "FEDE_SERIAL_EXECUTION_AND_RECOVERY_PROTOCOL_2026-12-04.md",
+        "reports/methodology_task_tracker_2026-12-03.json",
+        "methodology_checkpoint.py"
+      ],
+      "commit": "8579a9b89891d7df9effe9910472017619b733b6"
     }
-  ]
+  ],
+  "last_updated_utc": "2026-12-05T00:48:16.706689+00:00"
 }
