@@ -9,6 +9,10 @@ All source transcripts are Spanish YouTube automatic captions, not human-verbati
 - Day 22, Daily Bias: https://www.youtube.com/watch?v=pF3-VLd0Tgg ; reports/_source_caption_temp/pF3-VLd0Tgg.es.vtt ; 2292 cues ; SHA-256 5c5d995d3da8d973886442a0e126e06fc278ae62dd73e7247e46ce77aa12d9f9
 - Day 9, Quiebre de Estructuras: https://www.youtube.com/watch?v=SuJNZM2pzmI ; reports/_source_caption_temp/SuJNZM2pzmI.es.vtt ; 1280 cues ; SHA-256 afcc42c3fe7d596fed0b588faa6a1c1287b87234df87d9ab4206d3c5ef92c188
 
+## Day 37 — checklist and timeframe pillars cross-check
+
+The Day37 Descript export was reopened from the original audio project and compared with the retained Spanish YouTube automatic captions. The export is English translated ASR, not verbatim Spanish or human-verified. The Spanish captions support five evaluation points (Daily Bias, continuation/retracement, higher-timeframe condition, POI/Equilibrium, Order Flow) at 00:46–01:24, and three timeframe pillars at 06:33–08:54: high Daily/4H/1H, medium 15m/30m, low 5m/3m/1m. At 08:54–09:20 and 14:14–14:35, Fede says not to descend to lower timeframes to force an entry when the higher-timeframe picture, particularly 4H, is unclear. This adds a structured checklist to the existing split-bias case but remains historical 2025 guidance, not a definitive-2026 mechanical gate. Full transcript cross-check: FEDE_DAY37_DESCRIPT_TRANSCRIPT_CROSSCHECK_2026-12-05.md.
+
 ## 1. Day 37 - split bias is not automatic permission to execute
 
 ### Split-bias definition in the example - 11:39-12:22
