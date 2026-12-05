@@ -125,7 +125,10 @@
         "test_fede_day22_audio_review.py",
         "FEDE_BOOTCAMP_DAY22_PRIMARY_VISUAL_ADJUDICATION_2026-12-04.md",
         "reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json",
-        "test_fede_day22_visual_adjudication.py"
+        "test_fede_day22_visual_adjudication.py",
+        "FEDE_BOOTCAMP_DAY37_PRIMARY_AUDIO_VISUAL_REVIEW_2026-12-05.md",
+        "reports/fede_day37_primary_visual_evidence_2026-12-05/manifest.json",
+        "test_fede_day37_no_trade_review.py"
       ],
       "evidence_notes": [
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
@@ -143,7 +146,11 @@
         "Day22 primary video downloaded and visually reviewed at original 1920x1080/30fps (video SHA-256 b62b0d9fdfc4085fda59934d61820db06fc45ff3619fdaf1644949f7a465fe10); 26 full-resolution timestamped frames with per-frame hashes are preserved in reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json. Chart identity is MNQH2025 (Mar 2025 CME), with 1D/4H/1H/15m/5m/3m/1m and 1W views.",
         "Critical F01-01 finding: screen-shared course notes contain both a Weekly-dominance statement when Daily BOS opposes Weekly and a later Daily/4H-priority statement. Spoken explanation at 08:00-08:40 supports Daily/4H with Weekly as overview. Preserve unresolved inconsistency; do not code a universal Weekly/Daily priority rule.",
         "Day22 PDCC is a name Fede says he coined himself. PDH/PDL are prior Daily candle extremes; PDCC/displacement is contextual, not a standalone binary classifier. FVG is described as a three-candle pattern, but exact geometric boundaries are not fully specified.",
-        "Day22 27:15 bearish-bias statement is a response to a student question; it is not a universal PDCC/PDH/PDL formula. Exact chart levels and selected swings remain unreadable/unadjudicated. F01 stays in_progress; F02 remains pending."
+        "Day22 27:15 bearish-bias statement is a response to a student question; it is not a universal PDCC/PDH/PDL formula. Exact chart levels and selected swings remain unreadable/unadjudicated. F01 stays in_progress; F02 remains pending.",
+        "Day37 original audio and 1080p/30fps video acquired; 21 timestamped full-resolution frames with hashes are preserved in reports/fede_day37_primary_visual_evidence_2026-12-05/manifest.json. Visible chart instrument MNQM2025 (June 2025 CME) with ES companion charts; historical examples include Feb 12-13 2025.",
+        "F01-05 negative case: if no trend-aligned entry appears, leave rather than force countertrend/FOMO. The 11:00 departure is specific to that narrated day, not a universal cut-off. In a bearish impulse example, wait until price reaches the OB/POI and seek the impulse toward a low; many days are retracement days.",
+        "Split-bias example: 4H bearish BOS but no continued lower lows while 1H/15m are bullish. Fede checks ES/SMT and 15m reaction, mentions 5m CISD not yet present and says if 4H is unclear do not descend to lower timeframes. Powell event decision is specific to that example.",
+        "Same-lesson later cross-check (19:10-20:15) shows a cautious trade may still be considered in split/confused context after 15m FVG respect and 1m IFVG, with first swing high as limited objective; this is not a universal trigger. Descript export was English despite requested Spanish; Spanish YouTube captions are automatic and not human-verified. F01-05 remains partial."
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",
@@ -182,7 +189,10 @@
         "Definitive 2026 Daily Bias formula remains unresolved. The 2025 calculator is version-scoped historical behavior only; the current 1H/4H/15m alignment gate remains a separate source-supported context input.",
         "Day22 screen-shared notes contain conflicting Weekly/Daily priority statements; spoken explanation supports Daily/4H with Weekly as overview, but the earlier Weekly-dominance note remains unresolved.",
         "26 full-resolution Day22 frames reviewed, but exact PDH/PDL/PDCC prices and causal swing selection remain unlabeled/unverified; no source-matched replay adjudication.",
-        "FVG three-candle concept is confirmed in Day22, but exact wick/body geometry and lifecycle rules are not fully specified; no automated Daily Bias/FVG detector is authorized."
+        "FVG three-candle concept is confirmed in Day22, but exact wick/body geometry and lifecycle rules are not fully specified; no automated Daily Bias/FVG detector is authorized.",
+        "Day37 Descript export returned English despite requesting Spanish; no human-verified Spanish verbatim transcript. Spanish YouTube caption track is automatic and contains ASR spelling errors.",
+        "Exact swing/OB/POI labels and price levels are not fully readable; no source-matched chart replay adjudication.",
+        "Split-bias is demonstrated contextually but no universal resolution/eligibility algorithm is given; preserve the 5m CISD/15m reaction/ES SMT examples as source-scoped."
       ]
     },
     {

@@ -80,11 +80,28 @@
       "question": "En que condiciones conserva, modifica o no define un sesgo?",
       "acceptance": "Registrar caso negativo y condiciones; no universalizar un ejemplo.",
       "review_status": "partial",
-      "source_frame_reference": null,
-      "source_rationale": null,
+      "source_frame_reference": "reports/fede_day37_primary_visual_evidence_2026-12-05/manifest.json :: day37_000215.jpg, day37_000255.jpg, day37_000355.jpg, day37_000408.jpg, day37_000528.jpg, day37_000700.jpg, day37_000854.jpg, day37_000928.jpg, day37_001140.jpg, day37_001210.jpg, day37_001309.jpg, day37_001411.jpg, day37_001511.jpg",
+      "source_rationale": "Primary Day37 source review: 02:24-04:47 documents a no-entry day, no trend-aligned setup, FOMO risk and a bearish impulse retracing to an OB; 11:39-14:35 defines the split-bias example (4H bearish structure without continued lower lows, while 1H/15m bullish), cross-checks ES/SMT and 15m reaction, and requires more confirmation / no lower-TF execution if 4H lacks clarity. The 11:00 departure and Powell event decision are example-specific, not universal rules. Later 19:10-20:15 is retained only as same-lesson supplementary context showing a cautious trade despite split/confused bias.",
       "reference_levels": null,
       "information_available_at": null,
-      "reviewer_conclusion": null
+      "reviewer_conclusion": null,
+      "supplementary_source_spans": [
+        {
+          "start": "02:24",
+          "end": "04:47",
+          "reason": "Earlier no-trade example referenced by the partial answer; outside the formal question start."
+        },
+        {
+          "start": "19:10",
+          "end": "20:15",
+          "reason": "Same-lesson cross-check outside the formal question window; prevents treating split bias as an absolute no-trade rule."
+        },
+        {
+          "start": "26:50",
+          "end": "28:11",
+          "reason": "Closing comparison of lateral/accumulation versus clearer trend context."
+        }
+      ]
     },
     {
       "id": "F01-06",
