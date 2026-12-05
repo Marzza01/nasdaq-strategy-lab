@@ -146,7 +146,11 @@
         "FEDE_DAY37_DESCRIPT_TRANSCRIPT_CROSSCHECK_2026-12-05.md",
         "FEDE_DAY37_DAY22_BIAS_PRESERVATION_CROSSCHECK_2026-12-05.md",
         "FEDE_B2026_IFVG_WICK_BODY_SENSITIVITY_2026-12-05.md",
-        "FEDE_DEFINITIVE_2026_DAILY_BIAS_COVERAGE_AUDIT_2026-12-05.md"
+        "FEDE_DEFINITIVE_2026_DAILY_BIAS_COVERAGE_AUDIT_2026-12-05.md",
+        "fede_b2026_cross_timeframe_poi_overlap.py",
+        "test_fede_b2026_cross_timeframe_poi_overlap.py",
+        "FEDE_B2026_CROSS_TIMEFRAME_POI_OVERLAP_AUDIT_2026-12-05.md",
+        "reports/fede_b2026_cross_timeframe_poi_overlap_2026-12-05.json"
       ],
       "evidence_notes": [
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
@@ -191,7 +195,8 @@
         "F01-03 Day22 provides a 1H/4H BOS + 4H/Daily FVG POI + Daily internal-liquidity objective example; Day13 shows sweep followed by lower-timeframe structure break before considering the sell.",
         "F01-05 Day37/Day22/Day9 cross-check: a sweep or failed extension alone does not flip bias; Day37 split 4H/1H/15m requires more confirmation and says not to descend to lower timeframes when 4H is unclear; later limited first-swing-high long is a separate example. Day22 says no bearish structure break after swing-high take/failure to make HH. Day9 close-plus-displacement is historical, not a universal 2026 rule.",
         "F01-01/02/04 protected-swing cross-check: Day26 bearish Protected High uses HTF-aligned SMT + downside break + medium-timeframe FVG/POI; 2025 checklist Protected Low uses sell-side sweep + 5m FVG + lower-timeframe IFVG, with negative no-sweep example. Day26 SMT confluence expires at intended objective; this is not protected-swing expiry. No symmetry or lifecycle inferred.",
-        "F01-03/07 POI timeframe cross-check: Day22 source frames corrected after visual review (17:22=1H, 17:42=4H, 20:00=15m); captions describe 1H/4H BOS -> 4H/Daily FVG reaction -> Daily internal-liquidity objective, and 19:21-19:37 liquidity take + FVG invalidation + 4H/1H structure. 2026 M3 4K frames show 1m->5m->5m->1m->30s->1m; no matched 1H/4H replay. No universal POI ranking inferred."
+        "F01-03/07 POI timeframe cross-check: Day22 source frames corrected after visual review (17:22=1H, 17:42=4H, 20:00=15m); captions describe 1H/4H BOS -> 4H/Daily FVG reaction -> Daily internal-liquidity objective, and 19:21-19:37 liquidity take + FVG invalidation + 4H/1H structure. 2026 M3 4K frames show 1m->5m->5m->1m->30s->1m; no matched 1H/4H replay. No universal POI ranking inferred.",
+        "F01-03/F01-07 cross-timeframe POI geometry audit: 11 variants across 6 independent MNQ events. 2026-09-25 has a 7.25-point common FVG-zone intersection across 1m/5m/15m; 2026-08-07 has nested 5m/15m zones and a 10:00 IFVG tie; 2026-07-31 5m/1m zones are disjoint by 18.5 points. Geometry only: no universal overlap rule, POI validity, 2026 body-vs-wick rule, or trade eligibility inferred. All 35 manual fields per event remain blank; F01 remains in_progress."
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",
@@ -851,7 +856,7 @@
       "id": "F09",
       "group": "Fede",
       "order": 9,
-      "task": "Validar escenarios M1/M2/M3 de la metodología Fede",
+      "task": "Validar escenarios M1/M2/M3 de la metodolog\u00eda Fede",
       "matrix_ids": [
         "F10",
         "F11",
@@ -961,7 +966,7 @@
       "id": "F10",
       "group": "Fede",
       "order": 10,
-      "task": "Completar gestión estructural",
+      "task": "Completar gesti\u00f3n estructural",
       "matrix_ids": [
         "F13",
         "F14"
@@ -1324,7 +1329,7 @@
       "id": "A07",
       "group": "Fabio",
       "order": 7,
-      "task": "Validar absorción y agotamiento",
+      "task": "Validar absorci\u00f3n y agotamiento",
       "matrix_ids": [
         "A13"
       ],
@@ -1402,7 +1407,7 @@
       "id": "A09",
       "group": "Fabio",
       "order": 9,
-      "task": "Ampliar histórico real de ticks",
+      "task": "Ampliar hist\u00f3rico real de ticks",
       "matrix_ids": [
         "A05",
         "A08",
@@ -1454,7 +1459,7 @@
       "id": "A10",
       "group": "Fabio",
       "order": 10,
-      "task": "Completar gestión de posiciones",
+      "task": "Completar gesti\u00f3n de posiciones",
       "matrix_ids": [
         "A14",
         "A15",
@@ -1491,7 +1496,7 @@
     },
     {
       "id": "V01",
-      "group": "Validación final",
+      "group": "Validaci\u00f3n final",
       "order": 1,
       "task": "Validar ejemplos originales de Fede",
       "matrix_ids": [],
@@ -1504,7 +1509,7 @@
     },
     {
       "id": "V02",
-      "group": "Validación final",
+      "group": "Validaci\u00f3n final",
       "order": 2,
       "task": "Validar ejemplos originales de Fabio",
       "matrix_ids": [],
@@ -1517,7 +1522,7 @@
     },
     {
       "id": "V03",
-      "group": "Validación final",
+      "group": "Validaci\u00f3n final",
       "order": 3,
       "task": "Congelar reglas completas",
       "matrix_ids": [],
@@ -1530,7 +1535,7 @@
     },
     {
       "id": "V04",
-      "group": "Validación final",
+      "group": "Validaci\u00f3n final",
       "order": 4,
       "task": "Backtesting independiente de Fede",
       "matrix_ids": [],
@@ -1543,7 +1548,7 @@
     },
     {
       "id": "V05",
-      "group": "Validación final",
+      "group": "Validaci\u00f3n final",
       "order": 5,
       "task": "Backtesting independiente de Fabio",
       "matrix_ids": [],
@@ -1556,7 +1561,7 @@
     },
     {
       "id": "V06",
-      "group": "Validación final",
+      "group": "Validaci\u00f3n final",
       "order": 6,
       "task": "Validar fuera de muestra",
       "matrix_ids": [],
@@ -1569,7 +1574,7 @@
     },
     {
       "id": "V07",
-      "group": "Validación final",
+      "group": "Validaci\u00f3n final",
       "order": 7,
       "task": "Investigar estrategia Mixta",
       "matrix_ids": [],
@@ -1582,7 +1587,7 @@
     },
     {
       "id": "V08",
-      "group": "Validación final",
+      "group": "Validaci\u00f3n final",
       "order": 8,
       "task": "Forward testing",
       "matrix_ids": [],
