@@ -3,10 +3,10 @@
   "mode": "single_trader_serial",
   "selected_trader": "Fede",
   "active_task_id": "F01",
-  "stage": "b2026_same_sweep_candidate_coverage_and_priority_gap_audit",
+  "stage": "b2026_same_sweep_variant_expansion_11_variants_6_unique",
   "status": "in_progress",
-  "last_commit": "8fb709e6a07fe64bd0a93596f59afade899a7b8b",
-  "note": "Fede B-2026 same-sweep candidate coverage audit completed. Broader inventory has 41 candidates; current priority index has 7 variants across 6 sweep groups. Four additional same-sweep variants were found: July 31 1m IFVG 10:36 (6m later than 5m 10:30); August 7 15m IFVG tied with 5m at 10:00 and 1m at 10:05 (later); September 25 1m IFVG at 09:31, 34m earlier than the 5m 10:05 representative. September 25 penetration was 01:32 outside the strategy windows and remains manual, not auto-rejected. The current manual packet covers 7 variants; complete same-sweep review requires 11 and a causal HTF snapshot for September 25 1m at 09:31. Chronology and packet ordering now use IFVG availability before timeframe. 38 focused tests passed. No manual decisions, signals, backtest trades or live trading enabled.",
+  "last_commit": "383e09d0ef46aa680f9e122e4ad659697bf0e03b",
+  "note": "Expanded Fede B-2026 same-sweep inventory from 7 to 11 IFVG variants across the same 6 unique liquidity events. All 11 variants were re-audited against source bars and preserved in a six-row manual packet; no same-sweep variants remain omitted. The September 25 1m IFVG at 09:31 ET is the earliest variant (5m 10:05, 15m 10:15). Its FVG starts 01:31, is available 01:32 with first penetration, reclaim is 09:30, IFVG 09:31; FVG age at reclaim is 478 minutes and no universal age maximum is present in the reviewed definitive-2026 source. The penetration is outside NY AM and remains manual. August 7 5m and 15m IFVGs tie at 10:00; no source timeframe precedence is inferred. July 31 1m 10:36 remains later than 5m 10:30. June 3 and October 14 candidates have FVG availability after reclaim and remain manual. All 6/6 event-time context snapshots are causal; 11/11 HTF chart panels reconcile to completed source bars; 4 added charts visually inspected. The manual packet retains 35 blank decision fields per event. Focused suite: 46/46 passed. Full repository suite: 1,336 tests, 10 failures in source-document/metadata assertions outside the changed modules; these remain separately untriaged. No adjudications, trade signals, backtest trades or live trading authorization.",
   "artifacts": [
     "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md",
     "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json",
@@ -67,7 +67,20 @@
     "fede_b2026_deferred_candidate_audit.py",
     "test_fede_b2026_deferred_candidate_audit.py",
     "FEDE_B2026_DEFERRED_CANDIDATE_AUDIT_2026-12-05.md",
-    "reports/fede_b2026_deferred_candidate_audit_2026-12-05.json"
+    "reports/fede_b2026_deferred_candidate_audit_2026-12-05.json",
+    "fede_b2026_priority_event_time_context.py",
+    "fede_b2026_priority_reclaim_latency_audit.py",
+    "test_fede_b2026_priority_event_time_context.py",
+    "fede_b2026_same_sweep_variant_expansion.py",
+    "test_fede_b2026_same_sweep_variant_expansion.py",
+    "FEDE_B2026_SAME_SWEEP_VARIANT_EXPANSION_2026-12-05.md",
+    "reports/fede_b2026_same_sweep_chronology_11_variants_2026-12-05.csv",
+    "reports/fede_b2026_same_sweep_event_time_context_6_unique_2026-12-05.csv",
+    "reports/fede_b2026_same_sweep_variant_chart_index_11_2026-12-05.csv",
+    "reports/fede_b2026_priority_chart_index_v3_11_variants_2026-12-05.csv",
+    "reports/fede_b2026_manual_adjudication_template_6_unique_11_variants_2026-12-05.csv",
+    "reports/fede_b2026_manual_adjudication_packet_6_unique_11_variants_2026-12-05.csv",
+    "reports/fede_b2026_same_sweep_variant_expansion_2026-12-05.json"
   ],
   "history": [
     {
@@ -436,7 +449,30 @@
         "reports/fede_b2026_deferred_candidate_audit_2026-12-05.json"
       ],
       "commit": "8fb709e6a07fe64bd0a93596f59afade899a7b8b"
+    },
+    {
+      "timestamp_utc": "2026-12-05T05:24:07.882277+00:00",
+      "task_id": "Fede-B2026",
+      "stage": "b2026_same_sweep_variant_expansion_11_variants_6_unique",
+      "status": "in_progress",
+      "note": "Expanded Fede B-2026 same-sweep inventory from 7 to 11 IFVG variants across the same 6 unique liquidity events. All 11 variants were re-audited against source bars and preserved in a six-row manual packet; no same-sweep variants remain omitted. The September 25 1m IFVG at 09:31 ET is the earliest variant (5m 10:05, 15m 10:15). Its FVG starts 01:31, is available 01:32 with first penetration, reclaim is 09:30, IFVG 09:31; FVG age at reclaim is 478 minutes and no universal age maximum is present in the reviewed definitive-2026 source. The penetration is outside NY AM and remains manual. August 7 5m and 15m IFVGs tie at 10:00; no source timeframe precedence is inferred. July 31 1m 10:36 remains later than 5m 10:30. June 3 and October 14 candidates have FVG availability after reclaim and remain manual. All 6/6 event-time context snapshots are causal; 11/11 HTF chart panels reconcile to completed source bars; 4 added charts visually inspected. The manual packet retains 35 blank decision fields per event. Focused suite: 46/46 passed. Full repository suite: 1,336 tests, 10 failures in source-document/metadata assertions outside the changed modules; these remain separately untriaged. No adjudications, trade signals, backtest trades or live trading authorization.",
+      "artifacts": [
+        "fede_b2026_priority_event_time_context.py",
+        "fede_b2026_priority_reclaim_latency_audit.py",
+        "test_fede_b2026_priority_event_time_context.py",
+        "fede_b2026_same_sweep_variant_expansion.py",
+        "test_fede_b2026_same_sweep_variant_expansion.py",
+        "FEDE_B2026_SAME_SWEEP_VARIANT_EXPANSION_2026-12-05.md",
+        "reports/fede_b2026_same_sweep_chronology_11_variants_2026-12-05.csv",
+        "reports/fede_b2026_same_sweep_event_time_context_6_unique_2026-12-05.csv",
+        "reports/fede_b2026_same_sweep_variant_chart_index_11_2026-12-05.csv",
+        "reports/fede_b2026_priority_chart_index_v3_11_variants_2026-12-05.csv",
+        "reports/fede_b2026_manual_adjudication_template_6_unique_11_variants_2026-12-05.csv",
+        "reports/fede_b2026_manual_adjudication_packet_6_unique_11_variants_2026-12-05.csv",
+        "reports/fede_b2026_same_sweep_variant_expansion_2026-12-05.json"
+      ],
+      "commit": "383e09d0ef46aa680f9e122e4ad659697bf0e03b"
     }
   ],
-  "last_updated_utc": "2026-12-05T04:59:20.443468+00:00"
+  "last_updated_utc": "2026-12-05T05:24:07.882277+00:00"
 }
