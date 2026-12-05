@@ -252,13 +252,15 @@
         "FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md",
         "fede_causal_swing_break_audit.py",
         "test_fede_causal_swing_break_audit.py",
-        "reports/fede_causal_swing_break_audit_2026-12-04.json"
+        "reports/fede_causal_swing_break_audit_2026-12-04.json",
+        "test_fede_htf_swing_review.py"
       ],
       "evidence_notes": [
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Describes MSS/CHoCH after a liquidity sweep and higher-timeframe structure context.",
         "FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md; reports/fede_2024_ifvg_entry_types_a_plus_confirmations_2026-12-04.json ? historical external swing examples are defined relative to adjacent candles; 15m BOS/CHoCH is used and sweep/BOS order is flexible.",
         "FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md; reports/fede_structure_external_internal_primary_review_2026-12-04.json ? Day47 confirms Daily/4H/1H/15m hierarchy, causal swing high that caused the lower low, internal breaks that do not automatically reverse HTF structure, and external vs internal liquidity. The 2024 A+ source provides an adjacent-candle external swing example.",
-        "FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md; fede_causal_swing_break_audit.py; test_fede_causal_swing_break_audit.py; reports/fede_causal_swing_break_audit_2026-12-04.json - 151 candidate swing rows across six events and 15m/60m/240m width-1/2 sensitivities; wick-only and close-beyond observations are separated without selecting scope or structure labels."
+        "FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md; fede_causal_swing_break_audit.py; test_fede_causal_swing_break_audit.py; reports/fede_causal_swing_break_audit_2026-12-04.json - 151 candidate swing rows across six events and 15m/60m/240m width-1/2 sensitivities; wick-only and close-beyond observations are separated without selecting scope or structure labels.",
+        "Historical 2024 adjacent-candle example now has a bounded executable correspondence: pivot width 1 requires a strict high/low beyond the immediately adjacent candles and becomes available only at the right adjacent candle close. Added tie-rejection and causal-availability regression tests. This is a versioned 2024 candidate only; it does not select definitive-2026 external/protected swings or define BOS/CHoCH."
       ],
       "blockers": [
         "Seleccion de rango externo y estructura original pendiente; pares candidatos no son estructura adjudicada",
