@@ -3,10 +3,10 @@
   "mode": "single_trader_serial",
   "selected_trader": "Fede",
   "active_task_id": "F01",
-  "stage": "f01_day32_daily_internal_external_visual_crosschecked",
+  "stage": "f01_07_htf_poi_4k_context_and_poi_crosschecked",
   "status": "in_progress",
-  "last_commit": "be6ead3",
-  "note": "F01-06 Day32 source cross-check completed: 19 timestamped, SHA-256-indexed frames were extracted from original 1080p excerpts spanning 06:40-08:25. The source explicitly defines Daily internal liquidity as a three-candle FVG and external liquidity as a relevant Daily swing high/low. Visuals confirm MNQ/MES side-by-side Daily panels, an MNQ 4H high/low range, a Weekly low reference, and subsequent MNQ Daily swing/zone annotations. The example does not show matching labelled numeric FVG boundaries on both panels; F01-06 remains partial. 58 focused tests pass. F01 remains in_progress; F02 remains pending. No strategy code, trade signal, backtest trade or live order was enabled.",
+  "last_commit": "86dd638421de56389ac5ea97102b530c67ba687b",
+  "note": "F01-07 HTF/POI review updated from the definitive 2026 source with 20 new original 4K frames across M2 and M3. M2: 5m FVG POI -> 1m IFVG sell example. M3: 20-Aug 30s long, target 35, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84; audio says about 1:1 in a more-bearish global context, one counter-directional retracement example only. The 15:31 19-Aug short is separate. 47 focused tests pass. F01 remains in_progress; F02 remains pending. No automatic signal, backtest trade or live order is enabled.",
   "artifacts": [
     "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md",
     "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json",
@@ -32,7 +32,20 @@
     "reports/fede_day32_structure_external_visual_evidence_2026-12-05/manifest.json",
     "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames",
     "METHODOLOGY_F01_A01_PARTIAL_ANSWERS_2026-12-03.md",
-    "test_fede_day32_internal_external_visual_review.py"
+    "test_fede_day32_internal_external_visual_review.py",
+    "FEDE_F01_07_HTF_POI_SOURCE_REVIEW_2026-12-05.md",
+    "FEDE_DEFINITIVE_2026_MODEL3_PRIMARY_VISUAL_REVIEW_2026-12-05.md",
+    "FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md",
+    "FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md",
+    "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md",
+    "FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md",
+    "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json",
+    "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/manifest.json",
+    "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json",
+    "reports/fede_definitive_2026_model_framework_poi_review_2026-12-04.json",
+    "test_fede_f01_07_htf_poi_visual_crosscheck.py",
+    "test_fede_model3_primary_visual_review.py",
+    "fede_2026_htf_alignment.py"
   ],
   "history": [
     {
@@ -266,7 +279,34 @@
         "test_fede_day32_internal_external_visual_review.py"
       ],
       "commit": "be6ead3"
+    },
+    {
+      "timestamp_utc": "2026-12-05T03:52:39.581663+00:00",
+      "task_id": "F01",
+      "stage": "f01_07_htf_poi_4k_context_and_poi_crosschecked",
+      "status": "in_progress",
+      "note": "F01-07 HTF/POI review updated from the definitive 2026 source with 20 new original 4K frames across M2 and M3. M2: 5m FVG POI -> 1m IFVG sell example. M3: 20-Aug 30s long, target 35, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84; audio says about 1:1 in a more-bearish global context, one counter-directional retracement example only. The 15:31 19-Aug short is separate. 47 focused tests pass. F01 remains in_progress; F02 remains pending. No automatic signal, backtest trade or live order is enabled.",
+      "artifacts": [
+        "FEDE_F01_07_HTF_POI_SOURCE_REVIEW_2026-12-05.md",
+        "FEDE_DEFINITIVE_2026_MODEL3_PRIMARY_VISUAL_REVIEW_2026-12-05.md",
+        "FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md",
+        "FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md",
+        "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md",
+        "FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md",
+        "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json",
+        "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/manifest.json",
+        "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json",
+        "reports/methodology_source_review_partial_answers_2026-12-03.json",
+        "reports/methodology_source_review_questions_2026-12-03.json",
+        "reports/methodology_task_tracker_2026-12-03.json",
+        "reports/methodology_completion_gate_2026-12-03.json",
+        "reports/fede_definitive_2026_model_framework_poi_review_2026-12-04.json",
+        "test_fede_f01_07_htf_poi_visual_crosscheck.py",
+        "test_fede_model3_primary_visual_review.py",
+        "fede_2026_htf_alignment.py"
+      ],
+      "commit": "86dd638421de56389ac5ea97102b530c67ba687b"
     }
   ],
-  "last_updated_utc": "2026-12-05T03:22:36.242236+00:00"
+  "last_updated_utc": "2026-12-05T03:52:39.581663+00:00"
 }
