@@ -103,7 +103,26 @@ class SameSweepVariantExpansionTests(unittest.TestCase):
         self.assertTrue(index["panel_counts_match_source"].all())
         self.assertTrue(index["all_panel_bars_pre_ifvg"].all())
         self.assertTrue(index["chart_sha256"].astype(str).str.len().eq(64).all())
-        self.assertEqual(int(index["manually_inspected_this_run"].sum()), 4)
+        self.assertEqual(int(index["manually_inspected_this_run"].sum()), 11)
+
+    def test_all_eleven_reconstructed_charts_have_manual_visual_inspection_notes(self):
+        index = self.report["chart_index"]
+        self.assertEqual(len(index), 11)
+        self.assertTrue(index["manually_inspected_this_run"].all())
+        self.assertTrue(index["visual_inspection_note"].fillna("").astype(str).str.strip().ne("").all())
+        self.assertTrue(index["visual_inspection_basis"].astype(str).str.contains(
+            "not original Fede source video"
+        ).all())
+        self.assertFalse(index["source_video_matched"].any())
+        self.assertEqual(self.report["summary"]["charts_with_written_visual_notes"], 11)
+        self.assertEqual(self.report["summary"]["charts_source_video_matched"], 0)
+
+    def test_june_third_single_weekly_candle_does_not_support_weekly_bias(self):
+        row = self.report["chart_index"][
+            self.report["chart_index"]["trading_date"].astype(str).eq("2026-06-03")
+        ].iloc[0]
+        self.assertEqual(row["panel_counts"]["weekly"], 1)
+        self.assertIn("una sola vela completa", row["visual_inspection_note"])
 
     def test_manual_adjudications_remain_blank_and_trading_disabled(self):
         packet = self.report["packet"]
