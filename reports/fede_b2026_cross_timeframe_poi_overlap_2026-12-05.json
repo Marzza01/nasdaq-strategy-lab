@@ -1,0 +1,444 @@
+{
+  "audit": "fede_b2026_cross_timeframe_poi_overlap",
+  "date": "2026-12-05",
+  "input": "reports/fede_b2026_same_sweep_chronology_11_variants_2026-12-05.csv",
+  "summary": {
+    "variant_count": 11,
+    "unique_event_count": 6,
+    "multi_variant_event_count": 3,
+    "single_variant_event_count": 3,
+    "pairwise_comparison_count": 7,
+    "overlap_pair_count": 4,
+    "disjoint_pair_count": 3,
+    "events_with_common_positive_intersection": 1,
+    "source_video_matched_events": 0,
+    "manual_decisions_filled": 0,
+    "signals_created": 0,
+    "backtest_trades_created": 0,
+    "live_execution_enabled": false
+  },
+  "events": [
+    {
+      "trading_date": "2026-06-03",
+      "level_name": "prev_week_high",
+      "level_price": 30535.75,
+      "candidate_trade_direction": "short",
+      "variant_count": 1,
+      "variants": [
+        {
+          "timeframe_minutes": 1,
+          "fvg_lower": 30585.75,
+          "fvg_upper": 30593.75,
+          "fvg_available_at_et": "2026-06-03T09:54:00-04:00",
+          "ifvg_available_at_et": "2026-06-03T09:55:00-04:00",
+          "reclaim_available_at_et": "2026-06-03T09:50:00-04:00",
+          "fvg_relation_to_reclaim": "fvg_created_after_reclaim",
+          "fvg_age_minutes_at_reclaim": -4.0,
+          "candidate_adjudication": "pending_manual_visual_and_source_review"
+        }
+      ],
+      "pairwise_geometry": [],
+      "common_intersection": null,
+      "earliest_ifvg_available_at_et": "2026-06-03T09:55:00-04:00",
+      "earliest_ifvg_timeframes_minutes": [
+        1
+      ],
+      "earliest_ifvg_tie_count": 1,
+      "penetration_available_at_et": "2026-06-03T09:50:00-04:00",
+      "penetration_window": "ny_am_0930_1100",
+      "reclaim_available_at_et": "2026-06-03T09:50:00-04:00",
+      "candidate_window": "ny_am_0930_1100"
+    },
+    {
+      "trading_date": "2026-07-31",
+      "level_name": "prev_week_low",
+      "level_price": 28212.5,
+      "candidate_trade_direction": "long",
+      "variant_count": 2,
+      "variants": [
+        {
+          "timeframe_minutes": 1,
+          "fvg_lower": 28259.0,
+          "fvg_upper": 28264.25,
+          "fvg_available_at_et": "2026-07-31T10:06:00-04:00",
+          "ifvg_available_at_et": "2026-07-31T10:36:00-04:00",
+          "reclaim_available_at_et": "2026-07-31T10:21:00-04:00",
+          "fvg_relation_to_reclaim": "fvg_existed_before_reclaim",
+          "fvg_age_minutes_at_reclaim": 15.0,
+          "candidate_adjudication": "pending_manual_visual_and_source_review"
+        },
+        {
+          "timeframe_minutes": 5,
+          "fvg_lower": 28192.25,
+          "fvg_upper": 28240.5,
+          "fvg_available_at_et": "2026-07-31T10:15:00-04:00",
+          "ifvg_available_at_et": "2026-07-31T10:30:00-04:00",
+          "reclaim_available_at_et": "2026-07-31T10:21:00-04:00",
+          "fvg_relation_to_reclaim": "fvg_existed_before_reclaim",
+          "fvg_age_minutes_at_reclaim": 6.0,
+          "candidate_adjudication": "pending_manual_visual_and_source_review"
+        }
+      ],
+      "pairwise_geometry": [
+        {
+          "timeframe_a_minutes": 1,
+          "timeframe_b_minutes": 5,
+          "zone_a": {
+            "lower": 28259.0,
+            "upper": 28264.25,
+            "width": 5.25
+          },
+          "zone_b": {
+            "lower": 28192.25,
+            "upper": 28240.5,
+            "width": 48.25
+          },
+          "relation": "disjoint",
+          "overlap_points": 0.0,
+          "gap_points": 18.5,
+          "overlap_fraction_of_smaller_zone": 0.0,
+          "intersection": null
+        }
+      ],
+      "common_intersection": {
+        "has_positive_width": false,
+        "lower": null,
+        "upper": null,
+        "width": 0.0
+      },
+      "earliest_ifvg_available_at_et": "2026-07-31T10:30:00-04:00",
+      "earliest_ifvg_timeframes_minutes": [
+        5
+      ],
+      "earliest_ifvg_tie_count": 1,
+      "penetration_available_at_et": "2026-07-31T10:07:00-04:00",
+      "penetration_window": "ny_am_0930_1100",
+      "reclaim_available_at_et": "2026-07-31T10:21:00-04:00",
+      "candidate_window": "ny_am_0930_1100"
+    },
+    {
+      "trading_date": "2026-08-07",
+      "level_name": "prev_day_high",
+      "level_price": 29686.25,
+      "candidate_trade_direction": "short",
+      "variant_count": 3,
+      "variants": [
+        {
+          "timeframe_minutes": 1,
+          "fvg_lower": 29623.25,
+          "fvg_upper": 29630.5,
+          "fvg_available_at_et": "2026-08-07T08:02:00-04:00",
+          "ifvg_available_at_et": "2026-08-07T10:05:00-04:00",
+          "reclaim_available_at_et": "2026-08-07T09:58:00-04:00",
+          "fvg_relation_to_reclaim": "fvg_existed_before_reclaim",
+          "fvg_age_minutes_at_reclaim": 116.0,
+          "candidate_adjudication": "pending_manual_visual_and_source_review"
+        },
+        {
+          "timeframe_minutes": 5,
+          "fvg_lower": 29685.5,
+          "fvg_upper": 29738.0,
+          "fvg_available_at_et": "2026-08-07T08:40:00-04:00",
+          "ifvg_available_at_et": "2026-08-07T10:00:00-04:00",
+          "reclaim_available_at_et": "2026-08-07T09:58:00-04:00",
+          "fvg_relation_to_reclaim": "fvg_existed_before_reclaim",
+          "fvg_age_minutes_at_reclaim": 78.0,
+          "candidate_adjudication": "pending_manual_visual_and_source_review"
+        },
+        {
+          "timeframe_minutes": 15,
+          "fvg_lower": 29685.5,
+          "fvg_upper": 29801.75,
+          "fvg_available_at_et": "2026-08-07T09:00:00-04:00",
+          "ifvg_available_at_et": "2026-08-07T10:00:00-04:00",
+          "reclaim_available_at_et": "2026-08-07T09:58:00-04:00",
+          "fvg_relation_to_reclaim": "fvg_existed_before_reclaim",
+          "fvg_age_minutes_at_reclaim": 58.0,
+          "candidate_adjudication": "pending_manual_visual_and_source_review"
+        }
+      ],
+      "pairwise_geometry": [
+        {
+          "timeframe_a_minutes": 1,
+          "timeframe_b_minutes": 5,
+          "zone_a": {
+            "lower": 29623.25,
+            "upper": 29630.5,
+            "width": 7.25
+          },
+          "zone_b": {
+            "lower": 29685.5,
+            "upper": 29738.0,
+            "width": 52.5
+          },
+          "relation": "disjoint",
+          "overlap_points": 0.0,
+          "gap_points": 55.0,
+          "overlap_fraction_of_smaller_zone": 0.0,
+          "intersection": null
+        },
+        {
+          "timeframe_a_minutes": 1,
+          "timeframe_b_minutes": 15,
+          "zone_a": {
+            "lower": 29623.25,
+            "upper": 29630.5,
+            "width": 7.25
+          },
+          "zone_b": {
+            "lower": 29685.5,
+            "upper": 29801.75,
+            "width": 116.25
+          },
+          "relation": "disjoint",
+          "overlap_points": 0.0,
+          "gap_points": 55.0,
+          "overlap_fraction_of_smaller_zone": 0.0,
+          "intersection": null
+        },
+        {
+          "timeframe_a_minutes": 5,
+          "timeframe_b_minutes": 15,
+          "zone_a": {
+            "lower": 29685.5,
+            "upper": 29738.0,
+            "width": 52.5
+          },
+          "zone_b": {
+            "lower": 29685.5,
+            "upper": 29801.75,
+            "width": 116.25
+          },
+          "relation": "a_contained_in_b",
+          "overlap_points": 52.5,
+          "gap_points": 0.0,
+          "overlap_fraction_of_smaller_zone": 1.0,
+          "intersection": {
+            "lower": 29685.5,
+            "upper": 29738.0,
+            "width": 52.5
+          }
+        }
+      ],
+      "common_intersection": {
+        "has_positive_width": false,
+        "lower": null,
+        "upper": null,
+        "width": 0.0
+      },
+      "earliest_ifvg_available_at_et": "2026-08-07T10:00:00-04:00",
+      "earliest_ifvg_timeframes_minutes": [
+        5,
+        15
+      ],
+      "earliest_ifvg_tie_count": 2,
+      "penetration_available_at_et": "2026-08-07T08:31:00-04:00",
+      "penetration_window": "asia_0800_0930",
+      "reclaim_available_at_et": "2026-08-07T09:58:00-04:00",
+      "candidate_window": "ny_am_0930_1100"
+    },
+    {
+      "trading_date": "2026-09-25",
+      "level_name": "prev_day_high",
+      "level_price": 30827.5,
+      "candidate_trade_direction": "short",
+      "variant_count": 3,
+      "variants": [
+        {
+          "timeframe_minutes": 1,
+          "fvg_lower": 30809.25,
+          "fvg_upper": 30820.25,
+          "fvg_available_at_et": "2026-09-25T01:32:00-04:00",
+          "ifvg_available_at_et": "2026-09-25T09:31:00-04:00",
+          "reclaim_available_at_et": "2026-09-25T09:30:00-04:00",
+          "fvg_relation_to_reclaim": "fvg_existed_before_reclaim",
+          "fvg_age_minutes_at_reclaim": 478.0,
+          "candidate_adjudication": "pending_manual_visual_and_source_review"
+        },
+        {
+          "timeframe_minutes": 5,
+          "fvg_lower": 30809.25,
+          "fvg_upper": 30838.0,
+          "fvg_available_at_et": "2026-09-25T01:40:00-04:00",
+          "ifvg_available_at_et": "2026-09-25T10:05:00-04:00",
+          "reclaim_available_at_et": "2026-09-25T09:30:00-04:00",
+          "fvg_relation_to_reclaim": "fvg_existed_before_reclaim",
+          "fvg_age_minutes_at_reclaim": 470.0,
+          "candidate_adjudication": "pending_manual_visual_and_source_review"
+        },
+        {
+          "timeframe_minutes": 15,
+          "fvg_lower": 30813.0,
+          "fvg_upper": 30846.25,
+          "fvg_available_at_et": "2026-09-25T02:00:00-04:00",
+          "ifvg_available_at_et": "2026-09-25T10:15:00-04:00",
+          "reclaim_available_at_et": "2026-09-25T09:30:00-04:00",
+          "fvg_relation_to_reclaim": "fvg_existed_before_reclaim",
+          "fvg_age_minutes_at_reclaim": 450.0,
+          "candidate_adjudication": "pending_manual_visual_and_source_review"
+        }
+      ],
+      "pairwise_geometry": [
+        {
+          "timeframe_a_minutes": 1,
+          "timeframe_b_minutes": 5,
+          "zone_a": {
+            "lower": 30809.25,
+            "upper": 30820.25,
+            "width": 11.0
+          },
+          "zone_b": {
+            "lower": 30809.25,
+            "upper": 30838.0,
+            "width": 28.75
+          },
+          "relation": "a_contained_in_b",
+          "overlap_points": 11.0,
+          "gap_points": 0.0,
+          "overlap_fraction_of_smaller_zone": 1.0,
+          "intersection": {
+            "lower": 30809.25,
+            "upper": 30820.25,
+            "width": 11.0
+          }
+        },
+        {
+          "timeframe_a_minutes": 1,
+          "timeframe_b_minutes": 15,
+          "zone_a": {
+            "lower": 30809.25,
+            "upper": 30820.25,
+            "width": 11.0
+          },
+          "zone_b": {
+            "lower": 30813.0,
+            "upper": 30846.25,
+            "width": 33.25
+          },
+          "relation": "partial_overlap",
+          "overlap_points": 7.25,
+          "gap_points": 0.0,
+          "overlap_fraction_of_smaller_zone": 0.659091,
+          "intersection": {
+            "lower": 30813.0,
+            "upper": 30820.25,
+            "width": 7.25
+          }
+        },
+        {
+          "timeframe_a_minutes": 5,
+          "timeframe_b_minutes": 15,
+          "zone_a": {
+            "lower": 30809.25,
+            "upper": 30838.0,
+            "width": 28.75
+          },
+          "zone_b": {
+            "lower": 30813.0,
+            "upper": 30846.25,
+            "width": 33.25
+          },
+          "relation": "partial_overlap",
+          "overlap_points": 25.0,
+          "gap_points": 0.0,
+          "overlap_fraction_of_smaller_zone": 0.869565,
+          "intersection": {
+            "lower": 30813.0,
+            "upper": 30838.0,
+            "width": 25.0
+          }
+        }
+      ],
+      "common_intersection": {
+        "has_positive_width": true,
+        "lower": 30813.0,
+        "upper": 30820.25,
+        "width": 7.25
+      },
+      "earliest_ifvg_available_at_et": "2026-09-25T09:31:00-04:00",
+      "earliest_ifvg_timeframes_minutes": [
+        1
+      ],
+      "earliest_ifvg_tie_count": 1,
+      "penetration_available_at_et": "2026-09-25T01:32:00-04:00",
+      "penetration_window": "outside_strategy_windows",
+      "reclaim_available_at_et": "2026-09-25T09:30:00-04:00",
+      "candidate_window": "ny_am_0930_1100"
+    },
+    {
+      "trading_date": "2026-10-07",
+      "level_name": "prev_week_high",
+      "level_price": 31282.75,
+      "candidate_trade_direction": "short",
+      "variant_count": 1,
+      "variants": [
+        {
+          "timeframe_minutes": 1,
+          "fvg_lower": 31255.5,
+          "fvg_upper": 31260.75,
+          "fvg_available_at_et": "2026-10-07T10:23:00-04:00",
+          "ifvg_available_at_et": "2026-10-07T10:28:00-04:00",
+          "reclaim_available_at_et": "2026-10-07T10:26:00-04:00",
+          "fvg_relation_to_reclaim": "fvg_existed_before_reclaim",
+          "fvg_age_minutes_at_reclaim": 3.0,
+          "candidate_adjudication": "pending_manual_visual_and_source_review"
+        }
+      ],
+      "pairwise_geometry": [],
+      "common_intersection": null,
+      "earliest_ifvg_available_at_et": "2026-10-07T10:28:00-04:00",
+      "earliest_ifvg_timeframes_minutes": [
+        1
+      ],
+      "earliest_ifvg_tie_count": 1,
+      "penetration_available_at_et": "2026-10-07T10:26:00-04:00",
+      "penetration_window": "ny_am_0930_1100",
+      "reclaim_available_at_et": "2026-10-07T10:26:00-04:00",
+      "candidate_window": "ny_am_0930_1100"
+    },
+    {
+      "trading_date": "2026-10-14",
+      "level_name": "prev_day_low",
+      "level_price": 30591.25,
+      "candidate_trade_direction": "long",
+      "variant_count": 1,
+      "variants": [
+        {
+          "timeframe_minutes": 1,
+          "fvg_lower": 30585.25,
+          "fvg_upper": 30588.5,
+          "fvg_available_at_et": "2026-10-14T08:43:00-04:00",
+          "ifvg_available_at_et": "2026-10-14T08:47:00-04:00",
+          "reclaim_available_at_et": "2026-10-14T08:36:00-04:00",
+          "fvg_relation_to_reclaim": "fvg_created_after_reclaim",
+          "fvg_age_minutes_at_reclaim": -7.0,
+          "candidate_adjudication": "pending_manual_visual_and_source_review"
+        }
+      ],
+      "pairwise_geometry": [],
+      "common_intersection": null,
+      "earliest_ifvg_available_at_et": "2026-10-14T08:47:00-04:00",
+      "earliest_ifvg_timeframes_minutes": [
+        1
+      ],
+      "earliest_ifvg_tie_count": 1,
+      "penetration_available_at_et": "2026-10-14T08:36:00-04:00",
+      "penetration_window": "asia_0800_0930",
+      "reclaim_available_at_et": "2026-10-14T08:36:00-04:00",
+      "candidate_window": "asia_0800_0930"
+    }
+  ],
+  "methodology_boundary": {
+    "definitive_2026_example": "One reviewed example shows a 5m FVG POI followed by a 1m IFVG sell reference.",
+    "not_established": [
+      "A universal geometric-overlap requirement between POI and IFVG zones",
+      "A universal ranking rule for overlapping 5m and 15m FVGs",
+      "A maximum FVG age",
+      "Whether 2026 IFVG invalidation requires a body close or permits wick-only invalidation",
+      "Whether any of these independent MNQ reconstructions would have been accepted by Fede"
+    ],
+    "candidate_detector": "The existing candidate timestamps use the historical Bootcamp Day 28 strict body-close detector; this audit does not promote it to a definitive-2026 rule.",
+    "source_provenance": "The six MNQ events are independent local reconstructions; none is matched to a replay in the reviewed definitive-2026 Fede video.",
+    "interpretation": "Zone overlap is geometric confluence only. It does not prove POI relevance, mitigation, reaction, direction, entry validity, target selection, or trade eligibility."
+  }
+}
