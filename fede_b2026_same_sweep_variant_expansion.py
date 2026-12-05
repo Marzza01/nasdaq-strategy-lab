@@ -42,20 +42,41 @@ OUT_JSON = REPORTS / "fede_b2026_same_sweep_variant_expansion_2026-12-05.json"
 OUT_MD = ROOT / "FEDE_B2026_SAME_SWEEP_VARIANT_EXPANSION_2026-12-05.md"
 
 VISUALLY_INSPECTED = {
+    "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+    "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
     "2026-07-31|ny_am_0930_1100|prev_week_low|1m|995",
+    "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
     "2026-08-07|ny_am_0930_1100|prev_day_high|15m|63",
     "2026-08-07|ny_am_0930_1100|prev_day_high|1m|964",
     "2026-09-25|ny_am_0930_1100|prev_day_high|1m|930",
+    "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+    "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+    "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+    "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
 }
 VISUAL_NOTES = {
+    "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954":
+        "Reconstrucción MNQ 1m: sweep/reclaim del PWH 30,535.75 en la misma vela a las 09:50; FVG 30,585.75-30,593.75 disponible a las 09:54, después del reclaim, e IFVG a las 09:55. El panel semanal contiene una sola vela completa, insuficiente para leer tendencia semanal. No demuestra un POI preexistente que haya causado el sweep.",
+    "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197":
+        "Reconstrucción MNQ 5m: mismo PWL 28,212.50; primera penetración 10:07, reclaim 10:21 e IFVG 5m 10:30. El FVG 28,192.25-28,240.50 queda disponible a las 10:15: después de la primera penetración y antes del reclaim. La vela de reclaim abre debajo del PWL y cierra encima; no es una vela que abra dentro y solo deje una mecha por debajo. Los paneles HTF muestran contexto mixto, sin etiqueta de Daily Bias.",
     "2026-07-31|ny_am_0930_1100|prev_week_low|1m|995":
-        "Mismo PWL y reclaim que el IFVG 5m 10:30; el 1m confirma a las 10:36. La zona 1m 28,259.00-28,264.25 se invierte con cierre 28,280.75. No es un segundo barrido.",
+        "Variante 1m del mismo PWL/reclaim: FVG 28,259.00-28,264.25 disponible a las 10:06; IFVG a las 10:36, seis minutos después del 5m 10:30. La zona 1m es distinta y está por encima de la zona 5m. No es un segundo barrido.",
+    "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191":
+        "Reconstrucción MNQ 5m: mismo PDH 29,686.25; primera penetración 08:31 (fuera de NY AM), reclaim 09:58, FVG 29,685.50-29,738.00 disponible 08:40 e IFVG 10:00. El IFVG 15m también está disponible a las 10:00; no hay prioridad fuente demostrada entre ambos marcos.",
     "2026-08-07|ny_am_0930_1100|prev_day_high|15m|63":
-        "IFVG 15m y 5m disponibles ambos a las 10:00 sobre el mismo PDH/reclaim. La zona 15m es 29,685.50-29,801.75 y el cierre de inversión 29,678.75. No hay prioridad metodológica fuente entre ambos por temporalidad.",
+        "Variante 15m del mismo PDH/reclaim: FVG 29,685.50-29,801.75 disponible a las 09:00 e IFVG 10:00, empatado con el 5m. La zona 15m es más amplia que la 5m; el empate temporal no demuestra equivalencia de POI ni preferencia metodológica.",
     "2026-08-07|ny_am_0930_1100|prev_day_high|1m|964":
-        "Mismo PDH/reclaim que 5m y 15m; el IFVG 1m llega a las 10:05, cinco minutos después. Zona 29,623.25-29,630.50; cierre de inversión 29,619.25. Es una variante posterior del mismo evento.",
+        "Variante 1m del mismo PDH/reclaim: FVG 29,623.25-29,630.50 disponible 08:02 e IFVG 10:05, posterior a los IFVG 5m/15m de las 10:00. La zona 1m queda materialmente por debajo del PDH y no debe asumirse que es el mismo POI que las zonas 5m/15m.",
     "2026-09-25|ny_am_0930_1100|prev_day_high|1m|930":
-        "IFVG 1m a las 09:31, anterior al 5m 10:05 y 15m 10:15. El FVG 1m se forma a las 01:31 y queda disponible a las 01:32, coincidiendo con la primera penetración. El reclaim no llega hasta 09:30; se conserva para revisión manual por secuencia fuera de ventana.",
+        "Reconstrucción MNQ 1m: PDH 30,827.50; primera penetración 01:32, reclaim 09:30 e IFVG 09:31. El FVG 30,809.25-30,820.25 queda disponible a la 01:32 y tiene 478 minutos de antigüedad al reclaim. El precio vuelve desde arriba hacia la zona en la apertura; la penetración original queda fuera de NY AM y exige adjudicación manual, sin veto automático por edad.",
+    "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192":
+        "Variante 5m del mismo PDH/reclaim: FVG 30,809.25-30,838.00 disponible 01:40 e IFVG 10:05; 470 minutos de edad al reclaim. Llega 34 minutos después del IFVG 1m 09:31 y no representa un nuevo sweep.",
+    "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64":
+        "Variante 15m del mismo PDH/reclaim: FVG 30,813.00-30,846.25 disponible 02:00 e IFVG 10:15; 450 minutos de edad al reclaim. Es la variante IFVG más tardía del grupo, no un evento de liquidez adicional.",
+    "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987":
+        "Reconstrucción MNQ 1m: PWH 31,282.75; penetración/reclaim en la misma vela a las 10:26; FVG 31,255.50-31,260.75 disponible 10:23 e IFVG 10:28. Los paneles semanales/diarios muestran avance reciente, mientras 4H/1H muestran retroceso o descenso hacia el evento; 15m es mixto. La alineación 1H/4H/15m debe seguir manual.",
+    "2026-10-14|asia_0800_0930|prev_day_low|1m|886":
+        "Reconstrucción MNQ 1m: PDL 30,591.25; penetración/reclaim a las 08:36; FVG 30,585.25-30,588.50 disponible 08:43, siete minutos después del reclaim, e IFVG 08:47. Ese FVG no puede tratarse como el POI que causó el sweep anterior. Los paneles muestran semanal al alza, debilidad diaria reciente y contexto 4H/15m más débil; sigue sin adjudicarse.",
 }
 
 
@@ -214,6 +235,8 @@ def _build_chart_index(chronology: pd.DataFrame) -> tuple[pd.DataFrame, dict, di
             "latest_complete_panel_bucket_end": latest,
             "all_panel_bars_pre_ifvg": True,
             "manually_inspected_this_run": event_id in VISUALLY_INSPECTED,
+            "visual_inspection_basis": "rendered_local_reconstructed_mnq_chart; not original Fede source video",
+            "source_video_matched": False,
             "visual_inspection_note": note,
         })
         visual_context[event_id] = {
@@ -430,6 +453,8 @@ def build_report() -> dict:
         "chart_htf_panels_match_source": int(chart_index["panel_counts_match_source"].sum()),
         "chart_panels_all_pre_ifvg": int(chart_index["all_panel_bars_pre_ifvg"].sum()),
         "charts_visually_inspected_this_run": int(chart_index["manually_inspected_this_run"].sum()),
+        "charts_source_video_matched": int(chart_index["source_video_matched"].sum()),
+        "charts_with_written_visual_notes": int(chart_index["visual_inspection_note"].fillna("").astype(str).str.strip().ne("").sum()),
         "manual_decision_fields_per_event": int(len(MANUAL_DECISION_FIELDS)),
         "manual_decision_fields_populated": populated,
         "manual_adjudications_completed": 0,
@@ -506,6 +531,8 @@ def render_markdown(report: dict) -> str:
         f"- Snapshots causales completos: {s['causal_event_time_context_complete_groups']}/6.",
         f"- Gráficos con paneles HTF cotejados contra las velas fuente: {s['chart_htf_panels_match_source']}/11.",
         f"- Gráficos inspeccionados visualmente en esta ejecución: {s['charts_visually_inspected_this_run']}/11.",
+        f"- Gráficos cotejados contra el video original de Fede: {s['charts_source_video_matched']}/11.",
+        f"- Gráficos con nota visual escrita: {s['charts_with_written_visual_notes']}/11.",
         f"- Campos de decisión manual completados: {s['manual_decision_fields_populated']}.",
         "",
         "El paquete conserva seis eventos de liquidez, no once operaciones. Las once filas son variantes IFVG asociadas a esos seis barridos/reclaims.",
@@ -566,7 +593,7 @@ def render_markdown(report: dict) -> str:
         "",
         "Los candidatos del 3 de junio y 14 de octubre tienen FVG disponibles cuatro y siete minutos después del reclaim, respectivamente. No se deben presentar como FVG preexistentes al reclaim; siguen como secuencias para revisión manual de POI y reacción. La auditoría no los invalida automáticamente ni los convierte en reglas.",
         "",
-        "## Inspección visual de las cuatro variantes añadidas",
+        "## Inspección visual de las once variantes",
         "",
     ]
     for event_id in sorted(VISUALLY_INSPECTED):
@@ -574,7 +601,7 @@ def render_markdown(report: dict) -> str:
         lines.append(f"- {event_id}: {row['visual_inspection_note']}")
     lines += [
         "",
-        "Los once gráficos tienen cinco paneles de contexto (semanal, diario, 4H, 1H y 15m) con recuentos cotejados contra las velas completas disponibles al IFVG. Los gráficos son reconstrucciones locales de MNQ; no son capturas de los gráficos originales del video de Fede. Las cuatro inspecciones visuales descritas arriba se refieren a estas reconstrucciones.",
+        "Los once gráficos tienen cinco paneles de contexto (semanal, diario, 4H, 1H y 15m) con recuentos cotejados contra las velas completas disponibles al IFVG. Las once inspecciones de esta sección se realizaron sobre reconstrucciones locales de MNQ, no sobre capturas del video original de Fede; por eso no se consideran once cotejos de fuente. El panel semanal del 3 de junio solo tiene una vela completa y no permite adjudicar tendencia semanal. Los paneles OHLC no contienen etiquetas de Daily Bias, swing externo, estructura ni POI; las notas describen lo visible sin completar esos campos discrecionales.",
         "",
         "## Límite metodológico de la fuente",
         "",
