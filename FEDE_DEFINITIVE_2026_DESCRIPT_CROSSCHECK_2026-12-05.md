@@ -25,7 +25,7 @@ La transcripción Descript es un segundo proceso automático aplicado al mismo a
 | 14:32 | “fair value up” | “fair value gap” | Normalizar el concepto como FVG; no copiar literalmente “up” |
 | 14:48–15:00 | “fair value up” | “fair value gap” / IFVG | La explicación corresponde a FVG que es invalidado; el audio/visual decide el detalle exacto |
 | 20:05 | 0.5 a 0.7 por ciento | 0.5–0.7 % | Coincidencia semántica; regla de riesgo 2026 |
-| 19:46 | 1:1.3 | 1:1.3 | Coinciden las transcripciones; el reporte visual anterior midió 2.55R en la superposición del gráfico. Mantener la discrepancia visual abierta, no fijar R:R universal |
+| 19:45-19:49 | 1:1.3 caption | 4K 1m position box, numeric labels not legible | Keep separate from 15:31: the 15:31 4K short tool shows 2.55 and closed P&L -37 while its audio says 1:1; do not attribute those values to the 19:45 chart |
 
 El texto automático de Descript confunde repetidamente “IFVG” con “IFBG” y “FVG” con “fair value up”. No se debe alimentar el parser de metodología con el término ASR sin normalización y cotejo.
 
@@ -69,9 +69,10 @@ El propio orador resume la precedencia: si no se da la variable 1, se considera 
 ### 3.5 Dirección y M3
 
 - M1 y M2 idealmente van a favor de la tendencia.
-- El ejemplo M3 mostrado es un largo de retroceso mientras el orador describe el contexto global como más bajista.
-- Esto confirma que existe al menos un ejemplo contradirreccional de M3; no demuestra que todo M3 deba ser contratrend ni autoriza una excepción universal.
+- La adjudicaci?n 4K de 15:31 muestra una posici?n corta en 1m (stop por encima, objetivo por debajo), no un largo. El orador describe el contexto global como m?s bajista, compatible con una venta tras el retroceso.
+- La lectura 4K no confirma un ejemplo contradirreccional: la posici?n visible es corta en un contexto global m?s bajista. No se infiere permiso contratrend.
 - M3 permanece manual-review-only hasta completar adjudicación visual de eventos.
+- Correcci?n 4K: el frame 15:31 es 1m y muestra stop 37.00 por encima, objetivo 94.25 por debajo, R:R visual 2.55 y P&L cerrado -37.00. El audio a 15:28 dice 1:1; conservar la discrepancia y no fijar un R:R universal.
 
 ### 3.6 Gestión y límites
 
@@ -88,7 +89,7 @@ Esta fuente mejora la definición del contexto direccional actual:
 
 - Evidencia explícita 2026 para mirar 1H, 4H y 15m antes de ejecutar en marcos bajos.
 - Evidencia de que M1/M2 buscan alineación con la tendencia superior.
-- Evidencia de un ejemplo M3 contradirreccional, pero solo como caso particular.
+- Evidencia de un ejemplo M3 con posici?n corta en contexto global m?s bajista; no confirma una excepci?n contratrend.
 - No aporta una fórmula separada de Daily Bias ni valida PDH/PDL/PDCC como filtro obligatorio de 2026.
 
 **Decisión F01:** mantener el gate manual de alineación 1H/4H/15m; no inventar una fórmula Daily Bias 2026 a partir de esta fuente ni promover reglas PDH/PDL/PDCC del Bootcamp 2025. F01 continúa en progreso.
@@ -108,3 +109,14 @@ Esta fuente mejora la definición del contexto direccional actual:
 - No se han habilitado órdenes, ejecución en broker ni señales automáticas nuevas.
 - No se ha marcado F01 como completo.
 - F02–F10 permanecen en cola; Fabio y el híbrido permanecen pausados.
+
+
+## 7. Actualizaci?n de adjudicaci?n visual 4K (2026-12-05)
+
+La fuente definitiva de 2026 est? disponible en 2160p/4K VP9 de mayor bitrate. La revisi?n primaria usa 27 capturas 3840x2160; el pase 1080p anterior queda como referencia secundaria.
+
+La captura 15:31 (1m, MNQU2026) muestra una posici?n corta: stop por encima, objetivo por debajo, Stop 37.00, Objetivo 94.25, R:R 2.55 y P&L cerrado -37.00. El audio a 15:28 dice 1:1. Se retira la clasificaci?n anterior como largo y se conserva la discrepancia de R:R. Adem?s, 15:01 muestra un gr?fico de 30s fechado 20-ago-2026, mientras 15:31 muestra 1m fechado 19-ago-2026; no deben fusionarse como una sola secuencia continua.
+
+La conclusi?n corregida es que el ejemplo M3 mostrado no prueba una excepci?n contratrend: la posici?n visual es corta y el orador describe un contexto global m?s bajista. M3 sigue siendo un modelo de retroceso con sweep, reacci?n a POI/FVG, IFVG y objetivo no alcanzado; no existe una regla universal de direcci?n ni f?rmula Daily Bias 2026.
+
+La revisi?n secundaria Day47 (2025) aporta un ejemplo hist?rico de Daily Bias/PDCC, FVG bajista de 1H, m?nimos de Asia, CISD/BOS 1m e IFVG 5m. Se mantiene separado de la regla definitiva de 2026.

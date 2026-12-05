@@ -798,11 +798,11 @@
     {
       "id": "F01-07",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=439s",
-      "evidence_kind": "timestamped_auto_caption",
-      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: definitive 2026 07:19-20:32; Day 47 00:34-12:12",
-      "provisional_answer": "The definitive 2026 strategy states the core as manipulation/liquidity sweep, IFVG and a clear objective; it defines Asia 08:00-09:30 and NY AM 09:30-11:00 ET. Model 3 is a later retracement fallback when Models 1 and 2 did not produce an entry; the explanation discusses rebalancing after an extended move and gives one example with bearish global context, a low sweep, POI reaction and IFVG. That example does not establish a universal countertrend rule or exact direction relative to Daily Bias.",
-      "missing_evidence": "Exact instrument, levels, selected swing and source-matched chart sequence for each model; resolve Model 3 eligibility, trigger and direction before coding.",
+      "source_url": "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=808s",
+      "evidence_kind": "primary_2026_audio_descript_asr_plus_4k_2160p_visual_plus_secondary_2025_day47_audio_video_and_caption_visual",
+      "evidence_reference": "FEDE_DEFINITIVE_2026_MODEL3_PRIMARY_VISUAL_REVIEW_2026-12-05.md; reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json; FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md; reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json; reports/_source_caption_temp/IBQs-wdBQ6g.es.vtt",
+      "provisional_answer": "The definitive 2026 source says that even when execution is on 1m, the trader must understand the 1H, 4H and 15m trend/context first. The three models are sequential alternatives: Model 1 opening manipulation, then Model 2 continuation, then Model 3 retracement; poor overall conditions still mean no trade. Model 3 uses a liquidity take, reaction to a relevant FVG/POI, an IFVG (an FVG invalidated rather than respected) as entry reference, and an objective at FVGs not yet reached. The 4K 15:31 chart is a 1m short-position illustration: stop above, target below, stop 37 points, target 94.25, visual R:R 2.55 and closed P&L -37.00. This is consistent with the spoken description of a more-bearish global context; it is not a countertrend long or a winning trade. The audio at 15:28 says 1:1, so the visual/audio risk ratio remains inconsistent and no fixed R multiple is encoded. Day47 (2025) is a separate historical example: its screen-shared checklist includes Daily Bias/PDCC; its journal record describes a 1H bearish FVG as POI, Asia lows taken, 1m CISD/BOS, 5m IFVG and a target at the first 15m swing high. That 2025 example is not a mandatory PDCC rule for the definitive 2026 strategy.",
+      "missing_evidence": "Human-verbatim audio review; exact selected swing and POI price boundaries in the 2026 example; source-matched chart replay tying each screenshot to a single continuous event (the 15:01 and 15:31 charts show different dates); general rule for Model3 direction relative to a separate Daily Bias; exact definition of the Model1 QIM acronym. Do not infer PDCC as mandatory for 2026.",
       "preview_references": [
         {
           "video_id": "IzV6U0RjU7k",
@@ -823,31 +823,317 @@
         {
           "video_id": "IzV6U0RjU7k",
           "timestamps": [
-            "00:07:19",
-            "00:07:47",
-            "00:08:30",
-            "00:09:56",
+            "00:09:32",
+            "00:10:02",
+            "00:10:28",
             "00:11:42",
             "00:12:13",
-            "00:12:54",
-            "00:13:37",
-            "00:14:04",
-            "00:14:28",
-            "00:14:44",
+            "00:12:39",
+            "00:13:28",
+            "00:13:53",
+            "00:14:02",
+            "00:14:14",
+            "00:14:48",
             "00:15:01",
+            "00:15:28",
             "00:15:31",
-            "00:15:39",
-            "00:17:42",
-            "00:18:11"
+            "00:17:18",
+            "00:18:24"
           ]
         },
         {
           "video_id": "IBQs-wdBQ6g",
           "timestamps": [
             "00:00:34",
-            "00:03:08",
-            "00:08:19"
-          ]
+            "00:01:18",
+            "00:03:22",
+            "00:03:41",
+            "00:08:19",
+            "00:08:47",
+            "00:09:15"
+          ],
+          "scope": "historical_2025_only"
+        }
+      ],
+      "additional_source_urls": [
+        "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=572s",
+        "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=1038s",
+        "https://www.youtube.com/watch?v=IBQs-wdBQ6g&t=34s"
+      ],
+      "primary_source_reopened": true,
+      "original_audio_acquired": true,
+      "descript_transcribed": true,
+      "audio_human_verified": false,
+      "full_resolution_visual_reviewed": true,
+      "source_video_sha256": "b16fefc9f525226a69a704919d6a0597c549a195d334bcba02d2abe866ca02f3",
+      "source_video_1080p_sha256": "b3abc7416f27123e24a1b1023e8521d10fc3d032e4105badee6d306dd6880465",
+      "source_audio_sha256": "4c02826aa915be095525a92e262006aabaae0ef5601aeac304e5b62ec0981d74",
+      "source_caption_track_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+      "descript_project_url": "https://web.descript.com/7ed08016-2e15-4725-b320-2f77bd61776f/a06d3",
+      "source_scope_note": "Primary 2026: 13:28-15:46. Supplementary 2026 model architecture: 09:32-12:39; Model2 POI clarification: 17:18-18:40. Historical 2025 Day47 context: 00:34-12:12.",
+      "model3_visual_adjudication": {
+        "timestamp": "15:31",
+        "timeframe": "1m",
+        "direction": "short",
+        "stop_points": 37.0,
+        "target_points": 94.25,
+        "visual_risk_reward": 2.55,
+        "closed_pnl_points": -37.0,
+        "audio_risk_reward_at_15_28": "1:1",
+        "discrepancy": "audio and visual ratio differ; no universal R:R rule"
+      },
+      "historical_day47_reference": {
+        "video_id": "IBQs-wdBQ6g",
+        "date": "2025-04-04",
+        "status": "historical_only",
+        "summary": "Daily Bias/PDCC checklist; 1H bearish FVG POI; Asia low sweep; 1m CISD/BOS; 5m IFVG; first 15m swing high target"
+      },
+      "visual_evidence_references": [
+        {
+          "timestamp": "07:19",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000719.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "07:47",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000747.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "08:30",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000830.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "09:32",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000932.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "09:56",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000956.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "10:02",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001002.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "10:28",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001028.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "10:43",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001043.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "11:01",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001101.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "11:32",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001132.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "11:42",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001142.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "12:13",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001213.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "12:21",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001221.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "12:39",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001239.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "12:54",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001254.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "13:28",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001328.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "13:53",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001353.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "14:04",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001404.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "14:12",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001412.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "14:32",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001432.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "14:48",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001448.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "15:01",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001501.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "15:11",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001511.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "15:31",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001531.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "15:39",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001539.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "17:42",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001742.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "18:11",
+          "file": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001811.jpg",
+          "resolution": "3840x2160",
+          "scope": "primary_or_supplementary_2026"
+        },
+        {
+          "timestamp": "00:34",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000034.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "01:18",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000118.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "03:08",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000308.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "03:22",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000322.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "03:41",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000341.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "04:00",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000400.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "05:00",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000500.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "08:19",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000819.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "08:35",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000835.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "08:47",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000847.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "09:15",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000915.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "10:00",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001000.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "11:00",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001100.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "12:00",
+          "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001200.jpg",
+          "resolution": "1920x1080",
+          "scope": "historical_2025_only"
         }
       ]
     },

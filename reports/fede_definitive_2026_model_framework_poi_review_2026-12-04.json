@@ -10,7 +10,12 @@
     "caption_track": "es",
     "caption_type": "Spanish YouTube auto-caption",
     "caption_cues": 1426,
-    "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e"
+    "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+    "video_path": "reports/_source_video_temp/definitive_2026_strategy.f625_2160p_vp9.mp4",
+    "video_sha256": "b16fefc9f525226a69a704919d6a0597c549a195d334bcba02d2abe866ca02f3",
+    "video_resolution": "3840x2160",
+    "video_format": "625 VP9 2160p, approx. 18.6 Mbps",
+    "audio_review_status": "Descript automatic Spanish ASR transcript; not human-verified"
   },
   "models": [
     {
@@ -63,7 +68,7 @@
         "IFVG becomes entry trigger",
         "Target unfilled FVG/POI areas"
       ],
-      "context": "One visual example is long while broader context is described as bearish; not a universal countertrend permission.",
+      "context": "4K 15:31 visual shows a short-position tool in a more-bearish global context; spoken audio at 15:28 says 1:1 while the visual tool shows 2.55 and closed P&L -37.00. Earlier 1080p interpretation as a long is withdrawn; no countertrend permission is established.",
       "direction": "Fallback retracement; direction must be adjudicated per event."
     }
   ],
@@ -130,21 +135,64 @@
   "limitations": [
     "Caption counts are diagnostics from an auto-caption track, not a manual transcript.",
     "No ranked POI hierarchy is provided.",
-    "Model 3 counter-directional long is one example, not a universal rule.",
     "2025 body-close IFVG rule is not automatically confirmed for 2026.",
-    "No six-event manual adjudication is complete."
+    "No six-event manual adjudication is complete.",
+    "The 4K 15:31 Model 3 visual is a short in a more-bearish global context; no universal countertrend permission is established."
   ],
   "unresolved": [
     "Six independent event candidates must be adjudicated against the three 2026 scenarios.",
     "Relevant FVG selection when multiple gaps exist.",
     "Whether 2026 IFVG invalidation requires body close through the boundary.",
     "Whether OB/Breaker are intentionally excluded from the 2026 framework or omitted from this video.",
-    "Whether Model 3 counter-directional examples generalize.",
-    "1:1.3 caption vs 2.55R chart measurement discrepancy.",
+    "Whether any Model 3 counter-directional setup is supported; the 4K 15:31 example is a short in a more-bearish global context.",
+    "Separate R:R discrepancies: 15:28 audio 1:1 vs 15:31 4K short tool 2.55 / closed P&L -37; 19:45 4K position box has no legible numbers while 19:49 caption says ~1:1.3.",
     "Break-even adjustment at first intermediate swing is not yet deterministic."
   ],
   "implementation_decision": "Preserve the three 2026 scenarios as primary-supported. Treat FVG as the explicit POI example and IFVG as entry trigger. Do not add older OB/Breaker/CISD/SMT/BOS/CHoCH as mandatory 2026 filters without more primary evidence. Keep six-event validation and trade generation disabled.",
   "trade_signals": 0,
   "backtest_trades": 0,
-  "live_orders": 0
+  "live_orders": 0,
+  "primary_visual_evidence": {
+    "manifest": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json",
+    "primary_resolution": "3840x2160",
+    "primary_frame_count": 32,
+    "secondary_1080p_frame_count": 27,
+    "model3_1531": {
+      "timeframe": "1m",
+      "direction": "short",
+      "stop_points": 37.0,
+      "target_points": 94.25,
+      "visual_risk_reward": 2.55,
+      "closed_pnl_points": -37.0,
+      "audio_at_15_28": "1:1",
+      "date": "2026-08-19"
+    },
+    "additional_frames": [
+      "19:45",
+      "19:49",
+      "20:21",
+      "20:31"
+    ],
+    "separate_1945_example": {
+      "date": "2026-08-17",
+      "timeframe": "1m",
+      "numeric_labels_legible": false,
+      "audio_at_19_49": "approximately 1:1.3",
+      "do_not_merge_with_15_31": true
+    },
+    "trading_plan_20_31": {
+      "risk_per_trade": "0.5%-0.7%",
+      "one_trade_per_day_default": true,
+      "exit_after_one_tp_or_one_sl": true,
+      "one_trade_per_session_if_both_sessions": true
+    }
+  },
+  "historical_day47_context": {
+    "video_id": "IBQs-wdBQ6g",
+    "published": "2025-04-04",
+    "status": "historical_only",
+    "manifest": "reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json",
+    "frames": 14,
+    "summary": "Weekly/Daily/4H/1H/15m/5m/1m top-down ladder; historical Daily Bias/PDCC checklist; 1H bearish FVG POI, Asia lows, 1m CISD/BOS, 5m IFVG and first 15m swing high."
+  }
 }

@@ -90,9 +90,9 @@ Maintain exactly three project-level models: Fede-inspired (legacy B), Fabio-ins
 
 ## Fede definitive-2026 visual-review and chronology update — 2026-12-04
 
-- Downloaded and reviewed key 1080p frames from the primary definitive-2026 video. The Model 3 example now has a more precise sequence: prior low swept without a close below, recovery above the relevant high, POI/FVG reaction, FVG invalidation/IFVG entry and unfilled FVG/POI objective. One chart example is a long retracement against broader bearish context; do not generalize it as a universal countertrend rule.
-- The 20:11 slide visually confirms 0.5%-0.7% risk per trade, one trade/day by default, one TP then leave, one SL then leave, and one trade per session if both sessions are traded. Model 2 example describes moving to break-even at the first intermediate swing that is not the final target.
-- The 19:45 chart measurement shows 2.55R (37-point stop / 94.25-point target), while nearby auto-caption appears to say approximately 1:1.3. This discrepancy remains unresolved; neither value is promoted to a general rule.
+- Re-reviewed the primary definitive-2026 video from the highest-bitrate 4K stream. The 15:31 1m tool is a short (stop above, target below) in a more-bearish global context; the earlier 1080p long classification is withdrawn. The 15:01 30s chart is dated 20-Aug-2026 and the 15:31 chart 19-Aug-2026; do not merge them.
+- The full 20:31 slide confirms 0.5%-0.7% risk per trade, one trade/day by default, one TP then leave, one SL then leave, and one trade per session if both sessions are traded. The 19:45 1m chart (17-Aug-2026) shows a position box but no legible numeric labels; the 19:49 caption says approximately 1:1.3.
+- A separate 15:28/15:31 discrepancy remains: audio says 1:1, while the 4K 15:31 short-position tool shows 2.55 and closed P&L -37.00. Do not attribute those numbers to the separate 19:45 chart. Neither example establishes a universal R:R.
 - Six-event visual chronology triage is complete, but source-specific manual adjudication remains pending; original audio check, exact swing/POI boundaries and CISD/SMT adjudication remain separate blockers.
 
 

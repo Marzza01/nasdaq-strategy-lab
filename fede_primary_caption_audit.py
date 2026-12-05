@@ -220,45 +220,144 @@ SOURCE_SPECS = (
         "source_version": "definitive_2026",
         "topic": "Estrategia definitiva 2026",
         "video_id": "IzV6U0RjU7k",
-        "key_timestamps": ["00:07:19", "00:07:47", "00:08:30", "00:09:56",
-                           "00:10:03", "00:10:34", "00:11:42", "00:12:13",
-                           "00:12:54", "00:13:37", "00:14:04", "00:14:28",
-                           "00:14:44", "00:15:01", "00:15:31", "00:15:39",
-                           "00:17:42", "00:18:11", "00:20:02", "00:20:11", "00:20:21"],
+        "key_timestamps": ["00:09:32", "00:09:56", "00:11:42", "00:13:28", "00:13:53", "00:14:12", "00:14:32", "00:14:48", "00:15:01", "00:15:31", "00:15:39", "00:17:42", "00:19:45", "00:19:49", "00:20:21", "00:20:31"],
         "findings": [
             "The definitive 2026 video identifies two operating windows in New York time: Asia 08:00-09:30 and New York AM 09:30-11:00; prepare 15 minutes before and close charts when the window ends.",
             "The core strategy is summarized as three elements: liquidity manipulation/sweep, IFVG and a clear objective.",
-            "Model 1 is the opening manipulation scenario; Model 2 is continuation after opening expansion and a pullback; Model 3 is a later retracement scenario.",
-            "Model 3 is the fallback retracement when neither the opening-manipulation scenario nor the expansion/continuation scenario has produced an entry; Fabio explains it as a possible return toward an area that can rebalance buyer/seller positioning.",
-            "In the Model 3 example, price takes a prior low but fails to close below it, then closes above the relevant high; the speaker calls this a failed displacement/liquidity sweep rather than a confirmed bearish break.",
+            "The screen labels three sequential alternatives: Model QIM (acronym not expanded), Model Continuation and Model Retracement. If one variable does not occur, consider the next; poor overall conditions still mean no trade.",
+            "Even with a 1m entry, the speaker says to understand the 1H, 4H and 15m trend/context first.",
+            "Model 3 is the fallback retracement when neither the opening-manipulation scenario nor the expansion/continuation scenario has produced an entry.",
+            "In the Model 3 explanation, price takes a prior low but fails to close below it, then closes above a relevant high; the speaker describes failed displacement/liquidity sweep rather than a confirmed bearish break.",
             "The FVG is explained as a three-candle gap where the first and third candle wicks do not overlap. If price invalidates the FVG instead of respecting it, the resulting IFVG is used as the entry trigger; unfilled FVG/POI areas are the objectives.",
-            "The visual chart example appears to be a long retracement against the broader bearish context stated by the speaker. This confirms that one Model 3 example is counter-directional, not that every Model 3 must be countertrend.",
+            "The 4K 15:31 visual shows a short position in a more-bearish global context: stop 37 points above, target 94.25 below, visual R:R 2.55 and closed P&L -37.00. The earlier 1080p interpretation as a long is withdrawn.",
+            "The audio at 15:28 says 1:1 while the 15:31 visual tool shows 2.55 and -37.00; preserve this example-specific discrepancy.",
+            "The separate 19:45 chart (17-Aug-2026) shows a position box but no legible numeric labels; the 19:49 caption says approximately 1:1.3. Do not attribute 15:31 values to this separate example.",
+            "The Spanish caption at 17:18 describes the Model 2 POI as a 5m FVG and the entry reference as a 1m IFVG for sells.",
             "Once one variable produces a trade, the speaker says to leave after either TP or SL rather than keep searching for another variable in that session; if the day's conditions are poor, do not trade.",
             "For the continuation example, he describes moving the stop to break-even when price reaches the first intermediate swing that is not the final target; this is a described practice, not a fully specified universal algorithm.",
-            "The visual plan slide confirms 0.5%-0.7% risk per trade, one trade per day by default, one TP and exit or one SL and exit; if both sessions are traded, take one trade in each session.",
+            "The full 20:31 plan slide confirms 0.5%-0.7% risk per trade, one trade per day by default, one TP and exit or one SL and exit; if both sessions are traded, take one trade in each session.",
             "The video emphasizes adherence to a trading plan, risk management and psychology; its performance claims are not validation evidence.",
         ],
         "limitations": [
-            "The Model 3 chart example and plan slide were visually reviewed, but the full six-event gallery is not adjudicated; the example is not a universal countertrend rule.",
-            "At 19:49 the auto-caption appears to say approximately 1:1.3, while the 19:45 chart measurement displays 2.55R (37-point stop / 94.25-point target). Treat the R:R of this example as unresolved until original audio and frame timing are reconciled.",
+            "The Descript transcript is automatic Spanish ASR and is not human-verified; the YouTube caption track is also automatic.",
+            "The 15:31 Model 3 example is a short in a more-bearish global context; it does not establish a universal countertrend rule.",
+            "The audio at 15:28 says 1:1 while the 15:31 visual tool shows 2.55 and closed P&L -37.00. The separate 19:45 chart has no legible numeric labels while the 19:49 caption says approximately 1:1.3; do not merge these discrepancies.",
+            "The 15:01, 15:31 and 19:45 charts show different dates; do not combine them into one continuous event.",
             "The exact stop/target selection for Model 3 and the mechanical trigger for the break-even move are not fully specified.",
-            "The three models are not event-adjudicated, and their implementation must remain separate.",
+            "The full six-event gallery is not adjudicated; exact swing/POI boundaries and event-level decisions remain manual.",
             "No profitability or live-trading conclusion is inferred from the presenter's reported results.",
         ],
         "visual_review": {
-            "status": "partial_primary_video_frame_review",
-            "video_file": "reports/_source_video_temp/definitive_2026_strategy.f137.mp4",
-            "video_file_sha256": "b3abc7416f27123e24a1b1023e8521d10fc3d032e4105badee6d306dd6880465",
-            "video_format": "1080p video-only stream (format 137); audio not included in this local copy",
+            "status": "partial_primary_video_frame_review_4k",
+            "video_file": "reports/_source_video_temp/definitive_2026_strategy.f625_2160p_vp9.mp4",
+            "video_file_sha256": "b16fefc9f525226a69a704919d6a0597c549a195d334bcba02d2abe866ca02f3",
+            "video_format": "2160p/4K VP9, format 625, approx. 18.6 Mbps; highest-bitrate available visual stream",
+            "video_resolution": "3840x2160",
+            "secondary_1080p_video_file": "reports/_source_video_temp/definitive_2026_strategy.f137.mp4",
+            "secondary_1080p_video_sha256": "b3abc7416f27123e24a1b1023e8521d10fc3d032e4105badee6d306dd6880465",
+            "audio_file": "reports/_source_video_temp/definitive_2026_strategy.f140.m4a",
+            "audio_sha256": "4c02826aa915be095525a92e262006aabaae0ef5601aeac304e5b62ec0981d74",
             "frames": [
-                {"timestamp":"00:09:56","path":"reports/_source_video_temp/frames/000956_chart.jpg","sha256":"742d95e836cd5e8d31729bb72f37b51f1b44df1dc829ff21f38b1b9a17894e43","observation":"The slide explicitly labels Model 2 as continuation and illustrates an FVG point of interest / lower-timeframe IFVG workflow."},
-                {"timestamp":"00:14:04-00:15:39","path":"reports/_source_video_temp/frames/001404_chart.jpg; 001501_chart.jpg; 001531_chart.jpg","sha256":"c7f52ca446ec7ca86dabd432acb1660af565c8d3d8d818b7b6fe0e69e7ba6707; 4132978cb48845785cc6eb4ae9ff0a0ff8d44b2e2616e615425c6435384d2f02; aeb9329e74bb92211c3fb0e29b5451a9c1765c174aa601edda07cd19d3007c44","observation":"Chart sequence is consistent with the spoken Model 3 example: low sweep / POI reaction / IFVG and a retracement setup; exact candle/zone boundaries still need full-frame adjudication."},
-                {"timestamp":"00:19:45","path":"reports/_source_video_temp/frames/001945_chart.jpg","sha256":"ed697e9e2f597e26584453ebbe16dafa45fea7a9f9109f102590f4ea9583a7aa","observation":"A 1m NQ chart risk tool displays a 37-point stop, 94.25-point target and 2.55 risk/reward ratio in this example."},
-                {"timestamp":"00:20:11","path":"reports/_source_video_temp/frames/002011.jpg","sha256":"8748b33952b6fd63e43c6dda56c103588fbb64454fadd36ee443fb2d71450ba4","observation":"The plan slide visually states 0.5%-0.7% per trade, one trade per day, one TP then leave, one SL then leave, and one trade per session if both sessions are traded."}
+                {
+                    "timestamp": "00:09:32",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000932.jpg",
+                    "sha256": "ab1566c48b42ee399abd8e410ce941a476a3eb27dcc7e8aefa42c893ceb14c61",
+                    "observation": "Model 1 slide; label appears as QIM and remains unexpanded."
+                },
+                {
+                    "timestamp": "00:09:56",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000956.jpg",
+                    "sha256": "6bb1a6a0d6054bc443c89f823979c32a04e34ff447c3781671da25ce47be60b8",
+                    "observation": "Model 2 continuation slide."
+                },
+                {
+                    "timestamp": "00:11:42",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001142.jpg",
+                    "sha256": "2bcdcad4ac9d74d0dbe42fe0b43295006a8a44be3dec608cbc862bc79ba57343",
+                    "observation": "Model 3 / Variable 3 retracement slide."
+                },
+                {
+                    "timestamp": "00:13:28",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001328.jpg",
+                    "sha256": "a73fe4d4f3d7ea0be3a84dce16d25ae2d31f6e39ff267c5f665cf7956e14a983",
+                    "observation": "15m chart during top-down context explanation."
+                },
+                {
+                    "timestamp": "00:13:53",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001353.jpg",
+                    "sha256": "e4405bc71375515be67681cae9975f6fd3d3ed4eddaed236092cd5eb1872b51a",
+                    "observation": "15m chart during liquidity-sweep explanation."
+                },
+                {
+                    "timestamp": "00:14:12",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001412.jpg",
+                    "sha256": "92918ba507b9091ed55e4f66d193038dcd995b35c021952b6d440ee3815924cc",
+                    "observation": "5m chart in the FVG/POI sequence."
+                },
+                {
+                    "timestamp": "00:14:32",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001432.jpg",
+                    "sha256": "a0bd6e7e1fc5e0c748189311c70333ab8c34aa1debeb18b306eed15c5444fdb6",
+                    "observation": "5m chart with the marked POI/FVG zone."
+                },
+                {
+                    "timestamp": "00:14:48",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001448.jpg",
+                    "sha256": "bf8561c8e085724a7e146e7d13b84e0a2625d471e4cfd379dac214c428f31d0d",
+                    "observation": "1m chart with FVG-labelled area."
+                },
+                {
+                    "timestamp": "00:15:01",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001501.jpg",
+                    "sha256": "5c34d48771dce54757fd2b0f4f93ce1c3a20406c5c92f9951c513922c3a5acf5",
+                    "observation": "30s chart; date visible is 20-Aug-2026."
+                },
+                {
+                    "timestamp": "00:15:31",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001531.jpg",
+                    "sha256": "243ce703997957f55ac3e414dfecdeeda82fea0d7cb29bd7868f429e30562da0",
+                    "observation": "1m short-position tool; stop 37 above, target 94.25 below, R:R 2.55, closed P&L -37."
+                },
+                {
+                    "timestamp": "00:15:39",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001539.jpg",
+                    "sha256": "9713706d3b382d524bf38b7826dd8102ca2058b3905ea83f7538934d57991b48",
+                    "observation": "3m chart during the execution explanation."
+                },
+                {
+                    "timestamp": "00:17:42",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001742.jpg",
+                    "sha256": "7fc024256eb6feb4624143c8b0b20a2917c8fce40eb6f13c899e6df635e8838e",
+                    "observation": "1m IFVG/continuation example; Model2 POI is described as a 5m FVG."
+                },
+                {
+                    "timestamp": "00:19:45",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001945.jpg",
+                    "sha256": "f0ebe4cdcfe8c4f7564969f56c30b4cc05464ecd2bc473cc9349baf258d969aa",
+                    "observation": "Separate 1m chart dated 17-Aug-2026; position box visible but numeric labels not legible."
+                },
+                {
+                    "timestamp": "00:19:49",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001949.jpg",
+                    "sha256": "0c72fa87bae295a9e858a8a6993090011df33c568aa2741476babd4fef15874f",
+                    "observation": "Separate risk/reward caption point; approximately 1:1.3, do not attribute 15:31 values."
+                },
+                {
+                    "timestamp": "00:20:21",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_002021.jpg",
+                    "sha256": "c11e7429fea6ba1623939ee29fece612066cba766c04c0f0288542db77c3a705",
+                    "observation": "Trading-plan slide transition."
+                },
+                {
+                    "timestamp": "00:20:31",
+                    "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_002031.jpg",
+                    "sha256": "940edc3bd676171f930106d3662a34d79d76ed926896a511f8d6f4f8cf769db6",
+                    "observation": "Full plan slide with 0.5%-0.7% risk and daily/session trade limits."
+                }
             ],
-            "audio_review_status": "auto-caption transcript reviewed; original audio not manually transcribed",
+            "audio_review_status": "Descript automatic Spanish ASR transcript available; original audio acquired but not human-verified",
             "six_event_gallery_status": "still_pending"
-        }
+        },
     },
 )
 

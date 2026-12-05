@@ -361,7 +361,7 @@
         "topic": "Daily Bias",
         "status": "historical_2024_rule_confirmed_2025_2026_calculation_open",
         "confirmed": "2024 strategy and the 2025 four-step checklist document a historical previous-day filter; the 2025 checklist states Daily close above prior-day high supports bullish bias and close below prior-day low supports bearish bias, with 4H structure/liquidity supplementing or confirming it. Day35 names Daily Bias but gives no formula and emphasizes 4H/1H/15m trend alignment plus liquidity+POI reaction. The definitive 2026 caption track has no Daily Bias/PDH/PDL/previous-day wording and explicitly states 1H/4H/15m trend alignment. A conservative 2026 HTF gate now records manually/source-reviewed 1H/4H/15m labels; M1/M2 expose context direction only on three-way agreement, while M3 remains manual review. The historical 2025 four-step checklist PDH/PDL close rule is now implemented in a version-scoped calculator with complete-candle guards; 4H is supplemental and cannot override the daily label.",
-        "open": "Whether Daily Bias is a separate required variable in definitive 2026; whether the 2025 prior-day-high/low formula remains current; whether 4H can override or only confirm Daily; whether 1H/4H/15m trend alignment replaces Daily Bias; and whether Model 3 can be counter-directional beyond the shown example. Keep 2024/2025 rules version-scoped. The helper does not infer trend from OHLC, calculate Daily Bias or generalize M3 countertrend permission; six-event adjudication and source-chart direction labels remain required. The historical calculator is explicitly not applicable to the definitive 2026 model; its current Daily Bias calculation remains unresolved and separate from 1H/4H/15m trend alignment."
+        "open": "Whether Daily Bias is a separate required variable in definitive 2026; whether the 2025 prior-day-high/low formula remains current; whether 4H can override or only confirm Daily; whether 1H/4H/15m trend alignment replaces Daily Bias; and whether any Model 3 counter-directional setup is supported; the 4K 15:31 example is a short in a more-bearish global context and does not evidence a countertrend exception. Keep 2024/2025 rules version-scoped. The helper does not infer trend from OHLC, calculate Daily Bias or generalize any M3 countertrend permission; six-event adjudication and source-chart direction labels remain required. The historical calculator is explicitly not applicable to the definitive 2026 model; its current Daily Bias calculation remains unresolved and separate from 1H/4H/15m trend alignment."
       },
       {
         "topic": "Order Blocks",
@@ -461,8 +461,8 @@
       {
         "topic": "Definitive 2026 video visual review",
         "status": "partial_primary_frame_review",
-        "confirmed": "Frames 09:56, 14:04-15:39, 19:45 and 20:11 visually reviewed. Model 3 low-sweep/FVG/IFVG example and risk plan slide confirmed; one counter-direction example in bearish context.",
-        "open": "Full six-event gallery; exact candle/POI boundaries; original audio check for 19:45 R:R mismatch; precise break-even adjustment."
+        "confirmed": "The 4K 2160p source has 32 timestamped frames. Model3 low-sweep/FVG/IFVG sequence and 20:31 risk plan slide confirmed. The 15:31 1m position tool is a short in a more-bearish global context (Stop 37, Target 94.25, R:R 2.55, closed P&L -37); earlier long interpretation is withdrawn. The 19:45 1m chart dated 17-Aug-2026 has a position box but no legible numeric labels; 19:49 caption says ~1:1.3.",
+        "open": "Full six-event gallery; exact candle/POI boundaries; human-verbatim audio review; 15:28 audio 1:1 vs 15:31 visual 2.55; separate 19:45 numeric labels not legible vs 19:49 caption ~1:1.3; precise break-even adjustment."
       }
     ],
     "gate_requirements": [
@@ -477,7 +477,7 @@
       "No blank mandatory source decision fields",
       "50/50 caption recovery is a source inventory milestone, not chart-event adjudication; keep source-matched audio/chart selection as a separate gate.",
       "Model 3 visual review and risk-plan slide are source-confirmed; six-event gallery remains a separate manual adjudication gate.",
-      "Reconcile 19:45 chart measurement 2.55R with nearby automatic caption approximately 1:1.3 before treating example R:R as evidence.",
+      "Keep separate: 15:28 audio 1:1 vs 15:31 4K short tool 2.55 / closed P&L -37; 19:45 4K position box has no legible numeric labels while 19:49 caption says ~1:1.3. Do not attribute 15:31 numbers to 19:45.",
       "Compare the 2024 three IFVG entry patterns and A+ confirmations against the definitive 2026 models without importing historical rules automatically.",
       "Resolve CISD reference-candle and multi-candle opposing-series selection by comparing Day 34 with the July 2025 backtesting source; keep automation disabled until original chart/audio confirms the anchor.",
       "Confirm the definitive 2026 Order Block candle-selection, zone boundary, mitigation, invalidation and expiry rules; keep Day18 historical decisional/extreme and FVG/BOS/liquidity filters version-scoped until adjudicated.",

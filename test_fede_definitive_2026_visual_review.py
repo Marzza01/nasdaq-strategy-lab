@@ -22,13 +22,17 @@ class TestFedeDefinitive2026VisualReview(unittest.TestCase):
         self.assertIn("fails to close below",seq)
         self.assertIn("three-candle gap",seq)
         self.assertIn("IFVG",seq)
-        self.assertIn("not a universal countertrend rule", " ".join(self.data["limitations"]))
+        self.assertIn("does not establish a universal countertrend rule", " ".join(self.data["limitations"]))
 
     def test_visual_plan_and_risk_reward_discrepancy_are_preserved(self):
         findings=" ".join(x["finding"] for x in self.data["verified_visual_findings"])
         self.assertIn("0.5%-0.7%",findings)
-        self.assertIn("2.55R",findings)
+        self.assertIn("short-position tool",findings)
+        self.assertIn("2.55",findings)
+        self.assertIn("closed P&L -37.00",findings)
         self.assertIn("1:1.3", " ".join(self.data["caption_and_visual_reconciliation"]))
+        self.assertIn("no legible numeric labels", " ".join(self.data["caption_and_visual_reconciliation"]))
+        self.assertIn("15:28", " ".join(self.data["caption_and_visual_reconciliation"]))
 
     def test_six_event_gallery_remains_pending(self):
         self.assertIn("six-event manual review gallery remains pending", " ".join(self.data["limitations"]))

@@ -4,7 +4,7 @@ Date: 2026-12-04
 
 ## Source boundary
 
-The definitive 2026 strategy review records explicit alignment with 1H, 4H and 15m trend. The same source describes M1 (opening manipulation) and M2 (expansion/continuation) as trend-direction scenarios. M3 is a retracement fallback; its visual example is counter-directional, but one example does not establish a general countertrend permission.
+The definitive 2026 strategy review records explicit alignment with 1H, 4H and 15m trend. The same source describes M1 (opening manipulation) and M2 (expansion/continuation) as trend-direction scenarios. M3 is a retracement fallback. The 4K 15:31 visual shows a short in a more-bearish global context; it does not establish a countertrend exception or a universal direction rule.
 
 The separate historical Daily Bias review records 2024/2025 previous-day-close and previous-day-high/low rules. The definitive 2026 captions do not establish that old formula as a mandatory 2026 filter.
 
@@ -18,7 +18,7 @@ fede_2026_htf_alignment.py accepts source-reviewed/manual 1H, 4H and 15m directi
 
 - M1/M2 expose a context direction only when all three reviewed labels agree.
 - Mixed or non-directional context remains a manual-review case.
-- M3 always remains manual review; the one counter-directional example is not generalized.
+- M3 always remains manual review; the 4K 15:31 example is a short in a more-bearish global context, so no countertrend permission is established.
 - Historical PDH/PDL Daily Bias is not silently imported into the definitive 2026 model.
 
 ## Limits
