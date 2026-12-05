@@ -24,7 +24,7 @@ The audio asset is present locally, correcting any implication that no audio fil
 | 09:56 | `frames/000956_chart.jpg` | Slide labels Model 2 as continuation / variable 2; schematic context | No visible Daily Bias, PDH/PDL formula or selected Daily swing |
 | 14:04 | `frames/001404_chart.jpg` | MNQ Sep-2026 chart, 1m; a horizontal reference and a wick excursion below/recovery are visible | Exact price, date, HTF labels, Daily Bias calculation |
 | 15:01 | `frames/001501_chart.jpg` | 30s chart; lower reference, FVG-labelled region and reversal sequence | Exact reference price, whether the example defines a general bias rule |
-| 15:31 | `frames/001531_chart.jpg` | Same 30s example with a long-position measurement overlay | Universal countertrend permission, Daily Bias formula, universal R multiple |
+| 15:31 | frames_4k/def2026_4k_001531.jpg | 4K 1m chart; short-position overlay, stop above/target below, closed P&L -37, visual R:R 2.55 | Universal countertrend permission, Daily Bias formula, universal R multiple |
 
 Frame SHA-256 values and source file references are preserved in `reports/fede_f01_2026_visual_crosscheck_2026-12-04.json`.
 
@@ -44,3 +44,10 @@ Frame SHA-256 values and source file references are preserved in `reports/fede_f
 - F01-06 is explicitly dependent on F02 structure review and remains queued; do not activate F02 concurrently.
 
 **Decision:** F01 remains in progress. The 2026 Daily Bias formula is not established by this source review. No signals, entries, P&L or live orders are enabled.
+
+
+## 4K superseding review ? 2026-12-05
+
+The earlier 1080p reading of the 15:31 overlay as a long is withdrawn. The highest-bitrate 2160p VP9 source shows a 1m short-position tool: stop 37 points above, target 94.25 points below, visual R:R 2.55 and closed P&L -37. The audio at 15:28 says 1:1; keep this mismatch open. The 15:01 30s chart is dated 20-Aug-2026, while 15:31 is dated 19-Aug-2026, so these frames are not assumed to be one continuous trade. The corrected visual does not establish a universal countertrend exception.
+
+Separate later example: 19:45 is a 1m chart dated 17-Aug-2026; the 4K position box is visible but numeric labels are not legible. The 19:49 caption says approximately 1:1.3. Do not attribute the 15:31 Stop 37 / Target 94.25 / R:R 2.55 / closed P&L -37 values to this later chart.

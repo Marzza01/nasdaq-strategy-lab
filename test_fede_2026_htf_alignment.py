@@ -26,7 +26,7 @@ class Fede2026HtfAlignmentTests(unittest.TestCase):
         self.assertEqual(result["htf_alignment"], "insufficient_or_non_directional")
         self.assertIsNone(result["htf_consensus_direction"])
 
-    def test_m3_never_generalizes_direction_from_one_countertrend_example(self):
+    def test_m3_direction_remains_manual_and_is_not_generalized_from_one_example(self):
         result = evaluate_2026_htf_trend_alignment("M3", "bearish", "bearish", "bearish")
         self.assertEqual(result["status"], "manual_review_required")
         self.assertIsNone(result["candidate_direction_for_m1_m2_context_only"])

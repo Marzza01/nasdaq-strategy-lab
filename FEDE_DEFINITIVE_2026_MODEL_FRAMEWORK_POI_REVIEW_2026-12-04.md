@@ -43,7 +43,7 @@ The example allows an earlier expansion around 08:00–08:15 or a continuation l
 - If price invalidates the FVG rather than respecting it, the IFVG is used as the entry trigger.
 - Targets are unfilled FVG/POI areas; if general conditions are poor, no trade.
 
-The visual example is a long retracement while the speaker describes the broader context as more bearish. This is one counter-directional example, not a universal permission to trade against trend.
+The 4K 15:31 visual shows a short position (stop above, target below) in a more-bearish global context; the earlier 1080p interpretation as a long is withdrawn. The model is called a retracement, but this example does not prove a countertrend permission.
 
 ## Shared framework and trend context
 
@@ -84,8 +84,8 @@ Do not equate the 2024 three entry types or 2025 continuation/rebalance models w
 2. Confirm which FVG is the relevant POI when several gaps are present; the one-unique-FVG path example is not yet a complete ranking algorithm.
 3. Confirm whether the 2026 FVG inversion still requires body close through the boundary, or whether a different visual rule applies. The 2025 tutorial's body-close rule must remain version-scoped until confirmed for 2026.
 4. Determine whether OB/Breaker are intentionally absent from the 2026 framework or simply omitted from this video.
-5. Validate the Model 3 counter-directional example against other events; do not generalize it.
-6. Reconcile the 19:49 caption's approximate 1:1.3 with the 19:45 chart measurement of 2.55R; neither is a universal R:R rule.
+5. Validate Model 3 direction and POI context against additional events; do not generalize direction from a single chart example.
+6. The 19:45 4K chart shows a position box but no legible numeric labels; the 19:49 caption says approximately 1:1.3. The 2.55 / 37 / 94.25 overlay belongs to the separate 15:31 chart, where audio says 1:1 and closed P&L is -37. Do not merge these examples.
 7. Confirm discretionary break-even movement at the first intermediate swing; do not code it as a deterministic stop rule yet.
 
 ## Implementation decision
@@ -96,3 +96,8 @@ Do not equate the 2024 three entry types or 2025 continuation/rebalance models w
 - Do not create trades or mark any of the six events adjudicated until each event is matched to the source chart, model, POI, entry, stop and target.
 
 No trade signals, backtest trades or live orders were created.
+
+
+## 4K visual correction ? 2026-12-05
+
+The highest-bitrate 2160p source at 15:31 is a 1m short-position overlay, with stop above and target below. The visual tool shows Stop 37.00, Target 94.25, R:R 2.55 and closed P&L -37.00. The spoken audio at 15:28 says 1:1. Preserve the discrepancy. The chart at 15:31 is dated 19-Aug-2026; the 15:01 30s chart is dated 20-Aug-2026, so do not assume one continuous chart event. The earlier long/counter-directional interpretation is withdrawn.

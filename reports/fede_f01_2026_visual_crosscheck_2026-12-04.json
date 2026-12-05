@@ -5,14 +5,17 @@
   "source": {
     "video_id": "IzV6U0RjU7k",
     "published": "2026-08-27",
-    "video_path": "reports/_source_video_temp/definitive_2026_strategy.f137.mp4",
-    "video_sha256": "b3abc7416f27123e24a1b1023e8521d10fc3d032e4105badee6d306dd6880465",
+    "video_path": "reports/_source_video_temp/definitive_2026_strategy.f625_2160p_vp9.mp4",
+    "video_sha256": "b16fefc9f525226a69a704919d6a0597c549a195d334bcba02d2abe866ca02f3",
     "audio_path": "reports/_source_video_temp/definitive_2026_strategy.f140.m4a",
     "audio_bytes": 21783389,
     "audio_sha256": "4c02826aa915be095525a92e262006aabaae0ef5601aeac304e5b62ec0981d74",
-    "audio_review_status": "asset_present_not_independently_listened_or_transcribed",
+    "audio_review_status": "Descript automatic Spanish ASR transcript available; not human-verified",
     "captions_path": "reports/_source_caption_temp/IzV6U0RjU7k.es.vtt",
-    "captions_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e"
+    "captions_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+    "video_bytes": 1231282568,
+    "video_resolution": "3840x2160",
+    "video_format": "625 VP9 2160p, approx. 18.6 Mbps"
   },
   "visual_checks": [
     {
@@ -37,28 +40,159 @@
       "timestamp": "00:15:31",
       "path": "reports/_source_video_temp/frames/001531_chart.jpg",
       "sha256": "aeb9329e74bb92211c3fb0e29b5451a9c1765c174aa601edda07cd19d3007c44",
-      "observation": "Same 30s example with a long-position overlay; one example only, not universal countertrend permission."
+      "observation": "Earlier 1080p interpretation as long is withdrawn; 4K 15:31 evidence shows a 1m short-position overlay, stop above/target below, closed P&L -37 and visual R:R 2.55."
     }
   ],
   "findings": [
-    "2026 captions support 1H/4H/15m trend alignment for Models 1 and 2.",
-    "One Model 3 retracement example is visually supported; no universal countertrend rule is established.",
-    "Inspected frames do not display a separate Daily Bias label or historical PDH/PDL calculation.",
-    "2024/2025 PDH/PDL/PDCC rules remain version-scoped historical evidence."
+    "2026 source explicitly requires understanding 1H/4H/15m context before low-timeframe execution.",
+    "Model 3 is a retracement model using liquidity take, POI/FVG reaction, IFVG and an unfilled-FVG objective; it is not a universal countertrend rule.",
+    "The 4K 15:31 chart is 1m and shows a short-position tool with stop above, target below, closed P&L -37 and visual R:R 2.55; this is consistent with the spoken more-bearish global context.",
+    "Audio at 15:28 says 1:1 while the 4K visual tool shows 2.55; preserve the discrepancy.",
+    "15:01 is a 30s chart dated 20-Aug-2026; 15:31 is a 1m chart dated 19-Aug-2026. Do not merge them into one continuous event.",
+    "Day47 is historical 2025 context with a PDCC checklist and 1H FVG/Asia low/1m CISD-BOS/5m IFVG example; it does not make PDCC mandatory in 2026.",
+    "Inspected 2026 frames do not display a separate mandatory Daily Bias formula or PDH/PDL calculation.",
+    "The separate 19:45 1m chart (17-Aug-2026) has a position box but no legible numeric labels; 19:49 caption says ~1:1.3. Do not attribute 15:31's 2.55 / 37 / 94.25 / -37 values to it."
   ],
   "decision": {
     "daily_bias_2026_formula": "not_established",
     "mandatory_pdh_pdl_filter_2026": false,
     "htf_alignment_gate": "manual 1H/4H/15m gate remains separate",
-    "model3_countertrend": "manual_review_only",
+    "model3_countertrend": "not_established; 4K 15:31 example is a short in a more-bearish global context",
     "f01_status": "in_progress",
     "eligible_for_trade_signal": false,
-    "live_execution_authorized": false
+    "live_execution_authorized": false,
+    "model3_status": "manual_review_only"
   },
   "remaining": [
-    "Independently review the existing audio asset through a valid audibility/transcription path.",
-    "Obtain readable HTF chart context and exact reference levels.",
-    "Complete six-event source adjudication.",
-    "F01-06 depends on F02; keep F02 queued and do not run concurrently."
+    "Human-verbatim audio review; Descript transcript remains automatic ASR.",
+    "Exact selected HTF swing, POI boundary and reference prices; no source-matched chart replay.",
+    "No independent 2026 Daily Bias formula or mandatory PDCC filter is established.",
+    "Complete six-event source adjudication; F01-06 depends on F02, which remains queued."
+  ],
+  "source_1080p": {
+    "video_id": "IzV6U0RjU7k",
+    "published": "2026-08-27",
+    "video_path": "reports/_source_video_temp/definitive_2026_strategy.f137.mp4",
+    "video_sha256": "b3abc7416f27123e24a1b1023e8521d10fc3d032e4105badee6d306dd6880465",
+    "audio_path": "reports/_source_video_temp/definitive_2026_strategy.f140.m4a",
+    "audio_bytes": 21783389,
+    "audio_sha256": "4c02826aa915be095525a92e262006aabaae0ef5601aeac304e5b62ec0981d74",
+    "audio_review_status": "asset_present_not_independently_listened_or_transcribed",
+    "captions_path": "reports/_source_caption_temp/IzV6U0RjU7k.es.vtt",
+    "captions_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e"
+  },
+  "visual_checks_4k": [
+    {
+      "timestamp": "09:32",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000932.jpg",
+      "sha256": "ab1566c48b42ee399abd8e410ce941a476a3eb27dcc7e8aefa42c893ceb14c61",
+      "resolution": "3840x2160",
+      "observation": "Model 1 slide; label appears as QIM, left unexpanded."
+    },
+    {
+      "timestamp": "10:02",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001002.jpg",
+      "sha256": "4505731815374f99dc67dff23ac4ea8d3e41fc4af881a5fdfe700769c8c3ccf3",
+      "resolution": "3840x2160",
+      "observation": "Model 1 liquidity-take step."
+    },
+    {
+      "timestamp": "11:42",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001142.jpg",
+      "sha256": "2bcdcad4ac9d74d0dbe42fe0b43295006a8a44be3dec608cbc862bc79ba57343",
+      "resolution": "3840x2160",
+      "observation": "Model 3 / Variable 3 retracement slide."
+    },
+    {
+      "timestamp": "12:13",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001213.jpg",
+      "sha256": "4cc58d91ac87210999201bdc3c0fe21707482fa7bb905227e64b7c1e2f23df82",
+      "resolution": "3840x2160",
+      "observation": "Model 3 diagram and entry components."
+    },
+    {
+      "timestamp": "13:28",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001328.jpg",
+      "sha256": "a73fe4d4f3d7ea0be3a84dce16d25ae2d31f6e39ff267c5f665cf7956e14a983",
+      "resolution": "3840x2160",
+      "observation": "15m MNQ chart during higher-timeframe/liquidity discussion."
+    },
+    {
+      "timestamp": "13:53",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001353.jpg",
+      "sha256": "e4405bc71375515be67681cae9975f6fd3d3ed4eddaed236092cd5eb1872b51a",
+      "resolution": "3840x2160",
+      "observation": "15m chart during liquidity-sweep explanation."
+    },
+    {
+      "timestamp": "14:12",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001412.jpg",
+      "sha256": "92918ba507b9091ed55e4f66d193038dcd995b35c021952b6d440ee3815924cc",
+      "resolution": "3840x2160",
+      "observation": "5m chart with the relevant marked area."
+    },
+    {
+      "timestamp": "14:32",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001432.jpg",
+      "sha256": "a0bd6e7e1fc5e0c748189311c70333ab8c34aa1debeb18b306eed15c5444fdb6",
+      "resolution": "3840x2160",
+      "observation": "5m chart and POI/FVG zone."
+    },
+    {
+      "timestamp": "14:48",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001448.jpg",
+      "sha256": "bf8561c8e085724a7e146e7d13b84e0a2625d471e4cfd379dac214c428f31d0d",
+      "resolution": "3840x2160",
+      "observation": "1m chart with FVG-labelled area."
+    },
+    {
+      "timestamp": "15:01",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001501.jpg",
+      "sha256": "5c34d48771dce54757fd2b0f4f93ce1c3a20406c5c92f9951c513922c3a5acf5",
+      "resolution": "3840x2160",
+      "observation": "30s chart with the FVG-labelled area."
+    },
+    {
+      "timestamp": "15:11",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001511.jpg",
+      "sha256": "d29d9addb2a32d771d519ee5f5c9acb765db1c82b0f28da44e43d26ad62315e7",
+      "resolution": "3840x2160",
+      "observation": "1m chart with FVG/POI context."
+    },
+    {
+      "timestamp": "15:31",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001531.jpg",
+      "sha256": "243ce703997957f55ac3e414dfecdeeda82fea0d7cb29bd7868f429e30562da0",
+      "resolution": "3840x2160",
+      "observation": "1m chart with short-position overlay: stop above, target below; closed P&L -37 and R:R 2.55."
+    },
+    {
+      "timestamp": "15:39",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001539.jpg",
+      "sha256": "9713706d3b382d524bf38b7826dd8102ca2058b3905ea83f7538934d57991b48",
+      "resolution": "3840x2160",
+      "observation": "3m chart during the execution explanation."
+    },
+    {
+      "timestamp": "19:45",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001945.jpg",
+      "sha256": "f0ebe4cdcfe8c4f7564969f56c30b4cc05464ecd2bc473cc9349baf258d969aa",
+      "resolution": "3840x2160",
+      "observation": "Separate 1m chart dated 17-Aug-2026 with a position box; numeric labels are not legible in this frame."
+    },
+    {
+      "timestamp": "19:49",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001949.jpg",
+      "sha256": "0c72fa87bae295a9e858a8a6993090011df33c568aa2741476babd4fef15874f",
+      "resolution": "3840x2160",
+      "observation": "Separate risk/reward audio-caption cross-check point; caption says approximately 1:1.3, while the 4K frame has no legible numeric labels."
+    },
+    {
+      "timestamp": "20:31",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_002031.jpg",
+      "sha256": "940edc3bd676171f930106d3662a34d79d76ed926896a511f8d6f4f8cf769db6",
+      "resolution": "3840x2160",
+      "observation": "Full trading-plan slide with risk and daily/session trade limits."
+    }
   ]
 }

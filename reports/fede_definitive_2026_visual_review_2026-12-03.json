@@ -8,57 +8,127 @@
     "duration_seconds": 1347.84,
     "caption_cue_count": 1426,
     "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
-    "video_file": "reports/_source_video_temp/definitive_2026_strategy.f137.mp4",
-    "video_file_sha256": "b3abc7416f27123e24a1b1023e8521d10fc3d032e4105badee6d306dd6880465",
-    "video_format": "1080p video-only stream (format 137); audio not included in this local copy"
+    "video_file": "reports/_source_video_temp/definitive_2026_strategy.f625_2160p_vp9.mp4",
+    "video_file_sha256": "b16fefc9f525226a69a704919d6a0597c549a195d334bcba02d2abe866ca02f3",
+    "video_format": "2160p/4K VP9, format 625, approx. 18.6 Mbps; highest-bitrate available visual stream",
+    "video_file_1080p": "reports/_source_video_temp/definitive_2026_strategy.f137.mp4",
+    "video_file_1080p_sha256": "b3abc7416f27123e24a1b1023e8521d10fc3d032e4105badee6d306dd6880465",
+    "audio_file": "reports/_source_video_temp/definitive_2026_strategy.f140.m4a",
+    "audio_sha256": "4c02826aa915be095525a92e262006aabaae0ef5601aeac304e5b62ec0981d74"
   },
   "verified_visual_findings": [
     {
-      "timestamp": "00:09:56",
-      "finding": "The slide explicitly labels Model 2 as continuation and illustrates a higher-timeframe FVG point of interest with a lower-timeframe IFVG workflow."
+      "timestamp": "00:09:32-00:12:39",
+      "finding": "The 4K slides show three sequential alternatives: Model QIM (acronym left undefined), Model Continuation and Model Retracement. Poor overall conditions still mean no trade."
     },
     {
-      "timestamp": "00:14:04-00:15:39",
-      "finding": "The chart sequence is consistent with the spoken Model 3 example: a prior low is taken without a close below, price recovers, reacts at a POI/FVG and produces an IFVG. The speaker describes the broader context as more bearish, while the displayed retracement example is long/counter-directional."
+      "timestamp": "00:13:28-00:15:01",
+      "finding": "The 2026 source says a 1m entry still requires understanding 1H/4H/15m context. The chart sequence shows 15m, 5m, 1m and 30s views around liquidity/POI/FVG/IFVG discussion."
     },
     {
-      "timestamp": "00:19:45",
-      "finding": "The 1m NQ chart measurement displays a 37-point stop (0.125%), a 94.25-point target (0.318%) and 2.55R. This is a single chart example, not a fixed strategy parameter."
+      "timestamp": "00:15:31",
+      "finding": "4K 1m chart shows a short-position tool: stop 37 points above, target 94.25 points below, visual R:R 2.55 and closed P&L -37.00. This is consistent with the spoken more-bearish global context; earlier 1080p interpretation as a long is withdrawn."
     },
     {
-      "timestamp": "00:20:11",
-      "finding": "The plan slide visibly states 0.5%-0.7% risk per trade, one trade per day, one TP and leave, one SL and leave, and one trade per session if both sessions are traded."
+      "timestamp": "00:19:45-00:19:49",
+      "finding": "Separate 1m chart dated 17-Aug-2026 shows a position box, but numeric labels are not legible in the 4K frame. The 19:49 caption says approximately 1:1.3; do not attribute the 15:31 values to this chart."
+    },
+    {
+      "timestamp": "00:20:31",
+      "finding": "The full plan slide visibly states 0.5%-0.7% risk per trade, one trade/day by default, one TP then leave, one SL then leave, and one trade per session if both sessions are traded."
     }
   ],
   "caption_and_visual_reconciliation": [
-    "At 19:49 the automatic caption appears to say approximately 1:1.3, while the 19:45 chart measurement reads 2.55R. Do not choose one as the universal R:R; the example-level discrepancy remains unresolved.",
-    "The slide clarifies the daily/session limit: one trade/day by default; if both 08:00-09:30 Asia and 09:30-11:00 New York AM windows are traded, one trade in each session. After a TP or SL, stop seeking additional variables in that session.",
+    "At 15:28 the audio says 1:1, while the 15:31 4K position tool shows 2.55 and closed P&L -37.00. Preserve this as one example-specific discrepancy.",
+    "At 19:49 the automatic caption says approximately 1:1.3; the 19:45 4K frame shows a position box but no legible numeric labels. Do not attribute the 15:31 2.55/37/94.25 values to the 19:45 chart.",
+    "The 15:01 30s chart is dated 20-Aug-2026, while 15:31 1m is dated 19-Aug-2026 and 19:45 1m is dated 17-Aug-2026; these are separate chart contexts, not one continuous event.",
+    "The plan slide clarifies the daily/session limit: one trade/day by default; if both 08:00-09:30 Asia and 09:30-11:00 New York AM windows are traded, one trade in each session. After a TP or SL, stop seeking additional variables in that session.",
     "For the continuation example, the speaker describes moving to break-even at the first intermediate swing that is not the final target; exact stop adjustment mechanics remain discretionary."
   ],
   "frame_evidence": [
     {
-      "timestamp": "00:09:56",
-      "path": "reports/_source_video_temp/frames/000956_chart.jpg",
-      "sha256": "742d95e836cd5e8d31729bb72f37b51f1b44df1dc829ff21f38b1b9a17894e43",
-      "observation": "The slide explicitly labels Model 2 as continuation and illustrates an FVG point of interest / lower-timeframe IFVG workflow."
+      "timestamp": "09:32",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000932.jpg",
+      "sha256": "ab1566c48b42ee399abd8e410ce941a476a3eb27dcc7e8aefa42c893ceb14c61",
+      "observation": "Model 1 slide; label appears as QIM, left unexpanded."
     },
     {
-      "timestamp": "00:14:04-00:15:39",
-      "path": "reports/_source_video_temp/frames/001404_chart.jpg; 001501_chart.jpg; 001531_chart.jpg",
-      "sha256": "c7f52ca446ec7ca86dabd432acb1660af565c8d3d8d818b7b6fe0e69e7ba6707; 4132978cb48845785cc6eb4ae9ff0a0ff8d44b2e2616e615425c6435384d2f02; aeb9329e74bb92211c3fb0e29b5451a9c1765c174aa601edda07cd19d3007c44",
-      "observation": "Chart sequence is consistent with the spoken Model 3 example: low sweep / POI reaction / IFVG and a retracement setup; exact candle/zone boundaries still need full-frame adjudication."
+      "timestamp": "09:56",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000956.jpg",
+      "sha256": "6bb1a6a0d6054bc443c89f823979c32a04e34ff447c3781671da25ce47be60b8",
+      "observation": "Model 2 continuation / variable 2 slide."
     },
     {
-      "timestamp": "00:19:45",
-      "path": "reports/_source_video_temp/frames/001945_chart.jpg",
-      "sha256": "ed697e9e2f597e26584453ebbe16dafa45fea7a9f9109f102590f4ea9583a7aa",
-      "observation": "A 1m NQ chart risk tool displays a 37-point stop, 94.25-point target and 2.55 risk/reward ratio in this example."
+      "timestamp": "11:42",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001142.jpg",
+      "sha256": "2bcdcad4ac9d74d0dbe42fe0b43295006a8a44be3dec608cbc862bc79ba57343",
+      "observation": "Model 3 / Variable 3 retracement slide."
     },
     {
-      "timestamp": "00:20:11",
-      "path": "reports/_source_video_temp/frames/002011.jpg",
-      "sha256": "8748b33952b6fd63e43c6dda56c103588fbb64454fadd36ee443fb2d71450ba4",
-      "observation": "The plan slide visually states 0.5%-0.7% per trade, one trade per day, one TP then leave, one SL then leave, and one trade per session if both sessions are traded."
+      "timestamp": "13:28",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001328.jpg",
+      "sha256": "a73fe4d4f3d7ea0be3a84dce16d25ae2d31f6e39ff267c5f665cf7956e14a983",
+      "observation": "15m MNQ chart during higher-timeframe/liquidity discussion."
+    },
+    {
+      "timestamp": "13:53",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001353.jpg",
+      "sha256": "e4405bc71375515be67681cae9975f6fd3d3ed4eddaed236092cd5eb1872b51a",
+      "observation": "15m chart during liquidity-sweep explanation."
+    },
+    {
+      "timestamp": "14:12",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001412.jpg",
+      "sha256": "92918ba507b9091ed55e4f66d193038dcd995b35c021952b6d440ee3815924cc",
+      "observation": "5m chart with the relevant marked area."
+    },
+    {
+      "timestamp": "14:32",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001432.jpg",
+      "sha256": "a0bd6e7e1fc5e0c748189311c70333ab8c34aa1debeb18b306eed15c5444fdb6",
+      "observation": "5m chart and POI/FVG zone."
+    },
+    {
+      "timestamp": "14:48",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001448.jpg",
+      "sha256": "bf8561c8e085724a7e146e7d13b84e0a2625d471e4cfd379dac214c428f31d0d",
+      "observation": "1m chart with FVG-labelled area."
+    },
+    {
+      "timestamp": "15:01",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001501.jpg",
+      "sha256": "5c34d48771dce54757fd2b0f4f93ce1c3a20406c5c92f9951c513922c3a5acf5",
+      "observation": "30s chart with the FVG-labelled area."
+    },
+    {
+      "timestamp": "15:31",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001531.jpg",
+      "sha256": "243ce703997957f55ac3e414dfecdeeda82fea0d7cb29bd7868f429e30562da0",
+      "observation": "1m chart with short-position overlay: stop above, target below; closed P&L -37 and R:R 2.55."
+    },
+    {
+      "timestamp": "15:39",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001539.jpg",
+      "sha256": "9713706d3b382d524bf38b7826dd8102ca2058b3905ea83f7538934d57991b48",
+      "observation": "3m chart during the execution explanation."
+    },
+    {
+      "timestamp": "19:45",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001945.jpg",
+      "sha256": "f0ebe4cdcfe8c4f7564969f56c30b4cc05464ecd2bc473cc9349baf258d969aa",
+      "observation": "Separate 1m chart dated 17-Aug-2026 with a position box; numeric labels are not legible in this frame."
+    },
+    {
+      "timestamp": "19:49",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001949.jpg",
+      "sha256": "0c72fa87bae295a9e858a8a6993090011df33c568aa2741476babd4fef15874f",
+      "observation": "Separate risk/reward audio-caption cross-check point; caption says approximately 1:1.3, while the 4K frame has no legible numeric labels."
+    },
+    {
+      "timestamp": "20:31",
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_002031.jpg",
+      "sha256": "940edc3bd676171f930106d3662a34d79d76ed926896a511f8d6f4f8cf769db6",
+      "observation": "Full trading-plan slide with risk and daily/session trade limits."
     }
   ],
   "confirmed_model3_sequence": [
@@ -69,8 +139,10 @@
     "The example targets unfilled FVG/POI areas."
   ],
   "limitations": [
-    "The local 1080p source copy is video-only; the original audio was not manually transcribed. Spanish automatic captions can misrecognize technical terms and numerical R:R.",
-    "The Model 3 long against broader bearish context is one example, not a universal countertrend rule.",
+    "The highest-bitrate local 4K source is video-only; original audio was acquired separately. Descript transcript is automatic ASR, not human-verified.",
+    "The 15:31 4K chart is a short in a more-bearish global context; it does not establish a universal countertrend rule.",
+    "The 15:31 visual shows R:R 2.55 and closed P&L -37.00 while the audio at 15:28 says 1:1; the 19:45 chart has no legible numeric labels while the 19:49 caption says approximately 1:1.3. Keep these as separate unresolved examples.",
+    "The 15:01, 15:31 and 19:45 charts show different dates; do not combine them into one continuous event.",
     "The six-event manual review gallery remains pending; this video example does not adjudicate the six independent event candidates.",
     "No profitability, win-rate or backtest conclusion is inferred."
   ],

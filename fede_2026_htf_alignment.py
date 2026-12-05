@@ -18,8 +18,9 @@ def evaluate_2026_htf_trend_alignment(
     """Summarize source-reviewed 1H/4H/15m trend labels without inventing bias.
 
     M1 and M2 are described as trend-direction scenarios. M3 is a retracement
-    fallback with one counter-directional example, not a universal countertrend
-    permission. Mixed/unclear inputs remain manual-review cases.
+    fallback; the 4K 15:31 source example is a short in a more-bearish global
+    context. It does not establish a countertrend exception or a universal
+    direction rule. Mixed/unclear inputs remain manual-review cases.
     """
     if scenario not in SCENARIOS:
         raise ValueError("scenario must be M1, M2 or M3")

@@ -131,11 +131,31 @@
       "question": "Que contexto HTF y POI preceden las entradas ilustradas?",
       "acceptance": "Distinguir regla vigente de ejemplo; verificar audio y marcos.",
       "review_status": "partial",
-      "source_frame_reference": null,
-      "source_rationale": null,
+      "source_frame_reference": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json :: frames_4k/def2026_4k_001328.jpg, def2026_4k_001353.jpg, def2026_4k_001412.jpg, def2026_4k_001432.jpg, def2026_4k_001448.jpg, def2026_4k_001501.jpg, def2026_4k_001531.jpg, def2026_4k_001539.jpg; reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json :: day47_000118.jpg, day47_000322.jpg, day47_000341.jpg, day47_000819.jpg, day47_000847.jpg, day47_000915.jpg",
+      "source_rationale": "Primary 2026 source 13:28-15:46: even with a 1m entry, understand 1H/4H/15m; Model3 uses a liquidity take, FVG/POI reaction, IFVG and unfilled-FVG objective. The 4K 15:31 1m position tool shows a short with stop above, target below and closed P&L -37; spoken context is more bearish. The audio says 1:1 while the visual tool shows 2.55. Day47 is historical 2025 corroboration only: Daily Bias/PDCC checklist, 1H bearish FVG POI, Asia low sweep, 1m CISD/BOS, 5m IFVG and first 15m swing high. Do not merge the 2025 PDCC checklist into the definitive 2026 rule.",
       "reference_levels": null,
       "information_available_at": null,
-      "reviewer_conclusion": null
+      "reviewer_conclusion": null,
+      "supplementary_source_spans": [
+        {
+          "source": "IzV6U0RjU7k",
+          "start": "09:32",
+          "end": "12:39",
+          "reason": "Three-model architecture and precedence."
+        },
+        {
+          "source": "IzV6U0RjU7k",
+          "start": "17:18",
+          "end": "18:40",
+          "reason": "Model2 POI is described as a 5m FVG and entry as 1m IFVG; supplementary to the Model3 core window."
+        },
+        {
+          "source": "IBQs-wdBQ6g",
+          "start": "00:34",
+          "end": "12:12",
+          "reason": "Historical Day47 top-down ladder, Daily Bias/PDCC checklist and 1H POI trade example; version-scoped to 2025."
+        }
+      ]
     },
     {
       "id": "A01-01",
