@@ -5,7 +5,7 @@ Date: 2026-12-04
 ## Scope and result
 - Six unique sweep events represented by seven chart rows; 2026-09-25 has 5m/15m alternatives for the same event.
 - All seven at-IFVG decision charts were rendered at native resolution and visually inspected.
-- One 1m context chart was added for the 2026-07-31 5m IFVG event; its file and SHA-256 are verified, but visual rendering did not complete.
+- One 1m context chart was added for the 2026-07-31 5m IFVG event; it is now rendered and visually inspected at 1400x760. It corroborates the distinct-bar 10:07 penetration and 10:21 reclaim, without adding a strategy adjudication.
 - This is chronology/geometry triage only. It does not fill the 210 manual decision fields or adjudicate Fede?s source rules.
 
 | Date | Window | Penetration ? reclaim | IFVG available | Visual chronology |
@@ -31,7 +31,7 @@ Date: 2026-12-04
 - Target proxy: prev_day_high 30905.50, 311.75 points from IFVG inversion close. This remains a geometric proxy, not a source-confirmed target.
 
 ### 2026-07-31 ? long / prev_week_low 28212.50
-- Penetration, reclaim and IFVG all occur inside NY AM on distinct bars. The visually reviewed 5m decision chart shows the 10:07 penetration below 28212.50, 10:21 reclaim, and 10:30 5m IFVG close at 28250.75. The separate 1m context chart file/hash is verified but was not visually rendered. HTF bias, POI selection, source-specific IFVG rule, entry, stop and actual target remain unadjudicated.
+- Penetration, reclaim and IFVG all occur inside NY AM on distinct bars. The 5m decision chart shows the 10:07 penetration below 28212.50, 10:21 reclaim, and 10:30 5m IFVG close at 28250.75. The 35-bar 1m context chart is now visually reviewed and corroborates the distinct-bar penetration/reclaim chronology. HTF bias, POI selection, source-specific IFVG rule, entry, stop and actual target remain unadjudicated.
 - Target proxy: prev_day_high 28410.00, 159.25 points from IFVG inversion close. This remains a geometric proxy, not a source-confirmed target.
 
 ### 2026-08-07 ? short / prev_day_high 29686.25
@@ -47,7 +47,7 @@ Date: 2026-12-04
 - **3/6** have penetration and reclaim in the same OHLC candle (2026-06-03, 2026-10-07, 2026-10-14); the intrabar order is unknown.
 - **2/6** have penetration outside the candidate window (2026-08-07, 2026-09-25); later reclaim/IFVG does not convert them into in-window sweeps.
 - 2026-09-25 5m and 15m rows are one event, not two independent samples.
-- The 2026-07-31 5m decision chart visually supports the chronology at 10:07/10:21/10:30. The 1m context chart file/hash is registered but visual rendering did not complete; HTF bias, POI, IFVG rule, entry, stop and actual target remain unadjudicated.
+- The 2026-07-31 5m decision chart and 1m context chart are both visually reviewed. The 1m chart corroborates the 10:07/10:21 distinct-bar sequence; the 5m chart supports the 10:30 IFVG. HTF bias, POI, IFVG rule, entry, stop and actual target remain unadjudicated.
 - The six target proxies are directionally aligned but 159.25?892.50 points away; none is verified as Fede?s selected target.
 
 ## Remaining manual adjudication

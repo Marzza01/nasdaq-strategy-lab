@@ -19,11 +19,13 @@ Date: 2026-12-04
 - File: \`reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_5m_197.svg\`
 - SHA-256: \`b6a6420beab7fc59818673faaca6e342ddf6e6f5c0df35f895ec293b8ddf4af4\`
 
-### 1m context chart — file and SHA-256 verified; visual rendering not completed
-- File: \`reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197.svg\`
-- SHA-256: \`1cbf478b6b3a1995b8a8cd3af2b7884d5bfe18fd429f9969b4e5239de2171a92\`
+### 1m context chart - rendered and visually reviewed
+- SVG: `reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197.svg`
+- SVG SHA-256: `1cbf478b6b3a1995b8a8cd3af2b7884d5bfe18fd429f9969b4e5239de2171a92`
+- Rendered PNG: `reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197_rendered.png`
+- PNG SHA-256: `755E82A92AAF720DA1D35A5F548B2024029601AF0D75D5DC59E7D44677B2C223`
 
-The 1m chart metadata reports 35 context bars. Its file and SHA-256 are recorded, but its visual rendering did not complete; no visual conclusion is drawn from that chart.
+The 35-bar 1m context chart was rendered at 1400x760 and visually inspected. It corroborates the 10:07 ET penetration and 10:21 ET reclaim on distinct 1m bars. The 10:30 ET 5m IFVG remains supported by the separate 5m decision chart. This context review does not adjudicate HTF bias, POI, model assignment, entry, stop or target.
 
 ## Confirmed chart chronology
 
