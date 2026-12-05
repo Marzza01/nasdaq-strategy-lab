@@ -3,14 +3,22 @@
   "mode": "single_trader_serial",
   "selected_trader": "Fede",
   "active_task_id": "F01",
-  "stage": "day37_primary_audio_visual_reviewed",
+  "stage": "definitive_2026_model3_4k_visual_reviewed",
   "status": "in_progress",
-  "last_commit": "4c16b79",
-  "note": "Day37 original audio and 1080p/30fps video acquired; 21 full-resolution hashed frames reviewed. No-trade case: no trend-aligned entry, do not force FOMO/countertrend pullback; 11:00 exit is example-specific. Split bias: 4H bearish but fails to make lower lows while 1H/15m bullish; check ES/SMT and 15m reaction, require more confirmation such as 5m CISD, and do not descend if 4H unclear. Powell event decision is specific. Later same-lesson cross-check shows cautious trade can occur in split context after 15m FVG respect and 1m IFVG, but no universal trigger. Descript export returned English despite Spanish request; Spanish caption track is automatic and not human-verified. F01-05 remains partial; F02 stays pending.",
+  "last_commit": "38c8bf8",
+  "note": "Definitive 2026 highest-bitrate 4K 2160p VP9 source acquired; 32 4K and 27 secondary 1080p frames hashed. 2026 requires 1H/4H/15m context before 1m execution. Model3 uses liquidity take, FVG/POI reaction, IFVG and unfilled-FVG objective. Critical correction: 15:31 is a 1m short in a more-bearish context (Stop 37, Target 94.25, R:R 2.55, closed P&L -37) while audio says 1:1; 19:45 is a separate 1m chart with no legible numeric labels and 19:49 caption ~1:1.3. 20:31 plan slide states 0.5%-0.7% risk and daily/session limits. Day47 PDCC is historical 2025 context only, not mandatory 2026. F01-07 remains partial; F01 active, F02 pending.",
   "artifacts": [
-    "FEDE_BOOTCAMP_DAY37_PRIMARY_AUDIO_VISUAL_REVIEW_2026-12-05.md",
-    "reports/fede_day37_primary_visual_evidence_2026-12-05/manifest.json",
-    "test_fede_day37_no_trade_review.py",
+    "FEDE_DEFINITIVE_2026_MODEL3_PRIMARY_VISUAL_REVIEW_2026-12-05.md",
+    "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json",
+    "reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json",
+    "FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md",
+    "FEDE_DEFINITIVE_2026_VISUAL_REVIEW_2026-12-03.md",
+    "FEDE_F01_2026_VISUAL_CROSSCHECK_2026-12-04.md",
+    "fede_primary_caption_audit.py",
+    "reports/fede_primary_caption_audit_2026-12-03.json",
+    "reports/fede_definitive_2026_visual_review_2026-12-03.json",
+    "test_fede_model3_primary_visual_review.py",
+    "test_fede_definitive_2026_visual_review.py",
     "reports/methodology_source_review_partial_answers_2026-12-03.json",
     "reports/methodology_source_review_questions_2026-12-03.json"
   ],
@@ -130,7 +138,30 @@
         "reports/methodology_source_review_questions_2026-12-03.json"
       ],
       "commit": "4c16b79"
+    },
+    {
+      "timestamp_utc": "2026-12-05T02:38:50.966394+00:00",
+      "task_id": "F01",
+      "stage": "definitive_2026_model3_4k_visual_reviewed",
+      "status": "in_progress",
+      "note": "Definitive 2026 highest-bitrate 4K 2160p VP9 source acquired; 32 4K and 27 secondary 1080p frames hashed. 2026 requires 1H/4H/15m context before 1m execution. Model3 uses liquidity take, FVG/POI reaction, IFVG and unfilled-FVG objective. Critical correction: 15:31 is a 1m short in a more-bearish context (Stop 37, Target 94.25, R:R 2.55, closed P&L -37) while audio says 1:1; 19:45 is a separate 1m chart with no legible numeric labels and 19:49 caption ~1:1.3. 20:31 plan slide states 0.5%-0.7% risk and daily/session limits. Day47 PDCC is historical 2025 context only, not mandatory 2026. F01-07 remains partial; F01 active, F02 pending.",
+      "artifacts": [
+        "FEDE_DEFINITIVE_2026_MODEL3_PRIMARY_VISUAL_REVIEW_2026-12-05.md",
+        "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json",
+        "reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json",
+        "FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md",
+        "FEDE_DEFINITIVE_2026_VISUAL_REVIEW_2026-12-03.md",
+        "FEDE_F01_2026_VISUAL_CROSSCHECK_2026-12-04.md",
+        "fede_primary_caption_audit.py",
+        "reports/fede_primary_caption_audit_2026-12-03.json",
+        "reports/fede_definitive_2026_visual_review_2026-12-03.json",
+        "test_fede_model3_primary_visual_review.py",
+        "test_fede_definitive_2026_visual_review.py",
+        "reports/methodology_source_review_partial_answers_2026-12-03.json",
+        "reports/methodology_source_review_questions_2026-12-03.json"
+      ],
+      "commit": "38c8bf8"
     }
   ],
-  "last_updated_utc": "2026-12-05T02:06:00.010603+00:00"
+  "last_updated_utc": "2026-12-05T02:38:50.966394+00:00"
 }
