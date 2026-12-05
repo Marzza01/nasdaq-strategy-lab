@@ -39,6 +39,19 @@ These are descriptive statements from a Bootcamp lesson and its worked chart. Th
 - At 00:20:02-20:56, he gives a lower-timeframe example with a low sweep, OB reaction, bullish structure break and 1m IFVG; the chart's exact labels and prices remain unreadable in the recovered preview.
 - At 00:22:06-22:10, he emphasizes waiting for lower timeframes to align with the established daily direction and provide an entry model.
 
+### Day 32 - 1080p visual cross-check (2026-12-05)
+
+The original public 1080p source was reopened around 06:40-08:25. Nineteen SHA-256-indexed frames are recorded in reports/fede_day32_structure_external_visual_evidence_2026-12-05/manifest.json.
+
+- At 06:40, the two panels are MNQ Daily and MES Daily; an A+ setup checklist and an SMT annotation are visible on the MNQ panel.
+- At 06:50-07:00, MNQ is changed to 4H and a high/low structure range plus SMT annotation are visible. This is a 4H example, not the Daily external range.
+- At 07:20-07:35, MNQ/Nasdaq and MES/S&P 500 are shown side by side on Daily.
+- At 07:45, MNQ is temporarily shown on Weekly while the presenter refers to a relevant Weekly low. From 07:50 onward the MNQ panel returns to Daily.
+- At 07:55-08:25, the MNQ Daily chart receives hand-drawn swing/reference lines and a later boxed zone. The MES panel remains visible as context; the excerpt does not show a matching, explicitly labelled FVG boundary pair for MES.
+- Automatic captions at 07:44-08:13 describe a Weekly low sweep, a close above a swing high, and repeated movement from external liquidity toward internal liquidity. At 08:13 the presenter is captioned as saying price is inside an internal-liquidity range. This is one example, not a guaranteed sequence.
+
+The visuals establish the two instruments and timeframe transitions, but do not expose exact numeric upper/lower boundaries for the internal FVG on both panels. The 08:13 caption and the exact relationship between the boxed MNQ zone and the previously defined three-candle Daily FVG remain provisional pending human audio/chart adjudication.
+
 ## Engineering consequences
 
 1. Do not infer source-defined external/internal labels from geometric range containment alone.
@@ -49,7 +62,7 @@ These are descriptive statements from a Bootcamp lesson and its worked chart. Th
 6. Do not impose a pivot width, minimum swing size, close threshold, or deterministic selector that the source does not specify.
 7. The current range-nesting CSV remains a geometric inspection aid. Its 137 candidate ranges and 78 containment observations are not 137/78 source-adjudicated structures.
 8. A separate Daily FVG inventory now contains 88 three-candle candidates (MNQ 32, NQ 31, ES 25) from nominal 1380-minute futures-session bars (complete early closes may be 1140 minutes) and 242 event-context rows formed before the six event decisions. The intraday FVG/POI extract still covers 5m, 15m, 1h and 4h only. Daily history begins 2026-05-26 and is truncated before that date; the June 3 sample has zero MNQ/NQ candidates inside the available history and one ES candidate, which does not prove older MNQ/NQ Daily FVGs did not exist. No fill, mitigation, invalidation or relevance rule is inferred.
-9. Exact levels, chart boundaries and event-specific external/internal selections remain pending original visual/audio review.
+9. Exact levels, chart boundaries and event-specific external/internal selections remain pending original visual/audio review. Day 32's 1080p cross-check now confirms the MNQ/MES Daily layout and the later MNQ Weekly-to-Daily example, but not matching numeric FVG boundaries on both panels.
 
 ## Event review status
 

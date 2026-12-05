@@ -918,14 +918,35 @@
       "id": "F01-06",
       "task": "F01",
       "source_url": "https://www.youtube.com/watch?v=f6s15gIdifA&t=360s",
-      "evidence_kind": "timestamped_auto_caption_plus_visual_preview_plus_daily_ohlc_inventory",
-      "evidence_reference": "Day 32 00:00:30-02:45 and 06:40-07:10; Day 47 00:34-04:54; visual preview sheet 4; nominal 1380m Daily OHLC inventory (2026-05-26 to 2026-11-25; complete early closes retained, incomplete sessions excluded)",
-      "provisional_answer": "Day 32 explicitly scopes the terms to Daily: internal liquidity is a three-candle FVG; external liquidity is a relevant Daily swing high/low. It describes external-to-internal-to-external movement and says scaling down reveals additional 4H/1H structures inside the Daily framework. A separate three-candle OHLC screen now identifies 88 Daily FVG candidates across MNQ/NQ/ES and 242 candidates formed before the six event decisions. The sample begins 2026-05-26 and is truncated before that date; June 3 has no MNQ/NQ candidate inside the available sample and one ES candidate. The 320x180 chart preview still does not expose readable labels or exact enclosing boundaries.",
-      "missing_evidence": "Need full pre-2026-05-26 daily history and original chart/audio to verify which Daily swing and FVG Fede actually marked in each view. The 88 geometric candidates are not source-adjudicated for relevance, fill, mitigation, invalidation or target status.",
+      "evidence_kind": "timestamped_auto_caption_plus_1080p_visual_crosscheck_plus_daily_ohlc_inventory",
+      "evidence_reference": "Day32 captions 00:00:30-01:11, 06:40-07:10 and 07:44-08:13; original 1080p visual excerpts 06:40-08:25; reports/fede_day32_structure_external_visual_evidence_2026-12-05/manifest.json (19 SHA-256-indexed frames); separate 1380m Daily OHLC inventory (88 candidates, 242 pre-decision event-context rows)",
+      "provisional_answer": "Day32 explicitly scopes the terms to Daily: internal range liquidity is a three-candle Daily FVG (the void between three candles); external range liquidity is a relevant Daily swing high or swing low. At 06:40 the source shows MNQ Daily and MES Daily side by side; at 07:20-07:35 it confirms the Nasdaq and S&P 500 panels are both Daily. At 06:50-07:00 MNQ is changed to 4H, where a high/low range and SMT annotation are visible; this is lower-timeframe structure, not the Daily external range. At 07:45 MNQ is temporarily shown on Weekly for a relevant Weekly low, then returns to Daily from 07:50. The 07:44-08:13 captions describe a source-specific external-to-internal sequence and at 08:13 say price is inside an internal-liquidity range. The 07:55-08:25 visuals show hand-drawn swing/reference lines and a boxed zone on MNQ Daily, but do not show an equally explicit, labelled FVG boundary pair on MES. Thus the source confirms the conceptual Daily internal/external types and timeframe nesting, but not the exact numeric upper/lower boundaries of the internal range in both panels.",
+      "missing_evidence": "Human-verbatim audio review; exact selected Daily FVG boundaries and relevant swing high/low in each panel; whether the 08:13 boxed MNQ zone is the same three-candle FVG described earlier; full pre-2026-05-26 Daily history; and source-matched replay of the six events. The 88 geometric candidates are not source-adjudicated for relevance, fill, mitigation, invalidation or target status. F02 remains pending.",
       "preview_references": [
         {
           "video_id": "f6s15gIdifA",
-          "sheet_index": 4
+          "manifest": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/manifest.json",
+          "timestamps": [
+            "06:40",
+            "06:50",
+            "07:00",
+            "07:10",
+            "07:15",
+            "07:20",
+            "07:25",
+            "07:30",
+            "07:35",
+            "07:40",
+            "07:45",
+            "07:50",
+            "07:55",
+            "08:00",
+            "08:05",
+            "08:10",
+            "08:15",
+            "08:20",
+            "08:25"
+          ]
         }
       ],
       "review_status": "partial",
