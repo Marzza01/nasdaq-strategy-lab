@@ -161,7 +161,13 @@
         "FEDE_B2026_TEN_SECOND_PROVENANCE_RECONCILIATION_2026-12-05.md",
         "reports/fede_b2026_ten_second_provenance_reconciliation_2026-12-05.json",
         "test_fede_definitive_2026_daily_bias_coverage.py",
-        "test_fede_daily_bias_htf_context_review.py"
+        "test_fede_daily_bias_htf_context_review.py",
+        "fede_f01_07_scenario_precedence_refinement.py",
+        "test_fede_f01_07_scenario_precedence_refinement.py",
+        "FEDE_F01_07_SCENARIO_PRECEDENCE_REFINEMENT_2026-12-05.md",
+        "reports/fede_f01_07_scenario_precedence_refinement_2026-12-05.json",
+        "FEDE_F01_07_HTF_POI_SOURCE_REVIEW_2026-12-05.md",
+        "FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md"
       ],
       "evidence_notes": [
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
@@ -210,7 +216,8 @@
         "F01-03/F01-07 cross-timeframe POI geometry audit: 11 variants across 6 independent MNQ events. 2026-09-25 has a 7.25-point common FVG-zone intersection across 1m/5m/15m; 2026-08-07 has nested 5m/15m zones and a 10:00 IFVG tie; 2026-07-31 5m/1m zones are disjoint by 18.5 points. Geometry only: no universal overlap rule, POI validity, 2026 body-vs-wick rule, or trade eligibility inferred. All 35 manual fields per event remain blank; F01 remains in_progress.",
         "F01 B-2026 ten-second chronology recheck: current workspace contains monthly MNQ 10s Parquet for Sep/Oct/Nov 2026, not listed in the 2026-12-04 subminute inventory. October 7 PWH 31,282.75 short: first 10s sweep bar 10:25:20-10:25:30 ET (high 31,286; close 31,284), followed by first close back below in 10:25:30-10:25:40 (close 31,274.5); distinct 10s bars observed. October 14 PDL 30,591.25 long: first sweep and close back above occur in the same 10s bar 08:35:40-08:35:50 (low 30,586.25; close 30,602.25); remains intrabar ambiguous. June 3 has no monthly 10s file. Both 10s samples aggregate exactly to the existing 1m OHLCV and contain six contiguous 10s bars; Parquet provenance metadata/provider/contract remain unverified, so this is supplemental bar-level evidence, not tick sequence. No manual decisions or trade eligibility changed; F01 remains in_progress.",
         "F01 B-2026 ten-second provenance reconciliation: local MNQ 10s monthly files strongly match Historical Futures Data's exact MNQ 10s monthly sample names and latest-three-month coverage; public binary SHA comparison was not completed. Provider docs identify these as continuous back-adjusted bars, not per-contract ticks. Public roll ledger anchor MNQZ26-CME: MNQM26-CME adjustment +592.5, MNQU26-CME +289.5, MNQZ26-CME 0; roll switches Jun 15 MNQM26->MNQU26 (+303) and Sep 15 MNQU26->MNQZ26 (+289.5). Target mapping: Jun 3 MNQM26; Oct 7/14 MNQZ26. Cross-source check aggregated six 10s bars per minute against MultiAlphas MNQ 1m: all matched Oct and Nov OHLC bars are exact (18 and 22 volume mismatches respectively); both target event minutes match OHLCV exactly. September pre-roll price difference is commonly +289.5, consistent with the published roll adjustment and demonstrating historical price-basis differences. Raw MNQ target-date tick files are catalogued by provider but not local; free tick sample is Nov 9 only. No purchase, no manual adjudication, no trade signals/backtests/orders; F01 remains in_progress.",
-        "F01 Daily Bias source/coverage regression revalidated on 2026-12-05: 37/37 tests passed across the definitive-2026 transcript/caption coverage audit, 2026 HTF gate, historical Day22/Day37/2025 source cross-check, and versioned 2025 calculator. This resolves the previously pending textual assertion. The reviewed definitive-2026 source still supports 1H/4H/15m trend context before 1m execution but supplies no explicit Daily Bias/1D formula; the 2025 formula remains historical and disabled for the definitive 2026 model. F01 remains in_progress; F02 remains pending. No automatic bias labels, trade signals, backtest trades or live orders."
+        "F01 Daily Bias source/coverage regression revalidated on 2026-12-05: 37/37 tests passed across the definitive-2026 transcript/caption coverage audit, 2026 HTF gate, historical Day22/Day37/2025 source cross-check, and versioned 2025 calculator. This resolves the previously pending textual assertion. The reviewed definitive-2026 source still supports 1H/4H/15m trend context before 1m execution but supplies no explicit Daily Bias/1D formula; the 2025 formula remains historical and disabled for the definitive 2026 model. F01 remains in_progress; F02 remains pending. No automatic bias labels, trade signals, backtest trades or live orders.",
+        "Scenario-precedence refinement from the definitive 2026 source: M1->M2->M3 remains the fallback/evaluation order, but not strict same-day exclusivity. At 13:20-13:27 Fede says two variables occurred in the same example day and a missed opportunity could be followed by another; at 16:04-16:21 he identifies M3 and M1 in that same day. The execution guard is separate: once one variable is traded, do not search for another; after TP or SL, leave the market (18:30-18:45). The plan states one trade/day and, if both sessions are traded, one per session (20:05-20:30). M1/M2 are ideally in trend direction (19:29-19:30), not a universal mathematical veto. M3 remains retracement/manual; the one 20-Aug long in 30s under a more-bearish global context is not a general countertrend permission. The 1H/4H/15m context phrase is conditional to a 1m entry; do not hardcode 1m as universal. 5m FVG->1m IFVG is a specific M2 example. Descript and YouTube captions are automatic ASR, not human-verified; ASR discrepancies are retained. F01-07 remains partial, no signal/trade/backtest/order."
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",
@@ -870,7 +877,7 @@
       "id": "F09",
       "group": "Fede",
       "order": 9,
-      "task": "Validar escenarios M1/M2/M3 de la metodolog\u00eda Fede",
+      "task": "Validar escenarios M1/M2/M3 de la metodología Fede",
       "matrix_ids": [
         "F10",
         "F11",
@@ -980,7 +987,7 @@
       "id": "F10",
       "group": "Fede",
       "order": 10,
-      "task": "Completar gesti\u00f3n estructural",
+      "task": "Completar gestión estructural",
       "matrix_ids": [
         "F13",
         "F14"
@@ -1343,7 +1350,7 @@
       "id": "A07",
       "group": "Fabio",
       "order": 7,
-      "task": "Validar absorci\u00f3n y agotamiento",
+      "task": "Validar absorción y agotamiento",
       "matrix_ids": [
         "A13"
       ],
@@ -1421,7 +1428,7 @@
       "id": "A09",
       "group": "Fabio",
       "order": 9,
-      "task": "Ampliar hist\u00f3rico real de ticks",
+      "task": "Ampliar histórico real de ticks",
       "matrix_ids": [
         "A05",
         "A08",
@@ -1473,7 +1480,7 @@
       "id": "A10",
       "group": "Fabio",
       "order": 10,
-      "task": "Completar gesti\u00f3n de posiciones",
+      "task": "Completar gestión de posiciones",
       "matrix_ids": [
         "A14",
         "A15",
@@ -1510,7 +1517,7 @@
     },
     {
       "id": "V01",
-      "group": "Validaci\u00f3n final",
+      "group": "Validación final",
       "order": 1,
       "task": "Validar ejemplos originales de Fede",
       "matrix_ids": [],
@@ -1523,7 +1530,7 @@
     },
     {
       "id": "V02",
-      "group": "Validaci\u00f3n final",
+      "group": "Validación final",
       "order": 2,
       "task": "Validar ejemplos originales de Fabio",
       "matrix_ids": [],
@@ -1536,7 +1543,7 @@
     },
     {
       "id": "V03",
-      "group": "Validaci\u00f3n final",
+      "group": "Validación final",
       "order": 3,
       "task": "Congelar reglas completas",
       "matrix_ids": [],
@@ -1549,7 +1556,7 @@
     },
     {
       "id": "V04",
-      "group": "Validaci\u00f3n final",
+      "group": "Validación final",
       "order": 4,
       "task": "Backtesting independiente de Fede",
       "matrix_ids": [],
@@ -1562,7 +1569,7 @@
     },
     {
       "id": "V05",
-      "group": "Validaci\u00f3n final",
+      "group": "Validación final",
       "order": 5,
       "task": "Backtesting independiente de Fabio",
       "matrix_ids": [],
@@ -1575,7 +1582,7 @@
     },
     {
       "id": "V06",
-      "group": "Validaci\u00f3n final",
+      "group": "Validación final",
       "order": 6,
       "task": "Validar fuera de muestra",
       "matrix_ids": [],
@@ -1588,7 +1595,7 @@
     },
     {
       "id": "V07",
-      "group": "Validaci\u00f3n final",
+      "group": "Validación final",
       "order": 7,
       "task": "Investigar estrategia Mixta",
       "matrix_ids": [],
@@ -1601,7 +1608,7 @@
     },
     {
       "id": "V08",
-      "group": "Validaci\u00f3n final",
+      "group": "Validación final",
       "order": 8,
       "task": "Forward testing",
       "matrix_ids": [],

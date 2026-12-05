@@ -101,3 +101,9 @@ No trade signals, backtest trades or live orders were created.
 ## 4K visual correction - 2026-12-05
 
 The highest-bitrate 2160p source at 15:31 is a 1m short-position overlay, with stop above and target below. The visual tool shows Stop 37.00, Target 94.25, R:R 2.55 and closed P&L -37.00. The spoken audio at 15:28 says 1:1. Preserve the discrepancy. The chart at 15:31 is dated 19-Aug-2026; the 15:01 30s chart is dated 20-Aug-2026, so do not assume one continuous chart event. The earlier long/counter-directional interpretation is withdrawn.
+
+## Scenario co-occurrence correction (2026-12-05)
+
+The M1 -> M2 -> M3 fallback order should not be read as strict same-day exclusivity. The source says two variables occurred on the same example day (13:20-13:27) and later identifies M3 and M1 in that day (16:04-16:21). If one opportunity is missed, another variable may appear. However, once a variable has been traded, Fede says not to search for another; after TP or SL he leaves the market (18:30-18:45). The plan also says one trade per day, and one per session if both sessions are traded (20:05-20:30).
+
+At 19:29-19:30, M1/M2 are described as ideally in the trend direction. The 20-Aug M3 long on 30s under a more-bearish global context remains one retracement example only. Do not infer a universal countertrend permission or a Daily Bias override. See FEDE_F01_07_SCENARIO_PRECEDENCE_REFINEMENT_2026-12-05.md for the source-span audit.

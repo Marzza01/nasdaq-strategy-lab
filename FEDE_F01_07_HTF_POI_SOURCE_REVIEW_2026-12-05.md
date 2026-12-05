@@ -87,3 +87,13 @@ Day47 (2025) shows a historical Daily Bias/PDCC checklist and a journal example 
 ## Additional original 4K chart-timeframe cross-check (2026-12-05)
 
 The 20-Aug-2026 Model 3 chart frames show the sequence 14:04 1m, 14:12 5m, 14:32 5m, 14:48 1m, 15:01 30s and 15:11 1m. This confirms that the worked example changes chart timeframes around its POI and lower-timeframe execution discussion. It does not show a continuous 1H/4H replay matched to the same entry and does not make the exact 1H/4H context or POI boundaries independently readable. The six original frame paths and SHA-256 values are recorded in FEDE_F01_03_F01_07_POI_REACTION_TIMEFRAME_CROSSCHECK_2026-12-05.md. F01-07 remains partial.
+
+## 8. Scenario co-occurrence and execution-guard refinement (2026-12-05)
+
+A second transcript/caption cross-check refines the phrase "sequential fallbacks". At 13:20-13:27, Fede says two variables occurred in the same example day and that missing one opportunity could leave another. At 16:04-16:21, he identifies the third variable and the first variable in that same example. Therefore M1/M2/M3 are not strictly mutually exclusive as daily occurrences.
+
+The execution rule is separate: at 18:30-18:45, if one variable has already been taken, he does not keep searching for another; after TP or SL he leaves the market. The plan at 20:05-20:30 says one trade per day and, if both sessions are traded, one per session. Co-occurrence is not permission to stack trades.
+
+At 19:29-19:30 he says M1 and M2 should ideally be in the trend direction. Preserve "ideally" as a preference, not a hard mathematical veto. The M3 20-Aug example remains one counter-directional 30s long, not a universal countertrend rule. The 1H/4H/15m statement is conditional to a 1m entry; M3 is shown on 30s.
+
+Full evidence and hashes: FEDE_F01_07_SCENARIO_PRECEDENCE_REFINEMENT_2026-12-05.md. F01-07 remains partial.
