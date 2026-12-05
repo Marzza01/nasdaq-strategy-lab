@@ -3,14 +3,13 @@
   "mode": "single_trader_serial",
   "selected_trader": "Fede",
   "active_task_id": "F01",
-  "stage": "descript_transcript_crosscheck",
+  "stage": "descript_crosscheck_committed",
   "status": "in_progress",
-  "last_commit": "6b47c4d",
-  "note": "Descript transcript exported and stored. Cross-checked with YouTube VTT: confirms 1H/4H/15m context, M1/M2 direction preference, three-model sequence, 0.5-0.7% risk and session limits. Identified ASR confusions IFVG->IFBG and FVG->fair value up. Daily Bias 2026 formula still not established; F01 remains open, F02 queued.",
+  "last_commit": "18ace82",
+  "note": "Descript transcript and source cross-check committed as 18ace82. 35 focused tests passed. Transcript is preserved in repository; key ASR confusions documented. F01 remains open because 2026 Daily Bias formula is not defined in this source; F02 remains queued.",
   "artifacts": [
     "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md",
-    "FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md",
-    "test_fede_descript_crosscheck.py"
+    "FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md"
   ],
   "history": [
     {
@@ -72,7 +71,19 @@
         "test_fede_descript_crosscheck.py"
       ],
       "commit": null
+    },
+    {
+      "timestamp_utc": "2026-12-05T01:07:19.745783+00:00",
+      "task_id": "F01",
+      "stage": "descript_crosscheck_committed",
+      "status": "in_progress",
+      "note": "Descript transcript and source cross-check committed as 18ace82. 35 focused tests passed. Transcript is preserved in repository; key ASR confusions documented. F01 remains open because 2026 Daily Bias formula is not defined in this source; F02 remains queued.",
+      "artifacts": [
+        "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md",
+        "FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md"
+      ],
+      "commit": "18ace82"
     }
   ],
-  "last_updated_utc": "2026-12-05T01:07:10.130136+00:00"
+  "last_updated_utc": "2026-12-05T01:07:19.745783+00:00"
 }
