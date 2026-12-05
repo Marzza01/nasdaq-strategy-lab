@@ -1,0 +1,218 @@
+{
+  "audit": "fede_b2026_ten_second_chronology_recheck",
+  "date": "2026-12-05",
+  "previous_audit": "FEDE_B2026_SUBMINUTE_DATA_AVAILABILITY_AUDIT_2026-12-04.md",
+  "minute_reference_file": "data/derived/fede_full_session/MNQ_2026_window_bars.parquet",
+  "ten_second_data_files": [
+    {
+      "filename": "cme.mnq.bars.10s.2026-09.parquet",
+      "rows": 180608,
+      "created_by": "parquet-cpp-arrow version 25.0.1",
+      "embedded_key_value_metadata_present": false,
+      "embedded_key_value_metadata": null,
+      "sha256": "9c5ae7ca3b6e0ed636f421a7e1ad01da26db3a1c0b8a916d2615b5758683da67"
+    },
+    {
+      "filename": "cme.mnq.bars.10s.2026-10.parquet",
+      "rows": 181438,
+      "created_by": "parquet-cpp-arrow version 25.0.1",
+      "embedded_key_value_metadata_present": false,
+      "embedded_key_value_metadata": null,
+      "sha256": "85fe0e8944059f6110cd3b8bcacb7784abbbf683c61f6818697584a61d342f86"
+    },
+    {
+      "filename": "cme.mnq.bars.10s.2026-11.parquet",
+      "rows": 157779,
+      "created_by": "parquet-cpp-arrow version 25.0.1",
+      "embedded_key_value_metadata_present": false,
+      "embedded_key_value_metadata": null,
+      "sha256": "27982d03da7384a5ba210edffe3640c29c836ea2cdd331d1bae88ce614d8a2a2"
+    }
+  ],
+  "source_provenance": {
+    "provider_verified": false,
+    "contract_or_roll_definition_verified": false,
+    "parquet_embedded_key_value_metadata_present": false,
+    "created_by": [
+      "parquet-cpp-arrow version 25.0.1"
+    ],
+    "source_lineage_note": "The local files have OHLCV and trade_count fields and reconcile to the existing one-minute OHLCV for the two audited event minutes. Their provider, contract/roll definition and acquisition lineage are not independently documented in Parquet metadata or a matching repository provenance record.",
+    "interpretation": "Use as supplementary ten-second bar evidence only; not a tick tape and not proof of trade-by-trade order within a ten-second bar."
+  },
+  "summary": {
+    "previous_same_one_minute_bar_ambiguities": 3,
+    "same_bar_ambiguities_with_ten_second_monthly_data": 2,
+    "distinct_ten_second_bar_sequences_observed": 1,
+    "same_ten_second_bar_ambiguities_remaining": 1,
+    "one_minute_ambiguities_without_ten_second_file": 1,
+    "one_minute_ohlcv_aggregate_matches": 2,
+    "ten_second_events_reviewed": 2,
+    "manual_model_adjudications": 0,
+    "trade_signals": 0,
+    "backtest_trades": 0,
+    "live_orders": 0
+  },
+  "six_event_monthly_coverage": [
+    {
+      "date": "2026-06-03",
+      "monthly_ten_second_file_present": false,
+      "same_bar_ambiguity_in_previous_audit": true,
+      "note": "same-bar ambiguity not resolvable from this workspace's available monthly 10-second files"
+    },
+    {
+      "date": "2026-07-31",
+      "monthly_ten_second_file_present": false,
+      "same_bar_ambiguity_in_previous_audit": false,
+      "note": "no ten-second monthly file for this month"
+    },
+    {
+      "date": "2026-08-07",
+      "monthly_ten_second_file_present": false,
+      "same_bar_ambiguity_in_previous_audit": false,
+      "note": "no ten-second monthly file for this month"
+    },
+    {
+      "date": "2026-09-25",
+      "monthly_ten_second_file_present": true,
+      "same_bar_ambiguity_in_previous_audit": false,
+      "note": "monthly file exists; this event was already outside the candidate window and is not reclassified"
+    },
+    {
+      "date": "2026-10-07",
+      "monthly_ten_second_file_present": true,
+      "same_bar_ambiguity_in_previous_audit": true,
+      "note": "ten-second case audited below"
+    },
+    {
+      "date": "2026-10-14",
+      "monthly_ten_second_file_present": true,
+      "same_bar_ambiguity_in_previous_audit": true,
+      "note": "ten-second case audited below"
+    }
+  ],
+  "audited_events": [
+    {
+      "date": "2026-10-07",
+      "minute_start_et": "10:25:00",
+      "logged_event_available_et": "10:26:00",
+      "level_name": "prev_week_high",
+      "level": 31282.75,
+      "side": "high",
+      "direction": "short",
+      "window": "ny_am_0930_1100",
+      "one_minute_bar_start_et": "2026-10-07T10:25:00-04:00",
+      "one_minute_bar_close_available_et": "2026-10-07T10:26:00-04:00",
+      "logged_event_available_timestamp_matches_minute_close": true,
+      "prior_10s_close": 31270.5,
+      "prior_close_was_inside": true,
+      "one_minute_ohlcv": {
+        "open": 31270.5,
+        "high": 31286.0,
+        "low": 31267.0,
+        "close": 31269.5,
+        "volume": 12512
+      },
+      "aggregated_ten_second_ohlcv": {
+        "open": 31270.5,
+        "high": 31286.0,
+        "low": 31267.0,
+        "close": 31269.5,
+        "volume": 12512
+      },
+      "ten_second_ohlcv_matches_one_minute": true,
+      "ten_second_bar_count": 6,
+      "ten_second_timestamps_contiguous": true,
+      "first_sweep_bar": {
+        "bar_start_et": "2026-10-07T10:25:20-04:00",
+        "bar_end_et": "2026-10-07T10:25:30-04:00",
+        "open": 31277.75,
+        "high": 31286.0,
+        "low": 31276.25,
+        "close": 31284.0,
+        "volume": 2569,
+        "trade_count": 1956
+      },
+      "first_reclaim_close_bar": {
+        "bar_start_et": "2026-10-07T10:25:30-04:00",
+        "bar_end_et": "2026-10-07T10:25:40-04:00",
+        "open": 31283.75,
+        "high": 31286.0,
+        "low": 31273.0,
+        "close": 31274.5,
+        "volume": 2120,
+        "trade_count": 1568
+      },
+      "sequence_status": "distinct_10s_bar_sequence_observed",
+      "sweep_and_reclaim_same_ten_second_bar": false,
+      "exact_trade_order_within_ten_second_bar_known": false,
+      "tick_tape_available": false,
+      "manual_model_adjudication": false,
+      "trade_signal": false
+    },
+    {
+      "date": "2026-10-14",
+      "minute_start_et": "08:35:00",
+      "logged_event_available_et": "08:36:00",
+      "level_name": "prev_day_low",
+      "level": 30591.25,
+      "side": "low",
+      "direction": "long",
+      "window": "asia_0800_0930",
+      "one_minute_bar_start_et": "2026-10-14T08:35:00-04:00",
+      "one_minute_bar_close_available_et": "2026-10-14T08:36:00-04:00",
+      "logged_event_available_timestamp_matches_minute_close": true,
+      "prior_10s_close": 30613.5,
+      "prior_close_was_inside": true,
+      "one_minute_ohlcv": {
+        "open": 30613.75,
+        "high": 30623.0,
+        "low": 30586.25,
+        "close": 30600.75,
+        "volume": 7493
+      },
+      "aggregated_ten_second_ohlcv": {
+        "open": 30613.75,
+        "high": 30623.0,
+        "low": 30586.25,
+        "close": 30600.75,
+        "volume": 7493
+      },
+      "ten_second_ohlcv_matches_one_minute": true,
+      "ten_second_bar_count": 6,
+      "ten_second_timestamps_contiguous": true,
+      "first_sweep_bar": {
+        "bar_start_et": "2026-10-14T08:35:40-04:00",
+        "bar_end_et": "2026-10-14T08:35:50-04:00",
+        "open": 30594.75,
+        "high": 30605.25,
+        "low": 30586.25,
+        "close": 30602.25,
+        "volume": 2304,
+        "trade_count": 1866
+      },
+      "first_reclaim_close_bar": {
+        "bar_start_et": "2026-10-14T08:35:40-04:00",
+        "bar_end_et": "2026-10-14T08:35:50-04:00",
+        "open": 30594.75,
+        "high": 30605.25,
+        "low": 30586.25,
+        "close": 30602.25,
+        "volume": 2304,
+        "trade_count": 1866
+      },
+      "sequence_status": "same_10s_bar_ambiguous",
+      "sweep_and_reclaim_same_ten_second_bar": true,
+      "exact_trade_order_within_ten_second_bar_known": false,
+      "tick_tape_available": false,
+      "manual_model_adjudication": false,
+      "trade_signal": false
+    }
+  ],
+  "methodology_boundary": [
+    "A ten-second bar timestamp identifies the start of its ten-second interval; the exact high/low trade time inside that interval is unknown.",
+    "A sweep and reclaim in different ten-second bars establishes their order at ten-second bar resolution, not exact tick timestamps.",
+    "A sweep and close back inside in the same ten-second bar remains intrabar ambiguous.",
+    "One-minute aggregate matching validates internal OHLCV consistency but does not independently verify the ten-second data provider or contract.",
+    "This audit does not fill any manual adjudication fields or establish model, POI, Daily Bias, entry, stop, target or trade eligibility."
+  ]
+}

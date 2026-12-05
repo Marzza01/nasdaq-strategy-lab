@@ -150,7 +150,12 @@
         "fede_b2026_cross_timeframe_poi_overlap.py",
         "test_fede_b2026_cross_timeframe_poi_overlap.py",
         "FEDE_B2026_CROSS_TIMEFRAME_POI_OVERLAP_AUDIT_2026-12-05.md",
-        "reports/fede_b2026_cross_timeframe_poi_overlap_2026-12-05.json"
+        "reports/fede_b2026_cross_timeframe_poi_overlap_2026-12-05.json",
+        "fede_b2026_ten_second_chronology_audit.py",
+        "test_fede_b2026_ten_second_chronology_audit.py",
+        "FEDE_B2026_TEN_SECOND_CHRONOLOGY_RECHECK_2026-12-05.md",
+        "reports/fede_b2026_ten_second_chronology_audit_2026-12-05.json",
+        "reports/fede_b2026_ten_second_event_bars_2026-12-05.csv"
       ],
       "evidence_notes": [
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
@@ -196,7 +201,8 @@
         "F01-05 Day37/Day22/Day9 cross-check: a sweep or failed extension alone does not flip bias; Day37 split 4H/1H/15m requires more confirmation and says not to descend to lower timeframes when 4H is unclear; later limited first-swing-high long is a separate example. Day22 says no bearish structure break after swing-high take/failure to make HH. Day9 close-plus-displacement is historical, not a universal 2026 rule.",
         "F01-01/02/04 protected-swing cross-check: Day26 bearish Protected High uses HTF-aligned SMT + downside break + medium-timeframe FVG/POI; 2025 checklist Protected Low uses sell-side sweep + 5m FVG + lower-timeframe IFVG, with negative no-sweep example. Day26 SMT confluence expires at intended objective; this is not protected-swing expiry. No symmetry or lifecycle inferred.",
         "F01-03/07 POI timeframe cross-check: Day22 source frames corrected after visual review (17:22=1H, 17:42=4H, 20:00=15m); captions describe 1H/4H BOS -> 4H/Daily FVG reaction -> Daily internal-liquidity objective, and 19:21-19:37 liquidity take + FVG invalidation + 4H/1H structure. 2026 M3 4K frames show 1m->5m->5m->1m->30s->1m; no matched 1H/4H replay. No universal POI ranking inferred.",
-        "F01-03/F01-07 cross-timeframe POI geometry audit: 11 variants across 6 independent MNQ events. 2026-09-25 has a 7.25-point common FVG-zone intersection across 1m/5m/15m; 2026-08-07 has nested 5m/15m zones and a 10:00 IFVG tie; 2026-07-31 5m/1m zones are disjoint by 18.5 points. Geometry only: no universal overlap rule, POI validity, 2026 body-vs-wick rule, or trade eligibility inferred. All 35 manual fields per event remain blank; F01 remains in_progress."
+        "F01-03/F01-07 cross-timeframe POI geometry audit: 11 variants across 6 independent MNQ events. 2026-09-25 has a 7.25-point common FVG-zone intersection across 1m/5m/15m; 2026-08-07 has nested 5m/15m zones and a 10:00 IFVG tie; 2026-07-31 5m/1m zones are disjoint by 18.5 points. Geometry only: no universal overlap rule, POI validity, 2026 body-vs-wick rule, or trade eligibility inferred. All 35 manual fields per event remain blank; F01 remains in_progress.",
+        "F01 B-2026 ten-second chronology recheck: current workspace contains monthly MNQ 10s Parquet for Sep/Oct/Nov 2026, not listed in the 2026-12-04 subminute inventory. October 7 PWH 31,282.75 short: first 10s sweep bar 10:25:20-10:25:30 ET (high 31,286; close 31,284), followed by first close back below in 10:25:30-10:25:40 (close 31,274.5); distinct 10s bars observed. October 14 PDL 30,591.25 long: first sweep and close back above occur in the same 10s bar 08:35:40-08:35:50 (low 30,586.25; close 30,602.25); remains intrabar ambiguous. June 3 has no monthly 10s file. Both 10s samples aggregate exactly to the existing 1m OHLCV and contain six contiguous 10s bars; Parquet provenance metadata/provider/contract remain unverified, so this is supplemental bar-level evidence, not tick sequence. No manual decisions or trade eligibility changed; F01 remains in_progress."
       ],
       "blockers": [
         "Ejemplos originales visuales no verificados; seleccion de estructura y POI pendiente",
