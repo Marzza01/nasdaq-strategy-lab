@@ -48,7 +48,7 @@ The 2024 strategy video describes a previous-day candle-close directional filter
 The 2025 checklist makes the historical calculation more explicit:
 - A Daily candle close above the previous day's high supports bullish bias.
 - A Daily candle close below the previous day's low supports bearish bias.
-- 4H market structure and its liquidity levels can supplement or confirm the Daily direction.
+- The July 2025 cross-source review explicitly says PDCC and 4H trend/liquidity methods can act in conjunction. The exact 4H causal-swing selector and precedence when readings disagree remain unresolved.
 - The 09:30–11:00 ET window is an example, not a universal restriction; Fede says the model can be used in London, Asia or New York.
 
 ### Day 35 — simplified workflow
@@ -75,7 +75,7 @@ Caption absence is not proof that Fede never uses Daily Bias elsewhere. It does 
 | Version | Source-supported context | Calculation status |
 |---|---|---|
 | 2024 | Previous-day candle-close directional filter; HTF discount/POI and liquidity | Historical rule |
-| 2025 checklist | Daily close above previous day's high / below previous day's low; 4H structure/liquidity supplement | Historical rule stated explicitly |
+| 2025 checklist | Daily close above previous day's high / below previous day's low; PDCC and 4H trend/liquidity can act in conjunction | Historical rules stated; 4H swing selection/precedence remain manual |
 | 2025 Day35 | Daily Bias named; 4H/1H/15m trend alignment and liquidity+POI reaction emphasized | Calculation not defined |
 | Definitive 2026 | 1H/4H/15m trend alignment explicitly stated; no Daily Bias/PDH/PDL wording in captions | Current Daily Bias calculation not established |
 
@@ -91,6 +91,8 @@ Caption absence is not proof that Fede never uses Daily Bias elsewhere. It does 
 ## Implementation decision
 
 - Keep the 2024/2025 Daily Bias formula version-scoped.
+- The historical 2025 calculator implements PDCC only; its coarse 4H context input is manual and does not implement the 4H trend/liquidity/swing method.
+- Treat the two 2025 methods as potentially conjunctive; do not invent a precedence rule or automated 4H swing selector.
 - For the definitive 2026 model, record 1H/4H/15m trend alignment as directly caption-supported; do not hard-code PDH/PDL as a mandatory Daily Bias filter yet.
 - Resolve the 2026 rule against the six-event chart sample and any additional original audio/chart evidence.
 - Do not generate trades or activate a bias detector from this historical rule alone.
