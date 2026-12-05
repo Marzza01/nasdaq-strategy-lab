@@ -3,10 +3,10 @@
   "mode": "single_trader_serial",
   "selected_trader": "Fede",
   "active_task_id": "F01",
-  "stage": "f01_poi_reaction_and_frame_timeframe_crosscheck",
+  "stage": "b2026_same_sweep_candidate_coverage_and_priority_gap_audit",
   "status": "in_progress",
-  "last_commit": "ae44d7066f6c0e47d6113f97f75d9d660539c639",
-  "note": "F01-03/07 POI cross-check advanced. Corrected Day22 original-frame timeframe metadata: 17:22=1H, 17:42=4H, 20:00=15m. Captions support 1H/4H BOS -> 4H/Daily FVG reaction -> Daily internal-liquidity objective; 19:21-19:37 includes liquidity take + FVG invalidation + 4H/1H structure. Definitive 2026 M3 4K frames confirm 1m->5m->5m->1m->30s->1m chart sequence, but not matched 1H/4H replay. F01-03 and F01-07 remain partial; no universal POI ranking, signals or execution enabled. Focused 91-test suite passed.",
+  "last_commit": "8fb709e6a07fe64bd0a93596f59afade899a7b8b",
+  "note": "Fede B-2026 same-sweep candidate coverage audit completed. Broader inventory has 41 candidates; current priority index has 7 variants across 6 sweep groups. Four additional same-sweep variants were found: July 31 1m IFVG 10:36 (6m later than 5m 10:30); August 7 15m IFVG tied with 5m at 10:00 and 1m at 10:05 (later); September 25 1m IFVG at 09:31, 34m earlier than the 5m 10:05 representative. September 25 penetration was 01:32 outside the strategy windows and remains manual, not auto-rejected. The current manual packet covers 7 variants; complete same-sweep review requires 11 and a causal HTF snapshot for September 25 1m at 09:31. Chronology and packet ordering now use IFVG availability before timeframe. 38 focused tests passed. No manual decisions, signals, backtest trades or live trading enabled.",
   "artifacts": [
     "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md",
     "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json",
@@ -61,7 +61,13 @@
     "FEDE_F01_03_F01_07_POI_REACTION_TIMEFRAME_CROSSCHECK_2026-12-05.md",
     "FEDE_BOOTCAMP_DAY22_PRIMARY_VISUAL_ADJUDICATION_2026-12-04.md",
     "reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json",
-    "test_fede_poi_reaction_timeframe_crosscheck.py"
+    "test_fede_poi_reaction_timeframe_crosscheck.py",
+    "fede_b2026_priority_chronology_audit.py",
+    "fede_b2026_manual_adjudication_packet.py",
+    "fede_b2026_deferred_candidate_audit.py",
+    "test_fede_b2026_deferred_candidate_audit.py",
+    "FEDE_B2026_DEFERRED_CANDIDATE_AUDIT_2026-12-05.md",
+    "reports/fede_b2026_deferred_candidate_audit_2026-12-05.json"
   ],
   "history": [
     {
@@ -414,7 +420,23 @@
         "test_fede_poi_reaction_timeframe_crosscheck.py"
       ],
       "commit": "ae44d7066f6c0e47d6113f97f75d9d660539c639"
+    },
+    {
+      "timestamp_utc": "2026-12-05T04:59:20.443468+00:00",
+      "task_id": "Fede-B2026",
+      "stage": "b2026_same_sweep_candidate_coverage_and_priority_gap_audit",
+      "status": "in_progress",
+      "note": "Fede B-2026 same-sweep candidate coverage audit completed. Broader inventory has 41 candidates; current priority index has 7 variants across 6 sweep groups. Four additional same-sweep variants were found: July 31 1m IFVG 10:36 (6m later than 5m 10:30); August 7 15m IFVG tied with 5m at 10:00 and 1m at 10:05 (later); September 25 1m IFVG at 09:31, 34m earlier than the 5m 10:05 representative. September 25 penetration was 01:32 outside the strategy windows and remains manual, not auto-rejected. The current manual packet covers 7 variants; complete same-sweep review requires 11 and a causal HTF snapshot for September 25 1m at 09:31. Chronology and packet ordering now use IFVG availability before timeframe. 38 focused tests passed. No manual decisions, signals, backtest trades or live trading enabled.",
+      "artifacts": [
+        "fede_b2026_priority_chronology_audit.py",
+        "fede_b2026_manual_adjudication_packet.py",
+        "fede_b2026_deferred_candidate_audit.py",
+        "test_fede_b2026_deferred_candidate_audit.py",
+        "FEDE_B2026_DEFERRED_CANDIDATE_AUDIT_2026-12-05.md",
+        "reports/fede_b2026_deferred_candidate_audit_2026-12-05.json"
+      ],
+      "commit": "8fb709e6a07fe64bd0a93596f59afade899a7b8b"
     }
   ],
-  "last_updated_utc": "2026-12-05T04:36:39.716166+00:00"
+  "last_updated_utc": "2026-12-05T04:59:20.443468+00:00"
 }
