@@ -68,7 +68,7 @@
         "IFVG becomes entry trigger",
         "Target unfilled FVG/POI areas"
       ],
-      "context": "4K 15:20/15:25 frames show the 20-Aug-2026 30s M3 example as a long: target 35 points, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84. At 15:28 audio says approximately 1:1 and the speaker describes global direction as more bearish. This is one counter-directional retracement example, not a universal permission. The 15:31 1m short overlay (stop 37, target 94.25, R:R 2.55, P&L -37) is a separate 19-Aug chart and is not the same M3 event.",
+      "context": "4K 15:20/15:25 frames show the 20-Aug-2026 30s M3 example as a long: target 35 points, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84. At 15:28 audio says approximately 1:1 and the speaker describes global direction as more bearish. This is one counter-directional retracement example, not a universal countertrend permission. The 15:31 1m short overlay (stop 37, target 94.25, R:R 2.55, P&L -37) is a separate 19-Aug chart and is not the same M3 event.",
       "direction": "One 20-Aug example is a long retracement against more-bearish global context; general M3 eligibility/direction remains manual and not generalized."
     }
   ],
@@ -248,5 +248,27 @@
     "manifest": "reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json",
     "frames": 14,
     "summary": "Weekly/Daily/4H/1H/15m/5m/1m top-down ladder; historical Daily Bias/PDCC checklist; 1H bearish FVG POI, Asia lows, 1m CISD/BOS, 5m IFVG and first 15m swing high."
+  },
+  "scenario_cooccurrence": {
+    "evaluation_order": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "strict_same_day_exclusivity": false,
+    "same_day_cooccurrence_supported": true,
+    "source_spans": [
+      "00:13:20-00:13:27",
+      "00:16:04-00:16:21"
+    ],
+    "missed_opportunity": "A missed opportunity may be followed by another variable later in the same day.",
+    "execution_guard": "After one variable is traded, do not continue searching; leave after TP or SL.",
+    "execution_guard_span": "00:18:30-00:18:45",
+    "plan": "One trade per day; if both sessions are traded, one per session.",
+    "plan_span": "00:20:05-00:20:30",
+    "m1_m2_trend_direction": "Ideally trend-aligned; source wording is a preference, not a hard mathematical veto.",
+    "trend_span": "00:19:29-00:19:30",
+    "manual_review_only": true,
+    "source_refinement": "FEDE_F01_07_SCENARIO_PRECEDENCE_REFINEMENT_2026-12-05.md"
   }
 }

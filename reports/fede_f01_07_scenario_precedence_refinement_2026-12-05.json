@@ -1,0 +1,224 @@
+{
+  "audit": "fede_f01_07_scenario_precedence_and_cooccurrence_refinement",
+  "date": "2026-12-05",
+  "task": "F01-07",
+  "status": "partial",
+  "primary_source": {
+    "video_id": "IzV6U0RjU7k",
+    "title": "Estrategia definitiva 2026",
+    "published": "2026-08-27",
+    "url": "https://www.youtube.com/watch?v=IzV6U0RjU7k",
+    "duration_seconds": 1345.94,
+    "original_audio_sha256": "4c02826aa915be095525a92e262006aabaae0ef5601aeac304e5b62ec0981d74",
+    "original_4k_video_sha256": "b16fefc9f525226a69a704919d6a0597c549a195d334bcba02d2abe866ca02f3",
+    "transcript_quality": "Descript ASR and YouTube captions are automatic; neither is human-verified."
+  },
+  "source_assets": [
+    {
+      "path": "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md",
+      "kind": "Descript automatic transcript",
+      "bytes": 29978,
+      "sha256": "90d74398d93b65da2962a99a784b919ad08c3830fa085d9c5305ed59ef47fa50"
+    },
+    {
+      "path": "reports\\_source_caption_temp\\IzV6U0RjU7k.es.vtt",
+      "kind": "YouTube Spanish automatic captions",
+      "bytes": 252562,
+      "sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e"
+    },
+    {
+      "path": "reports\\fede_definitive_2026_primary_visual_evidence_2026-12-05\\manifest.json",
+      "kind": "4K primary visual evidence manifest",
+      "bytes": 25690,
+      "sha256": "5269cc6b9589e1cf067f5505e97f3ec32c91689f74403648c6888f604a1380e0"
+    },
+    {
+      "path": "reports\\fede_definitive_2026_model3_context_sequence_2026-12-05\\manifest.json",
+      "kind": "4K Model 3 visual evidence manifest",
+      "bytes": 3646,
+      "sha256": "6e174d74c7e55deb5e2ac36c4abcf7c71b2994014fd2f27e2e67ba6d1b28db9c"
+    },
+    {
+      "path": "reports\\fede_definitive_2026_model2_poi_visual_evidence_2026-12-05\\manifest.json",
+      "kind": "4K Model 2 visual evidence manifest",
+      "bytes": 4916,
+      "sha256": "597fc4cbcf41365c2a124466f1345fffa5152a553b56f137fd04c58122f00e10"
+    }
+  ],
+  "scenario_precedence": {
+    "evaluation_order": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "interpretation": "Fallback/evaluation order, not strict exclusivity of which scenarios may occur during one day.",
+    "same_day_cooccurrence_supported": true,
+    "cooccurrence_evidence": [
+      "13:20-13:27",
+      "16:04-16:21"
+    ],
+    "missed_opportunity_note": "If one opportunity is missed, another variable may still appear later in the same day.",
+    "execution_guard": "Once a variable has been traded, do not continue searching for another; after TP or SL, leave the market.",
+    "session_plan_verbatim": "One trade per day; if both sessions are traded, one trade per session.",
+    "poor_conditions": "If overall conditions are poor, do not trade."
+  },
+  "model_direction_and_timeframes": {
+    "m1_m2_trend_alignment": "The speaker says it is ideal for M1 and M2 trades to be in the trend direction; this is an ideal/preference, not a universal hard veto.",
+    "m3_character": "Retracement fallback after expansion without a valid continuation entry.",
+    "m3_counter_directional_example": {
+      "date": "2026-08-20",
+      "timeframe": "30s",
+      "direction": "long",
+      "global_context": "more bearish than bullish",
+      "closed_pnl_points": 35.0,
+      "visual_risk_reward_sequence": [
+        0.6,
+        0.84
+      ],
+      "interpretation": "One counter-directional retracement illustration; no general countertrend permission or Daily Bias override is established."
+    },
+    "htf_context": "The 1H/4H/15m statement is explicitly phrased for a 1m entry. The worked M3 example is shown on 30s; do not hardcode 1m as the universal execution timeframe.",
+    "m2_poi_example": {
+      "poi_timeframe": "5m",
+      "poi": "FVG",
+      "entry_timeframe": "1m",
+      "entry_reference": "IFVG sell",
+      "unique_fvg_on_path_to_target": true,
+      "interpretation": "Specific worked example, not a universal timeframe or FVG-ranking rule."
+    }
+  },
+  "source_spans": [
+    {
+      "start": "09:32",
+      "end": "10:43",
+      "topic": "M1 / apertura",
+      "finding": "M1 se presenta como la variable preferida: apertura, toma/manipulacion de liquidez, reaccion a POI/FVG, IFVG y objetivo claro; el ejemplo temprano se ubica aproximadamente entre 09:30 y 10:00 ET.",
+      "evidence": "Descript ASR + subtitulos automaticos + diagramas 4K",
+      "scope": "Regla y ejemplo 2026; ventana horaria orientativa."
+    },
+    {
+      "start": "10:43",
+      "end": "11:40",
+      "topic": "M2 / expansion y continuacion",
+      "finding": "Si M1 no ofrece una entrada temprana, puede haber manipulacion anterior (por ejemplo 08:00-08:15) o ninguna; si hay expansion, se espera retroceso y continuacion. El ejemplo POI es FVG 5m y entrada IFVG 1m.",
+      "evidence": "Descript ASR + subtitulos automaticos + 4K Model 2",
+      "scope": "La pareja 5m/1m es un ejemplo, no una exigencia universal."
+    },
+    {
+      "start": "11:42",
+      "end": "12:39",
+      "topic": "M3 / retroceso",
+      "finding": "Si la expansion no produce una buena entrada de continuacion, se busca el retroceso. El orador resume las variables como toma de liquidez e IFVG; si las condiciones generales son malas, no opera.",
+      "evidence": "Descript ASR + subtitulos automaticos + 4K Model 3",
+      "scope": "Fallback de escenario, no senal automatica."
+    },
+    {
+      "start": "13:20",
+      "end": "13:27",
+      "topic": "Coocurrencia",
+      "finding": "El orador dice que en el ejemplo del dia anterior se dieron dos variables y que, si se perdia una operacion, quedaba la posibilidad de tomar la otra.",
+      "evidence": "Descript ASR + subtitulos automaticos",
+      "scope": "Coocurrencia verbal en una jornada; no prueba simultaneidad de entradas ni habilita varias operaciones."
+    },
+    {
+      "start": "13:28",
+      "end": "13:53",
+      "topic": "Contexto HTF",
+      "finding": "El analisis empieza en temporalidades grandes; si la ejecucion es en 1m, se debe entender la tendencia/contexto de 1H, 4H y 15m.",
+      "evidence": "Descript ASR + subtitulos automaticos",
+      "scope": "La frase condiciona el ejemplo a una entrada en 1m; no convierte 1m en temporalidad universal."
+    },
+    {
+      "start": "14:04",
+      "end": "15:42",
+      "topic": "Mecanica M3",
+      "finding": "El ejemplo describe un minimo alcanzado sin cierre por debajo, recuperacion por encima de un maximo relevante, reaccion a FVG/POI, invalidacion del FVG como IFVG de entrada y objetivo en FVGs aun no alcanzados.",
+      "evidence": "Descript ASR + subtitulos automaticos + secuencia visual 4K",
+      "scope": "No establece selector universal de swing/POI ni criterio cuerpo/mecha definitivo para 2026."
+    },
+    {
+      "start": "15:20",
+      "end": "15:42",
+      "topic": "Ejemplo M3 contradirreccional",
+      "finding": "El ejemplo visual 4K del 20-ago-2026 es un long en 30s; el audio describe la direccion global como mas bajista que alcista.",
+      "evidence": "Audio/ASR + manifest visual 4K",
+      "scope": "Un ejemplo de retroceso contradirreccional; no permiso general contra tendencia."
+    },
+    {
+      "start": "16:04",
+      "end": "16:21",
+      "topic": "M3 y M1 en la misma jornada",
+      "finding": "El orador identifica que se dio la tercera variable y tambien la primera; describe M1 como una venta a favor de la tendencia bajista.",
+      "evidence": "Descript ASR + subtitulos automaticos",
+      "scope": "Evidencia verbal; no hay frame 4K especifico de 16:04-16:21 en el paquete revisado para medir niveles/POI."
+    },
+    {
+      "start": "17:18",
+      "end": "17:45",
+      "topic": "Ejemplo POI de M2",
+      "finding": "El ejemplo identifica FVG 5m como POI; el precio entra y aparece IFVG 1m para venta. Se menciona un unico FVG en el camino al objetivo.",
+      "evidence": "Subtitulos automaticos + 4K Model 2",
+      "scope": "Ejemplo concreto, no regla universal de timeframe o ranking de FVG."
+    },
+    {
+      "start": "18:30",
+      "end": "18:45",
+      "topic": "Limite de ejecucion",
+      "finding": "Si ya se tomo una variable al inicio, no se busca otra; con TP o stop loss se abandona el mercado.",
+      "evidence": "Descript ASR + subtitulos automaticos",
+      "scope": "Limite de ejecucion; coocurrencia no significa apilar operaciones."
+    },
+    {
+      "start": "19:29",
+      "end": "19:30",
+      "topic": "Direccion M1/M2",
+      "finding": "El orador dice que lo ideal es que M1 y M2 vayan a favor de la tendencia.",
+      "evidence": "Descript ASR + subtitulos automaticos",
+      "scope": "Se conserva como ideal/preferencia, no como veto matematico universal."
+    },
+    {
+      "start": "20:05",
+      "end": "20:30",
+      "topic": "Plan y sesiones",
+      "finding": "El plan indica 0.5%-0.7% de riesgo por operacion, un trade al dia, un TP o stop y salir; si se operan ambas sesiones, un trade por sesion.",
+      "evidence": "Descript ASR + subtitulos automaticos + slide 4K",
+      "scope": "Se conserva la redaccion del plan; no se reinterpreta como permiso para reentradas."
+    }
+  ],
+  "transcription_discrepancies": [
+    {
+      "time": "10:02",
+      "descript_asr": "IFBG",
+      "youtube_caption": "IFVG",
+      "treatment": "Use IFVG as the working term after cross-check; both transcripts remain automatic."
+    },
+    {
+      "time": "17:18-17:30",
+      "descript_asr": "A phrase rendered as 4H de cinco minutos",
+      "youtube_caption_and_4k_visual": "5-minute FVG POI",
+      "treatment": "Use 5m FVG for this example because caption and 4K chart timeframe agree; do not use the isolated ASR rendering."
+    }
+  ],
+  "methodology_boundary": [
+    "Scenario co-occurrence is supported by source narration, but the 16:04-16:21 M1 example is not separately adjudicated at chart/price level in the extracted 4K frame set.",
+    "The 1H/4H/15m context gate is spoken in the context of a 1m entry; the worked M3 example is 30s.",
+    "The M1/M2 trend statement is expressed as lo ideal; do not strengthen it into a hard mathematical condition.",
+    "The 20-Aug M3 counter-directional long is one example only; general M3 eligibility and relationship to Daily Bias remain unresolved.",
+    "No human-verified transcript, exact 1H/4H replay, exact POI prices, general FVG ranking, 2026 wick-vs-body IFVG rule, or source-matched replay of the six local events is supplied by this refinement.",
+    "F01-07 remains partial; no automatic scenario detector, signal, backtest trade or live order is authorized."
+  ],
+  "summary": {
+    "scenario_order": "M1 -> M2 -> M3",
+    "strict_mutual_exclusivity": false,
+    "same_day_cooccurrence": true,
+    "one_trade_guard_preserved": true,
+    "m1_m2_trend_ideal_preserved": true,
+    "m3_general_countertrend_rule": false,
+    "m3_30s_example_verified": true,
+    "m2_5m_fvg_to_1m_ifvg_example_verified": true,
+    "manual_adjudications_created": 0,
+    "trade_signals": 0,
+    "backtest_trades": 0,
+    "live_orders": 0
+  }
+}

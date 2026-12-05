@@ -152,10 +152,10 @@
       "acceptance": "Distinguir regla vigente de ejemplo; verificar audio y marcos.",
       "review_status": "partial",
       "source_frame_reference": "Primary 4K manifest reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json; M3 20-Aug 30s frames 15:20-15:28 in reports/fede_definitive_2026_model3_context_sequence_2026-12-05/manifest.json; separate 15:31 19-Aug 1m short in primary 4K manifest; M2 5m FVG -> 1m IFVG frames 17:24-18:24 in reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json; historical Day47 frames in reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json",
-      "source_rationale": "Primary 2026 source 13:28-13:53 requires understanding 1H/4H/15m context before a 1m entry, but does not show a continuous 1H/4H replay or define a weighting formula. New 4K frames at 17:24-17:30 show the M2 chart on 5m with a FVG POI entered; 17:33-17:42 switch to 1m for an IFVG sell reference and identify one unique FVG on the path to target. New 4K frames at 15:20/15:25 show the 20-Aug M3 30s example as a long (target 35, stop 58.25 then 41.50, P&L +35, visual R:R 0.60 then 0.84); the 15:28 audio says about 1:1 and describes global context as more bearish. This is one counter-directional retracement example, not a universal rule. The 15:31 short tool is a separate 19-Aug chart and is not the 20-Aug M3 position. Day47 is historical 2025 corroboration only; PDCC is not mandatory in definitive 2026.",
+      "source_rationale": "Primary 2026 source 13:28-13:53 requires understanding 1H/4H/15m context before a 1m entry, but does not show a continuous 1H/4H replay or define a weighting formula. New 4K frames at 17:24-17:30 show the M2 chart on 5m with a FVG POI entered; 17:33-17:42 switch to 1m for an IFVG sell reference and identify one unique FVG on the path to target. New 4K frames at 15:20/15:25 show the 20-Aug M3 30s example as a long (target 35, stop 58.25 then 41.50, P&L +35, visual R:R 0.60 then 0.84); the 15:28 audio says about 1:1 and describes global context as more bearish. This is one counter-directional retracement example, not a universal rule. The 15:31 short tool is a separate 19-Aug chart and is not the 20-Aug M3 position. Day47 is historical 2025 corroboration only; PDCC is not mandatory in definitive 2026.\n\nAdditional 2026 source cross-check: 13:20-13:27 says two variables occurred in the same day; 16:04-16:21 names M3 and M1 in that example. 18:30-18:45 supplies the execution guard: after one variable is taken, do not keep searching; TP or SL means leave. 19:29-19:30 says M1/M2 ideally align with trend. This corrects any interpretation that the scenario labels are strictly mutually exclusive; it does not authorize multiple trades after one has been taken.",
       "reference_levels": null,
       "information_available_at": null,
-      "reviewer_conclusion": null,
+      "reviewer_conclusion": "M1 -> M2 -> M3 is an evaluation/fallback order, not strict same-day exclusivity: the 2026 source says two variables occurred on one day and identifies M3 and M1 in that example. If one opportunity is missed, another may appear; once a trade is taken, do not continue searching, and leave after TP or SL. M1/M2 are ideally in trend direction. M3 remains a manual retracement with one counter-directional 30s long example, not a general countertrend rule. F01-07 remains partial pending human-verbatim audio, exact HTF replay/levels and general M3 eligibility.",
       "supplementary_source_spans": [
         {
           "source": "IzV6U0RjU7k",
@@ -174,6 +174,36 @@
           "start": "00:34",
           "end": "12:12",
           "reason": "Historical Day47 top-down ladder, Daily Bias/PDCC checklist and 1H POI trade example; version-scoped to 2025."
+        },
+        {
+          "source": "IzV6U0RjU7k",
+          "start": "13:20",
+          "end": "13:27",
+          "reason": "Same-day co-occurrence: two variables occurred; a missed opportunity could be followed by another."
+        },
+        {
+          "source": "IzV6U0RjU7k",
+          "start": "16:04",
+          "end": "16:21",
+          "reason": "The speaker identifies M3 and M1 in the same example day; the M1 sale is described as trend-aligned."
+        },
+        {
+          "source": "IzV6U0RjU7k",
+          "start": "18:30",
+          "end": "18:45",
+          "reason": "Execution guard: after taking one variable, do not search for another; leave after TP or SL."
+        },
+        {
+          "source": "IzV6U0RjU7k",
+          "start": "19:29",
+          "end": "19:30",
+          "reason": "M1/M2 are ideally in trend direction; preserve the wording as a preference."
+        },
+        {
+          "source": "IzV6U0RjU7k",
+          "start": "20:05",
+          "end": "20:30",
+          "reason": "Source-stated daily/session trade limit and risk plan."
         }
       ]
     },
