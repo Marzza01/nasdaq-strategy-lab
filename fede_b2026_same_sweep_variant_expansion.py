@@ -18,6 +18,10 @@ from fede_b2026_priority_chronology_audit import audit_candidate
 import fede_b2026_priority_event_time_context as event_context
 from fede_b2026_priority_event_time_context import select_group_primary_candidates
 from fede_b2026_manual_adjudication_packet import build_packet, MANUAL_DECISION_FIELDS
+from fede_2026_ifvg import (
+    IFVG_RULE_SOURCE_VERSION, IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026,
+    IFVG_RULE_STATUS_FOR_DEFINITIVE_2026,
+)
 from fede_b2026_visual_review import (
     load_source_frames,
     _daily_weekly_bars_as_of,
@@ -444,6 +448,9 @@ def build_report() -> dict:
         "source_video_unmatched_events": int(packet["source_video_match_status"].eq(
             "not_matched_in_reviewed_definitive_2026_video"
         ).sum()),
+        "ifvg_detector_source_version": IFVG_RULE_SOURCE_VERSION,
+        "ifvg_rule_confirmed_for_definitive_2026": IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026,
+        "ifvg_rule_status_for_definitive_2026": IFVG_RULE_STATUS_FOR_DEFINITIVE_2026,
         "unselected_same_sweep_variants": int(len(set(event_ids) - packet_variant_ids)),
         "earliest_ifvg_tie_groups": int((packet["earliest_ifvg_tie_count"].astype(int) > 1).sum()),
         "same_window_candidate_rows": int(chronology["same_window_sequence"].sum()),
@@ -489,7 +496,7 @@ def build_report() -> dict:
         },
         "source_boundary": {
             "fvg_age_limit": "No universal maximum FVG age is defined in the reviewed definitive-2026 source; old FVGs are flagged for manual relevance review, not auto-rejected.",
-            "ifvg_body_close": "The source review still lists the exact 2026 body-close requirement as unresolved; this audit checks the source candle close against the FVG boundary but does not claim the complete Fede entry rule is confirmed.",
+            "ifvg_body_close": "The candidate timestamps use the strict body-close detector from the historical Fede Bootcamp Day 28 / 2025 IFVG source. The definitive-2026 video says the FVG is invalidated but does not specify body-close versus wick-only invalidation. This is an engineering proxy, not a confirmed 2026 rule; manual adjudication remains required.",
             "htf_context": "The definitive-2026 source requires understanding 1H, 4H and 15m context before low-timeframe execution; these OHLC snapshots are causal inputs, not Daily Bias or structure adjudications.",
         },
     }
@@ -531,6 +538,9 @@ def render_markdown(report: dict) -> str:
         f"- Eventos de liquidez únicos en el paquete: {s['manual_packet_unique_events']}.",
         f"- Eventos con replay cotejado contra el video original de Fede: {s['source_video_matched_events']}/6.",
         f"- Eventos sin replay emparejado en el video original: {s['source_video_unmatched_events']}/6.",
+        f"- Base del detector IFVG usado para generar candidatos: {s['ifvg_detector_source_version']}.",
+        f"- Regla de cierre corporal confirmada como regla definitiva 2026: {s['ifvg_rule_confirmed_for_definitive_2026']}.",
+        f"- Estado de invalidación IFVG 2026: {s['ifvg_rule_status_for_definitive_2026']}.",
         f"- Variantes preservadas en el paquete: {s['manual_packet_variant_ids']}.",
         f"- Variantes del mismo barrido aún omitidas: {s['unselected_same_sweep_variants']}.",
         f"- Grupos con empate de disponibilidad IFVG más temprana: {s['earliest_ifvg_tie_groups']}.",
@@ -616,7 +626,7 @@ def render_markdown(report: dict) -> str:
         "",
         "## Límite metodológico de la fuente",
         "",
-        "La estrategia definitiva 2026 exige comprender el contexto de 1H, 4H y 15m y usar un FVG/POI relevante seguido de un IFVG como referencia de entrada. La fuente revisada no define una antigüedad máxima universal para un FVG. También sigue sin quedar resuelto si la regla 2026 exige exactamente un cierre de cuerpo más allá del límite del FVG; el chequeo OHLC de este informe solo verifica la geometría de los candidatos, no certifica toda la regla de entrada.",
+        "La estrategia definitiva 2026 exige comprender el contexto de 1H, 4H y 15m y usar un FVG/POI relevante seguido de un IFVG como referencia de entrada. La fuente revisada no define una antigüedad máxima universal para un FVG. El detector que generó los IFVG candidatos usa el cierre corporal estricto de la lección histórica Bootcamp Day 28 / 2025. El video definitivo 2026 dice que el FVG se invalida, pero no especifica en el pasaje revisado si exige cierre de cuerpo o si basta una penetración por mecha. Por tanto, el cierre corporal es un proxy de ingeniería heredado, no una regla 2026 confirmada. El chequeo OHLC solo verifica geometría y cronología.",
         "",
         "Los conteos de FVG geométricos y sin tocar son diagnósticos, no etiquetas de claridad ni filtros de Fede. El Daily Bias, la estructura HTF, el POI relevante, el modelo M1/M2/M3, el objetivo real, la entrada, el stop, BE y TP siguen sin adjudicarse.",
         "",

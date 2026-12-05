@@ -9,6 +9,9 @@ Fecha: 2026-12-05
 - Eventos de liquidez únicos en el paquete: 6.
 - Eventos con replay cotejado contra el video original de Fede: 0/6.
 - Eventos sin replay emparejado en el video original: 6/6.
+- Base del detector IFVG usado para generar candidatos: Fede Bootcamp Day 28 / historical 2025.
+- Regla de cierre corporal confirmada como regla definitiva 2026: False.
+- Estado de invalidación IFVG 2026: unresolved_body_vs_wick.
 - Variantes preservadas en el paquete: 11.
 - Variantes del mismo barrido aún omitidas: 0.
 - Grupos con empate de disponibilidad IFVG más temprana: 1.
@@ -93,7 +96,7 @@ Los once gráficos tienen cinco paneles de contexto (semanal, diario, 4H, 1H y 1
 
 ## Límite metodológico de la fuente
 
-La estrategia definitiva 2026 exige comprender el contexto de 1H, 4H y 15m y usar un FVG/POI relevante seguido de un IFVG como referencia de entrada. La fuente revisada no define una antigüedad máxima universal para un FVG. También sigue sin quedar resuelto si la regla 2026 exige exactamente un cierre de cuerpo más allá del límite del FVG; el chequeo OHLC de este informe solo verifica la geometría de los candidatos, no certifica toda la regla de entrada.
+La estrategia definitiva 2026 exige comprender el contexto de 1H, 4H y 15m y usar un FVG/POI relevante seguido de un IFVG como referencia de entrada. La fuente revisada no define una antigüedad máxima universal para un FVG. El detector que generó los IFVG candidatos usa el cierre corporal estricto de la lección histórica Bootcamp Day 28 / 2025. El video definitivo 2026 dice que el FVG se invalida, pero no especifica en el pasaje revisado si exige cierre de cuerpo o si basta una penetración por mecha. Por tanto, el cierre corporal es un proxy de ingeniería heredado, no una regla 2026 confirmada. El chequeo OHLC solo verifica geometría y cronología.
 
 Los conteos de FVG geométricos y sin tocar son diagnósticos, no etiquetas de claridad ni filtros de Fede. El Daily Bias, la estructura HTF, el POI relevante, el modelo M1/M2/M3, el objetivo real, la entrada, el stop, BE y TP siguen sin adjudicarse.
 
