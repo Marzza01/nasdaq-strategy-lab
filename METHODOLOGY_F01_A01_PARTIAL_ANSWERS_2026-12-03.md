@@ -125,3 +125,8 @@ Day22 independently defines Daily internal liquidity as Daily FVGs and Daily ext
 ### F01-05 - Day37 / Day22 / Day9 bias-preservation cross-check (2026-12-05)
 
 Day37's split-bias example has 4H bearish but failing to make lower lows while 1H/15m are bullish; Fede asks for more confirmation such as 5m CISD and says not to descend to lower timeframes if 4H is unclear. A later separate Day37 example considers a limited long toward the first swing high after 15m FVG respect and 1m FVG behavior. Day22 shows that a swing-high take and failure to make a higher high did not itself break Daily structure down; the broader bias remains bullish in that example. Day9's close-plus-displacement BOS rule is historical 2025, not a definitive-2026 universal rule. F01-05 remains partial.
+
+
+### F01-01 / F01-02 / F01-04 - protected swing and SMT lifecycle cross-check (2026-12-05)
+
+Day26's single bearish Protected High example combines HTF-aligned SMT, a downside structure break and medium-timeframe FVG/POI reaction; the 2025 checklist's separate Protected Low example combines a sell-side sweep, 5m FVG reaction and lower-timeframe IFVG, while its negative example lacks the prior sweep. These are not proven symmetric. Day26 separately says SMT confluence expires after the intended objective is reached and its former level becomes liquidity; that does not define protected-swing expiry. Exact swing selection, invalidation/expiry and definitive-2026 applicability remain unresolved. F01 stays partial.
