@@ -229,8 +229,8 @@
       "source_url": "https://www.youtube.com/watch?v=1lyqcNHUeo8&t=160s",
       "evidence_kind": "primary_video_visual_plus_automatic_caption_plus_original_audio_acquired_not_transcribed",
       "evidence_reference": "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md; reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json; reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json",
-      "provisional_answer": "Historical sources support a Daily -> 4H -> 1H/15m top-down read, but the exact external-swing selector remains manual. Day47 treats a relevant Daily swing low as external liquidity; it calls the previous-day high a very relevant 4H swing high/external-liquidity area; and follows the 1H swing high that caused the relevant lower low. A 1H causal-high break can change the 1H read while 4H remains bearish; lower-timeframe breaks against Daily/4H can be internal and do not automatically reverse the higher timeframe. Day47 also shows a prior Daily candle close above a reference high while Daily structure remains bearish, so PDCC alone is not the full bias. June/July 2025 sources add PDCC and 4H trend/liquidity methods that can act in conjunction; the July example supplies a 4H causal-low/FVG sequence. The 2024 A+ adjacent-candle swing example is historical only. None of these sources defines a universal Daily/4H/1H swing selector or resolves the Day22 Weekly/Daily conflict; the definitive 2026 strategy still does not establish a mandatory PDCC formula.",
-      "missing_evidence": "Exact selected Daily external swing and 4H/1H causal/protected swing in each formal chart case; human-verbatim audio review for June/July auto-caption sources; independent adjudication of the Day22 Weekly/Daily conflict. No pivot width, universal causal-swing selector or protected-swing transition rule may be inferred.",
+      "provisional_answer": "Historical sources support a Daily -> 4H -> 1H/15m top-down read, but the exact external-swing selector remains manual. Day47 treats a relevant Daily swing low as external liquidity; it calls the previous-day high a very relevant 4H swing high/external-liquidity area; and follows the 1H swing high that caused the relevant lower low. Day9 adds a 2025 causal-swing example: in a bearish 15m read, Fede points to the high that caused the lower low; in a bullish example he watches the low that caused the higher high, and says the movement between the higher low and higher high is internal structure when price never displaces below that causal low. Day8 adds HH/HL trend continuity and a historical wick-vs-close example. A 1H causal-high break can change the 1H read while 4H remains bearish; lower-timeframe breaks against Daily/4H can be internal and do not automatically reverse the higher timeframe. Day47 also shows a prior Daily candle close above a reference high while Daily structure remains bearish, so PDCC alone is not the full bias. June/July 2025 sources add PDCC and 4H trend/liquidity methods that can act in conjunction. None of these sources defines a universal Daily/4H/1H swing selector, pivot width, or protected-swing transition rule; the definitive 2026 strategy still does not establish a mandatory PDCC formula.",
+      "missing_evidence": "Exact selected Daily external swing and 4H/1H causal/protected swing in each formal chart case; exact numerical boundaries; human-verbatim audio review of Day8/Day9/Day47/June-July auto-caption sources; independent adjudication of the Day22 Weekly/Daily conflict. Day9's causal-swing examples do not establish a universal timeframe-specific selector or external-swing algorithm. No pivot width, equal-high/low rule or protected-swing transition may be inferred.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -343,7 +343,33 @@
       "original_audio_acquired": true,
       "descript_transcribed": false,
       "audio_human_verified": false,
-      "full_resolution_visual_reviewed": true
+      "full_resolution_visual_reviewed": true,
+      "day9_historical_crosscheck": {
+        "lesson_day": 9,
+        "title": "Quiebre de Estructuras",
+        "video_id": "SuJNZM2pzmI",
+        "url": "https://www.youtube.com/watch?v=SuJNZM2pzmI",
+        "caption_file": "reports/_source_caption_temp/SuJNZM2pzmI.es.vtt",
+        "caption_language": "es",
+        "caption_type": "automatic YouTube captions",
+        "caption_sha256": "afcc42c3fe7d596fed0b588faa6a1c1287b87234df87d9ab4206d3c5ef92c188",
+        "cue_count": 1280,
+        "timestamps": [
+          "01:08-03:23",
+          "03:47-04:25",
+          "05:04-05:27",
+          "14:33-15:03",
+          "16:34-17:29"
+        ],
+        "observations": [
+          "BOS is continuation; CHoCH/MSS is trend change",
+          "BOS requires full close beyond relevant high/low and displacement in the examples",
+          "bullish example tracks the low that caused the higher high",
+          "bearish 15m example tracks the high that caused the lower low",
+          "movement between the higher low and higher high is called internal structure in the bullish example"
+        ],
+        "version_scope": "historical 2025; not a definitive-2026 universal selector"
+      }
     },
     {
       "id": "F01-02",
@@ -595,8 +621,8 @@
       "source_url": "https://www.youtube.com/watch?v=1lyqcNHUeo8&t=418s",
       "evidence_kind": "primary_video_visual_plus_automatic_caption_plus_original_audio_acquired_not_transcribed",
       "evidence_reference": "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md; reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json; reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json",
-      "provisional_answer": "Day47 says Daily structure/bias is assessed before 4H, 1H and 15m. Lower-timeframe breaks against Daily/4H can be internal; Fede watches the causal swing high that produced the relevant lower low. A 1H break of that high can change the 1H interpretation while 4H remains bearish. July 2025 adds a 4H example where the low that caused the previous higher high was broken, followed by a relevant high break and retracement to an FVG/POI, refined through 1H/30m. The July liquidity-sweep description is price reaching a low but failing to displace below it; it does not state a mandatory candle-close condition. June's checklist places sweeps on 15m/1H/4H and continuation with structure. This is timeframe-scoped evidence, not a deterministic protected-swing or break-qualification algorithm.",
-      "missing_evidence": "Exact selected causal swing and chart boundaries, whether wick or close qualifies each structure break, protected-high/low state transitions, and source-matched event replay. F02 structure adjudication remains required before any event-level detector.",
+      "provisional_answer": "Day47 says Daily structure/bias is assessed before 4H, 1H and 15m. Lower-timeframe breaks against Daily/4H can be internal; Fede watches the causal swing high that produced the relevant lower low. A 1H break of that high can change the 1H interpretation while 4H remains bearish. Day8 (2025) adds a historical HH/HL trend-continuity example: a pullback that does not close below the relevant HL does not, in that example, end the bullish trend. Day9 adds more explicit 2025 terminology: BOS is a continuation break; CHoCH/MSS is a trend-changing break. Fede says a BOS requires a full candle close beyond the relevant high/low and displacement; a wick/reach without displacement is a false break/liquidity event. In the bullish example, the low that caused the higher high is watched; when price never displaces below it, the movement between the higher low and higher high remains internal structure. In a bearish 15m example, the high that caused the lower low is the relevant causal reference aligned with the larger-timeframe bearish read. Day9 describes only a narrow internal-structure exception after unusually large displacement; he calls it lower probability and not recommended. These are historical examples, not a universal 2026 rule. They do not define a deterministic causal-swing selector, pivot width, protected-swing lifecycle or definitive-2026 close-vs-wick qualification.",
+      "missing_evidence": "Exact selected causal swing and chart boundaries in each formal event case; whether definitive 2026 requires body close, wick break or another qualification on each timeframe; protected-high/low state transitions; human-verbatim audio review of Day8/Day9/Day47/June-July 2025; and source-matched event replay. Day9's close-plus-displacement statements are historical 2025 evidence and must not be silently promoted to a universal 2026 rule. F02 structure adjudication remains required.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -716,7 +742,59 @@
       "original_audio_acquired": true,
       "descript_transcribed": false,
       "audio_human_verified": false,
-      "full_resolution_visual_reviewed": true
+      "full_resolution_visual_reviewed": true,
+      "day8_historical_crosscheck": {
+        "lesson_day": 8,
+        "title": "Reconocimiento de Tendencias",
+        "video_id": "gDNUxyVEpdY",
+        "url": "https://www.youtube.com/watch?v=gDNUxyVEpdY",
+        "caption_file": "reports/_source_caption_temp/gDNUxyVEpdY.es.vtt",
+        "caption_language": "es",
+        "caption_type": "automatic YouTube captions",
+        "caption_sha256": "f935e4cb78d16771153c5623d07407b541c404f863afb1df8eab097b74fd03d8",
+        "cue_count": 1032,
+        "timestamps": [
+          "01:12-02:34",
+          "02:34-04:45",
+          "04:03-04:45",
+          "09:14-10:42",
+          "10:42-12:31"
+        ],
+        "observations": [
+          "bullish HH/HL trend example",
+          "no close below relevant HL preserves trend in the illustrated example",
+          "wick-only false break/liquidity take distinguished from close-beyond structural event",
+          "lower-timeframe movement can be a higher-timeframe retracement",
+          "sideways/no-displacement context is not recommended for forced trades"
+        ],
+        "version_scope": "historical 2025; not a definitive-2026 universal rule"
+      },
+      "day9_historical_crosscheck": {
+        "lesson_day": 9,
+        "title": "Quiebre de Estructuras",
+        "video_id": "SuJNZM2pzmI",
+        "url": "https://www.youtube.com/watch?v=SuJNZM2pzmI",
+        "caption_file": "reports/_source_caption_temp/SuJNZM2pzmI.es.vtt",
+        "caption_language": "es",
+        "caption_type": "automatic YouTube captions",
+        "caption_sha256": "afcc42c3fe7d596fed0b588faa6a1c1287b87234df87d9ab4206d3c5ef92c188",
+        "cue_count": 1280,
+        "timestamps": [
+          "01:08-03:23",
+          "03:47-04:25",
+          "05:04-05:27",
+          "14:33-15:03",
+          "16:34-17:29"
+        ],
+        "observations": [
+          "BOS is continuation; CHoCH/MSS is trend change",
+          "BOS requires full close beyond relevant high/low and displacement in the examples",
+          "bullish example tracks the low that caused the higher high",
+          "bearish 15m example tracks the high that caused the lower low",
+          "movement between the higher low and higher high is called internal structure in the bullish example"
+        ],
+        "version_scope": "historical 2025; not a definitive-2026 universal selector"
+      }
     },
     {
       "id": "F01-05",
@@ -920,8 +998,8 @@
       "source_url": "https://www.youtube.com/watch?v=f6s15gIdifA&t=360s",
       "evidence_kind": "timestamped_auto_caption_plus_1080p_visual_crosscheck_plus_daily_ohlc_inventory",
       "evidence_reference": "Day32 captions 00:00:30-01:11, 06:40-07:10 and 07:44-08:13; original 1080p visual excerpts 06:40-08:25; reports/fede_day32_structure_external_visual_evidence_2026-12-05/manifest.json (19 SHA-256-indexed frames); separate 1380m Daily OHLC inventory (88 candidates, 242 pre-decision event-context rows)",
-      "provisional_answer": "Day32 explicitly scopes the terms to Daily: internal range liquidity is a three-candle Daily FVG (the void between three candles); external range liquidity is a relevant Daily swing high or swing low. At 06:40 the source shows MNQ Daily and MES Daily side by side; at 07:20-07:35 it confirms the Nasdaq and S&P 500 panels are both Daily. At 06:50-07:00 MNQ is changed to 4H, where a high/low range and SMT annotation are visible; this is lower-timeframe structure, not the Daily external range. At 07:45 MNQ is temporarily shown on Weekly for a relevant Weekly low, then returns to Daily from 07:50. The 07:44-08:13 captions describe a source-specific external-to-internal sequence and at 08:13 say price is inside an internal-liquidity range. The 07:55-08:25 visuals show hand-drawn swing/reference lines and a boxed zone on MNQ Daily, but do not show an equally explicit, labelled FVG boundary pair on MES. Thus the source confirms the conceptual Daily internal/external types and timeframe nesting, but not the exact numeric upper/lower boundaries of the internal range in both panels.",
-      "missing_evidence": "Human-verbatim audio review; exact selected Daily FVG boundaries and relevant swing high/low in each panel; whether the 08:13 boxed MNQ zone is the same three-candle FVG described earlier; full pre-2026-05-26 Daily history; and source-matched replay of the six events. The 88 geometric candidates are not source-adjudicated for relevance, fill, mitigation, invalidation or target status. F02 remains pending.",
+      "provisional_answer": "Day32 explicitly scopes the terms to Daily: internal range liquidity is a three-candle Daily FVG (the void between three candles); external range liquidity is a relevant Daily swing high or swing low. At 06:40 and 07:20-07:35 MNQ/Nasdaq and MES/S&P 500 are shown side by side on Daily. MNQ is temporarily switched to 4H at 06:50-07:00 and Weekly at 07:45, then returns to Daily from 07:50. The 07:55-08:25 walkthrough draws swing/reference levels and a later boxed zone on the active MNQ Daily panel. A newly extracted 08:13 frame aligns with the automatic-caption phrase that price is inside an internal-liquidity range: MNQ Daily is active and annotated, while MES Daily remains a comparison panel without a matching labelled FVG boundary pair. The source therefore does not establish identical internal ranges for both instruments. The exact numeric upper/lower boundaries, selected Daily FVG and relevant external swing in either instrument remain unconfirmed.",
+      "missing_evidence": "Human-verbatim audio review of Day32 00:00:30-01:11 and 07:44-08:25; exact selected Daily FVG boundaries and relevant swing high/low in each panel; whether the 08:13 boxed MNQ zone is the same three-candle FVG defined earlier; a corresponding explicitly labelled MES FVG boundary pair (not shown in the excerpt); full pre-2026-05-26 Daily history; and source-matched replay of the six events. The 88 geometric candidates are not source-adjudicated for relevance, fill, mitigation, invalidation or target status. F02 remains pending.",
       "preview_references": [
         {
           "video_id": "f6s15gIdifA",
@@ -993,6 +1071,32 @@
             "00:01:18",
             "00:02:11"
           ]
+        }
+      ],
+      "two_chart_visual_adjudication": {
+        "caption_aligned_timestamp": "08:13",
+        "left_panel": {
+          "instrument": "MNQ",
+          "timeframe": "Daily",
+          "active": true,
+          "observed": "hand-drawn horizontal reference levels on the active chart"
+        },
+        "right_panel": {
+          "instrument": "MES",
+          "timeframe": "Daily",
+          "active": false,
+          "observed": "comparison chart visible; no matching labelled FVG boundary pair in the excerpt"
+        },
+        "interpretation": "08:13 internal-liquidity-range narration is aligned to the active MNQ panel; it does not establish identical internal ranges for MNQ and MES",
+        "numeric_boundaries": "not established",
+        "caption_status": "automatic ASR; not human-verbatim verified"
+      },
+      "visual_evidence_references": [
+        {
+          "timestamp": "08:13",
+          "file": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0813.jpg",
+          "resolution": "1920x1080",
+          "sha256": "72447b50a50f4226f3a80709b731aea2d1fa9ce295aac616fb56706d0d0190e7"
         }
       ]
     },

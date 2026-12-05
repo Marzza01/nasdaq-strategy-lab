@@ -100,3 +100,18 @@ For Fede, an unresolved external structure or split bias is not a lower-timefram
 ### F01-07 ? 4K HTF/POI follow-up (2026-12-05)
 
 Superseding source review: FEDE_F01_07_HTF_POI_SOURCE_REVIEW_2026-12-05.md. The definitive 2026 source requires 1H/4H/15m context before 1m execution. New 4K Model2 frames verify 5m FVG POI -> 1m IFVG sell reference. New 4K Model3 frames show a 20-Aug-2026 30s long (target 35, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84) while the speaker describes global direction as more bearish; the audio says approximately 1:1. This is one counter-directional retracement example, not a universal rule. The 15:31 1m short with -37 P&L and R:R 2.55 is a separate 19-Aug chart, not the 20-Aug M3 position. Day47 PDCC/1H POI evidence remains historical 2025 context only. M3 remains manual and F01-07 partial.
+
+
+### F01-06 - Day32 two-chart scope follow-up (2026-12-05)
+
+A new 08:13 frame was extracted from the original Day32 1080p clip and SHA-256 verified. It aligns with the automatic caption that price is inside an internal-liquidity range. The active MNQ Daily panel shows drawn reference levels; MES Daily remains visible as a comparison panel without a matching labelled FVG boundary pair in this excerpt. This does not prove no MES FVG exists; it means the lesson segment does not define one. Day32's explicit concept remains Daily internal liquidity = three-candle FVG and external liquidity = relevant Daily swing high/low. Exact levels, human-verbatim audio and source-matched replay remain open; F01-06 stays partial.
+
+
+### F01-04 - Day8 historical trend-continuity cross-check (2026-12-05)
+
+Day8 (Reconocimiento de Tendencias; gDNUxyVEpdY; Spanish automatic captions) adds a 2025 example: bullish HH/HL trend remains intact while the relevant HL is not closed below; the lesson distinguishes a wick-only false break/liquidity take from a close-beyond event and says lower-timeframe moves can be HTF retracements. This complements Day47's causal swing high example but does not define a universal 2026 BOS/CHoCH close rule or swing selector. F01-04 remains partial.
+
+
+### F01-01 / F01-04 - Day9 structure-break cross-check (2026-12-05)
+
+Day9 (Quiebre de Estructuras; SuJNZM2pzmI; Spanish automatic captions) explicitly distinguishes BOS continuation from CHoCH/MSS trend change. The lesson says BOS requires a full candle close beyond the relevant high/low and displacement; a reach/wick without displacement is a false break/liquidity event. It identifies the low that caused a higher high and the high that caused a lower low as causal references in its bullish/bearish examples, and calls the range between higher low and higher high internal structure when the causal low is not displaced through. A narrow internal-structure exception after unusually large displacement is called lower probability and not recommended. This is 2025 evidence, not a definitive-2026 universal rule. F01-01 and F01-04 remain partial.

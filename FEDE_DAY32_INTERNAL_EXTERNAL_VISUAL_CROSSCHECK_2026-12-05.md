@@ -7,7 +7,7 @@ Video: https://www.youtube.com/watch?v=f6s15gIdifA
 
 ## Scope and evidence quality
 
-This is a source-level cross-check for the unresolved F01-06 question, not a final adjudication of the six event charts. The source captions are automatic and have not been human-transcribed. Two short excerpts were recovered from the original public 1080p video and used to extract 19 timestamped frames. The source video/audio is not copied into Git; the evidence manifest records the excerpt hashes and each committed frame hash.
+This is a source-level cross-check for the unresolved F01-06 question, not a final adjudication of the six event charts. The source captions are automatic and have not been human-transcribed. Two short excerpts were recovered from the original public 1080p video and used to extract 20 timestamped frames. The source video/audio is not copied into Git; the evidence manifest records the excerpt hashes and each committed frame hash.
 
 Manifest: reports/fede_day32_structure_external_visual_evidence_2026-12-05/manifest.json
 
@@ -31,7 +31,9 @@ This defines the type of Daily internal/external area. It does not define a pivo
 
 The automatic captions at 07:44-08:13 describe a source-specific sequence: a relevant Weekly low is swept; price closes above a swing high; price then takes external liquidity, returns toward internal liquidity while respecting the illustrated zones, takes external liquidity again, returns to internal liquidity, and is described at 08:13 as being inside an internal-liquidity range.
 
-The 07:45 visual shows MNQ temporarily on Weekly as the presenter references the relevant Weekly low. From 07:50 onward the left MNQ panel returns to Daily. Frames 07:55-08:25 show hand-drawn swing/reference levels and a later boxed zone on the MNQ Daily panel. The MES panel remains visible as context, but the excerpt does not provide an equally explicit, labelled pair of upper/lower FVG boundaries for MES.
+The 07:45 visual shows MNQ temporarily on Weekly as the presenter references the relevant Weekly low. From 07:50 onward the left MNQ panel returns to Daily. Frames 07:55-08:25 show hand-drawn swing/reference levels and a later boxed zone on the MNQ Daily panel. The MES panel remains visible as a Daily comparison chart, but the excerpt does not provide an equally explicit, labelled pair of upper/lower FVG boundaries for MES.
+
+A new frame at 08:13 was extracted from the original 1080p clip at the caption-aligned moment when the automatic Spanish captions say that price is "dentro de un rango de liquidez interna." The frame shows the left/active MNQ panel on Daily with its drawn horizontal reference levels; the right MES Daily panel remains visible without a matching labelled FVG box or boundary pair. This supports reading the 08:13 statement as commentary on the active MNQ chart, not as proof that both instruments share the same internal range. The wording is still automatic ASR and is not human-verbatim verified.
 
 The sequence is an illustration, not a guaranteed external-to-internal-to-external rule. The 08:13 auto-caption phrase and the exact relationship between the boxed MNQ zone and the previously defined three-candle FVG still require original-audio/chart adjudication.
 
@@ -40,6 +42,7 @@ The sequence is an illustration, not a guaranteed external-to-internal-to-extern
 Day 32's source definition is clear at the Daily level: internal range liquidity is a three-candle Daily FVG; external range liquidity is a relevant Daily swing high or swing low. The 06:40-07:35 visual sequence shows MNQ and MES side by side on Daily, while 4H/1H scaling reveals additional lower-timeframe structures and liquidity areas inside the Daily context. The later MNQ walkthrough illustrates returns from external liquidity toward internal FVG/zone areas.
 
 **The exact numeric upper/lower boundaries of the internal range in each of the two chart panels are not confirmed.** The source excerpt does not show an explicitly labelled matching FVG boundary on both panels, and the exact Daily swing/FVG selected in each event remains manual.
+
 
 ## Remaining evidence required
 
