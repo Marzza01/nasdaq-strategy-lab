@@ -117,3 +117,8 @@ This is a synthesis of historical examples, not a rigid ordered checklist. Day 4
 - Keep automated structure and liquidity detectors gated until six-event chart adjudication and definitive-2026 source confirmation.
 
 No trade signals, backtest trades or live orders were created.
+
+
+## Protected-swing qualification is separate from external-swing selection
+
+Day26's bearish Protected High example uses HTF-aligned SMT, a downside structure break and medium-timeframe FVG/POI reaction; Fede says the high is protected and places the stop above it. The 2025 checklist's separate Protected Low example uses a sell-side sweep, 5m FVG reaction and lower-timeframe IFVG; its negative example lacks the prior liquidity take. These examples are not proven symmetric and do not define a universal Daily/4H/1H external-swing selector or protected-swing lifecycle. Day26 separately says SMT confluence expires when its intended objective is reached and its former level becomes liquidity (17:15-18:04); this is not protected-swing expiry. See FEDE_PROTECTED_SWING_F01_CROSSCHECK_2026-12-05.md.
