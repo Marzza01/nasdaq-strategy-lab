@@ -3,14 +3,13 @@
   "mode": "single_trader_serial",
   "selected_trader": "Fede",
   "active_task_id": "F01",
-  "stage": "F01_2026_visual_crosscheck",
+  "stage": "F01_2026_visual_crosscheck_committed",
   "status": "in_progress",
-  "last_commit": "35de594",
-  "note": "Visual cross-check of the definitive 2026 source completed for frames 09:56, 14:04, 15:01 and 15:31. The source audio asset exists and its hash is verified, but it has not been independently listened to/transcribed. The 2026 Daily Bias formula remains unestablished; no mandatory PDH/PDL filter is promoted. 31 focused tests passed. Next: resolve remaining F01 source evidence; F01-06 waits for F02.",
+  "last_commit": "6b47c4d",
+  "note": "F01 visual cross-check is committed as 6b47c4d; 31 focused tests passed; working tree clean. Daily Bias 2026 formula remains unresolved. Next: investigate valid review of the existing source audio and obtain readable HTF source context.",
   "artifacts": [
     "FEDE_F01_2026_VISUAL_CROSSCHECK_2026-12-04.md",
-    "reports/fede_f01_2026_visual_crosscheck_2026-12-04.json",
-    "test_fede_f01_2026_visual_crosscheck.py"
+    "reports/fede_f01_2026_visual_crosscheck_2026-12-04.json"
   ],
   "history": [
     {
@@ -47,7 +46,19 @@
         "test_fede_f01_2026_visual_crosscheck.py"
       ],
       "commit": "35de594"
+    },
+    {
+      "timestamp_utc": "2026-12-05T00:53:48.826470+00:00",
+      "task_id": "F01",
+      "stage": "F01_2026_visual_crosscheck_committed",
+      "status": "in_progress",
+      "note": "F01 visual cross-check is committed as 6b47c4d; 31 focused tests passed; working tree clean. Daily Bias 2026 formula remains unresolved. Next: investigate valid review of the existing source audio and obtain readable HTF source context.",
+      "artifacts": [
+        "FEDE_F01_2026_VISUAL_CROSSCHECK_2026-12-04.md",
+        "reports/fede_f01_2026_visual_crosscheck_2026-12-04.json"
+      ],
+      "commit": "6b47c4d"
     }
   ],
-  "last_updated_utc": "2026-12-05T00:53:35.454473+00:00"
+  "last_updated_utc": "2026-12-05T00:53:48.826470+00:00"
 }
