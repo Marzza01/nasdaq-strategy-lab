@@ -229,8 +229,8 @@
       "source_url": "https://www.youtube.com/watch?v=1lyqcNHUeo8&t=160s",
       "evidence_kind": "primary_video_visual_plus_automatic_caption_plus_original_audio_acquired_not_transcribed",
       "evidence_reference": "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md; reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json; reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json",
-      "provisional_answer": "Historical sources support a Daily -> 4H -> 1H/15m top-down read, but the exact external-swing selector remains manual. Day47 treats a relevant Daily swing low as external liquidity; it calls the previous-day high a very relevant 4H swing high/external-liquidity area; and follows the 1H swing high that caused the relevant lower low. Day9 adds a 2025 causal-swing example: in a bearish 15m read, Fede points to the high that caused the lower low; in a bullish example he watches the low that caused the higher high, and says the movement between the higher low and higher high is internal structure when price never displaces below that causal low. Day8 adds HH/HL trend continuity and a historical wick-vs-close example. A 1H causal-high break can change the 1H read while 4H remains bearish; lower-timeframe breaks against Daily/4H can be internal and do not automatically reverse the higher timeframe. Day47 also shows a prior Daily candle close above a reference high while Daily structure remains bearish, so PDCC alone is not the full bias. June/July 2025 sources add PDCC and 4H trend/liquidity methods that can act in conjunction. None of these sources defines a universal Daily/4H/1H swing selector, pivot width, or protected-swing transition rule; the definitive 2026 strategy still does not establish a mandatory PDCC formula.",
-      "missing_evidence": "Exact selected Daily external swing and 4H/1H causal/protected swing in each formal chart case; exact numerical boundaries; human-verbatim audio review of Day8/Day9/Day47/June-July auto-caption sources; independent adjudication of the Day22 Weekly/Daily conflict. Day9's causal-swing examples do not establish a universal timeframe-specific selector or external-swing algorithm. No pivot width, equal-high/low rule or protected-swing transition may be inferred.",
+      "provisional_answer": "Historical sources support a Daily -> 4H -> 1H/15m top-down read, but the exact external-swing selector remains manual. Day22 explicitly calls Daily highs/lows external liquidity. Day47 treats a relevant Daily swing low as external liquidity, calls the previous-day high a very relevant 4H swing high/external-liquidity area, and follows the 1H swing high that caused the relevant lower low. Day9 adds causal-swing examples: a bearish 15m high that caused the lower low and a bullish low that caused the higher high; the movement between the higher low and higher high is internal structure when price never displaces below the causal low. Day13 similarly asks which high caused the low, identifies the lower low, and calls the movement inside the causal range internal liquidity. Day26 says a 3m swing low may be less relevant than a previous-day low/Daily swing. These sources support causal and timeframe relevance, but do not define a universal Daily/4H/1H swing selector, pivot width, equal-high/low rule or protected-swing transition.",
+      "missing_evidence": "Exact selected Daily external swing and 4H/1H causal/protected swing in each formal chart case; exact numerical boundaries; human-verbatim audio review of Day8/Day9/Day13/Day22/Day26/Day47/June-July auto-caption sources; independent adjudication of the Day22 Weekly/Daily conflict. No universal timeframe-specific selector, pivot width, equal-high/low rule or protected-swing transition may be inferred.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -369,6 +369,41 @@
           "movement between the higher low and higher high is called internal structure in the bullish example"
         ],
         "version_scope": "historical 2025; not a definitive-2026 universal selector"
+      },
+      "day13_day22_day26_crosscheck": {
+        "sources": {
+          "13": {
+            "day": 13,
+            "title": "Tomas de Liquidez",
+            "video_id": "66XrQphkgbE",
+            "url": "https://www.youtube.com/watch?v=66XrQphkgbE",
+            "caption_file": "reports/_source_caption_temp/66XrQphkgbE.es.vtt",
+            "cue_count": 1338,
+            "caption_sha256": "6fd3c781056d66beacb9fcd59348d991959645e91eafc1004c0babbbb6dae217",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          },
+          "22": {
+            "day": 22,
+            "title": "Daily Bias",
+            "video_id": "pF3-VLd0Tgg",
+            "url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg",
+            "caption_file": "reports/_source_caption_temp/pF3-VLd0Tgg.es.vtt",
+            "cue_count": 2292,
+            "caption_sha256": "5c5d995d3da8d973886442a0e126e06fc278ae62dd73e7247e46ce77aa12d9f9",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          },
+          "26": {
+            "day": 26,
+            "title": "SMT",
+            "video_id": "l568b_-taTY",
+            "url": "https://www.youtube.com/watch?v=l568b_-taTY",
+            "caption_file": "reports/_source_caption_temp/l568b_-taTY.es.vtt",
+            "cue_count": 1152,
+            "caption_sha256": "0d1b233d56cb7f032dd11e59176f2f4f28d9ca9fec425649129f576814e545cb",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          }
+        },
+        "version_scope": "historical 2025 Bootcamp; automatic captions; not definitive-2026 universal rules"
       }
     },
     {
@@ -377,8 +412,8 @@
       "source_url": "https://www.youtube.com/watch?v=b3J2WrpJVa8&t=145s",
       "evidence_kind": "primary_video_visual_plus_automatic_caption_plus_original_audio_acquired_not_transcribed",
       "evidence_reference": "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md; reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json; reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json",
-      "provisional_answer": "PDCC is the previous Daily candle close; PDH/PDL are previous-day high/low references. The July checklist gives examples where a close above PDH supports buys and a close below a low supports sells, but Day47 shows a prior Daily candle close above a reference high while Daily structure remains bearish and Fede says to follow structure. In another Day47 example, a Daily close below PDL leads him to seek a Daily external swing-low objective. June DOL includes Asia/London/PDH/PDL and lists PWH/PWL as relevant liquidity areas. The July 05:08-05:50 PDL sequence remains context-specific and not a universal target reversal. These are contextual inputs, not a standalone binary entry trigger.",
-      "missing_evidence": "Exact numeric PDH/PDL/PDCC values and selected reference swing in each chart; human-verbatim audio review of the context-specific July PDL sequence; precise general rules for how Daily structure, PDCC and 4H context are reconciled.",
+      "provisional_answer": "PDCC is the previous Daily candle close; PDH/PDL are previous-day high/low references. Day22 calls PDH, PDL and PDCC important context, and its example shows price failing to displace to a new higher high after taking a swing high; despite the broader trend still being bullish, Fede considers a move toward PDL. He then notes an order-block reaction, a 4H liquidity take and four untaken highs. The same lesson defines Daily external liquidity as Daily highs/lows and Daily internal liquidity as Daily FVGs, and gives a 1H/4H structure-break plus 4H/Daily FVG reaction example toward Daily internal liquidity. Day26 explicitly says a 3m swing low may be less relevant than a previous-day low/Daily swing low. Day13 says liquidity is above swing highs and below swing lows and illustrates waiting for a lower-timeframe structure break after a sweep. These are contextual inputs whose relevance depends on timeframe, displacement, structure and POI reaction; they are not a standalone binary entry trigger or universal numeric ranking.",
+      "missing_evidence": "Exact numeric PDH/PDL/PDCC values and selected reference swing in each chart; human-verbatim audio review of Day22/Day26/Day13 and the context-specific July PDL sequence; precise general rules for reconciling Daily structure, PDCC and 4H context; universal quantitative relevance scoring.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -477,7 +512,42 @@
       "additional_source_urls": [
         "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=621s",
         "https://www.youtube.com/watch?v=1lyqcNHUeo8&t=160s"
-      ]
+      ],
+      "day13_day22_day26_crosscheck": {
+        "sources": {
+          "13": {
+            "day": 13,
+            "title": "Tomas de Liquidez",
+            "video_id": "66XrQphkgbE",
+            "url": "https://www.youtube.com/watch?v=66XrQphkgbE",
+            "caption_file": "reports/_source_caption_temp/66XrQphkgbE.es.vtt",
+            "cue_count": 1338,
+            "caption_sha256": "6fd3c781056d66beacb9fcd59348d991959645e91eafc1004c0babbbb6dae217",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          },
+          "22": {
+            "day": 22,
+            "title": "Daily Bias",
+            "video_id": "pF3-VLd0Tgg",
+            "url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg",
+            "caption_file": "reports/_source_caption_temp/pF3-VLd0Tgg.es.vtt",
+            "cue_count": 2292,
+            "caption_sha256": "5c5d995d3da8d973886442a0e126e06fc278ae62dd73e7247e46ce77aa12d9f9",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          },
+          "26": {
+            "day": 26,
+            "title": "SMT",
+            "video_id": "l568b_-taTY",
+            "url": "https://www.youtube.com/watch?v=l568b_-taTY",
+            "caption_file": "reports/_source_caption_temp/l568b_-taTY.es.vtt",
+            "cue_count": 1152,
+            "caption_sha256": "0d1b233d56cb7f032dd11e59176f2f4f28d9ca9fec425649129f576814e545cb",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          }
+        },
+        "version_scope": "historical 2025 Bootcamp; automatic captions; not definitive-2026 universal rules"
+      }
     },
     {
       "id": "F01-03",
@@ -485,8 +555,8 @@
       "source_url": "https://www.youtube.com/watch?v=b3J2WrpJVa8&t=169s",
       "evidence_kind": "primary_video_visual_plus_automatic_caption_plus_original_audio_acquired_not_transcribed",
       "evidence_reference": "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md; reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json; reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json",
-      "provisional_answer": "The June checklist places reaction to POI (FVG/OB), liquidity sweep on 15m/1H/4H, continuation with structure, opposing liquidity, IFVG, CISD/FVG retest and SMT in the entry process. Its visual checklist also shows Daily Bias (PDCC), DOL and an IFVG path using 1m/2m/3m. The July screen sequence is Daily Bias Claro -> Liquidity Sweep -> Reaction to FVG (minimum 5m) -> IFVG; its example shows a 5m FVG reaction followed by a 1m IFVG entry. Day22 describes the FVG as a three-candle pattern; the 2026 source describes first/third wick non-overlap and IFVG invalidation as an entry trigger. These sources support source-specific multi-timeframe sequences, not a complete universal FVG lifecycle algorithm.",
-      "missing_evidence": "Exact FVG/IFVG geometric boundaries, mitigation/expiry/invalidation rules across timeframes, and source-matched event replay with exact chart levels. Do not import generic ICT geometry beyond what the source explicitly states.",
+      "provisional_answer": "The June checklist places reaction to POI (FVG/OB), liquidity sweep on 15m/1H/4H, continuation with structure, opposing liquidity, IFVG, CISD/FVG retest and SMT in the entry process. The July screen sequence is Daily Bias Claro -> Liquidity Sweep -> Reaction to FVG (minimum 5m) -> IFVG; its example shows a 5m FVG reaction followed by a 1m IFVG entry. Day22 provides a separate multi-timeframe example: 1H and 4H structure breaks, reaction to a 4H FVG and a Daily FVG, with Daily internal liquidity as the objective. Day13 illustrates waiting for a lower-timeframe structure break after a liquidity take before considering the sell. Day32/Day22 define Daily FVGs as Daily internal liquidity. These sources support source-specific sequences, not a complete universal FVG lifecycle or POI-ranking algorithm.",
+      "missing_evidence": "Exact FVG/IFVG geometric boundaries, mitigation/expiry/invalidation rules across timeframes, exact selected 4H/Daily POIs in the Day22 example, and source-matched event replay with exact chart levels. Do not import generic ICT geometry beyond what the source explicitly states.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -613,7 +683,42 @@
       "original_audio_acquired": true,
       "descript_transcribed": false,
       "audio_human_verified": false,
-      "full_resolution_visual_reviewed": true
+      "full_resolution_visual_reviewed": true,
+      "day13_day22_day26_crosscheck": {
+        "sources": {
+          "13": {
+            "day": 13,
+            "title": "Tomas de Liquidez",
+            "video_id": "66XrQphkgbE",
+            "url": "https://www.youtube.com/watch?v=66XrQphkgbE",
+            "caption_file": "reports/_source_caption_temp/66XrQphkgbE.es.vtt",
+            "cue_count": 1338,
+            "caption_sha256": "6fd3c781056d66beacb9fcd59348d991959645e91eafc1004c0babbbb6dae217",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          },
+          "22": {
+            "day": 22,
+            "title": "Daily Bias",
+            "video_id": "pF3-VLd0Tgg",
+            "url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg",
+            "caption_file": "reports/_source_caption_temp/pF3-VLd0Tgg.es.vtt",
+            "cue_count": 2292,
+            "caption_sha256": "5c5d995d3da8d973886442a0e126e06fc278ae62dd73e7247e46ce77aa12d9f9",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          },
+          "26": {
+            "day": 26,
+            "title": "SMT",
+            "video_id": "l568b_-taTY",
+            "url": "https://www.youtube.com/watch?v=l568b_-taTY",
+            "caption_file": "reports/_source_caption_temp/l568b_-taTY.es.vtt",
+            "cue_count": 1152,
+            "caption_sha256": "0d1b233d56cb7f032dd11e59176f2f4f28d9ca9fec425649129f576814e545cb",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          }
+        },
+        "version_scope": "historical 2025 Bootcamp; automatic captions; not definitive-2026 universal rules"
+      }
     },
     {
       "id": "F01-04",
@@ -998,8 +1103,8 @@
       "source_url": "https://www.youtube.com/watch?v=f6s15gIdifA&t=360s",
       "evidence_kind": "timestamped_auto_caption_plus_1080p_visual_crosscheck_plus_daily_ohlc_inventory",
       "evidence_reference": "Day32 captions 00:00:30-01:11, 06:40-07:10 and 07:44-08:13; original 1080p visual excerpts 06:40-08:25; reports/fede_day32_structure_external_visual_evidence_2026-12-05/manifest.json (19 SHA-256-indexed frames); separate 1380m Daily OHLC inventory (88 candidates, 242 pre-decision event-context rows)",
-      "provisional_answer": "Day32 explicitly scopes the terms to Daily: internal range liquidity is a three-candle Daily FVG (the void between three candles); external range liquidity is a relevant Daily swing high or swing low. At 06:40 and 07:20-07:35 MNQ/Nasdaq and MES/S&P 500 are shown side by side on Daily. MNQ is temporarily switched to 4H at 06:50-07:00 and Weekly at 07:45, then returns to Daily from 07:50. The 07:55-08:25 walkthrough draws swing/reference levels and a later boxed zone on the active MNQ Daily panel. A newly extracted 08:13 frame aligns with the automatic-caption phrase that price is inside an internal-liquidity range: MNQ Daily is active and annotated, while MES Daily remains a comparison panel without a matching labelled FVG boundary pair. The source therefore does not establish identical internal ranges for both instruments. The exact numeric upper/lower boundaries, selected Daily FVG and relevant external swing in either instrument remain unconfirmed.",
-      "missing_evidence": "Human-verbatim audio review of Day32 00:00:30-01:11 and 07:44-08:25; exact selected Daily FVG boundaries and relevant swing high/low in each panel; whether the 08:13 boxed MNQ zone is the same three-candle FVG defined earlier; a corresponding explicitly labelled MES FVG boundary pair (not shown in the excerpt); full pre-2026-05-26 Daily history; and source-matched replay of the six events. The 88 geometric candidates are not source-adjudicated for relevance, fill, mitigation, invalidation or target status. F02 remains pending.",
+      "provisional_answer": "Day32 and Day22 both define Daily internal liquidity as FVGs of the Daily timeframe and external liquidity as Daily highs/lows. Day13 adds that liquidity sits above swing highs and below swing lows, and describes internal liquidity as the movement inside a causal high-to-lower-low range in its example. The Day32 08:13 caption-aligned frame scopes the narrated internal range to the active MNQ Daily chart; the MES Daily comparison panel has no matching labelled FVG boundary pair in that excerpt. The source does not establish identical internal ranges for both instruments. Exact numeric upper/lower boundaries, selected Daily FVG and relevant external swing in either instrument remain unconfirmed.",
+      "missing_evidence": "Human-verbatim audio review of Day32/Day22/Day13; exact selected Daily FVG boundaries and relevant swing high/low in each panel; whether the 08:13 boxed MNQ zone is the same three-candle FVG defined earlier; a corresponding explicitly labelled MES FVG boundary pair (not shown in the excerpt); full pre-2026-05-26 Daily history; and source-matched replay of the six events. The 88 geometric candidates are not source-adjudicated for relevance, fill, mitigation, invalidation or target status. F02 remains pending.",
       "preview_references": [
         {
           "video_id": "f6s15gIdifA",
@@ -1098,7 +1203,42 @@
           "resolution": "1920x1080",
           "sha256": "72447b50a50f4226f3a80709b731aea2d1fa9ce295aac616fb56706d0d0190e7"
         }
-      ]
+      ],
+      "day13_day22_day26_crosscheck": {
+        "sources": {
+          "13": {
+            "day": 13,
+            "title": "Tomas de Liquidez",
+            "video_id": "66XrQphkgbE",
+            "url": "https://www.youtube.com/watch?v=66XrQphkgbE",
+            "caption_file": "reports/_source_caption_temp/66XrQphkgbE.es.vtt",
+            "cue_count": 1338,
+            "caption_sha256": "6fd3c781056d66beacb9fcd59348d991959645e91eafc1004c0babbbb6dae217",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          },
+          "22": {
+            "day": 22,
+            "title": "Daily Bias",
+            "video_id": "pF3-VLd0Tgg",
+            "url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg",
+            "caption_file": "reports/_source_caption_temp/pF3-VLd0Tgg.es.vtt",
+            "cue_count": 2292,
+            "caption_sha256": "5c5d995d3da8d973886442a0e126e06fc278ae62dd73e7247e46ce77aa12d9f9",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          },
+          "26": {
+            "day": 26,
+            "title": "SMT",
+            "video_id": "l568b_-taTY",
+            "url": "https://www.youtube.com/watch?v=l568b_-taTY",
+            "caption_file": "reports/_source_caption_temp/l568b_-taTY.es.vtt",
+            "cue_count": 1152,
+            "caption_sha256": "0d1b233d56cb7f032dd11e59176f2f4f28d9ca9fec425649129f576814e545cb",
+            "caption_status": "Spanish automatic YouTube captions; not human-verbatim verified"
+          }
+        },
+        "version_scope": "historical 2025 Bootcamp; automatic captions; not definitive-2026 universal rules"
+      }
     },
     {
       "id": "F01-07",
