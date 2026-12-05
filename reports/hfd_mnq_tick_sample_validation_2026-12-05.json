@@ -1,0 +1,65 @@
+{
+  "status": "pass",
+  "validation": {
+    "status": "pass",
+    "file": "data\\sample\\hfd\\cme.mnq.tick.MNQZ6.2026-11-09.parquet",
+    "bytes": 16664592,
+    "sha256": "0d2c7066dcd0b174b1ca93f866e820c1ea8df6b9b3f37f399e0f5b58197986c9",
+    "expected_symbol": "MNQZ6",
+    "expected_exchange": "CME",
+    "rows": 3254762,
+    "first_ts": "2026-11-09T00:00:00.002000+00:00",
+    "last_ts": "2026-11-09T23:59:59.858000+00:00",
+    "price_min": 26737.25,
+    "price_max": 28129.25,
+    "volume_sum": 3518110,
+    "trade_count_sum": 3254762,
+    "bid_sz_sum": 1751125,
+    "ask_sz_sum": 1766985,
+    "unclassified_volume": 0,
+    "unclassified_rows": 0,
+    "delta_classification_complete": true,
+    "duplicate_timestamp_rows": 0,
+    "timestamp_order": "nondecreasing; source row order retained",
+    "row_semantics": "one record may represent multiple trades; use trade_count"
+  },
+  "reconciliation": {
+    "status": "pass",
+    "date_utc": "2026-11-09",
+    "tick_rows_in_day": 3254762,
+    "rebuilt_10s_bars": 8280,
+    "supplied_10s_bars": 8280,
+    "matched_bars": 8280,
+    "missing_bars": 0,
+    "extra_bars": 0,
+    "field_mismatches": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0,
+      "trade_count": 0
+    },
+    "max_absolute_difference": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0,
+      "trade_count": 0.0
+    },
+    "compared_fields": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "trade_count"
+    ]
+  },
+  "limitations": [
+    "A free sample validates the file schema and internal bar consistency, not exchange completeness.",
+    "This sample date is not one of the six Fede candidate events.",
+    "No manual model adjudication or trading signal is produced."
+  ]
+}
