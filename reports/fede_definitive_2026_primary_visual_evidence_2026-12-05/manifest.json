@@ -371,7 +371,8 @@
     "Frames are stills from the original screen recording, not exported TradingView chart data or editable chart objects.",
     "Exact price levels, selected swing boundaries and higher-timeframe context are not visible in every model example; do not infer missing labels.",
     "Descript transcript is automatic ASR; source captions are also automatic and are not human-verified.",
-    "One Model 3 example cannot establish a universal countertrend exception or direction relative to Daily Bias."
+    "One Model 3 example cannot establish a universal countertrend exception or direction relative to Daily Bias.",
+    "The 15:31 19-Aug short overlay is not the 20-Aug M3 position; do not compare its 2.55/-37 values with the 15:28 audio."
   ],
   "source_video_1080p": {
     "video_id": "IzV6U0RjU7k",
@@ -601,35 +602,34 @@
   },
   "visual_adjudication": {
     "model3_1531": {
-      "timestamp": "15:31",
-      "frame": "frames_4k/def2026_4k_001531.jpg",
-      "timeframe": "1m",
-      "position_direction": "short",
-      "stop_points": 37.0,
-      "target_points": 94.25,
-      "risk_reward_visual": 2.55,
-      "closed_pnl_points": -37.0,
-      "date_visible": "2026-08-19",
-      "interpretation": "stop above and target below; position closed at stop"
+      "status": "superseded; the 15:31 short is a separate 19-Aug chart, not the 20-Aug M3 example"
     },
     "spoken_risk_reward": {
       "timestamp": "15:28",
-      "value": "1:1",
-      "status": "conflicts with 15:31 visual position tool showing 2.55; preserve discrepancy"
+      "value": "approximately 1:1",
+      "comparison": "20-Aug M3 30s visual shows 0.60 then 0.84; 15:31 19-Aug short shows 2.55 and is a separate chart"
     },
     "chart_date_discontinuity": [
       {
-        "timestamp": "15:01",
+        "timestamp": "15:20-15:28",
         "date_visible": "2026-08-20",
-        "timeframe": "30s"
+        "timeframe": "30s",
+        "model": "M3"
       },
       {
         "timestamp": "15:31",
         "date_visible": "2026-08-19",
-        "timeframe": "1m"
+        "timeframe": "1m",
+        "model_assignment": "not_adjudicated"
+      },
+      {
+        "timestamp": "17:24-18:11",
+        "date_visible": "2026-08-19",
+        "timeframe_sequence": "5m then 1m",
+        "model": "M2"
       }
     ],
-    "prior_1080p_direction_reading": "withdrawn; 4K frame shows a short, not a long",
+    "prior_1080p_direction_reading": "superseded; 20-Aug M3 long is supported by 15:20/15:25 4K frames; 15:31 short is a separate 19-Aug chart",
     "separate_1945_example": {
       "timestamp": "19:45",
       "timeframe": "1m",
@@ -646,6 +646,45 @@
       "exit_after_one_tp": true,
       "exit_after_one_sl": true,
       "if_both_sessions_traded": "one trade per session"
+    },
+    "model3_1520_1525": {
+      "timestamp": "15:20-15:25",
+      "timeframe": "30s",
+      "direction": "long",
+      "date": "2026-08-20",
+      "target_points": 35.0,
+      "stop_points_sequence": [
+        58.25,
+        41.5
+      ],
+      "visual_risk_reward_sequence": [
+        0.6,
+        0.84
+      ],
+      "closed_pnl_points": 35.0,
+      "audio_at_15_28": "approximately 1:1",
+      "global_context_spoken": "more bearish than bullish",
+      "evidence_manifest": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/manifest.json"
+    },
+    "separate_1531_short": {
+      "timestamp": "15:31",
+      "timeframe": "1m",
+      "direction": "short",
+      "date": "2026-08-19",
+      "stop_points": 37.0,
+      "target_points": 94.25,
+      "visual_risk_reward": 2.55,
+      "closed_pnl_points": -37.0,
+      "model_assignment": "not_adjudicated",
+      "not_the_same_event_as": "model3_1520_1525"
+    },
+    "model2_poi_followup": {
+      "manifest": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json",
+      "frame_count": 11,
+      "poi_timeframe": "5m",
+      "poi": "FVG",
+      "entry_timeframe": "1m",
+      "entry_reference": "IFVG sell"
     }
   }
 }

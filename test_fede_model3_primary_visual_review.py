@@ -47,7 +47,7 @@ class FedeModel3PrimaryVisualReviewTests(unittest.TestCase):
 
     def test_day47_source_and_frame_hashes_match(self):
         self.assertEqual(self.m47["source_video"]["video_id"], "IBQs-wdBQ6g")
-        self.assertEqual(self.m47["frame_extraction"]["frame_count"], 14)
+        self.assertEqual(self.m47["frame_extraction"]["frame_count"], 18)
         for item in self.m47["frame_extraction"]["frames"]:
             p = E47 / item["file"]
             self.assertTrue(p.exists(), item["file"])
@@ -56,20 +56,23 @@ class FedeModel3PrimaryVisualReviewTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(b).hexdigest(), item["sha256"], item["file"])
 
     def test_model3_visual_direction_and_loss_are_correctly_scoped(self):
-        self.assertIn("short position", self.report)
+        self.assertIn("20-Aug-2026 30s Model 3 illustration as a long", self.report)
+        self.assertIn("closed P&L: +35.00 points", self.report)
+        self.assertIn("one counter-directional long retracement example", self.report)
+        self.assertIn("different 1m chart dated 19-Aug-2026", self.report)
+        self.assertIn("not the 20-Aug M3 long", self.report)
+        self.assertIn("stop above entry: 37.00 points", self.report)
         self.assertIn("closed P&L: -37.00", self.report)
-        self.assertIn("not a long", self.report)
-        self.assertIn("not establish a universal countertrend permission", self.report)
-        self.assertIn("15:01 30s chart shows 20 August 2026", self.report)
-        self.assertIn("15:31 1m position-tool chart shows 19 August 2026", self.report)
-        self.assertIn("A separate later example at 19:45 shows a 1m position box on a chart dated 17-Aug-2026", self.report)
-        self.assertIn("numeric labels are not legible in the 4K frame", self.report)
-        self.assertIn("full plan slide at 20:31", self.report)
+        self.assertIn("Separate 1m chart dated 17-Aug-2026", self.report)
+        self.assertIn("numeric labels not legible", self.report)
+        self.assertIn("20:31", self.report)
 
     def test_risk_reward_mismatch_is_not_encoded_as_rule(self):
-        self.assertIn("spoken audio at 15:28 says “1:1”", self.report)
-        self.assertIn("position overlay shows 2.55", self.report)
-        self.assertIn("Do not encode either number as a universal risk/reward rule", self.report)
+        self.assertIn("At 15:28 the spoken audio says approximately 1:1", self.report)
+        self.assertIn("visual R:R: 0.60, then 0.84", self.report)
+        self.assertIn("visual R:R: 2.55", self.report)
+        self.assertIn("not the 20-Aug M3 long", self.report)
+        self.assertIn("neither is a universal risk/reward rule", self.report)
 
     def test_2026_and_2025_version_boundary_is_preserved(self):
         self.assertIn("does **not** define a separate Daily Bias formula", self.report)

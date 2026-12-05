@@ -141,7 +141,10 @@
         "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json",
         "test_fede_daily_bias_2025_source_review.py",
         "Day47 visual evidence expanded to 18 SHA-256-indexed frames; added 02:02 4H checklist, 09:21 1H/4H comparison, 19:31 4H/1H context and 22:16 Daily chart.",
-        "Day32 original 1080p visual cross-check: 19 SHA-256-indexed frames at 06:40-08:25; confirms MNQ/MES Daily panels, MNQ 4H range, Weekly low reference and subsequent MNQ Daily annotations. Exact paired FVG boundaries remain unconfirmed."
+        "Day32 original 1080p visual cross-check: 19 SHA-256-indexed frames at 06:40-08:25; confirms MNQ/MES Daily panels, MNQ 4H range, Weekly low reference and subsequent MNQ Daily annotations. Exact paired FVG boundaries remain unconfirmed.",
+        "F01-07 4K visual follow-up: 9 additional original frames at 15:20-16:21 show the 20-Aug-2026 30s M3 long (target 35, stop 58.25 then 41.50, closed P&L +35, R:R 0.60 then 0.84); the 15:28 audio says about 1:1 and global context more bearish. One counter-directional example only; no universal M3 rule.",
+        "F01-07 Model2 POI 4K follow-up: 11 additional original frames at 17:24-18:24 verify 5m FVG POI -> 1m IFVG sell reference and one unique FVG on path to target.",
+        "The 15:31 1m short overlay (stop 37, target 94.25, R:R 2.55, P&L -37) is dated 19-Aug-2026 and separate from the 20-Aug M3 long. Its model assignment remains unadjudicated; do not compare it with the 15:28 audio as the same trade."
       ],
       "evidence_notes": [
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
@@ -216,8 +219,8 @@
         "Split-bias is demonstrated contextually but no universal resolution/eligibility algorithm is given; preserve the 5m CISD/15m reaction/ES SMT examples as source-scoped.",
         "Exact selected swing and POI boundaries/prices remain unadjudicated; 15:01 and 15:31 2026 charts show different dates and cannot be assumed one continuous event.",
         "Descript transcript is automatic ASR and not human-verbatim verified; no human audio check completed.",
-        "Model3 is a retracement setup, but the universal direction relative to a separate Daily Bias is not established; 15:31 visible example is short in a more-bearish global context.",
-        "Audio says 1:1 at 15:28 while 4K position overlay shows 2.55 and closed P&L -37; preserve discrepancy and do not encode fixed R:R.",
+        "M3 is a manual retracement fallback. One 20-Aug 30s example is a long in a more-bearish global context; the separate 15:31 19-Aug short is not that M3 trade. General M3 eligibility/direction relative to a separate Daily Bias remains undefined.",
+        "R:R/date separation: 15:28 audio says about 1:1; 20-Aug M3 visual shows 0.60 then 0.84 with +35 P&L; separate 15:31 19-Aug short shows 2.55 and -37. Preserve both contexts; do not encode fixed R:R.",
         "Day47 PDCC/HTF POI example is historical 2025 context, not evidence of a mandatory 2026 PDCC filter.",
         "June/July 2025 original audio is acquired and hashed but not human-transcribed: Descript monthly allowance was exhausted and no local ASR engine/model is installed. Automatic captions remain provisional.",
         "July 2025 PDL sequence 05:08-05:50 is context-specific: automatic captions describe a possible move toward PDH after price reaches/closes below PDL, then say it is less likely due to the broader bullish trend and stronger FVG reaction. No universal target reversal is established; human audio/chart adjudication remains pending.",

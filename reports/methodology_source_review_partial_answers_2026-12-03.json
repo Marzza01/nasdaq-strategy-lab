@@ -1000,10 +1000,10 @@
       "id": "F01-07",
       "task": "F01",
       "source_url": "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=808s",
-      "evidence_kind": "primary_2026_audio_descript_asr_plus_4k_2160p_visual_plus_secondary_2025_day47_audio_video_and_caption_visual",
-      "evidence_reference": "FEDE_DEFINITIVE_2026_MODEL3_PRIMARY_VISUAL_REVIEW_2026-12-05.md; reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json; FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md; reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json; reports/_source_caption_temp/IBQs-wdBQ6g.es.vtt",
-      "provisional_answer": "The definitive 2026 source says that even when execution is on 1m, the trader must understand the 1H, 4H and 15m trend/context first. The three models are sequential alternatives: Model 1 opening manipulation, then Model 2 continuation, then Model 3 retracement; poor overall conditions still mean no trade. Model 3 uses a liquidity take, reaction to a relevant FVG/POI, an IFVG (an FVG invalidated rather than respected) as entry reference, and an objective at FVGs not yet reached. The 4K 15:31 chart is a 1m short-position illustration: stop above, target below, stop 37 points, target 94.25, visual R:R 2.55 and closed P&L -37.00. This is consistent with the spoken description of a more-bearish global context; it is not a countertrend long or a winning trade. The audio at 15:28 says 1:1, so the visual/audio risk ratio remains inconsistent and no fixed R multiple is encoded. Day47 (2025) is a separate historical example: its screen-shared checklist includes Daily Bias/PDCC; its journal record describes a 1H bearish FVG as POI, Asia lows taken, 1m CISD/BOS, 5m IFVG and a target at the first 15m swing high. That 2025 example is not a mandatory PDCC rule for the definitive 2026 strategy.",
-      "missing_evidence": "Human-verbatim audio review; exact selected swing and POI price boundaries in the 2026 example; source-matched chart replay tying each screenshot to a single continuous event (the 15:01 and 15:31 charts show different dates); general rule for Model3 direction relative to a separate Daily Bias; exact definition of the Model1 QIM acronym. Do not infer PDCC as mandatory for 2026.",
+      "evidence_kind": "primary_2026_audio_descript_asr_plus_4k_2160p_m3_and_m2_visual_crosschecks_plus_secondary_2025_day47_historical_context",
+      "evidence_reference": "FEDE_F01_07_HTF_POI_SOURCE_REVIEW_2026-12-05.md; FEDE_DEFINITIVE_2026_MODEL3_PRIMARY_VISUAL_REVIEW_2026-12-05.md; reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json; reports/fede_definitive_2026_model3_context_sequence_2026-12-05/manifest.json (9 original 4K frames); reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json (11 original 4K frames); FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md; reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json (historical 2025 only)",
+      "provisional_answer": "The definitive 2026 source says that even with a 1m entry the trader must understand 1H, 4H and 15m trend/context first; the examples do not show a continuous 1H/4H replay or a deterministic weighting rule. M1 and M2 are trend-direction scenarios; M3 is a retracement fallback after M1/M2 do not produce a valid entry. New 4K Model2 frames at 17:24-17:30 confirm a 5m FVG POI, price entering that area, then a 1m IFVG sell reference at 17:33-17:42; the speaker also highlights one unique FVG on the path to target. New 4K M3 frames at 15:20/15:25 show a 30s long on 20-Aug-2026: target 35 points, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84. At 15:28 the audio says approximately 1:1 and the speaker describes global direction as more bearish than bullish. Thus one M3 example is a counter-directional long retracement, but this does not establish a universal countertrend rule or Daily Bias override. The 15:31 1m short overlay (stop 37, target 94.25, R:R 2.55, P&L -37) is dated 19-Aug-2026 and is a separate chart context, not the 20-Aug M3 trade. Day47 (2025) is historical only: Daily Bias/PDCC checklist; 1H bearish FVG POI; Asia lows; 1m CISD/BOS; 5m IFVG; first 15m swing high target. PDCC is not mandatory for definitive 2026.",
+      "missing_evidence": "Human-verbatim audio review; exact 1H/4H swing and trend context matched to the 2026 lower-timeframe examples; exact price labels and selected POI/FVG boundaries; general method for choosing among multiple FVGs; whether 2026 IFVG invalidation requires body close; general M3 eligibility and direction/conflict rules relative to a separate Daily Bias; exact model assignment of the separate 15:31 19-Aug short overlay; source-matched replay of the six formal event cases; exact definition of the Model1 QIM acronym. Do not import Day47 PDCC as a mandatory 2026 filter.",
       "preview_references": [
         {
           "video_id": "IzV6U0RjU7k",
@@ -1036,9 +1036,17 @@
             "00:14:14",
             "00:14:48",
             "00:15:01",
+            "00:15:20",
+            "00:15:25",
             "00:15:28",
             "00:15:31",
             "00:17:18",
+            "00:17:27",
+            "00:17:33",
+            "00:17:36",
+            "00:17:42",
+            "00:18:00",
+            "00:18:11",
             "00:18:24"
           ]
         },
@@ -1071,17 +1079,26 @@
       "source_audio_sha256": "4c02826aa915be095525a92e262006aabaae0ef5601aeac304e5b62ec0981d74",
       "source_caption_track_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
       "descript_project_url": "https://web.descript.com/7ed08016-2e15-4725-b320-2f77bd61776f/a06d3",
-      "source_scope_note": "Primary 2026: 13:28-15:46. Supplementary 2026 model architecture: 09:32-12:39; Model2 POI clarification: 17:18-18:40. Historical 2025 Day47 context: 00:34-12:12.",
+      "source_scope_note": "Primary 2026: 13:28-16:21 (HTF context and M3/M1 examples); Model2 POI clarification 17:18-18:40; three-model architecture 09:32-12:39. Historical 2025 Day47 context: 00:34-12:12 only.",
       "model3_visual_adjudication": {
-        "timestamp": "15:31",
-        "timeframe": "1m",
-        "direction": "short",
-        "stop_points": 37.0,
-        "target_points": 94.25,
-        "visual_risk_reward": 2.55,
-        "closed_pnl_points": -37.0,
-        "audio_risk_reward_at_15_28": "1:1",
-        "discrepancy": "audio and visual ratio differ; no universal R:R rule"
+        "timestamp": "15:20-15:28",
+        "timeframe": "30s",
+        "direction": "long",
+        "date": "2026-08-20",
+        "target_points": 35.0,
+        "stop_points_sequence": [
+          58.25,
+          41.5
+        ],
+        "visual_risk_reward_sequence": [
+          0.6,
+          0.84
+        ],
+        "closed_pnl_points": 35.0,
+        "audio_risk_reward_at_15_28": "approximately 1:1",
+        "global_context_spoken": "more bearish than bullish",
+        "interpretation": "one counter-directional M3 retracement illustration; not a universal countertrend rule",
+        "evidence_manifest": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/manifest.json"
       },
       "historical_day47_reference": {
         "video_id": "IBQs-wdBQ6g",
@@ -1335,8 +1352,72 @@
           "file": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001200.jpg",
           "resolution": "1920x1080",
           "scope": "historical_2025_only"
+        },
+        {
+          "timestamp": "15:20",
+          "file": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001520.jpg",
+          "resolution": "3840x2160"
+        },
+        {
+          "timestamp": "15:25",
+          "file": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001525.jpg",
+          "resolution": "3840x2160"
+        },
+        {
+          "timestamp": "15:28",
+          "file": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001528.jpg",
+          "resolution": "3840x2160"
+        },
+        {
+          "timestamp": "17:27",
+          "file": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001727.jpg",
+          "resolution": "3840x2160"
+        },
+        {
+          "timestamp": "17:30",
+          "file": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001730.jpg",
+          "resolution": "3840x2160"
+        },
+        {
+          "timestamp": "17:33",
+          "file": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001733.jpg",
+          "resolution": "3840x2160"
+        },
+        {
+          "timestamp": "17:36",
+          "file": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001736.jpg",
+          "resolution": "3840x2160"
         }
-      ]
+      ],
+      "separate_1531_short_visual_adjudication": {
+        "timestamp": "15:31",
+        "timeframe": "1m",
+        "direction": "short",
+        "date": "2026-08-19",
+        "stop_points": 37.0,
+        "target_points": 94.25,
+        "visual_risk_reward": 2.55,
+        "closed_pnl_points": -37.0,
+        "model_assignment": "not_adjudicated",
+        "interpretation": "separate chart/date; do not attribute to the 20-Aug M3 example or compare with the 15:28 audio as the same position",
+        "evidence_manifest": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json"
+      },
+      "model2_visual_adjudication": {
+        "timestamps": [
+          "17:24",
+          "17:27",
+          "17:30",
+          "17:33",
+          "17:36",
+          "17:42"
+        ],
+        "poi_timeframe": "5m",
+        "poi": "FVG",
+        "entry_timeframe": "1m",
+        "entry_reference": "IFVG for sell",
+        "unique_fvg_on_path_to_target": true,
+        "evidence_manifest": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json"
+      }
     },
     {
       "id": "A01-01",

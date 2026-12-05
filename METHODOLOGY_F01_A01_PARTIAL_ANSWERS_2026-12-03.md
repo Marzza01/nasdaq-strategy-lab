@@ -95,3 +95,8 @@ Missing: Exact anchor times, price endpoints and source-matched tick reconstruct
 ## Consequence for methodology
 
 For Fede, an unresolved external structure or split bias is not a lower-timeframe entry opportunity by itself. For Fabio, an initial conditional reading can be invalidated by subsequent aggression and displacement; repeated lack of progress warrants reassessment rather than a forced entry. These are provisional study interpretations, not new implemented trading rules. No new strategy code, data purchases, economic backtests, parameter tuning or live orders. F01 and A01 stay in progress; the other 26 tasks retain their existing order and statuses.
+
+
+### F01-07 ? 4K HTF/POI follow-up (2026-12-05)
+
+Superseding source review: FEDE_F01_07_HTF_POI_SOURCE_REVIEW_2026-12-05.md. The definitive 2026 source requires 1H/4H/15m context before 1m execution. New 4K Model2 frames verify 5m FVG POI -> 1m IFVG sell reference. New 4K Model3 frames show a 20-Aug-2026 30s long (target 35, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84) while the speaker describes global direction as more bearish; the audio says approximately 1:1. This is one counter-directional retracement example, not a universal rule. The 15:31 1m short with -37 P&L and R:R 2.55 is a separate 19-Aug chart, not the 20-Aug M3 position. Day47 PDCC/1H POI evidence remains historical 2025 context only. M3 remains manual and F01-07 partial.

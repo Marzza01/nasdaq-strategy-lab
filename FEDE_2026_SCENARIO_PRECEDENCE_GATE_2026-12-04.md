@@ -20,7 +20,7 @@ fede_2026_scenario_precedence.py accepts only explicit manual tri-state adjudica
 
 - The gate does not detect manipulation, valid entry, expansion, FVG reaction, IFVG or retracement.
 - It does not determine direction, HTF bias, POI quality, exact entry, stop, target or management.
-- M3 remains a manual fallback candidate, not general permission for countertrend trading.
+- M3 remains a manual fallback candidate. One 20-Aug example is a counter-directional long retracement in a more-bearish global context; this single illustration is not general permission for countertrend trading.
 - The six historical 2026 event cases still require source-chart adjudication.
 - No trade, backtest trade, P&L or live order is generated.
 
