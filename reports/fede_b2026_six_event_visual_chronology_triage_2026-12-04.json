@@ -5,14 +5,16 @@
     "unique_events": 6,
     "source_chart_rows": 7,
     "alternative_timeframe_groups": 1,
-    "visual_charts_reviewed": 7,
+    "visual_charts_reviewed": 8,
     "decision_charts_reviewed": 7,
     "one_minute_context_chart_added": "reports\\fede_b2026_chart_review_v2\\at_ifvg\\2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197.svg",
     "one_minute_context_chart_sha256": "1cbf478b6b3a1995b8a8cd3af2b7884d5bfe18fd429f9969b4e5239de2171a92",
-    "review_method": "Rendered all seven at-IFVG decision SVGs at native 1400x760 and visually reviewed them; added a 1m price-context chart for the 2026-07-31 event, but its visual rendering did not complete.",
+    "review_method": "Rendered and visually inspected all seven at-IFVG decision SVGs at native 1400x760; also rendered and visually inspected the 35-bar 1m context SVG for 2026-07-31. The 1m chart corroborates the distinct 10:07 penetration and 10:21 reclaim; the 5m IFVG remains from the separate 5m decision chart.",
     "one_minute_context_bar_count": 35,
     "one_minute_context_event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
-    "one_minute_context_visual_review_status": "file_and_sha256_verified_not_visually_rendered"
+    "one_minute_context_visual_review_status": "visually_reviewed",
+    "one_minute_context_rendered_png": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197_rendered.png",
+    "one_minute_context_rendered_png_sha256": "755E82A92AAF720DA1D35A5F548B2024029601AF0D75D5DC59E7D44677B2C223"
   },
   "summary": {
     "within_candidate_window_distinct_bar_sequence": 1,
@@ -124,7 +126,7 @@
       "target_proxy_price": 28410.0,
       "target_proxy_distance_points": 159.25,
       "visual_chronology_status": "chronology_only_pass_candidate",
-      "visual_note": "The 5m decision chart visually confirms the 10:07 penetration below 28212.50, 10:21 reclaim and 10:30 5m IFVG close at 28250.75 on distinct bars. The 1m context chart file/hash verified but not visually rendered. Target proxy is previous-day high 28410.00, not confirmed as Fede's target. HTF bias, FVG/POI selection, definitive-2026 IFVG rule, actual entry, stop and target remain unadjudicated.",
+      "visual_note": "The 5m decision chart and 1m context chart visually support the 10:07 penetration below 28212.50 and 10:21 reclaim on distinct bars. The 1m context contains 35 bars and is now visually reviewed; the 10:30 5m IFVG close at 28250.75 remains documented by the 5m decision chart. Target proxy is previous-day high 28410.00, not confirmed as Fede's target. HTF bias, FVG/POI selection, definitive-2026 IFVG rule, actual entry, stop and target remain unadjudicated.",
       "source_rule_adjudication": "pending",
       "visual_crosscheck": {
         "review": "FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md",
@@ -140,7 +142,9 @@
             "role": "1m_context_chart",
             "file": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197.svg",
             "sha256": "1cbf478b6b3a1995b8a8cd3af2b7884d5bfe18fd429f9969b4e5239de2171a92",
-            "visual_review_status": "file_and_hash_verified_not_visually_rendered"
+            "visual_review_status": "visually_reviewed",
+            "rendered_png": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197_rendered.png",
+            "rendered_png_sha256": "755E82A92AAF720DA1D35A5F548B2024029601AF0D75D5DC59E7D44677B2C223"
           }
         ],
         "visual_facts": [
@@ -148,7 +152,7 @@
           "Reclaim 10:21 ET, 14 minutes later, on a distinct bar.",
           "5m IFVG available at 10:30 ET; chart inversion close 28250.75.",
           "Previous-day high 28410.00 is only a target proxy, 159.25 points from inversion close.",
-          "The 1m context chart file/hash is registered but visual rendering did not complete."
+          "The 35-bar 1m context chart was rendered and visually reviewed; it corroborates the 10:07 penetration and 10:21 reclaim on distinct 1m bars."
         ],
         "unresolved": [
           "1H/4H/15m trend context.",

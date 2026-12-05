@@ -16,10 +16,14 @@
     },
     {
       "role": "1m_context_chart",
-      "visual_review_status": "file_and_hash_verified_not_visually_reviewed",
+      "visual_review_status": "visually_reviewed",
       "file": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197.svg",
       "sha256": "1cbf478b6b3a1995b8a8cd3af2b7884d5bfe18fd429f9969b4e5239de2171a92",
-      "bar_count": 35
+      "bar_count": 35,
+      "rendered_png": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197_rendered.png",
+      "rendered_png_sha256": "755E82A92AAF720DA1D35A5F548B2024029601AF0D75D5DC59E7D44677B2C223",
+      "rendering": "Chrome headless, 1400x760",
+      "visual_review_note": "The 35-bar 1m context chart was rendered at 1400x760 and visually inspected. It corroborates the 10:07 ET penetration and 10:21 ET reclaim on distinct 1m bars. The 10:30 ET 5m IFVG remains supported by the separate 5m decision chart; this context review does not adjudicate HTF bias, POI, model assignment, entry, stop or target."
     }
   ],
   "chronology": {
@@ -58,5 +62,6 @@
   "manual_adjudication_increment": 0,
   "trade_signals": 0,
   "backtest_trades": 0,
-  "live_orders": 0
+  "live_orders": 0,
+  "visual_review_observation": "The 35-bar 1m context chart was rendered at 1400x760 and visually inspected. It corroborates the 10:07 ET penetration and 10:21 ET reclaim on distinct 1m bars. The 10:30 ET 5m IFVG remains supported by the separate 5m decision chart; this context review does not adjudicate HTF bias, POI, model assignment, entry, stop or target."
 }
