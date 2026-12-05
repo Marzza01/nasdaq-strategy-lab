@@ -34,6 +34,19 @@ MANUAL_DECISION_FIELDS = [
     "review_status",
 ]
 
+SOURCE_VIDEO_MATCH_STATUS = "not_matched_in_reviewed_definitive_2026_video"
+SOURCE_VIDEO_MATCH_NOTE = (
+    "The reviewed 2026-08-27 definitive strategy video supplies methodology and separate "
+    "examples dated 17/19/20-Aug-2026; none of these six independent sample events is shown "
+    "as a source-matched replay. These charts are local MNQ reconstructions with causal OHLC "
+    "context. Keep source_video_timestamp blank; do not attribute the sample events to Fede's video."
+)
+SOURCE_EVIDENCE_QUALITY = (
+    "local reconstructed MNQ chart + causal OHLC context; not source-video matched; "
+    "2026 primary video is methodology reference only"
+)
+
+
 CONTEXT_FIELDS = [
     "event_time_context_status", "sweep_level_matches_prior_context",
     "target_level_matches_prior_context", "prev_day_high", "prev_day_low",
@@ -131,6 +144,9 @@ def build_packet(
             "candidate_target_name_proxy": primary["candidate_target_name_proxy"],
             "candidate_target_price_proxy": primary["candidate_target_price_proxy"],
             "chart_path": ctx.get("chart_path") or manual.get("chart_path"),
+            "source_video_match_status": SOURCE_VIDEO_MATCH_STATUS,
+            "source_video_match_note": SOURCE_VIDEO_MATCH_NOTE,
+            "evidence_quality": SOURCE_EVIDENCE_QUALITY,
         }
         for field in CONTEXT_FIELDS:
             row[field] = ctx.get(field)

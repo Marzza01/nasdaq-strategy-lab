@@ -123,6 +123,20 @@ class ManualPacketTests(unittest.TestCase):
         self.assertTrue(pd.isna(row["review_status"]))
         self.assertTrue(row["manual_review_required"])
 
+    def test_source_video_match_is_explicit_and_not_inferred(self):
+        chronology, context, template = inputs()
+        packet = build_packet(chronology, context, template)
+        self.assertTrue(packet["source_video_match_status"].eq(
+            "not_matched_in_reviewed_definitive_2026_video"
+        ).all())
+        self.assertTrue(packet["evidence_quality"].str.contains(
+            "not source-video matched"
+        ).all())
+        self.assertTrue(packet["source_video_timestamp"].isna().all())
+        self.assertTrue(packet["source_video_match_note"].str.contains(
+            "none of these six independent sample events"
+        ).all())
+
     def test_review_order_prioritizes_same_bar_before_cross_window(self):
         chronology, context, template = inputs()
         packet = build_packet(chronology, context, template)

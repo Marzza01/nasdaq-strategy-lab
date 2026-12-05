@@ -52,3 +52,8 @@ Date: 2026-12-04
 
 ## Remaining manual adjudication
 Daily bias, protected swing selection, external/internal liquidity, HTF structure, POI, OB/Breaker lifecycle, IFVG body-close confirmation, entry, stop, break-even, take-profit and no-trade conditions remain pending. The manual decision fields remain blank; no signals, backtest trades or live orders were created.
+
+
+## Source-video provenance audit (2026-12-05)
+
+The six events are an independent sample reconstructed from local MNQ market data. The reviewed definitive-2026 Fede video (published 2026-08-27) provides the methodology reference, but the reviewed chart examples are separate August 17, 19 and 20, 2026 examples. None of the six sample dates has a matched replay in that video. The three events dated September 25, October 7 and October 14 also occur after the video's publication date. Therefore source_video_timestamp remains blank intentionally; this is not a missing timestamp to infer. The packet now records source_video_match_status=not_matched_in_reviewed_definitive_2026_video and describes the charts as local MNQ reconstructions. This does not prevent later manual application of the documented methodology, but it prevents attributing the sample charts to Fede or treating them as his narrated examples.
