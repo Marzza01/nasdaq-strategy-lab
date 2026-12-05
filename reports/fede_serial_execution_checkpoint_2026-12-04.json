@@ -3,14 +3,17 @@
   "mode": "single_trader_serial",
   "selected_trader": "Fede",
   "active_task_id": "F01",
-  "stage": "day22_primary_audio_transcribed_and_reviewed",
+  "stage": "day22_primary_audio_visual_adjudicated",
   "status": "in_progress",
-  "last_commit": "18ace82",
-  "note": "Downloaded original public Day22 audio, verified SHA-256, transcribed in Descript, and wrote full timestamped transcript plus source review. Historical Bootcamp Daily Bias now better specified; definitive 2026 PDH/PDL/PDCC rule remains unconfirmed. F01 active; F02 queued.",
+  "last_commit": "d2bf67d",
+  "note": "Day22 original audio and 1080p video acquired; Descript ASR transcript and 26 full-resolution hashed frames reviewed. Screen-shared notes reveal unresolved Weekly/Daily priority inconsistency; spoken guidance supports Daily/4H with Weekly overview. PDCC is Fede's own label; FVG three-candle concept confirmed but geometry incomplete; 27:15 bearish-bias response is student Q&A, not universal rule. F01 remains partial; exact chart levels and selected swings remain unresolved; F02 stays queued.",
   "artifacts": [
-    "FEDE_BOOTCAMP_DAY22_DESCRIPT_PRIMARY_TRANSCRIPT_2026-12-05.md",
     "FEDE_BOOTCAMP_DAY22_DAILY_BIAS_PRIMARY_AUDIO_REVIEW_2026-12-05.md",
-    "test_fede_day22_audio_review.py"
+    "FEDE_BOOTCAMP_DAY22_PRIMARY_VISUAL_ADJUDICATION_2026-12-04.md",
+    "reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json",
+    "test_fede_day22_visual_adjudication.py",
+    "reports/methodology_source_review_partial_answers_2026-12-03.json",
+    "reports/methodology_source_review_questions_2026-12-03.json"
   ],
   "history": [
     {
@@ -97,7 +100,23 @@
         "test_fede_day22_audio_review.py"
       ],
       "commit": null
+    },
+    {
+      "timestamp_utc": "2026-12-05T01:38:19.426603+00:00",
+      "task_id": "F01",
+      "stage": "day22_primary_audio_visual_adjudicated",
+      "status": "in_progress",
+      "note": "Day22 original audio and 1080p video acquired; Descript ASR transcript and 26 full-resolution hashed frames reviewed. Screen-shared notes reveal unresolved Weekly/Daily priority inconsistency; spoken guidance supports Daily/4H with Weekly overview. PDCC is Fede's own label; FVG three-candle concept confirmed but geometry incomplete; 27:15 bearish-bias response is student Q&A, not universal rule. F01 remains partial; exact chart levels and selected swings remain unresolved; F02 stays queued.",
+      "artifacts": [
+        "FEDE_BOOTCAMP_DAY22_DAILY_BIAS_PRIMARY_AUDIO_REVIEW_2026-12-05.md",
+        "FEDE_BOOTCAMP_DAY22_PRIMARY_VISUAL_ADJUDICATION_2026-12-04.md",
+        "reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json",
+        "test_fede_day22_visual_adjudication.py",
+        "reports/methodology_source_review_partial_answers_2026-12-03.json",
+        "reports/methodology_source_review_questions_2026-12-03.json"
+      ],
+      "commit": "d2bf67d"
     }
   ],
-  "last_updated_utc": "2026-12-05T01:16:56.872009+00:00"
+  "last_updated_utc": "2026-12-05T01:38:19.426603+00:00"
 }
