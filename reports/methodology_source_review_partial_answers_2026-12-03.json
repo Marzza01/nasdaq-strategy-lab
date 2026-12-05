@@ -1,5 +1,5 @@
 {
-  "scope": "Partial source answers updated from ten timestamped Spanish auto-caption VTT sources (Days 18/22/26/28/32/34/37/38/47 plus definitive 2026 strategy). Captions provide verbal rule evidence only; exact chart levels, original audio verification and event adjudications remain pending.",
+  "scope": "Partial F01 source answers now include Day22 original audio acquired and transcribed in Descript (ASR, not human-verified) plus 26 full-resolution 1920x1080 visual frames with SHA-256 manifest. Verbal and visual evidence has been strengthened; exact chart labels, selected swings, price levels and event adjudications remain pending. The Day22 Weekly/Daily priority inconsistency is preserved rather than reconciled.",
   "new_preview_sheets": [
     {
       "video_id": "pF3-VLd0Tgg",
@@ -226,11 +226,11 @@
     {
       "id": "F01-01",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=IBQs-wdBQ6g&t=34s",
-      "evidence_kind": "timestamped_auto_caption",
-      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: Day 47 00:34-04:54; Day 32 00:30-01:11",
-      "provisional_answer": "Day 47 describes a top-down sequence of weekly, daily, 4H, 1H, 15m, 5m and 1m. Day 32 defines Daily external liquidity as a relevant swing high/low and Daily internal liquidity as a three-candle FVG. Neither transcript selects the exact external swing for this specific example.",
-      "missing_evidence": "Exact selected swing and price, chart labels, and spoken rationale in the original example; verify which swing caused the relevant displacement.",
+      "source_url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=60s",
+      "evidence_kind": "primary_audio_descript_asr_plus_full_resolution_visual_plus_caption_crosscheck",
+      "evidence_reference": "FEDE_BOOTCAMP_DAY22_PRIMARY_VISUAL_ADJUDICATION_2026-12-04.md; FEDE_BOOTCAMP_DAY22_DESCRIPT_PRIMARY_TRANSCRIPT_2026-12-05.md; reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json; Day22 01:08-09:44",
+      "provisional_answer": "Day22 primary audio and full-resolution visuals establish a Weekly/Daily/4H/1H/15m/lower-timeframe workflow. The speaker verbally says that when Daily differs from Weekly, operate from Daily and 4H and use Weekly as a broad overview. However, the screen-shared notes also contain an earlier Weekly-dominance statement for a Daily BOS against Weekly. This internal inconsistency is unresolved. The lesson does not select the exact external swing or give a deterministic swing selector.",
+      "missing_evidence": "Exact selected external swing, its price and causal rationale in the relevant chart; resolve the written Weekly-dominance vs spoken Daily/4H-priority inconsistency against other primary source versions. Do not infer a pivot-width rule.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -244,7 +244,8 @@
       "final_conclusion": null,
       "eligible_for_trade_signal": false,
       "additional_source_urls": [
-        "https://www.youtube.com/watch?v=f6s15gIdifA&t=30s"
+        "https://www.youtube.com/watch?v=f6s15gIdifA&t=30s",
+        "https://www.youtube.com/watch?v=IBQs-wdBQ6g&t=34s"
       ],
       "caption_references": [
         {
@@ -263,17 +264,51 @@
             "00:00:48",
             "00:00:54"
           ]
+        },
+        {
+          "video_id": "pF3-VLd0Tgg",
+          "timestamps": [
+            "00:01:08",
+            "00:01:58",
+            "00:04:16",
+            "00:06:42",
+            "00:08:00",
+            "00:09:24"
+          ]
         }
-      ]
+      ],
+      "visual_evidence_references": [
+        {
+          "timestamp": "01:58",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000158.jpg"
+        },
+        {
+          "timestamp": "04:16",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000416.jpg"
+        },
+        {
+          "timestamp": "06:42",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000642.jpg"
+        },
+        {
+          "timestamp": "08:00",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000800.jpg"
+        }
+      ],
+      "primary_source_reopened": true,
+      "original_audio_acquired": true,
+      "descript_transcribed": true,
+      "audio_human_verified": false,
+      "full_resolution_visual_reviewed": true
     },
     {
       "id": "F01-02",
       "task": "F01",
       "source_url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=621s",
-      "evidence_kind": "timestamped_auto_caption",
-      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: Day 22 10:21-17:12",
-      "provisional_answer": "Day 22 defines PDH/PDL as the previous daily candle high/low and PDCC as its close. The premarket read compares the close and displacement (or failure to displace) with prior-day extremes and relevant swings. PDCC alone is not a binary Daily Bias rule.",
-      "missing_evidence": "Which exact level was selected in the chart example, when it became relevant, and why; verify the source-matched price levels.",
+      "evidence_kind": "primary_audio_descript_asr_plus_full_resolution_visual_plus_caption_crosscheck",
+      "evidence_reference": "FEDE_BOOTCAMP_DAY22_PRIMARY_VISUAL_ADJUDICATION_2026-12-04.md; FEDE_BOOTCAMP_DAY22_DESCRIPT_PRIMARY_TRANSCRIPT_2026-12-05.md; reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json; Day22 10:21-18:25",
+      "provisional_answer": "Day22 defines PDH/PDL as the high/low of the previous Daily candle and PDCC as the Previous Day Candle Close. Fede says he coined the PDCC label himself. The premarket question compares which prior-day extreme is more likely to be reached; prior-candle close/displacement, failure to displace, relevant Daily swings, HTF structure and POI reactions add context. PDCC is not a standalone binary Daily Bias rule. The visual diagram confirms the Daily PDH/PDL liquidity framing, but the exact chart reference prices are not all text-labelled.",
+      "missing_evidence": "Exact PDH/PDL/PDCC prices selected in each chart example, when each becomes relevant, and the exact causal swing/POI rationale. Do not convert the narration into a close-only algorithm without further source adjudication.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -299,16 +334,43 @@
             "00:16:36"
           ]
         }
-      ]
+      ],
+      "visual_evidence_references": [
+        {
+          "timestamp": "10:10",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001010.jpg"
+        },
+        {
+          "timestamp": "10:35",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001035.jpg"
+        },
+        {
+          "timestamp": "13:25",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001325.jpg"
+        },
+        {
+          "timestamp": "15:31",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001531.jpg"
+        },
+        {
+          "timestamp": "16:06",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001606.jpg"
+        }
+      ],
+      "primary_source_reopened": true,
+      "original_audio_acquired": true,
+      "descript_transcribed": true,
+      "audio_human_verified": false,
+      "full_resolution_visual_reviewed": true
     },
     {
       "id": "F01-03",
       "task": "F01",
-      "source_url": "https://www.youtube.com/watch?v=IBQs-wdBQ6g&t=188s",
-      "evidence_kind": "timestamped_auto_caption",
-      "evidence_reference": "FEDE_PRIMARY_CAPTION_AUDIT_2026-12-03.md: Day 47 03:08-12:12; Day 38 08:34-09:59; definitive 2026 07:19-12:56",
-      "provisional_answer": "Day 47 describes higher-timeframe context, a relevant liquidity sweep and reaction to POI before lower-timeframe execution. Day 38 lists FVG/OB/Breaker as POI categories. The definitive 2026 strategy centers the current model on manipulation, IFVG and a clear objective.",
-      "missing_evidence": "Exact POI type, timeframe, price, reaction and causal decision sequence for this event; chart labels remain necessary.",
+      "source_url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=1140s",
+      "evidence_kind": "primary_audio_descript_asr_plus_full_resolution_visual_plus_caption_crosscheck",
+      "evidence_reference": "FEDE_BOOTCAMP_DAY22_PRIMARY_VISUAL_ADJUDICATION_2026-12-04.md; FEDE_BOOTCAMP_DAY22_DESCRIPT_PRIMARY_TRANSCRIPT_2026-12-05.md; reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json; Day22 19:21-25:38",
+      "provisional_answer": "The Day22 examples use higher-timeframe 4H/1H structure with liquidity takes and reactions to relevant POIs (FVG/OB). The speaker discusses FVG invalidation/reaction, PDH/PDL and FVG examples, and a case where a 15m bullish break occurs while 4H/1H remain bearish; he prefers continuation with the higher-timeframe direction. The charts visibly switch among 4H, 30m and 3m, but grey zones and horizontal lines are not all explicitly labelled.",
+      "missing_evidence": "Exact POI type/price, timeframe boundaries, selected swing levels and causal order for each event; no chart-data replay or exact level adjudication has been completed.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -323,7 +385,8 @@
       "eligible_for_trade_signal": false,
       "additional_source_urls": [
         "https://www.youtube.com/watch?v=VYPi2B-B7aw&t=511s",
-        "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=439s"
+        "https://www.youtube.com/watch?v=IzV6U0RjU7k&t=439s",
+        "https://www.youtube.com/watch?v=IBQs-wdBQ6g&t=188s"
       ],
       "caption_references": [
         {
@@ -351,17 +414,54 @@
             "00:07:47",
             "00:08:30"
           ]
+        },
+        {
+          "video_id": "pF3-VLd0Tgg",
+          "timestamps": [
+            "00:19:21",
+            "00:22:09",
+            "00:23:50",
+            "00:24:47",
+            "00:25:20"
+          ]
         }
-      ]
+      ],
+      "visual_evidence_references": [
+        {
+          "timestamp": "19:21",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001921.jpg"
+        },
+        {
+          "timestamp": "20:00",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002000.jpg"
+        },
+        {
+          "timestamp": "23:50",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002350.jpg"
+        },
+        {
+          "timestamp": "24:50",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002450.jpg"
+        },
+        {
+          "timestamp": "25:20",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002520.jpg"
+        }
+      ],
+      "primary_source_reopened": true,
+      "original_audio_acquired": true,
+      "descript_transcribed": true,
+      "audio_human_verified": false,
+      "full_resolution_visual_reviewed": true
     },
     {
       "id": "F01-04",
       "task": "F01",
       "source_url": "https://www.youtube.com/watch?v=pF3-VLd0Tgg&t=1680s",
-      "evidence_kind": "timestamped_auto_caption_cross_source",
-      "evidence_reference": "Day 22 27:15-32:22; Day 32 00:00:30-07:10; Day 47 00:34-04:54",
-      "provisional_answer": "Day 22 says not to trade against the demonstrated trend merely to predict a reversal. In its worked 4H example, the relevant 4H low is called external liquidity and the area inside the last relevant 4H high/low is internal. The presenter says a countertrend buy should wait for a relevant 1H/4H structure break, or a 15m break originating from a very relevant zone; until then he prefers continuation with the demonstrated trend. Day 32 separately defines Daily external liquidity as a relevant Daily swing high/low and Daily internal liquidity as a three-candle Daily FVG, and says lower-timeframe 4H/1H structures sit inside the Daily framework. These are timeframe-scoped examples, not a deterministic swing selector.",
-      "missing_evidence": "Exact swing prices, last-high/last-low boundaries, source chart labels and the precise structure-break level in the original Day 22 example remain unreadable/unverified. Need source visual/audio adjudication for the six event charts; do not encode a pivot-width rule or treat any lower-timeframe break as a Daily reversal.",
+      "evidence_kind": "primary_audio_descript_asr_plus_full_resolution_visual_plus_caption_crosscheck",
+      "evidence_reference": "FEDE_BOOTCAMP_DAY22_PRIMARY_VISUAL_ADJUDICATION_2026-12-04.md; FEDE_BOOTCAMP_DAY22_DESCRIPT_PRIMARY_TRANSCRIPT_2026-12-05.md; reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json; Day22 28:00-32:24",
+      "provisional_answer": "The lesson treats lower-timeframe BOS/MSS as a retracement relative to higher-timeframe direction unless higher-timeframe structure/POI context supports a change. At 30:34-31:00, the speaker says he would not seek countertrend buys without a 15m break and reaction to a very relevant zone; he mentions possible 4H low sweep and 1H/15m confirmation. At 31:58 he recaps marking liquidity, structure, PDCC, PDH and PDL. This is a conditional teaching example, not a complete algorithm.",
+      "missing_evidence": "Exact selected higher-timeframe swing, break level, candle-close/wick qualification, and source-matched price boundaries; no deterministic structure-change detector is justified.",
       "preview_references": [
         {
           "video_id": "pF3-VLd0Tgg",
@@ -413,7 +513,30 @@
       "additional_source_urls": [
         "https://www.youtube.com/watch?v=f6s15gIdifA&t=30s",
         "https://www.youtube.com/watch?v=IBQs-wdBQ6g&t=34s"
-      ]
+      ],
+      "visual_evidence_references": [
+        {
+          "timestamp": "27:55",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002755.jpg"
+        },
+        {
+          "timestamp": "31:00",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_003100.jpg"
+        },
+        {
+          "timestamp": "32:00",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_003200.jpg"
+        },
+        {
+          "timestamp": "32:20",
+          "file": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_003220.jpg"
+        }
+      ],
+      "primary_source_reopened": true,
+      "original_audio_acquired": true,
+      "descript_transcribed": true,
+      "audio_human_verified": false,
+      "full_resolution_visual_reviewed": true
     },
     {
       "id": "F01-05",
