@@ -56,12 +56,18 @@ class FedeDailyBias2025SourceReviewTests(unittest.TestCase):
         self.assertIn("PDCC", self.report)
         self.assertIn("4H trend and liquidity zones", self.report)
         self.assertIn("PWH/PWL", self.report)
+        self.assertIn("can act in conjunction", self.report)
+        self.assertIn("low that caused the previous higher high", self.report)
         self.assertIn("does not erase or authenticate", self.report)
         self.assertIn("does not establish a mandatory PDCC-based Daily Bias formula", self.report)
 
-    def test_ambiguous_pdl_caption_is_not_promoted_to_rule(self):
-        self.assertIn("not sufficiently clear to encode as a deterministic if/then rule", self.report)
-        self.assertIn("caption segment around a close below PDL is ambiguous", self.report)
+    def test_context_specific_pdl_sequence_is_not_promoted_to_rule(self):
+        self.assertIn("context-specific, not a universal target reversal", self.report)
+        self.assertIn("Do not encode a universal target reversal", self.report)
+
+    def test_sweep_definition_does_not_add_an_unstated_close_requirement(self):
+        self.assertIn("does not state a mandatory candle-close condition", self.report)
+        self.assertNotIn("failing to displace/close below it", self.report)
 
     def test_f01_answers_remain_partial_and_not_signal_eligible(self):
         for aid in ["F01-01", "F01-02", "F01-03", "F01-04"]:
