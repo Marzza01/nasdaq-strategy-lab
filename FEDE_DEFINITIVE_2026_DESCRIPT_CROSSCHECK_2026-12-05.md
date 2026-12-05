@@ -31,6 +31,7 @@ La transcripción Descript es un segundo proceso automático aplicado al mismo a
 - M3 remains manual-review-only pending event-level adjudication.
 
 ### 3.6 Gestión y límites
+- Ventanas del ejemplo (Nueva York): Asia 08:00–09:30; New York AM 09:30–11:00.
 
 - Riesgo indicado: 0.5 %–0.7 % por operación.
 - Un TP y salir; un SL y salir.
@@ -39,6 +40,12 @@ La transcripción Descript es un segundo proceso automático aplicado al mismo a
 - En el ejemplo M2, el orador dice que suele mover el stop a break-even/zona sin pérdida al alcanzar el primer swing intermedio que no es el objetivo final. Es una práctica frecuente descrita, no un trigger universal completamente definido.
 - Stops, objetivos y R:R de los ejemplos gráficos no deben convertirse en valores fijos universales.
 
+## 3.7 Daily Bias coverage audit (2026-12-05)
+
+Se hizo una búsqueda de cobertura en toda la transcripción automática de Descript y en los subtítulos automáticos españoles: no aparecen los términos Daily Bias, daily, bias, diario/diaria ni 1D. El video sí usa "día" en expresiones ordinarias como "24 horas al día" y "el día de ayer"; no son referencias a un gráfico Daily. La búsqueda literal de 4H/1H/15m en los subtítulos tampoco es fiable porque la pista escribe los números en palabras.
+
+La declaración explícita está en 13:28–13:53: el análisis comienza en temporalidades grandes y baja a las pequeñas; al operar 1m hay que entender la tendencia de 1H, 4H y 15m y sumarse a ella. No establece prioridad entre 1H y 4H ni una regla Daily/1D. Auditoría reproducible: FEDE_DEFINITIVE_2026_DAILY_BIAS_COVERAGE_AUDIT_2026-12-05.md.
+
 ## 4. Qué aporta al bloque F01
 
 Esta fuente mejora la definición del contexto direccional actual:
@@ -46,7 +53,7 @@ Esta fuente mejora la definición del contexto direccional actual:
 - Evidencia explícita 2026 para mirar 1H, 4H y 15m antes de ejecutar en marcos bajos.
 - Evidencia de que M1/M2 buscan alineación con la tendencia superior.
 - Evidence: one 20-Aug M3 long in a more-bearish global context; one counter-directional example, not a universal rule. The 15:31 short is a separate 19-Aug chart.
-- No aporta una fórmula separada de Daily Bias ni valida PDH/PDL/PDCC como filtro obligatorio de 2026.
+- La fuente no define una fórmula autónoma de Daily Bias ni valida PDH/PDL/PDCC como filtro obligatorio de 2026.
 
 **Decisión F01:** mantener el gate manual de alineación 1H/4H/15m; no inventar una fórmula Daily Bias 2026 a partir de esta fuente ni promover reglas PDH/PDL/PDCC del Bootcamp 2025. F01 continúa en progreso.
 
