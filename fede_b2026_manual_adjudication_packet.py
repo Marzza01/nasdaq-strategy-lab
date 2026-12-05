@@ -7,7 +7,10 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
-
+from fede_2026_ifvg import (
+    IFVG_RULE_SOURCE_VERSION, IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026,
+    IFVG_RULE_STATUS_FOR_DEFINITIVE_2026,
+)
 ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "reports"
 CHRONOLOGY = REPORTS / "fede_b2026_priority_chronology_audit_2026-11-30.csv"
@@ -43,7 +46,12 @@ SOURCE_VIDEO_MATCH_NOTE = (
 )
 SOURCE_EVIDENCE_QUALITY = (
     "local reconstructed MNQ chart + causal OHLC context; not source-video matched; "
-    "2026 primary video is methodology reference only"
+    "Day-28 body-close detector is a historical proxy, not confirmed 2026 invalidation"
+)
+SOURCE_IFVG_RULE_NOTE = (
+    "Candidate IFVG timestamps use the historical Day-28 strict body-close detector. "
+    "The definitive-2026 source says FVG invalidation but does not specify body-close versus "
+    "wick-only invalidation; keep this rule manual/unresolved for 2026."
 )
 
 
@@ -147,6 +155,10 @@ def build_packet(
             "source_video_match_status": SOURCE_VIDEO_MATCH_STATUS,
             "source_video_match_note": SOURCE_VIDEO_MATCH_NOTE,
             "evidence_quality": SOURCE_EVIDENCE_QUALITY,
+            "ifvg_detector_source_version": IFVG_RULE_SOURCE_VERSION,
+            "ifvg_rule_confirmed_for_definitive_2026": IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026,
+            "ifvg_rule_status_for_definitive_2026": IFVG_RULE_STATUS_FOR_DEFINITIVE_2026,
+            "ifvg_rule_source_note": SOURCE_IFVG_RULE_NOTE,
         }
         for field in CONTEXT_FIELDS:
             row[field] = ctx.get(field)

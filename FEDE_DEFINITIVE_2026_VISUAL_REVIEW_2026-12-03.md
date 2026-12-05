@@ -36,3 +36,8 @@ Date: 2026-12-03
 ## 4K correction and additional evidence ? 2026-12-05
 
 The definitive 2026 source is available at 3840x2160. The 15:31 1m chart displays a short-position tool with Stop 37.00, Target 94.25, R:R 2.55 and closed P&L -37.00; the audio at 15:28 says 1:1. The 15:01 30s chart is dated 20-Aug-2026, the 15:31 chart 19-Aug-2026, and the 19:45 1m chart 17-Aug-2026. These are separate chart examples, not one continuous event. The 19:45 numeric labels are not legible at 4K; its nearby 19:49 caption says approximately 1:1.3.
+
+
+## IFVG invalidation source boundary — 2026-12-05
+
+The Descript Spanish ASR transcript and the retained Spanish automatic captions support the wording that an FVG on the path is invalidated rather than respected and then used as the IFVG entry trigger. The reviewed definitive-2026 passage does not specify whether invalidation requires a body close beyond the boundary or whether a wick-only crossing is sufficient. The strict body-close rule is explicit in the historical Bootcamp Day 28 / 2025 material, not explicitly defined in the reviewed definitive-2026 passage. The existing detector is therefore a historical component and an engineering proxy in B-2026, not a confirmed 2026 rule. See FEDE_B2026_IFVG_WICK_BODY_SENSITIVITY_2026-12-05.md. No detector behavior or trade eligibility was changed.

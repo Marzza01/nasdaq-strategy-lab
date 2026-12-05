@@ -1,8 +1,14 @@
-"""Source-traceable IFVG geometry for Fede's Day-28 lesson.
+"""Source-traceable IFVG geometry for Fede's historical Day-28 lesson.
 
-This module detects three-candle FVG zones and their first body-close inversion.
-It deliberately does not infer liquidity targets, swing importance, higher-timeframe
-bias, or whether an FVG is visually clear. Those remain separate strategy inputs.
+This module detects three-candle FVG zones and their first strict body-close inversion.
+That body-close rule is supported by the historical Day-28 / 2025 material. The
+definitive-2026 video says an FVG is invalidated and used as an IFVG trigger, but the
+reviewed passage does not specify body-close versus wick-only invalidation. Therefore
+this detector is a versioned historical component and an engineering candidate proxy
+when used in B-2026; it is not a confirmed definitive-2026 invalidation rule.
+
+The module deliberately does not infer liquidity targets, swing importance,
+higher-timeframe bias, or whether an FVG is visually clear.
 """
 from __future__ import annotations
 from dataclasses import dataclass
@@ -10,6 +16,10 @@ from datetime import datetime, timedelta, timezone
 import heapq
 from math import isfinite
 from typing import Iterable, Mapping, Any
+
+IFVG_RULE_SOURCE_VERSION = "Fede Bootcamp Day 28 / historical 2025"
+IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026 = False
+IFVG_RULE_STATUS_FOR_DEFINITIVE_2026 = "unresolved_body_vs_wick"
 
 
 @dataclass(frozen=True)

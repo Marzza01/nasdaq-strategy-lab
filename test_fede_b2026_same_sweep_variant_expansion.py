@@ -137,6 +137,20 @@ class SameSweepVariantExpansionTests(unittest.TestCase):
         self.assertEqual(self.report["summary"]["source_video_matched_events"], 0)
         self.assertEqual(self.report["summary"]["source_video_unmatched_events"], 6)
 
+    def test_day28_body_close_proxy_is_not_claimed_as_definitive_2026_rule(self):
+        summary = self.report["summary"]
+        self.assertEqual(
+            summary["ifvg_detector_source_version"],
+            "Fede Bootcamp Day 28 / historical 2025",
+        )
+        self.assertFalse(summary["ifvg_rule_confirmed_for_definitive_2026"])
+        self.assertEqual(
+            summary["ifvg_rule_status_for_definitive_2026"],
+            "unresolved_body_vs_wick",
+        )
+        packet = self.report["packet"]
+        self.assertFalse(packet["ifvg_rule_confirmed_for_definitive_2026"].any())
+
     def test_manual_adjudications_remain_blank_and_trading_disabled(self):
         packet = self.report["packet"]
         populated = int(

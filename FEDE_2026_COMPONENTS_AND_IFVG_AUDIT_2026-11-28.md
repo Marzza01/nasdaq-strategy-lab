@@ -10,6 +10,7 @@ Se implementaron componentes técnicos que reflejan reglas explícitas de las fu
 ### IFVG — `fede_2026_ifvg.py`
 - Detecta FVG de tres velas: bullish cuando `high[1] < low[3]`; bearish cuando `high[1] > low[3]`.
 - Solo confirma inversión cuando el cierre de una vela posterior queda estrictamente más allá del borde opuesto de la zona. La mecha por sí sola y un cierre exactamente en el borde no confirman.
+- **Límite de versión:** esta regla de cierre corporal procede de Bootcamp Day 28 / material histórico 2025. La estrategia definitiva 2026 dice que el FVG se invalida y se usa como IFVG, pero el pasaje revisado no especifica cierre corporal frente a cruce por mecha. El uso de este detector en B-2026 es un proxy de ingeniería, no una regla 2026 confirmada; el estado queda unresolved_body_vs_wick y requiere adjudicación manual.
 - Emite como máximo un evento de inversión por cada FVG original.
 - Puede exigir continuidad temporal entre las tres velas; si falta una barra de 1m/5m/15m, no conecta velas separadas como si fueran consecutivas.
 - El detector de inversiones usa heaps para evitar una búsqueda cuadrática en las sesiones completas.
@@ -92,3 +93,10 @@ Esto evita descartar una secuencia de velas realmente consecutivas o aceptar una
 Day 28 (01:40?02:55; 06:38?07:51; 09:36?14:15) confirms that IFVG inversion requires a candle-body close beyond the relevant FVG boundary; a wick alone does not invalidate the zone. It also repeats the one-clear-FVG-on-path requirement and says to change timeframe rather than force a selection.
 
 The definitive 2026 video (07:19?12:56; 13:37?15:42; 17:42?20:32) summarizes the strategy as manipulation/liquidity sweep, IFVG and clear objective; describes opening-manipulation, continuation-after-expansion and later-retracement models; specifies Asia 08:00?09:30 and NY AM 09:30?11:00 ET; and describes 0.5%-0.7% risk per trade with one trade per session, stopping after TP or SL. Model 3's exact trigger and direction relative to Daily Bias remain provisional. No performance claim is used as edge evidence.
+
+
+## IFVG body-versus-wick sensitivity update — 2026-12-05
+
+A causal sensitivity audit compared the first strict wick crossing with the first body-close inversion for the eleven already-selected B-2026 IFVG zones. Four variants cross by wick and close in the same bar; seven have a wick-only crossing before the first body-close inversion, across ten wick-only bars, with a maximum timestamp difference of 95 minutes. The first wick crossing is before the liquidity penetration in one variant, at the same availability time as penetration in one, after penetration but before reclaim in two, and after reclaim in seven. The body-close timestamps reconcile to all 11 selected candidates.
+
+This is not a full-session wick-only candidate inventory and does not establish that wick crossing is a valid IFVG. The definitive-2026 video uses the term invalidation but does not define body-close versus wick-only. The strict body-close detector remains explicitly versioned to Bootcamp Day 28 / historical 2025; its use in B-2026 is an engineering proxy pending source adjudication. No detector default, trade signal, backtest or live order was changed. Report: FEDE_B2026_IFVG_WICK_BODY_SENSITIVITY_2026-12-05.md.

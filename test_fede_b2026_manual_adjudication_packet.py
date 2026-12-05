@@ -136,6 +136,16 @@ class ManualPacketTests(unittest.TestCase):
         self.assertTrue(packet["source_video_match_note"].str.contains(
             "none of these six independent sample events"
         ).all())
+        self.assertTrue(packet["ifvg_detector_source_version"].eq(
+            "Fede Bootcamp Day 28 / historical 2025"
+        ).all())
+        self.assertFalse(packet["ifvg_rule_confirmed_for_definitive_2026"].any())
+        self.assertTrue(packet["ifvg_rule_status_for_definitive_2026"].eq(
+            "unresolved_body_vs_wick"
+        ).all())
+        self.assertTrue(packet["ifvg_rule_source_note"].str.contains(
+            "does not specify body-close versus wick-only"
+        ).all())
 
     def test_review_order_prioritizes_same_bar_before_cross_window(self):
         chronology, context, template = inputs()
