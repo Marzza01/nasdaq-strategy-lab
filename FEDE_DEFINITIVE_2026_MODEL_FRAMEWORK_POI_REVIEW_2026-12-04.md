@@ -43,7 +43,7 @@ The example allows an earlier expansion around 08:00–08:15 or a continuation l
 - If price invalidates the FVG rather than respecting it, the IFVG is used as the entry trigger.
 - Targets are unfilled FVG/POI areas; if general conditions are poor, no trade.
 
-The 4K 15:31 visual shows a short position (stop above, target below) in a more-bearish global context; the earlier 1080p interpretation as a long is withdrawn. The model is called a retracement, but this example does not prove a countertrend permission.
+The 4K 15:20/15:25 frames show the 20-Aug-2026 30s M3 example as a long (target 35, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84). The speaker describes the global context as more bearish, so this is one counter-directional retracement example, not a universal permission. The 15:31 1m short (stop 37, target 94.25, R:R 2.55, P&L -37) is a separate 19-Aug chart and is not the same M3 event.
 
 ## Shared framework and trend context
 
@@ -85,7 +85,7 @@ Do not equate the 2024 three entry types or 2025 continuation/rebalance models w
 3. Confirm whether the 2026 FVG inversion still requires body close through the boundary, or whether a different visual rule applies. The 2025 tutorial's body-close rule must remain version-scoped until confirmed for 2026.
 4. Determine whether OB/Breaker are intentionally absent from the 2026 framework or simply omitted from this video.
 5. Validate Model 3 direction and POI context against additional events; do not generalize direction from a single chart example.
-6. The 19:45 4K chart shows a position box but no legible numeric labels; the 19:49 caption says approximately 1:1.3. The 2.55 / 37 / 94.25 overlay belongs to the separate 15:31 chart, where audio says 1:1 and closed P&L is -37. Do not merge these examples.
+6. The 20-Aug M3 position at 15:20/15:25 shows visual R:R 0.60 then 0.84 while the 15:28 audio says approximately 1:1; preserve the mismatch without a fixed R multiple. The 15:31 2.55 / 37 / 94.25 short is a separate 19-Aug chart and must not be merged with the 20-Aug M3 event. The 19:45 4K chart is another separate 17-Aug example with no legible numeric labels; the 19:49 caption says approximately 1:1.3.
 7. Confirm discretionary break-even movement at the first intermediate swing; do not code it as a deterministic stop rule yet.
 
 ## Implementation decision
@@ -98,6 +98,6 @@ Do not equate the 2024 three entry types or 2025 continuation/rebalance models w
 No trade signals, backtest trades or live orders were created.
 
 
-## 4K visual correction ? 2026-12-05
+## 4K visual correction - 2026-12-05
 
 The highest-bitrate 2160p source at 15:31 is a 1m short-position overlay, with stop above and target below. The visual tool shows Stop 37.00, Target 94.25, R:R 2.55 and closed P&L -37.00. The spoken audio at 15:28 says 1:1. Preserve the discrepancy. The chart at 15:31 is dated 19-Aug-2026; the 15:01 30s chart is dated 20-Aug-2026, so do not assume one continuous chart event. The earlier long/counter-directional interpretation is withdrawn.

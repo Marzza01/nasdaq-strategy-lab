@@ -25,54 +25,10 @@ La transcripción Descript es un segundo proceso automático aplicado al mismo a
 | 14:32 | “fair value up” | “fair value gap” | Normalizar el concepto como FVG; no copiar literalmente “up” |
 | 14:48–15:00 | “fair value up” | “fair value gap” / IFVG | La explicación corresponde a FVG que es invalidado; el audio/visual decide el detalle exacto |
 | 20:05 | 0.5 a 0.7 por ciento | 0.5–0.7 % | Coincidencia semántica; regla de riesgo 2026 |
-| 19:45-19:49 | 1:1.3 caption | 4K 1m position box, numeric labels not legible | Keep separate from 15:31: the 15:31 4K short tool shows 2.55 and closed P&L -37 while its audio says 1:1; do not attribute those values to the 19:45 chart |
-
-El texto automático de Descript confunde repetidamente “IFVG” con “IFBG” y “FVG” con “fair value up”. No se debe alimentar el parser de metodología con el término ASR sin normalización y cotejo.
-
-## 3. Reglas 2026 respaldadas directamente por el video
-
-### 3.1 Horarios y preparación
-
-- Dos ventanas alternativas, ambas expresadas en hora de Nueva York:
-  - Asia: 08:00–09:30.
-  - New York AM: 09:30–11:00.
-- Preparar el análisis 15 minutos antes de la ventana elegida.
-- Al terminar la ventana, cerrar los gráficos.
-- El video presenta ambas ventanas como alternativas válidas. No impone operar ambas.
-
-### 3.2 Contexto top-down
-
-- El análisis comienza en temporalidades grandes y desciende a las pequeñas.
-- Para una ejecución en 1m, el orador pide comprender la tendencia de 1H, 4H y 15m y poder sumarse a ella.
-- Los modelos 1 y 2 idealmente operan a favor de esa tendencia.
-- Esta fuente no define una fórmula autónoma de Daily Bias, no especifica cálculo PDH/PDL/PDCC y no convierte esos niveles en filtro obligatorio 2026.
-- Mantener separado el gate direccional manual 1H/4H/15m de cualquier cálculo de Daily Bias heredado del Bootcamp 2025.
-
-### 3.3 Secuencia de modelos
-
-La estrategia presenta tres variables secuenciales, no tres estrategias independientes que puedan activarse simultáneamente:
-
-1. **M1 — Opening Manipulation:** en la apertura se espera una manipulación/toma de liquidez, reacción en un punto de interés (FVG/POI), IFVG como referencia de entrada y un objetivo claro.
-2. **M2 — Expansion / Continuation:** si M1 no da una entrada válida, la apertura puede expandir; se espera un retroceso a un punto de interés y una continuación con IFVG.
-3. **M3 — Retracement:** si la expansión no entrega una entrada de continuación válida, se espera un retroceso a un área de interés y se evalúa la oportunidad con toma de liquidez e IFVG.
-
-El propio orador resume la precedencia: si no se da la variable 1, se considera la 2; si no se da la 2, se considera la 3. Si el día tiene malas condiciones generales, no opera. No se debe avanzar a un modelo posterior antes de evaluar el anterior.
-
-### 3.4 Componentes de la entrada
-
-- **Toma de liquidez:** el ejemplo describe una falla de desplazamiento por debajo de un mínimo: el precio alcanza el mínimo, pero no cierra por debajo. El swing exacto y el criterio universal de cierre requieren adjudicación visual; no automatizar solo por mecha.
-- **FVG:** vacío entre la primera y tercera vela, donde las mechas no se cruzan.
-- **IFVG:** un FVG que el mercado invalida en vez de respetar; se utiliza como referencia de entrada. La fuente 2026 no fija en este pasaje un algoritmo completo de cierre corporal, así que no importar automáticamente el criterio más estricto de una lección histórica sin reconciliarlo.
-- **POI y objetivo:** el precio debe reaccionar en un área de interés. El objetivo del ejemplo de retroceso son FVG/POI que el mercado todavía no alcanzó.
-- En el ejemplo M2, el POI se describe en un marco superior y el IFVG de entrada en 1m; no exigir que el POI y el trigger tengan la misma temporalidad.
-
-### 3.5 Dirección y M3
-
-- M1 y M2 idealmente van a favor de la tendencia.
-- La adjudicaci?n 4K de 15:31 muestra una posici?n corta en 1m (stop por encima, objetivo por debajo), no un largo. El orador describe el contexto global como m?s bajista, compatible con una venta tras el retroceso.
-- La lectura 4K no confirma un ejemplo contradirreccional: la posici?n visible es corta en un contexto global m?s bajista. No se infiere permiso contratrend.
-- M3 permanece manual-review-only hasta completar adjudicación visual de eventos.
-- Correcci?n 4K: el frame 15:31 es 1m y muestra stop 37.00 por encima, objetivo 94.25 por debajo, R:R visual 2.55 y P&L cerrado -37.00. El audio a 15:28 dice 1:1; conservar la discrepancia y no fijar un R:R universal.
+- The 15:20 and 15:25 frames show the 20-Aug-2026 M3 example on 30s as a long: target 35 points, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84. The 15:28 audio says approximately 1:1.
+- The speaker describes global direction as more bearish than bullish. This is one counter-directional M3 retracement example, not a universal countertrend permission or general eligibility rule.
+- The 15:31 frame shows a different 1m chart dated 19-Aug-2026: short, stop 37, target 94.25, R:R 2.55 and closed P&L -37. It is not the 20-Aug M3 trade and must not be compared with the 15:28 audio as the same position.
+- M3 remains manual-review-only pending event-level adjudication.
 
 ### 3.6 Gestión y límites
 
@@ -89,7 +45,7 @@ Esta fuente mejora la definición del contexto direccional actual:
 
 - Evidencia explícita 2026 para mirar 1H, 4H y 15m antes de ejecutar en marcos bajos.
 - Evidencia de que M1/M2 buscan alineación con la tendencia superior.
-- Evidencia de un ejemplo M3 con posici?n corta en contexto global m?s bajista; no confirma una excepci?n contratrend.
+- Evidence: one 20-Aug M3 long in a more-bearish global context; one counter-directional example, not a universal rule. The 15:31 short is a separate 19-Aug chart.
 - No aporta una fórmula separada de Daily Bias ni valida PDH/PDL/PDCC como filtro obligatorio de 2026.
 
 **Decisión F01:** mantener el gate manual de alineación 1H/4H/15m; no inventar una fórmula Daily Bias 2026 a partir de esta fuente ni promover reglas PDH/PDL/PDCC del Bootcamp 2025. F01 continúa en progreso.
@@ -111,12 +67,14 @@ Esta fuente mejora la definición del contexto direccional actual:
 - F02–F10 permanecen en cola; Fabio y el híbrido permanecen pausados.
 
 
-## 7. Actualizaci?n de adjudicaci?n visual 4K (2026-12-05)
+## 7. 4K visual adjudication update (2026-12-05)
 
-La fuente definitiva de 2026 est? disponible en 2160p/4K VP9 de mayor bitrate. La revisi?n primaria usa 27 capturas 3840x2160; el pase 1080p anterior queda como referencia secundaria.
+La fuente definitiva de 2026 est? disponible en 2160p/4K VP9 de mayor bitrate. La revisi?n primaria usa 32 capturas 3840x2160; el pase 1080p anterior queda como referencia secundaria.
 
-La captura 15:31 (1m, MNQU2026) muestra una posici?n corta: stop por encima, objetivo por debajo, Stop 37.00, Objetivo 94.25, R:R 2.55 y P&L cerrado -37.00. El audio a 15:28 dice 1:1. Se retira la clasificaci?n anterior como largo y se conserva la discrepancia de R:R. Adem?s, 15:01 muestra un gr?fico de 30s fechado 20-ago-2026, mientras 15:31 muestra 1m fechado 19-ago-2026; no deben fusionarse como una sola secuencia continua.
+Las capturas 15:20 y 15:25 muestran el M3 del 20-ago-2026 en 30s como un largo: objetivo 35, stop 58.25 y luego 41.50, P&L cerrado +35, R:R visual 0.60 y 0.84. El audio a 15:28 dice 1:1. El orador describe un contexto global m?s bajista que alcista; esto constituye un ejemplo contradirreccional de retroceso, no una regla universal.
 
-La conclusi?n corregida es que el ejemplo M3 mostrado no prueba una excepci?n contratrend: la posici?n visual es corta y el orador describe un contexto global m?s bajista. M3 sigue siendo un modelo de retroceso con sweep, reacci?n a POI/FVG, IFVG y objetivo no alcanzado; no existe una regla universal de direcci?n ni f?rmula Daily Bias 2026.
+The 15:20 and 15:25 frames show the 20-Aug-2026 M3 example on 30s as a long: target 35, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84. The 15:28 audio says 1:1. The speaker describes a more-bearish global context, so this is one counter-directional retracement example, not a universal rule.
+The 15:31 frame is a separate 1m short chart dated 19-Aug-2026: stop 37, target 94.25, R:R 2.55 and closed P&L -37. Do not attribute it to the 20-Aug M3 event or compare it with the 15:28 audio as if it were the same trade.
+The corrected conclusion is that one M3 example shows a long retracement in a more-bearish global context. General M3 direction, eligibility and its relationship to Daily Bias 2026 remain unresolved.
 
 La revisi?n secundaria Day47 (2025) aporta un ejemplo hist?rico de Daily Bias/PDCC, FVG bajista de 1H, m?nimos de Asia, CISD/BOS 1m e IFVG 5m. Se mantiene separado de la regla definitiva de 2026.

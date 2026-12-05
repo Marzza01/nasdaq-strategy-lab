@@ -68,8 +68,8 @@
         "IFVG becomes entry trigger",
         "Target unfilled FVG/POI areas"
       ],
-      "context": "4K 15:31 visual shows a short-position tool in a more-bearish global context; spoken audio at 15:28 says 1:1 while the visual tool shows 2.55 and closed P&L -37.00. Earlier 1080p interpretation as a long is withdrawn; no countertrend permission is established.",
-      "direction": "Fallback retracement; direction must be adjudicated per event."
+      "context": "4K 15:20/15:25 frames show the 20-Aug-2026 30s M3 example as a long: target 35 points, stop 58.25 then 41.50, closed P&L +35, visual R:R 0.60 then 0.84. At 15:28 audio says approximately 1:1 and the speaker describes global direction as more bearish. This is one counter-directional retracement example, not a universal permission. The 15:31 1m short overlay (stop 37, target 94.25, R:R 2.55, P&L -37) is a separate 19-Aug chart and is not the same M3 event.",
+      "direction": "One 20-Aug example is a long retracement against more-bearish global context; general M3 eligibility/direction remains manual and not generalized."
     }
   ],
   "shared_framework": {
@@ -137,16 +137,16 @@
     "No ranked POI hierarchy is provided.",
     "2025 body-close IFVG rule is not automatically confirmed for 2026.",
     "No six-event manual adjudication is complete.",
-    "The 4K 15:31 Model 3 visual is a short in a more-bearish global context; no universal countertrend permission is established."
+    "One 20-Aug M3 example is a long in a more-bearish global context; this demonstrates one counter-directional retracement, not a universal permission or Daily Bias override."
   ],
   "unresolved": [
     "Six independent event candidates must be adjudicated against the three 2026 scenarios.",
     "Relevant FVG selection when multiple gaps exist.",
     "Whether 2026 IFVG invalidation requires body close through the boundary.",
     "Whether OB/Breaker are intentionally excluded from the 2026 framework or omitted from this video.",
-    "Whether any Model 3 counter-directional setup is supported; the 4K 15:31 example is a short in a more-bearish global context.",
-    "Separate R:R discrepancies: 15:28 audio 1:1 vs 15:31 4K short tool 2.55 / closed P&L -37; 19:45 4K position box has no legible numbers while 19:49 caption says ~1:1.3.",
-    "Break-even adjustment at first intermediate swing is not yet deterministic."
+    "Break-even adjustment at first intermediate swing is not yet deterministic.",
+    "General M3 eligibility and direction/conflict rules relative to Daily Bias remain unresolved; one 20-Aug long retracement in more-bearish global context is not a universal rule.",
+    "R:R/date separation: 15:28 audio says 1:1 vs 20-Aug 30s M3 visual 0.60 then 0.84 / P&L +35; 15:31 19-Aug short is separate at 2.55 / P&L -37. 19:45 17-Aug chart remains separate with no legible numeric labels."
   ],
   "implementation_decision": "Preserve the three 2026 scenarios as primary-supported. Treat FVG as the explicit POI example and IFVG as entry trigger. Do not add older OB/Breaker/CISD/SMT/BOS/CHoCH as mandatory 2026 filters without more primary evidence. Keep six-event validation and trade generation disabled.",
   "trade_signals": 0,
@@ -158,14 +158,7 @@
     "primary_frame_count": 32,
     "secondary_1080p_frame_count": 27,
     "model3_1531": {
-      "timeframe": "1m",
-      "direction": "short",
-      "stop_points": 37.0,
-      "target_points": 94.25,
-      "visual_risk_reward": 2.55,
-      "closed_pnl_points": -37.0,
-      "audio_at_15_28": "1:1",
-      "date": "2026-08-19"
+      "status": "superseded; use separate_1531_short; not the M3 example"
     },
     "additional_frames": [
       "19:45",
@@ -185,7 +178,68 @@
       "one_trade_per_day_default": true,
       "exit_after_one_tp_or_one_sl": true,
       "one_trade_per_session_if_both_sessions": true
-    }
+    },
+    "model3_1520_1525": {
+      "timeframe": "30s",
+      "direction": "long",
+      "date": "2026-08-20",
+      "target_points": 35.0,
+      "stop_points_sequence": [
+        58.25,
+        41.5
+      ],
+      "visual_risk_reward_sequence": [
+        0.6,
+        0.84
+      ],
+      "closed_pnl_points": 35.0,
+      "audio_at_15_28": "approximately 1:1",
+      "manifest": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/manifest.json"
+    },
+    "separate_1531_short": {
+      "timeframe": "1m",
+      "direction": "short",
+      "date": "2026-08-19",
+      "stop_points": 37.0,
+      "target_points": 94.25,
+      "visual_risk_reward": 2.55,
+      "closed_pnl_points": -37.0,
+      "model_assignment": "not_adjudicated",
+      "not_the_same_event_as": "model3_1520_1525"
+    },
+    "model2_poi_followup": {
+      "manifest": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json",
+      "frame_count": 11,
+      "poi_timeframe": "5m",
+      "poi": "FVG",
+      "entry_timeframe": "1m",
+      "entry_reference": "IFVG sell"
+    },
+    "spoken_risk_reward": {
+      "timestamp": "15:28",
+      "value": "approximately 1:1",
+      "comparison": "20-Aug M3 30s visual shows 0.60 then 0.84; separate 15:31 19-Aug short shows 2.55 and is not the same event"
+    },
+    "chart_date_discontinuity": [
+      {
+        "timestamp": "15:20-15:28",
+        "date_visible": "2026-08-20",
+        "timeframe": "30s",
+        "model": "M3"
+      },
+      {
+        "timestamp": "15:31",
+        "date_visible": "2026-08-19",
+        "timeframe": "1m",
+        "model_assignment": "not_adjudicated"
+      },
+      {
+        "timestamp": "17:24-18:11",
+        "date_visible": "2026-08-19",
+        "timeframe_sequence": "5m then 1m",
+        "model": "M2"
+      }
+    ]
   },
   "historical_day47_context": {
     "video_id": "IBQs-wdBQ6g",
