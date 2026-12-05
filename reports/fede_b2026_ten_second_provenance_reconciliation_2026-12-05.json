@@ -1,0 +1,294 @@
+{
+  "audit": "fede_b2026_ten_second_provenance_and_price_basis_reconciliation",
+  "date": "2026-12-05",
+  "provider_identification": {
+    "provider": "Historical Futures Data",
+    "confidence": "strong_catalog_and_filename_match",
+    "basis": [
+      "Local filenames exactly match the provider's MNQ monthly 10-second sample naming pattern.",
+      "The local Sep/Oct/Nov 2026 files match the provider's published latest-three-month MNQ 10-second sample set.",
+      "The provider's MNQ page links those exact months and identifies the files as 10-second OHLCV bars."
+    ],
+    "public_binary_sha256_match_performed": false,
+    "public_binary_match_note": "The public Parquet download was not accessible to the independent comparison tool in this run. Local hashes are recorded, but byte-for-byte authentication is not claimed.",
+    "instrument": "MNQ",
+    "exchange": "CME",
+    "product": "monthly 10-second OHLCV bars",
+    "series_type": "continuous back-adjusted series",
+    "bar_timestamp": "UTC bar start",
+    "not_a_tick_tape": true,
+    "source_urls": {
+      "instrument_catalog": "https://historicalfuturesdata.com/en/browse/MNQ",
+      "documentation": "https://historicalfuturesdata.com/es/docs",
+      "roll_ledger": "https://historicalfuturesdata.com/MNQ/rolls/MNQ_rolls.json",
+      "pricing_and_sample_scope": "https://historicalfuturesdata.com/en/pricing"
+    }
+  },
+  "local_data": {
+    "ten_second_directory": "data/mnq",
+    "one_minute_comparison_source": "data/multialphas_sample/MNQ_1m_sample.csv",
+    "ten_second_files": [
+      {
+        "filename": "cme.mnq.bars.10s.2026-09.parquet",
+        "rows_10s": 180608,
+        "bytes": 3082506,
+        "sha256": "9c5ae7ca3b6e0ed636f421a7e1ad01da26db3a1c0b8a916d2615b5758683da67",
+        "first_utc": "2026-09-01T00:00:00+00:00",
+        "last_utc": "2026-09-30T23:59:50+00:00",
+        "minute_groups": 30120,
+        "complete_six_bar_minutes": 30024,
+        "incomplete_minutes": 96,
+        "matched_complete_minutes_to_multialphas_1m": 30024
+      },
+      {
+        "filename": "cme.mnq.bars.10s.2026-10.parquet",
+        "rows_10s": 181438,
+        "bytes": 3206485,
+        "sha256": "85fe0e8944059f6110cd3b8bcacb7784abbbf683c61f6818697584a61d342f86",
+        "first_utc": "2026-10-01T00:00:00+00:00",
+        "last_utc": "2026-10-30T20:59:50+00:00",
+        "minute_groups": 30240,
+        "complete_six_bar_minutes": 30238,
+        "incomplete_minutes": 2,
+        "matched_complete_minutes_to_multialphas_1m": 30238
+      },
+      {
+        "filename": "cme.mnq.bars.10s.2026-11.parquet",
+        "rows_10s": 157779,
+        "bytes": 2904901,
+        "sha256": "27982d03da7384a5ba210edffe3640c29c836ea2cdd331d1bae88ce614d8a2a2",
+        "first_utc": "2026-11-01T23:00:00+00:00",
+        "last_utc": "2026-11-27T04:16:20+00:00",
+        "minute_groups": 26297,
+        "complete_six_bar_minutes": 26296,
+        "incomplete_minutes": 1,
+        "matched_complete_minutes_to_multialphas_1m": 24840
+      }
+    ]
+  },
+  "published_roll_ledger": {
+    "as_of_utc": "2026-11-27T18:15:00+00:00",
+    "anchor_contract": "MNQZ26-CME",
+    "adjustments_to_anchor": {
+      "MNQZ26-CME": 0.0,
+      "MNQU26-CME": 289.5,
+      "MNQM26-CME": 592.5
+    },
+    "rolls": [
+      {
+        "decision_session": "2026-06-15",
+        "switch_utc": "2026-06-15T22:00:00+00:00",
+        "from": "MNQM26-CME",
+        "to": "MNQU26-CME",
+        "difference": 303.0
+      },
+      {
+        "decision_session": "2026-09-15",
+        "switch_utc": "2026-09-15T22:00:00+00:00",
+        "from": "MNQU26-CME",
+        "to": "MNQZ26-CME",
+        "difference": 289.5
+      }
+    ]
+  },
+  "target_contract_mapping": [
+    {
+      "date": "2026-06-03",
+      "contract": "MNQM26-CME",
+      "provider_catalog_alias": "MNQM6",
+      "adjustment_to_anchor": 592.5,
+      "tick_coverage": [
+        "2025-04",
+        "2026-06"
+      ],
+      "tick_rows": 123406112,
+      "raw_tick_file_locally_available": false,
+      "interpretation": "Use dated-contract raw ticks and rebuild the June 3 level on that contract; do not blindly compare raw prices with the current continuous anchor."
+    },
+    {
+      "date": "2026-10-07",
+      "contract": "MNQZ26-CME",
+      "provider_catalog_alias": "MNQZ6",
+      "adjustment_to_anchor": 0.0,
+      "tick_coverage": [
+        "2025-10",
+        "2026-11"
+      ],
+      "tick_rows": 147000124,
+      "raw_tick_file_locally_available": false,
+      "interpretation": "Current anchor contract after the September 15 roll; raw dated-contract prices and the continuous segment share zero adjustment."
+    },
+    {
+      "date": "2026-10-14",
+      "contract": "MNQZ26-CME",
+      "provider_catalog_alias": "MNQZ6",
+      "adjustment_to_anchor": 0.0,
+      "tick_coverage": [
+        "2025-10",
+        "2026-11"
+      ],
+      "tick_rows": 147000124,
+      "raw_tick_file_locally_available": false,
+      "interpretation": "Same MNQZ26 anchor segment and zero adjustment as October 7."
+    }
+  ],
+  "free_tick_sample_scope": {
+    "provider_published_sample_contract": "MNQZ6",
+    "date": "2026-11-09",
+    "rows": 3254762,
+    "covers_target_events": false,
+    "local_project_has_this_mnq_tick_file": false,
+    "note": "The local project has an NQZ6 2026-11-09 sample, not this MNQZ6 sample; neither is a target-date MNQ tape."
+  },
+  "multialphas_price_basis_reconciliation": {
+    "comparison_method": "Aggregate six consecutive 10-second bars into OHLCV by UTC minute and compare with the local MultiAlphas MNQ 1-minute sample.",
+    "segments": {
+      "september_pre_2026_roll": {
+        "start_utc_inclusive": "2026-09-01T00:00:00+00:00",
+        "end_utc_exclusive": "2026-09-15T22:00:00+00:00",
+        "matched_minutes": 14726,
+        "all_ohlc_exact": 0,
+        "all_ohlc_plus_289_5": 12049,
+        "volume_exact": 12048,
+        "volume_mismatches": 2678,
+        "open_difference_counts_top": {
+          "289.5": 12049,
+          "-5.5": 126,
+          "-6.0": 122,
+          "-5.25": 119,
+          "-5.0": 116,
+          "-5.75": 112,
+          "-6.25": 94,
+          "-6.5": 88
+        }
+      },
+      "september_post_2026_roll": {
+        "start_utc_inclusive": "2026-09-15T22:00:00+00:00",
+        "end_utc_exclusive": "2026-10-01T00:00:00+00:00",
+        "matched_minutes": 15298,
+        "all_ohlc_exact": 15298,
+        "all_ohlc_plus_289_5": 0,
+        "volume_exact": 15289,
+        "volume_mismatches": 9,
+        "open_difference_counts_top": {
+          "0.0": 15298
+        }
+      },
+      "october": {
+        "start_utc_inclusive": "2026-10-01T00:00:00+00:00",
+        "end_utc_exclusive": "2026-11-01T00:00:00+00:00",
+        "matched_minutes": 30238,
+        "all_ohlc_exact": 30238,
+        "all_ohlc_plus_289_5": 0,
+        "volume_exact": 30220,
+        "volume_mismatches": 18,
+        "open_difference_counts_top": {
+          "0.0": 30238
+        }
+      },
+      "november": {
+        "start_utc_inclusive": "2026-11-01T00:00:00+00:00",
+        "end_utc_exclusive": "2026-12-01T00:00:00+00:00",
+        "matched_minutes": 24840,
+        "all_ohlc_exact": 24840,
+        "all_ohlc_plus_289_5": 0,
+        "volume_exact": 24818,
+        "volume_mismatches": 22,
+        "open_difference_counts_top": {
+          "0.0": 24840
+        }
+      }
+    },
+    "interpretation": [
+      "Every matched October and November minute has identical OHLC; a small number of volume totals differ.",
+      "Both October target event minutes match full OHLCV exactly.",
+      "Most September pre-roll prices are exactly 289.5 points above MultiAlphas, matching the published September 15 roll difference. This demonstrates different historical continuous-price bases.",
+      "The provider documents its 10-second bars as continuous back-adjusted data; the MultiAlphas roll methodology remains undocumented. Do not assume universal price-series equivalence."
+    ]
+  },
+  "target_event_reconciliation": [
+    {
+      "date": "2026-10-07",
+      "minute_start_et": "2026-10-07T10:25:00-04:00",
+      "level_name": "prev_week_high",
+      "level": 31282.75,
+      "direction": "short",
+      "contract": "MNQZ26-CME",
+      "adjustment": 0.0,
+      "minute_start_utc": "2026-10-07T14:25:00+00:00",
+      "ten_second_bar_count": 6,
+      "ten_second_ohlcv": {
+        "open": 31270.5,
+        "high": 31286.0,
+        "low": 31267.0,
+        "close": 31269.5,
+        "volume": 12512
+      },
+      "one_minute_ohlcv": {
+        "open": 31270.5,
+        "high": 31286.0,
+        "low": 31267.0,
+        "close": 31269.5,
+        "volume": 12512
+      },
+      "ohlc_exact_match": true,
+      "volume_exact_match": true,
+      "all_ohlcv_exact_match": true,
+      "raw_tick_tape_local": false
+    },
+    {
+      "date": "2026-10-14",
+      "minute_start_et": "2026-10-14T08:35:00-04:00",
+      "level_name": "prev_day_low",
+      "level": 30591.25,
+      "direction": "long",
+      "contract": "MNQZ26-CME",
+      "adjustment": 0.0,
+      "minute_start_utc": "2026-10-14T12:35:00+00:00",
+      "ten_second_bar_count": 6,
+      "ten_second_ohlcv": {
+        "open": 30613.75,
+        "high": 30623.0,
+        "low": 30586.25,
+        "close": 30600.75,
+        "volume": 7493
+      },
+      "one_minute_ohlcv": {
+        "open": 30613.75,
+        "high": 30623.0,
+        "low": 30586.25,
+        "close": 30600.75,
+        "volume": 7493
+      },
+      "ohlc_exact_match": true,
+      "volume_exact_match": true,
+      "all_ohlcv_exact_match": true,
+      "raw_tick_tape_local": false
+    }
+  ],
+  "summary": {
+    "monthly_10s_files_identified": 3,
+    "october_matched_minutes": 30238,
+    "october_all_ohlc_exact_minutes": 30238,
+    "october_volume_mismatch_minutes": 18,
+    "november_matched_minutes": 24840,
+    "november_all_ohlc_exact_minutes": 24840,
+    "november_volume_mismatch_minutes": 22,
+    "target_event_minutes": 2,
+    "target_event_minutes_ohlcv_exact": 2,
+    "raw_mnq_ticks_locally_available_for_target_dates": 0,
+    "manual_adjudications": 0,
+    "trade_signals": 0,
+    "backtest_trades": 0,
+    "live_orders": 0
+  },
+  "methodology_boundary": [
+    "Source identification is strong by catalog, naming and coverage, but exact public binary SHA matching was not completed.",
+    "A 10-second OHLC bar does not reveal the order of individual trades within that interval.",
+    "For October 7 and October 14, MNQZ26 is the relevant contract and its adjustment is zero; both target minutes reconcile exactly to MultiAlphas 1m OHLCV.",
+    "For June 3, MNQM26 is the relevant contract with a 592.5-point adjustment to the current continuous anchor. Rebuild the event and level on dated-contract data before using raw ticks.",
+    "The free raw MNQ tick sample is November 9, not a target date. Full per-contract tick files are listed by the provider but are not present locally.",
+    "No manual Daily Bias, HTF, POI, model, entry, stop, BE or TP decision is made.",
+    "No signals, backtest trades or live orders are authorized."
+  ]
+}
