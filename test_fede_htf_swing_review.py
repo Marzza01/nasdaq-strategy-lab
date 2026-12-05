@@ -16,6 +16,22 @@ class HTFSwingReviewTests(unittest.TestCase):
         self.assertEqual(r["high"][0]["price"],105)
         self.assertEqual(r["high"][0]["available_et"],b.index[3].isoformat())
 
+    def test_width_one_matches_strict_2024_adjacent_candle_example(self):
+        ix=pd.date_range("2026-10-07 09:00",periods=3,freq="15min",tz="America/New_York")
+        b=pd.DataFrame({"high":[104,105,103],"low":[99,98,100]},index=ix)
+        r=swings(b,15,1,ix[2]+pd.Timedelta(minutes=15))
+        self.assertEqual(r["high"][0]["price"],105)
+        self.assertEqual(r["low"][0]["price"],98)
+        self.assertEqual(r["high"][0]["available_et"],(ix[2]+pd.Timedelta(minutes=15)).isoformat())
+        self.assertEqual(set(r["high"][0]),{"price","pivot_et","available_et"})
+
+    def test_equal_adjacent_extreme_does_not_qualify_as_2024_swing(self):
+        ix=pd.date_range("2026-10-07 09:00",periods=3,freq="15min",tz="America/New_York")
+        b=pd.DataFrame({"high":[104,105,105],"low":[99,98,98]},index=ix)
+        r=swings(b,15,1,ix[2]+pd.Timedelta(minutes=15))
+        self.assertEqual(r["high"],[])
+        self.assertEqual(r["low"],[])
+
     def test_gap_cannot_confirm_pivot(self):
         b=self.fixture().iloc[:3].copy()
         b.index=pd.DatetimeIndex([b.index[0],b.index[1],b.index[2]+pd.Timedelta(hours=1)])

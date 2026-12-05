@@ -49,6 +49,12 @@ The April 2024 A+ video describes:
 
 This is a simple adjacent-candle swing example, not proof that the definitive 2026 system uses a fixed three-candle pivot for every timeframe or instrument. See the dedicated A+ review for timestamps and version boundaries.
 
+## Bounded implementation of the historical 2024 adjacent-candle example
+
+The existing causal swing inventory with pivot width 1 is mathematically equivalent to the historical 2024 example only at the candidate level: a high must be strictly above the immediately adjacent candle highs, or a low strictly below the immediately adjacent candle lows. The candidate becomes available only when the right adjacent candle has fully closed. New regression tests enforce strict inequality, tie rejection and causal availability.
+
+This is a versioned 2024 historical candidate rule, not a confirmed universal selector for the definitive 2026 methodology. It does not classify a swing as external/protected, select the causal swing, define BOS/CHoCH qualification, or generate a trade signal. Width 2 remains an unconfirmed sensitivity setting.
+
 ## Working interpretation — not yet a detector rule
 
 The source-supported hierarchy is:
