@@ -44,6 +44,10 @@ Day 32's source definition is clear at the Daily level: internal range liquidity
 **The exact numeric upper/lower boundaries of the internal range in each of the two chart panels are not confirmed.** The source excerpt does not show an explicitly labelled matching FVG boundary on both panels, and the exact Daily swing/FVG selected in each event remains manual.
 
 
+## Independent 2025 corroboration - Day 22 Daily Bias
+
+Day 22 independently states that, specifically on Daily, internal liquidity is the FVG of that timeframe and external liquidity is the Daily highs/lows (16:36-17:08). This corroborates the Day32 definition. Day22 also gives a separate multi-timeframe example with 1H/4H structure breaks and reactions to 4H and Daily FVGs (17:18-17:53). It does not add a matching MES FVG boundary to the Day32 two-panel excerpt and does not supply numeric boundaries for that chart.
+
 ## Remaining evidence required
 
 1. Human-verbatim audio review of the relevant Day 32 passages.

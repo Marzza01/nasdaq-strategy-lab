@@ -28,6 +28,10 @@ Bootcamp Day 9, Quiebre de Estructuras (video SuJNZM2pzmI; Spanish automatic cap
 
 The lesson's narrow exception for an unusually large displacement followed by an internal break (17:41-18:20) is described as lower probability and not recommended. It remains a historical example, not a general trade permission or a definitive-2026 rule.
 
+## Additional causal-liquidity cross-check - Day 13
+
+Bootcamp Day 13, Tomas de Liquidez (video 66XrQphkgbE; Spanish automatic captions), asks which high caused the relevant low and identifies the lower low; the movement inside that causal range is described as internal liquidity (06:39-07:05). Fede says liquidity sits above swing highs and below swing lows (07:44-07:50), and in one example waits for a lower-timeframe structure break after the liquidity take before considering the sell (05:31-06:01). This is historical, source-specific evidence; it does not supply a universal causal-swing or entry selector.
+
 ## Implementation
 
 fede_causal_swing_break_audit.py evaluates already-confirmed candidate swings without choosing one:

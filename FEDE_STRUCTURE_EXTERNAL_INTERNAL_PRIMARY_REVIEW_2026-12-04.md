@@ -46,6 +46,15 @@ Day 9, Quiebre de Estructuras (video SuJNZM2pzmI; Spanish YouTube auto-captions;
 
 This is a historical 2025 source. It strengthens the causal-swing concept but does not establish a universal Daily/4H/1H pivot selector, a protected-swing lifecycle, or a definitive-2026 rule. The narrow internal-structure exception at 17:41-18:20 is described as lower probability and not recommended; do not generalize it.
 
+## Additional liquidity-hierarchy cross-check - Days 13, 22 and 26
+
+Three historical Bootcamp sources refine the hierarchy:
+- Day 13, Tomas de Liquidez (66XrQphkgbE): at 06:39-07:05 Fede identifies the high that caused the relevant low and says the movement inside the causal range is internal liquidity; at 07:44-07:50 he says liquidity sits above swing highs and below swing lows.
+- Day 22, Daily Bias (pF3-VLd0Tgg): at 16:36-17:08 he explicitly defines Daily internal liquidity as Daily FVGs and Daily external liquidity as Daily highs/lows. At 17:18-17:53 he illustrates 1H/4H structure breaks, reaction to 4H and Daily FVGs, and a move toward Daily internal liquidity.
+- Day 26, SMT (l568b_-taTY): at 18:13-18:24 he says a 3m swing low may be less relevant than a previous-day low/Daily swing low.
+
+These are 2025 automatic-caption examples. They support causal and timeframe relevance but do not define a universal Daily/4H/1H swing selector, numeric relevance score, or protected-swing lifecycle. Day22's Daily definition corroborates Day32; it does not turn PDCC into a mandatory definitive-2026 rule.
+
 ## What Day 47 confirms
 
 ### Top-down structure hierarchy
