@@ -3,10 +3,10 @@
   "mode": "single_trader_serial",
   "selected_trader": "Fede",
   "active_task_id": "F01",
-  "stage": "f01_b2026_ten_second_provenance_reconciliation",
+  "stage": "f01_daily_bias_coverage_regression_verified",
   "status": "in_progress",
-  "last_commit": "bacb78d",
-  "note": "Historical Futures Data is strongly identified as the source of the local MNQ 10s monthly sample files by exact naming and three-month coverage; binary hash authentication was not completed. The files are continuous back-adjusted bars, not per-contract ticks. Public roll ledger anchor MNQZ26-CME; MNQM26 adjustment +592.5, MNQU26 +289.5, MNQZ26 0. June 3 maps to MNQM26; Oct 7/14 map to MNQZ26. October and November 10s aggregates match all joined MultiAlphas 1m OHLC bars; both target event minutes match full OHLCV exactly. Raw MNQ target-date ticks are catalogued by provider but not present locally; no purchase was made. No manual adjudication or trade permissions changed.",
+  "last_commit": "4df7308",
+  "note": "Daily Bias source/coverage regression revalidated: 37/37 tests pass across definitive-2026 transcript/caption coverage, 2026 HTF gate, historical Day22/Day37/2025 source review, and versioned 2025 calculator. This resolves the previously pending text assertion. Definitive 2026 source supports 1H/4H/15m trend context before 1m execution but contains no explicit Daily Bias/1D formula; 2025 formula remains historical and disabled for definitive 2026. F01 remains active, F02 pending. No automatic bias labels or trade permissions.",
   "artifacts": [
     "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md",
     "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json",
@@ -624,6 +624,20 @@
         "reports/methodology_task_tracker_2026-12-03.json"
       ],
       "commit": "bacb78d"
+    },
+    {
+      "timestamp_utc": "2026-12-05T19:29:11.735963+00:00",
+      "task_id": "F01",
+      "stage": "daily_bias_coverage_regression_verified",
+      "status": "in_progress",
+      "note": "Re-ran four focused Daily Bias test modules: 37/37 passed. The prior pending textual assertion is now verified. Historical 2025 Daily Bias stays versioned and disabled for definitive 2026; 1H/4H/15m is the explicit 2026 trend context. No automatic labels or trade permissions changed.",
+      "artifacts": [
+        "test_fede_definitive_2026_daily_bias_coverage.py",
+        "test_fede_daily_bias_htf_context_review.py",
+        "test_fede_daily_bias_2025_source_review.py",
+        "test_fede_daily_bias_2025.py"
+      ],
+      "commit": "4df7308"
     }
   ],
   "last_updated_utc": "2026-12-05T06:54:00.189799+00:00"
