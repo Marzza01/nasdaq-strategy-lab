@@ -22,7 +22,7 @@
       "clip_sha256": "82258e0eb0f99b1279b56b8ec0b7b22ff4ca0c5f1c4c8d970931b8c9c66e21ab"
     }
   },
-  "frame_count": 19,
+  "frame_count": 20,
   "frames": [
     {
       "timestamp": "06:40",
@@ -201,6 +201,17 @@
       "description": "Daily replay; post-sweep context."
     },
     {
+      "timestamp": "08:13",
+      "offset_seconds": 493,
+      "clip_offset_seconds": 38.5,
+      "file": "frames/day32_0813.jpg",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 186638,
+      "sha256": "72447b50a50f4226f3a80709b731aea2d1fa9ce295aac616fb56706d0d0190e7",
+      "description": "Frame aligned to the 08:13 automatic-caption statement that the active MNQ Daily chart is inside an internal-liquidity range; the MES Daily comparison panel remains visible without a corresponding labelled FVG box."
+    },
+    {
       "timestamp": "08:15",
       "offset_seconds": 495,
       "clip_offset_seconds": 40,
@@ -234,5 +245,17 @@
       "description": "Daily replay; subsequent price movement."
     }
   ],
-  "scope": "Full-resolution visual evidence for F01-06. Visual observations must be distinguished from caption-derived verbal definitions; no exact external swing selection is assumed."
+  "scope": "Full-resolution visual evidence for F01-06. Visual observations must be distinguished from caption-derived verbal definitions; the 08:13 caption-aligned frame scopes the internal-range narration to the active MNQ Daily panel. No exact external swing or MES FVG boundary selection is assumed.",
+  "visual_adjudication": {
+    "caption_aligned_frame": "08:13",
+    "active_instrument": "MNQ",
+    "active_timeframe": "Daily",
+    "comparison_instrument": "MES",
+    "comparison_timeframe": "Daily",
+    "observed_on_mnq": "hand-drawn horizontal reference levels remain visible on active MNQ Daily chart",
+    "observed_on_mes": "comparison panel visible, but no corresponding labelled FVG box or upper/lower boundary pair in this excerpt",
+    "interpretation": "the 08:13 internal-liquidity-range caption is aligned to the active MNQ panel; it does not establish that both instruments share identical internal ranges",
+    "caption_status": "automatic Spanish ASR; not human-verbatim verified",
+    "numeric_boundaries": "not established from source labels"
+  }
 }

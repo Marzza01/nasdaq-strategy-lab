@@ -8,6 +8,26 @@ Day 47 confirms that Fede watches the causal swing high that produced a relevant
 
 Neither source settles the definitive-2026 pivot selector, external/internal boundary, or whether BOS/CHoCH requires a wick, a body close, or another timeframe-specific qualification.
 
+## Additional historical source cross-check - Day 8
+
+Bootcamp Day 8, Reconocimiento de Tendencias (video gDNUxyVEpdY; Spanish automatic captions; VTT SHA-256 f935e4cb78d16771153c5623d07407b541c404f863afb1df8eab097b74fd03d8), adds a historical trend-continuity example:
+- 01:12-02:34 and 03:37-04:45: bullish structure is described through higher highs and higher lows; the illustrated trend remains intact while price does not close below the relevant higher low.
+- 04:03-04:45: the lesson contrasts a false break/liquidity take with a move that displaces and closes beyond the level.
+- 09:14-10:42: a lower-timeframe move can be a retracement of higher-timeframe direction; the trader should unify relevant timeframes.
+- 10:42-12:31: unclear sideways conditions without displacement are described as poor conditions to force trades.
+
+This is historical 2025 caption evidence, not a human-verified transcript or a definitive-2026 universal body-close rule. It supports preserving wick-only and close-beyond events separately in the audit, but it does not choose the causal swing, define pivot width, or specify how a break promotes internal structure to external structure.
+
+## Additional historical structure-break cross-check - Day 9
+
+Bootcamp Day 9, Quiebre de Estructuras (video SuJNZM2pzmI; Spanish automatic captions; VTT SHA-256 afcc42c3fe7d596fed0b588faa6a1c1287b87234df87d9ab4206d3c5ef92c188), explicitly states in its 2025 lesson:
+- BOS is continuation; CHoCH/MSS is a break changing the trend (01:58-02:10; 06:52-07:11).
+- A BOS requires a candle to close completely beyond the relevant high/low (03:47-03:55), and a reach above a prior high without displacement is a false break/liquidity event (04:04-04:25).
+- In the bullish example, the low that caused the higher high is the causal reference; when price never displaces below it, the intervening highs/lows are called internal structure (16:34-17:29).
+- In a bearish 15m example, Fede says the high that caused the lower low aligned with the higher-timeframe bearish read (14:33-15:03).
+
+The lesson's narrow exception for an unusually large displacement followed by an internal break (17:41-18:20) is described as lower probability and not recommended. It remains a historical example, not a general trade permission or a definitive-2026 rule.
+
 ## Implementation
 
 fede_causal_swing_break_audit.py evaluates already-confirmed candidate swings without choosing one:

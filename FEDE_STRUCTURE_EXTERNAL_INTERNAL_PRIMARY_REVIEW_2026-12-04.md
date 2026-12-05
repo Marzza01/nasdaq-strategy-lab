@@ -25,6 +25,27 @@ Date: 2026-12-04
 
 The primary Day47 video now has 18 timestamped, SHA-256-indexed frames in reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json. Four additional frames were extracted from the original 1080p source at 02:02, 09:21, 19:31 and 22:16. They show, respectively, the 4H chart/checklist, the 1H/4H comparison, the later 4H/1H context and the Daily chart context. The captions are automatic and are not a human-verified transcript. The spoken/caption interpretation supplies the named causal swing and external-liquidity labels; the screenshots do not make every spoken level label independently legible.
 
+## Additional historical trend-continuity cross-check - Bootcamp Day 8
+
+The Day 8 lesson Reconocimiento de Tendencias (video gDNUxyVEpdY; Spanish YouTube auto-captions; VTT SHA-256 f935e4cb78d16771153c5623d07407b541c404f863afb1df8eab097b74fd03d8) describes:
+- bullish trend through higher highs and higher lows (01:12-02:34; 03:37-04:45);
+- a pullback that does not close below the relevant higher low as compatible with trend continuation in the illustrated example (02:34-04:45);
+- a distinction between a false break/liquidity take and a candle that closes beyond the level (04:03-04:45);
+- lower-timeframe movements as possible retracements of higher-timeframe direction and the need to unify timeframes (09:14-10:42).
+
+This strengthens the historical 2025 explanation of trend continuity and wick-vs-close distinction. It does not identify the exact causal swing in Day 47, create a universal swing selector, or establish that the same close rule applies to every timeframe in the definitive 2026 methodology. The captions are automatic and not human-verbatim verified.
+
+## Additional historical structure-break cross-check - Bootcamp Day 9
+
+Day 9, Quiebre de Estructuras (video SuJNZM2pzmI; Spanish YouTube auto-captions; VTT SHA-256 afcc42c3fe7d596fed0b588faa6a1c1287b87234df87d9ab4206d3c5ef92c188), provides a more explicit historical explanation:
+- BOS is described as a continuation break (01:08-03:23); CHoCH/MSS is described as a break changing the trend (01:58-02:10; 06:52-07:11).
+- Fede says a BOS is not valid if the candle does not close completely beyond the relevant high/low (03:47-03:55), and that reaching a higher high without displacement is a false break/liquidity event (04:04-04:25).
+- In the bullish example, he watches the low that caused the higher high; if price never displaces below it, the intervening movement remains internal structure (16:34-17:29).
+- He defines the illustrated internal structure as the movement between the relevant higher low and higher high; it can create additional highs/liquidity that manipulate traders who trade each internal break (17:18-17:29).
+- In a bearish 15m example, he says the high that caused the lower low is the reference that aligns with the larger-timeframe bearish read (14:33-15:03).
+
+This is a historical 2025 source. It strengthens the causal-swing concept but does not establish a universal Daily/4H/1H pivot selector, a protected-swing lifecycle, or a definitive-2026 rule. The narrow internal-structure exception at 17:41-18:20 is described as lower probability and not recommended; do not generalize it.
+
 ## What Day 47 confirms
 
 ### Top-down structure hierarchy
