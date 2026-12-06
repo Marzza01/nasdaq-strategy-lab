@@ -13,6 +13,9 @@
       ],
       "status": "in_progress",
       "evidence": [
+        "fede_f01_bootcamp_caption_availability.py",
+        "test_fede_f01_bootcamp_caption_availability.py",
+        "reports/fede_f01_bootcamp_caption_availability_2026-12-06.json",
         "fede_f01_sep25_bar_reconciliation.py",
         "test_fede_f01_sep25_bar_reconciliation.py",
         "reports/fede_f01_sep25_bar_reconciliation_2026-12-06.json",
@@ -176,6 +179,7 @@
         "FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md"
       ],
       "evidence_notes": [
+        "Verified Spanish YouTube automatic captions for Bootcamp Days 15/17/19/37: dated ZIP digest, individual index digests and local cached bytes all match. This resolves local source availability, not human audio; no literal split bias match in the checked Day 37 ASR interval, so this audit does not resolve the exact spoken term. Historical only.",
         "Sep 25 F01 comparison: 10/10 selected minutes match OHLCV vs full-session sample; 7/7 present in the window-only extract also match. The 01:32 ET penetration minute and its neighbors are absent only from the window extract. No ticks, original replay, or source adjudication.",
         "F01 chronology intake: the Nov 9 public HFD sample reconciles 8,280 bars but is not a candidate date. A tested synthetic tie in receive timestamps shows different first-return outcomes for identical OHLCV and trade count; no recovery close, source-matched adjudication or signal is inferred. Oct 14 still needs correct-contract dated ticks or original replay.",
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
