@@ -1,0 +1,354 @@
+{
+  "date": "2026-09-25",
+  "purpose": "F01 observation only; the two minute references are not asserted independent",
+  "sources": [
+    {
+      "path": "data/mnq/cme.mnq.bars.10s.2026-09.parquet",
+      "sha256": "9c5ae7ca3b6e0ed636f421a7e1ad01da26db3a1c0b8a916d2615b5758683da67"
+    },
+    {
+      "path": "data/derived/fede_full_session/MNQ_2026_window_bars.parquet",
+      "sha256": "790f88717ae25c502a0b15195a9d6a2a7326d3f6fdcd4eb6f6ff39059d3d67d5"
+    },
+    {
+      "path": "data/multialphas_sample/MNQ_1m_sample.csv",
+      "sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f"
+    }
+  ],
+  "rows": [
+    {
+      "bar_start_utc": "2026-09-25T05:31:00+00:00",
+      "bar_start_et": "2026-09-25T01:31:00-04:00",
+      "bar_10s_aggregate": {
+        "open": 30821.25,
+        "high": 30833.25,
+        "low": 30820.25,
+        "close": 30828.25,
+        "volume": 2481
+      },
+      "references": {
+        "window_1m": {
+          "present": false
+        },
+        "sample_1m": {
+          "present": true,
+          "bar": {
+            "open": 30821.25,
+            "high": 30833.25,
+            "low": 30820.25,
+            "close": 30828.25,
+            "volume": 2481.0
+          },
+          "mismatch_fields": []
+        }
+      }
+    },
+    {
+      "bar_start_utc": "2026-09-25T05:32:00+00:00",
+      "bar_start_et": "2026-09-25T01:32:00-04:00",
+      "bar_10s_aggregate": {
+        "open": 30828.25,
+        "high": 30836.0,
+        "low": 30826.5,
+        "close": 30828.0,
+        "volume": 1774
+      },
+      "references": {
+        "window_1m": {
+          "present": false
+        },
+        "sample_1m": {
+          "present": true,
+          "bar": {
+            "open": 30828.25,
+            "high": 30836.0,
+            "low": 30826.5,
+            "close": 30828.0,
+            "volume": 1774.0
+          },
+          "mismatch_fields": []
+        }
+      }
+    },
+    {
+      "bar_start_utc": "2026-09-25T05:33:00+00:00",
+      "bar_start_et": "2026-09-25T01:33:00-04:00",
+      "bar_10s_aggregate": {
+        "open": 30828.0,
+        "high": 30847.5,
+        "low": 30824.75,
+        "close": 30846.25,
+        "volume": 2492
+      },
+      "references": {
+        "window_1m": {
+          "present": false
+        },
+        "sample_1m": {
+          "present": true,
+          "bar": {
+            "open": 30828.0,
+            "high": 30847.5,
+            "low": 30824.75,
+            "close": 30846.25,
+            "volume": 2492.0
+          },
+          "mismatch_fields": []
+        }
+      }
+    },
+    {
+      "bar_start_utc": "2026-09-25T13:29:00+00:00",
+      "bar_start_et": "2026-09-25T09:29:00-04:00",
+      "bar_10s_aggregate": {
+        "open": 30833.5,
+        "high": 30834.5,
+        "low": 30819.25,
+        "close": 30819.5,
+        "volume": 2362
+      },
+      "references": {
+        "window_1m": {
+          "present": true,
+          "bar": {
+            "open": 30833.5,
+            "high": 30834.5,
+            "low": 30819.25,
+            "close": 30819.5,
+            "volume": 2362.0
+          },
+          "mismatch_fields": []
+        },
+        "sample_1m": {
+          "present": true,
+          "bar": {
+            "open": 30833.5,
+            "high": 30834.5,
+            "low": 30819.25,
+            "close": 30819.5,
+            "volume": 2362.0
+          },
+          "mismatch_fields": []
+        }
+      }
+    },
+    {
+      "bar_start_utc": "2026-09-25T13:30:00+00:00",
+      "bar_start_et": "2026-09-25T09:30:00-04:00",
+      "bar_10s_aggregate": {
+        "open": 30819.5,
+        "high": 30822.0,
+        "low": 30770.0,
+        "close": 30804.25,
+        "volume": 18479
+      },
+      "references": {
+        "window_1m": {
+          "present": true,
+          "bar": {
+            "open": 30819.5,
+            "high": 30822.0,
+            "low": 30770.0,
+            "close": 30804.25,
+            "volume": 18479.0
+          },
+          "mismatch_fields": []
+        },
+        "sample_1m": {
+          "present": true,
+          "bar": {
+            "open": 30819.5,
+            "high": 30822.0,
+            "low": 30770.0,
+            "close": 30804.25,
+            "volume": 18479.0
+          },
+          "mismatch_fields": []
+        }
+      }
+    },
+    {
+      "bar_start_utc": "2026-09-25T13:31:00+00:00",
+      "bar_start_et": "2026-09-25T09:31:00-04:00",
+      "bar_10s_aggregate": {
+        "open": 30805.0,
+        "high": 30817.5,
+        "low": 30779.25,
+        "close": 30785.0,
+        "volume": 14958
+      },
+      "references": {
+        "window_1m": {
+          "present": true,
+          "bar": {
+            "open": 30805.0,
+            "high": 30817.5,
+            "low": 30779.25,
+            "close": 30785.0,
+            "volume": 14958.0
+          },
+          "mismatch_fields": []
+        },
+        "sample_1m": {
+          "present": true,
+          "bar": {
+            "open": 30805.0,
+            "high": 30817.5,
+            "low": 30779.25,
+            "close": 30785.0,
+            "volume": 14958.0
+          },
+          "mismatch_fields": []
+        }
+      }
+    },
+    {
+      "bar_start_utc": "2026-09-25T14:04:00+00:00",
+      "bar_start_et": "2026-09-25T10:04:00-04:00",
+      "bar_10s_aggregate": {
+        "open": 30839.75,
+        "high": 30839.75,
+        "low": 30798.25,
+        "close": 30804.0,
+        "volume": 10868
+      },
+      "references": {
+        "window_1m": {
+          "present": true,
+          "bar": {
+            "open": 30839.75,
+            "high": 30839.75,
+            "low": 30798.25,
+            "close": 30804.0,
+            "volume": 10868.0
+          },
+          "mismatch_fields": []
+        },
+        "sample_1m": {
+          "present": true,
+          "bar": {
+            "open": 30839.75,
+            "high": 30839.75,
+            "low": 30798.25,
+            "close": 30804.0,
+            "volume": 10868.0
+          },
+          "mismatch_fields": []
+        }
+      }
+    },
+    {
+      "bar_start_utc": "2026-09-25T14:05:00+00:00",
+      "bar_start_et": "2026-09-25T10:05:00-04:00",
+      "bar_10s_aggregate": {
+        "open": 30803.75,
+        "high": 30803.75,
+        "low": 30755.0,
+        "close": 30757.0,
+        "volume": 18381
+      },
+      "references": {
+        "window_1m": {
+          "present": true,
+          "bar": {
+            "open": 30803.75,
+            "high": 30803.75,
+            "low": 30755.0,
+            "close": 30757.0,
+            "volume": 18381.0
+          },
+          "mismatch_fields": []
+        },
+        "sample_1m": {
+          "present": true,
+          "bar": {
+            "open": 30803.75,
+            "high": 30803.75,
+            "low": 30755.0,
+            "close": 30757.0,
+            "volume": 18381.0
+          },
+          "mismatch_fields": []
+        }
+      }
+    },
+    {
+      "bar_start_utc": "2026-09-25T14:14:00+00:00",
+      "bar_start_et": "2026-09-25T10:14:00-04:00",
+      "bar_10s_aggregate": {
+        "open": 30771.5,
+        "high": 30775.25,
+        "low": 30735.0,
+        "close": 30741.25,
+        "volume": 12538
+      },
+      "references": {
+        "window_1m": {
+          "present": true,
+          "bar": {
+            "open": 30771.5,
+            "high": 30775.25,
+            "low": 30735.0,
+            "close": 30741.25,
+            "volume": 12538.0
+          },
+          "mismatch_fields": []
+        },
+        "sample_1m": {
+          "present": true,
+          "bar": {
+            "open": 30771.5,
+            "high": 30775.25,
+            "low": 30735.0,
+            "close": 30741.25,
+            "volume": 12538.0
+          },
+          "mismatch_fields": []
+        }
+      }
+    },
+    {
+      "bar_start_utc": "2026-09-25T14:15:00+00:00",
+      "bar_start_et": "2026-09-25T10:15:00-04:00",
+      "bar_10s_aggregate": {
+        "open": 30741.25,
+        "high": 30747.75,
+        "low": 30691.25,
+        "close": 30736.0,
+        "volume": 21699
+      },
+      "references": {
+        "window_1m": {
+          "present": true,
+          "bar": {
+            "open": 30741.25,
+            "high": 30747.75,
+            "low": 30691.25,
+            "close": 30736.0,
+            "volume": 21699.0
+          },
+          "mismatch_fields": []
+        },
+        "sample_1m": {
+          "present": true,
+          "bar": {
+            "open": 30741.25,
+            "high": 30747.75,
+            "low": 30691.25,
+            "close": 30736.0,
+            "volume": 21699.0
+          },
+          "mismatch_fields": []
+        }
+      }
+    }
+  ],
+  "interpretation": {
+    "scope": "Ten selected comparison minutes, not an all-session audit or raw trades.",
+    "time_basis": "UTC bar opens; comparison labels do not shift candidate confirmation times.",
+    "original_fede_replay_matched": false,
+    "manual_adjudication": false,
+    "trade_signals": 0,
+    "backtest_trades": 0
+  }
+}
