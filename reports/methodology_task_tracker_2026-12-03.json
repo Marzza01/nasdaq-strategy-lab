@@ -13,6 +13,9 @@
       ],
       "status": "in_progress",
       "evidence": [
+        "fede_f01_sep25_bar_reconciliation.py",
+        "test_fede_f01_sep25_bar_reconciliation.py",
+        "reports/fede_f01_sep25_bar_reconciliation_2026-12-06.json",
         "HFD_MNQ_TICK_INTAKE_2026-12-05.md",
         "FEDE_F01_HFD_CHRONOLOGY_HANDOFF_2026-12-05.md",
         "test_hfd_fede_chronology_handoff.py",
@@ -173,6 +176,7 @@
         "FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md"
       ],
       "evidence_notes": [
+        "Sep 25 F01 comparison: 10/10 selected minutes match OHLCV vs full-session sample; 7/7 present in the window-only extract also match. The 01:32 ET penetration minute and its neighbors are absent only from the window extract. No ticks, original replay, or source adjudication.",
         "F01 chronology intake: the Nov 9 public HFD sample reconciles 8,280 bars but is not a candidate date. A tested synthetic tie in receive timestamps shows different first-return outcomes for identical OHLCV and trade count; no recovery close, source-matched adjudication or signal is inferred. Oct 14 still needs correct-contract dated ticks or original replay.",
         "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md ? the exact ICT Killzones + Pivots [TFO] script and author tradeforopp are cross-checked against the official TradingView listing; later listing features are not attributed to Fede's 2025 setup.",
         "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md ? primary 24:21 video (2023-12-27), full 1,287 timestamped-cue es-orig track; historical version only. Confirms Previous Day Candle Close as the 2024 Daily Bias filter; it is not automatically PDH/PDL.",
