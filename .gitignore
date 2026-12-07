@@ -1,0 +1,43 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials*
+secrets/
+# Python / tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+# Private / licensed / heavy source material (allow only reviewed derived notes)
+data/
+datasets/
+raw/
+transcripts/
+source_transcripts/
+01_TRANSCRIPCIONES_VTT/
+02_TRANSCRIPCIONES_TXT/
+Bootcamp_50_Lessons/
+*.vtt
+*.srt
+*.parquet
+*.feather
+*.duckdb
+*.sqlite
+*.db
+*.csv
+*.zip
+*.7z
+*.mp3
+*.mp4
+*.wav
+*.mkv
+*.mov
+# Local output
+build/
+dist/
