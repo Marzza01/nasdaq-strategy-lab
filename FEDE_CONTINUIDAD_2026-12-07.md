@@ -54,3 +54,34 @@ Fuente: biblioteca local oficial YouTube ASR español; reducción de solapamient
 | H25-LQ-02 | Day13 01:04–03:53; 06:41–09:55; 10:28–12:47 | sweep por mecha sin cierre más allá; alineación tendencial y confirmación LTF; un sweep aislado no autoriza reversión | tolerancia, secuencia de confirmaciones exacta y swing protegido pendientes |
 | H25-IND-01 | Day13 17:52–22:33; Day11 24:00 | inducement: liquidez generada antes de POI/swing relevante; reacción oferta/demanda y refinamiento LTF; cuerpo como preferencia personal | no asumir requisito universal ni trasladar a 2026 |
 No validar las explicaciones causales sobre bancos/instituciones como hechos observados: son el marco narrativo del autor, no evidencia de identidad de órdenes. Ninguna regla se promueve a VERIFIED ni se modifica código. Próximo foco: completar revisión textual Day9/11 donde truncada, cotejo gráfico de los nueve conceptos, Day4 herramientas y Day7 velas; conectar con Day17 y Day28. El denominador global sigue sin cerrar.
+
+
+## Actualización de repositorio y sincronización GitHub — 7 de diciembre de 2026
+
+**Migración inicial completada y verificada.** Se creó el repositorio privado `Marzza01/nasdaq-strategy-lab` y se importó la historia local saneada a la rama predeterminada `project-main`.
+
+- URL: https://github.com/Marzza01/nasdaq-strategy-lab
+- Visibilidad: PRIVATE.
+- Rama activa local: `project-main`, con upstream `origin/project-main`.
+- Último commit de sincronización local: `56cb20d` (documentación de sync y builder del Bootcamp).
+- El árbol remoto contiene el código, las pruebas y 1,003 informes rastreados, más el paquete documental v14, el checkpoint y el índice/hash de las 50 lecciones.
+- La extracción v14 aporta 59 archivos de documentación, código y pruebas; se preservaron sus versiones históricas/addenda.
+- Se incluyó `Fede/Bootcamp_50_Lessons/_tools/build_bootcamp_library.py` para reproducir la biblioteca local cuando se disponga del ZIP fuente.
+- Issue #1 de Fede recibió un comentario de migración y alcance.
+
+**Protección de fuentes y datos:**
+- Los 50 VTT y 50 TXT del Bootcamp, el ZIP de 50 lecciones, el ZIP de 27 captions IFVG y el ZIP v14 permanecen exclusivamente en el disco D:; están ignorados por Git.
+- El ZIP de 27 VTT que estaba en el historial local se eliminó de la historia publicada. Se restauró su copia binaria local desde la rama de archivo y se verificó SHA-256 `17c3536ec42a367903a866a8a9b545a87b0b48823d4583b725bc6d537ecbc9ac`.
+- Los datasets Parquet y demás datos de mercado (88 archivos locales en `data/`) permanecen locales; el JSON de metadata de la estrategia definitiva 2026 es el único archivo de esa ruta que se versiona.
+- Los 118 Git bundles de respaldo permanecen fuera del repositorio.
+- Meme Radar AI, inventario de Windows y otros proyectos de `Proyectos_AI` no se copiaron.
+- La carpeta de Descargas y sus ZIP/documentos originales no se modificaron. Los MASTER_AUDIT/PROGRESS sueltos de Descargas son versiones antiguas; se usó el paquete v14 extraído, con documentos consolidados más completos.
+- GitHub Actions sigue desactivado; no hay Git LFS ni servicios contratados. Gasto adicional: $0.
+
+**Ramas locales:**
+- `project-main`: rama activa y sincronizada con GitHub.
+- `local-archive-master`: conserva el historial anterior sin sanear, incluido el ZIP de captions. Es exclusivamente local y **nunca debe publicarse ni empujarse**.
+
+La carpeta oficial de trabajo sigue siendo `D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Proyectos_AI\nasdaq-strategy-lab`. El repositorio original no se sustituyó por otra carpeta; se conectó a la rama saneada. El árbol de trabajo debe quedar limpio salvo archivos locales ignorados.
+
+**Acceso del conector GitHub:** la instalación de la aplicación ChatGPT aún no incluye este repositorio entre los repos seleccionados. La sincronización por GitHub CLI ya funciona; para usar el conector GitHub directamente, el usuario debe añadir `nasdaq-strategy-lab` en https://github.com/settings/installations/177407248.
