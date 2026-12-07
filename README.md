@@ -5,6 +5,19 @@
 - Fabio Deep Effort: FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md adds executed bid/ask reward-asymmetry diagnostics and causal VSA sensitivity; no passive-absorption proof or proprietary Deep Effort reproduction.
 # Nasdaq Strategy Lab
 
+## Repository map ? 2026-12-07
+
+- Continuity and operating rules: CONTINUITY.md and AGENTS.md.
+- Master Fede progress: GitHub Issue #1.
+- Complete migration/source inventory: docs/REPOSITORY_COMPLETENESS_AUDIT_2026-12-07.md.
+- Fede active package: Fede/Research_Package_v14/Docs Modelo de Fede/.
+- Bootcamp transcript library: Fede/Bootcamp_50_Lessons/BOOTCAMP_50_LECCIONES_TRANSCRIPCIONES_2026-12-07.zip.
+- Source archive reconciliation: Fede/Source_Library/.
+- Local market-data hashes: docs/LOCAL_DATASET_MANIFEST_2026-12-07.csv.
+- Git bundle audit: docs/GIT_BUNDLE_AUDIT_2026-12-07.csv.
+
+The complete Bootcamp ZIP and original v14 ZIP are versioned here. Extracted VTT/TXT folders, raw market datasets, the 118 Git bundle backups and the separate definitive-2026 raw strategy VTT remain local on D: and are documented by hashes/manifests.
+
 ## Canonical project architecture — exactly three top-level models
 
 1. **Fede-inspired** — the project-level model based on Fede's methodology (legacy research label: **B**).

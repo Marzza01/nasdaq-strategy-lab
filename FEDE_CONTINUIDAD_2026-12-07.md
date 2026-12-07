@@ -63,19 +63,19 @@ No validar las explicaciones causales sobre bancos/instituciones como hechos obs
 - URL: https://github.com/Marzza01/nasdaq-strategy-lab
 - Visibilidad: PRIVATE.
 - Rama activa local: `project-main`, con upstream `origin/project-main`.
-- Último commit de sincronización local: `56cb20d` (documentación de sync y builder del Bootcamp).
+- Rama activa sincronizada: project-main con origin/project-main; consultar git log -1 para el commit vigente.
 - El árbol remoto contiene el código, las pruebas y 1,003 informes rastreados, más el paquete documental v14, el checkpoint y el índice/hash de las 50 lecciones.
 - La extracción v14 aporta 59 archivos de documentación, código y pruebas; se preservaron sus versiones históricas/addenda.
 - Se incluyó `Fede/Bootcamp_50_Lessons/_tools/build_bootcamp_library.py` para reproducir la biblioteca local cuando se disponga del ZIP fuente.
 - Issue #1 de Fede recibió un comentario de migración y alcance.
 
 **Protección de fuentes y datos:**
-- Los 50 VTT y 50 TXT del Bootcamp, el ZIP de 50 lecciones, el ZIP de 27 captions IFVG y el ZIP v14 permanecen exclusivamente en el disco D:; están ignorados por Git.
+- El ZIP final del Bootcamp y el ZIP original v14 est?n versionados en GitHub. Las carpetas extra?das VTT/TXT, los ZIP originales de captions de 50/32/10/5 videos, el ZIP de 27 captions IFVG, los datasets Parquet y los 118 bundles permanecen en D:. Los manifiestos y hashes relevantes est?n versionados.
 - El ZIP de 27 VTT que estaba en el historial local se eliminó de la historia publicada. Se restauró su copia binaria local desde la rama de archivo y se verificó SHA-256 `17c3536ec42a367903a866a8a9b545a87b0b48823d4583b725bc6d537ecbc9ac`.
 - Los datasets Parquet y demás datos de mercado (88 archivos locales en `data/`) permanecen locales; el JSON de metadata de la estrategia definitiva 2026 es el único archivo de esa ruta que se versiona.
 - Los 118 Git bundles de respaldo permanecen fuera del repositorio.
 - Meme Radar AI, inventario de Windows y otros proyectos de `Proyectos_AI` no se copiaron.
-- La carpeta de Descargas y sus ZIP/documentos originales no se modificaron. Los MASTER_AUDIT/PROGRESS sueltos de Descargas son versiones antiguas; se usó el paquete v14 extraído, con documentos consolidados más completos.
+- La carpeta de Descargas no se modific?. Los 43 documentos de Docs Modelo de Fede y los dos MASTER_AUDIT/PROGRESS sueltos se conservaron como snapshot hist?rico ZIP en GitHub; el paquete v14 extra?do sigue siendo la versi?n can?nica activa.
 - GitHub Actions sigue desactivado; no hay Git LFS ni servicios contratados. Gasto adicional: $0.
 
 **Ramas locales:**
@@ -85,3 +85,18 @@ No validar las explicaciones causales sobre bancos/instituciones como hechos obs
 La carpeta oficial de trabajo sigue siendo `D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Proyectos_AI\nasdaq-strategy-lab`. El repositorio original no se sustituyó por otra carpeta; se conectó a la rama saneada. El árbol de trabajo debe quedar limpio salvo archivos locales ignorados.
 
 **Acceso del conector GitHub:** la instalación de la aplicación ChatGPT aún no incluye este repositorio entre los repos seleccionados. La sincronización por GitHub CLI ya funciona; para usar el conector GitHub directamente, el usuario debe añadir `nasdaq-strategy-lab` en https://github.com/settings/installations/177407248.
+
+
+## Auditor?a de completitud de archivos y fuentes ? 2026-12-07
+
+Se complet? una segunda comparaci?n de Proyectos_AI, Downloads, fuentes comprimidas y respaldos Git:
+
+- Los 43 documentos de Downloads/Docs Modelo de Fede tienen equivalentes por nombre en el paquete v14 extra?do. Las versiones de Descargas se conservaron en un ZIP hist?rico junto con los dos MASTER_AUDIT.md / PROGRESS.md sueltos; no se sobreescribi? la versi?n can?nica.
+- Se version? el ZIP original v14 y el snapshot de Descargas.
+- El ZIP final del Bootcamp se versiona en GitHub. Se verificaron 50/50 VTT y 50/50 TXT por SHA-256; los 50 VTT son byte id?nticos a los del ZIP fuente de 50 videos; total 65,814 cues. El ZIP contiene 105 entradas, 3,513,791 bytes y SHA-256 808cfff647c39ede9544d13ee7a849106a4cc274236f272242e8100f6789d1ea.
+- Los cuatro archivos ZIP de captions fueron reconciliados por ID y hash. El archivo de 32 VTT contiene 31 lecciones Bootcamp y un video adicional de estrategia definitiva 2026 (IzV6U0RjU7k). Su VTT raw permanece local conforme a la pol?tica de no versionar el texto completo de esa fuente; metadata y hallazgos est?n versionados.
+- Se auditaron 118 Git bundles (1.82 GB): todos los commits de sus refs est?n presentes en el historial local. La ?nica ref no presente como commit es un ?rbol base de captura Codex, no un commit nuevo. No se detect? trabajo exclusivo pendiente de importar.
+- El backup de datos del 1-dic pas? integridad. Los datasets locales se inventariaron con hashes; no se subieron Parquet ni replay data. data/marketparquet/sample.zip es una adici?n local posterior al backup del 1-dic.
+- Solo se incorporaron activos de NASDAQ Strategy Lab/Fede; Meme Radar AI, inventario Windows y otros proyectos se mantuvieron fuera.
+
+Informe principal: docs/REPOSITORY_COMPLETENESS_AUDIT_2026-12-07.md.

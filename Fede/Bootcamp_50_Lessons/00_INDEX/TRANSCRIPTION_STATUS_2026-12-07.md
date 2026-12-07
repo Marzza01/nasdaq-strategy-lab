@@ -23,13 +23,12 @@ Ubicación: `Fede/Bootcamp_50_Lessons/`
 - `00_INDEX/VERIFICACION_INTEGRIDAD.json`: resultado estructurado de validación.
 - ZIP: `BOOTCAMP_50_LECCIONES_TRANSCRIPCIONES_2026-12-07.zip`
 
-## Verificación del ZIP final
-- SHA-256: `4f96d0348e30a2f0bf7c3a468aa1f9952d94b8a1c34c29ed7eeb8e28250b0db0`
-- Tamaño: 3,511,537 bytes.
-- Entradas: 104.
-- VTT: 50.
-- TXT: 50.
-- ZIP test: PASS.
+## Verificaci?n del ZIP final
+- Reconstrucci?n reproducible con Fede/Bootcamp_50_Lessons/_tools/build_bootcamp_library.py.
+- Integridad ZIP: PASS.
+- Contenido: 50 VTT + 50 TXT + 5 archivos de ?ndice = 105 entradas.
+- El tama?o y SHA-256 exactos del ZIP se registran fuera del propio archivo en docs/BOOTCAMP_ZIP_ARTIFACT_MANIFEST_2026-12-07.md para evitar un checksum autorreferencial.
+- El ZIP final se conserva en el repositorio privado; las carpetas VTT/TXT extra?das siguen en el disco D:.
 
 ## Naturaleza y límites de las transcripciones
 Las 50 pistas recuperadas son subtítulos automáticos de YouTube en español. Se conservaron los VTT originales y se generaron TXT con timestamps. **No están verificadas palabra por palabra contra el audio** y pueden contener errores de ASR, especialmente en siglas y terminología de trading. La disponibilidad de transcripción está al 100%; la corrección humana y la auditoría metodológica son trabajos separados.
@@ -46,3 +45,9 @@ El requisito de contar con captions de las 50 lecciones y una biblioteca ZIP que
 El ZIP v14 de Descargas es más reciente que la carpeta independiente: los 43 archivos de la carpeta están incluidos en el ZIP, que añade 16 archivos. El ZIP pasó integridad y se archivó sin modificar el original en `Fede/Research_Package_v14/`.
 
 La matriz v8 y los documentos de recuperación de v14 todavía decían que Day 15/17/19 no tenían transcripción primaria. La comprobación del corpus de captions 50/50 confirma que los tres videos oficiales sí tienen captions automáticos en español: Day 15 (960 cues), Day 17 (1,898), Day 19 (794). Se trata de captions ASR, no de transcripciones humanas ni exportaciones de Descript. Estado correcto: disponibles, con revisión ASR pendiente.
+
+## Reconciliaci?n de fuentes 50/50 ? 2026-12-07
+
+La fuente fede_caption_sources_2026-12-03_50videos.zip contiene exactamente los 50 IDs del ?ndice de las lecciones 1?50. Los 50 VTT del ZIP fuente son byte por byte id?nticos a los VTT organizados y los 50 hashes coinciden con el ?ndice. Los 50 TXT tambi?n coinciden con txt_sha256 en el ?ndice. Esta validaci?n confirma disponibilidad e integridad de captions, no correcci?n humana ni cierre metodol?gico.
+
+El archivo hist?rico de 32 captions contiene 31 IDs del Bootcamp y un video adicional separado (IzV6U0RjU7k, estrategia definitiva 2026). La relaci?n completa est? en Fede/Source_Library/CAPTION_ARCHIVE_RECONCILIATION_2026-12-07.md.
