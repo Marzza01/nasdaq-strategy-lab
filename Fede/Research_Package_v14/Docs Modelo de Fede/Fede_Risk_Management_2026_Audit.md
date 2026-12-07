@@ -90,3 +90,15 @@ Este cruce utiliza los hallazgos del expediente visual anterior. No constituye a
 - La clase no define un timeout universal del reclaim, una edad máxima del FVG ni un desempate obligatorio 5m/15m.
 - La clase no establece que todo FVG deba nacer después del sweep; la causalidad que sí debe comprobarse es que el precio reaccione al POI y produzca la señal IFVG antes de la entrada.
 - Ninguno de los seis eventos queda adjudicado con este cruce. Se requieren revisión visual y campos manuales por evento.
+
+
+## 7. Actualizaci?n de disponibilidad hist?rica ? 7-dic-2026
+
+Las captions autom?ticas oficiales de Day15, Day17 y Day19 ya est?n disponibles en el corpus Bootcamp 50/50:
+- Day15: 960 cues; revisi?n ASR pendiente.
+- Day17: 1,898 cues; revisi?n ASR preliminar realizada; visual/audio pendiente.
+- Day19: 794 cues; revisi?n ASR pendiente.
+
+Esto resuelve el bloqueo de disponibilidad documental, no el de adjudicaci?n metodol?gica. Day17 ofrece ejemplos hist?ricos de SL por invalidaci?n/liquidez, ubicaciones swing/vela IFVG/FVG, TP en liquidez, BE estructural y parciales opcionales. Todo se conserva como HISTORICAL_2025_ONLY. Ninguna regla de Day15/17/19 se importa autom?ticamente al modelo 2026.
+
+El repositorio privado ya es accesible y est? sincronizado; falta auditar la implementaci?n real y sus pruebas. No hubo cambios de c?digo ni backtests.

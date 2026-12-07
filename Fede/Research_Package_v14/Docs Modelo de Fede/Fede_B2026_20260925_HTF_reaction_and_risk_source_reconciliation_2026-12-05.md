@@ -166,3 +166,10 @@ Fede.
 -   Day 19 oficial: https://www.youtube.com/watch?v=-FO1uJdtWPU
 -   Referencia Day 15 registrada en la auditoría:
     https://www.youtube.com/watch?v=pYtvoK5y_Uk
+
+
+## 9. Actualizaci?n de captions Day15/17/19 ? 7-dic-2026
+
+Las tres fuentes oficiales del Bootcamp 2025 ya tienen captions autom?ticos espa?oles en el corpus 50/50: Day15 960 cues, Day17 1,898 cues y Day19 794 cues. Day17 cuenta con revisi?n ASR preliminar; Day15 y Day19 requieren revisi?n. La ausencia de proyectos en Descript no significa ausencia de captions en YouTube.
+
+La recuperaci?n de captions no cambia las reglas B-2026 ni autoriza trasladar ejemplos hist?ricos a la estrategia definitiva 2026. Ver Fede_Day17_Stop_Loss_Take_Profit_Audit_v1_2026-12-07.md y las matrices v9/v5.

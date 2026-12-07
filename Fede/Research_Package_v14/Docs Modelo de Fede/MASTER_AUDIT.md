@@ -1,3 +1,5 @@
+> Estado vigente 2026-12-07: el repositorio privado ya est? creado y sincronizado en project-main; las captions autom?ticas oficiales de las 50 lecciones est?n disponibles y verificadas por hash. Day17 tiene revisi?n ASR preliminar; Day15/19 requieren revisi?n. Las secciones anteriores que indiquen ?sin transcripci?n? o ?repositorio inaccesible? son snapshots hist?ricos y quedan supersedidas por esta actualizaci?n y por las matrices v9/v5.
+
 # Fede — auditoría maestra consolidada
 
 **Alcance:** exclusivamente el modelo de Fede. Fabio y cualquier modelo híbrido permanecen pausados.
@@ -462,3 +464,18 @@ Por ello, no basta con borrar la clave `asia`: `strategy_window()` se reutiliza 
 Hasta reconciliar la arquitectura, cualquier conteo o resultado etiquetado `Asia` en el repositorio raíz debe leerse como diagnóstico del intervalo candidato 08:00–09:30 ET, no como evidencia de que esa sea la sesión correcta. Los resultados de IFVG etiquetados Asia (incluidos los de 132 sesiones) no son confirmación de horario ni autorización de trading.
 
 Siguiente corrección técnica propuesta: separar explícitamente `research_window` (clasificación histórica/diagnóstica, preservando intervalos candidatos) de `authorized_strategy_window` (fail-closed; Asia bloqueada hasta resolver AM/PM), y actualizar replay, execution spec, candidate gate y pruebas como una sola migración. No cambiar el horario a 20:00–21:30 por inferencia.
+
+
+## Addendum ? 7 de diciembre de 2026: Day17 y acceso al repositorio
+
+La disponibilidad de fuentes hist?ricas cambi?: Day15/17/19 tienen captions autom?ticos oficiales en espa?ol dentro del corpus 50/50. Day17 fue revisado en detalle por anclas; Day15 y Day19 a?n requieren revisi?n. El informe Day17 separa reglas, ejemplos y preguntas abiertas; no se promueve ninguna regla a VERIFIED.
+
+Hallazgos Day17: SL en invalidaci?n/liquidez; comparaci?n de stop m?s all? del swing, vela IFVG o FVG; TP en liquidez cercana; mejora de R:R sin aumentar stop-out; BE tras confirmaci?n estructural; parciales opcionales; backtest de ubicaciones de SL caso por caso. Los ejemplos de 2025 permanecen HISTORICAL_2025_ONLY y no modifican el contrato 2026.
+
+El repositorio privado Marzza01/nasdaq-strategy-lab est? accesible y sincronizado en project-main. Esto elimina el bloqueo de acceso, pero no significa que el c?digo est? integrado o validado. La auditor?a del c?digo real, sus pruebas y la correspondencia con la metodolog?a siguen pendientes.
+
+Referencias vigentes:
+- Fede_Methodology_Status_Matrix_v9_2026-12-07.md
+- Fede_Source_Coverage_Matrix_v5_2026-12-07.md
+- Fede_Day17_Stop_Loss_Take_Profit_Audit_v1_2026-12-07.md
+- Fede_2026_Risk_Execution_Contract_v1.2_2026-12-07.md

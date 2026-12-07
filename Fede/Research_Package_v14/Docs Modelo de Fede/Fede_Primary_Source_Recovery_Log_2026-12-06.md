@@ -122,3 +122,16 @@ Los archivos VTT están dentro de la recuperación 50/50, con hashes comprobados
 **Estado actualizado:** `OFFICIAL_YOUTUBE_AUTO_CAPTIONS_AVAILABLE; ASR_REVIEW_REQUIRED`. Sigue siendo cierto que no se encontraron proyectos/audio de estas clases en el Drive de Descript. La ausencia en Descript no significa ausencia de captions automáticos públicos.
 
 No se elevan reglas a `SOURCE_CONFIRMED` ni `VERIFIED` hasta revisar el ASR frente al contenido audiovisual. Las reglas de estas clases continúan clasificadas como históricas 2025 y separadas de la estrategia definitiva 2026.
+
+
+## 13. Day17 ? revisi?n focalizada de SL/TP ? 7-dic-2026
+
+Fuente oficial nDY8aNVU0mA, 1,898 cues, VTT/TXT con hashes que coinciden con el ?ndice 50/50. Se revisaron anclas adicionales a la primera extracci?n:
+- 20:05?20:24: mejorar el R:R moviendo el TP a zonas de liquidez puede ayudar, pero sin aumentar la probabilidad de que el precio alcance el SL.
+- 21:21?22:00: se comparan tres ubicaciones: m?s all? del swing, m?s all? de la vela que crea el IFVG de 3m y m?s all? del FVG. En el ejemplo, el stop sobre el FVG es el menos favorable; el speaker pide backtestear.
+- 22:43?24:18: define BE como mover el SL a la entrada. Ejemplo ilustrativo 1:5 ($500 de riesgo / $2,500 de TP); enfatiza pensar en porcentajes, no solo d?lares.
+- 24:38?26:32: el BE se activa despu?s de una ruptura estructural y reacciones/respeto de FVGs, no por un m?ltiplo fijo universal.
+- 26:45?27:26: ejemplo opcional de 3 de 6 contratos en TP1, SL a BE y 3 hacia TP2; el propio speaker deja los parciales a criterio del trader.
+- 27:38?28:42: instrucci?n expl?cita de backtestear la ubicaci?n del SL y comparar cu?ntas veces el precio saca la posici?n antes de continuar; decisi?n caso por caso.
+
+El detalle est? en Fede_Day17_Stop_Loss_Take_Profit_Audit_v1_2026-12-07.md. Estado: PRELIMINARY_ASR_REVIEW_COMPLETE; VISUAL_CONFIRMATION_PENDING. No promover a VERIFIED ni importar al contrato 2026.

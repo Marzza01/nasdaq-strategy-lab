@@ -269,3 +269,14 @@ Todo lo anterior es `HISTORICAL_2025_ONLY` y `ASR_REVIEW_REQUIRED`. No se modifi
 Se comparó el guard v14 con el repositorio raíz. El guard v14 bloquea `Session.ASIA` como `ASIA_WINDOW_UNRESOLVED`; el código raíz `fede_2026_rules.py` aún autoriza 08:00–09:30 ET y sus pruebas lo esperan. La función se reutiliza en siete módulos de replay, candidate, execution-spec y validación. No se hizo un parche parcial para no alterar sin control la clasificación histórica y los resultados B-2026.
 
 Los reportes que llaman “Asia” al intervalo 08:00–09:30 quedan provisionales. Próxima tarea técnica: separar la ventana de investigación de la ventana autorizada para operar, bloquear Asia en el gate de ejecución y actualizar consumidores/pruebas juntos. No asumir PM sin fuente.
+
+
+## Bloque 115 ? 7-dic-2026: auditor?a focalizada Day17 y repositorio
+
+- Repositorio privado Marzza01/nasdaq-strategy-lab accesible y sincronizado en project-main. Se elimin? el bloqueo de acceso; la auditor?a de c?digo/integraci?n real sigue pendiente.
+- Day17: revisi?n focalizada adicional de 20:05?20:24, 21:21?22:00, 22:43?24:18, 24:38?26:32, 26:45?27:26 y 27:38?28:42.
+- La revisi?n confirma que Day17 compara tres referencias de SL (swing, vela IFVG y zona FVG), exige valorar el efecto sobre el stop-out y pide backtestear caso por caso. TP apunta a liquidez cercana; el BE se describe tras progreso estructural; los parciales son opcionales.
+- El ejemplo 1:5 ($500/$2,500) es ilustrativo, no una regla universal ni un riesgo porcentual para 2026.
+- Day15/17/19 pasan de ?transcripci?n no recuperada? a ?captions oficiales disponibles?. Day17 tiene revisi?n ASR preliminar; Day15/19 requieren revisi?n. Ninguna regla hist?rica se importa al contrato 2026.
+- Actualizadas matrices v9/v5 y contrato de riesgo v1.2; creado informe detallado Day17. No se cambi? c?digo, no se ejecutaron backtests ni se?ales.
+- Siguiente prioridad: cotejar visualmente Day17; despu?s revisar cifras de Day15 y c?lculos/contratos/herramientas de Day19.
