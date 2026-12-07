@@ -1,3 +1,5 @@
+> Current project state (2026-12-07): see CONTINUITY.md and FEDE_CONTINUIDAD_2026-12-07.md. Dated status sections below are retained as historical research snapshots and may be superseded by later evidence.
+
 - Execution acceleration protocol: METHODOLOGY_EXECUTION_ACCELERATION_2026-12-04.md (Fede -> Fabio -> Mixed; max two active tasks; preserve queued evidence; checkpoint and commit each bounded work block).
 - Fabio NASDAQ Effort: FABIO_NASDAQ_EFFORT_NAME_RECONCILIATION_2026-12-04.md keeps the IQCapital label, vendor Deep-M Effort (NQ) and My Signature Deep Effort separate until an alias/version mapping is verified.
 - Fabio Deep Effort: FABIO_DEEP_EFFORT_SIDE_EFFORT_STUDY_2026-12-04.md adds executed bid/ask reward-asymmetry diagnostics and causal VSA sensitivity; no passive-absorption proof or proprietary Deep Effort reproduction.

@@ -64,3 +64,21 @@ All 50 public lesson captions are recovered and indexed, but automatic captions 
 The full 50/50 Bootcamp caption archive was searched again. The 15 Breaker keyword hits are confined to Days 31, 38 and 44. Timestamped primary evidence: Day 31 00:13:27-00:13:33 and 00:17:11-00:17:21 lists Breaker Block as a POI and places POIs on 4H/1H/Daily; Day 38 00:09:09-00:09:15 lists FVG/OB/Breaker as POI types and 00:12:53-00:13:00 illustrates a liquidity sweep followed by reaction to a POI; Day 44 00:26:10-00:26:18 shows a Breaker reaction in a separate EUR/USD Forex backtest.
 
 This strengthens the primary-source evidence for the **role** of Breaker Block (a POI category) but does not define its lifecycle. No primary caption defines the qualifying OB break, body-close vs wick, zone boundary, opposite-side retest/acceptance, invalidation, mitigation or expiry. The Day 44 example is Forex and must not be promoted to a definitive NQ rule. No primary lesson defines the formation. Breaker detector remains disabled.
+
+
+## Biblioteca final organizada y verificada — 2026-12-07
+
+Se validó de nuevo el archivo fuente local de captions y se organizó la biblioteca completa del Bootcamp en el proyecto NASDAQ Strategy Lab.
+
+- Fuente original: `../fede_caption_sources_2026-12-03_50videos.zip`.
+- SHA-256 de fuente verificado: `2ce712fd7cfa721d8bb26782b0bbe7132b0d8821708ddcde93b46c1423c488cb`.
+- 50/50 archivos VTT presentes; cobertura de días 1–50.
+- 65,814 segmentos indexados; cada VTT coincide con el tamaño, SHA-256 y conteo de segmentos del índice.
+- ZIP fuente pasó la prueba de integridad.
+- Biblioteca organizada en `Fede/Bootcamp_50_Lessons/`.
+- Se generaron 50 VTT originales y 50 TXT legibles con timestamps.
+- ZIP final: `Fede/Bootcamp_50_Lessons/BOOTCAMP_50_LECCIONES_TRANSCRIPCIONES_2026-12-07.zip`.
+- SHA-256 ZIP final: `bf63ad11586a0199653f30189f440d768223210808c2b12b05d779cb354e3a50`.
+- El ZIP final contiene 105 entradas, incluyendo 50 VTT, 50 TXT, índice, manifest, README y verificación de integridad; pasó testzip() sin errores.
+
+**Límite:** las 50 pistas son subtítulos automáticos de YouTube en español. La recuperación/archivo de captions está completa; la corrección humana palabra por palabra y la revisión de terminología técnica siguen pendientes. No promover reglas a VERIFIED solo por estar transcritas.

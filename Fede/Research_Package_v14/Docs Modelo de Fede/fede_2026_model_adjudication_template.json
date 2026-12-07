@@ -1,0 +1,89 @@
+{
+  "event_id": "",
+  "instrument": "MNQ",
+  "model": null,
+  "session": null,
+  "reviewer": "",
+  "decision": "PENDING",
+  "decision_notes": "",
+  "source_evidence": {
+    "source_ref": "https://web.descript.com/7ed08016-2e15-4725-b320-2f77bd61776f/a06d31bf-1ca0-4a8e-a6c7-0d893480d6f0",
+    "timecode_start": "",
+    "timecode_end": "",
+    "notes": "",
+    "source_id": "descript:7ed08016-2e15-4725-b320-2f77bd61776f/a06d31bf-1ca0-4a8e-a6c7-0d893480d6f0"
+  },
+  "chart_evidence": {
+    "reference": "",
+    "captured_at": "YYYY-MM-DDTHH:MM:SS-04:00",
+    "notes": ""
+  },
+  "htf_context": {
+    "1H": {
+      "reviewed": false,
+      "notes": "",
+      "evidence_ref": ""
+    },
+    "4H": {
+      "reviewed": false,
+      "notes": "",
+      "evidence_ref": ""
+    },
+    "15m": {
+      "reviewed": false,
+      "notes": "",
+      "evidence_ref": ""
+    }
+  },
+  "liquidity_take": {
+    "confirmed": false,
+    "timestamp": "YYYY-MM-DDTHH:MM:SS-04:00",
+    "evidence_ref": "",
+    "notes": ""
+  },
+  "poi_reaction": {
+    "confirmed": false,
+    "timestamp": "YYYY-MM-DDTHH:MM:SS-04:00",
+    "timeframe": "",
+    "poi_description": "",
+    "evidence_ref": "",
+    "notes": ""
+  },
+  "ifvg": {
+    "confirmed": false,
+    "timestamp": "YYYY-MM-DDTHH:MM:SS-04:00",
+    "timeframe": "",
+    "invalidation_evidence": "",
+    "evidence_ref": "",
+    "notes": ""
+  },
+  "target": {
+    "clear": false,
+    "description": "",
+    "evidence_ref": "",
+    "notes": ""
+  },
+  "entry": {
+    "timestamp": "YYYY-MM-DDTHH:MM:SS-04:00",
+    "evidence_ref": "",
+    "notes": ""
+  },
+  "trend_alignment": {
+    "status": "NOT_ASSESSED",
+    "notes": ""
+  },
+  "model_specific": {
+    "notes": "",
+    "opening_manipulation_confirmed": false,
+    "early_entry_opportunity_confirmed": false,
+    "expansion_confirmed": false,
+    "early_m1_opportunity_present": null,
+    "pullback_to_poi_confirmed": false,
+    "continuation_confirmed": false,
+    "good_continuation_entry_present": null,
+    "pullback_to_interest_area_confirmed": false,
+    "expansion_timestamp": "YYYY-MM-DDTHH:MM:SS-04:00",
+    "pullback_timestamp": "YYYY-MM-DDTHH:MM:SS-04:00"
+  },
+  "strategy_version": "DEFINITIVE_2026"
+}

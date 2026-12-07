@@ -1,0 +1,464 @@
+# Fede — auditoría maestra consolidada
+
+**Alcance:** exclusivamente el modelo de Fede. Fabio y cualquier modelo híbrido permanecen pausados.
+
+**Fuente de autoridad para la integración inicial:** audio/transcripción española de la estrategia definitiva 2026, duración aproximada 22:25.94, con los timestamps consignados en `Fede_2026_Risk_Execution_Contract_v1.md` y `Fede_Risk_Management_2026_Audit.md`.
+
+**Regla de evidencia:** una regla solo puede considerarse `VERIFIED` cuando coinciden fuente primaria, especificación, implementación en el repositorio correcto y pruebas pertinentes. Las pruebas locales no equivalen a integración ni a validación de mercado.
+
+## 1. Estado ejecutivo
+
+- **Fase 1 — estrategia definitiva 2026:** implementada como referencia local con guardrails de sesión, horario, HTF, objetivo, abstención, riesgo, frecuencia y revisión manual de break-even. La puerta de entrada exige una adjudicación M1/M2/M3 confirmada, versión `DEFINITIVE_2026` y coincidencia de instrumento, sesión y timestamp. El registro local también rechaza un TP/SL fechado antes de la entrada y ofrece un ledger SQLite opcional que persiste el presupuesto y el resultado tras reinicios. `LOCAL_INTEGRATION_TESTED`; aún no integrada en el repositorio original.
+- **Fase 2 — M1/M2/M3:** especificación primaria, validador de adjudicación humana y ruta de prioridad M1→M2→M3 integrados localmente. La ruta exige hechos revisados manualmente y comprueba que no se salte una oportunidad M1 temprana para etiquetar después M2/M3. La estrategia 2026 está identificada explícitamente como `DEFINITIVE_2026`; los registros `BOOTCAMP_2025` no pueden pasar el guard. No clasifica gráficos ni adjudica eventos por sí solo.
+- **Fase 3 — metodologías históricas:** `PARTIAL`; Day 22 se reconcilió con su especificación primaria v2 y se corrigieron atribuciones antiguas de SMT/noticias. Day 37 tiene problema de idioma/ASR; Day 28 y Day 15/17/19 siguen sin transcripción primaria utilizable.
+- **Fase 4 — datos y auditoría final:** bloqueada por falta del repositorio original, datasets Parquet originales y paquete completo de adjudicación manual de seis eventos.
+
+## 2. Reglas confirmadas de la estrategia definitiva 2026
+
+| Regla | Evidencia primaria | Implementación local |
+|---|---|---|
+| Asia — el audio dice 08:00–09:30 ET, pero omite AM/PM | 07:24–08:36 | `UNRESOLVED`; Strategy Guard bloquea toda solicitud Asia (`ASIA_WINDOW_UNRESOLVED`) hasta confirmación primaria |
+| NY AM 09:30–11:00 ET | 07:24–08:36 | Ventana validada con `America/New_York` |
+| Preparación 15 minutos antes | 08:19–08:36 | Estado `PREPARATION`; no autoriza operación |
+| Cerrar gráficos al terminar la ventana | 08:19–08:36 | Estado `CLOSED`; el módulo no controla la interfaz gráfica |
+| Contexto 1H, 4H y 15m antes de ejecutar en 1m | 13:28–13:53 | Confirmación manual obligatoria de los tres marcos |
+| Objetivo claro | 10:02–10:30; 15:00–15:30 | Gate manual obligatorio |
+| Abstenerse ante malas condiciones generales | 12:21–12:39 | Gate manual obligatorio |
+| Riesgo 0.5%–0.7% por trade | 20:05–20:30 | Validación numérica del rango; no elige el valor |
+| Un trade por día; si opera ambas sesiones, uno por sesión | 20:05–20:30 | Presupuesto independiente por fecha ET y sesión |
+| TP o SL termina la búsqueda de otra variable en esa sesión | 18:24–18:40 | Registro TP/SL cierra la sesión; el guard también bloquea un segundo trade desde que uno se registra |
+| BE: revisar primer máximo/mínimo intermedio que no sea el objetivo final | 17:51–18:24 | Solo emite revisión manual; nunca mueve el stop |
+
+### Convención técnica de horario
+
+**Excepción crítica — Asia:** la fuente primaria solo conserva “08:00–09:30, hora de Nueva York” y no pronuncia AM/PM. Por ello, los valores del reloj están documentados, pero no existe todavía una ventana Asia autorizada. `20:00–21:30 ET` es plausible, no confirmado. La implementación local devuelve `UNRESOLVED` y bloquea Asia; no debe interpretarse el valor literal como 08:00 AM habilitado.
+
+La fuente establece los horarios, pero no define explícitamente la inclusividad matemática de sus extremos. La implementación utiliza intervalos `[inicio, fin)`: incluye el inicio y excluye el final. Esta es una convención técnica explícita y revisable, no una regla textual atribuida a Fede. Todas las marcas temporales deben tener zona horaria; se convierten a `America/New_York` para respetar DST.
+
+## 3. Lo que deliberadamente NO se automatiza
+
+- Tamaño de posición/contratos: faltan base monetaria, point/tick value, distancia del stop, costes, slippage y redondeo; Day 19 primario pendiente.
+- Selección automática entre 0.5%, 0.6% y 0.7%.
+- Ubicación universal del SL o buffer: el ejemplo de stop sobre el máximo no es una fórmula universal.
+- Precio exacto de destino del break-even.
+- Parciales, adds, escalado y RR fijo.
+- Decisión automática de que las condiciones generales del día son malas.
+- Clasificación automática M1/M2/M3 o generación de señales.
+- Envío de órdenes, ejecución real o control de plataforma.
+- Lista detallada de los “tres pilares” y “cinco puntos”: la fuente 2026 los menciona, pero la documentación disponible no certifica una enumeración completa. No importar automáticamente la lista histórica de Day 37.
+
+## 4. Modelos M1/M2/M3 — especificación respaldada por la fuente primaria 2026
+
+Se reexportó y revisó la transcripción española de la composición `definitive_2026_strategy.f140.m4a` desde Descript. Los tramos relevantes son:
+
+- **M1 — manipulación en apertura (09:32–10:43):** apertura → manipulación/toma de liquidez → reacción a POI/FVG → IFVG como referencia de entrada → objetivo claro. La referencia aproximada 09:30–10:00 se presenta como ejemplo/probabilidad, no como límite rígido.
+- **M2 — continuación (10:43–11:32; ejemplo 17:00–17:51):** si no aparece una buena oportunidad temprana de M1, el mercado puede expandir; se espera retroceso a POI y luego IFVG para continuar. Fede aclara que el mercado pudo haber manipulado alrededor de 08:00/08:15 o no haber manipulado; no se exige ausencia absoluta de cualquier sweep, sino ausencia de una buena entrada temprana M1.
+- **M3 — retroceso (11:32–12:55; ejemplo 14:32–16:02):** tras expansión sin una buena entrada de continuación, se espera un retroceso hacia un área de interés. El ejemplo incluye toma de liquidez, reacción a FVG/POI, IFVG y objetivo pendiente. Que el precio haya seguido desplazándose no equivale por sí solo a que hubiera una buena entrada de continuación.
+- **Reglas comunes:** Fede resume las tres variables como toma de liquidez, IFVG y objetivo claro (10:02–10:30; 12:07–12:21). Para ejecutar en 1m se debe comprender el contexto/tendencia de 1H, 4H y 15m (13:28–13:53).
+- **FVG/IFVG:** FVG se explica como vacío entre la primera y tercera vela (14:32–14:48). IFVG se describe como un FVG en el camino que el mercado invalida en vez de respetar y que se utiliza como entrada. La transcripción ASR escribe “IFBG”; la normalización contextual no fija una regla de cierre por cuerpo o mecha.
+- **Dirección:** en un ejemplo se indica que M1/M2 idealmente van a favor de la tendencia (19:11–19:30). Se registra la alineación, pero no se convierte en un veto universal. M3 tampoco se fuerza a una dirección universal.
+- **Alternativas, no acumulación:** una vez tomada una variable, no se busca otra; TP o SL termina la sesión (18:24–18:40).
+
+No se inventan umbrales de expansión/retroceso, regla cuerpo/mecha de IFVG, dirección universal de M3, edad máxima de FVG, timeout de sweep/reclaim, SL universal ni RR fijo.
+
+### Herramienta de adjudicación
+
+`fede_2026_model_adjudication.py` valida fichas humanas con fuente/timecodes, evidencia gráfica timestamped, contexto 1H/4H/15m, secuencia toma de liquidez → reacción POI → IFVG → entrada, objetivo claro y requisitos específicos del modelo. `fede_2026_model_adjudication_template.json` sirve como plantilla. El validador no detecta patrones, no elige M1/M2/M3, no genera señales y no crea operaciones. La decisión sigue siendo humana y cada evento debe revisarse visualmente. La ruta de prioridad usa únicamente banderas explícitas introducidas por el revisor: M1 tiene prioridad cuando se confirma manipulación de apertura y oportunidad temprana; M2 requiere que no hubiera oportunidad M1 temprana y que se confirme expansión, retroceso a POI y continuación; M3 requiere que no hubiera oportunidad M1 temprana ni buena entrada de continuación, además de expansión y retroceso a un área de interés. La ruta es una comprobación de consistencia, no un detector de velas ni una señal. Los registros deben declarar `strategy_version: DEFINITIVE_2026`; Day 22/37 y demás material 2025 permanecen fuera del gate 2026. La ficha ahora exige el identificador canónico del audio primario 2026 (`descript:7ed08016-2e15-4725-b320-2f77bd61776f/a06d31bf-1ca0-4a8e-a6c7-0d893480d6f0`) y rechaza timecodes que excedan su duración real de 22:25.944671. Esto mejora la trazabilidad de la fuente; no añade reglas de trading.
+
+## 5. Estado de herramientas
+
+| Componente | Estado actual | Límite |
+|---|---|---|
+| `fede_2026_risk_guard.py` | `LOCAL_TESTED` | 35 pruebas; ledger en memoria por defecto y persistencia SQLite opcional; valida fecha pura y tolera carrera transitoria de activación WAL |
+| `fede_2026_strategy_guard.py` | `LOCAL_TESTED` | 29 pruebas; integra horario, risk guard, versión 2026, adjudicación M1/M2/M3 y orden temporal; SQLite opcional persiste trade, entrada y resultado |
+| `fede_b2026_10s_1m_source_reconciliation.py` | `LOCAL_TESTED` | 35 pruebas sintéticas incluidas; valida OHLCV, `trade_count`, relaciones OHLC, alineación temporal hasta nanosegundos y rechazo de timestamps sin zona horaria explícita; sin datasets originales ni reconciliación de mercado real |
+| `fede_2026_model_adjudication.py` | `LOCAL_TESTED` | 52 pruebas; valida fichas humanas, exige ID y URL de la composición primaria canónica, timecodes dentro de 22:25.94 y entradas de tipo seguro; verifica prioridad M1→M2→M3; no clasifica automáticamente |
+| Suite completa del repositorio | `BLOCKED` | Repositorio original no accesible; diez fallos conocidos pendientes de diagnóstico |
+
+### Regresión del paquete local
+
+Las cuatro suites incluidas pasan **151/151 unittest** y **151/151 pytest**. `py_compile` y la validación del JSON de plantilla pasan. Desglose actual: Risk Guard 35, Strategy Guard 29, reconciliación 10s/1m 35 y adjudicación M1/M2/M3 52. La ficha rechaza una fuente distinta del audio primario canónico, una URL que no corresponda exactamente a la composición canónica y cualquier timecode fuera de la duración del audio. También rechaza tipos no textuales/unhashables en los campos enum sin lanzar excepciones. Las pruebas SQLite verifican que el límite de una operación por sesión se comparte entre instancias y sobrevive a reinicios, y que el resultado TP/SL y el timestamp de entrada persisten; el ledger persistente es opcional y local. Se añadió una prueba concurrente que sincroniza la apertura inicial de dos conexiones al mismo archivo; el arranque WAL se reintenta ante bloqueos transitorios `SQLITE_BUSY`/`SQLITE_LOCKED`, y la prueba pasó 10/10 repeticiones adicionales. Otra prueba concurrente confirma que dos conexiones que intentan registrar TP y SL para el mismo trade solo permiten un cierre ganador; la segunda recibe `SESSION_ALREADY_CLOSED`. También se corrigió `SessionKey` para rechazar `datetime` como fecha de trading, porque `datetime` hereda de `date`. Se afinó la ruta M2/M3: una continuación de precio sin una buena entrada no se trata automáticamente como conflicto; si después hay retroceso a un área de interés, puede ser candidato M3, conforme a la distinción verbal de la fuente 2026. La cifra anterior de 85/85 no se podía reproducir con el RAR original; el validador y sus pruebas actuales sí están incluidos en esta versión consolidada. Son pruebas sintéticas, no validación de mercado.
+
+## 6. Fuentes históricas 2025 — separadas
+
+- Day 22: audio primario y transcripción española disponibles; especificación documental. Estado `HISTORICAL_ONLY`. PDCC conserva ambigüedad parcial; SMT se anuncia como tema posterior y no queda desarrollado en Day 22.
+- Day 37: audio primario disponible, pero exportación en inglés con errores ASR. Estado `ASR_REVIEW_REQUIRED`; no usar el texto defectuoso como regla literal.
+- Day 15, 17 y 19: IDs y metadatos del catálogo confirmados, pero transcripciones primarias pendientes. No inferir reglas desde los títulos ni usar la compilación secundaria como sustituto.
+- Day 28: video oficial identificado; transcripción primaria no recuperada. Una nota de terceros de cinco páginas menciona un FVG único en el camino, cierre corporal en la temporalidad elegida y referencias de SL/TP; queda `SECONDARY_REFERENCE_ONLY`, no confirma la clase ni se implementa. La regla de invalidación por cierre corporal sigue pendiente de re-verificación.
+**IDs secundarios recuperados para ampliar la cola de revisión:**
+
+| Lección | ID localizado en miniatura | Ficha de catálogo | Estado |
+|---|---|---|---|
+| Day 38 — Mi estrategia de por vida | `VYPi2B-B7aw` | https://coursehive.io/lessons/mi-estrategia-de-por-vida-esses-bootcamp-dia-38-594565 | `METADATA_ONLY` |
+| Day 41 — Backtesting de mi estrategia (futuros) | `3k8A7c29MmE` | https://coursehive.io/lessons/backtesting-de-mi-estrategia-futuros-esses-bootcamp-dia-41-594571 | `METADATA_ONLY` |
+| Day 47 — Top-down análisis | `IBQs-wdBQ6g` | https://coursehive.io/lessons/top-down-analisis-esses-bootcamp-dia-47-594581 | `METADATA_ONLY` |
+
+Los IDs se recuperaron de las miniaturas de YouTube incrustadas en las fichas de CourseHive. Se inspeccionaron las tres páginas: el bloque `Full Transcript` contiene solo texto promocional/resumen, no la transcripción hablada; las FAQs indican que los subtítulos dependen de que el video de YouTube los incluya. No se han revisado las fuentes habladas; las fichas y miniaturas son metadatos secundarios, no evidencia metodológica.
+- El catálogo de 50 lecciones y las fichas CourseHive son índices secundarios para localizar fuentes, no evidencia de reglas habladas.
+
+### Reconciliación Day 22 (2025) frente a la estrategia definitiva (2026)
+
+| Elemento histórico Day 22 | Qué confirma la fuente 2026 | Tratamiento actual |
+|---|---|---|
+| Weekly / Daily Bias | No establece Weekly ni Daily Bias como filtro obligatorio. | `HISTORICAL_ONLY`; no se añade al gate 2026. |
+| 4H / 1H / 15m | La fuente 2026 sí exige comprender tendencia/contexto de 1H, 4H y 15m al ejecutar en 1m (13:28–13:53). | Concepto HTF compartido; no importar automáticamente toda la secuencia histórica Weekly→Daily→4H/1H→15m→5m/3m/1m. |
+| Liquidity take, POI/FVG, IFVG, target | La fuente 2026 los utiliza como componentes comunes de M1/M2/M3 (09:32–12:21; 14:32–14:48). | `2026_SOURCE_CONFIRMED` solo con las definiciones y secuencias de la fuente 2026; los detalles históricos no amplían la regla por similitud de nombre. |
+| PDH / PDL / PDCC | No se mencionan como requisitos de la estrategia 2026. PDCC mantiene semántica parcial en Day 22. | `HISTORICAL_ONLY`; no programar PDCC ni usar PDH/PDL como filtro 2026 sin nueva fuente. |
+| OB, EQH/EQL, BSL/SSL, Fibonacci/Equilibrium, trendline liquidity | No aparecen como requisitos operativos explícitos de la estrategia 2026 revisada. | Inventario histórico; no añadir al clasificador M1/M2/M3. |
+| 30m / 5m / 3m | Day 22 los usa en ejemplos o ejecución histórica; la fuente 2026 no los fija como marcos obligatorios. | `HISTORICAL_ONLY / EXAMPLE_ONLY`. |
+| SMT Nasdaq/S&P 500 | Day 22 solo lo anuncia como tema posterior; no enseña una regla operativa. La estrategia 2026 revisada tampoco lo especifica. | `MENTIONED_ONLY`; no tratar como herramienta explicada ni filtro 2026. |
+| Filtro de noticias | La revisión directa de Day 22 no confirma un filtro de noticias; la atribución anterior de 10:13–10:58 se corrigió. | `NOT_TAUGHT_IN_DAY22`; no crear regla desde esta clase. |
+| Criterio cuerpo/mecha para IFVG | La fuente 2026 no cuantifica esta regla; Day 28 primario sigue sin recuperarse. | `BLOCKED`; no imponer el cierre corporal histórico no re-verificado. |
+| Abstención por falta de claridad / RR | Day 22 describe abstención histórica, incluida una ocasión de RR poco atractivo sin umbral universal. La fuente 2026 solo dice abstenerse ante malas condiciones generales. | Mantener ambos registros separados; no inventar un RR mínimo ni un detector cuantitativo. |
+
+La especificación `Fede_Day22_Daily_Bias_Source_Spec_v2.md` es la referencia actual para Day 22. Sus correcciones de SMT y noticias sustituyen las atribuciones antiguas que aparecen en versiones previas del inventario/matriz; las versiones anteriores se conservan solo como historial.
+La reexportación primaria también confirma que una toma de liquidez en 1H anterior a las 09:30 puede conservarse como contexto para una ejecución posterior; Fede no exige repetir después del open la misma toma del máximo (20:18–20:57). No es una entrada autónoma: la ejecución aún requiere su confirmación/reacción de temporalidad inferior. En otro ejemplo, Fede menciona que “nuestra sesión” arrancaría a las 09:00 (17:55–18:05), pero no fija zona horaria ni un horario universal. Ambos pasajes son `HISTORICAL_2025_ONLY`; el ejemplo de 09:00 no altera la ventana explícita NY AM 09:30–11:00 ET de la estrategia 2026.
+
+### Auditoría de software y herramientas nombradas — cola de fuentes primarias (6-dic-2026)
+
+El inventario de software se separa en **herramientas que Fede usa**, **herramientas solo candidatas** y **plataformas de comunicación**. No se atribuye una herramienta a Fede por aparecer en el chat de un video, una miniatura o un documento secundario.
+
+| Elemento | Evidencia disponible | Clasificación actual |
+|---|---|---|
+| TradingView | El ASR inglés de Day 37 lo reconoce en 06:16–06:20 y 26:32–26:36. El resumen IA secundario de Day 4 lo sitúa en 00:21 como plataforma de análisis/gráficos. En la miniatura, cualquier aparición en chat de espectadores sigue excluida. | `ASR_CANDIDATE_ONLY; SECONDARY_AI_SUMMARY_CANDIDATE`; requiere cotejo auditivo primario. |
+| FX Replay | El ASR de Day 37 marca 04:47–04:51 como posible nombre de herramienta de replay/backtesting; el resumen IA secundario de Day 4 lo sitúa en 12:59 como herramienta de backtesting. | `ASR_CANDIDATE_ONLY; SECONDARY_AI_SUMMARY_CANDIDATE`; no confirmado. |
+| Forex Factory | El resumen IA secundario de Day 4 lo sitúa en 10:10 como calendario/noticias económicas. La fuente primaria no se ha recuperado y la estrategia definitiva 2026 no establece filtro de noticias. | `SECONDARY_AI_SUMMARY_CANDIDATE; NOT_A_2026_RULE`; no automatizar. |
+| Notion / MetaTrader | Los nombres visibles en el chat superpuesto de la miniatura de Day 4 siguen excluidos. Separadamente, el resumen IA secundario del video sitúa Notion en 16:32 como journal y MetaTrader en 18:57 como alternativa Forex. No se ha cotejado con audio primario. | `SECONDARY_AI_SUMMARY_CANDIDATE`; no atribuir como stack vigente. |
+| NinjaTrader | El resumen IA secundario de Day 4 lo menciona en 34:14 dentro de una sección de integración de plataformas; eso no demuestra que Fede lo utilice personalmente. | `SECONDARY_MENTION_ONLY`; uso personal no confirmado. |
+| ICT Killzone & Pivots | Un perfil editorial secundario de octubre 2026 lo identifica como indicador mencionado en un título de 2025 que lo llama el único indicador usado por Fede. No se ha recuperado aquí el video primario correspondiente. | `HISTORICAL_SECONDARY_LEAD`; no promover a 2026. |
+| Tradesyncer | Un perfil editorial secundario informa que las descripciones públicas de videos de sep–oct 2026 incluyen un enlace rotulado “Replicador”; un rastreador externo también registra enlaces de marca. No se ha archivado/cotejado aquí la descripción original del video. | `2026_PUBLIC_LINK_LEAD`; confirmar con descripción primaria antes de tratar como componente operativo. |
+| Discord, Kick y YouTube | Se mencionan como comunidad, streaming o distribución de clases. | `COMMUNICATION_CHANNEL`; no son plataforma de ejecución ni herramienta de análisis confirmada. |
+| Plataforma de gráficos, broker, ejecución, journal y replicador | No se puede cerrar el stack de Fede con las transcripciones primarias 2026 y Day 22 revisadas. | `PRIMARY_SOURCE_GAP`. |
+
+**Búsqueda de fuentes para cerrar el gap:** se recuperaron IDs de video desde las miniaturas de YouTube incrustadas en las fichas CourseHive. Son identificadores `METADATA_ONLY`, no transcripciones ni evidencia de uso de software:
+
+| Lección | Duración de catálogo | ID recuperado de miniatura | Estado |
+|---|---:|---|---|
+| Day 4 — Plataformas & Broker | 58:07 | `i4P9gfjQs6A` | `OFFICIAL_VIDEO_METADATA_VERIFIED; PRIMARY_TRANSCRIPT_PENDING; PRIORIDAD ALTA` |
+| Day 33 — Journal | 14:16 | `4lS0aS8TIG0` | `OFFICIAL_VIDEO_METADATA_VERIFIED; PRIMARY_TRANSCRIPT_PENDING` |
+| Day 36 — Cómo hacer backtesting | 17:24 | `yDxNtEFI-jY` | `OFFICIAL_VIDEO_METADATA_VERIFIED; PRIMARY_TRANSCRIPT_PENDING` |
+| Day 40 — Mi empresa de fondeo y cómo replicar cuentas | 07:33 | `HUK6sYyIiPY` | `METADATA_ONLY` |
+| Day 41 — Backtesting de mi estrategia (futuros) | 41:28 | `3k8A7c29MmE` | `METADATA_ONLY` |
+| Day 44 — Backtesting de mi estrategia (forex) | 31:45 | `2AX0Qx054CQ` | `METADATA_ONLY` |
+
+Las páginas de CourseHive consultadas repiten enlaces promocionales en el bloque rotulado `Full Transcript`; no contienen el discurso de las lecciones. La miniatura de Day 4 incluye nombres de software dentro del chat de espectadores, que se excluyen expresamente como atribución. La prioridad de recuperación es obtener el audio/subtítulo primario de Day 4 y Day 40, además de Day 33/36/41/44; no implementar ni recomendar ninguna plataforma hasta revisar lo que Fede realmente dice.
+
+
+
+### Actualización de investigación — software y fuentes Day 4 / stack público 2026 (6-dic-2026)
+
+**Identidad de las lecciones:** las búsquedas web confirman las páginas oficiales de YouTube para Day 4 (`i4P9gfjQs6A`, 20-feb-2025), Day 33 (`4lS0aS8TIG0`, 21-mar-2025) y Day 36 (`yDxNtEFI-jY`, 24-mar-2025). Esto verifica título/autoría/fecha, no transcripciones ni herramientas enseñadas. Day 40 (`HUK6sYyIiPY`), Day 41 (`3k8A7c29MmE`) y Day 44 (`2AX0Qx054CQ`) continúan como IDs localizados en miniaturas CourseHive; no se obtuvo confirmación independiente de sus páginas oficiales en esta revisión.
+
+**Day 4 — resumen secundario con timestamps:** la página Video Highlight ofrece un resumen generado por IA de `Plataformas & Broker | Esses Bootcamp Dia 4`. El propio sitio advierte que sus resúmenes pueden contener inexactitudes. El resumen atribuye menciones a TradingView (00:21), Forex Factory (10:10), FX Replay (12:59), Notion (16:32), MetaTrader (18:57) y NinjaTrader (34:14). Se conservan únicamente como `SECONDARY_AI_SUMMARY_CANDIDATE`/`SECONDARY_MENTION_ONLY`; no son citas literales ni reemplazan el audio/transcript primario. El mismo resumen menciona paper trading, alertas, reproducción histórica, paneles divididos y selección de marcos, pero no se codifica ninguna función sin revisión primaria.
+
+**Distinción importante sobre Day 4:** los nombres que aparecen dentro de la miniatura/chat de espectadores siguen clasificados `VIEWER_CHAT_ONLY`. La nueva lista procede de un resumen de contenido del video, no del chat de la miniatura; aun así, al ser un resumen IA de terceros, tampoco alcanza `SOURCE_REVIEWED`. No hay contradicción ni ascenso automático de estado.
+
+**Pistas públicas del entorno 2026:** un perfil editorial de MarketFramework (el propio perfil declara que es editorial, no está avalado por Fede y está operado por MyFundedFutures) informa que el indicador ICT Killzone & Pivots aparece como el único indicador citado en un título de 2025; también informa que las descripciones de videos de sep–oct 2026 llevan Tradesyncer bajo la etiqueta “Replicador”, además de enlaces/códigos de Apex Trader Funding, Lucid Trading, Tradeify y Alpha Futures. Sponsoor registra enlaces de Tradesyncer y Tradeify en descripciones del canal, pero su clasificación de enlaces/afiliación no prueba por sí sola el uso operativo ni una recomendación metodológica. Todo queda como `SECONDARY_PUBLIC_EVIDENCE`; las prop firms se catalogan aparte de software, indicadores y brokers.
+
+**No cambia la estrategia 2026:** el audio primario definitivo 2026 revisado no menciona estas herramientas ni hace del calendario de noticias, de TradingView, FX Replay, Notion, MetaTrader, NinjaTrader, ICT Killzone & Pivots o Tradesyncer requisitos del setup. No se añaden filtros, indicadores, condiciones ni dependencias de software al guard 2026.
+
+**Siguiente paso de evidencia:** recuperar y revisar el audio/subtítulos primarios de Day 4 y Day 40; luego Day 33 y Day 36, y las lecciones de backtesting Day 41/44. En paralelo, obtener las descripciones originales de los videos 2026 que contienen el enlace Tradesyncer y las empresas de fondeo. La URL pública de YouTube no se ha podido importar directamente a Descript porque el endpoint entrega una página HTML, no un archivo multimedia directo; no se modificó ningún proyecto original.
+
+## 7. Datos, eventos e integración real
+
+- Seis eventos B-2026: 0/6 adjudicados.
+- Campos manuales del evento 25-sep: 0/35 adjudicados.
+- Señales y trades de backtest: 0.
+- P&L validado: ninguno; trading real deshabilitado.
+- Parquet originales HFD y MultiAlphas: no incluidos en el RAR ni recuperados en las búsquedas documentadas.
+- Repositorio original de Fede/Nasdaq: no aparece entre los repositorios propios accesibles de GitHub. El homónimo `entukio/Nasdaq_trading_strategy_lab` pertenece a otra cuenta y no tiene permiso de escritura.
+- No modificar Bloom ni otro repositorio para alojar la estrategia de Fede.
+
+## 8. Criterios de cierre de auditoría
+
+- [ ] Cada metodología/herramienta tiene fuente primaria y timestamps.
+- [ ] Reglas 2025 y 2026 separadas y reconciliadas.
+- [ ] M1/M2/M3 completamente especificados y probados sin reglas inventadas.
+- [ ] Todos los indicadores, herramientas y componentes propietarios inventariados.
+- [ ] Implementación revisada en el repositorio correcto.
+- [ ] Pruebas focalizadas y suite completa ejecutadas en el repositorio.
+- [ ] Parquet originales reconciliados con hashes, cobertura y diferencias documentadas.
+- [ ] Seis eventos adjudicados manualmente con sus 35 campos y evidencia.
+- [ ] Backtest independiente realizado solo después de adjudicación.
+- [ ] Sin afirmaciones de rentabilidad no respaldadas por resultados reproducibles.
+
+**No cerrar Fede ni empezar Fabio hasta cumplir los criterios aplicables.**
+
+
+## 11. Actualización de continuidad — Day 37 y fuentes secundarias de riesgo
+
+### Day 37: reexportación completa y cobertura de revisión
+
+- Se volvió a exportar en solo lectura la composición original de Descript `822865ef-8570-4927-9cd6-4fb58ce9d4f0`; el proyecto original no se editó. La salida SRT contiene 584 cues, dura aproximadamente 28:28 y sigue en inglés.
+- Un barrido reproducible de vocabulario técnico marcó 31 cues candidatos a revisión; siete intervalos nuevos se añadieron al documento de anclas. Son localizadores de posibles fallos ASR, no 31 errores confirmados.
+- El ASR permite construir un mapa provisional de cinco puntos, tres pilares y cuatro razones del movimiento. Los cinco puntos parecen incluir Daily Bias, continuación/retroceso, claridad HTF, POI/estructura y Order Flow; los tres pilares parecen ser HTF 1D/4H/1H, medios 15m/30m y bajos 5m/3m/1m. La frase sobre POI/estructura y varios nombres técnicos siguen dañados. Todo permanece `HISTORICAL_ONLY; ASR_REVIEW_REQUIRED`.
+- También aparecen ejemplos de no operar ante falta de entrada a favor de la tendencia, FOMO, falta de claridad HTF, sobrecompra/sobreventa y lateralización/acumulación. Son observaciones del material histórico, no reglas cuantificadas ni reglas de la estrategia 2026.
+- El término repetido que el ASR representa como “split fence” continúa sin identificar. No se crea una equivalencia ni se implementa.
+
+### Day 15/17/19: pista secundaria, no fuente primaria
+
+- La ficha de CourseHive confirma solo metadatos del catálogo: Day 15 Gestión de Riesgo (17:19), Day 17 Stop Loss/Take Profit (29:18) y Day 19 Cálculo de riesgo/tipos de entrada (13:35). No contiene transcripciones habladas.
+- Se encontró en Scribd un documento de terceros titulado `Curso Completo de Trading Fede Esses` (133 páginas), subido por `marcialelian18`; la propia página indica que título y descripción fueron mejorados con IA. Incluye apartados de gestión de riesgo, riesgo-beneficio, contratos/lotes, tipos de órdenes y SL/TP. No presenta procedencia primaria verificable, IDs de video ni timecodes que permitan asignar cada apartado a Day 15, 17 o 19. Se clasifica `SECONDARY_UNVERIFIED`; sirve solo como lista de temas por comprobar.
+- Ese documento atribuye al modelo histórico reglas como no tener dos pérdidas en un día, máximo un trade al día, solo trades A+ y no arriesgar más del 1.5% diario. También atribuye ejecución con órdenes de mercado en futuros, cálculo de contratos mediante TradingView, SL detrás del último swing o de la vela IFVG, TP en zonas de liquidez y BE después de 1:1. Ninguna de estas afirmaciones se promueve a `VERIFIED` por proceder de un documento de terceros sin vínculo demostrable con la fuente audiovisual original.
+- Existe una discrepancia importante entre ese material secundario (hasta 1.5% diario) y la fuente primaria definitiva 2026 (0.5%–0.7% por operación, además de su regla de frecuencia por sesión). No se combinan ni se promedia; se mantienen como versiones/fuentes separadas. La regla 2026 conserva prioridad para el modelo definitivo.
+- El apartado de tipos de órdenes del documento secundario describe órdenes de mercado y límite de forma genérica y afirma que Fede usa órdenes de mercado en futuros. Queda como pregunta de verificación para Day 19, no como regla implementada.
+
+### Estado tras esta continuación
+
+- Estrategia definitiva 2026 y M1/M2/M3: `LOCAL_INTEGRATION_TESTED`; en aquel checkpoint la regresión era 130/130. La revisión más reciente del comparador amplía la suite a 143/143 (véase sección 15). No equivale a integración en el repositorio original.
+- Day 37: audio primario disponible; transcripción en inglés con ASR defectuoso; revisión auditiva española pendiente.
+- Day 15/17/19: metadatos confirmados y pista secundaria localizada; transcripciones primarias pendientes.
+- Eventos B-2026: 0/6 adjudicados; 0/35 campos manuales del 25-sep; no se generan señales ni backtests.
+- Repositorio original, Parquet HFD/MultiAlphas y paquete original de adjudicación siguen sin estar disponibles. No se usó Desktop Commander Remote ni se publicó una Issue en un repositorio ajeno.
+
+**Referencias externas de descubrimiento (no fuentes de reglas):**
+- CourseHive, catálogo y duraciones: https://coursehive.io/courses/esses-bootcamp-curso-de-trading-desde-cero-15938
+- Scribd, documento secundario de terceros: https://es.scribd.com/document/843552995/Curso-Fede-Esses-Completo
+- Video oficial Day 37: https://www.youtube.com/watch?v=nc1xNRpbQqk
+
+
+## 12. Endurecimiento adicional de integridad — 6 de diciembre de 2026
+
+Una revisión estática del validador manual M1/M2/M3 encontró dos debilidades de integridad que no estaban cubiertas por la suite anterior:
+
+1. La ficha exigía el ID canónico de la fuente 2026, pero aceptaba cualquier texto no vacío como `source_ref`; por tanto, el ID podía apuntar al audio correcto mientras el enlace visible apuntaba a otro recurso.
+2. Los campos `model`, `session`, `decision` y `trend_alignment.status` se comprobaban directamente contra conjuntos. Un JSON malformado con listas u objetos en esos campos podía provocar `TypeError` en vez de devolver errores de validación controlados.
+
+Se confirmó el recurso canónico en Descript: proyecto `7ed08016-2e15-4725-b320-2f77bd61776f`, composición `a06d31bf-1ca0-4a8e-a6c7-0d893480d6f0`, duración 22:25.944671. Cambios locales:
+
+- Añadida la constante `CANONICAL_SOURCE_REF` y validación de igualdad exacta entre `source_ref` y la composición primaria canónica.
+- Añadidas comprobaciones explícitas de tipo `str` antes de validar los campos enum, evitando excepciones con valores JSON no hashables.
+- Añadidas cinco pruebas: referencia no canónica y cuatro entradas malformadas (modelo, sesión, decisión y alineación).
+
+Resultado en ese checkpoint: **130/130 unittest** y **130/130 pytest con warnings como errores**, `py_compile` aprobado y plantilla JSON válida. La regresión vigente fue ampliada posteriormente a 143/143 en la sección 15 y a 144/144 en la sección 16.
+
+**Límite:** el cambio solo existe en el paquete local de trabajo. El repositorio original continúa inaccesible; no hay commit ni integración remota. No cambia ningún estado metodológico, no adjudica eventos B-2026 y no habilita trading real.
+
+
+## 13. Endurecimiento del control manual de break-even — 6 de diciembre de 2026
+
+La revisión de `requires_manual_break_even_review()` detectó una coerción implícita de tipos: `bool("false")` es `True`, por lo que un valor textual malformado podía activar una indicación de revisión manual. Aunque esta función nunca mueve el Stop Loss, la activación debe depender de dos observaciones manuales explícitas. El helper ahora exige `bool` estricto para `reached_first_intermediate_swing` e `is_final_target` y rechaza otros tipos con `TypeError`. Se añadieron dos pruebas de regresión (cadena y entero).
+
+Regresión en ese checkpoint: Risk Guard 35/35, Strategy Guard 29/29, comparador 10s/1m 14/14 y adjudicación M1/M2/M3 52/52; **130/130 unittest y 130/130 pytest** con warnings como errores. La suite del comparador y la regresión total se ampliaron después a 27/27 y 143/143, respectivamente, y una revisión posterior añadió un caso submicrosegundo para llegar a 28/28 y 144/144 (secciones 15–16). `py_compile` y la plantilla JSON siguen aprobados. Este cambio es un endurecimiento de tipos, no una regla nueva de trading. No cambia la especificación 2026, no mueve stops, no crea señales ni habilita ejecución. La integración remota sigue bloqueada por falta de acceso al repositorio correcto.
+
+
+## 14. Day 28 — triangulación secundaria del IFVG (sin promoción de reglas)
+
+Se localizó una nota de terceros de cinco páginas en Scribd, subida por `Mayer Gamer yt` y marcada por Scribd como título mejorado con IA. El documento atribuye a Fede un único FVG en el camino a la liquidez, invalidación por cierre del cuerpo a través del FVG, exigencia de cierre en la misma temporalidad elegida, SL tras última vela/máximo/mínimo y objetivo en liquidez contraria. Es una pista de verificación, no una transcripción ni una fuente primaria. Se actualizó `Fede_Day28_IFVG_Source_Recovery_Status_v1.md` con esos puntos y se clasificaron `SECONDARY_REFERENCE_ONLY`. No se implementan las reglas, no se modifica el modelo 2026 y no se adjudican eventos B-2026 a partir de este documento.
+
+## 15. Auditoría de integridad del comparador HFD 10s / MultiAlphas 1m
+
+La revisión estática del código incluido en el paquete v4 encontró una discrepancia entre el alcance que se había atribuido a la herramienta en notas anteriores y las comprobaciones realmente presentes en `fede_b2026_10s_1m_source_reconciliation.py`: el comparador comprobaba timestamps, duplicados y la cuadrícula de seis barras, pero todavía no rechazaba explícitamente valores OHLCV no numéricos/no finitos, volumen negativo, `trade_count` negativo/fraccionario ni relaciones OHLC imposibles. También podía tratar una marca 1m desplazada de `:00` como una ausencia de barra en vez de invalidar el contrato del timestamp.
+
+Se corrigió el código local y se añadieron 13 pruebas de regresión en la revisión base; una revisión posterior añadió una prueba adicional para la precisión submicrosegundo (14 en total):
+
+- Rechazar OHLCV no numérico o no finito en fuentes 10s/1m.
+- Rechazar volumen negativo.
+- Rechazar `trade_count` negativo o no entero en 10s.
+- Rechazar barras con `high`/`low` incompatibles con `open`, `close` y entre sí.
+- Revalidar los agregados 10s antes de unirlos con 1m.
+- Exigir que los timestamps 10s agregados y los timestamps 1m estén alineados al inicio exacto del minuto UTC.
+
+La validación convierte los campos a valores numéricos para comprobarlos, pero no rellena, corrige ni interpola datos. No añade reglas de trading ni cambia la adjudicación de M1/M2/M3.
+
+Resultado en la extracción de trabajo: **144/144 unittest**, **144/144 pytest con warnings como errores**, `py_compile` aprobado y plantilla JSON válida. Desglose: Risk Guard 35, Strategy Guard 29, adjudicación M1/M2/M3 52 y reconciliación 10s/1m 28.
+
+**Límite:** las pruebas usan fixtures sintéticos. No se han recuperado los Parquet originales HFD/MultiAlphas y no se ha ejecutado reconciliación de mercado real. El componente continúa `LOCAL_TESTED`, no `VERIFIED` ni integrado en el repositorio original.
+
+
+### Revisión de precisión submicrosegundo en la cuadrícula HFD 10s
+
+Una revisión de límites temporales encontró un caso no cubierto: `_timestamp_grid_is_complete()` comprobaba `second` y `microsecond`, pero no el componente `nanosecond` de `pandas.Timestamp`. Una serie con seis marcas desplazadas exactamente 1 ns (`:00.000000001`, `:10.000000001`, …, `:50.000000001`) podía superar la prueba de intervalos de 10 segundos y ser declarada cuadrícula completa, aunque no estuviera anclada al inicio canónico de la rejilla.
+
+Se corrigió el control para exigir también `stamps[0].nanosecond == 0` y se añadió `test_submicrosecond_offset_ten_second_grid_is_incomplete`. El caso se clasifica como `incomplete_10s_minute`; no se redondea ni se corrige automáticamente el timestamp.
+
+Regresión local actualizada: **144/144 unittest**, **144/144 pytest con warnings como errores**; `py_compile` y JSON válidos. Desglose: Risk Guard 35, Strategy Guard 29, adjudicación 52 y comparador 28. El comparador permanece `LOCAL_TESTED`: los fixtures son sintéticos y siguen faltando los Parquet originales.
+
+
+## 17. Rechazo de timestamps sin zona horaria explícita
+
+Una revisión del flujo de lectura encontró que `pd.to_datetime(..., utc=True)` interpreta silenciosamente timestamps ingenuos (sin zona horaria) como UTC. Para datos de mercado esto es peligroso: una hora local de Nueva York sin offset podría convertirse en un minuto UTC incorrecto y emparejar barras equivocadas.
+
+Se incorporó `_parse_explicit_timezone_to_utc()` y se usa en los tres puntos de entrada del comparador: agregación de barras 10s, reconciliación de los frames agregados/1m y lectura de ambos Parquet en `run()`. El comportamiento ahora es:
+
+- Aceptar columnas datetime con zona horaria y convertirlas a UTC.
+- Aceptar valores de texto solo si cada timestamp declara un offset/zona explícita, por ejemplo `Z` o `-04:00`.
+- Rechazar datetime64 sin zona y strings sin offset con `timezone-naive`.
+- Rechazar nulos y valores temporales malformados con errores controlados.
+- No inferir `America/New_York`, no asumir UTC, no desplazar ni redondear timestamps.
+
+Se añadieron siete pruebas de regresión: naive datetime en 10s y 1m; naive ISO string en 10s y 1m; aceptación/normalización de ISO strings con offset; y rechazo de naive timestamps en ambas rutas de lectura de Parquet.
+
+Regresión local actual: **151/151 unittest y 151/151 pytest con warnings como errores**. Desglose: Risk Guard 35, Strategy Guard 29, adjudicación M1/M2/M3 52 y comparador 35. `py_compile` y plantilla JSON válidos. Esta corrección endurece el contrato temporal, pero no demuestra la zona horaria real de los Parquet ausentes ni valida datos de mercado. El comparador permanece `LOCAL_TESTED`, no `VERIFIED`.
+
+
+## 18. Revalidación de fuentes primarias Day 15/17/19 — 6 de diciembre de 2026
+
+Se volvieron a localizar las páginas oficiales de YouTube del canal de Fede Esses y se confirmó identidad, título y fecha de publicación:
+
+| Lección | Video oficial | Publicación | Estado de contenido |
+|---|---|---|---|
+| Day 15 — Risk Management | https://www.youtube.com/watch?v=pYtvoK5y_Uk | 03-mar-2025 | `OFFICIAL_VIDEO_IDENTITY_CONFIRMED; PRIMARY_TRANSCRIPT_NOT_RECOVERED` |
+| Day 17 — Where to Place Your Stop Loss and Take Profit | https://www.youtube.com/watch?v=nDY8aNVU0mA | 05-mar-2025 | `OFFICIAL_VIDEO_IDENTITY_CONFIRMED; PRIMARY_TRANSCRIPT_NOT_RECOVERED` |
+| Day 19 — Calculate Risk and Entry Types | https://www.youtube.com/watch?v=-FO1uJdtWPU | 07-mar-2025 | `OFFICIAL_VIDEO_IDENTITY_CONFIRMED; PRIMARY_TRANSCRIPT_NOT_RECOVERED` |
+
+Las páginas públicas devuelven metadatos y descripción promocional, pero no se recuperó una transcripción hablada utilizable. Los tres medios tampoco aparecen en el Drive conectado de Descript consultado anteriormente. La página oficial del Bootcamp anuncia 50 clases y acceso tras registro; ese catálogo no sustituye el contenido hablado. No se declara que los subtítulos estén deshabilitados: únicamente que no se pudieron recuperar por las rutas consultadas.
+
+**Impacto metodológico:** ninguno de los detalles de riesgo, SL, TP, lotaje o tipos de entrada se promueve a `SOURCE_CONFIRMED` por esta búsqueda. Los documentos secundarios siguen como pistas de verificación. Se mantiene la separación entre las reglas definitivas 2026 (0.5%–0.7% por operación) y cualquier regla histórica pendiente de Day 15/17/19.
+
+### Regresión limpia del paquete local
+
+Se volvió a ejecutar la copia limpia del paquete v8, sin cachés: **151/151 unittest**, **151/151 pytest con warnings como errores**, `py_compile` aprobado y plantilla JSON válida. Desglose: Risk Guard 35, Strategy Guard 29, adjudicación M1/M2/M3 52 y comparador HFD/MultiAlphas 35. Estas pruebas son locales/sintéticas y no equivalen a integración en el repositorio original, reconciliación de Parquet reales ni validación de rentabilidad.
+
+**Sin cambios en bloqueos:** no hay Parquet originales disponibles en la Library/contenedor consultados; no se recuperó el repositorio original; siguen 0/6 eventos B-2026 adjudicados y 0/35 campos manuales del 25-sep.
+
+
+## 19. Revisión de software en la fuente primaria definitiva 2026 — 6-dic-2026
+
+Se reexportó en solo lectura la transcripción española de la composición primaria 2026 y se revisó el tramo inicial, que no estaba reflejado en el inventario anterior. Aparecen tres componentes del entorno operativo:
+
+| Componente | Evidencia primaria | Clasificación actual | Límite |
+|---|---|---|---|
+| Journal / auditoría de operaciones | 02:12–02:28: el ASR transcribe el nombre como “Tradecela”; Fede describe una aplicación conectada al broker que incorpora los trades diarios y permite revisar/auditar el historial. | `ASR_NAME_UNCONFIRMED; FUNCTION_SOURCE_CONFIRMED; LIKELY_TRADEZELLA` | TradeZella coincide funcionalmente con la descripción de sincronización de broker y journal, pero el nombre pronunciado debe cotejarse con el audio antes de marcar la marca como confirmada. |
+| Replicador de cuentas | 02:36–02:56: Fede describe una cuenta líder que replica los trades a las demás cuentas. | `PRIMARY_FUNCTION_CONFIRMED; VENDOR_UNNAMED_IN_AUDIO` | La transcripción no nombra el proveedor del copier. |
+| Apex Trader Funding | 03:00–03:09: Fede la menciona como una de las empresas de fondeo que utiliza. | `PRIMARY_EXAMPLE_CONFIRMED` | Es una prop firm, no un indicador, broker ni regla de entrada. La mención no implica que la estrategia dependa de Apex. |
+
+### Triangulación de TradeSyncer
+
+La descripción del video oficial de la estrategia 2026 incluye un enlace rotulado `TradeSyncer`. Un perfil editorial secundario identifica ese enlace como replicador. La combinación es consistente con la función de copia de cuentas que Fede describe en el audio, pero el nombre del proveedor no se pronuncia en la transcripción revisada. Estado: `PRIMARY_DESCRIPTION_LINK; SECONDARY_FUNCTION_MATCH; PROVIDER_NOT_YET_VERIFIED_AS_THE_COPIER`. No sustituir automáticamente el campo de proveedor desconocido por TradeSyncer.
+
+### Tratamiento de TradeZella
+
+El nombre ASR “Tradecela” es compatible fonéticamente con TradeZella, y la documentación oficial de TradeZella describe sincronización de operaciones desde brokers y funciones de journal/reporting. Esta coincidencia funcional solo sirve como pista para revisar el audio; no demuestra por sí sola que la marca mencionada sea TradeZella. Estado: `LIKELY_TRADEZELLA; AUDIO_CONFIRMATION_REQUIRED`.
+
+### Separación entre stack operativo y estrategia
+
+Estos componentes describen cómo Fede registra y replica su operativa, no nuevos filtros de entrada. No se añadieron TradeZella, TradeSyncer ni Apex como dependencias del Strategy Guard, ni se modificó M1/M2/M3. El software de journal y el replicador se auditan como infraestructura operativa separada de indicadores y herramientas de análisis.
+
+## 20. Day 37 — límite de copia segura en Descript
+
+Se consultó Agent Underlord sobre la creación de una copia independiente de `Fede Bootcamp Day 37 - Cuándo NO hacer Trading - Primary Audio`. El agente confirmó que solo puede editar dentro del proyecto abierto y no puede crear una copia de proyecto independiente. Informó `project_changed: false`: no modificó el proyecto original, no añadió composiciones y no reemplazó el SRT. Para retranscribir sin alterar el original, primero debe duplicarse el proyecto desde Descript Home/Drive (`Duplicate` o `File > Save as copy`) y después trabajar sobre esa copia. Hasta entonces, Day 37 permanece `PRIMARY_AUDIO_AVAILABLE; ENGLISH_ASR_EXPORT; REVIEW_REQUIRED`.
+
+
+## 21. Identificación del repositorio GitHub — resultado de búsqueda 6-dic-2026
+
+Se investigó el repositorio público homónimo `entukio/Nasdaq_trading_strategy_lab` que apareció en la búsqueda global. **Es un falso positivo y no es el repositorio de Fede**: su README lo identifica como `Falcon Brain`, describe un prototipo de señales para acciones NASDAQ con indicadores RSI/MACD/Bollinger y no contiene referencias a Fede, IFVG, sweeps de liquidez ni modelos M1/M2/M3. Su única rama visible es `main`, su propietario es `entukio` y el permiso conectado es solo lectura. No se abrió PR, no se creó Issue y no se modificó ese repositorio.
+
+La cuenta GitHub conectada se revisó por afiliación: no hay repositorios Fede/NASDAQ en `owner`, `collaborator` ni `organization_member`; tampoco aparece en las búsquedas de repositorios instalados. Los repositorios propios visibles son de otros proyectos y no deben usarse como sustituto.
+
+El único repositorio original identificado por los registros de proyecto sigue siendo el directorio local `nasdaq-strategy-lab` en `DESKTOP-VA9BGV3`, rama `master`, último HEAD local conocido `f830e03624956ff8845deeeceb0f83836925365f`, sin remoto Git configurado. El host original permanece reportado offline. El último estado conocido del directorio es un snapshot de 3-dic-2026; no se debe presentar ese HEAD como estado actual en tiempo real. `DESKTOP-NE02F0F` fue usado en una sesión anterior para un checkpoint `c4fbb94`, pero no está verificado como sustituto actual y no se utilizó en esta continuación.
+
+**Estado de integración:** `BLOCKED_ORIGINAL_HOST_OFFLINE_AND_NO_REMOTE`. El paquete local v9 no se ha subido a ningún repositorio. La Issue maestra sigue siendo un borrador local. No gastar cuota de Desktop Commander Remote para volver a comprobar un host que aparece desconectado; reanudar la integración cuando el host original esté disponible y se pueda verificar el árbol real.
+
+## 22. Verificación de distribución local v11 — 6-dic-2026 UTC
+
+Se saneó el paquete de distribución local: se excluyeron `.pytest_cache`, `__pycache__` y archivos `.pyc`, y se eliminó la duplicación de la carpeta URL-encoded. La distribución conserva una única raíz `Docs Modelo de Fede/`.
+
+La extracción limpia volvió a pasar **151/151 unittest** y **151/151 pytest** (`-W error -p no:asyncio`), además de `py_compile` y la validación JSON de la plantilla. No se cambió código de estrategia ni se promovió ninguna regla metodológica en este paso.
+
+**Límite:** v11 es una distribución local verificada, no una integración en el repositorio original. El host `DESKTOP-VA9BGV3` sigue reportado offline; los Parquet HFD/MultiAlphas y el paquete original de 35 campos no están disponibles; permanecen 0/6 eventos adjudicados y 0/35 campos del 25-sep. No hay señales, backtest ni P&L validado.
+
+
+## 23. Protección de horario Asia — 6 de diciembre de 2026
+
+La fuente primaria 2026 indica Asia 08:00–09:30 ET, pero omite AM/PM. 20:00–21:30 ET es la interpretación contextual más plausible; aún no está confirmada por una etiqueta visual ni por otra fuente primaria. La ventana 08:00–09:30 AM ET sería premarket y no debe autorizarse como Asia.
+
+Se aplicó un parche preventivo en la copia local de `fede_2026_strategy_guard.py`: `Session.ASIA` devuelve `SessionPhase.UNRESOLVED` y toda solicitud de operación Asia devuelve `ASIA_WINDOW_UNRESOLVED`. NY AM conserva 09:30–11:00 ET. No se autorizó ninguna interpretación por inferencia.
+
+Fuentes primarias pendientes de transcripción:
+- `The Best Trading Strategy for the Asian Session` (28-may-2026): https://www.youtube.com/watch?v=6gD2P6kXFsQ.
+- `Trading the Asian Session in Pursuit of the TP Live - Live Session 6` (26-may-2026): https://www.youtube.com/watch?v=oDHku7ivJWM.
+
+Validación desde extracción limpia v12: **151/151 unittest**, **151/151 pytest con `-W error -p no:asyncio`**, `py_compile` aprobado. No se modificó el repositorio original, no se publicaron commits ni la Issue, y no se usó Desktop Commander Remote.
+
+Se intentó una consulta read-only a Agent Underlord para cotejar un nombre en el audio de la estrategia 2026; devolvió acceso denegado. El proyecto de Descript no fue modificado ni publicado. Se envió feedback genérico a Descript sobre la diferencia entre permisos de lectura/exportación y permisos del agente.
+
+**Bloqueos sin cambio:** 0/6 eventos B-2026 adjudicados; 0/35 campos manuales del 25-sep; Parquet originales ausentes; repositorio original inaccesible; Day 15/17/19 y Day 38/41/42/45/47 sin transcripción primaria recuperada; P&L no validado y trading real deshabilitado.
+
+**Siguiente paso P0:** revisar la imagen del gráfico o transcribir una fuente oficial de Asia para confirmar AM/PM. Mantener Asia bloqueada hasta entonces.
+
+## 24. Ampliación del corpus IFVG y ruta de recuperación — 6-dic-2026
+
+La metadata del canal oficial confirma una playlist `Estrategia IFVG - ICT x SMC` de 27 videos, separada del Bootcamp de 50. El ID y el listado completo de elementos no se recuperaron; no se declara auditada esa playlist.
+
+Fuentes oficiales IFVG identificadas para revisión cronológica:
+- Estrategia 2024 ICT x SMC, 27-dic-2023: https://www.youtube.com/watch?v=rg6Pk9doyAU.
+- Secrets of My IFVG Strategy, 26-feb-2024: https://www.youtube.com/watch?v=h5I5_FT42H8.
+- Inverse Fair Value Gap - Leaked Class #2, 03-abr-2024: https://www.youtube.com/watch?v=cMCl9lxQeEs.
+- Day 28 — Inverse Fair Value Gap, 16-mar-2025: https://www.youtube.com/watch?v=NTnjdu_rwWI.
+
+El perfil editorial MarketFramework (no avalado por Fede) afirma que enseñó tres tipos de entrada IFVG en 2024 y luego dos preferidas en 2025. El video explicador 2025 que el perfil cita no tiene ID confirmado. Esta afirmación queda `EDITORIAL_LEAD`; no se inventan ni se implementan variantes.
+
+Se revalidó metadata oficial de dos fuentes para la sesión Asia: https://www.youtube.com/watch?v=6gD2P6kXFsQ (28-may-2026) y https://www.youtube.com/watch?v=oDHku7ivJWM (26-may-2026). Ambas siguen sin transcripción primaria recuperada. La ventana Asia de la estrategia 2026 conserva `AM_PM_UNRESOLVED`; el guardrail local continúa fail-closed.
+
+Se identificó TranscriptYT como posible ruta pública para recuperar captions de YouTube con timestamps. No se ejecutó el formulario, no se creó cuenta ni se consumieron créditos. La ruta es `RECOVERY_PATH_IDENTIFIED`, no `TRANSCRIPT_RECOVERED`. Descript Drive continúa sin medios Day 15/17/19 ni Asia.
+
+No hubo cambios de código, pruebas, reglas M1/M2/M3, commits ni integración. El último resultado de pruebas v12 permanece: 151/151 unittest, 151/151 pytest (`-W error -p no:asyncio`) y `py_compile` aprobados. No se usó Desktop Commander Remote.
+
+**Siguiente paso P0:** recuperar transcripciones primarias de Day 15/17/19 y las dos fuentes de Asia; después revisar cronológicamente los cuatro videos IFVG y recuperar la lista completa de la playlist de 27 videos.
+
+
+## Actualización de recuperación de captions oficiales — 7 de diciembre de 2026
+
+La auditoría local del corpus completo de captions del Bootcamp modifica el estado de disponibilidad documental de Day 15/17/19:
+
+| Lección | Video oficial | Caption recuperado | Segmentos | SHA-256 del VTT |
+|---|---|---|---:|---|
+| Day 15 — Risk Management | `pYtvoK5y_Uk` | YouTube auto-caption, español | 960 | `7d270074946b42c3433c1ce34811c98c2aa7a0f9f196aabd05bb4a5b0b40b43d` |
+| Day 17 — Stop Loss y Take Profit | `nDY8aNVU0mA` | YouTube auto-caption, español | 1,898 | `aeb1846e175987c3da74cb76264a4fbb46ac9794b0b778f4a2f05ce52c50c147` |
+| Day 19 — Calculate Risk and Entry Types | `-FO1uJdtWPU` | YouTube auto-caption, español | 794 | `5be2168e9af14849450993190f6cc4731fa4ccbface0f7f8409d126397a2c0f4` |
+
+**Procedencia e integridad:** los tres IDs coinciden exactamente con los videos oficiales registrados en la matriz. Las pistas forman parte de `fede_caption_sources_2026-12-03_50videos.zip`, cuya SHA-256 es `2ce712fd7cfa721d8bb26782b0bbe7132b0d8821708ddcde93b46c1423c488cb`. El archivo fuente pasó `testzip()`; los 50 VTT del Bootcamp coinciden con el tamaño, SHA-256 y conteo de segmentos del índice. Se archivaron VTT y TXT con timestamps en `Fede/Bootcamp_50_Lessons/`.
+
+**Corrección de estado:** reemplazar la lectura de “no existe transcripción/caption” por `OFFICIAL_YOUTUBE_AUTO_CAPTIONS_AVAILABLE; SPANISH; ASR_REVIEW_REQUIRED`. La búsqueda de Descript sigue sin encontrar proyectos/audio de Day 15/17/19; esto es un estado distinto y no contradice que existan captions automáticos públicos.
+
+**Límite:** son captions automáticos, no una transcripción humana verificada ni una exportación de Descript. El ASR contiene errores visibles; aún no se adjudican reglas a partir de ellos sin revisión de pasajes y términos técnicos. Day 15/17/19 siguen siendo metodología histórica 2025 y no modifican el contrato de la estrategia definitiva 2026 (riesgo 0.5%–0.7% por operación).
+
+Esta corrección supersede cualquier frase de este documento que sugiera que no hay texto de captions disponible para esos tres videos; no cambia el estado de acceso a Descript ni convierte el contenido en `VERIFIED`.
+
+
+## Primera extracción de anclas Day 15/17/19 — captions automáticos, revisión pendiente
+
+Se realizó una primera lectura textual con timestamps de las nuevas pistas VTT/TXT. Es un **mapa de revisión**, no una adjudicación final de reglas: las pistas son ASR, pueden omitir decimales y no se cotejaron todavía con cada gráfico/audio.
+
+### Day 15 — Gestión de riesgo (2025)
+- 01:42–02:17 y 02:44–03:55: el texto ASR sugiere recomendaciones de riesgo diferenciadas por Forex/futuros, experiencia y retiros, además de referencias a límites de pérdida de cuentas fondeadas.
+- 04:44–06:07: aparecen cifras que el ASR representa como 0.5% y 1%, con distinción entre principiantes/avanzados y Forex/futuros.
+- 10:52–11:18: se describe dividir cuentas fondeadas entre grupos que operarían con distintos porcentajes.
+- 13:57–15:57: aparecen cifras transcritas como 5% y 10% para capital propio/cuentas pequeñas. **No usar literalmente:** el ASR puede haber perdido el separador decimal (por ejemplo, 0.5 frente a 5); la frase debe escucharse en el video antes de documentar porcentajes.
+- Estado: `CAPTIONS_AVAILABLE; NUMERIC_ASR_AMBIGUOUS; AUDIO_VISUAL_ADJUDICATION_PENDING; HISTORICAL_2025_ONLY`.
+
+### Day 17 — Stop Loss y Take Profit (2025)
+- 03:51–04:27: el texto relaciona el TP con liquidez opuesta y el SL con la zona de liquidez cuya superación invalidaría el análisis; advierte contra stops demasiado expuestos a una manipulación que luego continúa al objetivo.
+- 13:56–15:31: aparecen tres alternativas de SL para un ejemplo bajista: por encima del último swing high, por encima de la vela que crea el IFVG o por encima del FVG. El texto dice que Fede suele preferir la vela que crea el IFVG. Requiere comprobar el gráfico para identificar exactamente qué vela/zona está señalando.
+- 15:34–15:43: el ASR describe IFVG como un FVG invalidado por una vela que cierra al otro lado; no convertir esta frase aislada en una regla universal cuerpo/mecha sin revisar el audio y el contexto visual.
+- 18:26–18:42: el TP se dirige a liquidez clara y cercana; menciona como referencias el primer swing high de 15m o 1H.
+- 20:05–20:24: al ajustar el objetivo para mejorar el riesgo-beneficio, advierte no aumentar con ello la probabilidad de que el precio alcance el SL.
+- Estado: `CAPTIONS_AVAILABLE; VISUAL_CONTEXT_REQUIRED; HISTORICAL_2025_ONLY`.
+
+### Day 19 — Cálculo de riesgo y tipos de entrada (2025)
+- 04:45–05:34: nombra `Position Sizer / Position Sizer Calculator` para MetaTrader, como ayuda para calcular lotaje en Forex a partir de la operación y riesgo elegidos.
+- 06:01–07:15: el valor monetario por punto/tick depende del broker y del activo; el ejemplo menciona micro futures y un valor de 2 por punto, pero los números incompletos del ASR no se adoptan como especificación contractual.
+- 07:21–08:50: describe la herramienta de posición de TradingView para calcular contratos, riesgo en porcentaje/dólares y resultado potencial usando la zona de entrada y el stop.
+- 09:12–09:36: explica entradas limit y dice que no suele utilizarlas en el ejemplo descrito; 10:00–10:24 muestra una entrada a mercado y comenta diferencias de spread/ejecución entre Forex y futuros. No generalizar el ejemplo como prohibición universal de órdenes limit.
+- 11:08–11:58: muestra un ejemplo de parciales con contratos; requiere revisar la imagen para fijar cantidades y secuencia.
+- 12:23–12:44: define break-even en el ejemplo como mover el SL a la zona/precio de entrada; menciona que comisiones pueden dejar un pequeño resultado neto distinto de cero.
+- Estado: `CAPTIONS_AVAILABLE; TOOLING_AND_VISUAL_DETAILS_PENDING; HISTORICAL_2025_ONLY`.
+
+**Decisión metodológica:** estos tres videos pasan de “sin captions disponibles” a “captions automáticos disponibles y pendientes de revisión”. No se actualizan aún reglas del modelo 2026, no se cambia el guardrail de riesgo y no se marca ningún componente como `VERIFIED`. En particular, no se deben mezclar las recomendaciones históricas de Day 15 con el riesgo 0.5%–0.7% por trade documentado en la estrategia definitiva 2026.
+
+
+## Drift de implementación detectado: ventana Asia — 7-dic-2026
+
+La referencia v14 implementa el criterio fail-closed: la fuente 2026 dice `08:00–09:30 New York time` sin AM/PM; `Session.ASIA` queda `UNRESOLVED` y `request_trade()` devuelve `ASIA_WINDOW_UNRESOLVED`. Solo NY AM (09:30–11:00 ET) queda habilitada en ese guard.
+
+El código anterior del repositorio raíz todavía contradice esto:
+- `fede_2026_rules.py`: `WINDOWS['asia'] = (08:00, 09:30)`.
+- `test_fede_2026_rules.py`: espera explícitamente que 08:00–09:29 ET sea `asia`.
+- Consumidores que dependen de esta clasificación incluyen `fede_b2026_bracket_replay.py`, `fede_b2026_candidate.py`, `fede_b2026_execution_spec.py`, `fede_b2026_expanded_economic_sensitivity.py`, `fede_b2026_priority_reclaim_latency_audit.py`, `fede_b2026_review_validation.py` y `fede_b2026_scenario_replay.py`.
+
+Por ello, no basta con borrar la clave `asia`: `strategy_window()` se reutiliza para clasificación de investigación, replay y validación de ejecuciones. Un cambio directo podría alterar diagnósticos históricos, IDs de eventos y validadores. **No se modificó código en esta actualización.**
+
+Hasta reconciliar la arquitectura, cualquier conteo o resultado etiquetado `Asia` en el repositorio raíz debe leerse como diagnóstico del intervalo candidato 08:00–09:30 ET, no como evidencia de que esa sea la sesión correcta. Los resultados de IFVG etiquetados Asia (incluidos los de 132 sesiones) no son confirmación de horario ni autorización de trading.
+
+Siguiente corrección técnica propuesta: separar explícitamente `research_window` (clasificación histórica/diagnóstica, preservando intervalos candidatos) de `authorized_strategy_window` (fail-closed; Asia bloqueada hasta resolver AM/PM), y actualizar replay, execution spec, candidate gate y pruebas como una sola migración. No cambiar el horario a 20:00–21:30 por inferencia.

@@ -1,4 +1,4 @@
-﻿data/
+data/
 __pycache__/
 .venv/
 local_replay_runs/
@@ -6,3 +6,43 @@ local_replay_runs/
 # Temporary primary-source caption/video downloads used for research only
 reports/_source_caption_temp/
 reports/_source_video_temp/
+
+# Credentials and local secrets
+.env
+.env.*
+!.env.example
+credentials/
+secrets/
+**/credentials*
+**/secrets*
+*.pem
+*.key
+*.pfx
+
+# Large/licensed market data and local environments
+data/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+local_replay_runs/
+*.parquet
+*.feather
+*.duckdb
+*.sqlite
+*.db
+
+# Licensed source media and transcript text remain local
+*.zip
+*.bundle
+*.vtt
+*.srt
+*.mp4
+*.mp3
+*.wav
+*.mkv
+*.mov
+Fede/Bootcamp_50_Lessons/01_TRANSCRIPCIONES_VTT/
+Fede/Bootcamp_50_Lessons/02_TRANSCRIPCIONES_TXT/
+Fede/Bootcamp_50_Lessons/BOOTCAMP_50_LECCIONES_TRANSCRIPCIONES_2026-12-07.zip

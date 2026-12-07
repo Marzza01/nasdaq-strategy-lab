@@ -100,3 +100,12 @@ The definitive 2026 video (07:19?12:56; 13:37?15:42; 17:42?20:32) summarizes the
 A causal sensitivity audit compared the first strict wick crossing with the first body-close inversion for the eleven already-selected B-2026 IFVG zones. Four variants cross by wick and close in the same bar; seven have a wick-only crossing before the first body-close inversion, across ten wick-only bars, with a maximum timestamp difference of 95 minutes. The first wick crossing is before the liquidity penetration in one variant, at the same availability time as penetration in one, after penetration but before reclaim in two, and after reclaim in seven. The body-close timestamps reconcile to all 11 selected candidates.
 
 This is not a full-session wick-only candidate inventory and does not establish that wick crossing is a valid IFVG. The definitive-2026 video uses the term invalidation but does not define body-close versus wick-only. The strict body-close detector remains explicitly versioned to Bootcamp Day 28 / historical 2025; its use in B-2026 is an engineering proxy pending source adjudication. No detector default, trade signal, backtest or live order was changed. Report: FEDE_B2026_IFVG_WICK_BODY_SENSITIVITY_2026-12-05.md.
+
+
+## Corrección de procedencia de sesión Asia — 2026-12-07
+
+La afirmación de este reporte de que Asia es 08:00–09:30 ET debe leerse como la interpretación de código usada en el análisis histórico, no como horario confirmado. La fuente definitiva 2026 no especifica AM/PM. El paquete documental v14 adopta el comportamiento fail-closed y bloquea `Session.ASIA` como `ASIA_WINDOW_UNRESOLVED`; el código raíz todavía conserva la suposición AM.
+
+En consecuencia, los conteos de IFVG por “Asia” de este reporte describen únicamente el intervalo candidato 08:00–09:30 ET. No prueban que sea la sesión Asia ni autorizan trades en ese horario. No convertirlo a 20:00–21:30 sin evidencia primaria.
+
+La migración del repositorio debe separar clasificación de investigación y ventana autorizada, porque `strategy_window()` es consumida por varios módulos de replay/validación. No se cambió el código en esta actualización.
