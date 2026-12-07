@@ -100,3 +100,14 @@ Se complet? una segunda comparaci?n de Proyectos_AI, Downloads, fuentes comprimi
 - Solo se incorporaron activos de NASDAQ Strategy Lab/Fede; Meme Radar AI, inventario Windows y otros proyectos se mantuvieron fuera.
 
 Informe principal: docs/REPOSITORY_COMPLETENESS_AUDIT_2026-12-07.md.
+
+
+## Descargas audit — 2026-12-07 (segunda fase)
+- Inspeccionada la carpeta `Downloads/Docs Modelo de Fede`: 43 archivos.
+- Se preservaron 42 documentos, módulos Python, pruebas y addenda en `Fede/Research_Package_v14/Downloads_Addenda_2026-12-07/`, sin sobrescribir las versiones del paquete v14. Se generó `SOURCE_MANIFEST.json` con SHA-256 para los 43 elementos.
+- El ZIP original v14 quedó local; no se duplicó en GitHub. Los 42 archivos copiados pasaron un escaneo de patrones de credenciales sin hallazgos.
+- Pruebas de los dos módulos añadidos ejecutadas con `unittest`: **40 aprobadas, 0 fallidas**. Pytest no está instalado en el entorno; no se instaló nada adicional.
+- Se sincronizaron a GitHub los cambios de investigación locales que ya existían: auditoría Day17 SL/TP, contrato de riesgo v1.2, matriz metodológica v9, cobertura v5, MASTER_AUDIT y PROGRESS.
+- Commits de esta fase: `87dea9e` (42 documentos + manifest), `e91ea88` (60 líneas de progreso/auditoría) y `4cd8952` (nuevos entregables Day17 y matrices).
+- El directorio de Descargas original no se modificó. Los archivos fuente siguen allí como respaldo.
+- Próxima auditoría de migración: inspeccionar los 118 Git bundles externos y los ZIP de captions/market data en `Proyectos_AI` para identificar evidencia o commits únicos que no estén en la rama remota. No subir bundles o ZIP sin inspección; no publicar captions, datos de mercado ni material con derechos si no corresponde.
