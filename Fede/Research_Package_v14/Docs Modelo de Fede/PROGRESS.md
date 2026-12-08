@@ -1,7 +1,7 @@
 # Fede — registro único de progreso
 
-**Última actualización:** limpieza y verificación reproducible del paquete local v11 (151/151) · código sin cambios · corte 6-dic-2026 UTC  
-**Prioridad:** Fede exclusivamente.  
+**Última actualización:** limpieza y verificación reproducible del paquete local v11 (151/151) · código sin cambios · corte 6-dic-2026 UTC
+**Prioridad:** Fede exclusivamente.
 **Regla de documentación:** actualizar este archivo y `MASTER_AUDIT.md`; conservar los documentos anteriores como historial. No crear un informe nuevo por cada avance.
 
 ## Estado de ejecución
@@ -536,3 +536,12 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 27 Pre-Market: preparación 15–30 minutos antes, revisar Daily Bias/HTF y actualizar tras el open. Operaciones premarket personales limitadas a Data High/Low. Rutina de vida y horario 9–11 NY son ejemplos personales, no requisitos universales.
 - Informes dedicados y matrices Source Coverage v15 / Methodology Status v19 creados. Fuentes históricas ASR; visual de SMT pendiente; no se crean gates horarios/SMT 2026.
 - Siguiente: Day 28 IFVG. Comparar literalmente con la adjudicación primaria 2026 ya documentada; identificar coincidencias, contradicciones y qué evidencia sigue faltando. No desbloquear B-2026 por semejanza terminológica.
+
+
+### Day 28 — IFVG — reconciliación de fuente histórica y definitiva — 7-dic-2026
+
+- Se revisaron 906 captions oficiales de Day 28. ASR histórico respalda body-close beyond FVG; el segmento 13:19–13:24 es ambiguo sin gráfico.
+- Reglas históricas adicionales: sweep previo, un único FVG claro en el camino hacia la liquidez, entrada directa en IFVG como alternativa al BOS+retest; SL/TP solo ejemplos.
+- Se actualizaron recuperación v2 y adjudicación primaria v2. La fuente definitiva 2026 continúa sin resolver cuerpo vs mecha; no se transfieren reglas de 2025.
+- Source Coverage v16 y Methodology Status v20 creadas. Código intacto, B-2026 gate cerrado, sin backtest.
+- Siguiente: continuar con Day 29 en adelante; mantener prioridad en inventariar todas las lecciones y después cruzar variantes con la especificación 2026.

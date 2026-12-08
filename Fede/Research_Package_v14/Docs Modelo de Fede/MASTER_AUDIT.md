@@ -744,3 +744,12 @@ Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; matching visual NQ/ES pendie
 Fuente: IiUhZ_GWSOA, 474 captions, 08:41.56. Recomienda entrar a gráficos 15–30 minutos antes, revisar Daily Bias/HTF (4H/diario/15m) y actualizar el bias si la apertura cambia la estructura. Dice que sus operaciones premarket personales se limitan a Data High/Low. La rutina de vida busca llegar tranquilo, pero no hay una rutina universal; menciona horario personal 9–11 NY sin convertirlo en ventana oficial. Informe: Fede_Day27_PreMarket_Advice_Source_Review_v1_2026-12-07.md.
 
 Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; no crear gates horarios ni rutinas obligatorias 2026.
+
+
+## 48. Day 28 — Inverse Fair Value Gap — revisión ampliada y reconciliación 2026 — 7-dic-2026
+
+Fuente histórica: NTnjdu_rwWI, 906 captions automáticos, 15:55.32. La clase enseña invalidación histórica cuando el cuerpo de una vela cierra/desplaza más allá del FVG (02:44–02:49; 12:03–12:13). Aclara que rellenar/tocar no invalida automáticamente y que una mecha puede respetar la zona (13:09–13:24, con frase ambigua sin gráfico). Añade toma de liquidez previa, un único FVG claro en el camino hacia la liquidez y ejemplos de entrada directa en IFVG sin esperar necesariamente BOS/retest. Los criterios de SL/TP son ejemplos, no reglas universales.
+
+Se recuperaron captions oficiales del corpus 50/50, por lo que se actualiza el estado de recuperación: ASR_CONTENT_REVIEWED; audio humano/visual pendientes. Se versionaron Fede_Day28_IFVG_Source_Review_v1_2026-12-07.md, Fede_Day28_IFVG_Source_Recovery_Status_v2_2026-12-07.md y Fede_IFVG_2026_Primary_Source_Adjudication_v2_2026-12-07.md. Matrices: Source_Coverage_v16 y Methodology_Status_v20.
+
+La fuente primaria definitiva 2026 sigue siendo audio-only; confirma IFVG como FVG invalidado usado para entrada, pero no resuelve body vs wick. Las reglas adicionales de Day28 son históricas 2025 y no se promueven. Estado: IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; IFVG_RULE_STATUS_FOR_DEFINITIVE_2026=unresolved_body_vs_wick; B-2026 BACKTEST_GATE=CLOSED. No se modificó código ni se ejecutó backtest.
