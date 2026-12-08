@@ -603,3 +603,13 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 50 Final: cierre del Bootcamp, objetivos y proceso; no añade reglas técnicas.
 - Informes dedicados y matrices Source Coverage v22 / Methodology Status v26 creados.
 - Siguiente trabajo: auditoría cruzada de cobertura 1–50 para separar (a) captions disponibles, (b) revisión ASR focalizada, (c) verificación humana/visual, (d) reglas implementadas en código 2026 y (e) pendientes reales. No declarar Fede terminado hasta reconciliar todos los días y variantes con el contrato 2026.
+
+
+### Cierre de pendientes iniciales y módulos de riesgo/herramientas — 7-dic-2026
+
+- Se añadieron revisiones de alcance Day1/2/3/5/10; revisión técnica Day6 (horarios); Day15 (risk tiers); Day19 (position sizing y order types); y Day17 v2 (SL/TP consolidado, preservando v1).
+- Day6 distingue sesiones aproximadas en hora NY: Asia 20–00, Londres 02–05, NY AM 08:30–11, lunch 12–13, NY PM 13:30–16. Day31/38 mantienen el plan NQ específico 09:30–11.
+- Day15 diferencia 0.5% principiante/futuros, hasta 1% avanzado y 1% Forex en ejemplos; funded 0.5%. Los escenarios 2.5–10% de capital propio son opiniones personales de alto riesgo, fuera de implementación.
+- Day19 identifica Position Sizer Calculator MT4/MT5 y TradingView Long/Short Position tool; sizing por riesgo/stop/valor de contrato; market vs limit y parciales opcionales.
+- Informes dedicados y matrices Source Coverage v23 / Methodology Status v27 creados.
+- Siguiente: auditoría cruzada 1–50, comprobar informes por día y reconciliar estados. Después, comparar cada regla crítica con la fuente primaria 2026 y el código; no marcar Fede terminado hasta cerrar las discrepancias de IFVG, Asia, CISD, stop/target, riesgo y variantes de entrada.

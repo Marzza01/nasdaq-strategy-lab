@@ -891,3 +891,40 @@ Estado: HISTORICAL_2025_ONLY; business/financial topic; no promoción a reglas t
 Fuente: eGOv_doBfJc, 942 captions, 15:44.76. Cierre del Bootcamp; recordar objetivos, seguir secuencia, documentar y revisar ejecución antes de agregar conceptos nuevos después de una pérdida. No agrega setup, indicador, riesgo o regla técnica. Informe: Fede_Day50_Final_Course_Closure_Source_Review_v1_2026-12-07.md.
 
 Estado: HISTORICAL_2025_ONLY; COURSE_CLOSURE; metodología nueva: NONE.
+
+
+## 71. Day 1 — Arranca Ahora — 7-dic-2026
+
+Fuente: CSPhJll-ovE, 2,440 captions, 40:05.20. Introducción al Bootcamp de 50 lecciones, historia y motivación. No añade reglas técnicas. Los porcentajes de rentabilidad/tasa de acierto e ingresos que se mencionan son afirmaciones del ponente sin dataset verificable y no se promueven a evidencia. Informe: Fede_Day01_Intro_Bootcamp_Source_Review_v1_2026-12-07.md.
+
+## 72. Day 2 — Qué es Trading — 7-dic-2026
+
+Fuente: Zelf3dHzQ1w, 2,530 captions, 46:21.20. Introduce trading, day/swing/scalping, Forex, futuros, acciones/índices, cripto, brokers y prop firms. Preferencias personales de Forex/NQ no son recomendaciones universales. Informe: Fede_Day02_What_is_Trading_Source_Review_v1_2026-12-07.md.
+
+## 73. Day 3 — Paciencia — 7-dic-2026
+
+Fuente: KdHIALegod4, 1,344 captions, 20:35.08. Paciencia, no forzar entradas, aceptar días sin trades, esperar setups y no recuperar pérdidas impulsivamente. Sin reglas técnicas nuevas. Informe: Fede_Day03_Patience_Source_Review_v1_2026-12-07.md.
+
+## 74. Day 5 — Metas y objetivos — 7-dic-2026
+
+Fuente: pf5boolEV6U, 1,290 captions, 22:43.60. Recomienda metas de proceso, práctica, backtesting, journal y revisión, no expectativas de ingresos fijos. Sin reglas técnicas nuevas. Informe: Fede_Day05_Goals_Objectives_Source_Review_v1_2026-12-07.md.
+
+## 75. Day 6 — Horarios de mercado — 7-dic-2026
+
+Fuente: RqC0Bwp5yCA, 1,180 captions, 21:04.40. Mapa aproximado NY: Asia 20:00–00:00, Londres 02:00–05:00, NY AM ~08:30–11:00, lunch ~12:00–13:00, NY PM ~13:30–16:00. Para NQ prioriza NY; Forex Londres/NY. Separar 08:30 premarket/noticias de cash open 09:30. Day31/38 especifican la ventana más estrecha 09:30–11:00 para su plan histórico NQ. Horarios generales no incorporan DST/feriados ni pausas de cada contrato. Informe: Fede_Day06_Market_Hours_Source_Review_v1_2026-12-07.md.
+
+## 76. Day 10 — Disciplina — 7-dic-2026
+
+Fuente: dVu83Y4RE0I, 944 captions, 16:55.92. Disciplina como adherencia al plan, control de FOMO, no operar por obligación, aceptar no-trade y revisar ejecución. Sin reglas técnicas nuevas. Informe: Fede_Day10_Discipline_Source_Review_v1_2026-12-07.md.
+
+## 77. Day 15 — Gestión de Riesgo — 7-dic-2026
+
+Fuente: pYtvoK5y_Uk, 960 captions, 17:20.48. Diferencia riesgo por experiencia/instrumento: 0.5% principiantes/futuros, hasta 1% avanzados y 1% en ejemplos Forex; 0.5% como snapshot funded conservador que coincide con Day31/38. Menciona límites de pérdida de prop firms de la época (aprox. 5% futuros/10% Forex), no actuales. Porcentajes 2.5–10% en capital propio son escenarios personales de alto riesgo y quedan fuera de implementación. Informe: Fede_Day15_Risk_Management_Source_Review_v1_2026-12-07.md.
+
+## 78. Day 17 — Stop Loss y Take Profit — revisión consolidada v2 — 7-dic-2026
+
+Fuente: nDY8aNVU0mA, 1,898 captions, 29:18.96. Consolida auditoría v1: stop detrás del swing, vela IFVG o POI que invalida; target en liquidez próxima; BE después de avance/confirmación estructural, no R fijo; parciales opcionales con varios contratos; ajustar tamaño al stop para mantener riesgo monetario constante. No existe R:R universal. Informe v2: Fede_Day17_Stop_Loss_Take_Profit_Source_Review_v2_2026-12-07.md; conserva v1.
+
+## 79. Day 19 — Calcula Riesgo y Tipo de Entradas — 7-dic-2026
+
+Fuente: -FO1uJdtWPU, 794 captions, 13:36.36. Herramientas históricas: Position Sizer Calculator para MT4/MT5 (lotaje Forex) y TradingView Long/Short Position tool (visualización de tamaño/riesgo/R:R). Tamaño deriva de riesgo monetario dividido por pérdida por unidad al stop. MNQ ~2 USD/punto y NQ ~20 USD/punto en ejemplos; verificar especificación de contrato/tick. Contrasta market vs limit; Fede prefiere confirmación y no dejar limit ciega. Parciales con varios contratos son opcionales. Informe: Fede_Day19_Risk_Calculation_Entry_Types_Source_Review_v1_2026-12-07.md.
