@@ -504,3 +504,11 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 18 (Order Block): última vela contraria antes de BOS/MSS; filtros de BOS+MSS, liquidez previa, no mitigación, FVG/inducement, refinamiento HTF/LTF y continuación frente a retroceso. Se detectaron variantes/conflictos en límites (mecha/cuerpo/serie), mitigación y atribución de ponente/clip; se dejaron expresamente pendientes.
 - Informes dedicados y matrices Source Coverage v11 / Methodology Status v15 creados. Fuentes históricas ASR; Day18 visual y speaker attribution pendientes; no se modifica el contrato 2026 ni se habilita backtest.
 - Siguiente: Day 20 (Equilibrio), después Day 21 y el bloque de psicología/SMT/news; continuar con Day 28 IFVG comparándolo con la adjudicación primaria 2026, sin mezclar definiciones.
+
+
+### Day 20 y Day 21 — revisión ASR focalizada — 7-dic-2026
+
+- Day 20: Equilibrium 50%; arriba Premium y abajo Discount. Se traza entre swings relevantes y se actualiza al cambiar estructura. Es confluencia con FVG/OB/liquidez/BOS, no gate universal. Data High/Low y AMD solo se mencionan.
+- Day 21: procedimiento escrito para stop/BE/TP, backtesting previo, operar modelo repetible a favor de tendencia, journal diario y revisión semanal de FOMO/errores. El 0.5–1% «en el día» se conserva como mención ambigua, no como parámetro.
+- Informes dedicados y matrices Source Coverage v12 / Methodology Status v16 creados. Fuentes históricas ASR; visual de swings pendiente; sin cambios al riesgo ni al contrato 2026.
+- Siguiente: revisar Day 22 y continuar el bloque de psicología/SMT/noticias; después abordar Day 28 IFVG con comparación explícita contra la adjudicación primaria 2026.

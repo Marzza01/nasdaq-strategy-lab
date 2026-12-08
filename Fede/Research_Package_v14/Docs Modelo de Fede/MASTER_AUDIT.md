@@ -692,3 +692,16 @@ Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; SPEAKER_ATTRIBUTION_PARTIAL;
 Fuente: cxOu2bcgDjo, 2,100 captions, 32:30.32. La clase relaciona OB con la última vela contraria antes de BOS/MSS; enumera como filtros un BOS que genere MSS, toma de liquidez previa, OB no mitigado y posibles confluencias FVG/inducement. Explica refinamiento multi-timeframe y variantes decisional/extremo, además de OB de continuación vs retroceso. Se registran variantes y contradicciones sin resolver: mecha/cuerpo/última vela/serie de velas; mitigación frente a ejemplos de múltiples usos; atribución del ponente/clip (el propio texto distingue cómo Fede usa OB de la recomendación del presentador). OB puede ser confluencia y no gatillo obligatorio.
 
 Informe: Fede_Day18_Order_Block_Source_Review_v1_2026-12-07.md. Matrices: Source_Coverage_Matrix_v11 y Methodology_Status_Matrix_v15. Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; SPEAKER_ATTRIBUTION_PENDING; VISUAL_ADJUDICATION_PENDING; sin promoción a VERIFIED ni cambio de B-2026.
+
+
+## 40. Day 20 — Equilibrio / Premium & Discount — 7-dic-2026
+
+Fuente: r9pRDYLd-rY, 1,146 captions, 19:50.12. El Equilibrium corresponde al 50% del rango entre swings relevantes: por encima Premium (relativamente caro, contexto de venta) y por debajo Discount (relativamente barato, contexto de compra). Se menciona el uso de Fibonacci, pero el foco está en la división 50%, no en 61.8/78.6. El rango se actualiza cuando cambia la estructura/BOS. La estructura sigue siendo el enfoque principal; Premium/Discount es confluencia valiosa, no condición universal. Se combina con FVG, OB, liquidez y BOS. Data High/Low y AMD aparecen en ejemplos, sin definición completa. Informe: Fede_Day20_Equilibrium_Premium_Discount_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; swing visual pendiente; no promover a gate 2026.
+
+## 41. Day 21 — Cómo operar sin emociones — 7-dic-2026
+
+Fuente: 7zkCD5MxKmc, 1,148 captions, 18:38.88. La clase recomienda backtesting antes de operar capital propio/fondeado, definir por escrito stop/BE/TP y probar el procedimiento, repetir el modelo a favor de tendencia, registrar emociones/errores al cierre de sesión y revisar la semana para detectar FOMO y trades contra tendencia. La mención de 0.5–1% «en el día» es aproximada y ambigua; no se convierte en riesgo por trade ni límite oficial 2026. El ejemplo BOS→FVG→re-ruptura→BE es ilustrativo, no universal.
+
+Informe: Fede_Day21_Trading_Without_Emotions_Source_Review_v1_2026-12-07.md. Matrices: Source_Coverage_Matrix_v12 y Methodology_Status_Matrix_v16. Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; sin promoción de riesgo/BE a reglas 2026.
