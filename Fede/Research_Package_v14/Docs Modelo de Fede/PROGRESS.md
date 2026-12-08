@@ -582,3 +582,13 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 41: backtesting semanal TradingView/FX Replay, NQ/ES, sin hindsight, top-down completo; reentrada/scale-in 0.25% adicional es ejemplo y requiere control de riesgo agregado.
 - Informes dedicados y matrices Source Coverage v20 / Methodology Status v24 creados. Todo histórico ASR, sin promoción automática a 2026.
 - Siguiente: Day 42–45 (operaciones en vivo, escala, backtest de otra estrategia y trade perdedor); separar los ejemplos de la metodología principal y registrar gestión/riesgo.
+
+
+### Day 42, Day 43, Day 44 y Day 45 — revisión ASR focalizada — 7-dic-2026
+
+- Day 42: caso de trade ganador de continuación bajista con 4H, sweep/SMT NQ-ES, CISD 5m, IFVG; stop sobre swing, TP liquidez; 0.5% riesgo, ~1.8R como ejemplo.
+- Day 43: plan personal de escalamiento prop: 1% riesgo en evaluación y 0.5% funded; Apex 50k, trailing drawdown/target históricos, copier multi-cuenta. No usar términos de 2025 como actuales.
+- Day 44: adaptación del método actual a EUR/USD, separada de futuros NQ; estructura HTF, sweep, BOS, FVG/IFVG, spread, targets y ventanas Forex 08:30/09:30 NY.
+- Day 45: caso de pérdida; 0.5% por trade, ~1% daily max, stop after two losses; entrada antes de sweep identificada como error; trade posterior puede ser pérdida válida; add-on requiere riesgo agregado.
+- Informes dedicados y matrices Source Coverage v21 / Methodology Status v25 creados. Todo histórico ASR; casos en vivo no son reglas universales; Forex/prop-firm separado de NQ.
+- Siguiente: Day 46–50 (estructura empresarial, top-down, psicología/consistencia, P&L y cierre del Bootcamp) y luego auditoría de cobertura completa 1–50.

@@ -835,3 +835,28 @@ Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; políticas actuales no verif
 Fuente: 3k8A7c29MmE, 2,312 captions, 41:29.20. Describe backtesting semanal con TradingView y FX Replay, NQ/ES lado a lado, sin conocer el resultado futuro. Hace análisis top-down semana/diario/4H/1H/15m/LTF, conserva bias HTF hasta invalidación estructural, registra días sin trade y prueba sweep/POI/FVG/IFVG/CISD/SMT. Muestra stops en último swing o vela IFVG, objetivos de liquidez y un ejemplo de reentrada/scale-in con 0.25% adicional frente a 0.5% inicial; es un ejemplo, no regla. El riesgo agregado debe respetar el plan. Informe: Fede_Day41_Futures_Backtesting_Source_Review_v1_2026-12-07.md.
 
 Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; no look-ahead como principio; reentry risk aggregation no especificada; sin promoción 2026.
+
+
+## 62. Day 42 — Ejecución en vivo ganadora — 7-dic-2026
+
+Fuente: WIG9k3CYhpY, 772 captions, 21:59.76. Caso de continuación bajista: contexto 4H y swing high respetado; sweep de high 15m y SMT NQ/ES; estructura bajista; CISD 5m/FVG/IFVG; entrada al invalidarse la zona. Stop por encima del último swing high (aunque comenta que la vela IFVG habría dado stop más ajustado); target en swing low/liquidez 15m. Resultado aproximado 1.8R con 0.5% de riesgo y menos de 1% en el día. Informe: Fede_Day42_Live_Winning_Trade_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; caso individual, no inferir rendimiento ni regla universal.
+
+## 63. Day 43 — Plan para escalar tu trading — 7-dic-2026
+
+Fuente: FjefT1Ab5l4, 1,310 captions, 27:53.80. Plan personal de prop firm: ejemplo Apex 50k con objetivo ~6% y trailing drawdown ~5% en las condiciones mencionadas en 2025; riesgo 1% durante evaluación y 0.5% una vez funded; replicación de varias cuentas y posible diversificación entre firmas. Nombra Apex, My Funded Futures, Topstep y un copier externo posiblemente Trader Connect, pero identidad/políticas requieren verificación. Payouts/precios/condiciones son históricos y no actuales. Informe: Fede_Day43_Scaling_Trading_Plan_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; infraestructura personal, no recomendación ni regla del modelo de señales.
+
+## 64. Day 44 — Backtesting My Forex Strategy — 7-dic-2026
+
+Fuente: 2AX0Qx054CQ, 1,536 captions, 31:46.00. Aplica el método actual a EUR/USD, separándolo de NQ futures y de una estrategia Forex antigua basada solo en OB HTF. Usa Daily Bias, 4H/1H, 15m/LTF, liquidez/sweep, BOS, FVG/IFVG/retest, CISD opcional, SMT con GBP/USD; considera spread y targets más cercanos. Forex puede ofrecer oportunidades 08:30–09:30 NY y después de 09:30; horario específico por instrumento. Informe: Fede_Day44_Forex_Strategy_Backtest_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; adaptación cross-asset, no mezclar estadísticas ni reglas de ejecución con NQ.
+
+## 65. Day 45 — Ejecución en vivo, pérdida y recap — 7-dic-2026
+
+Fuente: R1bwwyZnets, 1,424 captions, 37:31.76. Reitera 0.5% por trade y máximo diario aproximado 1%; tras dos pérdidas deja de operar. Diferencia una entrada anticipada antes del sweep externo (error evitable) de un trade posterior que considera válido aunque termine en pérdida. Describe mover el stop a BE y una segunda entrada/add-on tras FVG/IFVG, pero la sigla usada y la agregación de riesgo no quedan definidas. Informe: Fede_Day45_Live_Losing_Trade_Recap_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; caso de gestión, no regla universal; scale-in risk aggregation pendiente.
