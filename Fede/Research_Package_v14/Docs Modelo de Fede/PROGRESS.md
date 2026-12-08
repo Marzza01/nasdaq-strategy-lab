@@ -462,3 +462,11 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Estado: IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False. El gate de backtest permanece bloqueado.
 - Regresión final: 195/195 root Fede PASS; 116/116 v14 PASS; py_compile y diff check PASS.
 - Informe: Fede_IFVG_2026_Primary_Source_Adjudication_v1_2026-12-07.md.
+
+
+### Day 8 y Day 9 — revisión ASR focalizada — 7-dic-2026
+
+- Day 8 revisado: HH/HL, LL/LH, impulsos/retrocesos, lateralidad y tendencias diferentes entre timeframes. No define pivots cuantitativos ni reglas de entrada.
+- Day 9 revisado: BOS de continuación requiere cierre/desplazamiento más allá del swing; falso quiebre/toma de liquidez si solo hay penetración sin confirmación; MSS/CHoCH como cambio de estructura; estructura interna subordinada al contexto externo/HTF.
+- Informes dedicados y matrices versionadas v7/v11 creados. Captions automáticos ASR; visual/audio humano pendiente. Todo permanece histórico 2025 y fuera de promoción a reglas 2026.
+- Siguiente: revisar Day 11 (oferta/demanda/POI) y Day 12 (liquidez), luego cruzar sus conceptos con fuentes definitivas 2026 sin asumir equivalencia.

@@ -641,3 +641,15 @@ La comparación de la fuente definitiva 2026 (audio-only, 22:25.94) con Day 28/2
 Se registraron en fede_2026_ifvg.py los IDs, medio, duración y timecodes de ambas fuentes. El estado definitivo 2026 sigue unresolved_body_vs_wick y el backtest gate sigue bloqueado.
 
 Regresión final: 195/195 pruebas raíz Fede PASS con -W error; 116/116 pruebas v14 PASS; py_compile y git diff --check PASS. No se ejecutó backtest, no se generaron señales ni órdenes.
+
+
+## 34. Day 8/9 — tendencia, BOS y MSS — 7-dic-2026
+
+Se revisaron los captions oficiales españoles de Day 8 (gDNUxyVEpdY, 1,032 segmentos, 19:40.72) y Day 9 (SuJNZM2pzmI, 1,280 segmentos, 23:02.24). Se crearon informes separados y matrices v7/v11.
+
+- Day 8: tendencia alcista HH/HL; bajista LL/LH; impulsos/retrocesos; tendencia lateral; la lectura debe etiquetarse por timeframe. El cierre respecto del swing relevante aparece en los ejemplos, pero no se especifica un algoritmo de swing.
+- Day 9: BOS es continuación y requiere cierre/desplazamiento más allá del swing relevante; una penetración sin desplazamiento/cierre suficiente puede ser falso quiebre/toma de liquidez. MSS representa cambio de estructura; CHoCH se menciona como nombre alternativo. La estructura interna puede generar liquidez y no debe reemplazar automáticamente a la externa; las temporalidades altas dominan el contexto.
+- Límites: no se cuantifica displacement, cuerpo mínimo, swing selection, ni jerarquía universal de timeframes. Captions ASR, no revisión humana ni visual.
+- Clasificación: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING; no se promueven reglas a VERIFIED ni se modifica B-2026.
+
+Informes: Fede_Day08_Trend_Recognition_Source_Review_v1_2026-12-07.md y Fede_Day09_Structure_Breaks_Source_Review_v1_2026-12-07.md. Matrices: Source_Coverage_Matrix_v7 y Methodology_Status_Matrix_v11.
