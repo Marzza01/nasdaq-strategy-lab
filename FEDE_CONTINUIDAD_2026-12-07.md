@@ -111,3 +111,14 @@ Informe principal: docs/REPOSITORY_COMPLETENESS_AUDIT_2026-12-07.md.
 - Commits de esta fase: `87dea9e` (42 documentos + manifest), `e91ea88` (60 líneas de progreso/auditoría) y `4cd8952` (nuevos entregables Day17 y matrices).
 - El directorio de Descargas original no se modificó. Los archivos fuente siguen allí como respaldo.
 - Próxima auditoría de migración: inspeccionar los 118 Git bundles externos y los ZIP de captions/market data en `Proyectos_AI` para identificar evidencia o commits únicos que no estén en la rama remota. No subir bundles o ZIP sin inspección; no publicar captions, datos de mercado ni material con derechos si no corresponde.
+
+
+### Cierre de biblioteca Bootcamp 50/50 y auditoría de bundles — 7-dic-2026
+
+- Verificada en disco la biblioteca ZIP: Fede/Bootcamp_50_Lessons/BOOTCAMP_50_LECCIONES_TRANSCRIPCIONES_2026-12-07.zip.
+- ZIP: 105 entradas; 50 VTT originales + 50 TXT con timestamps + 5 índices/manifiestos. Integridad ZIP PASS; ningún archivo de transcripción vacío.
+- Índice: 50/50 lecciones, 65,814 segmentos con timestamp. Los 50 hashes VTT y 50 hashes TXT coinciden con el índice. El ZIP fuente 50-video tiene SHA-256 2ce712fd7cfa721d8bb26782b0bbe7132b0d8821708ddcde93b46c1423c488cb; el ZIP final tiene SHA-256 808cfff647c39ede9544d13ee7a849106a4cc274236f272242e8100f6789d1ea (3,513,791 bytes). Ambos coinciden con docs/BOOTCAMP_ZIP_ARTIFACT_MANIFEST_2026-12-07.md.
+- Naturaleza: subtítulos automáticos de YouTube en español, no transcripción humana corregida. La disponibilidad del corpus queda 50/50; la revisión ASR y adjudicación visual/metodológica siguen siendo trabajo pendiente por lección. El gate de biblioteca ZIP queda satisfecho, no el gate de auditoría metodológica.
+- Auditoría de archivos ZIP externos: los cinco ZIP relevantes (captions 32/50, captions del proyecto 5/10 y respaldo de datos 91 miembros) tienen todos sus miembros byte-a-byte presentes en el repositorio; 0 miembros únicos recuperables. El ZIP de 32 contiene 31 IDs del Bootcamp y un video separado de la estrategia 2026; el ZIP 50 es el corpus completo.
+- Git bundles: 118/118 válidos; 243 refs; 117 IDs de commit distintos y un objeto tree; todos los objetos referenciados existen localmente, 0 objetos faltantes. No se importó ni fusionó ningún bundle porque los refs no aportan commits faltantes.
+- No se ejecutaron backtests, señales ni cambios de código en esta fase. Los documentos locales de Day15/Day19/Day38 y sus actualizaciones de MASTER_AUDIT/PROGRESS se preservan para su consolidación; no promover reglas históricas 2025 al contrato 2026.

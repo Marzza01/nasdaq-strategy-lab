@@ -8,7 +8,7 @@
 
 ### Fase 1 — Estrategia definitiva 2026
 
-**Estado:** `LOCAL_INTEGRATION_TESTED`; no integrada en el repositorio original.
+**Estado:** PARTIAL; Day22 reconciliado; Day15 con revisi?n ASR v2 y tabla visual pendiente; Day17 con captions oficiales y auditor?a ASR preliminar, confirmaci?n visual pendiente; Day19 con transcript nativo completo y revisi?n fuente v1; Day28 y Day37 conservan sus bloqueos espec?ficos.
 
 La capa `fede_2026_strategy_guard.py` coordina ventanas Asia/NY AM, preparación 15 minutos antes, conversión DST con `America/New_York`, revisión manual 1H/4H/15m, objetivo claro, condiciones generales, rango de riesgo 0.5%–0.7%, límite de una operación por sesión, registro TP/SL y revisión manual de break-even. El ledger puede usar SQLite opcional para conservar el límite de sesión y el resultado tras reinicios. No calcula contratos, no coloca órdenes ni mueve stops.
 
@@ -280,3 +280,113 @@ Los reportes que llaman “Asia” al intervalo 08:00–09:30 quedan provisional
 - Day15/17/19 pasan de ?transcripci?n no recuperada? a ?captions oficiales disponibles?. Day17 tiene revisi?n ASR preliminar; Day15/19 requieren revisi?n. Ninguna regla hist?rica se importa al contrato 2026.
 - Actualizadas matrices v9/v5 y contrato de riesgo v1.2; creado informe detallado Day17. No se cambi? c?digo, no se ejecutaron backtests ni se?ales.
 - Siguiente prioridad: cotejar visualmente Day17; despu?s revisar cifras de Day15 y c?lculos/contratos/herramientas de Day19.
+
+### Continuaci?n ? revisiones de riesgo Day15/Day19 y reconciliaci?n Day17 (7-dic-2026)
+
+Se copiaron al paquete local los dos informes fuente existentes y se comprob? que no exist?an previamente en la carpeta del proyecto:
+- Fede_Day15_Risk_Management_2025_Source_Review_v2.md ? 132 l?neas.
+- Fede_Day19_Risk_and_Entry_Types_Source_Review_v1.md ? 84 l?neas.
+
+Day15 ? revisi?n de fuente completada, adjudicaci?n visual pendiente:
+- La transcripci?n nativa de YouTube identifica la pista espa?ola como generada autom?ticamente; revisi?n hablada hasta 17:12 de 17:19.
+- Registra 0.5% para principiantes; posible 1% tras sistema probado y aproximadamente 3?4 retiros; 0.5% como sistema final de conservaci?n de cuentas PA; RR variable seg?n zonas de liquidez con ejemplos 1:2, 1:3 y 1:4.
+- Describe diez cuentas PA divididas en grupos 0.5%/1%, una opci?n del replicador Apex para duplicar riesgo en seguidores y la alternativa de operar cinco y dejar cinco inactivas. No define multiplicador por cuenta ni exposici?n agregada.
+- Para capital propio menciona 2.5%, 5% y 10% seg?n contexto, y 1%?2.5% en cuentas mayores de USD 25k. Se conserva como opini?n hist?rica de alto riesgo, nunca como regla 2026.
+- La tabla exacta Forex/futuros sigue TABLE_AMBIGUOUS; AUDIO_VISUAL_REVIEW_PENDING. No completar celdas por inferencia ni implementar estos porcentajes.
+
+Day19 ? revisi?n de fuente completada:
+- Transcript nativo de YouTube: 63 segmentos, 00:00?13:30; adem?s, la biblioteca local conserva el VTT autom?tico de 794 cues.
+- Forex: lotes est?ndar/mini/micro/nano (100,000 / 10,000 / 1,000 / 100 unidades); MetaTrader y nombre funcional Position Sizer Calculator.
+- Futuros: contratos, con point/tick value dependiente del instrumento y broker; ejemplo contextual de USD 2 por punto en un microfuturo y cuatro contratos cercanos a 0.5% en una cuenta Apex de USD 50k. No convertir estos ejemplos en valores por defecto.
+- TradingView permite medir contratos, riesgo porcentual/monetario y P&L desde entrada y stop. Tambi?n se explican market/limit, parciales y break-even.
+- El ejemplo antiguo de 1% sobre USD 10,000 no aparece en el transcript completo y queda no corroborado.
+- Siguen faltando especificaci?n exacta de instrumento/broker, point/tick value vigente, comisiones, slippage, redondeo, restricciones de prop firm y exposici?n agregada del copier. Estado: SOURCE_REVIEW_COMPLETE; SIZING_AUTOMATION_NOT_READY.
+
+Day17 ? estado de la fuente:
+- Se mantiene el VTT espa?ol autom?tico de 1,898 cues y la revisi?n ASR preliminar ya documentada en Fede_Day17_Stop_Loss_Take_Profit_Audit_v1_2026-12-07.md.
+- Hallazgos preliminares: comparaci?n de SL sobre swing, vela creadora del IFVG o zona FVG; TP hacia liquidez cercana; consideraci?n del riesgo de stop-out; BE despu?s de progreso estructural; parciales opcionales.
+- No equivale a transcripci?n corregida ni a confirmaci?n visual. La ubicaci?n exacta, wick/body, buffer, invalidaci?n, secuencia TP/BE y excepciones siguen pendientes de cotejo audiovisual.
+
+Separaci?n de versiones: Day15/17/19 pertenecen al Bootcamp hist?rico 2025. No alteran el contrato definitivo 2026 de 0.5%?0.7% por operaci?n. Ninguna regla nueva se marca VERIFIED; no se modifica c?digo, no se ejecutan se?ales ni backtests.
+
+Disponibilidad Google: no apareci? un montaje de Google Drive ni se identific? un archivo de transcripci?n de Google en las fuentes conectadas de esta sesi?n. Esto solo describe la conexi?n disponible; no demuestra que no exista un documento en una cuenta de Google no conectada. La biblioteca verificable actual es la de captions autom?ticos de YouTube 50/50.
+
+Siguiente prioridad: (1) cotejo visual de la tabla Day15; (2) revisi?n visual de las zonas SL/TP de Day17; (3) cerrar requisitos de datos/instrumentos y herramientas de sizing Day19. Mantener la investigaci?n metodol?gica; no iniciar desarrollo ni automatizaci?n hasta cerrar la auditor?a de Fede.
+
+
+### Day19 ? cruce externo de identidad de herramientas (7-dic-2026)
+
+Se contrastaron las descripciones verbales con documentaci?n oficial de los fabricantes, sin atribuir marcas por similitud:
+
+- **MetaTrader / Position Sizer:** EarnForex mantiene un EA llamado Position Sizer para MT4/MT5. La documentaci?n oficial dice que calcula lotes desde entrada, stop-loss, tolerancia de riesgo, tama?o/moneda de cuenta y tipos de cambio; incluye ?ndices y futuros, valor por punto, margen, spread, costes/comisiones y m?ltiples TP. Es una coincidencia funcional fuerte con la frase de Day19 ?Position Sizer Calculator?, pero Fede no pronuncia el fabricante ni se ha cotejado la interfaz del video. Clasificaci?n: STRONG_CANDIDATE; PRODUCT_IDENTITY_UNVERIFIED. Fuente: https://www.earnforex.com/metatrader-expert-advisors/Position-Sizer/
+- **TradingView:** la ayuda oficial documenta las herramientas Long Position / Short Position; permiten configurar cuenta, riesgo en dinero o porcentaje, lote, apalancamiento, entrada, stop, objetivo y precisi?n; muestran tama?o, cantidad, P&L y riesgo-beneficio. La funci?n coincide con lo que Fede describe en Day19, pero el nombre exacto de la herramienta no se pronuncia. Clasificaci?n: OFFICIAL_FUNCTION_MATCH; EXACT_TOOL_ATTRIBUTION_UNVERIFIED. Fuente: https://www.tradingview.com/support/solutions/43000475660-how-to-use-long-and-short-position-drawing-tools/
+
+No se instala ni se recomienda ning?n producto por este hallazgo. La identidad exacta de Position Sizer y la configuraci?n que Fede utilizaba en 2025 permanecen pendientes de confirmaci?n visual. No se importa ninguna funci?n del software como regla metodol?gica.
+
+
+### Archivo hist?rico Fede preservado ? 7-dic-2026
+
+La rama local local-archive-master contiene 110 commits no presentes en project-main. Se gener? una copia de solo lectura, limitada a rutas Fede, sin fusionar ramas ni modificar historial:
+- Archivo: Fede/Source_Library/Legacy_Research_Archive_local-archive-master_2026-12-06.zip
+- Origen: local-archive-master HEAD 3193dc87f85ebf26b2cc1d39b0e8178264e86cfa; base com?n 68b38e27bdec0fad5f2b83773ba24ffb267acf49.
+- Contenido: 381 archivos: 58 Markdown, 84 Python, 45 JSON, 8 CSV, 184 JPG, 1 PNG y 1 ZIP. Incluye documentaci?n, evidencia visual, reportes, datos y c?digo hist?rico; los scripts se archivaron ?nicamente como referencia y no se ejecutaron ni integraron.
+- Tama?o comprimido: 41,663,513 bytes. SHA-256: 6966f3b7f08f6f9e313ab025a3a8014f0af7f7378ea54aca2ed7591603da7844.
+- Integridad ZIP: PASS (382 miembros, incluido SOURCE_MANIFEST.json). Escaneo de patrones de credenciales de alta confianza: 0 hallazgos.
+- No se hizo stage, commit, push, merge ni checkout. Fabio qued? fuera del archivo por filtro de rutas.
+- Estado: ARCHIVED; CONTENT_AUDIT_PENDING. Este paquete conserva versiones hist?ricas y no sustituye la matriz vigente ni autoriza promover reglas de 2025 a 2026.
+
+
+### Day38 ? Mi estrategia de por vida: revisi?n de captions completa (7-dic-2026)
+
+Fuente: video oficial VYPi2B-B7aw, 37:59, 2,350 cues del corpus 50/50. Estado: SOURCE_REVIEW_COMPLETE; VISUAL_ADJUDICATION_PENDING; HISTORICAL_2025_ONLY.
+
+**L?mite de versi?n:** a 02:25?02:31 Fede dice que es la estrategia que utilizaba aproximadamente un a?o antes y que mostrar? cambios respecto de su operativa actual. No se puede tratar Day38 como especificaci?n definitiva 2026.
+
+**Modelo simplificado (03:10?04:45):**
+- Definir bias diario; puede cambiar si el mercado aporta nuevas confluencias.
+- Marcar liquidez cercana a la apertura: equal highs/lows, buy-side/sell-side liquidity y m?ximos/m?nimos relevantes.
+- Esperar sweep de esa liquidez.
+- En el camino al objetivo exige un solo FVG claro; si aparecen dos, cambiar de temporalidad para encontrar una lectura limpia.
+- Despu?s del sweep, esperar el movimiento contrario que invalida el FVG con cierre del cuerpo m?s all? de la zona, creando IFVG. La mecha sola no cumple esa definici?n.
+
+**Setup A+ ? ocho pasos numerados (08:23?09:59):**
+1. Daily Bias claro antes de la apertura, usando Previous Day Candle Close (PDCC); no operar contra ese bias durante la sesi?n.
+2. Sweep de liquidez relevante, que puede estar en 15m, 1H o 4H.
+3. Reacci?n a un POI: FVG, Order Block o Breaker Block; destaca especialmente FVG/OB.
+4. Operar a favor de la estructura; el trade debe ser continuaci?n.
+5. Liquidez contraria generada.
+6. IFVG.
+7. CISD (la caption lo transcribe como CIS; la expansi?n posterior ?Change in State of Delivery? confirma el t?rmino).
+8. SMT.
+
+**Correcci?n de conteo:** el retesteo de FVG aparece entre CISD y SMT, pero no se enumera como paso. A 18:39?18:50 Fede lo describe como una preferencia/confluencia que le gusta considerar, no como obligatorio. Por tanto, no son nueve pasos: son ocho pasos numerados m?s un retesteo opcional.
+
+**Ejecuci?n y gesti?n (04:20?05:20; 15:30?17:50):**
+- Entrada a mercado en el punto donde se crea el IFVG; tambi?n contempla entrar en el retesteo.
+- Stop de referencia sobre/bajo la vela que crea el IFVG o el ?ltimo swing high/low; en el esquema inicial tambi?n menciona el high/low del d?a anterior. Son alternativas hist?ricas, no una ?nica f?rmula universal.
+- Objetivo en la siguiente liquidez contraria. EQH/EQL aparecen como objetivos de alta confluencia en esta versi?n antigua, pero Fede dice que ya no se obsesiona con ellos.
+- En un ejemplo, suele mover a BE tras el primer m?ximo cuyo cierre queda por encima; es una pr?ctica descrita, no un trigger universal.
+- Si hay dos FVG en el camino, muestra cambiar a 2m para buscar uno solo. La direcci?n exacta de ?subir/bajar? temporalidad se conserva como dependiente del contexto, no como regla r?gida.
+
+**Plan hist?rico (06:55?07:45):**
+- Operar 09:30?11:00 ET; no operar PM.
+- Evitar lunch 11:00?13:30 salvo una excepci?n descrita como ?que la M acumule?; el significado de ?M? no queda claro y no se automatiza.
+- Riesgo 0.5% por trade, m?ximo dos trades al d?a y 1% total diario. Si ya hubo un trade BE, no a?ade dos operaciones adicionales.
+- Journal de todos los trades en Notion.
+- Un ejemplo muestra una noticia de carpeta naranja mientras el trade estaba en BE; no basta para inferir una regla completa de veto/noticias.
+
+**Herramientas y validaci?n (01:05?01:15; 19:20?19:30; 24:09?24:16):**
+- Notion para journal/show-run del paso a paso.
+- FX Replay para revisar ejemplos y hacer backtesting.
+- Fede dice que en el video solo har? uno o dos d?as y que habr? un cap?tulo separado de backtesting; no tratar esta muestra corta como validaci?n estad?stica.
+- No se confirma por audio el nombre de una herramienta espec?fica de charting en esta clase.
+
+**Pendientes:** cotejo visual de los ejemplos, direcci?n de las SMT, ancla exacta de CISD, significado de ?M acumule?, y reconciliaci?n con los cambios de 2026. Ninguna regla de Day38 se importa al contrato 2026 ni se marca VERIFIED.
+
+
+### Integridad final del corpus y respaldos — 7-dic-2026
+
+- Biblioteca Bootcamp 50/50 verificada: 50 VTT + 50 TXT, 65,814 segmentos indexados, 100 hashes correctos, ZIP PASS, cero archivos vacíos. SHA-256 final: 808cfff647c39ede9544d13ee7a849106a4cc274236f272242e8100f6789d1ea.
+- Captions automáticos en español; corrección humana aún pendiente. El ZIP y la disponibilidad 50/50 sí están completos.
+- Cinco ZIP externos comparados: todos los miembros ya estaban en el repositorio, sin material único. 118/118 bundles válidos; 117 commits + un tree, todos los objetos referenciados ya existen localmente. No se fusionaron respaldos redundantes.
+- Se preservan las revisiones fuente Day15, Day19 y Day38 en la auditoría; son históricas 2025 y no cambian las reglas 2026.
