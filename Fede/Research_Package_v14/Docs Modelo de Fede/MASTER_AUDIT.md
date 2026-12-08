@@ -968,3 +968,11 @@ Esta es evidencia hist?rica 2024; no resuelve el IFVG definitivo 2026. Se regist
 Revisado el video 8S2r0eqPt4g. A?ade un filtro hist?rico: el cierre de confirmaci?n debe corresponder a la misma temporalidad del FVG seleccionado; no se debe usar un FVG de 3m y confirmar con un cierre de 1m. Tambi?n documenta targets escalonados y mover BE tras TP1 en un ejemplo.
 
 Los captions parecen contradecirse: en un segmento hablan de cierre de vela; en otros, de mecha que atraviesa/invalida el FVG y forma una zona BPR. Se requiere audio/gr?fico para adjudicarlo. BPR se mantiene separado de IFVG/VPR. No se cambia el gate 2026.
+
+## 84. Tres fuentes de backtesting y aplicaci?n Forex ? 8-dic-2026
+
+Se revisaron _qu5qA13VHE (+80%), 7cpiJbg00J8 (XAU/USD) y yjWubRmC1wo (100%). El primero describe aproximadamente 13 d?as y un sample hablado ambiguo de 10/12 operaciones con dos p?rdidas; el segundo es una demostraci?n de aplicaci?n en oro, no una muestra estad?stica; el tercero planea mayo 1?20 pero termina antes y cuenta seis victorias consecutivas.
+
+Se documentan variantes hist?ricas: preferencia 3m y no mover BE en la variante +80%; riesgo 1% para confluencia completa y 0.5% para parcial, con SMT NQ/ES en la variante 100%; estructura 15m, OB/inducement y discount para XAU/USD. Ninguna cifra de win rate es verificada. Ver FEDE_2024_BACKTEST_CLAIMS_RECONCILIATION_2026-12-08.md.
+
+No hay ledger completo, costos/slippage ni holdout independiente. No se declara rentabilidad. El gate definitivo 2026 sigue cerrado.

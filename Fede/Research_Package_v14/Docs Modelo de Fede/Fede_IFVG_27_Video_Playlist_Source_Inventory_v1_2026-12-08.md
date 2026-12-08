@@ -20,10 +20,10 @@ This corpus is independent of the 50-lesson Bootcamp. The playlist contains hist
 
 | Evidence depth | Count | Meaning |
 |---|---:|---|
-| ASR content review | 12 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
+| ASR content review | 15 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
 | Cross-source terminology only | 4 | The video is cited in a cross-video terminology review; it has not received a full dedicated content review. |
 | Partial visual/ASR review | 1 | Partial caption/visual review exists; audio transcription or adjudication remains incomplete. |
-| Captions available; content review pending | 10 | A source VTT exists, but no dedicated content review was located in the active or recovered research documents. |
+| Captions available; content review pending | 7 | A source VTT exists, but no dedicated content review was located in the active or recovered research documents. |
 
 Counts classify the depth of review, not the number of rules confirmed. A caption being available is not equivalent to a methodology being audited.
 
@@ -40,11 +40,11 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 | 7 | NRzP1nr1Eyg | THE BEST TRADING ENTRY MODEL FOR 2024 - SMC X ICT | 13:07 | 709 | ASR_REVIEWED | FEDE_2024_BEST_ENTRY_MODEL_IFVG_PRIMARY_REVIEW_2026-12-08.md |
 | 8 | h5I5_FT42H8 | Secrets of My IFVG Strategy | 08:25 | 457 | ASR_REVIEWED | FEDE_2024_SECRETS_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-08.md |
 | 9 | kojQ1R-s3nU | La Mejor Estrategia Day Trading 2024 SIMPLIFICADA - ICT En Español | 09:22 | 533 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
-| 10 | _qu5qA13VHE | +80% IFVG Effectiveness Backtesting Session (Best Trading Strategy) | 38:21 | 2221 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
-| 11 | 7cpiJbg00J8 | Backtesting the IFVG Forex XAU/USD | 10:54 | 651 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
+| 10 | _qu5qA13VHE | +80% IFVG Effectiveness Backtesting Session (Best Trading Strategy) | 38:21 | 2221 | ASR_REVIEWED | FEDE_2024_80_PERCENT_IFVG_BACKTEST_PRIMARY_REVIEW_2026-12-08.md |
+| 11 | 7cpiJbg00J8 | Backtesting the IFVG Forex XAU/USD | 10:54 | 651 | ASR_REVIEWED | FEDE_2024_FOREX_XAUUSD_IFVG_APPLICATION_PRIMARY_REVIEW_2026-12-08.md |
 | 12 | g_2-xiQZVOs | The 3 Types of IFVG Entries Strategy | 09:53 | 559 | ASR_REVIEWED | FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md |
 | 13 | bCt1oslhvY4 | The 4 Best Confirmations for an A+ Setup | 07:25 | 391 | ASR_REVIEWED | FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md |
-| 14 | yjWubRmC1wo | 100% Effective IFVG Backtesting (Best Trading Strategy) | 37:03 | 1803 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
+| 14 | yjWubRmC1wo | 100% Effective IFVG Backtesting (Best Trading Strategy) | 37:03 | 1803 | ASR_REVIEWED | FEDE_2024_100_PERCENT_IFVG_BACKTEST_PRIMARY_REVIEW_2026-12-08.md |
 | 15 | Zpa2xO_reMI | QUIT your job in 90 days with this STRATEGY | 15:40 | 981 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
 | 16 | KNJv6YVXxOI | The Best Forex Strategy 2024 - SMC x ICT | 13:50 | 913 | CROSS_SOURCE_TERM_REVIEW_ONLY | FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md |
 | 17 | cVXPMoafJmo | The New Trading Strategy for 2024 | 11:20 | 745 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
@@ -70,4 +70,4 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 
 ## Next audit queue
 
-Prioritize the remaining direct IFVG/backtesting sources first: video IDs _qu5qA13VHE, 7cpiJbg00J8 and yjWubRmC1wo. Then review the remaining strategy, funding and live-trade videos, separating methodology from personal/business content. Keep the 2026 gate closed until its own primary source is resolved.
+Prioritize the remaining source reviews from the pending queue; the 80% backtest, Forex XAU/USD application and 100% backtest videos now have dedicated ASR reviews. Then review the remaining strategy, funding and live-trade videos, separating methodology from personal/business content. Keep the 2026 gate closed until its own primary source is resolved.

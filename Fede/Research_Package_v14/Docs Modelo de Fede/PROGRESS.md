@@ -653,3 +653,14 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - BPR sigue separado de IFVG y VPR.
 - Cobertura playlist: 12 ASR-reviewed, 4 terminology-only, 1 partial, 10 pending.
 - No cambia el gate definitivo 2026 ni el backtest.
+
+### 8-dic-2026 ? auditor?a de claims de backtesting 2024
+
+- Revisadas las fuentes +80% IFVG, Forex XAU/USD y 100% Effective IFVG.
+- +80%: aproximadamente 13 d?as, muestra hablada ambigua de 10/12 operaciones con dos p?rdidas; sin ledger.
+- 100%: plan de mayo 1?20 incompleto; seis victorias consecutivas en el segmento mostrado.
+- XAU/USD: ejemplos de aplicaci?n, no estad?stica.
+- Ning?n porcentaje se acepta como win rate validado; no hay ledger completo, costos/slippage ni OOS.
+- Variantes documentadas: 3m/no-BE; 1% vs 0.5% por calidad; SMT NQ/ES; 15m/OB/inducement para oro.
+- Playlist: 15 ASR-reviewed, 4 terminology-only, 1 partial, 7 pending.
+- IFVG 2026, Asia y B-2026 backtest gate permanecen bloqueados.
