@@ -49,8 +49,8 @@ class Fede2022ICTRejectBlockReviewTests(unittest.TestCase):
         self.assertIn("not interchangeable with Breaker, VPR or BPR", self.term_json["related_reject_block"]["boundary"])
 
     def test_inventory_and_2026_gate_are_current(self):
-        self.assertIn("| ASR content review | 26 |", self.inventory)
-        self.assertIn("| Cross-source terminology only | 1 |", self.inventory)
+        self.assertIn("| ASR content review | 27 |", self.inventory)
+        self.assertIn("| Cross-source terminology only | 0 |", self.inventory)
         self.assertIn("| Partial visual/ASR review | 0 |", self.inventory)
         self.assertIn("| Captions available; content review pending | 0 |", self.inventory)
         self.assertIn(

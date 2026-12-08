@@ -767,3 +767,9 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - VPR named but not expanded; BPR not defined. NYMO/NIMO ASR-ambiguous.
 - Inventory: 26 ASR-reviewed, 1 terminology-only, 0 partial, 0 pending.
 - Forex/gold behavior not transferred to Nasdaq without validation. 2026 gates unchanged.
+
+### 2026-12-08 - Early-2024 trading plan
+
+IENxxlTLcpU dedicated ASR review: FEDE_EARLY_2024_TRADING_PLAN_PRIMARY_REVIEW_2026-12-08.md. Historical early-2024 evaluation risk 1%/+4%/2%/-2%/0.5%; live risk 1%, max one trade/day; TP1 break-even, approximately 25/25/50 partials. Separate from tRmmte23LN4 risk/partial rules. Forex Factory, journal and pre-entry checklist documented. Liquidity 5m preference with isolated 3m mention; VPR unresolved. 27/27 ASR-reviewed, 0 terminology-only, 0 partial, 0 pending. Audio/visual adjudication remains incomplete. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick remains; Asia remains unresolved; B-2026 backtest remains blocked.
+
+Matrices: Source Coverage v39; Methodology Status v43.

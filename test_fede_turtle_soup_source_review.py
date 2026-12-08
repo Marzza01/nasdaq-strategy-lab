@@ -55,7 +55,7 @@ class FedeTurtleSoupSourceReviewTests(unittest.TestCase):
             self.assertIn(phrase, self.review)
 
     def test_inventory_and_matrices_are_current_and_2026_gate_stays_blocked(self):
-        self.assertIn("| ASR content review | 26 |", self.inventory)
+        self.assertIn("| ASR content review | 27 |", self.inventory)
         self.assertIn("| Captions available; content review pending | 0 |", self.inventory)
         self.assertIn(
             "| 18 | wlsa-_ef7vI | ICT Turtle Soup Strategy in Spanish | 19:03 | 1169 | ASR_REVIEWED | " + REVIEW_NAME + " |",

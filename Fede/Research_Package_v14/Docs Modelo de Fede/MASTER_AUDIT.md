@@ -1066,3 +1066,9 @@ Reviewed KNJv6YVXxOI (13:50, 913 es-orig cues; SHA-256 ba60d17ca534967c31bb5f20a
 The source combines Daily Bias/external liquidity, Daily/4H unmitigated OB/FVG POIs, 5m structure, inducement and lower-timeframe IFVG. Three entry variants are compared: limit at OB (higher R:R/more risk), MSS + retracement, IFVG confirmation (speaker preference). Ping Pong Zone is price moving between unmitigated supply/demand zones; Unicorn Model is Breaker + FVG.
 
 VPR is named but not expanded; BPR is not defined. NYMO/NIMO is ASR-ambiguous. Forex/gold behavior is not assumed to transfer to Nasdaq. No 2026 rule promoted, no code, signals, backtests or live orders changed.
+
+## 96. Early-2024 trading plan source review
+
+IENxxlTLcpU dedicated ASR review: FEDE_EARLY_2024_TRADING_PLAN_PRIMARY_REVIEW_2026-12-08.md. Historical early-2024 evaluation risk 1%/+4%/2%/-2%/0.5%; live risk 1%, max one trade/day; TP1 break-even, approximately 25/25/50 partials. Separate from tRmmte23LN4 risk/partial rules. Forex Factory, journal and pre-entry checklist documented. Liquidity 5m preference with isolated 3m mention; VPR unresolved. 27/27 ASR-reviewed, 0 terminology-only, 0 partial, 0 pending. Audio/visual adjudication remains incomplete. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick remains; Asia remains unresolved; B-2026 backtest remains blocked.
+
+Matrices: Source Coverage v39; Methodology Status v43.

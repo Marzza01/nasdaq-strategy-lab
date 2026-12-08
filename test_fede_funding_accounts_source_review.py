@@ -54,7 +54,7 @@ class FedeFundingAccountsSourceReviewTests(unittest.TestCase):
             self.assertIn(phrase, self.review)
 
     def test_inventory_and_matrices_are_current_and_2026_gate_stays_blocked(self):
-        self.assertIn("| ASR content review | 26 |", self.inventory)
+        self.assertIn("| ASR content review | 27 |", self.inventory)
         self.assertIn("| Captions available; content review pending | 0 |", self.inventory)
         self.assertIn(
             "| 22 | hZuUgysaoUw | How I Got $750,000 in Funding in 14 Days (Step-by-Step Guide) | 13:01 | 745 | ASR_REVIEWED | " + REVIEW_NAME + " |",

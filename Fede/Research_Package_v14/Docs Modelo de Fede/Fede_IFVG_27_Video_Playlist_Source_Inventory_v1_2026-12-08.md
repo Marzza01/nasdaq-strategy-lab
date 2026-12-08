@@ -20,8 +20,8 @@ This corpus is independent of the 50-lesson Bootcamp. The playlist contains hist
 
 | Evidence depth | Count | Meaning |
 |---|---:|---|
-| ASR content review | 26 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
-| Cross-source terminology only | 1 | The video is cited in a cross-video terminology review; it has not received a full dedicated content review. |
+| ASR content review | 27 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
+| Cross-source terminology only | 0 | The video is cited in a cross-video terminology review; it has not received a full dedicated content review. |
 | Partial visual/ASR review | 0 | Partial caption/visual review exists; audio transcription or adjudication remains incomplete. |
 | Captions available; content review pending | 0 | A source VTT exists, but no dedicated content review was located in the active or recovered research documents. |
 
@@ -36,7 +36,7 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 | 3 | jtJpwD6B2G4 | Stop Getting Lost in the Markets - ICT Guide | 21:09 | 1053 | ASR_REVIEWED | FEDE_ICT_GUIDE_DAILY_BIAS_VPR_PRIMARY_REVIEW_2026-12-08.md |
 | 4 | Fn3ag4ZCtv8 | This is WHY the 2022 ICT model always fails you! (How to Do It Better) | 25:47 | 1361 | ASR_REVIEWED | FEDE_2022_ICT_MODEL_MODIFICATION_REJECT_BLOCK_PRIMARY_REVIEW_2026-12-08.md |
 | 5 | 8S2r0eqPt4g | 5 Examples of My Strategy - INVERSE FVG A+ | 19:30 | 1057 | ASR_REVIEWED | FEDE_2024_FIVE_A_PLUS_IFVG_EXAMPLES_PRIMARY_REVIEW_2026-12-08.md |
-| 6 | IENxxlTLcpU | Revealing My Ultimate 2024 Trading Plan - Step by Step | 13:03 | 777 | CROSS_SOURCE_TERM_REVIEW_ONLY | FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md |
+| 6 | IENxxlTLcpU | Revealing My Ultimate 2024 Trading Plan - Step by Step | 13:03 | 777 | ASR_REVIEWED | FEDE_EARLY_2024_TRADING_PLAN_PRIMARY_REVIEW_2026-12-08.md |
 | 7 | NRzP1nr1Eyg | THE BEST TRADING ENTRY MODEL FOR 2024 - SMC X ICT | 13:07 | 709 | ASR_REVIEWED | FEDE_2024_BEST_ENTRY_MODEL_IFVG_PRIMARY_REVIEW_2026-12-08.md |
 | 8 | h5I5_FT42H8 | Secrets of My IFVG Strategy | 08:25 | 457 | ASR_REVIEWED | FEDE_2024_SECRETS_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-08.md |
 | 9 | kojQ1R-s3nU | La Mejor Estrategia Day Trading 2024 SIMPLIFICADA - ICT En Espa?ol | 09:22 | 533 | ASR_REVIEWED | FEDE_2024_SIMPLIFIED_DAYTRADING_IFVG_PRIMARY_REVIEW_2026-12-08.md |
@@ -70,4 +70,4 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 
 ## Next audit queue
 
-All 27 playlist videos have documented coverage: 26 dedicated ASR content reviews and one terminology-only review (IENxxlTLcpU, Revealing My Ultimate 2024 Trading Plan - Step by Step). That remaining video needs a dedicated content review; ASR-reviewed sources may still require audio/visual adjudication. The June two-entry-methods source has full ASR content review with partial visual cross-check. Keep the 2026 gate closed until its own primary source is resolved.
+All 27 playlist videos now have dedicated ASR content reviews; zero remain terminology-only or content-review pending. ASR-reviewed sources may still require audio/visual adjudication. The June two-entry-methods source has full ASR content review with partial visual cross-check. Keep the 2026 gate closed until its own primary source is resolved.
