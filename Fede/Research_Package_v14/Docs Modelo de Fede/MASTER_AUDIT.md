@@ -1076,3 +1076,7 @@ Matrices: Source Coverage v39; Methodology Status v43.
 ## 97. Definitive 2026 visual evidence reconciliation
 
 Visual source availability corrected: Descript remains audio-only, but the original cached 4K video and five reviewed versioned frames match the retained manifest; 32 frame hashes are now checked by the source-version test. See Fede_IFVG_2026_Visual_Evidence_Reconciliation_v1_2026-12-08.md. The 20-Aug 30s frame suggests a discriminating wick-before-body sequence requiring continuous replay. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick; B-2026 backtest remains blocked.
+
+## 98. M3 IFVG sequence review
+
+M3 20-Aug-2026: 21 samples inspected from four 12s contact sheets and five exact crops; narrow gap drawn retrospectively at 14:55 after rebound candles visible; wick-before-body geometry remains non-dispositive. Position tool at 15:15 (32.25/32.25, R:R 1), 15:16 (32.25/28.25, 1.14), 15:27 (35/34.50, 1.01, displayed -34.50). These are hypothetical adjustments of one chart, not realized trades; 15:27 near-1:1 setting supplements earlier 0.60/0.84 readings. See Fede_IFVG_2026_M3_Sequence_Review_v1_2026-12-08.md and reports/fede_definitive_2026_m3_ifvg_sequence_2026-12-08/manifest.json. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick; B-2026 backtest remains blocked.

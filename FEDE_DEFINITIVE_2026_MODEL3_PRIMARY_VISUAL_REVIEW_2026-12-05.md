@@ -158,3 +158,7 @@ The Day47 journal example is a historical trade record, not a 2026 rule. Its tex
 - Keep Day47's PDCC/1H-FVG example historical and version-scoped; it does not create a mandatory PDCC rule for 2026.
 - F01-07 remains partial pending exact chart-level replay, swing/POI identification and human-verbatim audio verification.
 - Keep F01 active and F02 pending. No detector, trade signal, backtest trade, P&L claim or live execution is enabled.
+
+## Supplemental 20-Aug M3 position-tool sequence (2026-12-08)
+
+M3 20-Aug-2026: 21 samples inspected from four 12s contact sheets and five exact crops; narrow gap drawn retrospectively at 14:55 after rebound candles visible; wick-before-body geometry remains non-dispositive. Position tool at 15:15 (32.25/32.25, R:R 1), 15:16 (32.25/28.25, 1.14), 15:27 (35/34.50, 1.01, displayed -34.50). These are hypothetical adjustments of one chart, not realized trades; 15:27 near-1:1 setting supplements earlier 0.60/0.84 readings. See Fede_IFVG_2026_M3_Sequence_Review_v1_2026-12-08.md and reports/fede_definitive_2026_m3_ifvg_sequence_2026-12-08/manifest.json. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick; B-2026 backtest remains blocked.
