@@ -984,3 +984,13 @@ Revisado kojQ1R-s3nU. Tres pasos: daily bias + liquidity sweep + IFVG. El speake
 ## 86. Nueva estrategia 2024 ? riesgo escalonado y PDH/PDL (8-dic-2026)
 
 Revisado cVXPMoafJmo. El bias se obtiene de estructura diaria y PDH/PDL; distingue wick sweep de desplazamiento por cierre corporal. La entrada base es IFVG en el camino a liquidez; el riesgo descrito es 0.5% inicial y otro 0.5% solo tras BOS + retest FVG + nuevo IFVG. SMT ES/NQ y POI HTF son confluencias. La promoci?n de estos par?metros al modelo 2026 queda pendiente de fuente primaria.
+
+## 87. The Best Day Trading Strategy in 2025 - primary-source ASR review (2026-12-08)
+
+Reviewed video tbkXsppmGcU (15:36, 921 es-orig cues; SHA-256 923c89826d7fcf6fb9175464897e21dc54e4c0078266a375a10b70e14b2ac30e). The source review is FEDE_2025_BEST_DAY_TRADING_STRATEGY_PRIMARY_REVIEW_2026-12-08.md.
+
+The historical model is top-down: daily bias/structure, 4H/1H refinement, liquidity mapping, sweep plus structural follow-through, POI reaction, continuation IFVG and one-clear-FVG path filtering. It selects a cleaner timeframe if lower timeframes show competing FVGs. The 2025 stop preference is below the candle creating the IFVG; the target example is a relevant swing high. A separate alternative discusses direct FVG reaction/retracement when the IFVG route does not offer favorable R:R.
+
+The NY 09:30-11:00 window is used in the worked example, but the speaker later says the model may occur in London, Asia and other sessions. Do not convert the example into a universal session gate. No fixed sizing, BE, daily trade cap or universal R:R is established. The captioned close-beyond-FVG example is not sufficient to resolve the definitive 2026 body-vs-wick rule.
+
+Playlist coverage now: 18/27 ASR-reviewed, 4/27 terminology-only, 1/27 partial visual/ASR, 4/27 pending. No 2026 rule promoted, no code changes, no backtest trades or live orders.

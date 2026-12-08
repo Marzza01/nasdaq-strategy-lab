@@ -673,3 +673,14 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Variante nueva: PDH/PDL y estructura diaria; 0.5% inicial + 0.5% tras BOS/retest/nuevo IFVG.
 - Se crea registro de conflictos de variantes; no se unifican BE, frecuencia, sesi?n ni sizing.
 - Playlist: 17 ASR-reviewed, 4 terminology-only, 1 partial, 5 pending.
+
+### 2026-12-08 - The Best Day Trading Strategy in 2025
+
+- Dedicated ASR review of tbkXsppmGcU (15:36; 921 cues; source hash verified).
+- Top-down Daily Bias, D1/4H/1H structure, liquidity map, sweep plus follow-through, POI, continuation IFVG and single-FVG path filter.
+- 2025 stop preference below the IFVG-creating candle; a separate FVG reaction/retest path is discussed when IFVG R:R is poor.
+- NY 09:30-11 is the worked example; the speaker also names London/Asia/other sessions. No universal session gate is inferred.
+- Playlist: 18 ASR-reviewed, 4 terminology-only, 1 partial, 4 pending.
+- 2026 IFVG body-vs-wick remains unresolved; Asia and B-2026 remain blocked.
+- No code changes, signals, backtests or live orders.
+- Next: review another pending methodology video in short chunks.

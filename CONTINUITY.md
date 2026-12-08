@@ -51,3 +51,13 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - 2024 backtest claims reconciled 2026-12-08: +80% source has ambiguous 10/12-trade denominator; 100% source shows six consecutive wins but stops before completing May 1?20; XAU/USD is an example walkthrough, not a statistical sample. No win rate validated; no ledger/costs/OOS.
 
 - 2024 simplified and staged-risk variants reviewed 2026-12-08: one-trade/day + no-BE variant versus staged 0.5%+0.5% after BOS/retest; preserved as separate variants in FEDE_2024_VARIANT_CONFLICT_REGISTER_2026-12-08.md.
+
+## 2025 Day Trading strategy source review - tbkXsppmGcU (2026-12-08)
+
+- ASR review complete; 15:36, 921 es-orig cues, VTT hash verified.
+- Top-down daily bias/structure, 4H/1H refinement, liquidity sweep plus structural follow-through, POI, continuation IFVG, single-FVG path filter and timeframe selection.
+- 2025 stop preference below IFVG-creating candle; separate FVG reaction/retracement if IFVG R:R is poor.
+- NY 09:30-11 is example-specific; speaker also names London/Asia/other sessions.
+- Playlist coverage 18 ASR-reviewed / 4 terminology-only / 1 partial / 4 pending.
+- No 2026 rule promoted; IFVG body-vs-wick and Asia remain unresolved; B-2026 backtest blocked.
+- Matrices: Source Coverage v30; Methodology Status v34.
