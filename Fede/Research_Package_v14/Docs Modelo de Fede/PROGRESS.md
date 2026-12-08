@@ -563,3 +563,12 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 34: CISD como cambio temprano de estado de entrega tras sweep/key level; body close más allá de nivel anclado a última vela contraria/serie; puede existir sin CHoCH/BOS; retroceso a FVG/CISD y confluencias IFVG/SMT.
 - Informes dedicados y matrices Source Coverage v18 / Methodology Status v22 creados. Todo histórico ASR; visual pendiente; no se promueven reglas al contrato 2026.
 - Siguiente: Day 35–37 (complejidad/estrategia, estructura y herramientas) y continuar con las lecciones restantes hasta Day 50.
+
+
+### Day 35, Day 36 y Day 37 — revisión ASR focalizada — 7-dic-2026
+
+- Day 35: simplificar modelo; Daily Bias + liquidez + HTF + sweep/POI + IFVG/CISD/BOS-FVG; no exigir todas las confluencias ni operar contra tendencia por señales LTF.
+- Day 36: FX Replay preferida históricamente, TradingView alternativa; MNQ + ES; backtesting con hipótesis clara, replay de sesiones, análisis top-down y registro de resultados. Probar variantes de stop IFVG vs último swing y medir R:R; 20 casos son ejemplo, no mínimo.
+- Day 37: no operar sin entrada a favor de tendencia, mientras solo retrocede al POI, con bias HTF confuso, en estructura interna/acumulación sin sweep externo ni en rango lateral. Friday = cautela, no prohibición.
+- Informes dedicados y matrices Source Coverage v19 / Methodology Status v23 creados. Fuentes históricas ASR; no se promueven hard gates al contrato 2026.
+- Siguiente: Day 38 (Mi estrategia de por vida), Day 39 (Patrones repetitivos), Day 40 (Fondeo y replicar cuentas) y Day 41 (Backtesting estrategia futuros).

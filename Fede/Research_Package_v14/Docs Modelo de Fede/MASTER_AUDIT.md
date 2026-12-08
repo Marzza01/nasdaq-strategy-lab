@@ -791,3 +791,22 @@ Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; plantilla visual pendiente; 
 Fuente: 9p50OI_ZkOQ, 1,270 captions, 20:08.84. CISD (Change in State of Delivery) es una de las principales confirmaciones de Fede junto con IFVG. Se describe después de sweep de liquidez en key level y reversión rápida; se marca en la última vela contraria o serie, usando close/open según el ejemplo, y exige cierre del cuerpo más allá del nivel. Puede preceder a CHoCH y existir sin BOS, por lo que deben mantenerse detectores separados. Después puede esperarse retroceso a FVG/CISD y usar IFVG/SMT/sweep como confluencias. Informe: Fede_Day34_CISD_Source_Review_v1_2026-12-07.md.
 
 Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; anchor open/close y vela/serie requieren visual; sin promoción a regla 2026.
+
+
+## 55. Day 35 — Complicating Things — 7-dic-2026
+
+Fuente: RkV4Op4S3CA, 486 captions, 07:38.36. Advierte contra sobrecomplicar el plan con demasiadas confluencias. Resume el flujo como Daily Bias, liquidez, HTF, sweep/reacción en POI y un modelo de entrada (IFVG, CISD o BOS/FVG), buscando liquidez opuesta. No exige Quarter Theory perfecta ni OB 4H todos los días. La prioridad es tendencia superior; señales LTF no justifican por sí solas operar contra ella. Informe: Fede_Day35_Complicating_Things_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; sin promoción 2026.
+
+## 56. Day 36 — Cómo hacer Backtesting — 7-dic-2026
+
+Fuente: yDxNtEFI-jY, 994 captions, 17:25.80. Fede recomienda FX Replay (TradingView como alternativa), MNQ y ES side-by-side para comparar SMT, elegir fechas/sesiones y usar Next Session/custom time para saltar a 08:30 NY u open. Propone empezar con hipótesis clara, probar una variable o estrategia completa con top-down 4H/1H/15m/LTF, recolectar frecuencias/resultados y comparar variantes, por ejemplo stop bajo vela IFVG vs último swing low, midiendo R:R. Veinte días/trades son ejemplo, no muestra mínima. Informe: Fede_Day36_Backtesting_Method_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; protocolo estadístico formal pendiente; plataforma solo identificada históricamente.
+
+## 57. Day 37 — Cuándo NO hacer Trading — 7-dic-2026
+
+Fuente: nc1xNRpbQqk, 1,550 captions, 28:29.92. No operar sin entrada a favor de tendencia, mientras el precio solo retrocede hacia POI, con Daily/4H bias confuso, dentro de estructura interna/acumulación sin sweep externo, ni con price action lateral sin desplazamiento. Después de sweep debe observarse Order Flow/reacción. Si se opera dentro de estructura interna, targets deben ser más modestos. Friday se menciona como día potencial de reversal y motivo de cautela, no prohibición. Informe: Fede_Day37_When_Not_to_Trade_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; thresholds objetivos pendientes; sin hard gates nuevos 2026.
