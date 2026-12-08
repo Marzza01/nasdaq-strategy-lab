@@ -70,4 +70,4 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 
 ## Next audit queue
 
-No playlist videos remain without a content review; three have terminology-only review; the June two-entry-methods source has full ASR content review with partial visual cross-check. The 2025 strategy source tbkXsppmGcU, Turtle Soup source wlsa-_ef7vI, trading-plan source tRmmte23LN4 and Daily Bias/IFVG source Zpa2xO_reMI are now ASR-reviewed. All 27 playlist videos have documented coverage: 23 dedicated ASR reviews and four terminology-only reviews. Four still need deeper dedicated content/audio-visual review. Keep the 2026 gate closed until its own primary source is resolved.
+All 27 playlist videos have documented coverage: 26 dedicated ASR content reviews and one terminology-only review (IENxxlTLcpU, Revealing My Ultimate 2024 Trading Plan - Step by Step). That remaining video needs a dedicated content review; ASR-reviewed sources may still require audio/visual adjudication. The June two-entry-methods source has full ASR content review with partial visual cross-check. Keep the 2026 gate closed until its own primary source is resolved.
