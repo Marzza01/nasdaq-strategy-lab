@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -36,6 +37,20 @@ def base(**updates):
 
 
 class B2026CandidateGateTests(unittest.TestCase):
+    def setUp(self):
+        self.ifvg_patch = patch(
+            'fede_b2026_candidate.IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026', True
+        )
+        self.ifvg_patch.start()
+        self.addCleanup(self.ifvg_patch.stop)
+
+    def test_unresolved_ifvg_body_vs_wick_rule_blocks_candidate(self):
+        with patch('fede_b2026_candidate.IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026', False):
+            decision = evaluate_b2026_candidate(base())
+        self.assertEqual(decision.status, 'blocked')
+        self.assertEqual(decision.reason, 'ifvg_definition_unresolved_for_2026')
+        self.assertFalse(decision.eligible_for_backtest)
+
     def test_manipulation_model_passes_only_for_backtest(self):
         decision = evaluate_b2026_candidate(base())
         self.assertTrue(decision.eligible_for_backtest)
@@ -163,11 +178,15 @@ class B2026CandidateGateTests(unittest.TestCase):
         self.assertEqual(evaluate_b2026_candidate(base(risk_percent=0.8)).reason,
                          'risk_outside_source_range')
 
-    def test_asia_and_ny_windows_use_new_york_dst(self):
+    def test_asia_window_is_research_only_and_ny_uses_new_york_dst(self):
         asia = evaluate_b2026_candidate(base(timestamp=datetime(2026, 7, 1, 8, 30, tzinfo=NY)))
         ny = evaluate_b2026_candidate(base(timestamp=datetime(2026, 11, 2, 10, 0, tzinfo=NY)))
         self.assertEqual(asia.window, 'asia')
+        self.assertEqual(asia.status, 'blocked')
+        self.assertEqual(asia.reason, 'asia_window_unresolved')
+        self.assertFalse(asia.eligible_for_backtest)
         self.assertEqual(ny.window, 'ny_am')
+        self.assertTrue(ny.eligible_for_backtest)
 
     def test_outside_windows_are_blocked(self):
         decision = evaluate_b2026_candidate(base(timestamp=datetime(2026, 11, 2, 11, 0, tzinfo=NY)))

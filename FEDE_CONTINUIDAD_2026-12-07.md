@@ -133,3 +133,19 @@ Informe principal: docs/REPOSITORY_COMPLETENESS_AUDIT_2026-12-07.md.
 - Pruebas posteriores: 186 root PASS; 116 v14 PASS; compilación y diff check PASS.
 - El guardrail v14 no está integrado en el pipeline raíz. No ejecutar backtest ni promover regla IFVG cuerpo/mecha 2025 a 2026.
 - Próxima tarea: auditoría de integración del pipeline raíz B-2026 y revisión de Day 8/9.
+
+
+## Continuidad — bloqueo del pipeline B-2026 por IFVG — 7-dic-2026
+
+- candidate engine y execution_spec ahora bloquean Asia 08:00–09:30 ET como unresolved.
+- Ambos gates también bloquean cualquier candidato/replay porque IFVG cuerpo/mecha sigue sin resolver para 2026; el detector Day 28/2025 es solo proxy histórico.
+- review_validation y scenario_replay heredan ambos bloqueos. Los manifiestos y plantillas se conservan como investigación pendiente.
+- Sensibilidad IFVG: 11 variantes, 7 cruces de mecha anteriores al cuerpo, hasta 95 minutos; 0 señales y 0 trades.
+- 264 filas candidate review (132/132) y 423 execution template (167 Asia/256 NY AM), todas pendientes; no se encontró archivo de adjudicación completada.
+- Brecha de unidades: root usa 0.5–0.7 porcentaje; v14 usa 0.005–0.007 fracción Decimal. Conversión percent / 100 obligatoria.
+- Pruebas finales de este checkpoint: 193 root PASS y 116 v14 PASS; no backtest.
+- Siguiente: resolver IFVG desde fuente primaria 2026; mantener Asia bloqueada; después reconciliar ledger SQLite y adjudicación v14.
+
+
+## Continuidad — procedencia de reportes B-2026
+Se corrigió source_specification en 387 filas de cuatro CSV generados; solo metadata, sin alterar datos ni métricas. Los reportes ya no atribuyen el detector Day 28 a la estrategia definitiva 2026.

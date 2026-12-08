@@ -601,3 +601,27 @@ La regla IFVG de cierre corporal sigue versionada a Day 28 histórico 2025 y per
 - No se ejecutó backtest de mercado, no se calculó P&L, no se generaron señales ni se enviaron órdenes.
 
 **Estado:** PARTIAL_CODE_AUDIT; ASIA_WINDOW_UNRESOLVED; FULL_PIPELINE_INTEGRATION_PENDING. Ver Fede_2026_Repository_Code_Audit_v1_2026-12-07.md, Fede_Source_Coverage_Matrix_v6_2026-12-07.md y Fede_Methodology_Status_Matrix_v10_2026-12-07.md.
+
+
+## 30. Bloqueo integral del backtest B-2026 por fuente IFVG — 7-dic-2026
+
+La auditoría end-to-end confirmó que el pipeline candidato → adjudicación → execution_spec → scenario_replay tenía gates separados. Se conectaron los controles de fuente en candidate y execution_spec:
+
+- Asia 08:00–09:30 ET queda bloqueada como ASIA_WINDOW_UNRESOLVED; los manifiestos mantienen las filas como investigación.
+- IFVG cuerpo/mecha permanece unresolved_body_vs_wick y la constante de fuente 2026 es False. candidate engine y execution_spec bloquean cualquier candidato/replay mientras no exista adjudicación primaria 2026.
+- review_validation y scenario_replay heredan los bloqueos; no hay replay definitivo posible.
+- El campo ifvg_body_close_confirmed se etiqueta como variante histórica Day 28, no como regla 2026.
+- Se conservan 264 filas de candidate review (132 Asia/132 NY AM) y 423 de execution template (167 Asia/256 NY AM), todas pendientes. No se encontró archivo de adjudicación completada.
+
+La sensibilidad IFVG de 11 variantes muestra 7 casos donde la mecha precede al cuerpo, 4 en la misma vela, 10 velas de mecha sola y demora máxima de 95 minutos. No hay señales ni trades en ese informe; el timestamp elegido usa el detector Day 28/2025.
+
+Se identificó una brecha de unidades para integrar riesgo: root B-2026 expresa 0.5–0.7 en porcentaje; v14 espera 0.005–0.007 como fracción Decimal. Conversión requerida: percent / 100. El ledger SQLite y el esquema de adjudicación v14 siguen pendientes de integración.
+
+Validación tras los cambios: 193/193 pruebas raíz Fede PASS con -W error; 116/116 v14 PASS; py_compile y git diff --check PASS. No se ejecutó backtest, no se generaron señales ni órdenes.
+
+Informe: Fede_B2026_Pipeline_Gate_Audit_v1_2026-12-07.md. Estado: BACKTEST_GATE_BLOCKED; IFVG_SOURCE_UNRESOLVED; ASIA_WINDOW_UNRESOLVED.
+
+
+## 31. Corrección de procedencia en CSV B-2026 — 7-dic-2026
+
+Se actualizaron 387 etiquetas source_specification en cuatro CSV generados para dejar de presentar Day 28/2025 como definición IFVG 2026. Solo cambió la metadata de procedencia; timestamps, event_id, precios, métricas y estados quedaron intactos. El gate continúa bloqueado por IFVG cuerpo/mecha no resuelto y Asia AM/PM no aclarado.

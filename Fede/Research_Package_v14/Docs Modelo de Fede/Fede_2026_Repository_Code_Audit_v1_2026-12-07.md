@@ -49,12 +49,12 @@ El detector no decide si el POI es visualmente claro, relevante, activo, no miti
 
 | Grupo | Resultado | Alcance |
 |---|---:|---|
-| Suite raíz Fede focalizada | 186/186 PASS | 12 módulos, incluye reglas, IFVG, HTF, precedencia, candidato, ejecución, replay, bracket, sensibilidad, validación y SMT |
+| Suite raíz Fede focalizada | 193/193 PASS | 12 módulos, incluye reglas, IFVG, HTF, precedencia, candidato, ejecución, replay, bracket, sensibilidad, validación y SMT |
 | Guardrails/adjudicación v14 | 116/116 PASS | risk guard, strategy guard y model adjudication |
 | py_compile | PASS | fede_2026_rules.py y test_fede_2026_rules.py |
 | git diff --check | PASS | cambios de código |
 
-Las 186 pruebas se ejecutaron con -W error. Las 116 pruebas v14 se repitieron después del cambio y también pasaron. Son pruebas de software, no validación estadística ni evidencia de rentabilidad.
+Las 193 pruebas se ejecutaron con -W error. Las 116 pruebas v14 se repitieron después del cambio y también pasaron. Son pruebas de software, no validación estadística ni evidencia de rentabilidad.
 
 ## 7. Estado y siguiente trabajo
 
@@ -66,3 +66,20 @@ Las 186 pruebas se ejecutaron con -W error. Las 116 pruebas v14 se repitieron de
 - Backtest, P&L, paper trading prospectivo y trading real: no ejecutados ni autorizados por esta auditoría.
 
 Próximo paso: auditar el pipeline raíz B-2026 de extremo a extremo y reconciliarlo con el esquema de adjudicación v14 antes de integrar guardrails. Mantener la fuente histórica 2025 separada de la estrategia definitiva 2026.
+
+## 8. Seguimiento del pipeline B-2026: gates Asia e IFVG — 7-dic-2026
+
+La inspección end-to-end confirmó que candidate → review_validation → execution_spec → scenario_replay usaba sus propios gates. Se integró en los dos puntos de paso críticos:
+
+- fede_b2026_candidate.py ahora consulta authorized_strategy_window() y bloquea Asia; también consulta IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026 y bloquea NY AM mientras la definición cuerpo/mecha siga sin resolver.
+- fede_b2026_execution_spec.py vuelve a comprobar ambos gates antes de permitir una especificación para replay.
+- review_validation hereda el bloqueo del motor de candidatos; scenario_replay hereda el bloqueo de execution_spec.
+- Los manifiestos conservan las etiquetas Asia para investigación; no se alteran timestamps, filas ni datos históricos.
+
+La sensibilidad IFVG tiene 11 variantes: 7 con cruce de mecha anterior al cierre corporal, 4 en la misma vela, 10 velas de mecha sola y hasta 95 minutos de demora. No hay señales ni trades en ese informe. La definición 2026 sigue unresolved_body_vs_wick; el detector Day 28/2025 queda como proxy histórico, no regla 2026.
+
+Se encontraron 264 filas en candidate review (132 Asia, 132 NY AM) y 423 en execution template (167 Asia, 256 NY AM), todas pendientes. No se encontró un archivo de adjudicación manual completada.
+
+Brecha de integración adicional: el root usa risk_percent 0.5–0.7 (porcentaje) mientras v14 usa risk_fraction 0.005–0.007 (fracción Decimal). La conversión es percent / 100. No pasar 0.5 directamente al parser v14. El ledger SQLite y el esquema de adjudicación v14 aún no están integrados al pipeline raíz.
+
+Pruebas tras estos gates: 193/193 pruebas raíz Fede y 116/116 v14 PASS; py_compile y git diff --check PASS. El gate de backtest queda bloqueado para todos los candidatos hasta resolver IFVG; Asia además requiere aclarar AM/PM. No se ejecutó backtest.

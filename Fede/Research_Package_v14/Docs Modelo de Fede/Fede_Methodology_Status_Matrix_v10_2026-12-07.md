@@ -79,7 +79,7 @@ Firmas de fondeo históricas mencionadas: FTMO, Funding Pips, Apex Trader Fundin
 
 ## 6. Pruebas y límites de validación
 
-- 186/186 pruebas raíz Fede PASS con -W error, en 12 módulos que cubren reglas, IFVG, HTF, precedencia, candidato, ejecución, replay, bracket, sensibilidad, validación y SMT.
+- 193/193 pruebas raíz Fede PASS con -W error, en 12 módulos que cubren reglas, IFVG, HTF, precedencia, candidato, ejecución, replay, bracket, sensibilidad, validación y SMT.
 - 116/116 pruebas v14 PASS en risk guard, strategy guard y model adjudication.
 - py_compile PASS para el gate raíz modificado y sus tests.
 - git diff --check PASS.
@@ -97,3 +97,19 @@ Los tests verifican comportamiento de software cubierto; no demuestran rentabili
 6. Resolver IFVG cuerpo/mecha para 2026 sin importar automáticamente Day 28 histórico.
 
 **Criterio de cierre:** no declarar Fede terminado hasta que cada metodología, variante, herramienta, temporalidad, condición de entrada/salida/invalidación/abstención y regla de riesgo tenga fuente, especificación, implementación y pruebas o una razón explícita para permanecer manual/no implementable.
+
+
+## 8. Addendum de cierre de gates — 7-dic-2026
+
+El pipeline raíz B-2026 ahora falla cerrado en dos dimensiones:
+1. Asia 08:00–09:30 ET: bloqueada como ASIA_WINDOW_UNRESOLVED; se conservan 132 filas del manifiesto y 167 filas de plantilla como investigación pendiente.
+2. IFVG cuerpo/mecha: la constante fuente sigue False y unresolved_body_vs_wick. El motor de candidatos y la especificación de ejecución bloquean cualquier fila final NY AM hasta resolver la fuente primaria 2026.
+
+La sensibilidad de 11 variantes muestra 7 casos en los que la mecha precede al cuerpo y retrasos de hasta 95 minutos; 0 señales y 0 trades. El detector Day 28/2025 permanece como proxy histórico y no como regla 2026.
+
+El backtest gate B-2026 está BLOCKED; no habilitar replay hasta resolver IFVG y mantener Asia bloqueada mientras AM/PM no esté aclarado. Ver Fede_B2026_Pipeline_Gate_Audit_v1_2026-12-07.md.
+
+
+### Corrección de procedencia de artefactos B-2026
+
+Se corrigió source_specification en 387 filas de cuatro CSV generados para indicar que Day 28 es un proxy histórico y que IFVG cuerpo/mecha sigue sin resolver para 2026. Solo cambió la metadata de procedencia; no se modificaron timestamps, event_id, datos, métricas ni estados. Ver Fede_B2026_Pipeline_Gate_Audit_v1_2026-12-07.md.

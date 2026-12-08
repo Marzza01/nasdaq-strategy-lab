@@ -126,6 +126,22 @@ La auditoría selectiva del repositorio encontró que el clasificador histórico
 
 El paquete v14 mantiene guardrails de riesgo y estrategia que exigen adjudicación manual y bloquean Asia. Son módulos de referencia local; no se encontraron integrados directamente al pipeline raíz B-2026. La unificación de esquemas y la integración de extremo a extremo siguen pendientes.
 
-Regresión local posterior al cambio: 186/186 pruebas raíz focalizadas y 116/116 pruebas v14 aprobadas; py_compile y git diff --check aprobados. Estos resultados no equivalen a backtest, rentabilidad ni validación de ejecución real.
+Regresión local posterior al cambio: 193/193 pruebas raíz focalizadas y 116/116 pruebas v14 aprobadas; py_compile y git diff --check aprobados. Estos resultados no equivalen a backtest, rentabilidad ni validación de ejecución real.
 
 La regla de IFVG por cierre corporal continúa siendo una referencia histórica Day 28/2025. La estrategia definitiva 2026 no tiene resuelta la distinción cuerpo/mecha; no usarla como regla 2026 hasta adjudicar fuente primaria.
+
+
+## 10. Gate del pipeline B-2026 — IFVG y sesión
+
+La auditoría de integración encontró que el pipeline raíz B-2026 heredaba la etiqueta Asia y usaba el detector corporal de Day 28/2025 como definición IFVG. Ambos supuestos son insuficientes para autorizar el backtest definitivo 2026.
+
+Se corrigieron fede_b2026_candidate.py y fede_b2026_execution_spec.py para:
+- bloquear Asia 08:00–09:30 ET mientras AM/PM no esté confirmado;
+- bloquear cualquier candidato/replay mientras IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026 sea False;
+- conservar los manifiestos y sus filas como investigación, sin reescribir históricos.
+
+La sensibilidad IFVG de 11 variantes muestra 7 cruces por mecha anteriores al cierre corporal y un retraso máximo de 95 minutos. No resuelve la fuente. El gate de backtest permanece cerrado para todos los candidatos hasta adjudicar cuerpo/mecha en la fuente primaria 2026.
+
+Brecha de unidades de riesgo: el pipeline root expresa 0.5–0.7 como porcentaje; el risk guard v14 espera 0.005–0.007 como fracción Decimal. La integración debe convertir percent / 100 y preservar Decimal. El ledger SQLite y el adjudicador v14 aún no están conectados al pipeline raíz.
+
+Pruebas: 193/193 root Fede PASS y 116/116 v14 PASS; compilación y diff check PASS. No se ejecutó backtest ni se generaron señales.

@@ -21,6 +21,7 @@ EVIDENCE_REQUIRED = ("source_video_timestamp", "reviewer_confidence", "reviewer_
 BIAS_MAP = {"bullish": 1, "bearish": -1, "neutral": 0}
 DIRECTION_MAP = {"long": 1, "short": -1}
 BOOL_MAP = {"yes": True, "no": False, "unclear": None, "not_applicable": None}
+# Event metadata may retain Asia for research; the candidate engine blocks final-valid Asia rows.
 WINDOW_MAP = {"asia_0800_0930": "asia", "ny_am_0930_1100": "ny_am"}
 
 

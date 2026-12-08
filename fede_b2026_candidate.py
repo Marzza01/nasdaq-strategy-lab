@@ -15,7 +15,17 @@ from typing import Any
 
 import pandas as pd
 
-from fede_2026_rules import strategy_window, MIN_RISK_PERCENT, MAX_RISK_PERCENT
+from fede_2026_ifvg import (
+    IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026,
+    IFVG_RULE_SOURCE_VERSION,
+    IFVG_RULE_STATUS_FOR_DEFINITIVE_2026,
+)
+from fede_2026_rules import (
+    strategy_window,
+    authorized_strategy_window,
+    MIN_RISK_PERCENT,
+    MAX_RISK_PERCENT,
+)
 
 
 BOOL_FIELDS = (
@@ -126,9 +136,20 @@ def evaluate_b2026_candidate(evidence: B2026Evidence) -> B2026Decision:
     """
     if not isinstance(evidence, B2026Evidence):
         raise TypeError('evidence must be B2026Evidence')
+    # The legacy Asia label remains available for research manifests only.
+    # It cannot become a valid 2026 candidate until the source resolves AM/PM.
     window = strategy_window(evidence.timestamp)
     if window is None:
         return _decision('blocked', 'outside_strategy_window')
+    if authorized_strategy_window(evidence.timestamp) != window:
+        return _decision('blocked', 'asia_window_unresolved', window)
+    if not IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026:
+        return _decision(
+            'blocked',
+            'ifvg_definition_unresolved_for_2026',
+            window,
+            blockers=(f'{IFVG_RULE_SOURCE_VERSION}:{IFVG_RULE_STATUS_FOR_DEFINITIVE_2026}',),
+        )
 
     for name in BOOL_FIELDS:
         value = getattr(evidence, name)
@@ -251,6 +272,7 @@ def build_candidate_review_manifest(snapshots: pd.DataFrame) -> pd.DataFrame:
     out = snapshots.copy()
     if out.duplicated(['trading_date', 'window']).any():
         raise ValueError('duplicate trading_date/window snapshot')
+    # Retain the legacy Asia bucket for research coverage; candidate evaluation blocks it.
     valid_windows = {'asia_0800_0930', 'ny_am_0930_1100'}
     invalid_windows = sorted(set(out['window'].dropna()) - valid_windows)
     if invalid_windows:
@@ -296,7 +318,10 @@ def build_candidate_review_manifest(snapshots: pd.DataFrame) -> pd.DataFrame:
     out['risk_percent'] = 0.5
     out['review_status'] = 'awaiting_manual_annotation'
     out['review_fields_pending'] = json.dumps(list(REVIEW_FIELDS))
-    out['source_specification'] = 'Fede official 2026-08-27 strategy; Day-28 IFVG detail'
+    out['source_specification'] = (
+        'Fede official 2026-08-27 strategy; IFVG body/wick unresolved; '
+        'Day-28 detector is a historical 2025 research proxy only'
+    )
     return out.sort_values(['trading_date', 'window']).reset_index(drop=True)
 
 
@@ -490,7 +515,10 @@ def build_event_review_manifest(
         joined[field] = pd.Series([pd.NA] * len(joined), index=joined.index, dtype='boolean')
     joined['trades_taken_this_window'] = 0
     joined['risk_percent'] = 0.5
-    joined['source_specification'] = 'Fede official 2026-08-27 strategy; Day-28 IFVG detail'
+    joined['source_specification'] = (
+        'Fede official 2026-08-27 strategy; IFVG body/wick unresolved; '
+        'Day-28 detector is a historical 2025 research proxy only'
+    )
     return joined.sort_values(['trading_date', 'window', 'candidate_timeframe_minutes', 'sweep_available_at']).reset_index(drop=True)
 
 

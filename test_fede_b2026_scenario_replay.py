@@ -1,6 +1,7 @@
 import csv
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -13,6 +14,11 @@ from fede_b2026_scenario_replay import (
 
 class ScenarioReplayBridgeTests(unittest.TestCase):
     def setUp(self):
+        self.ifvg_patch = patch(
+            'fede_b2026_execution_spec.IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026', True
+        )
+        self.ifvg_patch.start()
+        self.addCleanup(self.ifvg_patch.stop)
         self.day = "2026-11-09"
         self.window = "ny_am_0930_1100"
         self.candidate = datetime.fromisoformat("2026-11-09T09:58:00-05:00")
@@ -75,6 +81,27 @@ class ScenarioReplayBridgeTests(unittest.TestCase):
         self.assertEqual(bars[0].start, datetime.fromisoformat("2026-11-09T09:30:00-05:00"))
         self.assertEqual(bars[-1].start, datetime.fromisoformat("2026-11-09T10:59:00-05:00"))
         self.assertEqual(self.index_report["complete_strategy_windows"], 1)
+
+    def test_unresolved_ifvg_definition_blocks_replay(self):
+        row = self.valid_row()
+        with patch('fede_b2026_execution_spec.IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026', False):
+            result = replay_execution_row(row, self.bar_index, self.session_index)
+        self.assertEqual(result['status'], 'blocked_invalid_execution_spec')
+        self.assertIn('ifvg_definition_unresolved_for_2026', result['errors'][0])
+        self.assertFalse(result['historical_replay_executed'])
+
+    def test_unresolved_asia_candidate_is_blocked_before_replay(self):
+        row = self.valid_row()
+        candidate = datetime.fromisoformat("2026-11-09T08:58:00-05:00")
+        row["event_id"] = f"{self.day}|asia_0800_0930|case-1"
+        row["window"] = "asia_0800_0930"
+        row["candidate_timestamp"] = candidate.isoformat()
+        row["ifvg_available_at"] = candidate.isoformat()
+        row["entry_timestamp"] = (candidate + timedelta(minutes=1)).isoformat()
+        result = replay_execution_row(row, self.bar_index, self.session_index)
+        self.assertEqual(result["status"], "blocked_invalid_execution_spec")
+        self.assertIn("asia_window_unresolved", result["errors"][0])
+        self.assertFalse(result["historical_replay_executed"])
 
     def test_next_bar_open_scenario_uses_verified_bar_open(self):
         # The next minute bar reaches the target.

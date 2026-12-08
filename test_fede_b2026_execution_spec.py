@@ -1,6 +1,7 @@
 import csv
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -10,6 +11,13 @@ from fede_b2026_execution_spec import (
 )
 
 class ExecutionSpecTests(unittest.TestCase):
+    def setUp(self):
+        self.ifvg_patch = patch(
+            'fede_b2026_execution_spec.IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026', True
+        )
+        self.ifvg_patch.start()
+        self.addCleanup(self.ifvg_patch.stop)
+
     def valid_row(self):
         candidate=datetime.fromisoformat("2026-11-09T10:58:00-05:00")
         return {
@@ -32,11 +40,27 @@ class ExecutionSpecTests(unittest.TestCase):
         self.assertEqual(r["contracts"],11)
         self.assertEqual(r["estimated_total_risk_usd"],49.5)
 
+    def test_unresolved_ifvg_rule_blocks_execution_spec(self):
+        with patch('fede_b2026_execution_spec.IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026', False):
+            result = validate_execution_row(self.valid_row())
+        self.assertEqual(result['status'], 'blocked_invalid_execution_spec')
+        self.assertIn('ifvg_definition_unresolved_for_2026', result['errors'][0])
+
     def test_valid_spec_is_not_a_backtest(self):
         r=validate_execution_row(self.valid_row())
         self.assertEqual(r["status"],"spec_validated_for_scenario_replay")
         self.assertFalse(r["historical_replay_executed"])
         self.assertEqual(r["entry_mode_classification"],"research_assumption_not_source_rule")
+
+    def test_unresolved_asia_window_is_blocked_from_execution_spec(self):
+        row = self.valid_row()
+        candidate = datetime.fromisoformat("2026-11-09T08:58:00-05:00")
+        row["event_id"] = "2026-11-09|asia_0800_0930|case-1"
+        row["candidate_timestamp"] = candidate.isoformat()
+        row["entry_timestamp"] = (candidate + timedelta(minutes=1)).isoformat()
+        result = validate_execution_row(row)
+        self.assertEqual(result["status"], "blocked_invalid_execution_spec")
+        self.assertIn("asia_window_unresolved", result["errors"][0])
 
     def test_source_close_entry_requires_same_timestamp(self):
         row=self.valid_row()

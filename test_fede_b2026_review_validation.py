@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import tempfile
 
@@ -11,6 +12,11 @@ from fede_b2026_review_schema import FIELDS
 
 class FedeB2026ReviewValidationTests(unittest.TestCase):
     def setUp(self):
+        self.ifvg_patch = patch(
+            'fede_b2026_candidate.IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026', True
+        )
+        self.ifvg_patch.start()
+        self.addCleanup(self.ifvg_patch.stop)
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         (self.root / "a.svg").write_text("<svg/>", encoding="utf-8")
@@ -107,6 +113,30 @@ class FedeB2026ReviewValidationTests(unittest.TestCase):
         self.assertEqual(result["adjudicated"], 2)
         self.assertEqual(result["backtest_gate"], "pass")
         self.assertEqual(result["valid_candidates_by_window"][( "2026-06-03", "ny_am_0930_1100")], [self.event_a])
+
+    def test_ifvg_body_close_proxy_cannot_open_gate_without_source_confirmation(self):
+        self.valid_manipulation(self.rows[0])
+        self.invalid_no_trade(self.rows[1])
+        with patch('fede_b2026_candidate.IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026', False):
+            result = validate_rows(self.rows, self.template, self.root)
+        self.assertEqual(result['status'], 'invalid')
+        self.assertEqual(result['backtest_gate'], 'blocked')
+        self.assertTrue(any('ifvg_definition_unresolved_for_2026' in error for error in result['errors']))
+
+    def test_adjudicated_valid_asia_candidate_is_blocked_from_backtest(self):
+        self.event_a = "2026-06-03|asia_0800_0930|prev_week_high|1m|954"
+        self.template[0] = {
+            "event_id": self.event_a,
+            "candidate_timestamp": "2026-06-03T08:55:00-04:00",
+            "chart_path": "a.svg",
+        }
+        self.rows[0] = dict(self.template[0], review_status="pending")
+        self.valid_manipulation(self.rows[0])
+        self.invalid_no_trade(self.rows[1])
+        result = validate_rows(self.rows, self.template, self.root)
+        self.assertEqual(result["status"], "invalid")
+        self.assertEqual(result["backtest_gate"], "blocked")
+        self.assertTrue(any("asia_window_unresolved" in error for error in result["errors"]))
 
     def test_all_invalid_no_trade_adjudications_do_not_open_backtest_gate(self):
         self.invalid_no_trade(self.rows[0])

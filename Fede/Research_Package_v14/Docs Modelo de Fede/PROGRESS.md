@@ -417,3 +417,29 @@ Fuente: video oficial VYPi2B-B7aw, 37:59, 2,350 cues del corpus 50/50. Estado: S
 2. Revisar Day 8 y Day 9 (tendencias y quiebre de estructura).
 3. Cotejar visualmente Day 17 y revisar ASR de Day 15/19.
 4. Continuar con Day 36/38/41/42/45/47.
+
+
+## Checkpoint de seguridad del pipeline B-2026 — 7-dic-2026
+
+**Hallazgo y corrección**
+- La ruta candidate → review validation → execution spec → scenario replay podía aceptar el intervalo Asia como elegible y heredaba IFVG por cierre corporal de Day 28/2025.
+- Ahora candidate engine y execution_spec bloquean Asia y bloquean todas las filas finales mientras IFVG cuerpo/mecha siga sin confirmación primaria 2026.
+- Los manifiestos y las filas de investigación se conservaron sin modificación.
+- El campo ifvg_body_close_confirmed se etiqueta explícitamente como variante histórica Day 28.
+- La sensibilidad de 11 variantes muestra 7 casos donde mecha precede cuerpo, hasta 95 minutos; 0 señales y 0 trades.
+
+**Estado de registros**
+- Candidate review: 264 filas, 132 Asia y 132 NY AM, pendientes.
+- Execution template: 423 filas, 167 Asia y 256 NY AM, pendientes.
+- No se encontró adjudicación manual completada.
+
+**Integración pendiente**
+- Riesgo root: 0.5–0.7%; guard v14: 0.005–0.007 fracción Decimal. Convertir percent / 100.
+- Ledger SQLite y esquema de adjudicación v14 aún no integrados al pipeline root.
+- No ejecutar backtest hasta resolver IFVG en fuente primaria 2026; Asia requiere además aclarar AM/PM.
+
+**Pruebas:** 193/193 root Fede PASS; 116/116 v14 PASS; compilación y diff check PASS. No se ejecutó backtest ni se generaron señales.
+
+
+### Corrección de procedencia de los reportes B-2026
+Se corrigió la columna source_specification en 387 filas de cuatro CSV generados. No se alteraron datos de mercado, timestamps, event_id, métricas ni estados. Los reportes ahora indican explícitamente que Day 28 es un proxy histórico y que IFVG cuerpo/mecha sigue sin resolver para 2026.

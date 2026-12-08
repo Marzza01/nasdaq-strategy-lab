@@ -46,6 +46,7 @@ GROUPS = [
     ]),
 ]
 
+# This field records the historical Day-28 body-close variant only; it is not a source-confirmed 2026 IFVG rule.
 LABELS = {
     "daily_bias": "Daily Bias verificado",
     "trade_direction": "Dirección del candidato",
@@ -67,7 +68,7 @@ LABELS = {
     "pullback_meaningful_zone_confirmed": "¿Zona significativa de retroceso confirmada?",
     "pullback_model_confirmation": "¿Confirmación del tercer modelo documentada?",
     "single_clear_fvg_on_path": "¿Un único FVG visualmente claro en el recorrido?",
-    "ifvg_body_close_confirmed": "¿IFVG invertido mediante cierre del cuerpo?",
+    "ifvg_body_close_confirmed": "Variante historica Day 28: IFVG cruzado con cierre corporal?",
     "ifvg_timeframe_minutes_verified": "Temporalidad IFVG verificada (minutos)",
     "clear_liquidity_target": "¿Objetivo de liquidez claro y confirmado?",
     "target_type_verified": "Tipo de objetivo verificado",

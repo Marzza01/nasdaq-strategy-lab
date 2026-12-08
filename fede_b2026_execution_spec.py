@@ -12,7 +12,12 @@ from datetime import datetime, timedelta
 from math import floor, isfinite
 from pathlib import Path
 
-from fede_2026_rules import strategy_window
+from fede_2026_ifvg import (
+    IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026,
+    IFVG_RULE_SOURCE_VERSION,
+    IFVG_RULE_STATUS_FOR_DEFINITIVE_2026,
+)
+from fede_2026_rules import strategy_window, authorized_strategy_window
 from fede_b2026_review_schema import FIELDS as REVIEW_FIELDS
 
 ROOT = Path(__file__).resolve().parent
@@ -21,6 +26,7 @@ SOURCE = QUEUE / "fede_liquidity_cycle_adjudication_template_423.csv"
 OUTPUT = ROOT / "reports" / "fede_b2026_execution_template_423.csv"
 TICK, USD_TICK = 0.25, 0.50
 
+# Legacy Asia label is retained for source-event matching; validation blocks execution specs.
 WINDOWS = {"asia_0800_0930": "asia", "ny_am_0930_1100": "ny_am"}
 ENTRY_MODES = {"inversion_close", "retest", "next_bar_open_assumption"}
 STOP_REFS = {"ifvg_creator_candle_extreme", "relevant_swing"}
@@ -147,8 +153,17 @@ def validate_execution_row(row: dict[str, str]) -> dict:
         entry_time = timestamp(row.get("entry_timestamp", ""), "entry_timestamp")
         if candidate.date().isoformat() != parts[0] or strategy_window(candidate) != window:
             raise ValueError("candidate timestamp/date/window mismatch")
+        if authorized_strategy_window(candidate) != window:
+            raise ValueError("asia_window_unresolved: 08:00-09:30 ET remains research-only until AM/PM is confirmed")
         if entry_time.date() != candidate.date() or strategy_window(entry_time) != window:
             raise ValueError("entry must remain inside the same session window")
+        if authorized_strategy_window(entry_time) != window:
+            raise ValueError("entry window is not source-authorized for the 2026 strategy")
+        if not IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026:
+            raise ValueError(
+                "ifvg_definition_unresolved_for_2026: "
+                f"{IFVG_RULE_SOURCE_VERSION} remains {IFVG_RULE_STATUS_FOR_DEFINITIVE_2026}"
+            )
         mode = row.get("entry_mode", "").strip()
         if mode not in ENTRY_MODES:
             raise ValueError(f"entry_mode must be one of {sorted(ENTRY_MODES)}")
