@@ -64,7 +64,9 @@
         "00:04:30",
         "00:08:04"
       ],
-      "finding": "Lists FVG or VPR as a possible POI and shows a VPR example."
+      "finding": "Full ASR review confirms VPR is named as a possible HTF POI alongside FVG and Order Block (00:04:27-00:04:35; 00:08:02-00:08:15); no expansion or geometry supplied.",
+      "review_status": "ASR_CONTENT_REVIEWED",
+      "boundary": "VPR is not expanded; acronym, geometry and invalidation remain unresolved. BPR is not defined in this source. Unicorn Model is separately described as Breaker Block + FVG."
     }
   ],
   "bpr_occurrence": {

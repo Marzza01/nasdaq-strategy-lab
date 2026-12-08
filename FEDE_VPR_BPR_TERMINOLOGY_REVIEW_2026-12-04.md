@@ -43,3 +43,7 @@ This supports treating Reject Block as an Order Block / wick-rejection descripto
 The full 21:09 caption track for jtJpwD6B2G4 was reviewed (1,053 es-orig cues; SHA-256 cc323af1ccc1dfa728551efd53ceda9c26b38bdb61ec2761cc0617ef48c64109). At 00:19:17-00:20:14, the speaker shows a 30m FVG that closes beyond its zone and calls the resulting example VPR. He gives an entry after the close, stop above the candle and a 4H swing-low target; 1:2.64 is an example only.
 
 The acronym is not expanded and the example does not define full VPR geometry/formation/invalidation. VPR remains unresolved and distinct from BPR, Breaker, IFVG and Reject Block.
+
+## Full ASR review of The Best Forex Strategy 2024 - SMC x ICT (2026-12-08)
+
+The full 13:50 caption track for KNJv6YVXxOI was reviewed (913 es-orig cues; SHA-256 ba60d17ca534967c31bb5f20ad72abb80717e436803b059b94d7d65ca58e55aa). The video mentions VPR as one possible higher-timeframe POI alongside FVG and Order Block (00:04:27-00:04:35 and 00:08:02-00:08:15), but does not expand the acronym or define its geometry/invalidation. BPR is not defined in this source. Unicorn Model is described separately as Breaker Block + FVG.

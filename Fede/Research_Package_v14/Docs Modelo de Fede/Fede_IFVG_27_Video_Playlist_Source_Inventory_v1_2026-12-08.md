@@ -20,8 +20,8 @@ This corpus is independent of the 50-lesson Bootcamp. The playlist contains hist
 
 | Evidence depth | Count | Meaning |
 |---|---:|---|
-| ASR content review | 25 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
-| Cross-source terminology only | 2 | The video is cited in a cross-video terminology review; it has not received a full dedicated content review. |
+| ASR content review | 26 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
+| Cross-source terminology only | 1 | The video is cited in a cross-video terminology review; it has not received a full dedicated content review. |
 | Partial visual/ASR review | 0 | Partial caption/visual review exists; audio transcription or adjudication remains incomplete. |
 | Captions available; content review pending | 0 | A source VTT exists, but no dedicated content review was located in the active or recovered research documents. |
 
@@ -46,7 +46,7 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 | 13 | bCt1oslhvY4 | The 4 Best Confirmations for an A+ Setup | 07:25 | 391 | ASR_REVIEWED | FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md |
 | 14 | yjWubRmC1wo | 100% Effective IFVG Backtesting (Best Trading Strategy) | 37:03 | 1803 | ASR_REVIEWED | FEDE_2024_100_PERCENT_IFVG_BACKTEST_PRIMARY_REVIEW_2026-12-08.md |
 | 15 | Zpa2xO_reMI | QUIT your job in 90 days with this STRATEGY | 15:40 | 981 | ASR_REVIEWED | FEDE_IFVG_DAILY_BIAS_STRATEGY_PRIMARY_REVIEW_2026-12-08.md |
-| 16 | KNJv6YVXxOI | The Best Forex Strategy 2024 - SMC x ICT | 13:50 | 913 | CROSS_SOURCE_TERM_REVIEW_ONLY | FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md |
+| 16 | KNJv6YVXxOI | The Best Forex Strategy 2024 - SMC x ICT | 13:50 | 913 | ASR_REVIEWED | FEDE_FOREX_SMC_ICT_STRATEGY_2024_PRIMARY_REVIEW_2026-12-08.md |
 | 17 | cVXPMoafJmo | The New Trading Strategy for 2024 | 11:20 | 745 | ASR_REVIEWED | FEDE_2024_NEW_TRADING_STRATEGY_PRIMARY_REVIEW_2026-12-08.md |
 | 18 | wlsa-_ef7vI | ICT Turtle Soup Strategy in Spanish | 19:03 | 1169 | ASR_REVIEWED | FEDE_TURTLE_SOUP_STRATEGY_PRIMARY_REVIEW_2026-12-08.md |
 | 19 | o--7Hb4dloA | ICT Unicorn Model x IFVG In Spanish | 07:41 | 501 | ASR_REVIEWED | FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md |

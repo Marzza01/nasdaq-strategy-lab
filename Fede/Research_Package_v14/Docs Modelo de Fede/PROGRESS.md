@@ -757,3 +757,13 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Inventory: 25 ASR-reviewed, 2 terminology-only, 0 partial, 0 pending.
 - VPR/BPR remain separate; 2026 IFVG body-vs-wick, Asia and B-2026 remain blocked.
 - No code changes, signals, backtests or live orders.
+
+### 2026-12-08 - Forex SMC x ICT strategy source review
+
+- Dedicated ASR review of KNJv6YVXxOI (13:50; 913 es-orig cues; source hash verified).
+- Daily Bias/external liquidity, Daily/4H unmitigated OB/FVG, 5m structure, inducement and lower-timeframe IFVG.
+- Three entries: limit at OB; MSS + retracement; IFVG confirmation (speaker preference).
+- Ping Pong Zone = movement between unmitigated supply/demand; Unicorn Model = Breaker + FVG.
+- VPR named but not expanded; BPR not defined. NYMO/NIMO ASR-ambiguous.
+- Inventory: 26 ASR-reviewed, 1 terminology-only, 0 partial, 0 pending.
+- Forex/gold behavior not transferred to Nasdaq without validation. 2026 gates unchanged.

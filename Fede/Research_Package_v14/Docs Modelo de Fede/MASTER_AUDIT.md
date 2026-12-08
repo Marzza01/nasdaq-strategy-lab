@@ -1058,3 +1058,11 @@ Reviewed jtJpwD6B2G4 (21:09, 1,053 es-orig cues; SHA-256 cc323af1ccc1dfa728551ef
 The guide develops PDH/PDL Daily Bias: wick-only sweep without close/displacement beyond may point toward opposite liquidity; close/displacement beyond supports continuation. PWH/PWL and swing highs/lows are also external liquidity; FVGs are internal. Swing High/Low is described as a three-candle local pivot.
 
 A 30m FVG close example is labelled VPR, but the acronym is not expanded and full geometry remains unresolved. VPR remains distinct from BPR, Breaker, IFVG and Reject Block. No 2026 rule promoted; no code, signals, backtests or live orders changed.
+
+## 95. The Best Forex Strategy 2024 - SMC x ICT - primary-source ASR review (2026-12-08)
+
+Reviewed KNJv6YVXxOI (13:50, 913 es-orig cues; SHA-256 ba60d17ca534967c31bb5f20ad72abb80717e436803b059b94d7d65ca58e55aa). Source review: FEDE_FOREX_SMC_ICT_STRATEGY_2024_PRIMARY_REVIEW_2026-12-08.md.
+
+The source combines Daily Bias/external liquidity, Daily/4H unmitigated OB/FVG POIs, 5m structure, inducement and lower-timeframe IFVG. Three entry variants are compared: limit at OB (higher R:R/more risk), MSS + retracement, IFVG confirmation (speaker preference). Ping Pong Zone is price moving between unmitigated supply/demand zones; Unicorn Model is Breaker + FVG.
+
+VPR is named but not expanded; BPR is not defined. NYMO/NIMO is ASR-ambiguous. Forex/gold behavior is not assumed to transfer to Nasdaq. No 2026 rule promoted, no code, signals, backtests or live orders changed.

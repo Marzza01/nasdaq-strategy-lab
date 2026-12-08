@@ -135,3 +135,14 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - Inventory 25 ASR-reviewed / 2 terminology-only / 0 partial / 0 pending.
 - VPR/BPR remain separate; 2026 gates unchanged.
 - Matrices: Source Coverage v37; Methodology Status v41.
+
+## Forex SMC x ICT strategy review - KNJv6YVXxOI (2026-12-08)
+
+- ASR review complete; 13:50, 913 es-orig cues, VTT hash verified.
+- Daily Bias/external liquidity, Daily/4H unmitigated OB/FVG, 5m structure, inducement, lower-timeframe IFVG.
+- Entries: limit at OB; MSS + retracement; IFVG confirmation (preferred).
+- Ping Pong Zone = movement between unmitigated supply/demand; Unicorn = Breaker + FVG.
+- VPR named but not expanded; BPR not defined; NYMO/NIMO ASR-ambiguous.
+- Inventory 26 ASR-reviewed / 1 terminology-only / 0 partial / 0 pending.
+- Do not transfer Forex/gold behavior to Nasdaq without validation; 2026 gates unchanged.
+- Matrices: Source Coverage v38; Methodology Status v42.
