@@ -512,3 +512,11 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 21: procedimiento escrito para stop/BE/TP, backtesting previo, operar modelo repetible a favor de tendencia, journal diario y revisión semanal de FOMO/errores. El 0.5–1% «en el día» se conserva como mención ambigua, no como parámetro.
 - Informes dedicados y matrices Source Coverage v12 / Methodology Status v16 creados. Fuentes históricas ASR; visual de swings pendiente; sin cambios al riesgo ni al contrato 2026.
 - Siguiente: revisar Day 22 y continuar el bloque de psicología/SMT/noticias; después abordar Day 28 IFVG con comparación explícita contra la adjudicación primaria 2026.
+
+
+### Day 22 y Day 24 — revisión ASR focalizada — 7-dic-2026
+
+- Day 22 Daily Bias: jerarquía semanal/diaria/4H/1H para contexto; 15m/5m para confirmación. PDH/PDL/Previous Day Close, liquidez externa diaria y FVG como liquidez interna. HTF prevalece sobre rupturas LTF aisladas.
+- Day 24 Trading con noticias: esperar publicaciones rojas de alto impacto, usar Data High/Low como extremos de expansión y pools potenciales, siempre con tendencia/estructura y sin asumir que el precio deba visitarlos.
+- Informes dedicados y matrices Source Coverage v13 / Methodology Status v17 creados. Fuentes históricas ASR; visual pendiente; no se añaden gates horarios ni cambios 2026.
+- Siguiente: Day 23 (exceso de confianza) y Day 25 (cómo tomar una pérdida), después Day 26 SMT y Day 27 Pre-Market; Day 28 IFVG se comparará directamente con la adjudicación primaria 2026.

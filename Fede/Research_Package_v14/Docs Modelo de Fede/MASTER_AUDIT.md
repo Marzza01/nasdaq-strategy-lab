@@ -705,3 +705,16 @@ Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; swing visual pendiente; no p
 Fuente: 7zkCD5MxKmc, 1,148 captions, 18:38.88. La clase recomienda backtesting antes de operar capital propio/fondeado, definir por escrito stop/BE/TP y probar el procedimiento, repetir el modelo a favor de tendencia, registrar emociones/errores al cierre de sesión y revisar la semana para detectar FOMO y trades contra tendencia. La mención de 0.5–1% «en el día» es aproximada y ambigua; no se convierte en riesgo por trade ni límite oficial 2026. El ejemplo BOS→FVG→re-ruptura→BE es ilustrativo, no universal.
 
 Informe: Fede_Day21_Trading_Without_Emotions_Source_Review_v1_2026-12-07.md. Matrices: Source_Coverage_Matrix_v12 y Methodology_Status_Matrix_v16. Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; sin promoción de riesgo/BE a reglas 2026.
+
+
+## 42. Day 22 — Daily Bias — 7-dic-2026
+
+Fuente: pF3-VLd0Tgg, 2,292 captions, 35:02.72. Secuencia de contexto semanal/diario y estructura 4H/1H; 15m/5m para confirmación/ejecución. PDH/PDL son high/low de la vela diaria anterior; también se considera Previous Day Candle Close. La clase distingue liquidez externa diaria (máximos/mínimos) de liquidez interna (FVG diario). Prioriza la estructura HTF: BOS en 3m/5m/15m puede ser solo retroceso frente a 1H/4H/diario. Sweep, BOS y reacción en POI/FVG refuerzan escenarios. Informe: Fede_Day22_Daily_Bias_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; visual de niveles pendiente; algoritmo completo de bias no establecido; sin promoción 2026.
+
+## 43. Day 24 — Trading con noticias / Data High & Data Low — 7-dic-2026
+
+Fuente: LjgljoWDcWc, 876 captions, 15:45.52. Recomienda calendario Forex Factory y filtro USD para NASDAQ; esperar noticias rojas de alto impacto y no predecir el resultado fundamental. Data High/Low son los extremos superior/inferior de la expansión/mechas de la vela de noticia y pueden actuar como pools/targets de liquidez, nunca como obligación de visita ni señal autónoma. Deben alinearse con tendencia, estructura, sweep y POI/FVG/OB. Se menciona que a veces espera la apertura regular si la noticia ocurre antes de ella. Informe: Fede_Day24_News_Trading_Data_High_Low_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; límites visuales pendientes; sin buffers horarios cuantificados ni cambios a reglas 2026.
