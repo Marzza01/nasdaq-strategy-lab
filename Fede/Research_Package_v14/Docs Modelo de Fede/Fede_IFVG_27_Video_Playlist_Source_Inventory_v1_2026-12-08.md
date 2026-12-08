@@ -20,10 +20,10 @@ This corpus is independent of the 50-lesson Bootcamp. The playlist contains hist
 
 | Evidence depth | Count | Meaning |
 |---|---:|---|
-| ASR content review | 20 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
+| ASR content review | 21 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
 | Cross-source terminology only | 4 | The video is cited in a cross-video terminology review; it has not received a full dedicated content review. |
 | Partial visual/ASR review | 1 | Partial caption/visual review exists; audio transcription or adjudication remains incomplete. |
-| Captions available; content review pending | 2 | A source VTT exists, but no dedicated content review was located in the active or recovered research documents. |
+| Captions available; content review pending | 1 | A source VTT exists, but no dedicated content review was located in the active or recovered research documents. |
 
 Counts classify the depth of review, not the number of rules confirmed. A caption being available is not equivalent to a methodology being audited.
 
@@ -45,7 +45,7 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 | 12 | g_2-xiQZVOs | The 3 Types of IFVG Entries Strategy | 09:53 | 559 | ASR_REVIEWED | FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md |
 | 13 | bCt1oslhvY4 | The 4 Best Confirmations for an A+ Setup | 07:25 | 391 | ASR_REVIEWED | FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md |
 | 14 | yjWubRmC1wo | 100% Effective IFVG Backtesting (Best Trading Strategy) | 37:03 | 1803 | ASR_REVIEWED | FEDE_2024_100_PERCENT_IFVG_BACKTEST_PRIMARY_REVIEW_2026-12-08.md |
-| 15 | Zpa2xO_reMI | QUIT your job in 90 days with this STRATEGY | 15:40 | 981 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
+| 15 | Zpa2xO_reMI | QUIT your job in 90 days with this STRATEGY | 15:40 | 981 | ASR_REVIEWED | FEDE_IFVG_DAILY_BIAS_STRATEGY_PRIMARY_REVIEW_2026-12-08.md |
 | 16 | KNJv6YVXxOI | The Best Forex Strategy 2024 - SMC x ICT | 13:50 | 913 | CROSS_SOURCE_TERM_REVIEW_ONLY | FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md |
 | 17 | cVXPMoafJmo | The New Trading Strategy for 2024 | 11:20 | 745 | ASR_REVIEWED | FEDE_2024_NEW_TRADING_STRATEGY_PRIMARY_REVIEW_2026-12-08.md |
 | 18 | wlsa-_ef7vI | ICT Turtle Soup Strategy in Spanish | 19:03 | 1169 | ASR_REVIEWED | FEDE_TURTLE_SOUP_STRATEGY_PRIMARY_REVIEW_2026-12-08.md |
@@ -70,4 +70,4 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 
 ## Next audit queue
 
-Two pending playlist videos remain for dedicated content review; four additional videos have terminology-only review and one has partial visual/ASR review. The 2025 strategy source tbkXsppmGcU, Turtle Soup source wlsa-_ef7vI and trading-plan source tRmmte23LN4 are now ASR-reviewed. Two content reviews remain: a strategy-marketing video and a funding guide. Keep the 2026 gate closed until its own primary source is resolved.
+One pending playlist video remains for dedicated content review; four additional videos have terminology-only review and one has partial visual/ASR review. The 2025 strategy source tbkXsppmGcU, Turtle Soup source wlsa-_ef7vI, trading-plan source tRmmte23LN4 and Daily Bias/IFVG source Zpa2xO_reMI are now ASR-reviewed. One content review remains: the funding guide hZuUgysaoUw. Keep the 2026 gate closed until its own primary source is resolved.

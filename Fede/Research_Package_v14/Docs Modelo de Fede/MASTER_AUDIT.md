@@ -1014,3 +1014,13 @@ The clip describes a historical process framework: one market/instrument, one se
 Risk/management statements include 0.5% per trade, usually one trade/day, optional BE/partials, optional 0.5% + 0.5% scaling and swing/IFVG-candle stop anchors. The daily loss limit conflicts: 1% in one passage and 1.5% later. No value is selected. The speaker says the written plan changed and points to a separate 2025 strategy.
 
 Playlist coverage: 20/27 ASR-reviewed, 4/27 terminology-only, 1/27 partial visual/ASR, 2/27 pending. No 2026 rule promoted; no code, signals, backtests or live orders changed.
+
+## 90. IFVG strategy and Daily Bias source - primary-source ASR review (2026-12-08)
+
+Reviewed Zpa2xO_reMI (15:40, 981 es-orig cues; SHA-256 6f3d5e311e66b9962d5a0953bd096d49e86a2047f54f7af44b764ea75d7f5421). Source review: FEDE_IFVG_DAILY_BIAS_STRATEGY_PRIMARY_REVIEW_2026-12-08.md.
+
+The source adds Daily Bias detail based on external liquidity and previous-day candle-close/displacement context; internal liquidity includes FVGs. It uses NQ/ES SMT, 1H/4H structure, MSS/BOS, Breaker/FVG/OB POIs, discount context and a single-clear-FVG path filter.
+
+Entry routes remain distinct: liquidity sweep + IFVG; MSS/BOS + discount retracement + IFVG; direct high-confluence entry without separate MSS/BOS. NY AM, lunch, PM and London examples are shown. The title's income claim is promotional and not validated.
+
+Playlist coverage: 21/27 ASR-reviewed, 4/27 terminology-only, 1/27 partial visual/ASR and 1/27 pending. No definitive-2026 rule promoted, no code changes, no backtest trades or live orders.

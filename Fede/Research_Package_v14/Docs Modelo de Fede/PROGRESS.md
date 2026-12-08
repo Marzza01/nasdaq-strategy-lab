@@ -706,3 +706,14 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Inventory: 20 ASR-reviewed, 4 terminology-only, 1 partial, 2 pending.
 - The clip points to the separate 2025 strategy as updated. No 2024 risk/session rule promoted to 2026.
 - IFVG body-vs-wick, Asia and B-2026 remain blocked. No code changes, signals, backtests or live orders.
+
+### 2026-12-08 - IFVG and Daily Bias source review
+
+- Dedicated ASR review of Zpa2xO_reMI (15:40; 981 es-orig cues; source hash verified).
+- Daily Bias uses external liquidity and previous-day candle-close/displacement context; internal liquidity includes FVGs.
+- NQ/ES SMT, 1H/4H structure, MSS/BOS, Breaker/FVG/OB POIs, discount context and single-clear-FVG path filter.
+- Entry variants remain separate: sweep + IFVG; MSS/BOS + discount + IFVG; direct high-confluence entry without separate MSS/BOS.
+- NY AM/lunch/PM and London examples; backtesting recommended, no universal session gate.
+- Inventory: 21 ASR-reviewed, 4 terminology-only, 1 partial, 1 pending.
+- No definitive-2026 rule promoted. IFVG body-vs-wick, Asia and B-2026 remain blocked.
+- No code changes, signals, backtests or live orders.

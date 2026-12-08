@@ -82,3 +82,14 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - Separate 2025 strategy is cited as updated. No 2024 risk/session rule promoted to 2026.
 - Playlist coverage 20 ASR-reviewed / 4 terminology-only / 1 partial / 2 pending.
 - Matrices: Source Coverage v32; Methodology Status v36.
+
+## IFVG and Daily Bias source review - Zpa2xO_reMI (2026-12-08)
+
+- ASR review complete; 15:40, 981 es-orig cues, VTT hash verified.
+- Daily Bias uses external liquidity and previous-day candle-close/displacement context; internal liquidity includes FVGs.
+- NQ/ES SMT, 1H/4H structure, MSS/BOS, Breaker/FVG/OB POIs, discount context and single-clear-FVG path filter.
+- Entry variants remain separate: sweep + IFVG; MSS/BOS + discount + IFVG; direct high-confluence entry without separate MSS/BOS.
+- NY AM/lunch/PM and London examples; no universal session gate.
+- Playlist coverage 21 ASR-reviewed / 4 terminology-only / 1 partial / 1 pending.
+- No 2026 rule promoted; IFVG body-vs-wick, Asia and B-2026 remain blocked.
+- Matrices: Source Coverage v33; Methodology Status v37.
