@@ -672,3 +672,10 @@ Informes: Fede_Day11_Supply_Demand_Source_Review_v1_2026-12-07.md y Fede_Day12_L
 Fuente: 66XrQphkgbE, 1,338 captions, 22:43.84. La clase define sweep como el precio sacando un high/low, tanto mediante mecha como mediante cierre más allá. Por ello sweep no debe codificarse como wick-only. La clase distingue sweep de BOS, que requiere cierre/desplazamiento estructural según el material de Day 9; pueden aparecer en secuencia o coexistir. El sweep no implica reversión automática: la tendencia, la estructura, la liquidez contraria y la confirmación multi-timeframe condicionan el escenario. También introduce inducement como liquidez generada antes de alcanzar un pool/POI más relevante, sin umbral cuantitativo.
 
 Se documentó en Fede_Day13_Liquidity_Sweeps_Source_Review_v1_2026-12-07.md y matrices v9/v13. Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING; no se promueve a VERIFIED ni se modifica B-2026.
+
+
+## 37. Day 16 — Fair Value Gap — 7-dic-2026
+
+Fuente: ZWpiO5V_ozI, 1,526 captions, 25:42.48. Day 16 describe FVG como patrón de tres velas donde las mechas de la primera y tercera no se solapan, dejando una ineficiencia; la variante alcista y bajista son simétricas. En los ejemplos, el cierre del cuerpo más allá del límite invalida el FVG. Fede advierte que no todos los FVG son válidos: importa la tendencia y el contexto multi-timeframe. Aunque propone estudiar retesteos como ejercicio, declara que el retesteo de FVG no forma parte de su modelo de entrada actual en esta clase. No cuantifica gap mínimo ni fill ratio.
+
+El informe Fede_Day16_Fair_Value_Gap_Source_Review_v1_2026-12-07.md y matrices v10/v14 quedan registrados. Fuente histórica 2025; ASR revisado, visual/audio humano pendientes. No sustituye la adjudicación primaria IFVG 2026 y no modifica el gate B-2026.

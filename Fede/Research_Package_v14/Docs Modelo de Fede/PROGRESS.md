@@ -487,3 +487,12 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Se documenta inducement como liquidez generada antes de un pool/POI más relevante, sin umbral cuantificado.
 - Informe específico y matrices v9/v13 creados. Fuente ASR histórica; audio/visual pendiente; no cambia reglas 2026.
 - Siguiente: Day 14 (psicología/contra-trades) y Day 16 (FVG) para seguir completando el inventario sin inferir reglas por título.
+
+
+### Day 16 — Fair Value Gap — 7-dic-2026
+
+- FVG: patrón de tres velas; las mechas de la primera y tercera no se solapan. Definición geométrica pendiente de adjudicación visual.
+- En ejemplos, cierre del cuerpo más allá del límite invalida el FVG. Importa el contexto de tendencia y la confluencia multi-timeframe.
+- Hallazgo clave: Fede dice que el retesteo de FVG no forma parte de su modelo de entrada actual, aunque lo usa como ejercicio/confluencia didáctica.
+- Informe dedicado y matrices v10/v14 creados. Fuente histórica ASR; no se transfiere automáticamente a IFVG 2026 ni desbloquea backtest.
+- Próximo: revisar Day 14 y después Day 18 (Order Block), para seguir el inventario de conceptos y POI.
