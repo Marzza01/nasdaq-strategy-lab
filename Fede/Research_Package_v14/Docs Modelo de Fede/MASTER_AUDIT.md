@@ -679,3 +679,16 @@ Se documentó en Fede_Day13_Liquidity_Sweeps_Source_Review_v1_2026-12-07.md y ma
 Fuente: ZWpiO5V_ozI, 1,526 captions, 25:42.48. Day 16 describe FVG como patrón de tres velas donde las mechas de la primera y tercera no se solapan, dejando una ineficiencia; la variante alcista y bajista son simétricas. En los ejemplos, el cierre del cuerpo más allá del límite invalida el FVG. Fede advierte que no todos los FVG son válidos: importa la tendencia y el contexto multi-timeframe. Aunque propone estudiar retesteos como ejercicio, declara que el retesteo de FVG no forma parte de su modelo de entrada actual en esta clase. No cuantifica gap mínimo ni fill ratio.
 
 El informe Fede_Day16_Fair_Value_Gap_Source_Review_v1_2026-12-07.md y matrices v10/v14 quedan registrados. Fuente histórica 2025; ASR revisado, visual/audio humano pendientes. No sustituye la adjudicación primaria IFVG 2026 y no modifica el gate B-2026.
+
+
+## 38. Day 14 — Miedo ft. Conra Trades — 7-dic-2026
+
+Fuente: v6BQRm1QHO0, 770 captions, 14:46.08. Entrevista sobre miedo pre/post operación, gestión de emociones, riesgo asumido, aprendizaje tras pérdidas, break-even como protección, rutina, exceso de confianza/sobreoperación y aceptación de pérdidas. No se extraen porcentajes, límites diarios/semanales/mensuales ni trigger de BE. El anfitrión presenta a Conra como invitado con más experiencia; captions sin etiquetas de hablante, por lo que no se atribuyen todas las intervenciones a Fede. Informe: Fede_Day14_Fear_Conra_Trading_Psychology_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; SPEAKER_ATTRIBUTION_PARTIAL; sin promoción a reglas cuantitativas 2026.
+
+## 39. Day 18 — Order Block — 7-dic-2026
+
+Fuente: cxOu2bcgDjo, 2,100 captions, 32:30.32. La clase relaciona OB con la última vela contraria antes de BOS/MSS; enumera como filtros un BOS que genere MSS, toma de liquidez previa, OB no mitigado y posibles confluencias FVG/inducement. Explica refinamiento multi-timeframe y variantes decisional/extremo, además de OB de continuación vs retroceso. Se registran variantes y contradicciones sin resolver: mecha/cuerpo/última vela/serie de velas; mitigación frente a ejemplos de múltiples usos; atribución del ponente/clip (el propio texto distingue cómo Fede usa OB de la recomendación del presentador). OB puede ser confluencia y no gatillo obligatorio.
+
+Informe: Fede_Day18_Order_Block_Source_Review_v1_2026-12-07.md. Matrices: Source_Coverage_Matrix_v11 y Methodology_Status_Matrix_v15. Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; SPEAKER_ATTRIBUTION_PENDING; VISUAL_ADJUDICATION_PENDING; sin promoción a VERIFIED ni cambio de B-2026.

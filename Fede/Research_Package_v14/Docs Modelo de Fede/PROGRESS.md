@@ -496,3 +496,11 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Hallazgo clave: Fede dice que el retesteo de FVG no forma parte de su modelo de entrada actual, aunque lo usa como ejercicio/confluencia didáctica.
 - Informe dedicado y matrices v10/v14 creados. Fuente histórica ASR; no se transfiere automáticamente a IFVG 2026 ni desbloquea backtest.
 - Próximo: revisar Day 14 y después Day 18 (Order Block), para seguir el inventario de conceptos y POI.
+
+
+### Day 14 y Day 18 — revisión ASR focalizada — 7-dic-2026
+
+- Day 14 (Miedo ft. Conra Trades): psicología, riesgo asumido, break-even, práctica/paciencia, rutina y sobreoperación. Es entrevista; captions no etiquetan turnos y no hay reglas cuantitativas de riesgo ni trigger de BE.
+- Day 18 (Order Block): última vela contraria antes de BOS/MSS; filtros de BOS+MSS, liquidez previa, no mitigación, FVG/inducement, refinamiento HTF/LTF y continuación frente a retroceso. Se detectaron variantes/conflictos en límites (mecha/cuerpo/serie), mitigación y atribución de ponente/clip; se dejaron expresamente pendientes.
+- Informes dedicados y matrices Source Coverage v11 / Methodology Status v15 creados. Fuentes históricas ASR; Day18 visual y speaker attribution pendientes; no se modifica el contrato 2026 ni se habilita backtest.
+- Siguiente: Day 20 (Equilibrio), después Day 21 y el bloque de psicología/SMT/news; continuar con Day 28 IFVG comparándolo con la adjudicación primaria 2026, sin mezclar definiciones.
