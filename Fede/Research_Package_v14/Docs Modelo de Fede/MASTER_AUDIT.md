@@ -731,3 +731,16 @@ Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; 0.5% es afirmación personal
 Fuente: MeToLHyuBes, 1,556 captions, 26:53.40. La clase distingue pérdida válida (trade conforme al modelo que termina en SL) de error de proceso (FOMO, contra tendencia, retroceso fuera del plan). Recomienda evaluar proceso sobre P&L diario, documentar bias, confluencias, riesgo, trade type, emociones y correcciones; el plan debe contener límites diarios de operaciones y riesgo, pero no se cuantifican. Advierte contra revenge trading y contra abrir automáticamente una operación contraria tras una pérdida. La preferencia de evitar una segunda operación diaria es una práctica personal expresada, no hard cap. Los resultados aproximados -0.5/-0.7 y +1/+2 son anécdotas, no parámetros. Informe: Fede_Day25_How_to_Take_a_Loss_Source_Review_v1_2026-12-07.md.
 
 Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; criterios de journal documentados; límites cuantitativos no establecidos; sin promoción a reglas 2026.
+
+
+## 46. Day 26 — SMT — 7-dic-2026
+
+Fuente: l568b_-taTY, 1,152 captions, 19:07.12. Define SMT como divergencia de high/low entre activos correlacionados. Para NASDAQ, Fede opera NQ y usa S&P 500/ES como confirmación; dice que DXY no le aporta tanto para NASDAQ. Una SMT puede acompañar sweep, FVG y BOS; prefiere divergencias de continuación a favor de HTF, no forzarlas ni operarlas contra tendencia. HTF aporta más contexto que LTF. Tras completarse el movimiento buscado, el nivel deja de ser protegido y pasa a ser liquidez. «Protected high» es su lectura explicativa; Failed BOS se menciona como concepto que no usa actualmente. Informe: Fede_Day26_SMT_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; matching visual NQ/ES pendiente; sin threshold cuantitativo ni promoción a gate 2026.
+
+## 47. Day 27 — Consejos Pre-Market — 7-dic-2026
+
+Fuente: IiUhZ_GWSOA, 474 captions, 08:41.56. Recomienda entrar a gráficos 15–30 minutos antes, revisar Daily Bias/HTF (4H/diario/15m) y actualizar el bias si la apertura cambia la estructura. Dice que sus operaciones premarket personales se limitan a Data High/Low. La rutina de vida busca llegar tranquilo, pero no hay una rutina universal; menciona horario personal 9–11 NY sin convertirlo en ventana oficial. Informe: Fede_Day27_PreMarket_Advice_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; no crear gates horarios ni rutinas obligatorias 2026.

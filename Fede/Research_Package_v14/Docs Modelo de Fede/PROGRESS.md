@@ -528,3 +528,11 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 25: pérdida válida vs error de proceso; journal con bias, confluencias, riesgo, trade type, emociones y correcciones; plan debe incluir límite de operaciones y riesgo diario, sin cifras. Evitar revenge trading y no abrir trade contrario automáticamente tras pérdida.
 - Informes dedicados y matrices Source Coverage v14 / Methodology Status v18 creados. 0.5% Day23, resultados anecdóticos Day25 y comentarios Day21 se mantienen separados; no se promueven a riesgo 2026.
 - Siguiente: Day 26 SMT y Day 27 Pre-Market; después Day 28 IFVG para comparación directa con adjudicación primaria 2026.
+
+
+### Day 26 y Day 27 — revisión ASR focalizada — 7-dic-2026
+
+- Day 26 SMT: divergencia entre activos correlacionados; para NASDAQ, NQ operado y ES como confirmación. DXY no es principal para NASDAQ. Usar SMT con contexto HTF, sweep/BOS/FVG, preferir continuación; no forzar ni contra tendencia. Protected high es una lectura explicativa; Failed BOS no es método actual.
+- Day 27 Pre-Market: preparación 15–30 minutos antes, revisar Daily Bias/HTF y actualizar tras el open. Operaciones premarket personales limitadas a Data High/Low. Rutina de vida y horario 9–11 NY son ejemplos personales, no requisitos universales.
+- Informes dedicados y matrices Source Coverage v15 / Methodology Status v19 creados. Fuentes históricas ASR; visual de SMT pendiente; no se crean gates horarios/SMT 2026.
+- Siguiente: Day 28 IFVG. Comparar literalmente con la adjudicación primaria 2026 ya documentada; identificar coincidencias, contradicciones y qué evidencia sigue faltando. No desbloquear B-2026 por semejanza terminológica.
