@@ -718,3 +718,16 @@ Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; visual de niveles pendiente;
 Fuente: LjgljoWDcWc, 876 captions, 15:45.52. Recomienda calendario Forex Factory y filtro USD para NASDAQ; esperar noticias rojas de alto impacto y no predecir el resultado fundamental. Data High/Low son los extremos superior/inferior de la expansión/mechas de la vela de noticia y pueden actuar como pools/targets de liquidez, nunca como obligación de visita ni señal autónoma. Deben alinearse con tendencia, estructura, sweep y POI/FVG/OB. Se menciona que a veces espera la apertura regular si la noticia ocurre antes de ella. Informe: Fede_Day24_News_Trading_Data_High_Low_Source_Review_v1_2026-12-07.md.
 
 Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; límites visuales pendientes; sin buffers horarios cuantificados ni cambios a reglas 2026.
+
+
+## 44. Day 23 — Exceso de confianza — 7-dic-2026
+
+Fuente: WYHsyIX40XU, 1,502 captions, 27:05.80. La clase identifica el exceso de confianza tras rachas ganadoras/primeros retiros como detonante de romper filtros, sobreoperar y abandonar paciencia. Fede declara como práctica propia arriesgar 0.5% en cada trade de forma constante y evaluar una serie de operaciones del mismo modelo (20 como ejemplo), no aumentar riesgo para recuperar. Recomienda llegar como observador, no forzar trades, aceptar movimientos perdidos, no cerrar por emoción, no usar stops arbitrariamente ajustados, registrar emociones y evitar revenge trading/operar sin SL. Informe: Fede_Day23_Overconfidence_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; 0.5% es afirmación personal histórica; requiere reconciliación con fuentes de riesgo 2026.
+
+## 45. Day 25 — Cómo tomar una pérdida — 7-dic-2026
+
+Fuente: MeToLHyuBes, 1,556 captions, 26:53.40. La clase distingue pérdida válida (trade conforme al modelo que termina en SL) de error de proceso (FOMO, contra tendencia, retroceso fuera del plan). Recomienda evaluar proceso sobre P&L diario, documentar bias, confluencias, riesgo, trade type, emociones y correcciones; el plan debe contener límites diarios de operaciones y riesgo, pero no se cuantifican. Advierte contra revenge trading y contra abrir automáticamente una operación contraria tras una pérdida. La preferencia de evitar una segunda operación diaria es una práctica personal expresada, no hard cap. Los resultados aproximados -0.5/-0.7 y +1/+2 son anécdotas, no parámetros. Informe: Fede_Day25_How_to_Take_a_Loss_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; criterios de journal documentados; límites cuantitativos no establecidos; sin promoción a reglas 2026.

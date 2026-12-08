@@ -520,3 +520,11 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 24 Trading con noticias: esperar publicaciones rojas de alto impacto, usar Data High/Low como extremos de expansión y pools potenciales, siempre con tendencia/estructura y sin asumir que el precio deba visitarlos.
 - Informes dedicados y matrices Source Coverage v13 / Methodology Status v17 creados. Fuentes históricas ASR; visual pendiente; no se añaden gates horarios ni cambios 2026.
 - Siguiente: Day 23 (exceso de confianza) y Day 25 (cómo tomar una pérdida), después Day 26 SMT y Day 27 Pre-Market; Day 28 IFVG se comparará directamente con la adjudicación primaria 2026.
+
+
+### Day 23 y Day 25 — revisión ASR focalizada — 7-dic-2026
+
+- Day 23: exceso de confianza tras rachas; 0.5% por trade como riesgo personal constante declarado; muestra de 20 trades como ejemplo; no forzar operaciones, no FOMO/revenge, mantener SL y observar emociones.
+- Day 25: pérdida válida vs error de proceso; journal con bias, confluencias, riesgo, trade type, emociones y correcciones; plan debe incluir límite de operaciones y riesgo diario, sin cifras. Evitar revenge trading y no abrir trade contrario automáticamente tras pérdida.
+- Informes dedicados y matrices Source Coverage v14 / Methodology Status v18 creados. 0.5% Day23, resultados anecdóticos Day25 y comentarios Day21 se mantienen separados; no se promueven a riesgo 2026.
+- Siguiente: Day 26 SMT y Day 27 Pre-Market; después Day 28 IFVG para comparación directa con adjudicación primaria 2026.

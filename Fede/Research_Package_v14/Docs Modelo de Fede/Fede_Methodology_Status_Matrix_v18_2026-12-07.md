@@ -1,0 +1,306 @@
+# Fede — matriz maestra de metodología, herramientas e implementación
+
+**Corte:** 7 de diciembre de 2026
+**Versión:** 10
+**Alcance:** exclusivamente Fede. Fabio y Mixta siguen fuera de alcance.
+**Estado global:** PARTIAL_RESEARCH; PARTIAL_CODE_AUDIT; INTEGRATION_PENDING.
+**Regla:** VERIFIED exige fuente primaria revisada, especificación reproducible, código real inspeccionado y pruebas relevantes. Los captions disponibles, los tests aislados o un documento de reglas no bastan por sí solos.
+
+## 1. Estado de las fuentes
+
+| Fuente | Disponibilidad | Revisión de contenido | Alcance actual |
+|---|---|---|---|
+| Bootcamp completo | 50/50 captions automáticos oficiales en español; 65,814 cues; hashes comprobados | La disponibilidad no equivale a revisión de las 50 clases | Biblioteca completa; auditoría metodológica parcial |
+| Day 4 — Plataformas & Broker | 2,978 cues; 58:08.24 | ASR_CONTENT_REVIEWED; revisión humana de audio/interfaz pendiente | Inventario parcial de herramientas y firmas de fondeo |
+| Day 7 — Qué son las velas | 660 cues; 12:14.399 | ASR_CONTENT_REVIEWED; revisión visual pendiente | Anatomía OHLC y lectura cualitativa; sin umbrales |
+| Day 15 — Risk Management | 960 cues | ASR_REVIEW_REQUIRED | Histórico 2025; no importar límites al 2026 sin reconciliación |
+| Day 17 — Stop Loss / Take Profit | 1,898 cues | Auditoría ASR preliminar; confirmación visual pendiente | Tres referencias de SL, TP en liquidez, BE y parciales; falta cotejo visual |
+| Day 19 — Calculate Risk and Entry Types | 794 cues | ASR_REVIEW_REQUIRED | Position sizing y herramientas; falta reconciliación de valores y ticks |
+| Day 22 — Daily Bias | Audio primario y transcripción española en Descript | Revisión parcial documentada | Histórico 2025; PDCC sigue ambiguo |
+| Day 28 — IFVG | Caption oficial disponible en biblioteca | Regla histórica de cierre corporal pendiente de revalidación audiovisual | No confirma cuerpo vs mecha para 2026 |
+| Day 37 — Cuándo NO hacer Trading | Audio primario; exportación ASR en inglés | Revisión pendiente | Abstención histórica 2025 |
+| Day 38, 41, 42, 45 y 47 | Captions disponibles en la biblioteca 50/50 | Revisión específica pendiente | Prioridad alta: estrategia integrada, backtesting, ejecuciones y top-down |
+
+La ausencia de un proyecto en el Drive de Descript se registra por separado de la disponibilidad de captions de YouTube. Ver Fede_Source_Coverage_Matrix_v6_2026-12-07.md.
+
+## 2. Estrategia definitiva 2026 — reglas y estado
+
+| Componente | Regla/fuente actual | Estado de especificación |
+|---|---|---|
+| M1 — apertura/manipulación | Apertura, toma de liquidez/manipulación, reacción a POI, IFVG y objetivo claro; prioridad cuando existe oportunidad temprana | SOURCE_CONFIRMED; detalles y umbrales parciales |
+| M2 — continuación | Solo tras ausencia explícita de oportunidad temprana M1; expansión, retroceso a POI e IFVG de continuación | SOURCE_CONFIRMED; detalles parciales |
+| M3 — retroceso | Fallback tras ausencia de M1 y de buena entrada de continuación; requiere expansión y retroceso a área de interés | SOURCE_CONFIRMED; especificación parcial; dirección general no inferida |
+| Prioridad | M1 → M2 → M3; evidencia desconocida en un escenario previo bloquea el fallback | Regla de enrutamiento manual documentada |
+| HTF | Contexto de 1H, 4H y 15m antes de ejecución en 1m | Fuente confirmada; lectura de tendencia sigue manual |
+| Sesión NY AM | 09:30–11:00 ET; preparación 15 minutos antes | SOURCE_CONFIRMED |
+| Sesión Asia | La fuente dice 08:00–09:30 pero omite AM/PM | ASIA_WINDOW_UNRESOLVED; no autorizar ni 08:00 AM ni 08:00 PM |
+| Riesgo | 0.5%–0.7% por trade; un trade por día/sesión según la fuente | SOURCE_CONFIRMED; elección dentro del rango no especificada |
+| Break-even | Revisar primer swing intermedio distinto del objetivo final | Destino y condición exacta de mover SL no completamente cuantificados |
+| Fin de sesión | Tras TP o SL termina la búsqueda de otra oportunidad en esa sesión | SOURCE_CONFIRMED |
+| Objetivo | Debe existir un objetivo claro | No hay distancia universal ni fórmula completa |
+
+## 3. IFVG y estructura
+
+- El módulo raíz de FVG/IFVG implementa geometría de tres velas, cierre corporal estricto para la inversión, causalidad y continuidad temporal opcional.
+- El cierre corporal está versionado a Day 28 / Bootcamp 2025. El estado para la estrategia definitiva 2026 sigue unresolved_body_vs_wick.
+- No se debe convertir una mecha, un FVG o un IFVG en señal sin contexto, POI, liquidez, temporalidad y evidencia de la fuente.
+- Los criterios de swing, quiebre por mecha/cierre, OB, breaker, CISD, SMT, target y path requieren mantener sus auditorías y estados independientes.
+
+## 4. Herramientas y software identificados
+
+| Herramienta | Uso atribuido | Estado |
+|---|---|---|
+| TradingView | Análisis, gráficos, alertas, replay, Paper Trading, dibujos y ejecución de futuros vía conexión | Uso de Fede descrito en Day 4; detalles de plan/datos actuales no verificados |
+| Forex Factory | Calendario de noticias e impacto | Uso descrito; abstención pre-noticia histórica sin umbral 2026 |
+| FX Replay | Backtesting por sesión y fechas | Preferencia declarada en Day 4; configuración exacta pendiente |
+| Notion | Journal, trading plan y reglas | Uso descrito; plantilla pendiente |
+| MetaTrader | Operativa histórica de Forex y herramienta móvil/web | Versión exacta no resuelta; Day 19 amplía Position Sizer |
+| Investing.com | Noticias/calendario alternativo | Fede prefiere Forex Factory |
+| NinjaTrader | Replicación de cuentas Apex | Uso descrito; copier/configuración no identificados |
+| Tradovate / Rithmic | Conexiones de futuros, identificadas con ASR imperfecto | Nombres probables; cotejo visual pendiente |
+| Midnight Open | Indicador que Fede dice usar en Day 4 | Configuración y función exacta pendientes |
+| Position Sizer Calculator | Herramienta para cálculo de lotaje en MetaTrader, mencionada en Day 19 | Requiere revisar marca, versión, fórmula y parámetros |
+
+Firmas de fondeo históricas mencionadas: FTMO, Funding Pips, Apex Trader Funding, My Funded Futures, Topstep y probablemente The5ers. Sus precios, objetivos, límites y pagos del video de 2025 no se tratan como términos vigentes. La cobertura de brokers de capital propio en Day 4 queda incompleta.
+
+## 5. Estado del código inspeccionado
+
+| Módulo | Qué hace realmente | Estado |
+|---|---|---|
+| fede_2026_rules.py | Clasifica ventanas de investigación y gate simple de backtest | Asia ahora falla cerrado en autorización; NY AM es la única ventana autorizada en este gate |
+| fede_2026_ifvg.py | Detector geométrico FVG/IFVG y controles de causalidad | Código probado; regla corporal histórica, no confirmada para 2026 |
+| fede_2026_htf_alignment.py | Evalúa etiquetas manuales 1H/4H/15m | Herramienta manual; no detecta tendencias desde OHLC |
+| fede_2026_scenario_precedence.py | Prioridad manual M1/M2/M3 | Herramienta de enrutamiento, no señal |
+| fede_2026_model_adjudication.py | Valida registros humanos con evidencia, timecodes y secuencia causal | Validador manual; no clasifica gráficos |
+| fede_2026_risk_guard.py | Riesgo Decimal 0.005–0.007, presupuesto por sesión SQLite, TP/SL y concurrencia | Implementación de referencia probada |
+| fede_2026_strategy_guard.py | NY AM 09:30–11:00, Asia bloqueada, adjudicación y contexto manual | Implementación de referencia probada |
+
+**Brecha crítica de integración:** los guardrails y el adjudicador v14 no están conectados directamente al pipeline raíz B-2026. Existen esquemas de revisión/gates paralelos que deben reconciliarse antes de integrar. El estado de los módulos anteriores no convierte el modelo completo en VERIFIED.
+
+## 6. Pruebas y límites de validación
+
+- 195/195 pruebas raíz Fede PASS con -W error, en 12 módulos que cubren reglas, IFVG, HTF, precedencia, candidato, ejecución, replay, bracket, sensibilidad, validación y SMT.
+- 116/116 pruebas v14 PASS en risk guard, strategy guard y model adjudication.
+- py_compile PASS para el gate raíz modificado y sus tests.
+- git diff --check PASS.
+- No se ejecutó backtest nuevo, no se calculó win rate/P&L, no se generaron señales ni se enviaron órdenes.
+
+Los tests verifican comportamiento de software cubierto; no demuestran rentabilidad, completitud metodológica ni calidad de ejecución real.
+
+## 7. Próximas prioridades
+
+1. Auditar el pipeline raíz B-2026 de extremo a extremo y mapearlo con el esquema manual v14.
+2. Revisar Day 8 (tendencias) y Day 9 (quiebre de estructura) para separar lectura de velas, swings y confirmación.
+3. Cotejar visualmente Day 17 y revisar ASR de Day 15 y Day 19.
+4. Revisar Day 36, Day 38, Day 41, Day 42, Day 45 y Day 47; no limitar el análisis a las lecciones P0 ya estudiadas.
+5. Completar inventario de software, replicador, position sizing, costes y brokers con fuentes primarias.
+6. Resolver IFVG cuerpo/mecha para 2026 sin importar automáticamente Day 28 histórico.
+
+**Criterio de cierre:** no declarar Fede terminado hasta que cada metodología, variante, herramienta, temporalidad, condición de entrada/salida/invalidación/abstención y regla de riesgo tenga fuente, especificación, implementación y pruebas o una razón explícita para permanecer manual/no implementable.
+
+
+## 8. Addendum de cierre de gates — 7-dic-2026
+
+El pipeline raíz B-2026 ahora falla cerrado en dos dimensiones:
+1. Asia 08:00–09:30 ET: bloqueada como ASIA_WINDOW_UNRESOLVED; se conservan 132 filas del manifiesto y 167 filas de plantilla como investigación pendiente.
+2. IFVG cuerpo/mecha: la constante fuente sigue False y unresolved_body_vs_wick. El motor de candidatos y la especificación de ejecución bloquean cualquier fila final NY AM hasta resolver la fuente primaria 2026.
+
+La sensibilidad de 11 variantes muestra 7 casos en los que la mecha precede al cuerpo y retrasos de hasta 95 minutos; 0 señales y 0 trades. El detector Day 28/2025 permanece como proxy histórico y no como regla 2026.
+
+El backtest gate B-2026 está BLOCKED; no habilitar replay hasta resolver IFVG y mantener Asia bloqueada mientras AM/PM no esté aclarado. Ver Fede_B2026_Pipeline_Gate_Audit_v1_2026-12-07.md.
+
+
+### Corrección de procedencia de artefactos B-2026
+
+Se corrigió source_specification en 387 filas de cuatro CSV generados para indicar que Day 28 es un proxy histórico y que IFVG cuerpo/mecha sigue sin resolver para 2026. Solo cambió la metadata de procedencia; no se modificaron timestamps, event_id, datos, métricas ni estados. Ver Fede_B2026_Pipeline_Gate_Audit_v1_2026-12-07.md.
+
+
+## 9. Estado de adjudicación IFVG — fuente primaria 2026
+
+La composición primaria disponible de la estrategia definitiva es audio-only. En 14:50–15:00 define IFVG como un FVG invalidado, pero no especifica cuerpo o mecha; el pasaje 19:40–19:50 sobre entrar al cierre es un ejemplo, no un umbral universal.
+
+Day 28/2025 sí tiene captions ASR con referencia explícita al cierre del cuerpo (02:44.640–02:49.229; 12:03.639–12:10.230), pero el caption de 13:19.839–13:24.360 es ambiguo y la revisión humana está pendiente.
+
+Estado final: histórico body-close ASR-supported; 2026 body-vs-wick unresolved. No abrir el backtest. Ver Fede_IFVG_2026_Primary_Source_Adjudication_v1_2026-12-07.md.
+
+
+## 12. Day 8 y Day 9 ? estructura y confirmaci?n ? 7-dic-2026
+
+| Dominio | Evidencia hist?rica | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| Tendencia alcista | HH + HL; impulsos y retrocesos (Day 8) | ASR_CONTENT_REVIEWED | Swing selection visual; sin algoritmo |
+| Tendencia bajista | LL + LH; impulsos y retrocesos (Day 8) | ASR_CONTENT_REVIEWED | Swing selection visual; sin algoritmo |
+| Tendencia lateral | Precio oscila dentro de zona; mechas pueden tomar extremos (Day 8) | ASR_CONTENT_REVIEWED | Sin umbral/rango cuantitativo |
+| BOS | Continuaci?n; cierre m?s all? del swing con desplazamiento (Day 9) | ASR_CONTENT_REVIEWED | Swing externo y displacement sin cuantificar |
+| Falso quiebre / toma de liquidez | Penetraci?n sin cierre/desplazamiento suficiente no confirma BOS (Day 9) | ASR_CONTENT_REVIEWED | Adjudicaci?n gr?fica pendiente |
+| MSS / CHoCH | Cambio de estructura; CHoCH se usa como nombre alternativo (Day 9) | ASR_CONTENT_REVIEWED | No es regla de entrada completa |
+| Estructura interna/externa | Movimientos internos pueden crear liquidez; priorizar contexto HTF (Day 9) | ASR_CONTENT_REVIEWED | Regla de swing y excepciones visuales pendientes |
+
+Los informes son captions autom?ticos espa?oles, fuente hist?rica 2025. Revisi?n humana y visual pendiente; ning?n componente se promueve a VERIFIED ni altera la estrategia definitiva 2026.
+
+
+## 13. Day 11/12 ? POI, oferta/demanda y liquidez ? 7-dic-2026
+
+| Dominio | Evidencia hist?rica | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| Supply/Demand zones | ?reas alrededor del origen/base del impulso; operar en contexto de tendencia (Day 11) | ASR_CONTENT_REVIEWED | L?mites exactos/selecci?n de velas visuales |
+| Mitigation | Zona que ya fue visitada/utilizada pierde preferencia para nuevas entradas (Day 11) | ASR_CONTENT_REVIEWED | Excepciones y n?mero de retests no cuantificados |
+| Order Flow | Cambio de estructura/contexto puede alterar qu? zonas respetar (Day 11) | ASR_CONTENT_REVIEWED | No es detector aut?nomo; visual pendiente |
+| Order Block / Breaker / FVG | Mencionados como POI para lecciones posteriores (Day 11) | MENTIONED_NOT_SPECIFIED | No afirmar que Day 11 define su mec?nica |
+| EQH/EQL | M?ximos/m?nimos repetidos como pools de liquidez (Day 12) | ASR_CONTENT_REVIEWED | Tolerancia no cuantificada |
+| Swing liquidity | Swing highs/lows e inicios de impulsos como referencias (Day 12) | ASR_CONTENT_REVIEWED | Swing selection visual pendiente |
+| Trendline/range liquidity | Trendlines y rangos con liquidez a ambos lados (Day 12) | ASR_CONTENT_REVIEWED | Sin algoritmo de trendline ni sweep |
+| Liquidez contraria | Contexto que debe estar generado alrededor del escenario (Day 12) | ASR_CONTENT_REVIEWED | No define se?al ni target determinista |
+
+Day 11/12 son captions autom?ticos hist?ricos 2025. La toma de liquidez se desarrolla en Day 13. Audio humano y visual pendiente; no promover a VERIFIED ni modificar reglas definitivas 2026.
+
+
+## 14. Day 13 ? liquidity sweep e inducement ? 7-dic-2026
+
+| Dominio | Evidencia hist?rica | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| Liquidity sweep | Precio alcanza/saca high o low por mecha o cierre (Day 13) | ASR_CONTENT_REVIEWED | Sin tolerancia/umbral |
+| Sweep vs BOS | Sweep no equivale autom?ticamente a BOS; BOS requiere cierre/desplazamiento estructural (Day 9/13) | ASR_CONTENT_REVIEWED | Ejemplos gr?ficos pendientes |
+| Continuaci?n vs reversi?n | El sweep no implica giro autom?tico; tendencia y estructura mandan | ASR_CONTENT_REVIEWED | No es se?al aut?noma |
+| Confirmaci?n multi-timeframe | Sweep en marco superior y b?squeda de confirmaci?n en marcos inferiores | ASR_CONTENT_REVIEWED | Sin combinaci?n fija de timeframes |
+| Liquidez contraria | Stop m?s all? del swing relevante y target en pool opuesto en ejemplo | ASR_CONTENT_REVIEWED | No es f?rmula universal de SL/TP |
+| Inducement | Liquidez previa generada antes del pool/POI m?s relevante | ASR_CONTENT_REVIEWED | Sin definici?n cuantitativa |
+
+Day 13 es fuente autom?tica hist?rica 2025; audio/visual pendientes. Ninguna regla se promueve a VERIFIED o al contrato 2026.
+
+
+## 15. Day 16 ? FVG ? 7-dic-2026
+
+| Dominio | Evidencia hist?rica | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| Geometr?a FVG | Patr?n de tres velas; mechas de primera y tercera no se solapan (Day 16) | ASR_CONTENT_REVIEWED | L?mites exactos requieren visual |
+| FVG alcista/bajista | Definici?n sim?trica de gap/ineficiencia | ASR_CONTENT_REVIEWED | Algoritmo geom?trico no validado |
+| Invalidaci?n FVG | Cierre de vela/cuerpo m?s all? del l?mite invalida en los ejemplos | ASR_CONTENT_REVIEWED | No transferir autom?ticamente a IFVG 2026 |
+| Tendencia/contexto | No todos los FVG son v?lidos; contra tendencia pierde relevancia | ASR_CONTENT_REVIEWED | Sin umbral de calidad |
+| Multi-timeframe | Contexto HTF y refinamiento LTF con estructura/liquidez | ASR_CONTENT_REVIEWED | Sin jerarqu?a fija |
+| Retesteo | Ejercicio did?ctico; Fede dice que no integra su modelo actual de entrada | ASR_CONTENT_REVIEWED | No codificar como gatillo universal |
+
+Day 16 es fuente autom?tica hist?rica 2025. La adjudicaci?n primaria IFVG 2026 permanece separada y sin resolver; gate B-2026 sigue cerrado.
+
+
+## 16. Day 14 ? psicolog?a y disciplina ? 7-dic-2026
+
+| Dominio | Evidencia de la conversaci?n | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| Miedo pre/post operaci?n | Riesgo econ?mico y emocional; aprender a gestionar emociones | ASR_CONTENT_REVIEWED | Hablantes no etiquetados |
+| Riesgo asumido | Conocer la p?rdida posible antes de entrar | ASR_CONTENT_REVIEWED | Sin porcentajes ni l?mites cuantitativos |
+| Aprendizaje tras p?rdida | Reemplazar remordimiento por aprendizaje/correcci?n | ASR_CONTENT_REVIEWED | Consejo educativo, no regla de setup |
+| Break-even | Herramienta de protecci?n, no de beneficio | ASR_CONTENT_REVIEWED | Sin trigger ni distancia |
+| Rutina pre-trading | Se menciona experiencia personal; no hay rutina formal | ASR_CONTENT_REVIEWED | No crear checklist a partir de esto |
+| Sobreconfianza/sobreoperaci?n | Exceso de confianza puede conducir a sobreoperar | ASR_CONTENT_REVIEWED | Sin l?mite de trades |
+| Aceptaci?n de p?rdidas | Aceptar p?rdida previamente asumida | ASR_CONTENT_REVIEWED | Sin protocolo de pausa |
+
+Day 14 es una entrevista con Conra Trades; no atribuir cada intervenci?n a Fede. No hay promoci?n a reglas cuantitativas de riesgo 2026.
+
+## 17. Day 18 ? Order Block ? 7-dic-2026
+
+| Dominio | Evidencia de la clase | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| OB alcista/bajista | ?ltima vela contraria antes del quiebre/cambio estructural | ASR_CONTENT_REVIEWED | Atribuci?n y swing exacto pendientes |
+| BOS + MSS | OB debe liderar a BOS que genere MSS (filtro expresado en clase) | ASR_CONTENT_REVIEWED | No cuantifica displacement |
+| Liquidez previa | Toma de liquidez antes de llegar al OB | ASR_CONTENT_REVIEWED | Sin tolerancia/algoritmo |
+| OB no mitigado | Zona sin uso previo; tras uso pierde condici?n de POI | ASR_CONTENT_REVIEWED | Ejemplos m?ltiples y regla exacta de mitigaci?n por resolver |
+| FVG confluente | FVG puede aumentar calidad del OB | ASR_CONTENT_REVIEWED | No es validaci?n estad?stica |
+| Inducement | Liquidez generada hacia el POI/OB | ASR_CONTENT_REVIEWED | Sin definici?n cuantitativa |
+| Decisional/extremo | Variantes nombradas y comparadas | MENTIONED_NOT_SPECIFIED | L?mites visuales no adjudicados |
+| Refinamiento HTF/LTF | Escalar 4H ? 1H ? 30m y marcos menores | ASR_CONTENT_REVIEWED | Sin jerarqu?a universal |
+| Continuaci?n vs retroceso | Priorizar OB alineado con tendencia/continuaci?n | ASR_CONTENT_REVIEWED | Interpretaci?n visual pendiente |
+| OB como confluencia | No siempre es gatillo obligatorio | ASR_CONTENT_REVIEWED | Secuencia de entrada completa no definida |
+| L?mites del bloque | Mecha, cuerpo, ?ltima vela o serie | CONFLICTING_VARIANTS_RECORDED | No automatizar hasta adjudicar |
+
+Day 18 es fuente hist?rica 2025, captions ASR. Speaker attribution y visual adjudication pendientes. No promover a VERIFIED ni modificar el contrato 2026.
+
+
+## 18. Day 20 ? Equilibrium / Premium & Discount ? 7-dic-2026
+
+| Dominio | Evidencia de la clase | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| Equilibrium | 50% del rango de swing separa Premium/Discount | ASR_CONTENT_REVIEWED | Swing selection visual |
+| Premium | Por encima del 50%; contexto preferente de venta | ASR_CONTENT_REVIEWED | No es gate universal |
+| Discount | Por debajo del 50%; contexto preferente de compra | ASR_CONTENT_REVIEWED | No es gate universal |
+| Rango | ?ltimo swing high y ?ltimo swing low; actualizar tras BOS | ASR_CONTENT_REVIEWED | Sin algoritmo de pivots |
+| HTF context | Menciona 4H, 1H, 15m y diario | ASR_CONTENT_REVIEWED | Sin jerarqu?a fija obligatoria |
+| Confluencias | FVG, OB, liquidity sweep y BOS con Premium/Discount | ASR_CONTENT_REVIEWED | Sin cuantificaci?n de probabilidad |
+| Data High/Low y AMD | Referencias dentro de ejemplos | MENTIONED_NOT_SPECIFIED | Desarrollo en otras clases |
+
+Day 20 es fuente hist?rica ASR. No imponer Premium/Discount como filtro obligatorio ni promover a regla 2026.
+
+## 19. Day 21 ? psicolog?a, ejecuci?n y journaling ? 7-dic-2026
+
+| Dominio | Evidencia de la clase | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| Desapego del resultado | Asumir p?rdida y no reaccionar al P&L de cada trade | ASR_CONTENT_REVIEWED | Principio psicol?gico |
+| Procedimiento de gesti?n | Definir stop, BE y salida por escrito y probarlo | ASR_CONTENT_REVIEWED | Trigger depende del modelo |
+| Backtesting | Validar modelo antes de operar capital propio/fondeado | ASR_CONTENT_REVIEWED | Sin tama?o de muestra |
+| Tendencia/modelo repetible | Priorizar trades a favor de tendencia con el mismo modelo | ASR_CONTENT_REVIEWED | No redefine setups |
+| Journal diario | Registrar emoci?n y error al final de sesi?n | ASR_CONTENT_REVIEWED | Sin esquema de datos obligatorio |
+| Revisi?n semanal | Revisar cada d?a y detectar FOMO/contra-tendencia | ASR_CONTENT_REVIEWED | Sin score cuantitativo |
+| Riesgo 0.5?1% | Menci?n aproximada ?en el d?a? | AMBIGUOUS_NOT_PROMOTED | No es regla 2026 ni riesgo por trade |
+
+Day 21 es fuente hist?rica ASR; los principios de proceso pueden alimentar el journal, pero no se promueven par?metros de riesgo ni triggers a VERIFIED.
+
+
+## 20. Day 22 ? Daily Bias / multi-timeframe ? 7-dic-2026
+
+| Dominio | Evidencia de la clase | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| Weekly context | Semana anterior y pools de liquidez relevantes | ASR_CONTENT_REVIEWED | Sin algoritmo de tendencia semanal |
+| Daily Bias | Direcci?n del d?a y tendencia; PDH/PDL/Previous Day Close | ASR_CONTENT_REVIEWED | Criterio de direcci?n no totalmente cuantificado |
+| HTF structure | 4H/1H: BOS, estructura, POI y liquidez | ASR_CONTENT_REVIEWED | Swing selection visual |
+| LTF confirmation | 15m/5m (a veces 3m) para Order Flow/ejecuci?n | ASR_CONTENT_REVIEWED | No usar LTF aislado contra HTF |
+| PDH/PDL | High/low de la vela diaria anterior | ASR_CONTENT_REVIEWED | Sin probabilidad/target determinista |
+| External/internal liquidity | Daily highs/lows externos; FVG diario interno | ASR_CONTENT_REVIEWED | Adjudicar ejemplos visuales |
+| Liquidity ? BOS ? FVG | Sweep/POI y quiebre 15m o menor a favor del contexto | ASR_CONTENT_REVIEWED | No es secuencia universal cerrada |
+| Previous Day Close / weekly gap | Referencias nombradas en la clase | MENTIONED_NOT_SPECIFIED | Regla completa pendiente |
+
+Day 22 es fuente hist?rica ASR; no sustituye la jerarqu?a ni los gates del contrato 2026.
+
+## 21. Day 24 ? noticias y Data High/Low ? 7-dic-2026
+
+| Dominio | Evidencia de la clase | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| Calendario | Forex Factory; filtro USD para NASDAQ | ASR_CONTENT_REVIEWED | Lista actual de eventos no validada |
+| Noticias rojas | Esperar publicaci?n; no operar antes en este enfoque | ASR_CONTENT_REVIEWED | Sin buffer temporal cuantificado |
+| Data High | Extremo superior/mecha de expansi?n de noticia | ASR_CONTENT_REVIEWED | L?mite exacto visual pendiente |
+| Data Low | Extremo inferior/mecha de expansi?n de noticia | ASR_CONTENT_REVIEWED | L?mite exacto visual pendiente |
+| Data levels como liquidez | Posibles imanes/targets, no visita obligatoria | ASR_CONTENT_REVIEWED | Sin target determinista |
+| Contexto | Tendencia + estructura + sweep + POI/FVG/OB | ASR_CONTENT_REVIEWED | Sin entrada universal |
+| News execution | A veces esperar apertura tras publicaci?n premarket | ASR_CONTENT_REVIEWED | Sin regla horaria universal |
+| Riesgo/ejecuci?n | No cuantifica slippage, spread, buffer ni size | NOT_ESTABLISHED | No codificar gate nuevo |
+
+Day 24 es fuente hist?rica ASR; Data High/Low no es se?al aut?noma. No introducir filtros temporales ni cambios de riesgo en 2026.
+
+
+## 22. Day 23 ? exceso de confianza y riesgo constante ? 7-dic-2026
+
+| Dominio | Evidencia de la clase | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| Exceso de confianza | Tras rachas ganadoras/primeros retiros se relajan reglas y se sobreopera | ASR_CONTENT_REVIEWED | Principio psicol?gico |
+| Riesgo constante | Fede declara 0.5% en cada trade | ASR_CONTENT_REVIEWED | Contrastar Day19/25 y fuente 2026 |
+| Evaluaci?n estad?stica | Ejemplo de serie de 20 trades del mismo modelo | ASR_CONTENT_REVIEWED | No es muestra m?nima oficial |
+| No forzar trades | Llegar como observador; aceptar no operar 2?3 d?as | ASR_CONTENT_REVIEWED | Sin regla de pausa fija |
+| Stop y drawdown | Advierte sobre stop excesivamente ajustado | ASR_CONTENT_REVIEWED | Sin buffer num?rico |
+| Gesti?n emocional | Observador interno; emoci?n como informaci?n | ASR_CONTENT_REVIEWED | No es se?al autom?tica |
+| Revenge / no stop | Rechaza operar sin SL o vengarse del mercado | ASR_CONTENT_REVIEWED | Principio de cumplimiento |
+
+Day 23 aporta un riesgo hist?rico expl?cito de 0.5% por trade, no promovido a 2026.
+
+## 23. Day 25 ? tomar una p?rdida y clasificar trades ? 7-dic-2026
+
+| Dominio | Evidencia de la clase | Estado de revisi?n | Pendiente / l?mite |
+|---|---|---|---|
+| P?rdida v?lida | Trade conforme al modelo puede terminar en SL por probabilidades | ASR_CONTENT_REVIEWED | Definir quality tags con fuentes 2026 |
+| Error de proceso | Contra tendencia/retroceso/FOMO fuera del plan | ASR_CONTENT_REVIEWED | Depende del modelo vigente |
+| Journal | Bias, confluencias, riesgo, trade type, emociones y correcciones | ASR_CONTENT_REVIEWED | Esquema de datos completo pendiente |
+| No trade | No operar si faltan confirmaciones | ASR_CONTENT_REVIEWED | No es ausencia de progreso |
+| L?mites diarios | Trading plan debe tener m?ximo de trades y riesgo diario | ASR_CONTENT_REVIEWED | Valores no cuantificados |
+| Revenge trading | No abrir trade contrario autom?ticamente tras p?rdida | ASR_CONTENT_REVIEWED | Revalidar bias antes de reentrada |
+| Una operaci?n/d?a | Preferencia personal de evitar segundo trade salvo bias incorrecto | MENTIONED_NOT_SPECIFIED | No convertir en hard cap |
+| Resultados -0.5 a -0.7 / +1 a +2 | Ejemplos personales de resultados | ANECDOTAL_NOT_PROMOTED | No es riesgo ni R:R oficial |
+
+Day 25 aporta criterios de journal y clasificaci?n de p?rdidas, pero no fija valores cuantitativos 2026.
