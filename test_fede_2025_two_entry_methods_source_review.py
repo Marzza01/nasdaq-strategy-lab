@@ -62,8 +62,8 @@ class Fede2025TwoEntryMethodsReviewTests(unittest.TestCase):
         self.assertIn("not human-transcribed", self.review)
 
     def test_inventory_and_2026_gate_are_current(self):
-        self.assertIn("| ASR content review | 23 |", self.inventory)
-        self.assertIn("| Cross-source terminology only | 4 |", self.inventory)
+        self.assertIn("| ASR content review | 24 |", self.inventory)
+        self.assertIn("| Cross-source terminology only | 3 |", self.inventory)
         self.assertIn("| Partial visual/ASR review | 0 |", self.inventory)
         self.assertIn("| Captions available; content review pending | 0 |", self.inventory)
         self.assertIn(

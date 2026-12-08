@@ -31,3 +31,9 @@ This adjacent use is evidence that Fede's captions distinguish BPR and VPR. It d
 - Preserve VPR and BPR as separate unresolved labels in the historical 2024 glossary.
 - Do not map either acronym to a generic FVG, IFVG, Breaker or Order Block.
 - Do not create a VPR/BPR detector until Fede's exact definition, geometry, formation and invalidation are confirmed from original audio/chart or a definitive 2026 source.
+
+## Full ASR confirmation of Reject Block (2026-12-08)
+
+The full 25:47 caption track for Fn3ag4ZCtv8 was reviewed (1,361 es-orig cues; SHA-256 bde008dc3533c2265f5d9596eae67158dfdc7cf534dddd61aa56a41825bdeaba). At 00:19:49-00:20:06, Fede calls an Order Block / block where price rejects a Reject Block specifically when discussing the wick. He says it can be called an Order Block, but uses Reject Block when referring to the wick/rejection aspect.
+
+This supports treating Reject Block as an Order Block / wick-rejection descriptor in this source. It does not establish a standalone zone geometry, formation algorithm or independent invalidation rule. It does not make Reject Block interchangeable with Breaker, VPR or BPR. VPR and BPR remain separate unresolved labels.

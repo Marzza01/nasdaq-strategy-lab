@@ -737,3 +737,13 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - If neither method appears, no trade.
 - Playlist: 23 ASR-reviewed, 4 terminology-only, 0 pending. Four terminology-only sources still need deeper review.
 - F01 remains in_progress. No 2026 rule promoted; no code changes, signals, backtests or live orders.
+
+### 2026-12-08 - full ASR review of the 2022 ICT model comparison
+
+- Dedicated ASR review of Fn3ag4ZCtv8 (25:47; 1,361 es-orig cues; source hash verified).
+- Historical baseline: liquidity sweep + MSS + FVG retracement/continuation; Fede adds IFVG close confirmation.
+- FVG wick-only penetration is described as respected; candle close beyond the relevant FVG is invalidation in this historical source.
+- One clear FVG on the path, associated with the liquidity-taking move, is preferred.
+- Reject Block is an Order Block / wick-rejection descriptor, not a standalone interchangeable zone.
+- Inventory: 24 ASR-reviewed, 3 terminology-only, 0 partial, 0 pending.
+- VPR/BPR remain unresolved; no 2026 gate changed. No code changes, signals, backtests or live orders.

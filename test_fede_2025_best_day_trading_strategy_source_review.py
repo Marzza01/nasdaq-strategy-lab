@@ -51,7 +51,7 @@ class Fede2025BestDayTradingStrategyReviewTests(unittest.TestCase):
             self.assertIn(phrase, self.review)
 
     def test_inventory_counts_and_video_row_are_current(self):
-        self.assertIn("| ASR content review | 23 |", self.inventory)
+        self.assertIn("| ASR content review | 24 |", self.inventory)
         self.assertIn("| Captions available; content review pending | 0 |", self.inventory)
         self.assertIn(
             "| 20 | tbkXsppmGcU | The Best Day Trading Strategy in 2025 | 15:36 | 921 | ASR_REVIEWED | " + REVIEW_NAME + " |",

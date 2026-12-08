@@ -114,3 +114,14 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - Playlist coverage 23 ASR-reviewed / 4 terminology-only / 0 pending. Four terminology-only sources still need deeper review.
 - F01 remains in_progress; 2026 gates unchanged.
 - Matrices: Source Coverage v35; Methodology Status v39.
+
+## 2022 ICT model comparison / Reject Block review - Fn3ag4ZCtv8 (2026-12-08)
+
+- ASR review complete; 25:47, 1,361 es-orig cues, VTT hash verified.
+- Baseline: liquidity sweep + MSS + FVG retracement; Fede adds IFVG close confirmation.
+- Wick-only penetration respects the FVG; candle close beyond the relevant FVG invalidates it in this historical source.
+- One clear FVG on the path, associated with liquidity-taking move, is preferred.
+- Reject Block is an Order Block / wick-rejection descriptor, not a standalone interchangeable zone.
+- Inventory 24 ASR-reviewed / 3 terminology-only / 0 partial / 0 pending.
+- VPR/BPR remain unresolved; 2026 IFVG body-vs-wick, Asia and B-2026 remain blocked.
+- Matrices: Source Coverage v36; Methodology Status v40.

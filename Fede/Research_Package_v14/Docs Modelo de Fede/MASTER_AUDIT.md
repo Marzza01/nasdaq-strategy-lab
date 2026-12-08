@@ -1042,3 +1042,11 @@ Reviewed b3J2WrpJVa8 (35:19, 2,053 es-orig cues; VTT SHA-256 223ef9ab5e165dc8ea0
 The source separates Method 1 continuation IFVG (preferred) from Method 2 Rebalance (shorter, riskier, potentially countertrend, requiring clear relevant liquidity sweep + IFVG + nearby unobstructed FVG/imbalance). If neither appears, no trade. Example R:R and BE details are not universal.
 
 Playlist coverage: 23/27 ASR-reviewed, 4/27 terminology-only, 0/27 pending. Four terminology-only sources still need deeper review. F01 remains in_progress; no 2026 gate changed.
+
+## 93. 2022 ICT model comparison and Reject Block - primary-source ASR review (2026-12-08)
+
+Reviewed Fn3ag4ZCtv8 (25:47, 1,361 es-orig cues; SHA-256 bde008dc3533c2265f5d9596eae67158dfdc7cf534dddd61aa56a41825bdeaba). Source review: FEDE_2022_ICT_MODEL_MODIFICATION_REJECT_BLOCK_PRIMARY_REVIEW_2026-12-08.md.
+
+The historical baseline is liquidity sweep + MSS + FVG retracement/continuation. Fede adds IFVG close confirmation and prefers one clear FVG on the path associated with the liquidity-taking move. The source says wick-only penetration respects the FVG; a candle close beyond it invalidates it in this historical example.
+
+Reject Block is used as an Order Block / wick-rejection descriptor (00:19:49-00:20:06), not a standalone interchangeable zone. VPR and BPR remain separate unresolved labels. No 2026 rule promoted; no code, signals, backtests or live orders changed.
