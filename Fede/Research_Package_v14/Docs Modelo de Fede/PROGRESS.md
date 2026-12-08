@@ -664,3 +664,12 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Variantes documentadas: 3m/no-BE; 1% vs 0.5% por calidad; SMT NQ/ES; 15m/OB/inducement para oro.
 - Playlist: 15 ASR-reviewed, 4 terminology-only, 1 partial, 7 pending.
 - IFVG 2026, Asia y B-2026 backtest gate permanecen bloqueados.
+
+### 8-dic-2026 ? simplificada y nueva estrategia 2024
+
+- Revisados kojQ1R-s3nU y cVXPMoafJmo.
+- Se confirman tres pasos hist?ricos: daily bias + liquidity sweep + IFVG.
+- Variante simplificada: una operaci?n/d?a, NY 09:30?11, no mover BE, un ?nico FVG en el recorrido.
+- Variante nueva: PDH/PDL y estructura diaria; 0.5% inicial + 0.5% tras BOS/retest/nuevo IFVG.
+- Se crea registro de conflictos de variantes; no se unifican BE, frecuencia, sesi?n ni sizing.
+- Playlist: 17 ASR-reviewed, 4 terminology-only, 1 partial, 5 pending.

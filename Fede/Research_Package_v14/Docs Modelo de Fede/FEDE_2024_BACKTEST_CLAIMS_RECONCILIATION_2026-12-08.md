@@ -9,6 +9,7 @@ Date: 2026-12-08
 | _qu5qA13VHE ? +80% IFVG Effectiveness Backtesting Session | Approximately 13 March days; title advertises +80%; speaker later refers to roughly 10 or 12 trades with two losses and approximately 80?90%. | Exact denominator and calculation are ambiguous; no full trade ledger. Self-reported only. |
 | yjWubRmC1wo ? 100% Effective IFVG Backtesting | Planned May 1?20 review on NQ/ES; speaker counts six trades and six consecutive wins in the displayed segment. | The video stops before completing the planned period. 100% applies only to the six-trade sequence described, not a completed month. |
 | 7cpiJbg00J8 ? Backtesting the IFVG Forex XAU/USD | Several examples across gold sessions, with 15m structure, sweep, IFVG, OB/inducement and one FVG. | Application examples, not a statistical sample or complete backtest ledger. |
+| kojQ1R-s3nU ? La Mejor Estrategia Day Trading 2024 Simplificada | Claims 100% effectiveness over the three days shown. | Three-day demonstration only; no reproducible sample or independent verification. |
 
 ## Shared methodology observations
 

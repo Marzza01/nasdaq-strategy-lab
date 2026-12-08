@@ -40,7 +40,7 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - 27/27 es-orig VTT captions recovered, all byte/SHA-256 verified.
 - 60 unique historical archive files preserved separately; no legacy code merged into production.
 - Two new ASR reviews: h5I5_FT42H8 and mWTGosTpxeg.
-- Review-depth inventory: 15 ASR-reviewed, 4 terminology-only, 1 partial visual/ASR, 7 pending.
+- Review-depth inventory: 17 ASR-reviewed, 4 terminology-only, 1 partial visual/ASR, 5 pending.
 - No 2026 methodology rule promoted. IFVG body-vs-wick unresolved; Asia unresolved; B-2026 backtest blocked.
 - Current matrices: Source Coverage v25; Methodology Status v29.
 
@@ -49,3 +49,5 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - 8S2r0eqPt4g reviewed 2026-12-08: historical same-timeframe FVG confirmation noted; captions conflict on close vs wick, so no rule promoted; BPR kept separate from IFVG/VPR.
 
 - 2024 backtest claims reconciled 2026-12-08: +80% source has ambiguous 10/12-trade denominator; 100% source shows six consecutive wins but stops before completing May 1?20; XAU/USD is an example walkthrough, not a statistical sample. No win rate validated; no ledger/costs/OOS.
+
+- 2024 simplified and staged-risk variants reviewed 2026-12-08: one-trade/day + no-BE variant versus staged 0.5%+0.5% after BOS/retest; preserved as separate variants in FEDE_2024_VARIANT_CONFLICT_REGISTER_2026-12-08.md.

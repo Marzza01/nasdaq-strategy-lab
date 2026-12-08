@@ -976,3 +976,11 @@ Se revisaron _qu5qA13VHE (+80%), 7cpiJbg00J8 (XAU/USD) y yjWubRmC1wo (100%). El 
 Se documentan variantes hist?ricas: preferencia 3m y no mover BE en la variante +80%; riesgo 1% para confluencia completa y 0.5% para parcial, con SMT NQ/ES en la variante 100%; estructura 15m, OB/inducement y discount para XAU/USD. Ninguna cifra de win rate es verificada. Ver FEDE_2024_BACKTEST_CLAIMS_RECONCILIATION_2026-12-08.md.
 
 No hay ledger completo, costos/slippage ni holdout independiente. No se declara rentabilidad. El gate definitivo 2026 sigue cerrado.
+
+## 85. Estrategia simplificada 2024 ? un trade/d?a y no-BE (8-dic-2026)
+
+Revisado kojQ1R-s3nU. Tres pasos: daily bias + liquidity sweep + IFVG. El speaker recomienda una operaci?n diaria para este setup, ventana personal NY 09:30?11, no mover SL a BE y un ?nico FVG claro en el camino. Dice que entra al cierre IFVG sin esperar MSS/retest. Su claim de 100% se limita a los tres d?as mostrados y no es estad?stica validada.
+
+## 86. Nueva estrategia 2024 ? riesgo escalonado y PDH/PDL (8-dic-2026)
+
+Revisado cVXPMoafJmo. El bias se obtiene de estructura diaria y PDH/PDL; distingue wick sweep de desplazamiento por cierre corporal. La entrada base es IFVG en el camino a liquidez; el riesgo descrito es 0.5% inicial y otro 0.5% solo tras BOS + retest FVG + nuevo IFVG. SMT ES/NQ y POI HTF son confluencias. La promoci?n de estos par?metros al modelo 2026 queda pendiente de fuente primaria.
