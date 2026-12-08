@@ -684,3 +684,15 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - 2026 IFVG body-vs-wick remains unresolved; Asia and B-2026 remain blocked.
 - No code changes, signals, backtests or live orders.
 - Next: review another pending methodology video in short chunks.
+
+### 2026-12-08 - ICT Turtle Soup Strategy in Spanish
+
+- Dedicated ASR review of wlsa-_ef7vI (19:03; 1,169 es-orig cues; source hash verified).
+- Registered Turtle Soup as a separate liquidity-reversal model: HTF bias + external liquidity + internal sweep + reversal evidence + POI reaction.
+- Explicit distinction: a sweep inside a POI is not automatically Turtle Soup.
+- Optional confluences: FVG/IFVG, OB, Breaker, SMT, structure break, discount/equilibrium.
+- Entry variants remain separate; stop beyond protected swing; targets include first 15m swing or opposite external liquidity.
+- NY, Asia and London examples; no universal session gate inferred.
+- Playlist: 19 ASR-reviewed, 4 terminology-only, 1 partial, 3 pending.
+- Turtle Soup wick-sweep does not resolve 2026 IFVG body-vs-wick. Asia and B-2026 remain blocked.
+- No code changes, signals, backtests or live orders.

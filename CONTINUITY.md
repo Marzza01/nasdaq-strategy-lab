@@ -61,3 +61,14 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - Playlist coverage 18 ASR-reviewed / 4 terminology-only / 1 partial / 4 pending.
 - No 2026 rule promoted; IFVG body-vs-wick and Asia remain unresolved; B-2026 backtest blocked.
 - Matrices: Source Coverage v30; Methodology Status v34.
+
+## ICT Turtle Soup source review - wlsa-_ef7vI (2026-12-08)
+
+- ASR review complete; 19:03, 1,169 es-orig cues, VTT hash verified.
+- Turtle Soup is separate from IFVG: HTF bias, external liquidity, internal sweep, reversal evidence and POI reaction.
+- A sweep inside a POI alone is not Turtle Soup. Optional confluences include FVG/IFVG, OB, Breaker, SMT and structure break.
+- Entry variants remain separate; stop beyond protected swing; target first 15m swing or opposite external liquidity.
+- NY, Asia and London examples; no universal session gate.
+- Playlist coverage 19 ASR-reviewed / 4 terminology-only / 1 partial / 3 pending.
+- Turtle Soup wick sweep does not resolve 2026 IFVG body-vs-wick; Asia and B-2026 remain blocked.
+- Matrices: Source Coverage v31; Methodology Status v35.

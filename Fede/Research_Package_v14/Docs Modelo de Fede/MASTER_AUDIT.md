@@ -994,3 +994,13 @@ The historical model is top-down: daily bias/structure, 4H/1H refinement, liquid
 The NY 09:30-11:00 window is used in the worked example, but the speaker later says the model may occur in London, Asia and other sessions. Do not convert the example into a universal session gate. No fixed sizing, BE, daily trade cap or universal R:R is established. The captioned close-beyond-FVG example is not sufficient to resolve the definitive 2026 body-vs-wick rule.
 
 Playlist coverage now: 18/27 ASR-reviewed, 4/27 terminology-only, 1/27 partial visual/ASR, 4/27 pending. No 2026 rule promoted, no code changes, no backtest trades or live orders.
+
+## 88. ICT Turtle Soup Strategy in Spanish - primary-source ASR review (2026-12-08)
+
+Reviewed video wlsa-_ef7vI (19:03, 1,169 es-orig cues; SHA-256 52d99a7d3b79bcfe2060cf645bfd2494e5dc73e9ff5582f90daf0746664cf165). Source review: FEDE_TURTLE_SOUP_STRATEGY_PRIMARY_REVIEW_2026-12-08.md.
+
+Turtle Soup is recorded as a distinct liquidity-reversal model: higher-timeframe bias, external liquidity, internal sweep, reversal evidence and POI reaction. A wick sweep that fails to close/displace beyond a level is described in one example. A sweep inside a POI alone is explicitly not sufficient. Optional confluences include FVG/IFVG, OB, Breaker, SMT, structure break and discount/equilibrium.
+
+Entry variants differ (structure-break confirmation versus reversal candle/IFVG); stops are described beyond a protected swing; targets include the first 15m swing or opposite external liquidity. NY, Asia and London examples are shown. The live profit, R-multiple and added-contract claims are not validation or sizing rules.
+
+Playlist coverage: 19/27 ASR-reviewed, 4/27 terminology-only, 1/27 partial visual/ASR and 3/27 pending. Turtle Soup wick-sweep language is not imported into the definitive 2026 IFVG definition. No code, signals, backtests or live orders changed.
