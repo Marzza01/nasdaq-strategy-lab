@@ -860,3 +860,34 @@ Estado: HISTORICAL_2025_ONLY; adaptación cross-asset, no mezclar estadísticas 
 Fuente: R1bwwyZnets, 1,424 captions, 37:31.76. Reitera 0.5% por trade y máximo diario aproximado 1%; tras dos pérdidas deja de operar. Diferencia una entrada anticipada antes del sweep externo (error evitable) de un trade posterior que considera válido aunque termine en pérdida. Describe mover el stop a BE y una segunda entrada/add-on tras FVG/IFVG, pero la sigla usada y la agregación de riesgo no quedan definidas. Informe: Fede_Day45_Live_Losing_Trade_Recap_Source_Review_v1_2026-12-07.md.
 
 Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; caso de gestión, no regla universal; scale-in risk aggregation pendiente.
+
+
+## 66. Day 46 — Cómo abrir tu LLC — 7-dic-2026
+
+Fuente: nvKLZpgIcoc, 2,216 captions, 39:55.68. Tema empresarial/legal sobre LLC de EE. UU., Mercury, costos y experiencia personal de constitución. No aporta señales ni metodología técnica. El ponente hace afirmaciones personales sobre impuestos/residencia y aclara que no es abogado/especialista; no usar como asesoría ni como información actual. Informe: Fede_Day46_LLC_Business_Context_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; NON_TRADING_TOPIC; legal/tax currentness no verificada.
+
+## 67. Day 47 — Top-down análisis — 7-dic-2026
+
+Fuente: IBQs-wdBQ6g, 1,630 captions, 28:48.40. Flujo diario/PDCC/PDH/PDL → 4H/1H estructura y liquidez externa → POI FVG/IFVG/OB → 15m BOS/retest → LTF ejecución. Prefiere SMT alineada con tendencia y cerca de liquidez externa; no bajar a LTF si HTF/MTF no da claridad; aceptar no-trade. Informe: Fede_Day47_Top_Down_Analysis_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; swing/POI visual pendiente; sin promoción 2026.
+
+## 68. Day 48 — Motivation — 7-dic-2026
+
+Fuente: G5vP35AvyEg, 758 captions, 13:30.80. Trabajo sostenido, práctica, backtesting, journal, control emocional y no acelerar el proceso. Reitera no operar por obligación y la lista de noticias rojas CPI/PPI/FOMC/NFP. Recomienda Trading in the Zone y The Psychology of Trading. No añade reglas técnicas. Informe: Fede_Day48_Motivation_Psychology_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; psicología/proceso; no nuevas reglas de entrada.
+
+## 69. Day 49 — Qué hacer con tus ganancias — 7-dic-2026
+
+Fuente: cbaerI3rRi4, 1,130 captions, 20:26.72. Plan personal: crear colchón, escalar prop accounts después de payouts consistentes, desarrollar capital propio y diversificar en real estate/cripto/acciones/negocios. Las proporciones y número de payouts son opiniones personales, no recomendaciones. Conecta con Day43/46, fuera del modelo de señales. Informe: Fede_Day49_Profit_Management_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; business/financial topic; no promoción a reglas técnicas.
+
+## 70. Day 50 — Final — 7-dic-2026
+
+Fuente: eGOv_doBfJc, 942 captions, 15:44.76. Cierre del Bootcamp; recordar objetivos, seguir secuencia, documentar y revisar ejecución antes de agregar conceptos nuevos después de una pérdida. No agrega setup, indicador, riesgo o regla técnica. Informe: Fede_Day50_Final_Course_Closure_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; COURSE_CLOSURE; metodología nueva: NONE.

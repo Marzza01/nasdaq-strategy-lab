@@ -592,3 +592,14 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 45: caso de pérdida; 0.5% por trade, ~1% daily max, stop after two losses; entrada antes de sweep identificada como error; trade posterior puede ser pérdida válida; add-on requiere riesgo agregado.
 - Informes dedicados y matrices Source Coverage v21 / Methodology Status v25 creados. Todo histórico ASR; casos en vivo no son reglas universales; Forex/prop-firm separado de NQ.
 - Siguiente: Day 46–50 (estructura empresarial, top-down, psicología/consistencia, P&L y cierre del Bootcamp) y luego auditoría de cobertura completa 1–50.
+
+
+### Day 46–50 — cierre del Bootcamp — 7-dic-2026
+
+- Day 46 LLC: contenido empresarial/legal, separado de señales; no se adoptan afirmaciones fiscales o costos como actuales.
+- Day 47 Top-down: Daily/PDCC/PDH/PDL, 4H/1H, POI, 15m BOS/retest y LTF; SMT alineada con tendencia y no bajar a LTF sin claridad HTF.
+- Day 48 Motivation: disciplina, práctica, journal, backtesting, no acelerar ni operar por obligación; lista de noticias rojas como en Day31.
+- Day 49 Profits: colchón, escalamiento tras payouts, capital propio y diversificación; opinión personal, fuera de señales.
+- Day 50 Final: cierre del Bootcamp, objetivos y proceso; no añade reglas técnicas.
+- Informes dedicados y matrices Source Coverage v22 / Methodology Status v26 creados.
+- Siguiente trabajo: auditoría cruzada de cobertura 1–50 para separar (a) captions disponibles, (b) revisión ASR focalizada, (c) verificación humana/visual, (d) reglas implementadas en código 2026 y (e) pendientes reales. No declarar Fede terminado hasta reconciliar todos los días y variantes con el contrato 2026.
