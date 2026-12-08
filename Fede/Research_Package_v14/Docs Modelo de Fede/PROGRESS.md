@@ -633,3 +633,13 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Matrices nuevas: Source Coverage v25 y Methodology Status v29. MASTER_AUDIT secci?n 81.
 - No se cambi? el contrato de la estrategia definitiva 2026. IFVG body-vs-wick y Asia contin?an bloqueados; backtest B-2026 sigue bloqueado.
 - Pr?ximo: revisar los restantes videos de entrada/backtesting de la playlist, comenzando por NRzP1nr1Eyg, 8S2r0eqPt4g, _qu5qA13VHE, 7cpiJbg00J8 y yjWubRmC1wo.
+
+### 8-dic-2026 ? revisi?n del modelo de entrada 2024
+
+- Revisi?n ASR dedicada del video NRzP1nr1Eyg.
+- Confirma para la variante hist?rica 2024: sweep + IFVG en direcci?n del bias + un ?nico FVG en el camino a liquidez.
+- Cierre de vela expl?cito; la mecha sola no invalida el FVG.
+- Entrada al cierre IFVG; el video elimina el MSS + retest posterior del modelo ICT 2022.
+- BE tras cierre m?s all? del swing; no por toque.
+- La playlist queda en 11 ASR-reviewed, 5 terminology-only, 1 partial y 10 pendientes.
+- El gate 2026 sigue cerrado; no se promovi? esta regla hist?rica al modelo definitivo.

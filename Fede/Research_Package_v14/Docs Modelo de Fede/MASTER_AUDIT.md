@@ -956,3 +956,9 @@ Se a?adieron revisiones ASR hist?ricas:
 La matriz de cobertura por video clasifica 10/27 como ASR-reviewed, 5/27 como revisi?n terminol?gica transversal ?nicamente, 1/27 como revisi?n visual/ASR parcial y 11/27 con revisi?n de contenido pendiente. Informe: Fede_IFVG_27_Video_Playlist_Source_Inventory_v1_2026-12-08.md.
 
 No se promovieron reglas 2024/2025 al modelo 2026. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; body-vs-wick sigue sin resolver; Asia sigue bloqueada; B-2026 backtest gate sigue cerrado. No se generaron se?ales, trades ni ?rdenes.
+
+## 82. Modelo de entrada 2024 ? cierre vs mecha y secuencia de entrada (8-dic-2026)
+
+Revisado el video NRzP1nr1Eyg (THE BEST TRADING ENTRY MODEL FOR 2024 - SMC X ICT). Define tres componentes: barrido de liquidez, IFVG alineado con bias y un ?nico FVG claro en el camino al objetivo. La fuente es expl?cita: la invalidaci?n requiere cierre de vela, no solo mecha. La entrada se toma al cierre IFVG, sin exigir el MSS + retest posterior del modelo ICT 2022. El BE del ejemplo se mueve tras cierre m?s all? del swing, no por mero toque.
+
+Esta es evidencia hist?rica 2024; no resuelve el IFVG definitivo 2026. Se registra tambi?n un conflicto de frecuencia entre videos 2024: uno recomienda un A+ diario y este muestra m?ltiples oportunidades. No se impone un l?mite universal.

@@ -20,10 +20,10 @@ This corpus is independent of the 50-lesson Bootcamp. The playlist contains hist
 
 | Evidence depth | Count | Meaning |
 |---|---:|---|
-| ASR content review | 10 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
+| ASR content review | 11 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
 | Cross-source terminology only | 5 | The video is cited in a cross-video terminology review; it has not received a full dedicated content review. |
 | Partial visual/ASR review | 1 | Partial caption/visual review exists; audio transcription or adjudication remains incomplete. |
-| Captions available; content review pending | 11 | A source VTT exists, but no dedicated content review was located in the active or recovered research documents. |
+| Captions available; content review pending | 10 | A source VTT exists, but no dedicated content review was located in the active or recovered research documents. |
 
 Counts classify the depth of review, not the number of rules confirmed. A caption being available is not equivalent to a methodology being audited.
 
@@ -37,7 +37,7 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 | 4 | Fn3ag4ZCtv8 | This is WHY the 2022 ICT model always fails you! (How to Do It Better) | 25:47 | 1361 | CROSS_SOURCE_TERM_REVIEW_ONLY | FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md |
 | 5 | 8S2r0eqPt4g | 5 Examples of My Strategy - INVERSE FVG A+ | 19:30 | 1057 | CROSS_SOURCE_TERM_REVIEW_ONLY | FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md |
 | 6 | IENxxlTLcpU | Revealing My Ultimate 2024 Trading Plan - Step by Step | 13:03 | 777 | CROSS_SOURCE_TERM_REVIEW_ONLY | FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md |
-| 7 | NRzP1nr1Eyg | THE BEST TRADING ENTRY MODEL FOR 2024 - SMC X ICT | 13:07 | 709 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
+| 7 | NRzP1nr1Eyg | THE BEST TRADING ENTRY MODEL FOR 2024 - SMC X ICT | 13:07 | 709 | ASR_REVIEWED | FEDE_2024_BEST_ENTRY_MODEL_IFVG_PRIMARY_REVIEW_2026-12-08.md |
 | 8 | h5I5_FT42H8 | Secrets of My IFVG Strategy | 08:25 | 457 | ASR_REVIEWED | FEDE_2024_SECRETS_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-08.md |
 | 9 | kojQ1R-s3nU | La Mejor Estrategia Day Trading 2024 SIMPLIFICADA - ICT En Español | 09:22 | 533 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
 | 10 | _qu5qA13VHE | +80% IFVG Effectiveness Backtesting Session (Best Trading Strategy) | 38:21 | 2221 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
@@ -70,4 +70,4 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 
 ## Next audit queue
 
-Prioritize the remaining direct IFVG/backtesting sources first: video IDs NRzP1nr1Eyg, 8S2r0eqPt4g (beyond the terminology-only pass), _qu5qA13VHE, 7cpiJbg00J8 and yjWubRmC1wo. Then review the remaining strategy, funding and live-trade videos, separating methodology from personal/business content. Keep the 2026 gate closed until its own primary source is resolved.
+Prioritize the remaining direct IFVG/backtesting sources first: video IDs 8S2r0eqPt4g (beyond the terminology-only pass), _qu5qA13VHE, 7cpiJbg00J8 and yjWubRmC1wo. Then review the remaining strategy, funding and live-trade videos, separating methodology from personal/business content. Keep the 2026 gate closed until its own primary source is resolved.
