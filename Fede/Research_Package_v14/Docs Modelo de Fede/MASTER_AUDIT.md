@@ -928,3 +928,19 @@ Fuente: nDY8aNVU0mA, 1,898 captions, 29:18.96. Consolida auditoría v1: stop det
 ## 79. Day 19 — Calcula Riesgo y Tipo de Entradas — 7-dic-2026
 
 Fuente: -FO1uJdtWPU, 794 captions, 13:36.36. Herramientas históricas: Position Sizer Calculator para MT4/MT5 (lotaje Forex) y TradingView Long/Short Position tool (visualización de tamaño/riesgo/R:R). Tamaño deriva de riesgo monetario dividido por pérdida por unidad al stop. MNQ ~2 USD/punto y NQ ~20 USD/punto en ejemplos; verificar especificación de contrato/tick. Contrasta market vs limit; Fede prefiere confirmación y no dejar limit ciega. Parciales con varios contratos son opcionales. Informe: Fede_Day19_Risk_Calculation_Entry_Types_Source_Review_v1_2026-12-07.md.
+
+
+## 80. Auditoría cruzada de cobertura 1–50 — 7-dic-2026
+
+Se verificó por nombres de archivo que cada una de las 50 lecciones tiene al menos un informe/auditoría individual y que el ZIP de captions contiene 50/50 lecciones. La profundidad de revisión varía: scope review, ASR focalizado, revisión de herramienta, auditoría técnica o caso en vivo. No todos los videos tienen audio humano ni adjudicación visual. Informe: Fede_Bootcamp_50_Lesson_Coverage_Reconciliation_v1_2026-12-07.md.
+
+### Precedencia documental
+- Day15: Risk Management Source Review v3 supersede v2/v1 y conserva la tabla por categorías como pendiente de revisión visual.
+- Day17: Stop Loss/Take Profit Source Review v2 consolida audit v1.
+- Day19: Risk Calculation/Entry Types Source Review v2 corrige valores de punto no atribuibles con certeza a MNQ/NQ y aclara herramientas.
+- Day28: recuperación de captions oficial y revisión ASR; cuerpo-vs-mecha definitivo 2026 sigue bloqueado.
+
+### Estados que no deben confundirse
+CAPTIONS_AVAILABLE no equivale a ASR_REVIEWED; ASR_REVIEWED no equivale a HUMAN_AUDIO/CHART_VERIFIED; ninguno equivale a IMPLEMENTED. VERIFIED solo cuando fuente primaria 2026, especificación, código y tests coinciden.
+
+Matrices: Source Coverage v24 y Methodology Status v28. No declarar Fede terminado: faltan reconciliación final de reglas con fuente primaria 2026 y auditoría del código/tests.

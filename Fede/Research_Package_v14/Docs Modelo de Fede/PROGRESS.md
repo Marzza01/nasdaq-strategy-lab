@@ -613,3 +613,12 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day19 identifica Position Sizer Calculator MT4/MT5 y TradingView Long/Short Position tool; sizing por riesgo/stop/valor de contrato; market vs limit y parciales opcionales.
 - Informes dedicados y matrices Source Coverage v23 / Methodology Status v27 creados.
 - Siguiente: auditoría cruzada 1–50, comprobar informes por día y reconciliar estados. Después, comparar cada regla crítica con la fuente primaria 2026 y el código; no marcar Fede terminado hasta cerrar las discrepancias de IFVG, Asia, CISD, stop/target, riesgo y variantes de entrada.
+
+
+### Auditoría cruzada 1–50 — 7-dic-2026
+
+- Confirmado: corpus de captions 50/50; existe al menos un informe/auditoría individual para cada día 1–50.
+- Se separó profundidad de revisión: scope reviews introductorios, ASR focalizado, auditoría técnica, herramientas, psicología y casos en vivo. No declarar audio humano/visual revisado donde solo hay ASR.
+- Day15 v3 y Day19 v2 corrigen/reconcilian informes previos; Day17 v2 consolida SL/TP; Day28 captions recuperados, IFVG 2026 aún bloqueado.
+- Se creó Fede_Bootcamp_50_Lesson_Coverage_Reconciliation_v1_2026-12-07.md y matrices Source Coverage v24 / Methodology Status v28.
+- Próxima fase: auditar implementación 2026 en código, enlazar cada gate/regla crítica con tests y la fuente primaria; resolver IFVG body-vs-wick, Asia, CISD, OB, SL/TP/BE, sizing/contract specs, SMT y news gates. Mantener los 50 informes históricos como evidencia de contexto, no como reglas automáticamente vigentes.
