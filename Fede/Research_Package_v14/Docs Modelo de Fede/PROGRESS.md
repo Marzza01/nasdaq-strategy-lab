@@ -622,3 +622,14 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day15 v3 y Day19 v2 corrigen/reconcilian informes previos; Day17 v2 consolida SL/TP; Day28 captions recuperados, IFVG 2026 aún bloqueado.
 - Se creó Fede_Bootcamp_50_Lesson_Coverage_Reconciliation_v1_2026-12-07.md y matrices Source Coverage v24 / Methodology Status v28.
 - Próxima fase: auditar implementación 2026 en código, enlazar cada gate/regla crítica con tests y la fuente primaria; resolver IFVG body-vs-wick, Asia, CISD, OB, SL/TP/BE, sizing/contract specs, SMT y news gates. Mantener los 50 informes históricos como evidencia de contexto, no como reglas automáticamente vigentes.
+
+### 8-dic-2026 ? recuperaci?n IFVG 27 videos y primera revisi?n ASR
+
+- Recuperados y versionados 27/27 captions es-orig de la playlist oficial IFVG; 0 faltantes; hashes y tama?os verificados.
+- Recuperados 60 archivos hist?ricos ?nicos del snapshot local-archive-master en una carpeta separada de referencia; no se mezcl? c?digo hist?rico con producci?n.
+- Nuevas revisiones ASR de h5I5_FT42H8 y mWTGosTpxeg, ambas hist?ricas 2024.
+- Inventario por video: 10 ASR-reviewed, 5 cross-source terminology only, 1 partial visual/ASR y 11 content-review pending.
+- El video Day28/2025 contin?a siendo parte del Bootcamp 50, no de la playlist IFVG de 27.
+- Matrices nuevas: Source Coverage v25 y Methodology Status v29. MASTER_AUDIT secci?n 81.
+- No se cambi? el contrato de la estrategia definitiva 2026. IFVG body-vs-wick y Asia contin?an bloqueados; backtest B-2026 sigue bloqueado.
+- Pr?ximo: revisar los restantes videos de entrada/backtesting de la playlist, comenzando por NRzP1nr1Eyg, 8S2r0eqPt4g, _qu5qA13VHE, 7cpiJbg00J8 y yjWubRmC1wo.

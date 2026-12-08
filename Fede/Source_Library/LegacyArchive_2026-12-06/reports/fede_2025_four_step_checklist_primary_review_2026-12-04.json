@@ -1,0 +1,103 @@
+{
+  "id": "FEDE-2025-FOUR-STEP-CHECKLIST-PRIMARY-REVIEW-2026-12-04",
+  "status": "primary_2025_four_step_checklist_recovered_protected_low_partial",
+  "source": {
+    "title": "The Checklist That Will Make Me Rich",
+    "video_id": "1lyqcNHUeo8",
+    "url": "https://www.youtube.com/watch?v=1lyqcNHUeo8",
+    "uploader": "Fede Esses",
+    "duration_seconds": 1423,
+    "caption_track": "es-orig",
+    "caption_cues": 1414,
+    "last_caption_timestamp": "00:23:34",
+    "sha256": "0fcf02f451be7cd2355daedc99e997bd0c51dcad73082025cfeedb9ecab2dee9"
+  },
+  "four_step_checklist": [
+    {
+      "step": 1,
+      "name": "Daily Bias",
+      "rules": [
+        "Daily Bias is the expected direction of the daily candle.",
+        "A daily close above the previous day's high supports bullish bias; a close below the previous day's low supports bearish bias.",
+        "4H structure and its liquidity levels can supplement or confirm the daily direction."
+      ],
+      "timestamps": [
+        "00:02:00-00:04:00",
+        "00:06:00-00:08:00"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Liquidity Sweep",
+      "rules": [
+        "With bullish bias, seek sell-side liquidity to be taken before a buy; reverse for bearish bias.",
+        "A sweep is price reaching a relevant high/low and failing to continue displacement beyond it.",
+        "Use clear liquidity levels visible on higher timeframes and confirm the event on lower timeframes."
+      ],
+      "timestamps": [
+        "00:08:00-00:10:00",
+        "00:15:00-00:16:00"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Higher-timeframe FVG reaction",
+      "rules": [
+        "Price must react from an FVG of at least 5 minutes.",
+        "The reaction must align with Daily Bias.",
+        "A 30-second FVG is not accepted as the higher-timeframe POI."
+      ],
+      "timestamps": [
+        "00:10:00-00:13:00"
+      ]
+    },
+    {
+      "step": 4,
+      "name": "Lower-timeframe IFVG",
+      "rules": [
+        "Seek IFVG on 1m/2m/3m after the liquidity sweep and HTF FVG reaction.",
+        "Body close through the FVG is required; wick-only penetration is insufficient.",
+        "Require one unique FVG on the path to the liquidity target.",
+        "Enter at the close of the invalidating candle; no pullback is required in this model.",
+        "For a long, stop below the last low; reverse for shorts.",
+        "Prefer a target path without an intervening 5m FVG/POI obstacle."
+      ],
+      "timestamps": [
+        "00:13:00-00:18:00",
+        "00:20:00-00:22:00"
+      ]
+    }
+  ],
+  "protected_low": {
+    "finding": "After a low is swept, price reacts from a 5m FVG and a lower-timeframe IFVG forms; Fede says that low becomes protected.",
+    "timestamps": [
+      "00:15:00-00:16:00"
+    ],
+    "negative_example": "A different low is described as not protected because there was no prior liquidity take; Fede questions buying without a liquidity sweep.",
+    "negative_example_timestamps": [
+      "00:21:00-00:22:00"
+    ],
+    "scope": "Primary 2025 Protected Low evidence only. No symmetric Protected High rule or complete protected-swing lifecycle is established by this video."
+  },
+  "not_mandatory_in_simplified_checklist": [
+    "SMT is mentioned as one of several old checklist concepts but is not one of the four updated required steps.",
+    "The auto-caption phrase 'changing state of delivery' may refer to CISD but is not a mandatory step in the updated four-step list.",
+    "BOS/CHoCH is not a separate numbered step in this simplified checklist, although it appears in the earlier 2024 four-confirmation video and other entry models."
+  ],
+  "performance_and_sizing_claims": {
+    "self_reported_effectiveness_claim": "Above 80%",
+    "recent_example": "7 trades / 5 wins",
+    "position_size_mentioned": "1%",
+    "classification": "Fede's self-reported performance and personal sizing; not independently verified and not universal rules."
+  },
+  "unresolved": [
+    "Whether the 2025 checklist is unchanged in the definitive 2026 model.",
+    "A symmetric Protected High rule is not established by this video.",
+    "Protected swing invalidation, expiry and exact swing-selection rule remain open.",
+    "No universal daily loss limit, fixed R multiple, maximum trade count or objective early-exit threshold is specified."
+  ],
+  "implementation_decision": "Preserve as a 2025 four-step checklist. Record the Protected Low condition as a historical rule candidate, but do not implement a full Protected High/Low detector or change the definitive 2026 model from this source alone.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}

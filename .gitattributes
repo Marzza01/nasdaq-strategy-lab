@@ -1,0 +1,7 @@
+# Preserve exact source bytes for SHA-256-verified recovered material.
+*.zip binary
+*.bundle binary
+*.parquet binary
+*.vtt -text
+Fede/Source_Library/IFVG_Playlist_2024/** -text
+Fede/Source_Library/LegacyArchive_2026-12-06/** -text

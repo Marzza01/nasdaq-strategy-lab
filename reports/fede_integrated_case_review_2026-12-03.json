@@ -4,7 +4,7 @@
     "sweeps": 6,
     "exact_htf_context": 7,
     "gate_status": {
-      "needs_manual_evidence": 7
+      "blocked": 7
     },
     "eligible": 0
   },
@@ -1519,11 +1519,10 @@
         "pullback"
       ],
       "preliminary_gate": {
-        "status": "needs_manual_evidence",
-        "reason": "directional_context_required",
+        "status": "blocked",
+        "reason": "ifvg_definition_unresolved_for_2026",
         "blockers": [
-          "daily_bias_direction",
-          "trade_direction"
+          "Fede Bootcamp Day 28 / historical 2025:unresolved_body_vs_wick"
         ]
       },
       "eligible_for_trade_signal": false,
@@ -3092,11 +3091,10 @@
         "pullback"
       ],
       "preliminary_gate": {
-        "status": "needs_manual_evidence",
-        "reason": "directional_context_required",
+        "status": "blocked",
+        "reason": "ifvg_definition_unresolved_for_2026",
         "blockers": [
-          "daily_bias_direction",
-          "trade_direction"
+          "Fede Bootcamp Day 28 / historical 2025:unresolved_body_vs_wick"
         ]
       },
       "eligible_for_trade_signal": false,
@@ -4799,12 +4797,9 @@
         "pullback"
       ],
       "preliminary_gate": {
-        "status": "needs_manual_evidence",
-        "reason": "directional_context_required",
-        "blockers": [
-          "daily_bias_direction",
-          "trade_direction"
-        ]
+        "status": "blocked",
+        "reason": "asia_window_unresolved",
+        "blockers": []
       },
       "eligible_for_trade_signal": false,
       "eligible_for_backtest": false,
@@ -6573,11 +6568,10 @@
         "pullback"
       ],
       "preliminary_gate": {
-        "status": "needs_manual_evidence",
-        "reason": "directional_context_required",
+        "status": "blocked",
+        "reason": "ifvg_definition_unresolved_for_2026",
         "blockers": [
-          "daily_bias_direction",
-          "trade_direction"
+          "Fede Bootcamp Day 28 / historical 2025:unresolved_body_vs_wick"
         ]
       },
       "eligible_for_trade_signal": false,
@@ -8823,11 +8817,10 @@
         "pullback"
       ],
       "preliminary_gate": {
-        "status": "needs_manual_evidence",
-        "reason": "directional_context_required",
+        "status": "blocked",
+        "reason": "ifvg_definition_unresolved_for_2026",
         "blockers": [
-          "daily_bias_direction",
-          "trade_direction"
+          "Fede Bootcamp Day 28 / historical 2025:unresolved_body_vs_wick"
         ]
       },
       "eligible_for_trade_signal": false,
@@ -15602,11 +15595,10 @@
         "pullback"
       ],
       "preliminary_gate": {
-        "status": "needs_manual_evidence",
-        "reason": "directional_context_required",
+        "status": "blocked",
+        "reason": "ifvg_definition_unresolved_for_2026",
         "blockers": [
-          "daily_bias_direction",
-          "trade_direction"
+          "Fede Bootcamp Day 28 / historical 2025:unresolved_body_vs_wick"
         ]
       },
       "eligible_for_trade_signal": false,
@@ -22389,11 +22381,10 @@
         "pullback"
       ],
       "preliminary_gate": {
-        "status": "needs_manual_evidence",
-        "reason": "directional_context_required",
+        "status": "blocked",
+        "reason": "ifvg_definition_unresolved_for_2026",
         "blockers": [
-          "daily_bias_direction",
-          "trade_direction"
+          "Fede Bootcamp Day 28 / historical 2025:unresolved_body_vs_wick"
         ]
       },
       "eligible_for_trade_signal": false,

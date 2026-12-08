@@ -1,0 +1,3074 @@
+{
+  "archive_purpose": "Immutable Fede-only research/evidence snapshot from local-archive-master. No files were merged into project-main. Source code and tests are included as historical reference only; none were executed or integrated.",
+  "source_branch": "local-archive-master",
+  "source_branch_head": "3193dc87f85ebf26b2cc1d39b0e8178264e86cfa",
+  "project_main_head": "c87c8b9df7c7041e2338330a05578803bf3b3110",
+  "merge_base": "68b38e27bdec0fad5f2b83773ba24ffb267acf49",
+  "created_utc": "2026-12-07",
+  "candidate_paths_before_secret_scan": 381,
+  "included_files": 381,
+  "excluded_secret_pattern_hits": [],
+  "file_count_by_extension": {
+    ".md": 58,
+    ".py": 84,
+    ".zip": 1,
+    ".json": 45,
+    ".jpg": 184,
+    ".png": 1,
+    ".csv": 8
+  },
+  "file_count_by_git_diff_status": {
+    "A": 360,
+    "M": 21
+  },
+  "files": [
+    {
+      "path": "FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_2024_IFVG_ENTRY_TYPES_AND_A_PLUS_CONFIRMATIONS_PRIMARY_REVIEW_2026-12-04.md",
+      "bytes": 6614,
+      "sha256": "23d3d113a4c35ea42dff01eb0b6166c6ff41b149005596d268c3198ad07f9faa",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md",
+      "bytes": 5028,
+      "sha256": "c71e1591c49506084af9dae9e4a298f44cbc4654c6053e3a3760beea729f1bd2",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_2025_DAILY_BIAS_VERSIONED_CALCULATOR_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_2025_DAILY_BIAS_VERSIONED_CALCULATOR_2026-12-04.md",
+      "bytes": 2350,
+      "sha256": "54fec852a7853e7545f0ab9ea144f9bf7f3b27137bc72e57fa142c83aa666001",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_2025_FOUR_STEP_CHECKLIST_PRIMARY_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_2025_FOUR_STEP_CHECKLIST_PRIMARY_REVIEW_2026-12-04.md",
+      "bytes": 5689,
+      "sha256": "93230dd974e46116116b342ed3eab0db30004fd2304676696e0a859928073d1f",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_2025_IFVG_PRIMARY_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_2025_IFVG_PRIMARY_REVIEW_2026-12-04.md",
+      "bytes": 6891,
+      "sha256": "a7686b2ae7cd771c49b332252c514591ad26f8653c97bb598e478be7f2959d4f",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_2026_COMPONENTS_AND_IFVG_AUDIT_2026-11-28.md",
+      "archive_path": "local-archive-master/FEDE_2026_COMPONENTS_AND_IFVG_AUDIT_2026-11-28.md",
+      "bytes": 10838,
+      "sha256": "b871659d995638b242c96908d27469534ccb8d5cde6b2f365eae1a4dc471796d",
+      "git_diff_status": "M",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_2026_HTF_TREND_ALIGNMENT_GATE_2026-12-04.md",
+      "bytes": 2035,
+      "sha256": "5c1b5f1449e47ce52f9cedaae7524edc1791ccb87e0e7d1ed50bbb10be5f8f94",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md",
+      "bytes": 1833,
+      "sha256": "b1a733f9650137d421a55703d665fbbb9a3d0d42554276d78ffb895a281bae8d",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_B2026_CROSS_TIMEFRAME_POI_OVERLAP_AUDIT_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_B2026_CROSS_TIMEFRAME_POI_OVERLAP_AUDIT_2026-12-05.md",
+      "bytes": 5959,
+      "sha256": "547e591b2a4ce2ad691d4b1b33466c3fb37b12ed8523daf3daadb7671e0dc6b7",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_B2026_DEFERRED_CANDIDATE_AUDIT_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_B2026_DEFERRED_CANDIDATE_AUDIT_2026-12-05.md",
+      "bytes": 5731,
+      "sha256": "d88b413b36af5a32518cc3109334f7bc8031091e3d353fe52dcb112a31f748cf",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_B2026_EVENT_197_CHRONOLOGY_REVIEW_2026-12-04.md",
+      "bytes": 3757,
+      "sha256": "905aedc304e436658136270e5a0d7d28285f686b9884b3a2c7a9577a435d0693",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_B2026_IFVG_WICK_BODY_SENSITIVITY_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_B2026_IFVG_WICK_BODY_SENSITIVITY_2026-12-05.md",
+      "bytes": 3906,
+      "sha256": "dca5de38c3320f142f2f948111e343029996b93d4cdfe4536ca87493cc6632bc",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_B2026_SAME_SWEEP_VARIANT_EXPANSION_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_B2026_SAME_SWEEP_VARIANT_EXPANSION_2026-12-05.md",
+      "bytes": 13112,
+      "sha256": "6f4a28a96d6a235ad3d58de364671c9af3b3b315c47c5675796cfb7a74463150",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_B2026_SIX_EVENT_VISUAL_CHRONOLOGY_TRIAGE_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_B2026_SIX_EVENT_VISUAL_CHRONOLOGY_TRIAGE_2026-12-04.md",
+      "bytes": 6359,
+      "sha256": "408abf6536483377954166da04d8a993d750716ccc892b43fc685137fd921816",
+      "git_diff_status": "M",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_B2026_STRUCTURE_SEMANTIC_REVIEW_2026-12-03.md",
+      "archive_path": "local-archive-master/FEDE_B2026_STRUCTURE_SEMANTIC_REVIEW_2026-12-03.md",
+      "bytes": 9915,
+      "sha256": "a1ee41ccf9c40a64a64f5ca04ab2eead93d7c629be3fabc4b740c85e68cc12c0",
+      "git_diff_status": "M",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_B2026_SUBMINUTE_DATA_AVAILABILITY_AUDIT_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_B2026_SUBMINUTE_DATA_AVAILABILITY_AUDIT_2026-12-04.md",
+      "bytes": 3604,
+      "sha256": "ffa703bacce13bdd846083f278561ac83fa7f8c97ed67e1190c4a352f0126d04",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_B2026_TEN_SECOND_CHRONOLOGY_RECHECK_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_B2026_TEN_SECOND_CHRONOLOGY_RECHECK_2026-12-05.md",
+      "bytes": 5329,
+      "sha256": "ee56b687c57401082a07300a6dfa03d47a6600bb33e58e3941062e2c285facaf",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_B2026_TEN_SECOND_PROVENANCE_RECONCILIATION_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_B2026_TEN_SECOND_PROVENANCE_RECONCILIATION_2026-12-05.md",
+      "bytes": 4944,
+      "sha256": "cfedf3d54f23f05b67a216384584bdd87555638715b588086d70cf7f4b8d4854",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_BOOTCAMP_DAY22_DAILY_BIAS_PRIMARY_AUDIO_REVIEW_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_BOOTCAMP_DAY22_DAILY_BIAS_PRIMARY_AUDIO_REVIEW_2026-12-05.md",
+      "bytes": 9986,
+      "sha256": "1158f6bc47e4ea28797fa771aa7acd25741634c33a42830343f51c1c49c4f768",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_BOOTCAMP_DAY22_DESCRIPT_PRIMARY_TRANSCRIPT_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_BOOTCAMP_DAY22_DESCRIPT_PRIMARY_TRANSCRIPT_2026-12-05.md",
+      "bytes": 43603,
+      "sha256": "f0c4957fb25aa2b76dcc7a12bb8e5aa64e4280dc13a414027405f5211eaf3c57",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_BOOTCAMP_DAY22_PRIMARY_VISUAL_ADJUDICATION_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_BOOTCAMP_DAY22_PRIMARY_VISUAL_ADJUDICATION_2026-12-04.md",
+      "bytes": 13209,
+      "sha256": "7a3878afcabee4133dd602647e1a19bfe718af742d9f1d3ca865b8016a8b37a8",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_BOOTCAMP_DAY37_PRIMARY_AUDIO_VISUAL_REVIEW_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_BOOTCAMP_DAY37_PRIMARY_AUDIO_VISUAL_REVIEW_2026-12-05.md",
+      "bytes": 10577,
+      "sha256": "556f47c58776ed6df244e1a045c0f76110a519d8f59dd79434e71e223975b70a",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_BREAKER_SOURCE_GATE_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_BREAKER_SOURCE_GATE_2026-12-04.md",
+      "bytes": 1881,
+      "sha256": "04becfb8a0018595f43fa864c886edaa48e8a56f23b5ad21783c5ba2ace034a0",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_CAUSAL_SWING_BREAK_AUDIT_2026-12-04.md",
+      "bytes": 6002,
+      "sha256": "41f8b826307e24e23d856a4e2489e8e2afa92cc95c69841d29f6baaef6d45d86",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_CISD_PRIMARY_SOURCE_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_CISD_PRIMARY_SOURCE_REVIEW_2026-12-04.md",
+      "bytes": 6158,
+      "sha256": "edf932fa0152d3747cdaac040d298a2f9860079098cebcc2ebad6f31e1ab6893",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md",
+      "bytes": 12024,
+      "sha256": "8f853382c05da105278dc28ab004c1d7d22de487e22876a117b4a33b0de331b8",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_DAILY_BIAS_HTF_CONTEXT_REVIEW_2026-12-04.md",
+      "bytes": 6281,
+      "sha256": "153d313bfa635fa96aec25206c3fd73f76c11ee61c3428ab010b1a54802beaa7",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DAY08_TREND_STRUCTURE_PRIMARY_CROSSCHECK_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DAY08_TREND_STRUCTURE_PRIMARY_CROSSCHECK_2026-12-05.md",
+      "bytes": 4366,
+      "sha256": "371de33725aeabd20f0f98c2861f89d26225fd0a30232148e02f267c912b17b1",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DAY09_STRUCTURE_BREAK_PRIMARY_CROSSCHECK_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DAY09_STRUCTURE_BREAK_PRIMARY_CROSSCHECK_2026-12-05.md",
+      "bytes": 5484,
+      "sha256": "922d3a6e319806e01a5edc784928cecea18c3749c84326a4454b119198dc8ae2",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DAY13_DAY22_DAY26_LIQUIDITY_HIERARCHY_CROSSCHECK_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DAY13_DAY22_DAY26_LIQUIDITY_HIERARCHY_CROSSCHECK_2026-12-05.md",
+      "bytes": 6187,
+      "sha256": "29872ff43033f347fbacc224babe3e9a989879f6e8e1ab6d1f7bb6dcb5f45234",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DAY22_DAILY_BIAS_DESCRIPT_TRANSCRIPT_CROSSCHECK_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DAY22_DAILY_BIAS_DESCRIPT_TRANSCRIPT_CROSSCHECK_2026-12-05.md",
+      "bytes": 9836,
+      "sha256": "e79f0fc2486ba2092bb69e0bca088033f182e92309329036e0eb21bc56608d02",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DAY32_INTERNAL_EXTERNAL_VISUAL_CROSSCHECK_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DAY32_INTERNAL_EXTERNAL_VISUAL_CROSSCHECK_2026-12-05.md",
+      "bytes": 6319,
+      "sha256": "0adb22bc45cba1a365991a76013a0070018edf5623638f7f675ff561b02b79fa",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DAY37_DAY22_BIAS_PRESERVATION_CROSSCHECK_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DAY37_DAY22_BIAS_PRESERVATION_CROSSCHECK_2026-12-05.md",
+      "bytes": 7454,
+      "sha256": "18ec552d562e2501ac05d7f52c7fb2f3589b0c681451381b7fa67462d9314a63",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DAY37_DESCRIPT_TRANSCRIPT_CROSSCHECK_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DAY37_DESCRIPT_TRANSCRIPT_CROSSCHECK_2026-12-05.md",
+      "bytes": 7005,
+      "sha256": "fe8063eaf6c532625fb1b25cc853de6ff3a7ffc2dafd66edd29b110a146fd51b",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DEFINITIVE_2026_DAILY_BIAS_COVERAGE_AUDIT_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DEFINITIVE_2026_DAILY_BIAS_COVERAGE_AUDIT_2026-12-05.md",
+      "bytes": 4109,
+      "sha256": "3f3397f68aeae3b7152fc2bbabe0571cd3d95b12ab4835b1167449ecf62f7a51",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DEFINITIVE_2026_DESCRIPT_CROSSCHECK_2026-12-05.md",
+      "bytes": 7560,
+      "sha256": "2f771cf85028670eeeaa9aeb77f6fc698ace0fd65d9dc4f6b8c3c48fe9ad46a9",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md",
+      "bytes": 30143,
+      "sha256": "5ae2ce21ef01077dc7718d8d1c4d8e7f95d2a202e0f5e73fb8301bec2c1cdb07",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DEFINITIVE_2026_MODEL3_PRIMARY_VISUAL_REVIEW_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_DEFINITIVE_2026_MODEL3_PRIMARY_VISUAL_REVIEW_2026-12-05.md",
+      "bytes": 13065,
+      "sha256": "237fbe543a408a5c88243acccf15e815bb214a80db1bf2736c697bd39fa9e840",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_DEFINITIVE_2026_MODEL_FRAMEWORK_POI_REVIEW_2026-12-04.md",
+      "bytes": 8870,
+      "sha256": "7ee35562eced2fb2b1d44f9e06784c3c46192b6f707de485c979ed63560adc76",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_DEFINITIVE_2026_VISUAL_REVIEW_2026-12-03.md",
+      "archive_path": "local-archive-master/FEDE_DEFINITIVE_2026_VISUAL_REVIEW_2026-12-03.md",
+      "bytes": 4461,
+      "sha256": "45e4481380d4adf09d60a46ed0270e3f1d8e257eca03c4d4b33dab6e08ccd0fd",
+      "git_diff_status": "M",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_F01_03_F01_07_POI_REACTION_TIMEFRAME_CROSSCHECK_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_F01_03_F01_07_POI_REACTION_TIMEFRAME_CROSSCHECK_2026-12-05.md",
+      "bytes": 6654,
+      "sha256": "95e75661927e5fd37c56596f1b11f70e964ee010f8fc3663469799210c43b34a",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_F01_07_HTF_POI_SOURCE_REVIEW_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_F01_07_HTF_POI_SOURCE_REVIEW_2026-12-05.md",
+      "bytes": 8765,
+      "sha256": "51c9feb0d657445957a632a818a682c264e45f96a96cbb647be9ed71641c7519",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_F01_07_SCENARIO_PRECEDENCE_REFINEMENT_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_F01_07_SCENARIO_PRECEDENCE_REFINEMENT_2026-12-05.md",
+      "bytes": 5131,
+      "sha256": "db9f7098ac2fab9ff05620ce49cc3cb687f6cbf2a8971f96fcfd849be39c90c1",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_F01_2026_VISUAL_CROSSCHECK_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_F01_2026_VISUAL_CROSSCHECK_2026-12-04.md",
+      "bytes": 4366,
+      "sha256": "aab28366c1e6bcc73a97b517dd9d7d57d9484147f272c0594958742fb8fe600c",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_F01_HFD_CHRONOLOGY_HANDOFF_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_F01_HFD_CHRONOLOGY_HANDOFF_2026-12-05.md",
+      "bytes": 944,
+      "sha256": "5aefe226156d4feb2a64b56251cda8eb8ab1ce1dc7403a66553c9cc806b77e7c",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_MASTER_AUDIT_ISSUE_DRAFT_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_MASTER_AUDIT_ISSUE_DRAFT_2026-12-05.md",
+      "bytes": 3536,
+      "sha256": "bef409dffdf071f7751cd36e75f0a2f3cbb09ce7426b0ed238a5d7a51c16ecce",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_OB_CISD_ANCHOR_SEPARATION_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_OB_CISD_ANCHOR_SEPARATION_2026-12-04.md",
+      "bytes": 2366,
+      "sha256": "f34888dfd224797003e1312b11676abb027ae1286f2fe535eb95da8d8540c1fc",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_ORDER_BLOCK_PRIMARY_REVIEW_2026-12-04.md",
+      "bytes": 7502,
+      "sha256": "31fce2ea4b2f0f516099db2c2a2792aa7c442479949f285ad34412edf12bc363",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_PRIMARY_RULEBOOK_2026-11-28.md",
+      "archive_path": "local-archive-master/FEDE_PRIMARY_RULEBOOK_2026-11-28.md",
+      "bytes": 23567,
+      "sha256": "be2979bcc8c4bcfe9710e52a9fa02e089c69c951186163938ffd1c3dfae1bb80",
+      "git_diff_status": "M",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_PROTECTED_HIGH_LOW_PRIMARY_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_PROTECTED_HIGH_LOW_PRIMARY_REVIEW_2026-12-04.md",
+      "bytes": 6066,
+      "sha256": "b72cb6eab5fc9434c78faa05dede408c1c8f5f9c4faf878a451b04095f40e568",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_PROTECTED_SWING_F01_CROSSCHECK_2026-12-05.md",
+      "archive_path": "local-archive-master/FEDE_PROTECTED_SWING_F01_CROSSCHECK_2026-12-05.md",
+      "bytes": 4537,
+      "sha256": "4721289150b651a30e150ea89ec7b138bcac18e35a353f7900297dce617182de",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_PROTECTED_SWING_SOURCE_PROTOCOL_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_PROTECTED_SWING_SOURCE_PROTOCOL_2026-12-04.md",
+      "bytes": 1994,
+      "sha256": "fc7adad6d7bba704113025dd147530a7a24dc38fab36f1165b72b5ba16dd23a1",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_SERIAL_EXECUTION_AND_RECOVERY_PROTOCOL_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_SERIAL_EXECUTION_AND_RECOVERY_PROTOCOL_2026-12-04.md",
+      "bytes": 3634,
+      "sha256": "c48df596053ef376a1f05ee1cac21a777d3f04da19571c8c965069e6a3d995b9",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_SMT_PRIMARY_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_SMT_PRIMARY_REVIEW_2026-12-04.md",
+      "bytes": 4610,
+      "sha256": "3c9f43553241a6e8ccb1a6f109e3b9f73cdfb1c28a581398d50a5412b6e678d0",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_STRUCTURE_EXTERNAL_INTERNAL_PRIMARY_REVIEW_2026-12-04.md",
+      "bytes": 11603,
+      "sha256": "b1b9dfdee95e2a090b21dbbea6cfe9455e9d6fce028a50101f535760b1f1ddab",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md",
+      "bytes": 6313,
+      "sha256": "7dc3c4f02931841e257db1d90abda69d1633dd5f57ea009676a39559a7e3c114",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md",
+      "archive_path": "local-archive-master/FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md",
+      "bytes": 2632,
+      "sha256": "67441b7415cbb6e2eb7000eb2af2e90b762e4dc249fd392a7476a6aea30936c7",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "fede_2025_bootcamp_bias_guard.py",
+      "archive_path": "local-archive-master/fede_2025_bootcamp_bias_guard.py",
+      "bytes": 1445,
+      "sha256": "15eade57f55539f17784d979facdc02d9616ecf6d1a5d6dd52680e540abf2e25",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_2026_htf_alignment.py",
+      "archive_path": "local-archive-master/fede_2026_htf_alignment.py",
+      "bytes": 2801,
+      "sha256": "2c2b8a8dffb6944cff1e14fea8b8058d9089176c58bfd87217bc082441d66cf4",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_2026_ifvg.py",
+      "archive_path": "local-archive-master/fede_2026_ifvg.py",
+      "bytes": 10085,
+      "sha256": "ffddbe239fb39012bd91c18e4f2d6a340b817261afcb8fd6bbb9eaa430d54544",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_2026_scenario_precedence.py",
+      "archive_path": "local-archive-master/fede_2026_scenario_precedence.py",
+      "bytes": 2655,
+      "sha256": "b4cafa2b2a35bd25404d2e7ddb9bd12c4e66082edecc875bfaedc1218c866037",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_b2026_cross_timeframe_poi_overlap.py",
+      "archive_path": "local-archive-master/fede_b2026_cross_timeframe_poi_overlap.py",
+      "bytes": 15474,
+      "sha256": "30335e4bc354ea8245b196d136fe1f10c0a24359189cae9bc0987c04fdf72c1b",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_b2026_deferred_candidate_audit.py",
+      "archive_path": "local-archive-master/fede_b2026_deferred_candidate_audit.py",
+      "bytes": 22745,
+      "sha256": "acc672dca6303b0bcf7338677e7ec3364184fda9f1f375bfe4ab11dc28a494b5",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_b2026_ifvg_wick_body_sensitivity.py",
+      "archive_path": "local-archive-master/fede_b2026_ifvg_wick_body_sensitivity.py",
+      "bytes": 15240,
+      "sha256": "b2a98268b3dcd76ec6380e040c6fa68ba42fb4237ce91e02cb70330cb0b0272a",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_b2026_manual_adjudication_packet.py",
+      "archive_path": "local-archive-master/fede_b2026_manual_adjudication_packet.py",
+      "bytes": 14071,
+      "sha256": "4a3bfcced1fdca0bc5feb3b135cfa9b5aabc418afa3ff8cecb0ebc5a191ec022",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_b2026_priority_chronology_audit.py",
+      "archive_path": "local-archive-master/fede_b2026_priority_chronology_audit.py",
+      "bytes": 13886,
+      "sha256": "ffee5c9b47eff88245449e3bee5fcfd8a421de007769a9d9df2656cee807af4e",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_b2026_priority_event_time_context.py",
+      "archive_path": "local-archive-master/fede_b2026_priority_event_time_context.py",
+      "bytes": 21047,
+      "sha256": "a8bce4abed9a3b06d8a8e2c5e9ef1d4b6c16f1bb45c9e83030555df590a5ecec",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_b2026_priority_reclaim_latency_audit.py",
+      "archive_path": "local-archive-master/fede_b2026_priority_reclaim_latency_audit.py",
+      "bytes": 22234,
+      "sha256": "98ef99607d517abe0090cef29a44ed347734ef10c8832069433fae39ff6ef7a1",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_b2026_same_sweep_variant_expansion.py",
+      "archive_path": "local-archive-master/fede_b2026_same_sweep_variant_expansion.py",
+      "bytes": 43583,
+      "sha256": "8441d7e3d5f2d6b6eecff70105af2a2dc502d9535294f74e23e7a4afe8293e54",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_b2026_ten_second_chronology_audit.py",
+      "archive_path": "local-archive-master/fede_b2026_ten_second_chronology_audit.py",
+      "bytes": 20080,
+      "sha256": "f0ad8260e996c5c70a4fdc0e133bdf3bb8d8ac742c7191ba73f5351ada0f1a3a",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_b2026_ten_second_provenance_reconciliation.py",
+      "archive_path": "local-archive-master/fede_b2026_ten_second_provenance_reconciliation.py",
+      "bytes": 17773,
+      "sha256": "8465f4ad3444d60eed62e2d6896be1fad98e2b60b75122056bdf2a84980e221d",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_b2026_tick_chronology.py",
+      "archive_path": "local-archive-master/fede_b2026_tick_chronology.py",
+      "bytes": 2579,
+      "sha256": "c1519123c237f9562545325cb01761c833c09775811bb4c0d0a28e70b82fff47",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_breaker_source_gate.py",
+      "archive_path": "local-archive-master/fede_breaker_source_gate.py",
+      "bytes": 5151,
+      "sha256": "31561959db5b13cfeb126419ca3f3952cccd215b4e78b506e0fb36e271f1d996",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_causal_swing_break_audit.py",
+      "archive_path": "local-archive-master/fede_causal_swing_break_audit.py",
+      "bytes": 9866,
+      "sha256": "0791c22fa4b4f7494b7aa61747b5103bfbbbacdc520b95457fe759e7f5fc48f3",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_daily_bias_2025.py",
+      "archive_path": "local-archive-master/fede_daily_bias_2025.py",
+      "bytes": 5328,
+      "sha256": "7441b5d6ed94ec6f70910cf65f28863f0329a480d3a1daadd190497e7220e558",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_f01_07_scenario_precedence_refinement.py",
+      "archive_path": "local-archive-master/fede_f01_07_scenario_precedence_refinement.py",
+      "bytes": 17615,
+      "sha256": "60c6187c0ebfa3b3ea32381cc389183f10cc872a691680e8618b42b9479c8af8",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_f01_bootcamp_caption_availability.py",
+      "archive_path": "local-archive-master/fede_f01_bootcamp_caption_availability.py",
+      "bytes": 3638,
+      "sha256": "e7756e25e478021d1b3a8cb07a8d1c462ec7578ae92f39fbb7bc3ca7a58b02e4",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_f01_sep25_bar_reconciliation.py",
+      "archive_path": "local-archive-master/fede_f01_sep25_bar_reconciliation.py",
+      "bytes": 3928,
+      "sha256": "f8dfbdeb3e9b95292fd6b90302151ec19020f96f02d3e6c4c394b8eb695cf8f7",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_ifvg_playlist_caption_sources_2026-12-04.zip",
+      "archive_path": "local-archive-master/fede_ifvg_playlist_caption_sources_2026-12-04.zip",
+      "bytes": 1063871,
+      "sha256": "17c3536ec42a367903a866a8a9b545a87b0b48823d4583b725bc6d537ecbc9ac",
+      "git_diff_status": "A",
+      "extension": ".zip"
+    },
+    {
+      "path": "fede_ob_cisd_anchor_separation.py",
+      "archive_path": "local-archive-master/fede_ob_cisd_anchor_separation.py",
+      "bytes": 7578,
+      "sha256": "f4fcfd8c9ee4df0c0179547ea80057b9e8514e2f0f02c850d26cdfa0be99fdaa",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_primary_caption_audit.py",
+      "archive_path": "local-archive-master/fede_primary_caption_audit.py",
+      "bytes": 31172,
+      "sha256": "6ed8fd87faf504a77da361e325970d028ad0825073ba6c92066fb56ece5dba58",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "fede_protected_swing_source_protocol.py",
+      "archive_path": "local-archive-master/fede_protected_swing_source_protocol.py",
+      "bytes": 6532,
+      "sha256": "05ea629fbff96b12f1cfb8b2663f05f84a83ad3004ff710b8c04b5704db81695",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "reports/fede_2024_ifvg_entry_types_a_plus_confirmations_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_2024_ifvg_entry_types_a_plus_confirmations_2026-12-04.json",
+      "bytes": 6152,
+      "sha256": "4c4a732ceec78e6133a4111e80de65d973ab822e99ddfea31d5c552075824f61",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_2024_ifvg_strategy_primary_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_2024_ifvg_strategy_primary_review_2026-12-04.json",
+      "bytes": 5249,
+      "sha256": "7a6a713007516050460ac109281f597c1f09cf03fd43f3f9c797e1e6de977505",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0240.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0240.jpg",
+      "bytes": 134124,
+      "sha256": "704471c418fdd986a11f614c6551c704f4aaf80b335bf8ec8d5d5f93ebcfdfce",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0257.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0257.jpg",
+      "bytes": 128380,
+      "sha256": "8b61a9f21919b9864944787081d176f3b0042e3307ccbf581ee5c49bee8b3a38",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0508.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0508.jpg",
+      "bytes": 133558,
+      "sha256": "a26ed46d430950939348a27be91374286451435854ca5f6ac6a9c2787929f31d",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0620.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0620.jpg",
+      "bytes": 131754,
+      "sha256": "d23460bb58c3e4bc141b7f988975eb3a1dc6c1f68eff5b28b501bc7ea241f64e",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0658.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0658.jpg",
+      "bytes": 146917,
+      "sha256": "98eeaf833cad4f580af3d6f1e2ae9a9af085fd8edbb48555ca70cc143607f9e7",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0731.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0731.jpg",
+      "bytes": 142562,
+      "sha256": "d2af2685a604e8dd7aee9982fe6f4052abbd294639e5737fae22fd9124ff55e9",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0831.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0831.jpg",
+      "bytes": 153632,
+      "sha256": "67faba04fba41eef776f0dc7c8fcab01fbe540c2ba93a78c5046f5dcb340d66e",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0908.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_0908.jpg",
+      "bytes": 128077,
+      "sha256": "3baaa38e007cd67a6271b8e1c0fb86cbcd2a796da74a4142752bc4a7c48f9f02",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_1519.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_1519.jpg",
+      "bytes": 146696,
+      "sha256": "f6a7549374c0f673a816e19f9c055cac83d6bcd97705a96e7ca8a23377fd9c78",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_1540.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_checklist_july_visual_evidence_2026-12-05/frames/fede_2025_checklist_july_1540.jpg",
+      "bytes": 149360,
+      "sha256": "3580b3a1352027034c44d24a3f217a06ffa3a3b5f0dee9dc39f00f7b2c0ca54b",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json",
+      "archive_path": "local-archive-master/reports/fede_2025_checklist_july_visual_evidence_2026-12-05/manifest.json",
+      "bytes": 5902,
+      "sha256": "9b024f22e57319ebaf68aa918f9433c31368e133e3a529ca63fe852db445a99b",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_0225.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_0225.jpg",
+      "bytes": 358979,
+      "sha256": "65e0c146cde5acd177b9b6d57ea0444b9c611948080686711b492a3a5d8ad0e0",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_0249.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_0249.jpg",
+      "bytes": 389275,
+      "sha256": "b75b9c9b50673cfb5daccf255b76fefba6852f7c7c1c7e3e0e07993e9fd1d446",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_0548.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_0548.jpg",
+      "bytes": 444114,
+      "sha256": "1fa2db0f1cc218b1cb119370941fa618b0024b8bd632ee00b40f8578ebf0c533",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_0638.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_0638.jpg",
+      "bytes": 424016,
+      "sha256": "7bc8f76e83a8bcdd7dfc102704a4f123c5756dce81a4c120b9ac37b62844f313",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_0714.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_0714.jpg",
+      "bytes": 426527,
+      "sha256": "80fdf0477bfe55fa1f28ed2cf599ef737be852e1fd4fa7cd39969308f5a8725e",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_1243.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_1243.jpg",
+      "bytes": 429035,
+      "sha256": "44e86aa611fd8f514f4f4b453b70a04e2612b7254f505c086d2f65d66d17f129",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_2146.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_2146.jpg",
+      "bytes": 368675,
+      "sha256": "c9f1a4b40573d6289f21c4d0ab1050096e63bd66c43524f939f0fd1e90c281da",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_2224.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_2224.jpg",
+      "bytes": 397376,
+      "sha256": "df0ef5da39200f6dffc24e2bfd6585746afc323fd7e3439601b228e02b5aa12e",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_2323.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_2323.jpg",
+      "bytes": 376107,
+      "sha256": "1686c0bc0a6104a68d9832b7ef6740f7afb10d44a17517d199895424e8bc8ff4",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_2618.jpg",
+      "archive_path": "local-archive-master/reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/frames/fede_2025_entry_methods_june_2618.jpg",
+      "bytes": 426374,
+      "sha256": "262114ba58e1d0cec02eb7e33abba8f33e0035ef30090784872b3e57bdd304f7",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json",
+      "archive_path": "local-archive-master/reports/fede_2025_entry_methods_june_visual_evidence_2026-12-05/manifest.json",
+      "bytes": 5921,
+      "sha256": "afecb18b37fd0e85181bb3d1126d25ae0c905bc56e698de5d2ca56334c73589e",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_2025_four_step_checklist_primary_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_2025_four_step_checklist_primary_review_2026-12-04.json",
+      "bytes": 4757,
+      "sha256": "6e1f4c4a014b57f9617aefcdf856508686849e8e7821f76d14e4bbe553886b22",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_2025_ifvg_primary_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_2025_ifvg_primary_review_2026-12-04.json",
+      "bytes": 5518,
+      "sha256": "69bc2ff2538ae00021d2eed8eedf97ca5862b88277a48528a160f2ad697afce8",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197_rendered.png",
+      "archive_path": "local-archive-master/reports/fede_b2026_chart_review_v2/at_ifvg/2026-07-31_ny_am_0930_1100_prev_week_low_1m_context_197_rendered.png",
+      "bytes": 42464,
+      "sha256": "755e82a92aaf720da1d35a5f548b2024029601af0d75d5dc59e7d44677b2c223",
+      "git_diff_status": "A",
+      "extension": ".png"
+    },
+    {
+      "path": "reports/fede_b2026_cross_timeframe_poi_overlap_2026-12-05.json",
+      "archive_path": "local-archive-master/reports/fede_b2026_cross_timeframe_poi_overlap_2026-12-05.json",
+      "bytes": 16096,
+      "sha256": "aeefe066840a0209660299b9ca5f8f5a787655cb3e1f5838822b433738fb214d",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_b2026_deferred_candidate_audit_2026-12-05.json",
+      "archive_path": "local-archive-master/reports/fede_b2026_deferred_candidate_audit_2026-12-05.json",
+      "bytes": 11394,
+      "sha256": "ed86a481b17e4a855091379d6cc07042c873b145eeeafc573c9a0dc2c0754fbd",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_b2026_event_197_chronology_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_b2026_event_197_chronology_review_2026-12-04.json",
+      "bytes": 3662,
+      "sha256": "e358319d65741c04d4d496af1617658c1525ea5e79db40faef18a34be0d1248c",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_b2026_ifvg_wick_body_sensitivity_11_variants_2026-12-05.csv",
+      "archive_path": "local-archive-master/reports/fede_b2026_ifvg_wick_body_sensitivity_11_variants_2026-12-05.csv",
+      "bytes": 8775,
+      "sha256": "c29e2585955c269c1f14eba0cd1e54f1aba8c5c2e7068907829840cfdda6912d",
+      "git_diff_status": "A",
+      "extension": ".csv"
+    },
+    {
+      "path": "reports/fede_b2026_ifvg_wick_body_sensitivity_2026-12-05.json",
+      "archive_path": "local-archive-master/reports/fede_b2026_ifvg_wick_body_sensitivity_2026-12-05.json",
+      "bytes": 21263,
+      "sha256": "8a7b4f5a38fbbd1a5392052168fa30512985981dd7291fe576201fbfc7ad8b82",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_b2026_manual_adjudication_packet_6_unique_11_variants_2026-12-05.csv",
+      "archive_path": "local-archive-master/reports/fede_b2026_manual_adjudication_packet_6_unique_11_variants_2026-12-05.csv",
+      "bytes": 14128,
+      "sha256": "7c37fb44d354e858b4294b698f1b4b40b0bc2684458bd14fe99ef6bcc6955216",
+      "git_diff_status": "A",
+      "extension": ".csv"
+    },
+    {
+      "path": "reports/fede_b2026_manual_adjudication_template_6_unique_11_variants_2026-12-05.csv",
+      "archive_path": "local-archive-master/reports/fede_b2026_manual_adjudication_template_6_unique_11_variants_2026-12-05.csv",
+      "bytes": 2936,
+      "sha256": "a80eea81912897d9d41ee71acc0674c3e8a6078364e943eb0e19a984580e01ac",
+      "git_diff_status": "A",
+      "extension": ".csv"
+    },
+    {
+      "path": "reports/fede_b2026_priority_chart_index_v3_11_variants_2026-12-05.csv",
+      "archive_path": "local-archive-master/reports/fede_b2026_priority_chart_index_v3_11_variants_2026-12-05.csv",
+      "bytes": 4092,
+      "sha256": "09bdafba780e630c95e3031b64a44594766c539b2d399ebcb475485c5175579d",
+      "git_diff_status": "A",
+      "extension": ".csv"
+    },
+    {
+      "path": "reports/fede_b2026_same_sweep_chronology_11_variants_2026-12-05.csv",
+      "archive_path": "local-archive-master/reports/fede_b2026_same_sweep_chronology_11_variants_2026-12-05.csv",
+      "bytes": 13356,
+      "sha256": "2ae4fc5ee56c5fd66747a92492ebe9c13722dc4f3da01106ab34693f87a30cd4",
+      "git_diff_status": "A",
+      "extension": ".csv"
+    },
+    {
+      "path": "reports/fede_b2026_same_sweep_event_time_context_6_unique_2026-12-05.csv",
+      "archive_path": "local-archive-master/reports/fede_b2026_same_sweep_event_time_context_6_unique_2026-12-05.csv",
+      "bytes": 11221,
+      "sha256": "cd285d67cc7b1537758d7cdd9b4fd1f96de37c61e10589efd7434e9136856775",
+      "git_diff_status": "A",
+      "extension": ".csv"
+    },
+    {
+      "path": "reports/fede_b2026_same_sweep_variant_chart_index_11_2026-12-05.csv",
+      "archive_path": "local-archive-master/reports/fede_b2026_same_sweep_variant_chart_index_11_2026-12-05.csv",
+      "bytes": 10031,
+      "sha256": "eb8189652da2212236b9f4d539eb0c5039848ae17341e5e3e27313e4ab27934b",
+      "git_diff_status": "A",
+      "extension": ".csv"
+    },
+    {
+      "path": "reports/fede_b2026_same_sweep_variant_expansion_2026-12-05.json",
+      "archive_path": "local-archive-master/reports/fede_b2026_same_sweep_variant_expansion_2026-12-05.json",
+      "bytes": 118584,
+      "sha256": "30f79484cd13c72609db9b5bd0a5f633646d149be26328096e0f1c9099248bfc",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_b2026_six_event_visual_chronology_triage_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_b2026_six_event_visual_chronology_triage_2026-12-04.json",
+      "bytes": 15197,
+      "sha256": "792bc275d79ce7017e602527f51d81cba52576f6d84fb19ab8708b6270d7fa8e",
+      "git_diff_status": "M",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_b2026_subminute_data_availability_audit_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_b2026_subminute_data_availability_audit_2026-12-04.json",
+      "bytes": 3139,
+      "sha256": "d3b6a61a6ae19a19b2360cb93708a58ea6dc81e82e8fb348700078800f6c8afa",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_b2026_ten_second_chronology_audit_2026-12-05.json",
+      "archive_path": "local-archive-master/reports/fede_b2026_ten_second_chronology_audit_2026-12-05.json",
+      "bytes": 8487,
+      "sha256": "4687fd81674b5c94f56f5661113cdbbe491453ffa7f2424a5667cfebfdfc4b94",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_b2026_ten_second_event_bars_2026-12-05.csv",
+      "archive_path": "local-archive-master/reports/fede_b2026_ten_second_event_bars_2026-12-05.csv",
+      "bytes": 2780,
+      "sha256": "240c51f37e397d4e141d7a8b00ee5072fab5b120d38ca72fed32eae2a2b6526e",
+      "git_diff_status": "A",
+      "extension": ".csv"
+    },
+    {
+      "path": "reports/fede_b2026_ten_second_provenance_reconciliation_2026-12-05.json",
+      "archive_path": "local-archive-master/reports/fede_b2026_ten_second_provenance_reconciliation_2026-12-05.json",
+      "bytes": 11284,
+      "sha256": "fe77e07ee340a5e238f105e2024887a0025e51e4e95be036c5a9b78d92442c06",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_breaker_source_gate_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_breaker_source_gate_2026-12-04.json",
+      "bytes": 4016,
+      "sha256": "2bace0c1cd2106db9457121c6b626623ed9cb84c8e81aa0a7d7b1399535e4dea",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_causal_swing_break_audit_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_causal_swing_break_audit_2026-12-04.json",
+      "bytes": 416750,
+      "sha256": "7415538bbf0ca901cd0fc321e9c367880f902f6ba69c03610929c6f08dcf43ce",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_cisd_primary_source_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_cisd_primary_source_review_2026-12-04.json",
+      "bytes": 5507,
+      "sha256": "bda70968831d12b32affceeeb34c0f8931106d88db62cb09add902d94cea8274",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_daily_bias_htf_context_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_daily_bias_htf_context_review_2026-12-04.json",
+      "bytes": 4616,
+      "sha256": "51441e8bbd22978ca24b8ccba227f72e4349582921d1c7ec196e6d5d95906211",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000158.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000158.jpg",
+      "bytes": 174906,
+      "sha256": "0f537c0f6e39214447d8a9c79fb6aee01d1346be7f273db6b1f424c37ce325e9",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000239.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000239.jpg",
+      "bytes": 168349,
+      "sha256": "d1512222af57c2353acb4db75b14916ca79d9da44cb232f358484ede33538891",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000416.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000416.jpg",
+      "bytes": 192723,
+      "sha256": "a2daa1736cb4e6059dffd63578ca29b7518573e3345b57e4d88942b84ad104dc",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000642.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000642.jpg",
+      "bytes": 197622,
+      "sha256": "19fb4a5995deda61ab4f1560b6809ecc89bde407ec79016a33997777c593dffb",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000800.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000800.jpg",
+      "bytes": 204176,
+      "sha256": "2c6622030ff7a5682fb194c392000ceaa117f28438ceaa778ce162cd938a670d",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000924.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_000924.jpg",
+      "bytes": 209786,
+      "sha256": "199162cc46c41981b85044f8900a78ef7ce18e20b38c3cb9912fffa1e946cf1c",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001010.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001010.jpg",
+      "bytes": 210153,
+      "sha256": "250f8589bb37ccade26ba677654328192aa9eaa70f0af6a6f11e70592f8e964f",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001035.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001035.jpg",
+      "bytes": 170612,
+      "sha256": "c86fc722ad9622acd47da4aa7c9e9fc533a20d46668d3c602b3348b95f907dc8",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001257.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001257.jpg",
+      "bytes": 160545,
+      "sha256": "bf755f7f3586d5f12f78fde7c3510744ebbbf2c26b324eaf667e3c69fd2193a8",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001325.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001325.jpg",
+      "bytes": 177611,
+      "sha256": "7619a4d9081df35a2df7fedf4f11ffb38c86a84b41ecfc56cb9a553d835a74dc",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001509.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001509.jpg",
+      "bytes": 160022,
+      "sha256": "ee90d38bb83d543af62d7a75ca93fc6836d2d245f40766e9547c4232a5307f42",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001531.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001531.jpg",
+      "bytes": 164365,
+      "sha256": "c0fb11a5d5c5ea173d310653bf847715c05e3162231455f5afe37e2878222366",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001606.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001606.jpg",
+      "bytes": 157258,
+      "sha256": "89d277ff48b465047c44e308f64470d2b91b6b54e97c2cb530f6842243f3b1c0",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001703.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001703.jpg",
+      "bytes": 179051,
+      "sha256": "d63cd63b8bf2003611e36b8876d97f3649633c7ac982e563581cd5e51e6985c6",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001722.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001722.jpg",
+      "bytes": 165203,
+      "sha256": "f4f46b48d80b31122622c84340a47d789d33417dc2187d8dd47cfbd5339129de",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001742.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001742.jpg",
+      "bytes": 159609,
+      "sha256": "c5aae211ffaadef8760546ee666ef68c828147ea9269bcfd8ac969b2cf334232",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001921.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_001921.jpg",
+      "bytes": 169180,
+      "sha256": "00cf290f489681f1aee28410aad351fcfc5071e70660685bb1414ddd7f8f0b5e",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002000.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002000.jpg",
+      "bytes": 153551,
+      "sha256": "b043d3457a7d7327755cc9042a9661650c9471017348d5c768d893cb5f409953",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002350.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002350.jpg",
+      "bytes": 150440,
+      "sha256": "8cecdc18f29e85eb8cc8bcc976a036d71675fa973b7ec1aa52194a05c16c0720",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002450.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002450.jpg",
+      "bytes": 158024,
+      "sha256": "6a485839dc1145a19f17a26f1bf7987deee4fed1ed90c9a1d69ebb327af2144b",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002520.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002520.jpg",
+      "bytes": 189591,
+      "sha256": "ecae640db214f08887fe2e126928128433e30909321588f772a0e5407e759e78",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002550.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002550.jpg",
+      "bytes": 217359,
+      "sha256": "4e89dc5296a342206be7e6a8477345a4af3e2fdbe13a262f67e0b9a943b8c1a2",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002755.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_002755.jpg",
+      "bytes": 187232,
+      "sha256": "6476417eb7dbb6e1a6657fd8662d4850f919f52055b5b2a7163b20679917d202",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_003100.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_003100.jpg",
+      "bytes": 186941,
+      "sha256": "ed3528e4211c4f0d5e10bfc58c3433d63731bc236ce019c4193353efd40855d6",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_003200.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_003200.jpg",
+      "bytes": 165065,
+      "sha256": "e0a592c2cd11fc1621eeb36430399d4ebad6948638418693fd085b19aad0b89b",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_003220.jpg",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/frames/day22_003220.jpg",
+      "bytes": 158220,
+      "sha256": "3f624f40e3f00211e35bdcfdb4a43777aab2fd510405d78ca73715848a26e957",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json",
+      "archive_path": "local-archive-master/reports/fede_day22_primary_visual_evidence_2026-12-04/manifest.json",
+      "bytes": 14138,
+      "sha256": "0c3f38abc4d2d183f0e1654a3ab5d61c5501e35e867afc8a2415dcb2bb69d5a9",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0640.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0640.jpg",
+      "bytes": 158341,
+      "sha256": "eedc5e1c5e68fe9025d10374ce275af538de188621f6010773138f86618c1867",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0650.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0650.jpg",
+      "bytes": 172768,
+      "sha256": "d933a99d80c7d671368447e17b7a6f02cc3f66e0f3fef837c1ddaa2afdbe3b0f",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0700.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0700.jpg",
+      "bytes": 158203,
+      "sha256": "c151f2dde7751c1a3822ae87aeb505cf91e884aaceef65bd7ccddfda437e41d8",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0710.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0710.jpg",
+      "bytes": 160965,
+      "sha256": "9b008d495ff364f18cd1627828718ed996a036d7166ca26346f37ee6a79c2fbb",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0715.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0715.jpg",
+      "bytes": 149446,
+      "sha256": "09614e53eda00dbfc548525ddae2d1fccf9b2b6642e6222318f95024b90c1917",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0720.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0720.jpg",
+      "bytes": 139177,
+      "sha256": "54dd2772056191859457ec1b00047271c874bee174bbe29282fc38c5e23d8d4e",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0725.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0725.jpg",
+      "bytes": 164320,
+      "sha256": "97d0b40f6a77528fd670164a03472288c41ce7f9ea0028ef57346237b2cbd7fe",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0730.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0730.jpg",
+      "bytes": 171181,
+      "sha256": "01b220ec98211873d171d4dd18802a70b97fc424e67af57b1e88750d1297175d",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0735.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0735.jpg",
+      "bytes": 181007,
+      "sha256": "7435a20416fcc4e4a3cd2e892919e161fcc4e556e99b27cfabbedbf19753d389",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0740.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0740.jpg",
+      "bytes": 187271,
+      "sha256": "3340e753fab1126f876847a67b2353592a7702937a4675e5141fb4097d9b4e03",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0745.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0745.jpg",
+      "bytes": 171997,
+      "sha256": "94587310a9a02a708cfd1a70fb208356dd73c1e6e9533bfff8575a97f9df85a6",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0750.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0750.jpg",
+      "bytes": 188487,
+      "sha256": "248f694527b6c1f2bd9d338b8ed2ded3ebddd08f94ef48f882c5a2adbca6b81b",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0755.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0755.jpg",
+      "bytes": 186540,
+      "sha256": "27026c63988d676482abc3ed0bad66e506ef45069effc8dda3acc3270ad218d4",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0800.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0800.jpg",
+      "bytes": 187937,
+      "sha256": "3254b5a95328da80ed3cdb15feaf1b04c0192d611b04bc762aa69a19692d343c",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0805.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0805.jpg",
+      "bytes": 184156,
+      "sha256": "8cb876ece06f18b13cd23513971299b92f4a62fe597fd8246e94b7288dedae65",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0810.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0810.jpg",
+      "bytes": 183204,
+      "sha256": "0c6e9dc44b2ba8e1ed109c6fa4de3bfbb72b06babf5ff3ed5216bd218139fcaf",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0813.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0813.jpg",
+      "bytes": 186638,
+      "sha256": "72447b50a50f4226f3a80709b731aea2d1fa9ce295aac616fb56706d0d0190e7",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0815.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0815.jpg",
+      "bytes": 192087,
+      "sha256": "9d34fa1fdc7268e0bec89190b93b379359578d05f890c83e81243e640a62d0c2",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0820.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0820.jpg",
+      "bytes": 189840,
+      "sha256": "99d2f18068b9f45976d083ef6a70d51d46135be499f3154c081d031d4d4321ce",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0825.jpg",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/frames/day32_0825.jpg",
+      "bytes": 198733,
+      "sha256": "444225d78b0380aeb4cff421a37d802351880f2903bf81a75fa69be121548ed6",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day32_structure_external_visual_evidence_2026-12-05/manifest.json",
+      "archive_path": "local-archive-master/reports/fede_day32_structure_external_visual_evidence_2026-12-05/manifest.json",
+      "bytes": 9973,
+      "sha256": "3703e3a04099c16f95d28da24350a06dd5592ba2eb4854e990725daa6795a1d5",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000135.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000135.jpg",
+      "bytes": 153014,
+      "sha256": "7314f967eb442a2d4c4001207ad649b7529cb4601be710750abdd7685e80a22e",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000215.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000215.jpg",
+      "bytes": 181012,
+      "sha256": "83a3975a09cc93d20b475ddeb54151f6d2e5040f4421343c3353a0ae3d977f81",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000255.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000255.jpg",
+      "bytes": 178405,
+      "sha256": "242f3550a76022230b36500ccb63c35961e86a72f799b255222e27a66dab83a4",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000355.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000355.jpg",
+      "bytes": 191291,
+      "sha256": "7c517fc81b40606b3c170e31886c719265c852fc82d29753e22b286119b7779c",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000408.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000408.jpg",
+      "bytes": 195029,
+      "sha256": "3fa5ae189710fa44fdf50b737fcf0c5e011c98e558e383afffc213505c76a4bd",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000528.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000528.jpg",
+      "bytes": 193733,
+      "sha256": "fe27b7353c714142fe982b5f5200233d4a5631c1e8d09ca62a4fd3925f0fd586",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000700.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000700.jpg",
+      "bytes": 198778,
+      "sha256": "b99544a76bc69a2d5a2fda704fa95a6d04324693c69edcb11f6f0913e4d9f06d",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000854.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000854.jpg",
+      "bytes": 188852,
+      "sha256": "4ca1b0e1973c356c488eab4f9cd7e0cfc7d84fe87d8166dcad7429ebed9ae663",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000928.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_000928.jpg",
+      "bytes": 202177,
+      "sha256": "7f6da8488adc6c60f110bf8c2dd4aef7614e59938c757a03323400a68a8ba490",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001140.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001140.jpg",
+      "bytes": 195165,
+      "sha256": "ac5789ed827bbae712c80793cadb3fbb54602ce13936acf73b96bc37cfb5dbd5",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001210.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001210.jpg",
+      "bytes": 202366,
+      "sha256": "6a3af690af67df562c0fd6979f834eb16463b86ec3eff6af05bc9ea0e4ded797",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001309.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001309.jpg",
+      "bytes": 192291,
+      "sha256": "dd01a18d6fddbd659a53deb1ac9597b5c92a79144272c8850a1fc94a4668c9e5",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001411.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001411.jpg",
+      "bytes": 178521,
+      "sha256": "abc5b9d666f108f3d3779e13701505c865b5725b9f66eaab99aee34a421dd1a2",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001511.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001511.jpg",
+      "bytes": 220335,
+      "sha256": "d0683be9d11649bfacc75eb0b41b9cbbfc8adeed1b580e81c28ecf2eb7a746cf",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001731.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001731.jpg",
+      "bytes": 201166,
+      "sha256": "55da7ad3cdcbb250357d196e41ca70f45c49f3d00a4b549efbee901339936dcc",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001816.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001816.jpg",
+      "bytes": 205988,
+      "sha256": "d26b0fc0a20ab61b4f24839f256c5cea7251681c06396242bb6a5791d70709b2",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001915.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001915.jpg",
+      "bytes": 208456,
+      "sha256": "e4b2727c95c212e9a77ab3d5b882028d2264bbd1ae3472c1ea0b11bf3fc61bc1",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001955.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_001955.jpg",
+      "bytes": 204811,
+      "sha256": "a3c4e14c7cbc56cae465e8d8c8b50a41150de3454ee2861f3ceeec4df2dbd3b7",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_002546.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_002546.jpg",
+      "bytes": 190105,
+      "sha256": "08be24de36ff3eb36d9881f97a0d8cc99404e43beccf4b7e5db74a59c3edf963",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_002701.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_002701.jpg",
+      "bytes": 191030,
+      "sha256": "f5e5471ff1de86c5698b8ffaaf6a8abae923d4b4804fde17881601c75cc169ca",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_002802.jpg",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/frames/day37_002802.jpg",
+      "bytes": 172881,
+      "sha256": "8b9e61e708d7b123059c273cbcef1d8a13ab88080ad494edc504513c562aef22",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day37_primary_visual_evidence_2026-12-05/manifest.json",
+      "archive_path": "local-archive-master/reports/fede_day37_primary_visual_evidence_2026-12-05/manifest.json",
+      "bytes": 9613,
+      "sha256": "d64cad5f02e3405ea9eccd1eae2d402d7deca875fa1eae093ddffb1b7e629b28",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000034.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000034.jpg",
+      "bytes": 130948,
+      "sha256": "206d8257543f16ce5bf164f93d4e61f3494587e68a4bc6dc64ad0cfe6213fad4",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000118.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000118.jpg",
+      "bytes": 114553,
+      "sha256": "6da6e7ec93943a95830502e20644c18c039a91f3a798ff333376096ce39efb4b",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000202.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000202.jpg",
+      "bytes": 130849,
+      "sha256": "16af4808928f6344d04bb663e5b5bc9476a7b1c444dd7da4c7923403ba30e337",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000308.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000308.jpg",
+      "bytes": 124722,
+      "sha256": "3c0d156be40c1d7f70896dfc79b1238ea738369c6bca7bd2e1145fd4d5ce2837",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000322.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000322.jpg",
+      "bytes": 123018,
+      "sha256": "ae84215c59281f0d60cc001b9e829bcb24e4e3e1a364041cc90565e30291a721",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000341.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000341.jpg",
+      "bytes": 124554,
+      "sha256": "d714d2f5a8e5ffe9a943ee87ffee1ec6466a993ce1b90ea97195e983e3509c12",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000400.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000400.jpg",
+      "bytes": 125049,
+      "sha256": "ca59827a158ea449d7c346be4db9b114aaa00403d249b539ae256802a6217d68",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000500.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000500.jpg",
+      "bytes": 133757,
+      "sha256": "dd5b4987bd750419abc7eeff5b80985c8a1a9f925a09fda942687b7f3a904079",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000819.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000819.jpg",
+      "bytes": 127433,
+      "sha256": "11b79504905e639ee59159f96c404f52d0821a928b4ab556630e03acdb2fb162",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000835.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000835.jpg",
+      "bytes": 138478,
+      "sha256": "fbf063ba9db22ca7242594fa4d2439157473a18473ef983ebbf833553a59e8d8",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000847.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000847.jpg",
+      "bytes": 118003,
+      "sha256": "191dad60977148283d52daf57b5c44c986015e82b0039459f147f566d958c111",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000915.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000915.jpg",
+      "bytes": 130547,
+      "sha256": "03fa84f4023c6bbf4464ba146f632eff46058bb63d12e65a4d891b5e6b004e03",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000921.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_000921.jpg",
+      "bytes": 127313,
+      "sha256": "8ec6a875955ac91145f627fdb25cfbb9887e22c03d3153b074c05c4f1a7fa700",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001000.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001000.jpg",
+      "bytes": 159978,
+      "sha256": "290b1b62b403673d8a78153cbf5310975fe31dfd6d01894651b0f2b8e49e5354",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001100.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001100.jpg",
+      "bytes": 161077,
+      "sha256": "1c473a59849df866b93bd7dfb9f5e4700529c0b737ba58e57d8fad54b25bba66",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001200.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001200.jpg",
+      "bytes": 164803,
+      "sha256": "87dec2070ab3ea2fe5517fdf7c1f2d755865429e9798c36f856887d69d7d711a",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001931.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_001931.jpg",
+      "bytes": 190128,
+      "sha256": "1f2047242637d33fcf1ad7e36fe6315621ce572e809acfed9ffcc13995e116c3",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_002216.jpg",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/frames/day47_002216.jpg",
+      "bytes": 205800,
+      "sha256": "6e947d094f0153502a5dd5a694ef73328099fd627ce9866e17dd7f6cdf96ccb6",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json",
+      "archive_path": "local-archive-master/reports/fede_day47_topdown_visual_evidence_2026-12-05/manifest.json",
+      "bytes": 7686,
+      "sha256": "cbeb7d89cfa7f5e7309c70c38f3edad71691fe0894cf958fdde3f0872b0d4be1",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001724.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001724.jpg",
+      "bytes": 368034,
+      "sha256": "2ddcbce34c0cf9239b4475e79c69f1dc2c58c0ee75dd124885b0ae86d1ed80c7",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001727.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001727.jpg",
+      "bytes": 390085,
+      "sha256": "c13130b6e4a735fe1a9c426bd24e8b994d0d2262810d65d854ca193ee9f917a0",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001730.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001730.jpg",
+      "bytes": 395103,
+      "sha256": "d4870476ce3f4b0af9969d8a96112bc67b76d8f3a5fe39bad1596e43528ed4d6",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001733.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001733.jpg",
+      "bytes": 380085,
+      "sha256": "91bcd58796986fd7cf5ac3744604a3581ce2ac2922711c1ec8a8af6040599d2d",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001736.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001736.jpg",
+      "bytes": 363644,
+      "sha256": "64c3339e877002435c5a1495fa0aa29430762218b044fd980a072e07c083ee4b",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001742.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001742.jpg",
+      "bytes": 372137,
+      "sha256": "7fc024256eb6feb4624143c8b0b20a2917c8fce40eb6f13c899e6df635e8838e",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001752.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001752.jpg",
+      "bytes": 373506,
+      "sha256": "3f8108ca7fe9934567dcb5f878fb4ea33f77688a82aa866389b905d31fb25bed",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001800.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001800.jpg",
+      "bytes": 383446,
+      "sha256": "ed124b3e917147fcc51049798f63608b4c603a77009363e98b1a56071db1295c",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001807.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001807.jpg",
+      "bytes": 378581,
+      "sha256": "f6fc5f6eeb496e1b73ee60685e59aa76766b75a522ae1c1a8ec8d87db20a63ab",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001811.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001811.jpg",
+      "bytes": 411642,
+      "sha256": "bb77e36598f6de019a11b612075c1bbc378ad0ae2fd2f4b4928b9b0631c039b5",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001824.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/frames_4k/def2026_m2_001824.jpg",
+      "bytes": 370961,
+      "sha256": "79351c18ef2dbb7be58cf80b8e3ca44d362254d8c9d3d68c769e675de2f72f00",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model2_poi_visual_evidence_2026-12-05/manifest.json",
+      "bytes": 4916,
+      "sha256": "597fc4cbcf41365c2a124466f1345fffa5152a553b56f137fd04c58122f00e10",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001520.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001520.jpg",
+      "bytes": 461488,
+      "sha256": "439a46866d59180f3e99d288c02ec9cda7464753096fba3ec292acc04074d2b8",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001525.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001525.jpg",
+      "bytes": 451471,
+      "sha256": "1729cfe1adc62ec0299afa5ae633cd7f43be28714413d9759c9d83a711e1f8e1",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001528.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001528.jpg",
+      "bytes": 410376,
+      "sha256": "06198575362373ded820b6e59aaf69f08e00e9a00414f623410b423da3418fb8",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001535.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001535.jpg",
+      "bytes": 335849,
+      "sha256": "11f1aac4502e542571a7537f05dc7ecba04da35bb9f048dcecd91a6f03cc76b7",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001545.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001545.jpg",
+      "bytes": 384226,
+      "sha256": "3eb7902704a82f46c51989249f588e76b777199ef9ce5f395bc8cc3667f12a41",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001555.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001555.jpg",
+      "bytes": 379916,
+      "sha256": "9a44630fe4f1deee05da221e12959fcf29d6b880286a5e39c469c0db6b368d0e",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001602.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001602.jpg",
+      "bytes": 375961,
+      "sha256": "591a45cea8caefe55d38c8d5c11f62dfba3537df069b0ed0a3da5e8cb6ac0ec6",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001610.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001610.jpg",
+      "bytes": 368891,
+      "sha256": "066e351e01cda0c8c9ecf68957e533247f11cfcaa335dbb4bbb90e1c7ca06545",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001621.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model3_context_sequence_2026-12-05/frames_4k/def2026_m3_001621.jpg",
+      "bytes": 387837,
+      "sha256": "9fb090cf3b24a0c60ef8630a6379c513ace0e18470195711ab2728dc9ae0f909",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model3_context_sequence_2026-12-05/manifest.json",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model3_context_sequence_2026-12-05/manifest.json",
+      "bytes": 3646,
+      "sha256": "6e174d74c7e55deb5e2ac36c4abcf7c71b2994014fd2f27e2e67ba6d1b28db9c",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_definitive_2026_model_framework_poi_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_model_framework_poi_review_2026-12-04.json",
+      "bytes": 10965,
+      "sha256": "6129fa2dda129b538494d9e3a35fc5d3757eec2c817b37129786b819b4e042ee",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_000719.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_000719.jpg",
+      "bytes": 117867,
+      "sha256": "c95be437f1f622ff6e86cd9dc99a7106a5866084578e99088a72a9723cf04d71",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_000747.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_000747.jpg",
+      "bytes": 138983,
+      "sha256": "a860e49281db3657af7325f9dd99e9303fadb3b4f3cdcf7eed764d787b1d8a9b",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_000830.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_000830.jpg",
+      "bytes": 145974,
+      "sha256": "57eb756547617ef4144fc8a8d8aaba22689ae0800a0ccc1468ebdce1bfa1e61a",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_000932.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_000932.jpg",
+      "bytes": 236101,
+      "sha256": "1880bbe9184baaba9340ee73ad93424373589c19a5eba94ea93f187f39d9ff23",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_000956.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_000956.jpg",
+      "bytes": 239376,
+      "sha256": "f9124b313dff56cd848cbd5c0198db95bcfa0e0803527b8a42ff1658161ce5ef",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001002.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001002.jpg",
+      "bytes": 135154,
+      "sha256": "e7374a18a2cd5fb4f1dabd4530b35b5ec995972fbe48e3f51626bf16d6e4959a",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001028.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001028.jpg",
+      "bytes": 238586,
+      "sha256": "e2eee6bd17550de60153982d4378f232a1ca3087ae09f2eed26b9d8ec5b4388d",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001043.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001043.jpg",
+      "bytes": 242046,
+      "sha256": "5ecae852fa444d5d4445776c7aafaaaf4530a819733b149ba9a10bc404a75598",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001101.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001101.jpg",
+      "bytes": 250248,
+      "sha256": "8d0cc8109b3cc500fe93733ab11d5319693fcdc08a522ed905efbd649beebee8",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001132.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001132.jpg",
+      "bytes": 243571,
+      "sha256": "7112cfc2b365c41c7086cea5971705c6c3fed81310eb094ab5fc684cc0a05965",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001142.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001142.jpg",
+      "bytes": 256732,
+      "sha256": "bb90528e1f179a61611a2508f6e05e1153332dd95ac6aec9b634540eac031ce4",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001213.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001213.jpg",
+      "bytes": 244366,
+      "sha256": "f13a07cf31cd7d42091b44a4e844fad1e1a6c70857479c8d228921b130d58797",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001221.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001221.jpg",
+      "bytes": 243525,
+      "sha256": "5cf8b76e6ae6f5bd6e50ff991d5baee52f5ade41989b22ea3d14af578144f1a1",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001239.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001239.jpg",
+      "bytes": 241455,
+      "sha256": "1c9e9854c1c3fb890d216742e21c2558572e760d5b14352eb5935a226e7b9b75",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001254.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001254.jpg",
+      "bytes": 243019,
+      "sha256": "db9fae772bdb0ea962165f8b44c5a5ffb1249404d6a74b005600468cb0393dd6",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001328.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001328.jpg",
+      "bytes": 125851,
+      "sha256": "20c91734fdcb67c06f27ab403ad117b3c40749e5fea3be68569ffe5322cecb82",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001353.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001353.jpg",
+      "bytes": 121926,
+      "sha256": "4dcaf197fa16c804999aae14472ba6bba3199b1238af0fddc29f1de959e1c646",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001404.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001404.jpg",
+      "bytes": 141207,
+      "sha256": "915d160dbfd8527c3818b4e0e7e347374c243abab585307ce9bea86f31f6bd41",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001412.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001412.jpg",
+      "bytes": 130572,
+      "sha256": "54a7841c94dc22576c9da001b8fa2cc8436e56fcc576b7d3883e3c921758bab5",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001432.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001432.jpg",
+      "bytes": 131063,
+      "sha256": "b25bf2da72c7765fbadbc7b8294a67cf920f9b17e68f3add1e5e3de860e89fe7",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001448.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001448.jpg",
+      "bytes": 124497,
+      "sha256": "24db25e03b0cee36d7eea2b98c743fed0cb37ccec4766f438305469292952d36",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001501.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001501.jpg",
+      "bytes": 151669,
+      "sha256": "2210efd427c2c80ca55d0bd8dfe7b2559eca20fb0394efe19d7abdf897c1148a",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001511.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001511.jpg",
+      "bytes": 140420,
+      "sha256": "adae7cdbd89433e8b2a615cc2968364089e78733b28a8034c3696c09990e1ac4",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001531.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001531.jpg",
+      "bytes": 153700,
+      "sha256": "646228cc8919a7301bf868c17dd97241a61920eb3d4f2af6f1b781a3d14241eb",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001539.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001539.jpg",
+      "bytes": 140091,
+      "sha256": "a01c562da2e192ebf3fb096dd5f3fb33bff0670205ec8e8cbfab178663b0944b",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001742.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001742.jpg",
+      "bytes": 141705,
+      "sha256": "ee0e61a36d0bcac549b6a653ab72a72774294a87ca72d13be27960aa3afb1e86",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001811.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames/def2026_001811.jpg",
+      "bytes": 161339,
+      "sha256": "77963ca7f0cd0ac2825da09afec10f4779859d73150287296f6afdad5739f2d6",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000719.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000719.jpg",
+      "bytes": 327639,
+      "sha256": "18e0db72add5585aec035900493a44318487faf7e4be868d0bfc047fbafca2e0",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000747.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000747.jpg",
+      "bytes": 372775,
+      "sha256": "c49acfe51e2275dc49e30737e813f0be07381061326c56fa3462e8f389777e3c",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000830.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000830.jpg",
+      "bytes": 387442,
+      "sha256": "26921f0df6f98e01def8b287c55d3562ba09e24e31b2047f46cf8892e274e0e5",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000932.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000932.jpg",
+      "bytes": 632164,
+      "sha256": "ab1566c48b42ee399abd8e410ce941a476a3eb27dcc7e8aefa42c893ceb14c61",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000956.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000956.jpg",
+      "bytes": 642147,
+      "sha256": "6bb1a6a0d6054bc443c89f823979c32a04e34ff447c3781671da25ce47be60b8",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001002.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001002.jpg",
+      "bytes": 365364,
+      "sha256": "4505731815374f99dc67dff23ac4ea8d3e41fc4af881a5fdfe700769c8c3ccf3",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001028.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001028.jpg",
+      "bytes": 641175,
+      "sha256": "206b36d058fc6316006168c96438f969cbce552fced1f9f445ae3feb04326bc8",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001043.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001043.jpg",
+      "bytes": 648844,
+      "sha256": "6d30ae648f9c0f1ecbdc0c8d49b29a4f4d34c6f4b1917510c32cfcd345c7fa8a",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001101.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001101.jpg",
+      "bytes": 668980,
+      "sha256": "1073b2f537aaf47ed0ac6bef3a77a0ef0a2dbc50ebb2b119da925cd935872392",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001132.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001132.jpg",
+      "bytes": 651315,
+      "sha256": "e1bc74a84063af502ff2a03cfe8e24d9d7c1e9dd3670252b18a826fb218a4ee4",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001142.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001142.jpg",
+      "bytes": 685173,
+      "sha256": "2bcdcad4ac9d74d0dbe42fe0b43295006a8a44be3dec608cbc862bc79ba57343",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001213.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001213.jpg",
+      "bytes": 667533,
+      "sha256": "4cc58d91ac87210999201bdc3c0fe21707482fa7bb905227e64b7c1e2f23df82",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001221.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001221.jpg",
+      "bytes": 656779,
+      "sha256": "3fab0aa2b63da07d1a4d71750d305cd8f514f8246d19a3db2b4cd88856ac007d",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001239.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001239.jpg",
+      "bytes": 650100,
+      "sha256": "f635a45eea806d9d0e8257ab098a161ed8f285af63615fcda6db635903722425",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001254.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001254.jpg",
+      "bytes": 645519,
+      "sha256": "69a0b43f7121d19d1cc13ae57f1bbd2094890319da9152aa5d19171d5f63566b",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001328.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001328.jpg",
+      "bytes": 335783,
+      "sha256": "a73fe4d4f3d7ea0be3a84dce16d25ae2d31f6e39ff267c5f665cf7956e14a983",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001353.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001353.jpg",
+      "bytes": 325818,
+      "sha256": "e4405bc71375515be67681cae9975f6fd3d3ed4eddaed236092cd5eb1872b51a",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001404.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001404.jpg",
+      "bytes": 376589,
+      "sha256": "77559a8dbc5eb3d8e895f77dcee30c0a806c9fb295f7ca9b162547fd72a9890e",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001412.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001412.jpg",
+      "bytes": 353260,
+      "sha256": "92918ba507b9091ed55e4f66d193038dcd995b35c021952b6d440ee3815924cc",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001432.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001432.jpg",
+      "bytes": 352917,
+      "sha256": "a0bd6e7e1fc5e0c748189311c70333ab8c34aa1debeb18b306eed15c5444fdb6",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001448.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001448.jpg",
+      "bytes": 336061,
+      "sha256": "bf8561c8e085724a7e146e7d13b84e0a2625d471e4cfd379dac214c428f31d0d",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001501.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001501.jpg",
+      "bytes": 405087,
+      "sha256": "5c34d48771dce54757fd2b0f4f93ce1c3a20406c5c92f9951c513922c3a5acf5",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001511.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001511.jpg",
+      "bytes": 379381,
+      "sha256": "d29d9addb2a32d771d519ee5f5c9acb765db1c82b0f28da44e43d26ad62315e7",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001531.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001531.jpg",
+      "bytes": 406328,
+      "sha256": "243ce703997957f55ac3e414dfecdeeda82fea0d7cb29bd7868f429e30562da0",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001539.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001539.jpg",
+      "bytes": 374548,
+      "sha256": "9713706d3b382d524bf38b7826dd8102ca2058b3905ea83f7538934d57991b48",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001742.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001742.jpg",
+      "bytes": 372137,
+      "sha256": "7fc024256eb6feb4624143c8b0b20a2917c8fce40eb6f13c899e6df635e8838e",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001811.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001811.jpg",
+      "bytes": 411642,
+      "sha256": "bb77e36598f6de019a11b612075c1bbc378ad0ae2fd2f4b4928b9b0631c039b5",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001945.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001945.jpg",
+      "bytes": 405018,
+      "sha256": "f0ebe4cdcfe8c4f7564969f56c30b4cc05464ecd2bc473cc9349baf258d969aa",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001949.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_001949.jpg",
+      "bytes": 402471,
+      "sha256": "0c72fa87bae295a9e858a8a6993090011df33c568aa2741476babd4fef15874f",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_002011.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_002011.jpg",
+      "bytes": 308518,
+      "sha256": "3f5d107afbf97ee2baa5b44dac307dfbb34d8396ecb270050670e630f44c5c5f",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_002021.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_002021.jpg",
+      "bytes": 336094,
+      "sha256": "c11e7429fea6ba1623939ee29fece612066cba766c04c0f0288542db77c3a705",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_002031.jpg",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_002031.jpg",
+      "bytes": 404018,
+      "sha256": "940edc3bd676171f930106d3662a34d79d76ed926896a511f8d6f4f8cf769db6",
+      "git_diff_status": "A",
+      "extension": ".jpg"
+    },
+    {
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json",
+      "bytes": 25690,
+      "sha256": "5269cc6b9589e1cf067f5505e97f3ec32c91689f74403648c6888f604a1380e0",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_definitive_2026_visual_review_2026-12-03.json",
+      "archive_path": "local-archive-master/reports/fede_definitive_2026_visual_review_2026-12-03.json",
+      "bytes": 9888,
+      "sha256": "d74006aeae6577bde59c86499d675abf339a5dcc3de068d7175528fde7e1e860",
+      "git_diff_status": "M",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_f01_07_scenario_precedence_refinement_2026-12-05.json",
+      "archive_path": "local-archive-master/reports/fede_f01_07_scenario_precedence_refinement_2026-12-05.json",
+      "bytes": 11180,
+      "sha256": "41aec58ef207593d4284bc1c365ddb499a9afc517821a17fe72d3aa8395c19e0",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_f01_2026_visual_crosscheck_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_f01_2026_visual_crosscheck_2026-12-04.json",
+      "bytes": 10837,
+      "sha256": "8c6fc4215cecc43340524e0a1bbff5bf590b57abeea3b5d9659f7dee6467983f",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_f01_bootcamp_caption_availability_2026-12-06.json",
+      "archive_path": "local-archive-master/reports/fede_f01_bootcamp_caption_availability_2026-12-06.json",
+      "bytes": 1757,
+      "sha256": "8e7b57f7f92aa3990c76aa3c8caa5326f27d17bd3847ad0bff1e8f6b22cd1fc2",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_f01_day37_asr_alignment_2026-12-06.json",
+      "archive_path": "local-archive-master/reports/fede_f01_day37_asr_alignment_2026-12-06.json",
+      "bytes": 2165,
+      "sha256": "43e82f9eb9ad33571b54b4005c282d7d5bad8496438aec492b0b0ed10677d702",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_f01_sep25_bar_reconciliation_2026-12-06.json",
+      "archive_path": "local-archive-master/reports/fede_f01_sep25_bar_reconciliation_2026-12-06.json",
+      "bytes": 9235,
+      "sha256": "453542b443d57c4fddaff75c420a5ad0c42b1c08858b78fff184cdd8ce63f6c9",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_ifvg_playlist_caption_manifest_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_ifvg_playlist_caption_manifest_2026-12-04.json",
+      "bytes": 13519,
+      "sha256": "8c6006747c9d02491f1bad33be5b66480eb36b332c864083583164471c808113",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_ifvg_playlist_caption_manifest_2026-12-04.md",
+      "archive_path": "local-archive-master/reports/fede_ifvg_playlist_caption_manifest_2026-12-04.md",
+      "bytes": 2985,
+      "sha256": "33b43948652cf3365f9559079a4ef363bdf9b91b47e6ecdd38caf971d56c039c",
+      "git_diff_status": "A",
+      "extension": ".md"
+    },
+    {
+      "path": "reports/fede_ob_cisd_anchor_separation_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_ob_cisd_anchor_separation_2026-12-04.json",
+      "bytes": 7091,
+      "sha256": "7e9980794ae17d2e8283204caad07a04240e78634dcaaaccd910aa4b53339680",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_order_block_primary_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_order_block_primary_review_2026-12-04.json",
+      "bytes": 5874,
+      "sha256": "db1f136473f2fc46ac15132f4054b1c2492821502e7fe4b284a5bc223fea6359",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_primary_caption_audit_2026-12-03.json",
+      "archive_path": "local-archive-master/reports/fede_primary_caption_audit_2026-12-03.json",
+      "bytes": 31660,
+      "sha256": "13cdc76390e25023bec22a2a85b6ffa7de85230a1ddd7fd661008c4aa9b1f99c",
+      "git_diff_status": "M",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_protected_high_low_primary_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_protected_high_low_primary_review_2026-12-04.json",
+      "bytes": 5331,
+      "sha256": "0b18ce34d23a0c87d1dc79cff3d9f9a15f696d1ebcf831156fead6ee6992ddfa",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_protected_swing_source_protocol_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_protected_swing_source_protocol_2026-12-04.json",
+      "bytes": 5068,
+      "sha256": "662552bc589789ae76b81d010c14fa4933e53e09b860152299b24b3e2d9dba2b",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_secondary_breaker_lead_2026-12-03.json",
+      "archive_path": "local-archive-master/reports/fede_secondary_breaker_lead_2026-12-03.json",
+      "bytes": 7396,
+      "sha256": "2bcb1cfb238eaddf5618dddf11dcb04c86e114544f68ea6d6dd2b8b45f9cdf7c",
+      "git_diff_status": "M",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_serial_execution_checkpoint_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_serial_execution_checkpoint_2026-12-04.json",
+      "bytes": 52836,
+      "sha256": "98b9e0c251d80bed46871acf4b8524b9f2b50c2836080d5b07a8ffb2b169cfc4",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_smt_primary_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_smt_primary_review_2026-12-04.json",
+      "bytes": 3727,
+      "sha256": "2ec281a6847d3d89155b3181eb9139c6b089b326000831e6b2156cc6f68020cc",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_structure_external_internal_primary_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_structure_external_internal_primary_review_2026-12-04.json",
+      "bytes": 5771,
+      "sha256": "f585897148eacd6da32fdc508239c7677d37bcd9e9c6112eec9e6da6f2d08b02",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_unicorn_breaker_primary_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_unicorn_breaker_primary_review_2026-12-04.json",
+      "bytes": 6463,
+      "sha256": "f53105c77390262a3b6dcc36a6d93d22db611d0ea1fcc40acf49557136657fab",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "reports/fede_vpr_bpr_terminology_review_2026-12-04.json",
+      "archive_path": "local-archive-master/reports/fede_vpr_bpr_terminology_review_2026-12-04.json",
+      "bytes": 3893,
+      "sha256": "29ed3a65b809b5e1265e7995f18720887ad7dfb58a28420e5507823932fbf4d2",
+      "git_diff_status": "A",
+      "extension": ".json"
+    },
+    {
+      "path": "test_fede_2024_ifvg_entry_types_a_plus_confirmations.py",
+      "archive_path": "local-archive-master/test_fede_2024_ifvg_entry_types_a_plus_confirmations.py",
+      "bytes": 3406,
+      "sha256": "2dc3a8939548e8777f1eb2d1be8d856db438a16b077a7712fdffdac85079c7f8",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_2024_ifvg_strategy_primary_review.py",
+      "archive_path": "local-archive-master/test_fede_2024_ifvg_strategy_primary_review.py",
+      "bytes": 3199,
+      "sha256": "1dea1c776d3cc6efe0b4e5cad0023ac26f4a460b525b28bf4793ca4da36aa116",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_2025_bootcamp_bias_guard.py",
+      "archive_path": "local-archive-master/test_fede_2025_bootcamp_bias_guard.py",
+      "bytes": 1340,
+      "sha256": "ef56e543e96c4ecc3807b92c6bea2a242f431b2620e360aa0863e46efe9cffb5",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_2025_four_step_checklist_primary_review.py",
+      "archive_path": "local-archive-master/test_fede_2025_four_step_checklist_primary_review.py",
+      "bytes": 2681,
+      "sha256": "b9fab9cc541d0d7e429b05f2d4a6ae3c8a6c743775c69cf2bc1fd2818450fe25",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_2025_ifvg_primary_review.py",
+      "archive_path": "local-archive-master/test_fede_2025_ifvg_primary_review.py",
+      "bytes": 2975,
+      "sha256": "574382c8acf652ee1da579c7950212b533242e2983bc5bb768ff33513b687f5e",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_2026_htf_alignment.py",
+      "archive_path": "local-archive-master/test_fede_2026_htf_alignment.py",
+      "bytes": 2650,
+      "sha256": "bf272e56019610a9d93f8da8ab23c366d282a11d3a2b5746eabf7d30ebc918d0",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_2026_ifvg_source_version.py",
+      "archive_path": "local-archive-master/test_fede_2026_ifvg_source_version.py",
+      "bytes": 677,
+      "sha256": "0aaf1b28d5998d41d8280064fd49f738493bedf3b06d9d7c5a76969d1f38f308",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_2026_scenario_precedence.py",
+      "archive_path": "local-archive-master/test_fede_2026_scenario_precedence.py",
+      "bytes": 3195,
+      "sha256": "db807e40b569024cfbd04b896b7fd3f45d6f82e934e483de0a7a18519c6dd9f3",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_cross_timeframe_poi_overlap.py",
+      "archive_path": "local-archive-master/test_fede_b2026_cross_timeframe_poi_overlap.py",
+      "bytes": 3538,
+      "sha256": "18edcdfe70ea84575fec4cf846ffb541ce25c3e8d825ef11672fc079a9cac750",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_deferred_candidate_audit.py",
+      "archive_path": "local-archive-master/test_fede_b2026_deferred_candidate_audit.py",
+      "bytes": 8330,
+      "sha256": "a8c61fab3130e84435c7bd10fd2fe8cddff9556126f1d9be5f00fc792332c5a5",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_event_197_chronology_review.py",
+      "archive_path": "local-archive-master/test_fede_b2026_event_197_chronology_review.py",
+      "bytes": 4167,
+      "sha256": "2534d553c4a3896e435830f6c60f527c7559ad9a6c8d2e1f55467fa3c5dd7f49",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_ifvg_wick_body_sensitivity.py",
+      "archive_path": "local-archive-master/test_fede_b2026_ifvg_wick_body_sensitivity.py",
+      "bytes": 4729,
+      "sha256": "58ce8290af9ba08e0509237a46fb43ed1c92d2e569ac7e0dac134f43a59eef1f",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_manual_adjudication_packet.py",
+      "archive_path": "local-archive-master/test_fede_b2026_manual_adjudication_packet.py",
+      "bytes": 8954,
+      "sha256": "73e61045adc6ae6a34c5c1f87e0063596a3c959b8ff8f4d8408be324f5b1fb6c",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_priority_event_time_context.py",
+      "archive_path": "local-archive-master/test_fede_b2026_priority_event_time_context.py",
+      "bytes": 8305,
+      "sha256": "44edef8fec6671cc377262561630bfde5ec1999ef0320c2250f39aa19a60181e",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_same_sweep_variant_expansion.py",
+      "archive_path": "local-archive-master/test_fede_b2026_same_sweep_variant_expansion.py",
+      "bytes": 8782,
+      "sha256": "85d3706f5e1609b127c06e9fb443559a74496e464f7475a385e03f2f5a057bdf",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_six_event_visual_chronology_triage.py",
+      "archive_path": "local-archive-master/test_fede_b2026_six_event_visual_chronology_triage.py",
+      "bytes": 3695,
+      "sha256": "e4ebb38d1bd978aec18760a1ce704ea6ade080e063a4ab2405ade15d1b2bf3b2",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_subminute_data_availability_audit.py",
+      "archive_path": "local-archive-master/test_fede_b2026_subminute_data_availability_audit.py",
+      "bytes": 2537,
+      "sha256": "15e2fe900eb23ccf2c74d05a288a5918367c8cda1af29bf938888f4c8790c2fe",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_ten_second_chronology_audit.py",
+      "archive_path": "local-archive-master/test_fede_b2026_ten_second_chronology_audit.py",
+      "bytes": 4488,
+      "sha256": "643dd964aa8bd0a70b2c840e6c01104980016bfc9b701e048fc0507e135a8a2c",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_ten_second_provenance_reconciliation.py",
+      "archive_path": "local-archive-master/test_fede_b2026_ten_second_provenance_reconciliation.py",
+      "bytes": 3588,
+      "sha256": "c35611d0c559cbe39e3f948b21552e3f45c6d7e3bd8eb4243416aee37e7f9116",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_b2026_tick_chronology.py",
+      "archive_path": "local-archive-master/test_fede_b2026_tick_chronology.py",
+      "bytes": 1797,
+      "sha256": "8aad03fdc6ba208f8579462c2e07312e689403fb9989c863ca3454334970ce07",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_breaker_source_gate.py",
+      "archive_path": "local-archive-master/test_fede_breaker_source_gate.py",
+      "bytes": 3012,
+      "sha256": "b9f95e3308cfa9abab7360840c91b2fc953197e5c27402a45eec83b7fb1c9f56",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_causal_swing_break_audit.py",
+      "archive_path": "local-archive-master/test_fede_causal_swing_break_audit.py",
+      "bytes": 5531,
+      "sha256": "7d2be12c3bb13dec648e500d58f6086f9f0f34f0edb9ae4cfacd9ea4e037cfc2",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_cisd_primary_source_review.py",
+      "archive_path": "local-archive-master/test_fede_cisd_primary_source_review.py",
+      "bytes": 2939,
+      "sha256": "2ca76f944089c2d63497fb35e42d43f2c6b93b77fbca33ca8ee9a3c0306d7752",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_daily_bias_2025.py",
+      "archive_path": "local-archive-master/test_fede_daily_bias_2025.py",
+      "bytes": 5373,
+      "sha256": "be09e0327d2660e150bb0e8d4f7c401cc57266905e76b0fe614f3932405cf998",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_daily_bias_2025_source_review.py",
+      "archive_path": "local-archive-master/test_fede_daily_bias_2025_source_review.py",
+      "bytes": 4900,
+      "sha256": "d448e4bf939afb8bc734f6bc8f5e9651e90dd5c145e36dfd2c93f181175d2717",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_daily_bias_htf_context_review.py",
+      "archive_path": "local-archive-master/test_fede_daily_bias_htf_context_review.py",
+      "bytes": 2978,
+      "sha256": "91710bc532ba448315e6840d716e7d070edafecc690f78cafd9f9442858f89e5",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_day08_trend_structure_primary_crosscheck.py",
+      "archive_path": "local-archive-master/test_fede_day08_trend_structure_primary_crosscheck.py",
+      "bytes": 3229,
+      "sha256": "84d7d6fcbec6f5507ba99ec1d685602e761f4a45344c8b90808f754aa5b15de4",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_day09_structure_break_primary_crosscheck.py",
+      "archive_path": "local-archive-master/test_fede_day09_structure_break_primary_crosscheck.py",
+      "bytes": 3715,
+      "sha256": "34077cc0e979ecfcc9db47489ec4c9ca1a88ba3feccac24fd4c17043e4e9fa6b",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_day13_day22_day26_liquidity_hierarchy_crosscheck.py",
+      "archive_path": "local-archive-master/test_fede_day13_day22_day26_liquidity_hierarchy_crosscheck.py",
+      "bytes": 4006,
+      "sha256": "94cb36a4c142dac46ce030d1ba3523d209c546eb4df30a92cf702ffbc3da019c",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_day22_audio_review.py",
+      "archive_path": "local-archive-master/test_fede_day22_audio_review.py",
+      "bytes": 1882,
+      "sha256": "82bb1bc36ede4ec3352668a275e94c612f1037b63acd053a04b55728321fb47c",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_day22_day37_transcript_crosscheck.py",
+      "archive_path": "local-archive-master/test_fede_day22_day37_transcript_crosscheck.py",
+      "bytes": 4645,
+      "sha256": "8b4c05759382ca682c902dbc045d7fe8a5ec43d8feed0e7b20dea544427dcacc",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_day22_visual_adjudication.py",
+      "archive_path": "local-archive-master/test_fede_day22_visual_adjudication.py",
+      "bytes": 4160,
+      "sha256": "11abcfc56a72e8a74d29efca5c30740eebd937eb5ffd6da15a97d38baba25c50",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_day32_internal_external_visual_review.py",
+      "archive_path": "local-archive-master/test_fede_day32_internal_external_visual_review.py",
+      "bytes": 4536,
+      "sha256": "4d40852cd2368de7979e38d42e3d2492ac7abf0e740ba12350e0451107ab1051",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_day37_day22_bias_preservation_crosscheck.py",
+      "archive_path": "local-archive-master/test_fede_day37_day22_bias_preservation_crosscheck.py",
+      "bytes": 2854,
+      "sha256": "9c87810f109de1506898b871954f1b13da2c2614ea2688c1afbe60ade69a98e5",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_day37_no_trade_review.py",
+      "archive_path": "local-archive-master/test_fede_day37_no_trade_review.py",
+      "bytes": 4088,
+      "sha256": "91ba3d5f42944870e65c1a407b21692ac431de27189791cd08fc8b2764b99c6c",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_day47_topdown_visual_review.py",
+      "archive_path": "local-archive-master/test_fede_day47_topdown_visual_review.py",
+      "bytes": 3251,
+      "sha256": "5a36f5bcddb55ee2d9579b7f7ea8047a577c43f42dbe68c8ec55670eef90d445",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_definitive_2026_daily_bias_coverage.py",
+      "archive_path": "local-archive-master/test_fede_definitive_2026_daily_bias_coverage.py",
+      "bytes": 3771,
+      "sha256": "cb06c86fd2dc0bd8fb9955c48dee443de689a352c82c3d6f85a2ddc32bae37b2",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_definitive_2026_model_framework_poi_review.py",
+      "archive_path": "local-archive-master/test_fede_definitive_2026_model_framework_poi_review.py",
+      "bytes": 3117,
+      "sha256": "6e16db346e82b4b684f2ba8b622d98df40781d602a84b04713314bb3fe0fb3bd",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_definitive_2026_visual_review.py",
+      "archive_path": "local-archive-master/test_fede_definitive_2026_visual_review.py",
+      "bytes": 2203,
+      "sha256": "a8adb76f46b2a8a7ce95627de24c7e3cfaad8caae9110354006b9dca35d3e19c",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_descript_crosscheck.py",
+      "archive_path": "local-archive-master/test_fede_descript_crosscheck.py",
+      "bytes": 1918,
+      "sha256": "5d83b4a6683ad99b66aeead715f2ba1fe4415b8b20554cb3df5b3e6b170d7c16",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_f01_07_htf_poi_visual_crosscheck.py",
+      "archive_path": "local-archive-master/test_fede_f01_07_htf_poi_visual_crosscheck.py",
+      "bytes": 5795,
+      "sha256": "2062776279ba61c3eec687729bdb13f2d811cb948773c2135fe1d3d4bb63cff5",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_f01_07_scenario_precedence_refinement.py",
+      "archive_path": "local-archive-master/test_fede_f01_07_scenario_precedence_refinement.py",
+      "bytes": 4455,
+      "sha256": "c75e28bd743290b1cedff41f3a2b9bba3968dc0eb314460e65ba6adf01710505",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_f01_2026_visual_crosscheck.py",
+      "archive_path": "local-archive-master/test_fede_f01_2026_visual_crosscheck.py",
+      "bytes": 2225,
+      "sha256": "917d81c3765a9215da3f1f404da2f2584335d0ae255620cf3bc9d96f6cf1656c",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_f01_bootcamp_caption_availability.py",
+      "archive_path": "local-archive-master/test_fede_f01_bootcamp_caption_availability.py",
+      "bytes": 1080,
+      "sha256": "1482b5d1969982d7d623089de956e314bdcc3c0124e7164bbf7b81d32df945b9",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_f01_day37_asr_alignment.py",
+      "archive_path": "local-archive-master/test_fede_f01_day37_asr_alignment.py",
+      "bytes": 1444,
+      "sha256": "38db1a5fdf8a14707e90193575ee4d7b32f8feaedb5498d77659ae22a6707b07",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_f01_sep25_bar_reconciliation.py",
+      "archive_path": "local-archive-master/test_fede_f01_sep25_bar_reconciliation.py",
+      "bytes": 1716,
+      "sha256": "ff040737db71d0c2303b801f03aad30120e42922d4312e9680b2b4f6793c36a9",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_htf_swing_review.py",
+      "archive_path": "local-archive-master/test_fede_htf_swing_review.py",
+      "bytes": 2779,
+      "sha256": "3148d79346c3cf5a859a1fda579e32012b09be302344d3c88044c459bbee7718",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_model3_primary_visual_review.py",
+      "archive_path": "local-archive-master/test_fede_model3_primary_visual_review.py",
+      "bytes": 5722,
+      "sha256": "8ba67653c09f187efa75666cc9129d3aa532ab43a206e30205b4be6963e9ad37",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_ob_cisd_anchor_separation.py",
+      "archive_path": "local-archive-master/test_fede_ob_cisd_anchor_separation.py",
+      "bytes": 3461,
+      "sha256": "91d76410df20dc32a8e00b17441516de966d153413c8c835d32f36d86309157b",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_order_block_primary_review.py",
+      "archive_path": "local-archive-master/test_fede_order_block_primary_review.py",
+      "bytes": 3220,
+      "sha256": "08e5208c5d75c3eea056f4da928714686145cd6caf3efa2ebdfc23a9770cee7e",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_poi_reaction_timeframe_crosscheck.py",
+      "archive_path": "local-archive-master/test_fede_poi_reaction_timeframe_crosscheck.py",
+      "bytes": 5108,
+      "sha256": "b44e824c5ad9af4850b3d09db63f545708a9cc37323bcc8be050872764bb597c",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_primary_caption_audit.py",
+      "archive_path": "local-archive-master/test_fede_primary_caption_audit.py",
+      "bytes": 6132,
+      "sha256": "a519fac46abbeaa2f76e754ff141b0a4a1777555b05d332ce192830b748e4d49",
+      "git_diff_status": "M",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_protected_high_low_primary_review.py",
+      "archive_path": "local-archive-master/test_fede_protected_high_low_primary_review.py",
+      "bytes": 3160,
+      "sha256": "5068fa271ccac6070f38730740bb048c80c4a6e67b9507eb809288f22de6ff4d",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_protected_swing_f01_crosscheck.py",
+      "archive_path": "local-archive-master/test_fede_protected_swing_f01_crosscheck.py",
+      "bytes": 3363,
+      "sha256": "9a632604558297c9e91d4284d69951b85ffc5525bce1880819ac270130256310",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_protected_swing_source_protocol.py",
+      "archive_path": "local-archive-master/test_fede_protected_swing_source_protocol.py",
+      "bytes": 2956,
+      "sha256": "64b2736162cae4229d42aebfa8644a2eb41c9555cc0a8cc37d1b2470ef426134",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_smt_primary_review.py",
+      "archive_path": "local-archive-master/test_fede_smt_primary_review.py",
+      "bytes": 2454,
+      "sha256": "c13471e22f8e3c85fd014b911c9aad81cec1582e6d04dfb605aa546cb42a66fd",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_structure_external_internal_primary_review.py",
+      "archive_path": "local-archive-master/test_fede_structure_external_internal_primary_review.py",
+      "bytes": 3134,
+      "sha256": "a9494f627945edf5b41ea90041466fed22b04e2d1cb3ea24693d60ca60ab3d32",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_unicorn_breaker_primary_review.py",
+      "archive_path": "local-archive-master/test_fede_unicorn_breaker_primary_review.py",
+      "bytes": 4034,
+      "sha256": "d995aed441cffddf66d8c45e551b3a415a6d161343e52ed0ae69da2bd184f149",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_fede_vpr_bpr_terminology_review.py",
+      "archive_path": "local-archive-master/test_fede_vpr_bpr_terminology_review.py",
+      "bytes": 2065,
+      "sha256": "41bda759abb362b068cf42169cc0c13a7b08940663eebc1eb582a48736d7d92c",
+      "git_diff_status": "A",
+      "extension": ".py"
+    },
+    {
+      "path": "test_hfd_fede_chronology_handoff.py",
+      "archive_path": "local-archive-master/test_hfd_fede_chronology_handoff.py",
+      "bytes": 3273,
+      "sha256": "e7816ee5170e13764502cf39facf26bad6b024f6a771499ae969cac766c9de6e",
+      "git_diff_status": "A",
+      "extension": ".py"
+    }
+  ]
+}

@@ -29,3 +29,9 @@ The raw VTT remains local because the existing source record explicitly says ful
 ## Evidence quality boundary
 
 These are YouTube auto-captions, not human-verified transcripts. The 50/50 availability gate is satisfied; methodological review, terminology correction, source adjudication and implementation validation remain separate work.
+
+## Historical 27-video IFVG playlist recovery ? 2026-12-08
+
+The legacy research archive contained a separate original ZIP for the playlist Estrategia IFVG - ICT x SMC (27 entries). It was recovered without merging historical code into the active model. All 27 es-orig VTT tracks are now versioned in Fede/Source_Library/IFVG_Playlist_2024/; the original ZIP, JSON manifest and a per-video CSV are preserved alongside them. The source manifest reports 27/27 captioned videos and zero missing tracks; each extracted VTT passed byte-length and SHA-256 verification.
+
+These are historical source captions, not human-verified transcripts and not automatically applicable to the definitive 2026 model. The 27-video source-availability audit can now proceed from a complete, versioned local corpus.

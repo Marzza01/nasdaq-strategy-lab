@@ -33,7 +33,21 @@ class IntegratedTests(unittest.TestCase):
             self.assertFalse(r["eligible_for_backtest"])
             self.assertFalse(r["eligible_for_trade_signal"])
             self.assertFalse(r["live_authorized"])
-            self.assertEqual(r["preliminary_gate"]["status"],"needs_manual_evidence")
+            self.assertEqual(r["preliminary_gate"]["status"],"blocked")
+            self.assertIn(r["preliminary_gate"]["reason"], {
+                "ifvg_definition_unresolved_for_2026",
+                "asia_window_unresolved",
+            })
+            if r["preliminary_gate"]["reason"] == "ifvg_definition_unresolved_for_2026":
+                self.assertIn(
+                    "Fede Bootcamp Day 28 / historical 2025:unresolved_body_vs_wick",
+                    r["preliminary_gate"]["blockers"],
+                )
+            else:
+                self.assertEqual(r["preliminary_gate"]["blockers"], [])
+        reasons = {r["preliminary_gate"]["reason"] for r in a}
+        self.assertIn("ifvg_definition_unresolved_for_2026", reasons)
+        self.assertIn("asia_window_unresolved", reasons)
 
     def test_rejects_future_context_and_mismatched_cutoff(self):
         a=inputs()

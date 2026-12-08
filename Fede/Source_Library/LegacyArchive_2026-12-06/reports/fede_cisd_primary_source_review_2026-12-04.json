@@ -1,0 +1,108 @@
+{
+  "id": "FEDE-CISD-PRIMARY-SOURCE-REVIEW-2026-12-04",
+  "status": "partial_primary_rule_confirmed_anchor_and_candle_selection_open",
+  "sources": [
+    {
+      "role": "primary_definition",
+      "title": "CISD",
+      "video_id": "9p50OI_ZkOQ",
+      "url": "https://www.youtube.com/watch?v=9p50OI_ZkOQ",
+      "duration_seconds": 1208.84,
+      "caption_track": "es",
+      "caption_type": "YouTube auto-caption",
+      "caption_cues": 1270,
+      "sha256": "3ced6c0631b3bc6f7a0ffad16049c63a0b35159a1f7428494edb9c0e4baa58c7"
+    },
+    {
+      "role": "primary_live_backtest",
+      "title": "Sesion de Backtesting Day Trading 80% WinRate (2025)",
+      "video_id": "QurhLU2tpns",
+      "url": "https://www.youtube.com/watch?v=QurhLU2tpns",
+      "upload_date": "2025-07-20",
+      "duration_seconds": 3325,
+      "caption_track": "es-orig",
+      "caption_cue_timestamps": 2956,
+      "sha256": "cb0e281a28ace7c26cda1cc933c32ab5c4984859cc76811bf89a4d8300a59750"
+    },
+    {
+      "role": "related_optional_mention",
+      "title": "Las 2 formas mas efectivas de operar con IFVG",
+      "video_id": "4pTAGalGa9U",
+      "upload_date": "2025-08-28",
+      "duration_seconds": 932,
+      "caption_track": "es-orig",
+      "caption_cues": 1035
+    },
+    {
+      "role": "simplified_checklist_boundary",
+      "title": "The Checklist That Will Make Me Rich",
+      "video_id": "1lyqcNHUeo8",
+      "upload_date": "2025-07-12",
+      "duration_seconds": 1423,
+      "caption_track": "es-orig",
+      "caption_cues": 1414
+    }
+  ],
+  "primary_definition": {
+    "name": "Change in State of Delivery (CISD; auto-captions also render SIST/SISS)",
+    "meaning": "Bullish-to-bearish or bearish-to-bullish change in price delivery/order flow.",
+    "order_block_relationship": "The Day 34 source says the reference is taken from the open of the candle identified as the Order Block, not simply the last candle before a conventional structure close.",
+    "close_requirement": "For the bullish example, candle body must close above the CISD reference; reverse for bearish context.",
+    "alternate_description": "For a bearish example, Fede usually marks the close of the last bullish candle before the first bearish candle; bullish case is inverse.",
+    "cisd_vs_choch": "CISD is a faster/earlier signal tied to key levels. CHoCH requires a clear swing-structure break. CISD can appear without CHoCH.",
+    "role": "Major order-flow confirmation alongside IFVG; can be combined with liquidity take and HTF POI reaction."
+  },
+  "evidence": [
+    {
+      "source_video_id": "9p50OI_ZkOQ",
+      "timestamps": [
+        "00:00:28-00:00:36",
+        "00:00:50-00:01:15",
+        "00:01:44-00:01:51",
+        "00:02:33-00:02:44",
+        "00:03:36-00:03:57",
+        "00:05:59-00:07:07",
+        "00:12:31-00:13:17"
+      ],
+      "finding": "Primary definition, OB reference, body-close qualification, alternative candle description, CISD/CHoCH distinction and IFVG context."
+    },
+    {
+      "source_video_id": "QurhLU2tpns",
+      "timestamps": [
+        "00:21:06-00:21:27",
+        "00:37:22-00:37:49",
+        "00:45:59-00:46:03",
+        "00:50:35-00:51:07",
+        "00:51:49-00:52:07"
+      ],
+      "finding": "Last opposing candle/series and displacement, zone invalidation, bearish CISD context, HTF POI + low-TF manipulation confluence, and OB/discount/sweep/IFVG example."
+    }
+  ],
+  "anchor_reconciliation": {
+    "status": "unresolved",
+    "variants": [
+      "Open of the Order Block candle (Day 34, 00:01:08-00:01:15).",
+      "Close of the last bullish candle before the first bearish candle in a bearish example; bullish inverse (Day 34, 00:03:36-00:03:57).",
+      "Last opposing candle or series before liquidity take, followed by displacement beyond it (backtesting session, 00:21:13-00:21:27)."
+    ],
+    "note": "The variants may describe adjacent boundaries in a particular candle sequence, but equivalence is not established without original chart/audio. Multi-candle opposing-series selection remains open."
+  },
+  "confluence_and_execution": {
+    "liquidity": "A liquidity take commonly precedes or contextualizes CISD in the examples.",
+    "htf_poi": "A strong context combines HTF POI reaction and lower-timeframe manipulation with CISD.",
+    "ifvg": "After CISD, price may retrace to FVG/POI and form an IFVG; IFVG and CISD are major confirmations together.",
+    "not_standalone": "Fede warns against waiting for CISD alone."
+  },
+  "simplified_2025_checklist_boundary": "CISD is not one of the four mandatory steps in the simplified 2025 checklist; Fede says he removed it from an older 8-10-concept checklist to reduce overcomplication.",
+  "unresolved": [
+    "Exact reference candle for a multi-candle opposing series.",
+    "Whether canonical anchor is OB candle open, prior opposing candle close, or a zone edge in all cases.",
+    "Exact candle color/selection in the live backtesting example; captions may contain ASR errors.",
+    "CISD invalidation and expiry.",
+    "Whether definitive 2026 model requires CISD."
+  ],
+  "implementation_decision": "Preserve the primary rule as partial and version-scoped. Do not select a canonical anchor from secondary text or auto-captions alone. Keep automation disabled pending original chart/audio adjudication and definitive-2026 confirmation.",
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0
+}

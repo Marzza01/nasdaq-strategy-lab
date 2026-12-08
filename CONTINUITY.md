@@ -33,3 +33,13 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - The separate 2026 definitive strategy VTT remains local by source-library policy; metadata and findings are versioned.
 - 118 Git bundles were checked: no unique commit is missing from local history. Keep all bundles on D: as recovery backups.
 - Raw market data remains local; use the committed SHA-256 manifest to verify it.
+
+## IFVG 27-video playlist recovered 2026-12-08
+
+- Playlist ID: PL4hId-DTkHg5crb2xiVOxuaHTcMLbVOx4.
+- 27/27 es-orig VTT captions recovered, all byte/SHA-256 verified.
+- 60 unique historical archive files preserved separately; no legacy code merged into production.
+- Two new ASR reviews: h5I5_FT42H8 and mWTGosTpxeg.
+- Review-depth inventory: 10 ASR-reviewed, 5 terminology-only, 1 partial visual/ASR, 11 pending.
+- No 2026 methodology rule promoted. IFVG body-vs-wick unresolved; Asia unresolved; B-2026 backtest blocked.
+- Current matrices: Source Coverage v25; Methodology Status v29.

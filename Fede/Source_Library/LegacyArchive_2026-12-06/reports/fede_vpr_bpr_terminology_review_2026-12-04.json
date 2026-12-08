@@ -1,0 +1,96 @@
+{
+  "id": "FEDE-VPR-BPR-TERMINOLOGY-REVIEW-2026-12-04",
+  "status": "repeated_primary_vpr_term_definition_open_bpr_distinct",
+  "vpr_occurrences": [
+    {
+      "video_id": "rg6Pk9doyAU",
+      "title": "La Mejor Estrategia Para Hacer Day Trading En 2024 - ICT x SMC",
+      "duration_seconds": 1461,
+      "caption_cues": 1287,
+      "sha256": "4c4e64d89a568092bc5f5085a4b2bb392666a063130b44b4618b16d0ad8e27ed",
+      "timestamps": [
+        "00:12:00",
+        "00:16:04",
+        "00:16:41",
+        "00:18:18"
+      ],
+      "finding": "An inverse FVG produces a VPR; later Fede distinguishes inverted FVG, VPR and MSS."
+    },
+    {
+      "video_id": "jtJpwD6B2G4",
+      "title": "Stop Getting Lost in the Markets - ICT Guide",
+      "duration_seconds": 1269,
+      "caption_cues": 1053,
+      "sha256": "cc323af1ccc1dfa728551efd53ceda9c26b38bdb61ec2761cc0617ef48c64109",
+      "timestamps": [
+        "00:20:10",
+        "00:20:14"
+      ],
+      "finding": "Says a VPR has formed and shows a trade example around 1:2.64."
+    },
+    {
+      "video_id": "8S2r0eqPt4g",
+      "title": "5 Examples of My Strategy - INVERSE FVG A+",
+      "duration_seconds": 1170,
+      "caption_cues": 1057,
+      "sha256": "f3372dc6eeab011696a4ddbb53e3b55033bc22867dc7e5a344c6457f8b906aaf",
+      "timestamps": [
+        "00:11:22",
+        "00:11:26"
+      ],
+      "finding": "Says price entering a VPR would be preferable before looking for an inverse FVG."
+    },
+    {
+      "video_id": "IENxxlTLcpU",
+      "title": "Revealing My Ultimate 2024 Trading Plan - Step by Step",
+      "duration_seconds": 783,
+      "caption_cues": 777,
+      "sha256": "b50d010797dbbc25f0256f98d0068ddfdc617adb490ff271e91d5783607249d9",
+      "timestamps": [
+        "00:11:50",
+        "00:11:56"
+      ],
+      "finding": "Says an FVG is invalidated, creating another FVG or an inverse FVG / VPR."
+    },
+    {
+      "video_id": "KNJv6YVXxOI",
+      "title": "The Best Forex Strategy 2024 - SMC x ICT",
+      "duration_seconds": 830,
+      "caption_cues": 913,
+      "sha256": "ba60d17ca534967c31bb5f20ad72abb80717e436803b059b94d7d65ca58e55aa",
+      "timestamps": [
+        "00:04:30",
+        "00:08:04"
+      ],
+      "finding": "Lists FVG or VPR as a possible POI and shows a VPR example."
+    }
+  ],
+  "bpr_occurrence": {
+    "video_id": "8S2r0eqPt4g",
+    "title": "5 Examples of My Strategy - INVERSE FVG A+",
+    "timestamps": [
+      "00:10:49",
+      "00:10:53"
+    ],
+    "finding": "The captions mention a BPR, then separately mention price entering a VPR at 00:11:22-00:11:26 before looking for an inverse FVG.",
+    "interpretation": "The caption track distinguishes BPR from VPR in adjacent context. Exact expansions and geometry remain unconfirmed."
+  },
+  "related_reject_block": {
+    "video_id": "Fn3ag4ZCtv8",
+    "title": "This is WHY the 2022 ICT model always fails you! (How to Do It Better)",
+    "timestamps": [
+      "00:19:49",
+      "00:20:06"
+    ],
+    "finding": "Uses Reject Block as an Order Block / block where price rejects, specifically when discussing the wick.",
+    "boundary": "Reject Block is not evidence that VPR, BPR and Breaker Block are interchangeable."
+  },
+  "unresolved": [
+    "Expansion of VPR.",
+    "Exact VPR geometry, formation and invalidation.",
+    "Expansion and exact geometry of BPR in Fede's use.",
+    "Whether VPR is a distinct zone/model produced by IFVG or a related confirmation; the captions do not settle this.",
+    "Whether these 2024 labels remain relevant to the definitive 2026 model."
+  ],
+  "implementation_decision": "Preserve VPR and BPR as separate unresolved labels. Do not map either to generic FVG, IFVG, Breaker or Order Block and do not build detectors until original audio/chart or definitive 2026 source confirms the definitions."
+}

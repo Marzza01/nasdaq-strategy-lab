@@ -944,3 +944,15 @@ Se verificó por nombres de archivo que cada una de las 50 lecciones tiene al me
 CAPTIONS_AVAILABLE no equivale a ASR_REVIEWED; ASR_REVIEWED no equivale a HUMAN_AUDIO/CHART_VERIFIED; ninguno equivale a IMPLEMENTED. VERIFIED solo cuando fuente primaria 2026, especificación, código y tests coinciden.
 
 Matrices: Source Coverage v24 y Methodology Status v28. No declarar Fede terminado: faltan reconciliación final de reglas con fuente primaria 2026 y auditoría del código/tests.
+
+## 81. Recuperaci?n y primera revisi?n de la playlist IFVG de 27 videos ? 8-dic-2026
+
+Se recuper? la playlist oficial independiente Estrategia IFVG - ICT x SMC (ID PL4hId-DTkHg5crb2xiVOxuaHTcMLbVOx4). Hay 27/27 captions originales es-orig, cero faltantes; todos los VTT pasan verificaci?n de tama?o y SHA-256. La fuente ZIP, manifiesto y CSV de hashes est?n versionados en Fede/Source_Library/IFVG_Playlist_2024/.
+
+Se a?adieron revisiones ASR hist?ricas:
+- h5I5_FT42H8 ? Secrets of My IFVG Strategy: bias, liquidity sweep, IFVG, filtro de un ?nico FVG en el camino, selecci?n de temporalidad y cautela con BE prematuro; 2024 only.
+- mWTGosTpxeg ? Live Entry With My ICT Strategy x SMC 2024: top-down 1H/15m, POI/FVG, sweep, un ?nico FVG claro, entrada de ejemplo sin esperar otro pullback y seguimiento hacia liquidez; 2024 only.
+
+La matriz de cobertura por video clasifica 10/27 como ASR-reviewed, 5/27 como revisi?n terminol?gica transversal ?nicamente, 1/27 como revisi?n visual/ASR parcial y 11/27 con revisi?n de contenido pendiente. Informe: Fede_IFVG_27_Video_Playlist_Source_Inventory_v1_2026-12-08.md.
+
+No se promovieron reglas 2024/2025 al modelo 2026. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; body-vs-wick sigue sin resolver; Asia sigue bloqueada; B-2026 backtest gate sigue cerrado. No se generaron se?ales, trades ni ?rdenes.

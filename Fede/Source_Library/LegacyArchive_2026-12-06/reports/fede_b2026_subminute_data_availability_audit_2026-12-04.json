@@ -1,0 +1,103 @@
+{
+  "id": "FEDE-B2026-SUBMINUTE-DATA-AVAILABILITY-AUDIT-2026-12-04",
+  "status": "no_relevant_subminute_data_for_six_events",
+  "six_unique_events": [
+    {
+      "date": "2026-06-03",
+      "window": "ny_am_0930_1100",
+      "level": "prev_week_high",
+      "timeframe": "1m",
+      "status": "intrabar_order_ambiguous",
+      "penetration": "09:50 ET",
+      "reclaim": "09:50 ET",
+      "ifvg": "09:55 ET"
+    },
+    {
+      "date": "2026-10-07",
+      "window": "ny_am_0930_1100",
+      "level": "prev_week_high",
+      "timeframe": "1m",
+      "status": "intrabar_order_ambiguous",
+      "penetration": "10:26 ET",
+      "reclaim": "10:26 ET",
+      "ifvg": "10:28 ET"
+    },
+    {
+      "date": "2026-10-14",
+      "window": "asia_0800_0930",
+      "level": "prev_day_low",
+      "timeframe": "1m",
+      "status": "intrabar_order_ambiguous",
+      "penetration": "08:36 ET",
+      "reclaim": "08:36 ET",
+      "ifvg": "08:47 ET"
+    },
+    {
+      "date": "2026-07-31",
+      "window": "ny_am_0930_1100",
+      "level": "prev_week_low",
+      "timeframe": "5m",
+      "status": "chronology_only_pass_candidate",
+      "penetration": "10:07 ET",
+      "reclaim": "10:21 ET",
+      "ifvg": "10:30 ET"
+    },
+    {
+      "date": "2026-08-07",
+      "window": "ny_am_0930_1100",
+      "level": "prev_day_high",
+      "timeframe": "5m",
+      "status": "exclude_from_candidate_window_sample",
+      "penetration": "08:31 ET",
+      "reclaim": "09:58 ET",
+      "ifvg": "10:00 ET"
+    },
+    {
+      "date": "2026-09-25",
+      "window": "ny_am_0930_1100",
+      "level": "prev_day_high",
+      "timeframe": "5m/15m",
+      "status": "exclude_from_candidate_window_sample",
+      "penetration": "01:32 ET",
+      "reclaim": "09:30 ET",
+      "ifvg": "10:05 ET",
+      "deduplicated": true
+    }
+  ],
+  "local_data_inventory": {
+    "full_session": [
+      "ES_5m.parquet",
+      "ES_15m.parquet",
+      "MNQ_5m.parquet",
+      "MNQ_15m.parquet",
+      "NQ_5m.parquet",
+      "NQ_15m.parquet",
+      "NQ_ES_1m_common.parquet",
+      "MNQ_sweep_ifvg_matches_1m.parquet"
+    ],
+    "minute_samples": [
+      "ES_1m_sample.csv",
+      "MNQ_1m_sample.csv",
+      "NQ_1m_sample.csv"
+    ],
+    "unrelated_tick_data": [
+      "ESZ6_2026-11-09_ticks.parquet",
+      "NQZ6_2026-11-09_ticks.parquet",
+      "ESZ6_2026-11-09_tape_seconds.parquet",
+      "NQZ6_2026-11-09_tape_seconds.parquet"
+    ],
+    "relevant_subminute_files_for_six_dates": [],
+    "finding": "No tick/tape-seconds/1s/15s/30s data for any of the six candidate dates. The 2026-11-09 sample is unrelated."
+  },
+  "summary": {
+    "unique_events": 6,
+    "same_bar_ambiguous": 3,
+    "distinct_bar_chronology_only_candidates": 1,
+    "outside_window": 2,
+    "manual_adjudications": 0,
+    "trade_signals": 0,
+    "backtest_trades": 0,
+    "live_orders": 0
+  },
+  "implementation_decision": "Do not infer intrabar order from OHLC, fabricate tick data or upgrade same-bar events to passes. Require correctly dated tick/sub-minute data or source-matched original chart/audio."
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "F01 historical 2025, automatic caption cross-check only",
+  "video_id": "nc1xNRpbQqk",
+  "spanish_vtt_sha256": "3915ce5b483c591a515cc88a19b7d167ba4d10a7b7c4b8513adbab0b0512f4ab",
+  "comparison_reference": "Day 37 original composition, English Descript ASR, timestamped anchor review",
+  "human_audio_verified": false,
+  "new_strategy_rules": 0,
+  "timing": {
+    "approach": "Check each anchor locally; cue overlaps are not a calibrated global offset.",
+    "checks": [
+      {"anchor": "news speaker", "english_start_second": 643.274, "spanish_cue_start_second": 644.680},
+      {"anchor": "break-even example", "english_start_second": 1195.754, "spanish_cue_start_second": 1196.320}
+    ]
+  },
+  "observations": [
+    {"start_second": 695.279, "end_second": 700, "meaning": "First mention of a divided directional context.", "exact_spoken_term": null},
+    {"start_second": 726.509, "end_second": 733, "meaning": "1H and 15m bullish, 4H bearish; S&P 500 used as context in this example, not a universal override.", "exact_spoken_term": null},
+    {"start_second": 785.720, "end_second": 791, "meaning": "Revisits the division and considers alternate 4H scenarios.", "exact_spoken_term": null},
+    {"start_second": 799.240, "end_second": 802, "meaning": "Repeated divided-context reference, then discusses why one might not trade.", "exact_spoken_term": null},
+    {"start_second": 854.880, "end_second": 858, "meaning": "Returns to the divided-context label.", "exact_spoken_term": null},
+    {"start_second": 893.240, "end_second": 896, "meaning": "The caption renders the later word differently; speaker describes confusion near liquidity.", "exact_spoken_term": null},
+    {"start_second": 1192.520, "end_second": 1199, "meaning": "Discusses break-even after a high is broken in this example; exact noun attached to the move remains ASR-uncertain.", "exact_spoken_term": null}
+  ],
+  "conclusion": "Spanish and English ASR support the contextual interpretation of divided bias, but neither proves the spoken phrase. Keep case-specific break-even discussion and cross-market confirmation out of definitive 2026 rules."
+}
