@@ -772,3 +772,22 @@ Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; sin validación estadística
 Fuente: 8-gG13AyuSA, 1,314 captions, 22:54.16. Se separa plan antiguo del snapshot más reciente de 2025. El plan más reciente leído en clase: premarket 08:45/09:00–09:30 NY; operar 09:30–11:00 NY; no PM (excepción de lunch si AM acumula y distribución ocurre 11–12); 0.5% por trade; máximo dos trades/día y 1% riesgo diario; journal Notion diario; stop debajo del último swing o vela IFVG; no tres trades, no contra bias/retrocesos, no antes de noticias rojas especificadas, no entrar sin IFVG o CISD. A+ integra Daily Bias, POI/estructura HTF, continuación, liquidez contraria, IFVG/CISD/FVG y SMT. TP en primera liquidez clara; BE tras ruptura de high en ejemplo. Informe: Fede_Day31_Trading_Plan_Source_Review_v1_2026-12-07.md.
 
 Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; notebook visual pendiente; parámetros no promovidos a 2026 hasta reconciliar con fuentes definitivas/código.
+
+
+## 52. Day 32 — Estructura Interna y Externa — 7-dic-2026
+
+Fuente: f6s15gIdifA, 1,378 captions, 22:58.80. Aunque el título usa «estructura», la clase define específicamente liquidez interna diaria como FVGs/ineficiencias diarias y liquidez externa como swing highs/lows diarios relevantes. Explica el desplazamiento entre IRL y ERL, con estructura para decidir continuación o agotamiento; tomar ERL no implica automáticamente reversión. Se refinan niveles en 4H/1H/LTF y se usan PDH/PDL/cierre diario, swings semanales y SMT NQ/ES. Informe: Fede_Day32_Internal_External_Liquidity_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; visual pendiente; no generalizar a toda estructura interna/externa ni promover a 2026.
+
+## 53. Day 33 — Journal — 7-dic-2026
+
+Fuente: 4lS0aS8TIG0, 852 captions, 14:17.24. Journal diario obligatorio incluso sin trade, con ganancia o pérdida. Registra fecha, bias, confluencias, temporalidades, trade type/grade A-A+, riesgo, razón, ejecución, stop/target, resultado, emociones, errores y correcciones; también motivo de no operar y el «trade perfecto» del día. El journal permite detectar patrones repetidos como operar contra 4H/CISD o sobreoperar tras una ganancia. Informe: Fede_Day33_Journal_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; plantilla visual pendiente; sin promoción automática de score A/A+ a probabilidad 2026.
+
+## 54. Day 34 — CISD — 7-dic-2026
+
+Fuente: 9p50OI_ZkOQ, 1,270 captions, 20:08.84. CISD (Change in State of Delivery) es una de las principales confirmaciones de Fede junto con IFVG. Se describe después de sweep de liquidez en key level y reversión rápida; se marca en la última vela contraria o serie, usando close/open según el ejemplo, y exige cierre del cuerpo más allá del nivel. Puede preceder a CHoCH y existir sin BOS, por lo que deben mantenerse detectores separados. Después puede esperarse retroceso a FVG/CISD y usar IFVG/SMT/sweep como confluencias. Informe: Fede_Day34_CISD_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; anchor open/close y vela/serie requieren visual; sin promoción a regla 2026.

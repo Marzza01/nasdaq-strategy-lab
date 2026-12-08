@@ -554,3 +554,12 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 31 Trading Plan: se separó plan antiguo del snapshot más reciente de 2025. Último plan: 0.5% por trade, 1% máximo diario, 2 trades/día, 09:30–11 NY, journal diario Notion, no contra bias/retrocesos, no antes de noticias rojas, no entrada sin IFVG/CISD; A+ combina bias, estructura/POI HTF, continuación, liquidez contraria, IFVG/CISD/FVG y SMT.
 - Informes dedicados y matrices Source Coverage v17 / Methodology Status v21 creados. Todo sigue histórico ASR; visual del plan pendiente y sin promoción automática a 2026.
 - Siguiente: Day 32 (Estructura Interna y Externa), Day 33 (Journal) y Day 34 (CISD), que completan definiciones de estructura, auditoría de trades y un posible gatillo del plan A+.
+
+
+### Day 32, Day 33 y Day 34 — revisión ASR focalizada — 7-dic-2026
+
+- Day 32: definición concreta de IRL como FVG diario y ERL como swing highs/lows diarios; movimiento entre ambos, con contexto estructural y refinamiento 4H/1H/LTF. Tomar ERL no implica reversión automática.
+- Day 33: journal obligatorio todos los días, incluso sin trade; fecha, bias, confluencias, temporalidades, grade A/A+, riesgo, entrada/SL/TP, resultado, emociones/errores, no-trade reason y trade ideal.
+- Day 34: CISD como cambio temprano de estado de entrega tras sweep/key level; body close más allá de nivel anclado a última vela contraria/serie; puede existir sin CHoCH/BOS; retroceso a FVG/CISD y confluencias IFVG/SMT.
+- Informes dedicados y matrices Source Coverage v18 / Methodology Status v22 creados. Todo histórico ASR; visual pendiente; no se promueven reglas al contrato 2026.
+- Siguiente: Day 35–37 (complejidad/estrategia, estructura y herramientas) y continuar con las lecciones restantes hasta Day 50.
