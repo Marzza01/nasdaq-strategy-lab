@@ -727,3 +727,13 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Prices, caps, payouts and Apex rules are historical speaker claims, not current terms.
 - Playlist: 22 ASR-reviewed, 4 terminology-only, 1 partial, 0 content-review pending. Five sources still need deeper dedicated review.
 - No account, fee, copier or order created. No 2026 rule promoted; IFVG body-vs-wick, Asia and B-2026 remain blocked.
+
+### 2026-12-08 - full ASR review of June 2025 two-entry-methods source
+
+- Full 35:19 caption track for b3J2WrpJVa8 reviewed (2,053 cues; VTT hash verified).
+- Existing ten 4K frames remain hash-verified through 26:18; final 9 minutes caption-reviewed, not separately frame-adjudicated. Audio remains not human-verified.
+- Method 1: continuation IFVG, preferred.
+- Method 2: Rebalance, shorter/riskier and potentially countertrend; clear relevant liquidity sweep + IFVG + nearby unobstructed FVG/imbalance required.
+- If neither method appears, no trade.
+- Playlist: 23 ASR-reviewed, 4 terminology-only, 0 pending. Four terminology-only sources still need deeper review.
+- F01 remains in_progress. No 2026 rule promoted; no code changes, signals, backtests or live orders.

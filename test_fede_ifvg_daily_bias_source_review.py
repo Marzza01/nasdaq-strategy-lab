@@ -49,7 +49,7 @@ class FedeIFVGDailyBiasSourceReviewTests(unittest.TestCase):
             self.assertIn(phrase, self.review)
 
     def test_inventory_and_matrices_are_current_and_2026_gate_stays_blocked(self):
-        self.assertIn("| ASR content review | 22 |", self.inventory)
+        self.assertIn("| ASR content review | 23 |", self.inventory)
         self.assertIn("| Captions available; content review pending | 0 |", self.inventory)
         self.assertIn(
             "| 15 | Zpa2xO_reMI | QUIT your job in 90 days with this STRATEGY | 15:40 | 981 | ASR_REVIEWED | " + REVIEW_NAME + " |",

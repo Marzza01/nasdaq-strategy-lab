@@ -2,7 +2,7 @@
 
 Date: 2026-12-05
 Task: F01 - Daily Bias
-Status: partial; original video visuals reviewed, original audio acquired and hashed, but Descript transcription was unavailable because the connected workspace had exhausted its monthly transcription allowance.
+Status: full ASR content review complete for both source caption tracks; visual cross-check remains partial (10 hash-verified 4K frames for June, 10 1080p frames for July); original audio acquired and hashed but not human-transcribed because the connected workspace had exhausted its monthly transcription allowance.
 
 ## 1. Sources and integrity
 
@@ -136,3 +136,16 @@ Remaining blockers:
 - Keep exact swing selection and all event-level Daily Bias labels manual.
 - F01 remains in_progress; F02 remains pending.
 - No detector, trade signal, backtest trade, P&L claim or live execution was enabled.
+
+## 9. Full June caption-track review - Method 1 vs Method 2 Rebalance (2026-12-08)
+
+The complete 35:19 Spanish original automatic-caption track for b3J2WrpJVa8 was reviewed (2,053 cues; VTT SHA-256 223ef9ab5e165dc8ea017a3d738c8581b3a4c5f08c30108fd6d05731525993eb). The final segment 26:18-35:18 adds the explicit Method 2 Rebalance workflow and its trade examples. See FEDE_2025_TWO_ENTRY_METHODS_AND_REBALANCE_PRIMARY_REVIEW_2026-12-08.md for the full timestamped review.
+
+The source hierarchy is explicit:
+- Method 1: continuation IFVG, preferred when a valid continuation setup is present.
+- Method 2: Rebalance, a shorter and riskier move around a clear relevant liquidity sweep, IFVG and a nearby unobstructed FVG/imbalance. It may be countertrend.
+- If neither model appears, do not trade.
+
+The final examples show a 15m liquidity sweep, IFVG, SMT and FVG retest; a nearest 5m rebalance target; examples around 1:1.4-1.5 and 1:1.8; and break-even after the first low in one example. These are examples, not universal R:R or management rules. The speaker warns not to force Rebalance without a clear relevant liquidity take.
+
+The last 9 minutes were reviewed from automatic captions; the ten previously verified 4K frames still end at 26:18. Original audio remains not human-verified. F01 remains in_progress and no signal eligibility is granted.

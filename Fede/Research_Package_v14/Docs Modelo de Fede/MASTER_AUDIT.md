@@ -1034,3 +1034,11 @@ Classified as funding/account operations, not a new entry methodology. The speak
 The 14-day title and seven-day statement are not reconciled. The ten-loss survival claim is oversimplified under trailing drawdown, fees, slippage and commissions. No copier, account, fee or order was created.
 
 Playlist coverage: 22/27 ASR-reviewed, 4/27 terminology-only, 1/27 partial visual/ASR, 0/27 pending. All have at least some documented review; five still need deeper dedicated review. No 2026 methodology gate changed.
+
+## 92. June 2025 two-entry-methods source - full ASR review (2026-12-08)
+
+Reviewed b3J2WrpJVa8 (35:19, 2,053 es-orig cues; VTT SHA-256 223ef9ab5e165dc8ea017a3d738c8581b3a4c5f08c30108fd6d05731525993eb). Source review: FEDE_2025_TWO_ENTRY_METHODS_AND_REBALANCE_PRIMARY_REVIEW_2026-12-08.md. Ten 4K frames were previously hash-verified and cross-checked through 26:18; final 9 minutes are caption-reviewed only; audio is not human-verified.
+
+The source separates Method 1 continuation IFVG (preferred) from Method 2 Rebalance (shorter, riskier, potentially countertrend, requiring clear relevant liquidity sweep + IFVG + nearby unobstructed FVG/imbalance). If neither appears, no trade. Example R:R and BE details are not universal.
+
+Playlist coverage: 23/27 ASR-reviewed, 4/27 terminology-only, 0/27 pending. Four terminology-only sources still need deeper review. F01 remains in_progress; no 2026 gate changed.

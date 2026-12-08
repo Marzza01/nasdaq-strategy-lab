@@ -104,3 +104,13 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - Playlist coverage 22 ASR-reviewed / 4 terminology-only / 1 partial / 0 pending; five need deeper dedicated review.
 - No account, fee, copier or order created. 2026 gates remain blocked.
 - Matrices: Source Coverage v34; Methodology Status v38.
+
+## June 2025 two-entry-methods full ASR review - b3J2WrpJVa8 (2026-12-08)
+
+- Full 35:19 es-orig caption track reviewed; 2,053 cues, VTT hash verified.
+- Ten 4K frames were previously verified through 26:18; final 9 minutes caption-only; original audio not human-verified.
+- Method 1 continuation IFVG is preferred; Method 2 Rebalance is shorter/riskier and can be countertrend after a clear relevant liquidity sweep + IFVG + unobstructed nearby FVG/imbalance.
+- If neither model appears, no trade.
+- Playlist coverage 23 ASR-reviewed / 4 terminology-only / 0 pending. Four terminology-only sources still need deeper review.
+- F01 remains in_progress; 2026 gates unchanged.
+- Matrices: Source Coverage v35; Methodology Status v39.
