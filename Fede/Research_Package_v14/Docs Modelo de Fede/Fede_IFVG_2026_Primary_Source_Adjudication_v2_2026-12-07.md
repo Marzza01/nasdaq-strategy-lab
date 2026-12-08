@@ -89,3 +89,7 @@ La revisi?n del corpus 50/50 recuper? los captions autom?ticos oficiales de Day 
 5. La decisi?n no cambia: IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026 = False; IFVG_RULE_STATUS_FOR_DEFINITIVE_2026 = unresolved_body_vs_wick.
 
 B-2026 sigue bloqueado. No cambiar detector, no recalcular variantes y no ejecutar backtest hasta obtener evidencia primaria 2026 inequ?voca (idealmente audio con gr?fico o declaraci?n expl?cita que resuelva body vs wick).
+
+## 6. Source availability correction (2026-12-08)
+
+Visual source availability corrected: Descript remains audio-only, but the original cached 4K video and five reviewed versioned frames match the retained manifest; 32 frame hashes are now checked by the source-version test. See Fede_IFVG_2026_Visual_Evidence_Reconciliation_v1_2026-12-08.md. The 20-Aug 30s frame suggests a discriminating wick-before-body sequence requiring continuous replay. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick; B-2026 backtest remains blocked.

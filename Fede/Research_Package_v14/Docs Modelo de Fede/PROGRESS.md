@@ -773,3 +773,7 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 IENxxlTLcpU dedicated ASR review: FEDE_EARLY_2024_TRADING_PLAN_PRIMARY_REVIEW_2026-12-08.md. Historical early-2024 evaluation risk 1%/+4%/2%/-2%/0.5%; live risk 1%, max one trade/day; TP1 break-even, approximately 25/25/50 partials. Separate from tRmmte23LN4 risk/partial rules. Forex Factory, journal and pre-entry checklist documented. Liquidity 5m preference with isolated 3m mention; VPR unresolved. 27/27 ASR-reviewed, 0 terminology-only, 0 partial, 0 pending. Audio/visual adjudication remains incomplete. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick remains; Asia remains unresolved; B-2026 backtest remains blocked.
 
 Matrices: Source Coverage v39; Methodology Status v43.
+
+### 2026-12-08 - IFVG visual source reconciliation
+
+Visual source availability corrected: Descript remains audio-only, but the original cached 4K video and five reviewed versioned frames match the retained manifest; 32 frame hashes are now checked by the source-version test. See Fede_IFVG_2026_Visual_Evidence_Reconciliation_v1_2026-12-08.md. The 20-Aug 30s frame suggests a discriminating wick-before-body sequence requiring continuous replay. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick; B-2026 backtest remains blocked.

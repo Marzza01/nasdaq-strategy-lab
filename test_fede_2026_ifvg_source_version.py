@@ -10,6 +10,8 @@ from fede_2026_ifvg import (
     IFVG_DEFINITIVE_2026_SOURCE_DURATION_SECONDS,
     IFVG_DEFINITIVE_2026_REVIEWED_TIMECODES,
     IFVG_DEFINITIVE_2026_VISUAL_EVIDENCE_AVAILABLE,
+    IFVG_DEFINITIVE_2026_VISUAL_EVIDENCE_MANIFEST,
+    IFVG_DEFINITIVE_2026_VISUAL_RULE_ADJUDICATED,
     IFVG_HISTORICAL_DAY28_RULE_TYPE,
     IFVG_HISTORICAL_DAY28_RULE_TIMECODES,
     IFVG_HISTORICAL_DAY28_RULE_HUMAN_VERIFIED,
@@ -39,7 +41,20 @@ class IfvgSourceVersionTests(unittest.TestCase):
         self.assertAlmostEqual(IFVG_DEFINITIVE_2026_SOURCE_DURATION_SECONDS, 1345.944671)
         self.assertIn("14:32-15:00", IFVG_DEFINITIVE_2026_REVIEWED_TIMECODES)
         self.assertIn("19:40-19:50", IFVG_DEFINITIVE_2026_REVIEWED_TIMECODES)
-        self.assertFalse(IFVG_DEFINITIVE_2026_VISUAL_EVIDENCE_AVAILABLE)
+        self.assertTrue(IFVG_DEFINITIVE_2026_VISUAL_EVIDENCE_AVAILABLE)
+        self.assertFalse(IFVG_DEFINITIVE_2026_VISUAL_RULE_ADJUDICATED)
+        from pathlib import Path
+        import hashlib
+        import json
+        path = Path(__file__).resolve().parent / IFVG_DEFINITIVE_2026_VISUAL_EVIDENCE_MANIFEST
+        manifest = json.loads(path.read_text(encoding="utf-8-sig"))
+        self.assertEqual(manifest["source_video"]["video_id"], "IzV6U0RjU7k")
+        frames = manifest["frame_extraction"]["frames"]
+        self.assertEqual(len(frames), 32)
+        for frame in frames:
+            raw = (path.parent / frame["file"]).read_bytes()
+            self.assertEqual(len(raw), frame["bytes"])
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), frame["sha256"])
 
 
 if __name__ == "__main__":
