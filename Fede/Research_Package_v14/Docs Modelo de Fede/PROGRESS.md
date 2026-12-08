@@ -717,3 +717,13 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Inventory: 21 ASR-reviewed, 4 terminology-only, 1 partial, 1 pending.
 - No definitive-2026 rule promoted. IFVG body-vs-wick, Asia and B-2026 remain blocked.
 - No code changes, signals, backtests or live orders.
+
+### 2026-12-08 - funding/account operations source review
+
+- Dedicated ASR review of hZuUgysaoUw (13:01; 745 es-orig cues; source hash verified).
+- Classified as funding operations, not a new trading entry model.
+- Historical workflow: evaluation challenge + activation, nominal $50k accounts, master/follower copier, Apex Copier + NinjaTrader, payouts and reinvestment.
+- Risk discussion: 0.5% per trade, 1:2/1:3 R:R, 5% trailing drawdown; the ten-loss survival claim is oversimplified.
+- Prices, caps, payouts and Apex rules are historical speaker claims, not current terms.
+- Playlist: 22 ASR-reviewed, 4 terminology-only, 1 partial, 0 content-review pending. Five sources still need deeper dedicated review.
+- No account, fee, copier or order created. No 2026 rule promoted; IFVG body-vs-wick, Asia and B-2026 remain blocked.

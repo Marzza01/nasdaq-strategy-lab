@@ -1024,3 +1024,13 @@ The source adds Daily Bias detail based on external liquidity and previous-day c
 Entry routes remain distinct: liquidity sweep + IFVG; MSS/BOS + discount retracement + IFVG; direct high-confluence entry without separate MSS/BOS. NY AM, lunch, PM and London examples are shown. The title's income claim is promotional and not validated.
 
 Playlist coverage: 21/27 ASR-reviewed, 4/27 terminology-only, 1/27 partial visual/ASR and 1/27 pending. No definitive-2026 rule promoted, no code changes, no backtest trades or live orders.
+
+## 91. Funding accounts and trade-copying source - primary-source ASR review (2026-12-08)
+
+Reviewed hZuUgysaoUw (13:01, 745 es-orig cues; SHA-256 599b4327e98c67fe9f10d6415031c3530b34e84e5537f9fe0c3f9acb6f396f34). Source review: FEDE_FUNDING_ACCOUNTS_AND_TRADE_COPYING_PRIMARY_REVIEW_2026-12-08.md.
+
+Classified as funding/account operations, not a new entry methodology. The speaker describes nominal $50k prop accounts, master-to-follower trade copying, Apex Copier + NinjaTrader, evaluation/activation examples, a 5% trailing drawdown, 0.5% risk per trade, 1:2/1:3 R:R and reinvesting withdrawals. Prices, payouts, caps and firm rules are historical claims, not current verified terms. The title's $750k is nominal account capacity, not cash owned/withdrawable.
+
+The 14-day title and seven-day statement are not reconciled. The ten-loss survival claim is oversimplified under trailing drawdown, fees, slippage and commissions. No copier, account, fee or order was created.
+
+Playlist coverage: 22/27 ASR-reviewed, 4/27 terminology-only, 1/27 partial visual/ASR, 0/27 pending. All have at least some documented review; five still need deeper dedicated review. No 2026 methodology gate changed.

@@ -93,3 +93,14 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - Playlist coverage 21 ASR-reviewed / 4 terminology-only / 1 partial / 1 pending.
 - No 2026 rule promoted; IFVG body-vs-wick, Asia and B-2026 remain blocked.
 - Matrices: Source Coverage v33; Methodology Status v37.
+
+## Funding/account operations source review - hZuUgysaoUw (2026-12-08)
+
+- ASR review complete; 13:01, 745 es-orig cues, VTT hash verified.
+- Classified as funding operations, not a new entry methodology.
+- Historical workflow: evaluation/activation, nominal $50k accounts, trade copier, Apex Copier + NinjaTrader, payouts/reinvestment.
+- Risk discussion: 0.5% per trade, 1:2/1:3 R:R, 5% trailing drawdown; ten-loss claim is oversimplified.
+- Prices, account caps and payout rules are historical speaker claims.
+- Playlist coverage 22 ASR-reviewed / 4 terminology-only / 1 partial / 0 pending; five need deeper dedicated review.
+- No account, fee, copier or order created. 2026 gates remain blocked.
+- Matrices: Source Coverage v34; Methodology Status v38.

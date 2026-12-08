@@ -50,8 +50,8 @@ class Fede2024TradingPlanReviewTests(unittest.TestCase):
             self.assertIn(phrase, self.review)
 
     def test_inventory_and_matrices_are_current_and_2026_gate_stays_blocked(self):
-        self.assertIn("| ASR content review | 21 |", self.inventory)
-        self.assertIn("| Captions available; content review pending | 1 |", self.inventory)
+        self.assertIn("| ASR content review | 22 |", self.inventory)
+        self.assertIn("| Captions available; content review pending | 0 |", self.inventory)
         self.assertIn(
             "| 21 | tRmmte23LN4 | Revelo Mi Plan De Trading MILLONARIO | 11:20 | 677 | ASR_REVIEWED | " + REVIEW_NAME + " |",
             self.inventory,
