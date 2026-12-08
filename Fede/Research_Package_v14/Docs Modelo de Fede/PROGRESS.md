@@ -643,3 +643,13 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - BE tras cierre m?s all? del swing; no por toque.
 - La playlist queda en 11 ASR-reviewed, 5 terminology-only, 1 partial y 10 pendientes.
 - El gate 2026 sigue cerrado; no se promovi? esta regla hist?rica al modelo definitivo.
+
+### 8-dic-2026 ? cinco ejemplos A+ IFVG
+
+- Revisi?n ASR dedicada del video 8S2r0eqPt4g.
+- Regla hist?rica candidata: la vela de confirmaci?n debe cerrar en la misma temporalidad que el FVG elegido.
+- Se documentaron targets parciales y un ejemplo TP1 ? break-even.
+- Se detect? una contradicci?n de captions sobre cierre frente a mecha; queda pendiente de audio y gr?fico.
+- BPR sigue separado de IFVG y VPR.
+- Cobertura playlist: 12 ASR-reviewed, 4 terminology-only, 1 partial, 10 pending.
+- No cambia el gate definitivo 2026 ni el backtest.

@@ -962,3 +962,9 @@ No se promovieron reglas 2024/2025 al modelo 2026. IFVG_RULE_CONFIRMED_FOR_DEFIN
 Revisado el video NRzP1nr1Eyg (THE BEST TRADING ENTRY MODEL FOR 2024 - SMC X ICT). Define tres componentes: barrido de liquidez, IFVG alineado con bias y un ?nico FVG claro en el camino al objetivo. La fuente es expl?cita: la invalidaci?n requiere cierre de vela, no solo mecha. La entrada se toma al cierre IFVG, sin exigir el MSS + retest posterior del modelo ICT 2022. El BE del ejemplo se mueve tras cierre m?s all? del swing, no por mero toque.
 
 Esta es evidencia hist?rica 2024; no resuelve el IFVG definitivo 2026. Se registra tambi?n un conflicto de frecuencia entre videos 2024: uno recomienda un A+ diario y este muestra m?ltiples oportunidades. No se impone un l?mite universal.
+
+## 83. Cinco ejemplos A+ IFVG ? filtro temporal y ambig?edad de mecha (8-dic-2026)
+
+Revisado el video 8S2r0eqPt4g. A?ade un filtro hist?rico: el cierre de confirmaci?n debe corresponder a la misma temporalidad del FVG seleccionado; no se debe usar un FVG de 3m y confirmar con un cierre de 1m. Tambi?n documenta targets escalonados y mover BE tras TP1 en un ejemplo.
+
+Los captions parecen contradecirse: en un segmento hablan de cierre de vela; en otros, de mecha que atraviesa/invalida el FVG y forma una zona BPR. Se requiere audio/gr?fico para adjudicarlo. BPR se mantiene separado de IFVG/VPR. No se cambia el gate 2026.
