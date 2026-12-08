@@ -470,3 +470,11 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 9 revisado: BOS de continuación requiere cierre/desplazamiento más allá del swing; falso quiebre/toma de liquidez si solo hay penetración sin confirmación; MSS/CHoCH como cambio de estructura; estructura interna subordinada al contexto externo/HTF.
 - Informes dedicados y matrices versionadas v7/v11 creados. Captions automáticos ASR; visual/audio humano pendiente. Todo permanece histórico 2025 y fuera de promoción a reglas 2026.
 - Siguiente: revisar Day 11 (oferta/demanda/POI) y Day 12 (liquidez), luego cruzar sus conceptos con fuentes definitivas 2026 sin asumir equivalencia.
+
+
+### Day 11 y Day 12 — revisión ASR focalizada — 7-dic-2026
+
+- Day 11: oferta/demanda, origen del impulso, mitigación y contexto de Order Flow. OB/Breaker/FVG solo se mencionan para lecciones posteriores; no se inventó una definición.
+- Day 12: EQH/EQL, swing highs/lows, trendline liquidity, rangos con liquidez bilateral y necesidad de liquidez contraria. La toma de liquidez se deja para Day 13.
+- Informes específicos y matrices v8/v12 creados. Todo sigue HISTORICAL_2025_ONLY, captions ASR, visual/audio humano pendiente y sin promoción al contrato 2026.
+- Siguiente prioridad: Day 13 (tomas de liquidez), que completa directamente el tema que Day 12 deja abierto.

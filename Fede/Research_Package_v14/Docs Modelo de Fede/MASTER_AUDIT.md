@@ -653,3 +653,15 @@ Se revisaron los captions oficiales españoles de Day 8 (gDNUxyVEpdY, 1,032 segm
 - Clasificación: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING; no se promueven reglas a VERIFIED ni se modifica B-2026.
 
 Informes: Fede_Day08_Trend_Recognition_Source_Review_v1_2026-12-07.md y Fede_Day09_Structure_Breaks_Source_Review_v1_2026-12-07.md. Matrices: Source_Coverage_Matrix_v7 y Methodology_Status_Matrix_v11.
+
+
+## 35. Day 11/12 — oferta/demanda, mitigación y liquidez — 7-dic-2026
+
+Se revisaron captions oficiales españoles de Day 11 (jqUdIsZNBJY, 1,530 segmentos, 25:05) y Day 12 (XBi6gnThEB0, 870 segmentos, 14:59.2).
+
+- Day 11: zonas de oferta/demanda alrededor del origen/base del impulso; mitigación tras visita/uso; contexto de tendencia y Order Flow. Order Block, Breaker y FVG se mencionan como POI para clases posteriores, pero Day 11 no los define.
+- Day 12: pools de liquidez en EQH/EQL, swing highs/lows, inicios de impulsos, trendlines, rangos con liquidez a ambos lados y extremos de highs/lows. La liquidez contraria debe considerarse al evaluar un escenario. El propio creador reserva la toma de liquidez para Day 13.
+- Límites: no hay tolerancia cuantitativa para EQH/EQL, algoritmo de zonas/swing/trendline, regla completa de sweep ni objetivo automático. Captions ASR; visual y audio humano pendientes.
+- Clasificación: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING; sin promoción a VERIFIED ni cambios a 2026.
+
+Informes: Fede_Day11_Supply_Demand_Source_Review_v1_2026-12-07.md y Fede_Day12_Liquidity_Source_Review_v1_2026-12-07.md. Matrices: Source_Coverage_Matrix_v8 y Methodology_Status_Matrix_v12.
