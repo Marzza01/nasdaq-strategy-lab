@@ -443,3 +443,22 @@ Fuente: video oficial VYPi2B-B7aw, 37:59, 2,350 cues del corpus 50/50. Estado: S
 
 ### Corrección de procedencia de los reportes B-2026
 Se corrigió la columna source_specification en 387 filas de cuatro CSV generados. No se alteraron datos de mercado, timestamps, event_id, métricas ni estados. Los reportes ahora indican explícitamente que Day 28 es un proxy histórico y que IFVG cuerpo/mecha sigue sin resolver para 2026.
+
+
+### Adjudicación de fuente IFVG 2026
+- Se revisó la composición primaria disponible en Descript: audio de 22:25.94, sin video ni gráficos.
+- El audio confirma la idea general de IFVG, pero no define cuerpo frente a mecha. La frase sobre entrar al cierre es contextual.
+- Day 28/2025 tiene captions ASR con body-close explícito en 02:44.640–02:49.229 y 12:03.639–12:10.230; el pasaje 13:19.839–13:24.360 es ambiguo. Revisión humana pendiente.
+- No se promueve la regla histórica a 2026. Gate de backtest sigue cerrado.
+- Informe: Fede_IFVG_2026_Primary_Source_Adjudication_v1_2026-12-07.md.
+
+
+## Checkpoint de adjudicación primaria IFVG — 7-dic-2026
+
+- Fuente definitiva 2026 revisada: audio-only de 22:25.94; no hay video ni gráficos en la composición Descript.
+- La fuente 2026 define la idea general de IFVG, pero no resuelve cuerpo vs mecha. El pasaje de entrada al cierre es contextual.
+- Day 28/2025 documenta body-close en captions automáticos en 02:44.640–02:49.229 y 12:03.639–12:10.230; el pasaje 13:19.839–13:24.360 es ambiguo. Revisión humana pendiente.
+- Se registraron IDs, medio, duración y timecodes en fede_2026_ifvg.py; se añadieron pruebas de trazabilidad.
+- Estado: IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False. El gate de backtest permanece bloqueado.
+- Regresión final: 195/195 root Fede PASS; 116/116 v14 PASS; py_compile y diff check PASS.
+- Informe: Fede_IFVG_2026_Primary_Source_Adjudication_v1_2026-12-07.md.

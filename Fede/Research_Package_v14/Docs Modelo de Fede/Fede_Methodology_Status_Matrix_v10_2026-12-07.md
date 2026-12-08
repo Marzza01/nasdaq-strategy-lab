@@ -79,7 +79,7 @@ Firmas de fondeo históricas mencionadas: FTMO, Funding Pips, Apex Trader Fundin
 
 ## 6. Pruebas y límites de validación
 
-- 193/193 pruebas raíz Fede PASS con -W error, en 12 módulos que cubren reglas, IFVG, HTF, precedencia, candidato, ejecución, replay, bracket, sensibilidad, validación y SMT.
+- 195/195 pruebas raíz Fede PASS con -W error, en 12 módulos que cubren reglas, IFVG, HTF, precedencia, candidato, ejecución, replay, bracket, sensibilidad, validación y SMT.
 - 116/116 pruebas v14 PASS en risk guard, strategy guard y model adjudication.
 - py_compile PASS para el gate raíz modificado y sus tests.
 - git diff --check PASS.
@@ -113,3 +113,12 @@ El backtest gate B-2026 está BLOCKED; no habilitar replay hasta resolver IFVG y
 ### Corrección de procedencia de artefactos B-2026
 
 Se corrigió source_specification en 387 filas de cuatro CSV generados para indicar que Day 28 es un proxy histórico y que IFVG cuerpo/mecha sigue sin resolver para 2026. Solo cambió la metadata de procedencia; no se modificaron timestamps, event_id, datos, métricas ni estados. Ver Fede_B2026_Pipeline_Gate_Audit_v1_2026-12-07.md.
+
+
+## 9. Estado de adjudicación IFVG — fuente primaria 2026
+
+La composición primaria disponible de la estrategia definitiva es audio-only. En 14:50–15:00 define IFVG como un FVG invalidado, pero no especifica cuerpo o mecha; el pasaje 19:40–19:50 sobre entrar al cierre es un ejemplo, no un umbral universal.
+
+Day 28/2025 sí tiene captions ASR con referencia explícita al cierre del cuerpo (02:44.640–02:49.229; 12:03.639–12:10.230), pero el caption de 13:19.839–13:24.360 es ambiguo y la revisión humana está pendiente.
+
+Estado final: histórico body-close ASR-supported; 2026 body-vs-wick unresolved. No abrir el backtest. Ver Fede_IFVG_2026_Primary_Source_Adjudication_v1_2026-12-07.md.

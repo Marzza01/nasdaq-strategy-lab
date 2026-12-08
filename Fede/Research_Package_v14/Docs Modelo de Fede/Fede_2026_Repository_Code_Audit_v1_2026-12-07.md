@@ -49,12 +49,12 @@ El detector no decide si el POI es visualmente claro, relevante, activo, no miti
 
 | Grupo | Resultado | Alcance |
 |---|---:|---|
-| Suite raíz Fede focalizada | 193/193 PASS | 12 módulos, incluye reglas, IFVG, HTF, precedencia, candidato, ejecución, replay, bracket, sensibilidad, validación y SMT |
+| Suite raíz Fede focalizada | 195/195 PASS | 12 módulos, incluye reglas, IFVG, HTF, precedencia, candidato, ejecución, replay, bracket, sensibilidad, validación y SMT |
 | Guardrails/adjudicación v14 | 116/116 PASS | risk guard, strategy guard y model adjudication |
 | py_compile | PASS | fede_2026_rules.py y test_fede_2026_rules.py |
 | git diff --check | PASS | cambios de código |
 
-Las 193 pruebas se ejecutaron con -W error. Las 116 pruebas v14 se repitieron después del cambio y también pasaron. Son pruebas de software, no validación estadística ni evidencia de rentabilidad.
+Las 195 pruebas se ejecutaron con -W error. Las 116 pruebas v14 se repitieron después del cambio y también pasaron. Son pruebas de software, no validación estadística ni evidencia de rentabilidad.
 
 ## 7. Estado y siguiente trabajo
 
@@ -82,4 +82,11 @@ Se encontraron 264 filas en candidate review (132 Asia, 132 NY AM) y 423 en exec
 
 Brecha de integración adicional: el root usa risk_percent 0.5–0.7 (porcentaje) mientras v14 usa risk_fraction 0.005–0.007 (fracción Decimal). La conversión es percent / 100. No pasar 0.5 directamente al parser v14. El ledger SQLite y el esquema de adjudicación v14 aún no están integrados al pipeline raíz.
 
-Pruebas tras estos gates: 193/193 pruebas raíz Fede y 116/116 v14 PASS; py_compile y git diff --check PASS. El gate de backtest queda bloqueado para todos los candidatos hasta resolver IFVG; Asia además requiere aclarar AM/PM. No se ejecutó backtest.
+Pruebas tras estos gates: 195/195 pruebas raíz Fede y 116/116 v14 PASS; py_compile y git diff --check PASS. El gate de backtest queda bloqueado para todos los candidatos hasta resolver IFVG; Asia además requiere aclarar AM/PM. No se ejecutó backtest.
+
+
+## 9. Adjudicación primaria IFVG: origen y límite del detector
+
+La fuente definitiva 2026 revisada es una composición de audio de 22:25.94, sin pista de video ni gráficos. El audio describe IFVG como FVG invalidado, pero no define body-close frente a wick-only. La frase de entrada al cierre (19:40–19:50) no fija un umbral universal.
+
+Day 28/2025 tiene captions automáticos que describen cierre del cuerpo en 02:44.640–02:49.229 y 12:03.639–12:10.230; 13:19.839–13:24.360 contiene ambigüedad ASR. El detector histórico queda documentado como proxy; su revisión humana sigue pendiente. La regla 2026 permanece unresolved y el gate bloquea candidato/replay.

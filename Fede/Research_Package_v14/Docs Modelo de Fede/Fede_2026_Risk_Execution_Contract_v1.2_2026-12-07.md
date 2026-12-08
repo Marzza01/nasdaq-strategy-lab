@@ -126,7 +126,7 @@ La auditoría selectiva del repositorio encontró que el clasificador histórico
 
 El paquete v14 mantiene guardrails de riesgo y estrategia que exigen adjudicación manual y bloquean Asia. Son módulos de referencia local; no se encontraron integrados directamente al pipeline raíz B-2026. La unificación de esquemas y la integración de extremo a extremo siguen pendientes.
 
-Regresión local posterior al cambio: 193/193 pruebas raíz focalizadas y 116/116 pruebas v14 aprobadas; py_compile y git diff --check aprobados. Estos resultados no equivalen a backtest, rentabilidad ni validación de ejecución real.
+Regresión local posterior al cambio: 195/195 pruebas raíz focalizadas y 116/116 pruebas v14 aprobadas; py_compile y git diff --check aprobados. Estos resultados no equivalen a backtest, rentabilidad ni validación de ejecución real.
 
 La regla de IFVG por cierre corporal continúa siendo una referencia histórica Day 28/2025. La estrategia definitiva 2026 no tiene resuelta la distinción cuerpo/mecha; no usarla como regla 2026 hasta adjudicar fuente primaria.
 
@@ -144,4 +144,11 @@ La sensibilidad IFVG de 11 variantes muestra 7 cruces por mecha anteriores al ci
 
 Brecha de unidades de riesgo: el pipeline root expresa 0.5–0.7 como porcentaje; el risk guard v14 espera 0.005–0.007 como fracción Decimal. La integración debe convertir percent / 100 y preservar Decimal. El ledger SQLite y el adjudicador v14 aún no están conectados al pipeline raíz.
 
-Pruebas: 193/193 root Fede PASS y 116/116 v14 PASS; compilación y diff check PASS. No se ejecutó backtest ni se generaron señales.
+Pruebas: 195/195 root Fede PASS y 116/116 v14 PASS; compilación y diff check PASS. No se ejecutó backtest ni se generaron señales.
+
+
+## 11. Adjudicación primaria IFVG y requisito de evidencia
+
+La composición disponible de la fuente definitiva 2026 es audio-only. Describe la invalidación del FVG, pero no especifica cuerpo/mecha; la frase de entrar al cierre de una vela es contextual y no constituye un umbral universal. No hay gráficos disponibles para adjudicación visual.
+
+Day 28/2025 contiene captions ASR con menciones explícitas al cierre corporal (02:44.640–02:49.229 y 12:03.639–12:10.230), pero la revisión humana sigue pendiente y un pasaje posterior es ambiguo. El detector corporal es histórico, no una regla 2026 confirmada. Mantener `IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026 = False`.

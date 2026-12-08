@@ -625,3 +625,19 @@ Informe: Fede_B2026_Pipeline_Gate_Audit_v1_2026-12-07.md. Estado: BACKTEST_GATE_
 ## 31. Corrección de procedencia en CSV B-2026 — 7-dic-2026
 
 Se actualizaron 387 etiquetas source_specification en cuatro CSV generados para dejar de presentar Day 28/2025 como definición IFVG 2026. Solo cambió la metadata de procedencia; timestamps, event_id, precios, métricas y estados quedaron intactos. El gate continúa bloqueado por IFVG cuerpo/mecha no resuelto y Asia AM/PM no aclarado.
+
+
+## 32. Adjudicación de la fuente IFVG definitiva — 7-dic-2026
+
+La fuente primaria disponible en Descript es audio-only (22:25.94). En 14:50–15:00 define IFVG como un FVG invalidado, pero no determina body-close vs wick-only; la frase de entrar al cierre en 19:40–19:50 es un ejemplo, no un umbral universal. No hay gráficos para revisión visual.
+
+Day 28/2025 contiene captions ASR con cuerpo-cierre explícito en 02:44.640–02:49.229 y 12:03.639–12:10.230; 13:19.839–13:24.360 es ambiguo. No está human-verified. Se conserva como regla histórica/proxy, no como regla 2026. El gate B-2026 permanece bloqueado. Ver Fede_IFVG_2026_Primary_Source_Adjudication_v1_2026-12-07.md.
+
+
+## 33. Verificación final de fuente IFVG y regresión — 7-dic-2026
+
+La comparación de la fuente definitiva 2026 (audio-only, 22:25.94) con Day 28/2025 confirma que la definición histórica de cierre corporal no se puede promover automáticamente. La fuente 2026 no determina cuerpo/mecha; Day 28 tiene captions ASR explícitos en 02:44.640–02:49.229 y 12:03.639–12:10.230, pero un pasaje ambiguo en 13:19.839–13:24.360 y revisión humana pendiente.
+
+Se registraron en fede_2026_ifvg.py los IDs, medio, duración y timecodes de ambas fuentes. El estado definitivo 2026 sigue unresolved_body_vs_wick y el backtest gate sigue bloqueado.
+
+Regresión final: 195/195 pruebas raíz Fede PASS con -W error; 116/116 pruebas v14 PASS; py_compile y git diff --check PASS. No se ejecutó backtest, no se generaron señales ni órdenes.

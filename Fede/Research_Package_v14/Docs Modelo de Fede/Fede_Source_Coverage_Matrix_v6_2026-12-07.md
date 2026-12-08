@@ -226,3 +226,8 @@ El backtest gate B-2026 está BLOCKED; no habilitar replay hasta resolver IFVG y
 ### Corrección de procedencia de artefactos B-2026
 
 Se corrigió source_specification en 387 filas de cuatro CSV generados para indicar que Day 28 es un proxy histórico y que IFVG cuerpo/mecha sigue sin resolver para 2026. Solo cambió la metadata de procedencia; no se modificaron timestamps, event_id, datos, métricas ni estados. Ver Fede_B2026_Pipeline_Gate_Audit_v1_2026-12-07.md.
+
+
+## 12. Reconciliación de Day 28 con la fuente 2026
+
+Day 28/2025 tiene captions automáticos con referencias explícitas al cierre corporal del FVG (02:44.640–02:49.229 y 12:03.639–12:10.230); otro segmento (13:19.839–13:24.360) requiere revisión por ambigüedad ASR. La fuente definitiva 2026 disponible es audio-only y no especifica cuerpo/mecha. Por tanto, el body-close histórico no se promueve a 2026. Gate de backtest permanece bloqueado.

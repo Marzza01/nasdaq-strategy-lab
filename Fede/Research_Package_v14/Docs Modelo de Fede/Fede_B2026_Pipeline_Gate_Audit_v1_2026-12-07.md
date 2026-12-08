@@ -91,7 +91,7 @@ Código modificado:
 - fede_2026_rules.py: conserva la clasificación histórica y separa la ventana autorizada NY AM.
 
 Pruebas:
-- 193/193 pruebas raíz Fede PASS con -W error.
+- 195/195 pruebas raíz Fede PASS con -W error.
 - 116/116 pruebas v14 PASS.
 - py_compile PASS en módulos y tests modificados.
 - git diff --check PASS.
@@ -117,3 +117,12 @@ Se encontraron cuatro CSV generados que aún describían Day 28 como detalle IFV
 - visual_review/event_temporal_audit: 41 filas.
 
 La nueva etiqueta declara que cuerpo/mecha sigue sin resolver y que el detector Day 28 es un proxy histórico 2025. La corrección es de procedencia, no una recalculación de eventos ni de resultados.
+
+
+## 10. Adjudicación de fuente primaria IFVG 2026 — 7-dic-2026
+
+Se revisó la composición Descript `definitive_2026_strategy.f140.m4a` (22:25.94). El proyecto contiene audio, no video ni gráficos. Los pasajes 14:50–15:00 definen IFVG como un FVG invalidado; 19:40–19:50 menciona una entrada al cierre de una vela, pero no establece cuerpo frente a mecha como regla universal. No hay evidencia visual disponible.
+
+La comparación con Day 28/2025 confirma que los captions históricos sí mencionan cierre del cuerpo en 02:44.640–02:49.229 y 12:03.639–12:10.230. El segmento 13:19.839–13:24.360 contiene una frase ASR ambigua. La revisión humana/audio-video de Day28 sigue pendiente.
+
+Estado: HISTORICAL_BODY_CLOSE_ASR_SUPPORTED; HUMAN_VERIFICATION_PENDING; DEFINITIVE_2026_BODY_VS_WICK_UNRESOLVED. No promover Day28 al contrato 2026. Ver Fede_IFVG_2026_Primary_Source_Adjudication_v1_2026-12-07.md.

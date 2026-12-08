@@ -149,3 +149,15 @@ Informe principal: docs/REPOSITORY_COMPLETENESS_AUDIT_2026-12-07.md.
 
 ## Continuidad — procedencia de reportes B-2026
 Se corrigió source_specification en 387 filas de cuatro CSV generados; solo metadata, sin alterar datos ni métricas. Los reportes ya no atribuyen el detector Day 28 a la estrategia definitiva 2026.
+
+
+## Continuidad — adjudicación IFVG de fuente primaria
+La fuente definitiva 2026 disponible en Descript es audio-only y no resuelve cuerpo/mecha. Day 28/2025 tiene captions ASR con cuerpo-cierre explícito, pero no revisión humana completa y un pasaje ambiguo. Se mantiene IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; no abrir backtest.
+
+
+## Continuidad — cierre de revisión IFVG (7-dic-2026)
+- Fuente 2026 disponible en Descript: audio-only, no visual; cuerpo/mecha no especificado.
+- Day 28/2025: captions ASR con body-close explícito en 02:44.640–02:49.229 y 12:03.639–12:10.230; ambigüedad en 13:19.839–13:24.360; no human-verified.
+- Mantener IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; backtest bloqueado.
+- Regresión: 195 root Fede PASS, 116 v14 PASS; compilación y diff check PASS.
+- Siguiente: obtener video/gráficos originales o una declaración primaria inequívoca de Fede; continuar Day 8/9 y reconciliación de risk guard.
