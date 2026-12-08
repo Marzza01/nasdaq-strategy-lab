@@ -696,3 +696,13 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Playlist: 19 ASR-reviewed, 4 terminology-only, 1 partial, 3 pending.
 - Turtle Soup wick-sweep does not resolve 2026 IFVG body-vs-wick. Asia and B-2026 remain blocked.
 - No code changes, signals, backtests or live orders.
+
+### 2026-12-08 - historical trading-plan review
+
+- Dedicated ASR review of tRmmte23LN4 (11:20; 677 es-orig cues; source hash verified).
+- Process framework: one market/instrument, one time window, one strategy; 30-45 minute premarket; no early entry; journal and weekly review.
+- A+ sequence: daily bias, HTF POI, 15m structure break, liquidity sweep and IFVG.
+- Historical risk/management: 0.5% per trade; daily cap conflict 1% vs 1.5%; usually one trade/day; optional BE/partials; optional 0.5% + 0.5% scale-in.
+- Inventory: 20 ASR-reviewed, 4 terminology-only, 1 partial, 2 pending.
+- The clip points to the separate 2025 strategy as updated. No 2024 risk/session rule promoted to 2026.
+- IFVG body-vs-wick, Asia and B-2026 remain blocked. No code changes, signals, backtests or live orders.

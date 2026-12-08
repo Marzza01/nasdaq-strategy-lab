@@ -1004,3 +1004,13 @@ Turtle Soup is recorded as a distinct liquidity-reversal model: higher-timeframe
 Entry variants differ (structure-break confirmation versus reversal candle/IFVG); stops are described beyond a protected swing; targets include the first 15m swing or opposite external liquidity. NY, Asia and London examples are shown. The live profit, R-multiple and added-contract claims are not validation or sizing rules.
 
 Playlist coverage: 19/27 ASR-reviewed, 4/27 terminology-only, 1/27 partial visual/ASR and 3/27 pending. Turtle Soup wick-sweep language is not imported into the definitive 2026 IFVG definition. No code, signals, backtests or live orders changed.
+
+## 89. Revelo Mi Plan De Trading MILLONARIO - historical trading-plan ASR review (2026-12-08)
+
+Reviewed tRmmte23LN4 (11:20, 677 es-orig cues; SHA-256 db1b3826d3a0ac26db2030c679a158c8311c11f6ae11fc9dce00b6c06be8be65). Source review: FEDE_2024_TRADING_PLAN_PRIMARY_REVIEW_2026-12-08.md.
+
+The clip describes a historical process framework: one market/instrument, one session window and one strategy; 30-45 minute premarket preparation; no entry five minutes before the open; daily/weekly journaling; and an A+ continuation process combining daily bias, HTF POI, 15m structure break, liquidity sweep and IFVG.
+
+Risk/management statements include 0.5% per trade, usually one trade/day, optional BE/partials, optional 0.5% + 0.5% scaling and swing/IFVG-candle stop anchors. The daily loss limit conflicts: 1% in one passage and 1.5% later. No value is selected. The speaker says the written plan changed and points to a separate 2025 strategy.
+
+Playlist coverage: 20/27 ASR-reviewed, 4/27 terminology-only, 1/27 partial visual/ASR, 2/27 pending. No 2026 rule promoted; no code, signals, backtests or live orders changed.

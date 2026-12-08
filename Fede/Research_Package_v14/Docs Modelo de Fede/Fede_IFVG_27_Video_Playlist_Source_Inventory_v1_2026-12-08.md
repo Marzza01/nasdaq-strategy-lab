@@ -20,10 +20,10 @@ This corpus is independent of the 50-lesson Bootcamp. The playlist contains hist
 
 | Evidence depth | Count | Meaning |
 |---|---:|---|
-| ASR content review | 19 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
+| ASR content review | 20 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
 | Cross-source terminology only | 4 | The video is cited in a cross-video terminology review; it has not received a full dedicated content review. |
 | Partial visual/ASR review | 1 | Partial caption/visual review exists; audio transcription or adjudication remains incomplete. |
-| Captions available; content review pending | 3 | A source VTT exists, but no dedicated content review was located in the active or recovered research documents. |
+| Captions available; content review pending | 2 | A source VTT exists, but no dedicated content review was located in the active or recovered research documents. |
 
 Counts classify the depth of review, not the number of rules confirmed. A caption being available is not equivalent to a methodology being audited.
 
@@ -51,7 +51,7 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 | 18 | wlsa-_ef7vI | ICT Turtle Soup Strategy in Spanish | 19:03 | 1169 | ASR_REVIEWED | FEDE_TURTLE_SOUP_STRATEGY_PRIMARY_REVIEW_2026-12-08.md |
 | 19 | o--7Hb4dloA | ICT Unicorn Model x IFVG In Spanish | 07:41 | 501 | ASR_REVIEWED | FEDE_UNICORN_BREAKER_PRIMARY_REVIEW_2026-12-04.md |
 | 20 | tbkXsppmGcU | The Best Day Trading Strategy in 2025 | 15:36 | 921 | ASR_REVIEWED | FEDE_2025_BEST_DAY_TRADING_STRATEGY_PRIMARY_REVIEW_2026-12-08.md |
-| 21 | tRmmte23LN4 | Revelo Mi Plan De Trading MILLONARIO | 11:20 | 677 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
+| 21 | tRmmte23LN4 | Revelo Mi Plan De Trading MILLONARIO | 11:20 | 677 | ASR_REVIEWED | FEDE_2024_TRADING_PLAN_PRIMARY_REVIEW_2026-12-08.md |
 | 22 | hZuUgysaoUw | How I Got $750,000 in Funding in 14 Days (Step-by-Step Guide) | 13:01 | 745 | CAPTIONS_AVAILABLE_CONTENT_REVIEW_PENDING | ? |
 | 23 | b3J2WrpJVa8 | The 2 Most Effective Entry Methods to Start Trading (2025) | 35:19 | 2053 | PARTIAL_VISUAL_ASR_REVIEW | FEDE_DAILY_BIAS_2025_CHECKLIST_AND_ENTRY_METHODS_REVIEW_2026-12-05.md |
 | 24 | VKhWcTvovCc | What is an iFVG and how to use it to improve your entries? | 23:35 | 1457 | ASR_REVIEWED | FEDE_2025_IFVG_PRIMARY_REVIEW_2026-12-04.md |
@@ -70,4 +70,4 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 
 ## Next audit queue
 
-Three pending playlist videos remain for dedicated content review; four additional videos have terminology-only review and one has partial visual/ASR review. The 2025 strategy source tbkXsppmGcU and Turtle Soup source wlsa-_ef7vI are now ASR-reviewed. Next, prioritize the remaining direct methodology videos, then review funding and personal/business content separately. Keep the 2026 gate closed until its own primary source is resolved.
+Two pending playlist videos remain for dedicated content review; four additional videos have terminology-only review and one has partial visual/ASR review. The 2025 strategy source tbkXsppmGcU, Turtle Soup source wlsa-_ef7vI and trading-plan source tRmmte23LN4 are now ASR-reviewed. Two content reviews remain: a strategy-marketing video and a funding guide. Keep the 2026 gate closed until its own primary source is resolved.

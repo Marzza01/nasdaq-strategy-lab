@@ -72,3 +72,13 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - Playlist coverage 19 ASR-reviewed / 4 terminology-only / 1 partial / 3 pending.
 - Turtle Soup wick sweep does not resolve 2026 IFVG body-vs-wick; Asia and B-2026 remain blocked.
 - Matrices: Source Coverage v31; Methodology Status v35.
+
+## Historical trading-plan source review - tRmmte23LN4 (2026-12-08)
+
+- ASR review complete; 11:20, 677 es-orig cues, VTT hash verified.
+- Process: one market/instrument, one session window, one strategy; 30-45 minute premarket; no early entry; daily/weekly journal.
+- A+ sequence: daily bias, HTF POI, 15m structure break, liquidity sweep and IFVG.
+- Historical risk: 0.5% per trade; conflicting daily cap 1%/1.5%; usually one trade/day; optional BE/partials and optional 0.5% + 0.5% scaling.
+- Separate 2025 strategy is cited as updated. No 2024 risk/session rule promoted to 2026.
+- Playlist coverage 20 ASR-reviewed / 4 terminology-only / 1 partial / 2 pending.
+- Matrices: Source Coverage v32; Methodology Status v36.
