@@ -572,3 +572,13 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 37: no operar sin entrada a favor de tendencia, mientras solo retrocede al POI, con bias HTF confuso, en estructura interna/acumulación sin sweep externo ni en rango lateral. Friday = cautela, no prohibición.
 - Informes dedicados y matrices Source Coverage v19 / Methodology Status v23 creados. Fuentes históricas ASR; no se promueven hard gates al contrato 2026.
 - Siguiente: Day 38 (Mi estrategia de por vida), Day 39 (Patrones repetitivos), Day 40 (Fondeo y replicar cuentas) y Day 41 (Backtesting estrategia futuros).
+
+
+### Day 38, Day 39, Day 40 y Day 41 — revisión ASR focalizada — 7-dic-2026
+
+- Day 38: checklist A+ de ocho pasos (Daily Bias/PDCC, sweep, POI, continuación, liquidez contraria, IFVG, FVG retest, SMT). Snapshot 2025 de riesgo/sesión/Notion reitera Day31. Se conservan entrada directa IFVG y FVG retest como variantes distintas.
+- Day 39: revisión semanal viernes, TradingView replay lunes-viernes, trade ideal vs real/no-trade, etiquetas de error y confluencias; no modificar estrategia por una muestra aislada.
+- Day 40: Apex Trade Copier, TradingView, Tradovate/Rithmic, Apex/My Funded Futures/Topstep y copier externo no identificado. Permisos y payouts varían; verificar política vigente de cada firma. Infraestructura, no señales.
+- Day 41: backtesting semanal TradingView/FX Replay, NQ/ES, sin hindsight, top-down completo; reentrada/scale-in 0.25% adicional es ejemplo y requiere control de riesgo agregado.
+- Informes dedicados y matrices Source Coverage v20 / Methodology Status v24 creados. Todo histórico ASR, sin promoción automática a 2026.
+- Siguiente: Day 42–45 (operaciones en vivo, escala, backtest de otra estrategia y trade perdedor); separar los ejemplos de la metodología principal y registrar gestión/riesgo.

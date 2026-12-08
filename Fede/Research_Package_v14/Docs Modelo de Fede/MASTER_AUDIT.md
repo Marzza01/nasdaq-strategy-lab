@@ -810,3 +810,28 @@ Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; protocolo estadístico forma
 Fuente: nc1xNRpbQqk, 1,550 captions, 28:29.92. No operar sin entrada a favor de tendencia, mientras el precio solo retrocede hacia POI, con Daily/4H bias confuso, dentro de estructura interna/acumulación sin sweep externo, ni con price action lateral sin desplazamiento. Después de sweep debe observarse Order Flow/reacción. Si se opera dentro de estructura interna, targets deben ser más modestos. Friday se menciona como día potencial de reversal y motivo de cautela, no prohibición. Informe: Fede_Day37_When_Not_to_Trade_Source_Review_v1_2026-12-07.md.
 
 Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; thresholds objetivos pendientes; sin hard gates nuevos 2026.
+
+
+## 58. Day 38 — Mi estrategia de por vida — 7-dic-2026
+
+Fuente: VYPi2B-B7aw, 2,350 captions, 37:59.20. Reitera snapshot del plan 2025: 0.5% por trade, 1% diario, máximo dos trades, 09:30–11 NY, Notion diario, no contra bias, no antes de noticias rojas, no entrar sin IFVG o CISD. Checklist A+ de ocho pasos: (1) Daily Bias claro/Previous Day Candle Close, (2) sweep relevante, (3) POI FVG/OB/Breaker, (4) continuación de estructura, (5) liquidez contraria generada, (6) IFVG, (7) retesteo FVG, (8) SMT. La clase también muestra entrada directa IFVG/CISD o esperar retroceso si el R:R es pobre; conservar variantes separadas. Informe: Fede_Day38_Lifetime_Strategy_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; checklist A+ documentado; sin promoción automática a 2026.
+
+## 59. Day 39 — Patrones repetitivos — 7-dic-2026
+
+Fuente: NuT5O8rnmfM, 914 captions, 18:39.20. Describe revisión semanal los viernes 14:30 (horario personal) usando TradingView replay desde lunes 02:00 hasta viernes; en cada sesión registra trade ideal y lo compara con la ejecución real/no-trade. Revisa bias, confluencias, sweep, FVG/IFVG, CISD, SMT, entrada, TP, BE, FOMO y patrones de conducta. Los cambios al modelo deben validarse y no derivarse de un solo trade. Informe: Fede_Day39_Repetitive_Patterns_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; thresholds estadísticos no establecidos.
+
+## 60. Day 40 — Fondeo y replicar cuentas — 7-dic-2026
+
+Fuente: HUK6sYyIiPY, 442 captions, 07:33.04. Documenta infraestructura histórica: Apex Trade Copier, TradingView, Tradovate (elegido) y Rithmic (alternativa); menciona Apex, My Funded Futures y Topstep, además de un replicador externo multi-firma cuyo nombre no se recupera con fiabilidad. Fede dice que llegó a replicar 20 cuentas y tenía ocho en la grabación, pero no recomienda firmas ni casarse con una. Advierte que permisos de copy trading y payout varían por empresa. Informe: Fede_Day40_Funding_Account_Replication_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; políticas actuales no verificadas; infraestructura fuera del modelo de señales.
+
+## 61. Day 41 — Backtesting estrategia futuros — 7-dic-2026
+
+Fuente: 3k8A7c29MmE, 2,312 captions, 41:29.20. Describe backtesting semanal con TradingView y FX Replay, NQ/ES lado a lado, sin conocer el resultado futuro. Hace análisis top-down semana/diario/4H/1H/15m/LTF, conserva bias HTF hasta invalidación estructural, registra días sin trade y prueba sweep/POI/FVG/IFVG/CISD/SMT. Muestra stops en último swing o vela IFVG, objetivos de liquidez y un ejemplo de reentrada/scale-in con 0.25% adicional frente a 0.5% inicial; es un ejemplo, no regla. El riesgo agregado debe respetar el plan. Informe: Fede_Day41_Futures_Backtesting_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; no look-ahead como principio; reentry risk aggregation no especificada; sin promoción 2026.
