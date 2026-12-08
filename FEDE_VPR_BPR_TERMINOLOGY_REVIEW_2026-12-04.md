@@ -37,3 +37,9 @@ This adjacent use is evidence that Fede's captions distinguish BPR and VPR. It d
 The full 25:47 caption track for Fn3ag4ZCtv8 was reviewed (1,361 es-orig cues; SHA-256 bde008dc3533c2265f5d9596eae67158dfdc7cf534dddd61aa56a41825bdeaba). At 00:19:49-00:20:06, Fede calls an Order Block / block where price rejects a Reject Block specifically when discussing the wick. He says it can be called an Order Block, but uses Reject Block when referring to the wick/rejection aspect.
 
 This supports treating Reject Block as an Order Block / wick-rejection descriptor in this source. It does not establish a standalone zone geometry, formation algorithm or independent invalidation rule. It does not make Reject Block interchangeable with Breaker, VPR or BPR. VPR and BPR remain separate unresolved labels.
+
+## Full ASR review of Stop Getting Lost in the Markets - ICT Guide (2026-12-08)
+
+The full 21:09 caption track for jtJpwD6B2G4 was reviewed (1,053 es-orig cues; SHA-256 cc323af1ccc1dfa728551efd53ceda9c26b38bdb61ec2761cc0617ef48c64109). At 00:19:17-00:20:14, the speaker shows a 30m FVG that closes beyond its zone and calls the resulting example VPR. He gives an entry after the close, stop above the candle and a 4H swing-low target; 1:2.64 is an example only.
+
+The acronym is not expanded and the example does not define full VPR geometry/formation/invalidation. VPR remains unresolved and distinct from BPR, Breaker, IFVG and Reject Block.

@@ -125,3 +125,13 @@ D:\Copia de seguridad HP diciembre 2026\Copia de seguridad HP diciembre 2026\Pro
 - Inventory 24 ASR-reviewed / 3 terminology-only / 0 partial / 0 pending.
 - VPR/BPR remain unresolved; 2026 IFVG body-vs-wick, Asia and B-2026 remain blocked.
 - Matrices: Source Coverage v36; Methodology Status v40.
+
+## ICT Guide / Daily Bias review - jtJpwD6B2G4 (2026-12-08)
+
+- ASR review complete; 21:09, 1,053 es-orig cues, VTT hash verified.
+- PDH/PDL Daily Bias: wick-only sweep without close/displacement beyond may point toward opposite liquidity; close/displacement beyond supports continuation.
+- PWH/PWL and swing highs/lows external; FVGs internal. Swing High/Low = three-candle local pivot.
+- 30m FVG-close example labelled VPR; acronym/full geometry unresolved.
+- Inventory 25 ASR-reviewed / 2 terminology-only / 0 partial / 0 pending.
+- VPR/BPR remain separate; 2026 gates unchanged.
+- Matrices: Source Coverage v37; Methodology Status v41.

@@ -1050,3 +1050,11 @@ Reviewed Fn3ag4ZCtv8 (25:47, 1,361 es-orig cues; SHA-256 bde008dc3533c2265f5d959
 The historical baseline is liquidity sweep + MSS + FVG retracement/continuation. Fede adds IFVG close confirmation and prefers one clear FVG on the path associated with the liquidity-taking move. The source says wick-only penetration respects the FVG; a candle close beyond it invalidates it in this historical example.
 
 Reject Block is used as an Order Block / wick-rejection descriptor (00:19:49-00:20:06), not a standalone interchangeable zone. VPR and BPR remain separate unresolved labels. No 2026 rule promoted; no code, signals, backtests or live orders changed.
+
+## 94. Stop Getting Lost in the Markets - ICT Guide - primary-source ASR review (2026-12-08)
+
+Reviewed jtJpwD6B2G4 (21:09, 1,053 es-orig cues; SHA-256 cc323af1ccc1dfa728551efd53ceda9c26b38bdb61ec2761cc0617ef48c64109). Source review: FEDE_ICT_GUIDE_DAILY_BIAS_VPR_PRIMARY_REVIEW_2026-12-08.md.
+
+The guide develops PDH/PDL Daily Bias: wick-only sweep without close/displacement beyond may point toward opposite liquidity; close/displacement beyond supports continuation. PWH/PWL and swing highs/lows are also external liquidity; FVGs are internal. Swing High/Low is described as a three-candle local pivot.
+
+A 30m FVG close example is labelled VPR, but the acronym is not expanded and full geometry remains unresolved. VPR remains distinct from BPR, Breaker, IFVG and Reject Block. No 2026 rule promoted; no code, signals, backtests or live orders changed.

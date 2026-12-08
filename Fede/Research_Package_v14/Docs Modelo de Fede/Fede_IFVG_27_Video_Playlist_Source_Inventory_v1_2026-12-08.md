@@ -20,8 +20,8 @@ This corpus is independent of the 50-lesson Bootcamp. The playlist contains hist
 
 | Evidence depth | Count | Meaning |
 |---|---:|---|
-| ASR content review | 24 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
-| Cross-source terminology only | 3 | The video is cited in a cross-video terminology review; it has not received a full dedicated content review. |
+| ASR content review | 25 | A dedicated source review exists; captions were reviewed, but this does not imply human-verified audio or complete visual adjudication. |
+| Cross-source terminology only | 2 | The video is cited in a cross-video terminology review; it has not received a full dedicated content review. |
 | Partial visual/ASR review | 0 | Partial caption/visual review exists; audio transcription or adjudication remains incomplete. |
 | Captions available; content review pending | 0 | A source VTT exists, but no dedicated content review was located in the active or recovered research documents. |
 
@@ -33,7 +33,7 @@ Counts classify the depth of review, not the number of rules confirmed. A captio
 |---:|---|---|---:|---:|---|---|
 | 1 | rg6Pk9doyAU | La Mejor Estrategia Para Hacer Day Trading En 2024 - ICT x SMC | 24:21 | 1287 | ASR_REVIEWED | FEDE_2024_IFVG_STRATEGY_PRIMARY_REVIEW_2026-12-04.md |
 | 2 | mWTGosTpxeg | Live Entry With My ICT Strategy x SMC 2024 | 05:15 | 295 | ASR_REVIEWED | FEDE_2024_LIVE_ENTRY_IFVG_PRIMARY_REVIEW_2026-12-08.md |
-| 3 | jtJpwD6B2G4 | Stop Getting Lost in the Markets - ICT Guide | 21:09 | 1053 | CROSS_SOURCE_TERM_REVIEW_ONLY | FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md |
+| 3 | jtJpwD6B2G4 | Stop Getting Lost in the Markets - ICT Guide | 21:09 | 1053 | ASR_REVIEWED | FEDE_ICT_GUIDE_DAILY_BIAS_VPR_PRIMARY_REVIEW_2026-12-08.md |
 | 4 | Fn3ag4ZCtv8 | This is WHY the 2022 ICT model always fails you! (How to Do It Better) | 25:47 | 1361 | ASR_REVIEWED | FEDE_2022_ICT_MODEL_MODIFICATION_REJECT_BLOCK_PRIMARY_REVIEW_2026-12-08.md |
 | 5 | 8S2r0eqPt4g | 5 Examples of My Strategy - INVERSE FVG A+ | 19:30 | 1057 | ASR_REVIEWED | FEDE_2024_FIVE_A_PLUS_IFVG_EXAMPLES_PRIMARY_REVIEW_2026-12-08.md |
 | 6 | IENxxlTLcpU | Revealing My Ultimate 2024 Trading Plan - Step by Step | 13:03 | 777 | CROSS_SOURCE_TERM_REVIEW_ONLY | FEDE_VPR_BPR_TERMINOLOGY_REVIEW_2026-12-04.md |

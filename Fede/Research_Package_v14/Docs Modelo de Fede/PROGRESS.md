@@ -747,3 +747,13 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Reject Block is an Order Block / wick-rejection descriptor, not a standalone interchangeable zone.
 - Inventory: 24 ASR-reviewed, 3 terminology-only, 0 partial, 0 pending.
 - VPR/BPR remain unresolved; no 2026 gate changed. No code changes, signals, backtests or live orders.
+
+### 2026-12-08 - ICT Guide / Daily Bias source review
+
+- Dedicated ASR review of jtJpwD6B2G4 (21:09; 1,053 es-orig cues; source hash verified).
+- PDH/PDL Daily Bias: wick-only sweep without close/displacement beyond may point toward opposite liquidity; close/displacement beyond supports continuation.
+- PWH/PWL and swing highs/lows are external liquidity; FVGs are internal. Swing High/Low is a three-candle local pivot.
+- 30m FVG-close example labelled VPR; acronym and full geometry remain unresolved.
+- Inventory: 25 ASR-reviewed, 2 terminology-only, 0 partial, 0 pending.
+- VPR/BPR remain separate; 2026 IFVG body-vs-wick, Asia and B-2026 remain blocked.
+- No code changes, signals, backtests or live orders.
