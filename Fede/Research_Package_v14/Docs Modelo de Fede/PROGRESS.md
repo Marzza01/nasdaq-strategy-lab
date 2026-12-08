@@ -545,3 +545,12 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Se actualizaron recuperación v2 y adjudicación primaria v2. La fuente definitiva 2026 continúa sin resolver cuerpo vs mecha; no se transfieren reglas de 2025.
 - Source Coverage v16 y Methodology Status v20 creadas. Código intacto, B-2026 gate cerrado, sin backtest.
 - Siguiente: continuar con Day 29 en adelante; mantener prioridad en inventariar todas las lecciones y después cruzar variantes con la especificación 2026.
+
+
+### Day 29, Day 30 y Day 31 — revisión ASR focalizada — 7-dic-2026
+
+- Day 29 Post-Trading: journal inmediato, límite personal de dos trades, calidad sobre cantidad, no extender sesión por FOMO, desconexión y revisión semanal.
+- Day 30 Quarter Theory: cuatro bloques de 90 minutos dentro de sesiones teóricas de seis horas; Q1–Q4, Friday fuera del ciclo y True Open al inicio de Q2. Se usa como confluencia, no señal automática; no hay validación estadística.
+- Day 31 Trading Plan: se separó plan antiguo del snapshot más reciente de 2025. Último plan: 0.5% por trade, 1% máximo diario, 2 trades/día, 09:30–11 NY, journal diario Notion, no contra bias/retrocesos, no antes de noticias rojas, no entrada sin IFVG/CISD; A+ combina bias, estructura/POI HTF, continuación, liquidez contraria, IFVG/CISD/FVG y SMT.
+- Informes dedicados y matrices Source Coverage v17 / Methodology Status v21 creados. Todo sigue histórico ASR; visual del plan pendiente y sin promoción automática a 2026.
+- Siguiente: Day 32 (Estructura Interna y Externa), Day 33 (Journal) y Day 34 (CISD), que completan definiciones de estructura, auditoría de trades y un posible gatillo del plan A+.

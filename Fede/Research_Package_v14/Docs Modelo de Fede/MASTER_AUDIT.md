@@ -753,3 +753,22 @@ Fuente histórica: NTnjdu_rwWI, 906 captions automáticos, 15:55.32. La clase en
 Se recuperaron captions oficiales del corpus 50/50, por lo que se actualiza el estado de recuperación: ASR_CONTENT_REVIEWED; audio humano/visual pendientes. Se versionaron Fede_Day28_IFVG_Source_Review_v1_2026-12-07.md, Fede_Day28_IFVG_Source_Recovery_Status_v2_2026-12-07.md y Fede_IFVG_2026_Primary_Source_Adjudication_v2_2026-12-07.md. Matrices: Source_Coverage_v16 y Methodology_Status_v20.
 
 La fuente primaria definitiva 2026 sigue siendo audio-only; confirma IFVG como FVG invalidado usado para entrada, pero no resuelve body vs wick. Las reglas adicionales de Day28 son históricas 2025 y no se promueven. Estado: IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; IFVG_RULE_STATUS_FOR_DEFINITIVE_2026=unresolved_body_vs_wick; B-2026 BACKTEST_GATE=CLOSED. No se modificó código ni se ejecutó backtest.
+
+
+## 49. Day 29 — Consejos Post-Trading — 7-dic-2026
+
+Fuente: Z33AW26cMIU, 744 captions, 12:27.20. Recomienda journal inmediatamente después de cada trade con razón, errores y correcciones; límite personal de dos trades diarios; aceptar días sin entrada y priorizar calidad; desconectarse al cerrar la sesión; revisión semanal y backtesting. Su ventana local argentina 10:30–12:00 equivale aproximadamente a 09:30–11:00 NY, pero es una práctica personal. Informe: Fede_Day29_Post_Trading_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; no promover horario ni rutina a regla universal 2026.
+
+## 50. Day 30 — Teoría de los Cuartos — 7-dic-2026
+
+Fuente: LKD0vQlI1yQ, 974 captions, 18:14.84. Divide año en cuatro quarters, día en cuatro sesiones teóricas de seis horas y cada sesión en cuatro bloques de 90 minutos. Friday queda fuera del ciclo normal. Presenta secuencias Q1/Q2/Q3/Q4 de continuación/acumulación/manipulación/distribución/retracción, no deterministas. True Open es el inicio de Q2 (ejemplo NY AM 07:30); filtro histórico: vender por encima y comprar por debajo. La teoría se usa como confluencia, no señal autónoma; horarios requieren DST/calendario. Informe: Fede_Day30_Theory_of_Quarters_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; sin validación estadística ni promoción de horarios a 2026.
+
+## 51. Day 31 — Trading Plan — 7-dic-2026
+
+Fuente: 8-gG13AyuSA, 1,314 captions, 22:54.16. Se separa plan antiguo del snapshot más reciente de 2025. El plan más reciente leído en clase: premarket 08:45/09:00–09:30 NY; operar 09:30–11:00 NY; no PM (excepción de lunch si AM acumula y distribución ocurre 11–12); 0.5% por trade; máximo dos trades/día y 1% riesgo diario; journal Notion diario; stop debajo del último swing o vela IFVG; no tres trades, no contra bias/retrocesos, no antes de noticias rojas especificadas, no entrar sin IFVG o CISD. A+ integra Daily Bias, POI/estructura HTF, continuación, liquidez contraria, IFVG/CISD/FVG y SMT. TP en primera liquidez clara; BE tras ruptura de high en ejemplo. Informe: Fede_Day31_Trading_Plan_Source_Review_v1_2026-12-07.md.
+
+Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; notebook visual pendiente; parámetros no promovidos a 2026 hasta reconciliar con fuentes definitivas/código.
