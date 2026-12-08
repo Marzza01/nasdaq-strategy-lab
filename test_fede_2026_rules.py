@@ -3,7 +3,12 @@ import random
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from fede_2026_ifvg import FVG, IFVGEvent, detect_fvgs, detect_ifvg_events, fvgs_on_path, has_single_fvg_on_path
-from fede_2026_rules import evaluate_trade_gate, select_setup, strategy_window
+from fede_2026_rules import (
+    authorized_strategy_window,
+    evaluate_trade_gate,
+    select_setup,
+    strategy_window,
+)
 
 NY = ZoneInfo('America/New_York')
 
@@ -152,6 +157,33 @@ class Fede2026SessionRuleTests(unittest.TestCase):
         winter = datetime(2026, 11, 2, 13, 0, tzinfo=timezone.utc)
         self.assertEqual(strategy_window(summer), 'asia')
         self.assertEqual(strategy_window(winter), 'asia')
+
+    def test_legacy_asia_classification_is_not_an_authorized_window(self):
+        for hour, minute in ((8, 0), (9, 29)):
+            timestamp = datetime(2026, 11, 2, hour, minute, tzinfo=NY)
+            self.assertEqual(strategy_window(timestamp), 'asia')
+            self.assertIsNone(authorized_strategy_window(timestamp))
+
+    def test_only_source_resolved_ny_am_is_authorized(self):
+        self.assertEqual(
+            authorized_strategy_window(datetime(2026, 11, 2, 9, 30, tzinfo=NY)),
+            'ny_am',
+        )
+        self.assertEqual(
+            authorized_strategy_window(datetime(2026, 11, 2, 10, 59, tzinfo=NY)),
+            'ny_am',
+        )
+        self.assertIsNone(
+            authorized_strategy_window(datetime(2026, 11, 2, 20, 15, tzinfo=NY))
+        )
+
+    def test_trade_gate_fails_closed_for_unresolved_asia_candidate_window(self):
+        args = self.valid_kwargs()
+        args['timestamp'] = datetime(2026, 11, 2, 8, 30, tzinfo=NY)
+        result = evaluate_trade_gate(**args)
+        self.assertFalse(result.allowed)
+        self.assertEqual(result.reason, 'asia_window_unresolved')
+        self.assertEqual(result.window, 'asia')
 
     def test_naive_timestamp_is_rejected(self):
         with self.assertRaises(ValueError):

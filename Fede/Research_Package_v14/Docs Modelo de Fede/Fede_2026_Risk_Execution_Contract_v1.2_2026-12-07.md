@@ -1,9 +1,9 @@
 # Fede — contrato técnico de gestión de riesgo y sesión (estrategia definitiva 2026)
 
-**Versión:** 1.1  
+**Versión:** 1.2
 **Corte:** 7 de diciembre de 2026  
 **Alcance:** guardrails de sesión y riesgo basados únicamente en la fuente primaria 2026 disponible.  
-**Estado:** `SOURCE_RULES_DOCUMENTED; LOCAL_REFERENCE_IMPLEMENTATION_TESTED; ASIA_WINDOW_UNRESOLVED; REPOSITORY_ACCESS_AVAILABLE; CODE_INTEGRATION_PENDING`.
+**Estado:** `SOURCE_RULES_DOCUMENTED; LOCAL_REFERENCE_IMPLEMENTATION_TESTED; ASIA_WINDOW_UNRESOLVED; ROOT_RESEARCH_GATE_FAIL_CLOSED; FULL_PIPELINE_INTEGRATION_PENDING`.
 
 ## 1. Fuentes y separación histórica
 
@@ -20,7 +20,7 @@ La fuente de autoridad para este contrato es la transcripción exportada de la e
 | Fin de sesión tras TP o SL | 18:24–18:40 | Una vez tomada la variable, TP o SL termina la búsqueda de otra variable en esa sesión |
 | Riesgo y frecuencia | 20:05–20:30 | 0.5%–0.7% por trade; un trade por día y, si se operan ambas sesiones, uno por sesión |
 
-Day 15, Day 17 y Day 19 del Bootcamp 2025 continúan sin transcripciones primarias recuperadas. No se han importado reglas de esas clases ni de la compilación secundaria de Scribd. Day 22 y Day 37 son fuentes históricas 2025 y no se mezclan con este contrato.
+Day 15, Day 17 y Day 19 del Bootcamp 2025 siguen sin proyectos de audio/transcripción humana en el Drive de Descript, pero tienen captions automáticos oficiales de YouTube en español. Day 17 cuenta con revisión ASR preliminar; Day 15 y Day 19 requieren revisión. No se importan reglas históricas de esas clases ni de la compilación secundaria de Scribd. Day 22 y Day 37 son fuentes históricas 2025 y no se mezclan con este contrato.
 
 ## 2. Reglas que sí se pueden convertir en guardrails
 
@@ -118,3 +118,14 @@ El guardrail puede considerarse **localmente probado** cuando sus pruebas pasan.
 - Day15 y Day19: captions disponibles; revisi?n de cifras, point/tick value, contratos, lotaje y herramientas pendiente.
 - No se modific? ninguna regla del contrato 2026 por la recuperaci?n de fuentes hist?ricas 2025.
 - No se modific? c?digo ni se ejecutaron backtests o se?ales. El estado de implementaci?n permanece pendiente de inspecci?n y pruebas en el repositorio.
+
+
+## 9. Reconciliación de código y estado de integración — 7-dic-2026
+
+La auditoría selectiva del repositorio encontró que el clasificador histórico strategy_window() etiqueta 08:00–09:30 ET como Asia para investigación/replay. Esa etiqueta no resuelve AM/PM y no debe autorizar una operación. El gate raíz evaluate_trade_gate() se actualizó para separar clasificación y autorización: authorized_strategy_window() solo admite NY AM 09:30–11:00 ET y el intervalo Asia devuelve asia_window_unresolved. La clasificación histórica se conserva sin cambios para los replays.
+
+El paquete v14 mantiene guardrails de riesgo y estrategia que exigen adjudicación manual y bloquean Asia. Son módulos de referencia local; no se encontraron integrados directamente al pipeline raíz B-2026. La unificación de esquemas y la integración de extremo a extremo siguen pendientes.
+
+Regresión local posterior al cambio: 186/186 pruebas raíz focalizadas y 116/116 pruebas v14 aprobadas; py_compile y git diff --check aprobados. Estos resultados no equivalen a backtest, rentabilidad ni validación de ejecución real.
+
+La regla de IFVG por cierre corporal continúa siendo una referencia histórica Day 28/2025. La estrategia definitiva 2026 no tiene resuelta la distinción cuerpo/mecha; no usarla como regla 2026 hasta adjudicar fuente primaria.

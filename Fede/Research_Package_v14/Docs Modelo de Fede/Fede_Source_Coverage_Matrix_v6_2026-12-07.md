@@ -1,0 +1,212 @@
+# Fede — matriz de cobertura de las 50 lecciones
+
+**Versión:** 1.2 — captions 50/50, revisión ASR focalizada y código local
+**Corte:** 7 de diciembre de 2026
+**Base:** catálogo secundario CourseHive del Bootcamp (50 lecciones, 19.5 horas).
+**Propósito:** controlar que ninguna lección quede fuera del inventario de investigación.
+**Regla de evidencia:** los títulos y duraciones son metadatos; no prueban que una regla, indicador o herramienta aparezca realmente en el audio.
+
+## 1. Estado de recuperación
+
+La enumeración actual del Drive conectado de Descript muestra tres proyectos: estrategia definitiva 2026, Bootcamp Day 22 y Bootcamp Day 37. Por tanto, solo Day 22 y Day 37 de las 50 lecciones tienen audio primario en ese Drive. Day 22 cuenta con exportación española con timecodes; Day 37 tiene audio primario pero su exportación actual está en inglés y requiere revisión ASR. Las otras 48 lecciones siguen sin audio/transcripción primaria recuperada en este Drive.
+
+El catálogo CourseHive permite identificar los 50 títulos y duraciones, pero sus fichas de Day 15/17/19 no entregan transcripciones reales; el bloque “Full Transcript” devuelve texto promocional. Esta matriz es una cola de cobertura, no una fuente de reglas.
+
+## 2. Matriz completa
+
+| Día | Lección del catálogo | Duración | Dominio candidato por título (no confirmado) | Fuente primaria en Descript | Prioridad |
+|---:|---|---:|---|---|---|
+| 1 | Arranca Ahora | 40:04 | Introducción / alcance del curso | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 2 | Qué es el trading | 46:20 | Fundamentos | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 3 | La paciencia | 20:34 | Psicología / disciplina | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 4 | Plataformas & Broker | 58:07 | Software / broker / plataforma | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 5 | Metas y Objetivos | 22:42 | Planificación / objetivos | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 6 | Horarios de mercado | 21:03 | Sesiones / horario | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 7 | Qué son las Velas | 12:13 | Fundamentos de velas | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 8 | Reconocimiento de Tendencias | 19:39 | Estructura / tendencia | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 9 | Quiebre de Estructuras | 23:01 | BOS / MSS / estructura | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 10 | Disciplina | 16:54 | Psicología / proceso | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 11 | Oferta y Demanda: Smart Money | 25:04 | Oferta/demanda / POI | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 12 | Liquidez | 14:58 | Pools de liquidez | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 13 | ¿Qué son las tomas de liquidez? | 22:42 | Sweep / toma de liquidez | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 14 | Miedo ft. Conra Trades | 14:45 | Psicología | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 15 | Risk Management | 17:19 | Riesgo por trade / límites | `OFFICIAL_VIDEO_METADATA_RECONFIRMED; NO_TRANSCRIPT_IN_DRIVE` | **P0** |
+| 16 | Fair Value Gap | 25:41 | FVG / ineficiencias | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 17 | Where to Place Your Stop Loss and Take Profit | 29:18 | SL / TP / gestión de salida | `OFFICIAL_VIDEO_METADATA_RECONFIRMED; NO_TRANSCRIPT_IN_DRIVE` | **P0** |
+| 18 | Order Block | 32:29 | OB / POI | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 19 | Calculate Risk and Entry Types | 13:35 | Position sizing / tipos de entrada | `OFFICIAL_VIDEO_METADATA_RECONFIRMED; NO_TRANSCRIPT_IN_DRIVE` | **P0** |
+| 20 | Equilibrio | 19:49 | Equilibrium / discount-premium | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 21 | Cómo tomar un trade sin que te afecten las emociones | 18:37 | Psicología durante operación | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 22 | Daily Bias | 35:02 | Weekly/Daily Bias / multi-timeframe | `PRIMARY_AUDIO_AVAILABLE; SPANISH_TRANSCRIPT_EXPORTED; SEMANTIC_REVIEW_PARTIAL` | `SOURCE_DOCUMENTED` |
+| 23 | Exceso de confianza | 27:04 | Psicología / overconfidence | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 24 | Cómo hacer trading con las noticias (data high y data low) | 15:44 | Noticias / calendario macro | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 25 | Cómo tomar una pérdida | 26:52 | Psicología / gestión de pérdidas | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 26 | SMT | 19:06 | SMT / correlación entre activos | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 27 | Consejos Pre-Market | 08:40 | Preparación de sesión | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 28 | Inverse Fair Value Gap | 15:54 | IFVG / invalidación FVG | `OFFICIAL_YOUTUBE_IDENTIFIED; PRIMARY_TRANSCRIPT_NOT_RECOVERED; PRIOR_BODY_CLOSE_RULE_NEEDS_RECHECK` | P1 |
+| 29 | Consejos Post Trading | 12:26 | Revisión / proceso post-sesión | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 30 | Teoría de los cuartos | 18:13 | Quarter theory / niveles | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 31 | Trading plan | 22:53 | Plan de trading | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 32 | Estructura Interna y Externa | 22:58 | Internal/external structure & liquidity | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 33 | Journal | 14:16 | Diario / registro de operaciones | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 34 | CISD | 20:08 | CISD / cambio de entrega | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 35 | Complicar las cosas | 07:37 | Simplicidad / proceso | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 36 | Cómo hacer backtesting | 17:24 | Backtesting / metodología de prueba | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 37 | Cuándo NO hacer Trading | 28:29 | Abstención / condiciones de mercado | `PRIMARY_AUDIO_AVAILABLE; ENGLISH_ASR_EXPORT; REVIEW_REQUIRED` | `SOURCE_AVAILABLE; ASR_BLOCKED` |
+| 38 | Mi estrategia de por vida | 37:58 | Estrategia principal / reglas integradas | `NOT_FOUND_IN_CURRENT_DRIVE` | **P0** |
+| 39 | Patrones repetitivos | 18:38 | Patrones / recurrencias | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 40 | Mi empresa de fondeo y cómo replicar cuentas | 07:33 | Fondeo / réplica de cuentas | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 41 | Backtesting de mi estrategia (futuros) | 41:28 | Backtesting de futuros | `NOT_FOUND_IN_CURRENT_DRIVE` | **P0** |
+| 42 | Ejecución en vivo de trade tomado ganancia | 21:58 | Ejecución real / ejemplo ganador | `NOT_FOUND_IN_CURRENT_DRIVE` | **P0** |
+| 43 | Plan de cómo escalar tu trading | 27:53 | Escalado / capital / proceso | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 44 | Backtesting de mi estrategia (forex) | 31:45 | Backtesting Forex | `NOT_FOUND_IN_CURRENT_DRIVE` | P1 |
+| 45 | Ejecución en vivo de trade tomado pérdida + Weekly Recap | 37:30 | Ejecución perdedora / revisión semanal | `NOT_FOUND_IN_CURRENT_DRIVE` | **P0** |
+| 46 | Cómo abrir tu LLC | 39:54 | Administración / negocio | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 47 | Top-down análisis | 28:47 | Análisis multi-timeframe / top-down | `NOT_FOUND_IN_CURRENT_DRIVE` | **P0** |
+| 48 | Motivación | 13:30 | Psicología / motivación | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 49 | Qué hacer con tus ganancias del trading | 20:25 | Gestión de ganancias / finanzas personales | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+| 50 | FINAL | 15:43 | Cierre del curso / síntesis posible | `NOT_FOUND_IN_CURRENT_DRIVE` | P2 |
+
+## 3. Prioridad de recuperación
+
+### P0 — recuperar primero
+
+- Day 15, Day 17 y Day 19: cerrar el bloque histórico de gestión de riesgo, SL/TP y tipos de entrada. IDs de YouTube confirmados en el catálogo: `pYtvoK5y_Uk`, `nDY8aNVU0mA`, `-FO1uJdtWPU`.
+- Day 38: título sugiere una exposición integrada de la estrategia; no inferir contenido antes de obtener el audio.
+- Day 41, Day 42 y Day 45: backtesting y ejecuciones ganadora/perdedora; pueden aportar ejemplos para separar regla declarada, excepción y comportamiento observado.
+- Day 47: análisis top-down, importante para reconciliar la jerarquía multi-timeframe.
+
+### P1 — metodología y herramientas
+
+Day 6, 8, 9, 11, 12, 13, 16, 18, 20, 24, 26, 27, 28, 30, 31, 32, 33, 34, 36, 39 y 44. Los títulos son solo dominios de búsqueda, no reglas confirmadas.
+
+### P2 — contexto, psicología y administración
+
+Day 1–5, 7, 10, 14, 21, 23, 25, 29, 35, 40, 43, 46, 48–50. Revisar para detectar reglas de disciplina, proceso y condiciones de comportamiento, sin asumir que son indicadores o setups.
+
+## 4. Definición de cobertura por lección
+
+Una lección solo puede pasar a `SOURCE_REVIEWED` cuando se disponga de audio/video primario y transcripción con idioma y timecodes comprobados. Luego cada elemento identificado debe tener:
+
+- fragmento y timestamp de fuente;
+- nombre original del concepto y normalización terminológica si procede;
+- clasificación: metodología, variante, indicador/herramienta, estructura/liquidez, temporalidad, riesgo, abstención, software o ejemplo;
+- regla exacta y condiciones necesarias;
+- casos ambiguos / excepciones;
+- relación con la estrategia definitiva 2026 (vigente, histórica, cambiada o sin reconciliar);
+- estado de implementación y pruebas en el repositorio real.
+
+No declarar una lección completa solo porque su transcripción esté disponible. La cobertura de contenido y la precisión operacional son estados distintos.
+
+## 5. Límites
+
+- CourseHive es una fuente secundaria para títulos/duraciones, no para reglas.
+- Day 22 es audio primario recuperado; su especificación está documentada, pero PDCC sigue parcialmente ambiguo.
+- Day 37 es audio primario recuperado; su transcripción en inglés contiene errores y requiere cotejo.
+- El catálogo no prueba que los conceptos sugeridos por el título se enseñen de una forma concreta.
+- Ninguna regla histórica de 2025 se incorpora automáticamente a la estrategia definitiva 2026.
+
+
+## 6. Actualización Day 28 — IFVG
+
+- Video oficial identificado: https://www.youtube.com/watch?v=NTnjdu_rwWI, Fede Esses, publicado el 16-mar-2025.
+- No se encontró el medio en el Drive de Descript ni una transcripción primaria utilizable.
+- Un checkpoint anterior atribuye a Day 28 la invalidación de FVG por cierre corporal; la evidencia primaria no se ha reabierto en esta sesión. Se mantiene `PRIOR_AUDIT_REFERENCE_ONLY; BODY_CLOSE_RULE_PENDING_RECHECK`.
+- No promover esta regla histórica al modelo 2026. Ver `Fede_Day28_IFVG_Source_Recovery_Status_v1.md`.
+
+
+## 7. Verificación de identidad pública — Day 15/17/19
+
+Las páginas de video del canal oficial confirman estos títulos, autoría y fechas de publicación:
+
+| Lección | Video oficial | Fecha | Estado de transcripción |
+|---|---|---|---|
+| Day 15 | [Risk Management](https://www.youtube.com/watch?v=pYtvoK5y_Uk) | 03-mar-2025 | `OFFICIAL_YOUTUBE_AUTO_CAPTION_AVAILABLE; ASR_REVIEW_REQUIRED; 960 cues` |
+| Day 17 | [Where to Place Your Stop Loss and Take Profit](https://www.youtube.com/watch?v=nDY8aNVU0mA) | 05-mar-2025 | `OFFICIAL_YOUTUBE_AUTO_CAPTION_AVAILABLE; PRELIMINARY_ASR_REVIEW_COMPLETE; VISUAL_CONFIRMATION_PENDING; 1,898 cues` |
+| Day 19 | [Calculate Risk and Entry Types](https://www.youtube.com/watch?v=-FO1uJdtWPU) | 07-mar-2025 | `OFFICIAL_YOUTUBE_AUTO_CAPTION_AVAILABLE; ASR_REVIEW_REQUIRED; 794 cues` |
+
+La identidad del video no es equivalente a la recuperación de audio/subtítulos. No se promovió ninguna regla a partir de los títulos o descripciones. La página oficial del Bootcamp anuncia 50 clases en cinco módulos y acceso tras registro; no se recuperó el texto hablado desde esa página.
+
+## 8. Corpus oficial IFVG fuera de las 50 lecciones
+
+El canal oficial muestra una playlist separada `Estrategia IFVG - ICT x SMC` con 27 videos. Su ID y lista completa de elementos no se recuperaron. El inventario de las 50 lecciones del Bootcamp no se considera cobertura de esta playlist.
+
+| Fuente | Fecha | Contenido a auditar | Estado |
+|---|---|---|---|
+| Estrategia 2024 — ICT x SMC | 27-dic-2023 | Modelo IFVG inicial, pasos y contexto | `PRIMARY_PUBLIC_METADATA; CONTENT_PENDING` |
+| Secrets of My IFVG Strategy | 26-feb-2024 | Variantes/criterios IFVG | `PRIMARY_PUBLIC_METADATA; CONTENT_PENDING` |
+| IFVG — Leaked Class #2 | 03-abr-2024 | Variantes/ejemplos IFVG | `PRIMARY_PUBLIC_METADATA; CONTENT_PENDING` |
+| Day 28 — Inverse Fair Value Gap | 16-mar-2025 | Definición y reglas de IFVG en Bootcamp | `PRIMARY_PUBLIC_METADATA; CONTENT_PENDING` |
+| The Best Trading Strategy for the Asian Session | 28-may-2026 | Sesión, horario, modelo y riesgo | `PRIMARY_PUBLIC_METADATA; CONTENT_PENDING` |
+| Asian Session Live — Live Session 6 | 26-may-2026 | Ejecución, horario y gestión | `PRIMARY_PUBLIC_METADATA; CONTENT_PENDING` |
+
+**Pista editorial:** MarketFramework afirma tres variantes IFVG enseñadas en 2024 y dos preferidas en 2025; su perfil declara expresamente que no está avalado por Fede. El video explicador 2025 citado no tiene ID verificado. No promover variantes a `SOURCE_REVIEWED` hasta recuperar el audio/video primario.
+
+**Ruta de transcripción identificada:** TranscriptYT anuncia captions con timestamps para videos públicos y un nivel gratuito limitado sin registro. No se ejecutó el formulario ni se consumieron créditos desde esta sesión. `RECOVERY_PATH_IDENTIFIED`, no `TRANSCRIPT_RECOVERED`.
+
+
+## 5. Corpus IFVG independiente del Bootcamp
+
+- El canal oficial muestra una playlist `Estrategia IFVG - ICT x SMC` con 27 videos. El ID/listado completo no está recuperado; no se declara revisada.
+- Nueva fuente oficial de metadata: `The 3 Types of IFVG Entries Strategy`, 10-abr-2024, ID `g_2-xiQZVOs`. El contenido y las reglas de las tres variantes siguen pendientes de transcripción/revisión.
+- El perfil editorial MarketFramework menciona tres variantes en 2024 y dos preferidas en 2025; se conserva solo como `EDITORIAL_LEAD`. No se importan sus afirmaciones como reglas de Fede.
+
+
+## Addendum de cobertura de captions — 7-dic-2026
+
+La matriz original describía principalmente la disponibilidad de audio/proyectos dentro del Drive conectado de Descript. Esa observación sigue siendo válida para Descript, pero no representaba toda la disponibilidad de fuentes: se ha verificado un corpus independiente de **50/50 captions automáticos oficiales de YouTube en español**, con 65,814 segmentos indexados.
+
+- ZIP de captions: `fede_caption_sources_2026-12-03_50videos.zip`.
+- SHA-256: `2ce712fd7cfa721d8bb26782b0bbe7132b0d8821708ddcde93b46c1423c488cb`.
+- 50/50 VTT coinciden en tamaño, SHA-256 y número de cues con el índice.
+- VTT y TXT con timestamps archivados en `Fede/Bootcamp_50_Lessons/`.
+
+Para Day 15/17/19, los IDs oficiales de la tabla de identidad pública sí tienen captions disponibles:
+- Day 15 `pYtvoK5y_Uk`: 960 cues.
+- Day 17 `nDY8aNVU0mA`: 1,898 cues.
+- Day 19 `-FO1uJdtWPU`: 794 cues.
+
+**Interpretación de estados:** `NOT_FOUND_IN_CURRENT_DRIVE` continúa significando que no hay proyecto/audio en el Drive de Descript; no significa que no existan captions públicos de YouTube. Para disponibilidad textual, usar `OFFICIAL_YOUTUBE_AUTO_CAPTIONS_AVAILABLE; ASR_REVIEW_REQUIRED`. Las pistas no son transcripciones humanas verificadas. No se promueven reglas históricas a `SOURCE_CONFIRMED` sin revisar audio/video y terminología.
+
+La cobertura de captions queda 50/50; la cobertura metodológica sigue `INVENTORIED/PARTIAL` hasta revisar los contenidos. La matriz no debe interpretarse como 50/50 metodologías ya auditadas.
+
+
+## 9. Reconciliaci?n del corpus de captions 50/50 ? 7-dic-2026
+
+La biblioteca oficial de 50 lecciones fue reconciliada con el archivo fuente de 50 videos. Los 50 IDs coinciden exactamente con el ?ndice del Bootcamp; los 50 VTT fuente son byte-identical a los VTT organizados y los 50 TXT coinciden con sus hashes. Total: 65,814 cues. Integridad y disponibilidad: VERIFIED; correcci?n humana: pendiente.
+
+| Lecci?n | Video ID | Cues | Estado actual |
+|---|---|---:|---|
+| Day15 ? Risk Management | pYtvoK5y_Uk | 960 | OFFICIAL_YOUTUBE_AUTO_CAPTION_AVAILABLE; ASR_REVIEW_REQUIRED |
+| Day17 ? Stop Loss / Take Profit | nDY8aNVU0mA | 1,898 | PRELIMINARY_ASR_REVIEW_COMPLETE; VISUAL_CONFIRMATION_PENDING |
+| Day19 ? Calculate Risk and Entry Types | -FO1uJdtWPU | 794 | OFFICIAL_YOUTUBE_AUTO_CAPTION_AVAILABLE; ASR_REVIEW_REQUIRED |
+
+El Drive de Descript sigue sin proyectos de Day15/17/19; eso no contradice la disponibilidad separada de captions de YouTube. La fuente Day17 ya se revis? de forma focalizada; el informe es Fede_Day17_Stop_Loss_Take_Profit_Audit_v1_2026-12-07.md.
+
+Separaci?n obligatoria: Day15/17/19 pertenecen al Bootcamp 2025. Sus ejemplos no alteran el contrato de riesgo de la estrategia definitiva 2026 sin adjudicaci?n primaria y decisi?n expl?cita.
+
+
+## 10. Addendum v6 — revisión ASR de Day 4 y Day 7; 7-dic-2026
+
+La disponibilidad de captions oficiales de YouTube se mantiene separada de la disponibilidad de proyectos en Descript. Las filas antiguas que dicen NOT_FOUND_IN_CURRENT_DRIVE siguen describiendo el Drive de Descript; no significan ausencia de captions públicos.
+
+| Lección | Fuente oficial | Captions | Revisión actual | Regla/implementación |
+|---|---|---:|---|---|
+| Day 4 — Plataformas & Broker | i4P9gfjQs6A | 2,978; 58:08.24 | ASR_CONTENT_REVIEWED; VISUAL/AUDIO_REVIEW_PENDING | TOOL_INVENTORY_PARTIAL; no hay especificación completa de software ni brokers |
+| Day 7 — Qué son las velas | nXVvQYnA83U | 660; 12:14.399 | ASR_CONTENT_REVIEWED; VISUAL/AUDIO_REVIEW_PENDING | CANDLE_ANATOMY_DOCUMENTED; sin umbral cuantitativo ni señal operacional |
+
+### Day 4 — herramientas localizadas
+
+TradingView, Forex Factory, FX Replay, Notion, MetaTrader, Investing.com y NinjaTrader aparecen como herramientas usadas o descritas por Fede. Midnight Open se menciona como único indicador que usaba en ese momento, sin inputs. Tradovate y Rithmic son identificaciones probables porque el ASR deforma sus nombres. Trader's Casa aparece como comentario del chat, no como herramienta probada por Fede. Las firmas de fondeo citadas incluyen FTMO, Funding Pips, Apex Trader Funding, My Funded Futures, Topstep y una referencia probable a The5ers. La comparación de brokers de capital propio queda incompleta; la mención final a IC Markets no se puede reconstruir por completo.
+
+Informe: Fede_Day04_Platforms_Brokers_Tooling_Audit_v1_2026-12-07.md.
+
+### Day 7 — fundamentos de velas
+
+La clase explica cuerpo, mechas, apertura/cierre, máximos/mínimos y lectura cualitativa de velas en varias temporalidades. No define proporciones cuerpo/mecha, umbrales, patrones de entrada ni reglas de volumen. El cuerpo OHLC no se debe confundir con volumen negociado. Los ejemplos son históricos 2025 y dependen del contexto.
+
+Informe: Fede_Day07_Candlestick_Basics_Audit_v1_2026-12-07.md.
+
+### Interpretación de cobertura
+
+Day 4 y Day 7 pasan de captions disponibles sin revisión a ASR_CONTENT_REVIEWED. No pasan a SOURCE_REVIEWED porque aún falta cotejo humano de audio/video e interfaces. La cobertura de captions 50/50 no equivale a 50 metodologías auditadas.

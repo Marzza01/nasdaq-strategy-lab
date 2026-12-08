@@ -122,3 +122,14 @@ Informe principal: docs/REPOSITORY_COMPLETENESS_AUDIT_2026-12-07.md.
 - Auditoría de archivos ZIP externos: los cinco ZIP relevantes (captions 32/50, captions del proyecto 5/10 y respaldo de datos 91 miembros) tienen todos sus miembros byte-a-byte presentes en el repositorio; 0 miembros únicos recuperables. El ZIP de 32 contiene 31 IDs del Bootcamp y un video separado de la estrategia 2026; el ZIP 50 es el corpus completo.
 - Git bundles: 118/118 válidos; 243 refs; 117 IDs de commit distintos y un objeto tree; todos los objetos referenciados existen localmente, 0 objetos faltantes. No se importó ni fusionó ningún bundle porque los refs no aportan commits faltantes.
 - No se ejecutaron backtests, señales ni cambios de código en esta fase. Los documentos locales de Day15/Day19/Day38 y sus actualizaciones de MASTER_AUDIT/PROGRESS se preservan para su consolidación; no promover reglas históricas 2025 al contrato 2026.
+
+
+## Continuidad — avance posterior a 7307e19 (7-dic-2026)
+
+- Nuevos informes: auditoría selectiva de código, Day 4 (herramientas) y Day 7 (velas).
+- Nuevas matrices: Source Coverage v6 y Methodology Status v10.
+- Contrato de riesgo v1.2 actualizado: captions Day15/17/19 disponibles; revisión humana sigue pendiente.
+- Corrección en fede_2026_rules.py: el intervalo histórico Asia 08:00–09:30 se conserva para análisis, pero evaluate_trade_gate() lo rechaza como asia_window_unresolved. Nueva función authorized_strategy_window() solo admite NY AM 09:30–11:00 ET.
+- Pruebas posteriores: 186 root PASS; 116 v14 PASS; compilación y diff check PASS.
+- El guardrail v14 no está integrado en el pipeline raíz. No ejecutar backtest ni promover regla IFVG cuerpo/mecha 2025 a 2026.
+- Próxima tarea: auditoría de integración del pipeline raíz B-2026 y revisión de Day 8/9.

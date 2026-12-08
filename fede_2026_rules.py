@@ -22,6 +22,12 @@ class TradeGate:
 
 
 def strategy_window(timestamp: datetime) -> str | None:
+    """Classify a timestamp for historical research and replay only.
+
+    The legacy asia label means the unresolved 08:00-09:30 ET candidate
+    interval used by prior research. It is not an authorization to trade:
+    the definitive 2026 source omits AM/PM for Asia.
+    """
     if not isinstance(timestamp, datetime) or timestamp.tzinfo is None:
         raise ValueError('timestamp must be a timezone-aware datetime')
     local = timestamp.astimezone(NEW_YORK).time().replace(tzinfo=None)
@@ -29,6 +35,17 @@ def strategy_window(timestamp: datetime) -> str | None:
         if start <= local < end:
             return name
     return None
+
+
+def authorized_strategy_window(timestamp: datetime) -> str | None:
+    """Return only a source-resolved window for this research/backtest gate.
+
+    NY AM is explicitly 09:30-11:00 ET. The legacy Asia candidate interval is
+    deliberately excluded until its AM/PM meaning is confirmed by the source.
+    This is not a live-order authorization or an execution interface.
+    """
+    candidate = strategy_window(timestamp)
+    return candidate if candidate == 'ny_am' else None
 
 
 def select_setup(
@@ -68,9 +85,17 @@ def evaluate_trade_gate(
     SMT and CISD are intentionally not mandatory universal gates. Their presence can
     be logged as confluence by a caller, but this function does not require either.
     """
-    window = strategy_window(timestamp)
-    if window is None:
+    research_window = strategy_window(timestamp)
+    if research_window is None:
         return TradeGate(False, 'outside_strategy_window')
+    window = authorized_strategy_window(timestamp)
+    if window is None:
+        reason = (
+            'asia_window_unresolved'
+            if research_window == 'asia'
+            else 'strategy_window_not_authorized'
+        )
+        return TradeGate(False, reason, research_window)
     bools = (
         liquidity_sweep_confirmed, ifvg_confirmed, clear_liquidity_target,
         higher_timeframe_clear, day_conditions_good,

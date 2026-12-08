@@ -575,3 +575,29 @@ La biblioteca Bootcamp 50/50 se verificó directamente desde el ZIP final y su m
 **Interpretación:** 100% de disponibilidad de captions automáticos españoles, no 100% de transcripción humana revisada. El requisito de biblioteca ZIP está satisfecho; no está cerrada la corrección ASR ni la auditoría de metodología de las 50 lecciones.
 
 Los cinco ZIP externos pertinentes se compararon por contenido y SHA-256 contra el repositorio: 0 miembros únicos. Los 118 Git bundles externos son válidos; exponen 243 refs y 118 object IDs distintos (117 commits y un tree), todos presentes localmente; 0 objetos faltantes. No se importaron ni fusionaron bundles redundantes. No se ejecutó código de trading ni se modificó la estrategia 2026 en esta auditoría.
+
+
+## 28. Day 4/Day 7 y auditoría selectiva del código — 7-dic-2026
+
+### Fuentes y metodología
+
+- Day 4 — Plataformas & Broker (i4P9gfjQs6A): 2,978 captions automáticos, 58:08.24. Revisión ASR del inventario de software: TradingView, Forex Factory, FX Replay, Notion, MetaTrader, Investing.com, NinjaTrader y Midnight Open. Tradovate/Rithmic son identificaciones probables con ASR defectuoso; Trader's Casa procede del chat y no se atribuye a Fede. Las firmas de fondeo citadas incluyen FTMO, Funding Pips, Apex, My Funded Futures, Topstep y probablemente The5ers. El análisis de brokers de capital propio queda incompleto.
+- Day 7 — Qué son las velas (nXVvQYnA83U): 660 captions automáticos, 12:14.399. Revisión ASR de anatomía OHLC, cuerpo/mechas y temporalidades. No define ratios, umbrales, patrones operativos ni volumen medible. No se crea detector ni señal.
+- Ambos informes conservan el estado ASR_CONTENT_REVIEWED; VISUAL/AUDIO_REVIEW_PENDING; no se elevan a SOURCE_REVIEWED ni VERIFIED.
+
+Informes: Fede_Day04_Platforms_Brokers_Tooling_Audit_v1_2026-12-07.md y Fede_Day07_Candlestick_Basics_Audit_v1_2026-12-07.md.
+
+### Auditoría de código y corrección de ventana
+
+Se inspeccionaron módulos centrales raíz de reglas, IFVG, HTF y precedencia, además de los guardrails y adjudicador manual v14. Se detectó que evaluate_trade_gate() heredaba la etiqueta histórica Asia 08:00–09:30 ET como elegible. Se añadió authorized_strategy_window() para separar clasificación de investigación y autorización: NY AM 09:30–11:00 ET es la única ventana autorizada por ese gate; Asia falla cerrado como asia_window_unresolved. strategy_window() y los consumidores de replay mantienen su clasificación histórica sin cambios.
+
+La regla IFVG de cierre corporal sigue versionada a Day 28 histórico 2025 y permanece sin resolver para 2026. HTF y enrutamiento M1/M2/M3 siguen siendo herramientas manuales. Los guardrails/adjudicador v14 no están integrados directamente al pipeline raíz B-2026; la reconciliación de esquemas está pendiente.
+
+### Validación
+
+- 186/186 pruebas raíz Fede PASS con -W error, en 12 módulos.
+- 116/116 pruebas v14 PASS tras el cambio.
+- py_compile y git diff --check PASS.
+- No se ejecutó backtest de mercado, no se calculó P&L, no se generaron señales ni se enviaron órdenes.
+
+**Estado:** PARTIAL_CODE_AUDIT; ASIA_WINDOW_UNRESOLVED; FULL_PIPELINE_INTEGRATION_PENDING. Ver Fede_2026_Repository_Code_Audit_v1_2026-12-07.md, Fede_Source_Coverage_Matrix_v6_2026-12-07.md y Fede_Methodology_Status_Matrix_v10_2026-12-07.md.

@@ -390,3 +390,30 @@ Fuente: video oficial VYPi2B-B7aw, 37:59, 2,350 cues del corpus 50/50. Estado: S
 - Captions automáticos en español; corrección humana aún pendiente. El ZIP y la disponibilidad 50/50 sí están completos.
 - Cinco ZIP externos comparados: todos los miembros ya estaban en el repositorio, sin material único. 118/118 bundles válidos; 117 commits + un tree, todos los objetos referenciados ya existen localmente. No se fusionaron respaldos redundantes.
 - Se preservan las revisiones fuente Day15, Day19 y Day38 en la auditoría; son históricas 2025 y no cambian las reglas 2026.
+
+
+## Checkpoint de continuidad — 7-dic-2026, revisión posterior a 7307e19
+
+**Trabajo completado**
+- Se auditó Day 4 y Day 7 desde los captions oficiales del Bootcamp. Se crearon informes específicos y se actualizó la cobertura a v6.
+- Se creó una matriz metodológica v10 que diferencia fuente, especificación, código y pruebas.
+- Se creó una auditoría selectiva del código de Fede.
+- Se corrigió el gate raíz de sesiones: clasificación histórica conservada; autorización separada; Asia no resuelta bloqueada; NY AM confirmada.
+- Se actualizó el contrato de riesgo v1.2 para reflejar la disponibilidad real de captions y la brecha de integración.
+
+**Pruebas**
+- 186/186 pruebas raíz focalizadas PASS con -W error.
+- 116/116 pruebas de risk guard, strategy guard y adjudicación v14 PASS.
+- py_compile y git diff --check PASS.
+
+**No realizado**
+- No se ejecutó backtest nuevo ni validación de P&L.
+- No se generaron señales ni se enviaron órdenes.
+- No se fusionaron los guardrails v14 con el pipeline B-2026.
+- No se alteró la clasificación histórica de ventanas usada por replays.
+
+**Siguiente**
+1. Auditar el pipeline raíz B-2026 de extremo a extremo y reconciliarlo con el esquema v14.
+2. Revisar Day 8 y Day 9 (tendencias y quiebre de estructura).
+3. Cotejar visualmente Day 17 y revisar ASR de Day 15/19.
+4. Continuar con Day 36/38/41/42/45/47.
