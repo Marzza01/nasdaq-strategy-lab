@@ -478,3 +478,12 @@ Se corrigió la columna source_specification en 387 filas de cuatro CSV generado
 - Day 12: EQH/EQL, swing highs/lows, trendline liquidity, rangos con liquidez bilateral y necesidad de liquidez contraria. La toma de liquidez se deja para Day 13.
 - Informes específicos y matrices v8/v12 creados. Todo sigue HISTORICAL_2025_ONLY, captions ASR, visual/audio humano pendiente y sin promoción al contrato 2026.
 - Siguiente prioridad: Day 13 (tomas de liquidez), que completa directamente el tema que Day 12 deja abierto.
+
+
+### Day 13 — Tomas de Liquidez — 7-dic-2026
+
+- Sweep puede ser por mecha o por cierre más allá del high/low; no es exclusivamente wick-only.
+- Sweep no es automáticamente BOS ni reversión. Fede exige contexto de tendencia/estructura y muestra confirmación multi-timeframe.
+- Se documenta inducement como liquidez generada antes de un pool/POI más relevante, sin umbral cuantificado.
+- Informe específico y matrices v9/v13 creados. Fuente ASR histórica; audio/visual pendiente; no cambia reglas 2026.
+- Siguiente: Day 14 (psicología/contra-trades) y Day 16 (FVG) para seguir completando el inventario sin inferir reglas por título.

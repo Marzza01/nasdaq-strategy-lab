@@ -665,3 +665,10 @@ Se revisaron captions oficiales españoles de Day 11 (jqUdIsZNBJY, 1,530 segment
 - Clasificación: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING; sin promoción a VERIFIED ni cambios a 2026.
 
 Informes: Fede_Day11_Supply_Demand_Source_Review_v1_2026-12-07.md y Fede_Day12_Liquidity_Source_Review_v1_2026-12-07.md. Matrices: Source_Coverage_Matrix_v8 y Methodology_Status_Matrix_v12.
+
+
+## 36. Day 13 — toma de liquidez, sweep e inducement — 7-dic-2026
+
+Fuente: 66XrQphkgbE, 1,338 captions, 22:43.84. La clase define sweep como el precio sacando un high/low, tanto mediante mecha como mediante cierre más allá. Por ello sweep no debe codificarse como wick-only. La clase distingue sweep de BOS, que requiere cierre/desplazamiento estructural según el material de Day 9; pueden aparecer en secuencia o coexistir. El sweep no implica reversión automática: la tendencia, la estructura, la liquidez contraria y la confirmación multi-timeframe condicionan el escenario. También introduce inducement como liquidez generada antes de alcanzar un pool/POI más relevante, sin umbral cuantitativo.
+
+Se documentó en Fede_Day13_Liquidity_Sweeps_Source_Review_v1_2026-12-07.md y matrices v9/v13. Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING; no se promueve a VERIFIED ni se modifica B-2026.
