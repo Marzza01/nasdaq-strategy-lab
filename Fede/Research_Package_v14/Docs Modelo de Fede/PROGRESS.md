@@ -940,3 +940,7 @@ Reconciliaci?n maestra vigente v45 y fuentes v41: 50 informes individuales, 27/2
 ### 2026-12-09 - M2 IFVG annotation chronology correction
 
 M2 IFVG annotation chronology correction: 10 newly inspected samples, IFVG label visible 17:43, first sampled short tool 17:50/51 while body remains above edge, later visible body beyond 17:52. Supersedes inference tool followed body close; neither wick acceptance nor universal body-close confirmed. 23 focused tests passed; gates unchanged. See Fede_2026_M2_IFVG_Annotation_Sequence_v1_2026-12-09.md.
+
+### 2026-12-09 - Day28 historical IFVG primary visual reconciliation
+
+Day28 original 1080p video recovered; 16 inspected samples. Written historical close-beyond definition visible at 02:44/49; March12 15m wick beyond far edge with body inside marked zone (6 readings, one event). Caption referent/audio unresolved; no universal tolerance or rule transfer to 2026. Historical full human-verification and 2026 gate unchanged. 20 focused existing tests passed. See Fede_Day28_IFVG_Primary_Visual_Reconciliation_v2_2026-12-09.md.

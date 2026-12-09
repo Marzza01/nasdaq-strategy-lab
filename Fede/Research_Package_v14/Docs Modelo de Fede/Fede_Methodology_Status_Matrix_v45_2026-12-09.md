@@ -56,3 +56,7 @@ Sin nuevas operaciones, se?ales, backtests o claims de rentabilidad. No se ha mo
 ## Addendum ? IFVG source chronology (section 138)
 
 M2 IFVG annotation chronology correction: 10 newly inspected samples, IFVG label visible 17:43, first sampled short tool 17:50/51 while body remains above edge, later visible body beyond 17:52. Supersedes inference tool followed body close; neither wick acceptance nor universal body-close confirmed. 23 focused tests passed; gates unchanged. See Fede_2026_M2_IFVG_Annotation_Sequence_v1_2026-12-09.md.
+
+## Addendum ? historical IFVG visual support (section 139)
+
+Day28 original 1080p video recovered; 16 inspected samples. Written historical close-beyond definition visible at 02:44/49; March12 15m wick beyond far edge with body inside marked zone (6 readings, one event). Caption referent/audio unresolved; no universal tolerance or rule transfer to 2026. Historical full human-verification and 2026 gate unchanged. 20 focused existing tests passed. See Fede_Day28_IFVG_Primary_Visual_Reconciliation_v2_2026-12-09.md.

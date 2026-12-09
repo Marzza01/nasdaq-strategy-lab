@@ -70,3 +70,7 @@ Cada fila apunta al informe individual vigente localizado, no certifica toda la 
 ## Fuentes y continuidad
 
 Ver v40 para el cat?logo, IDs, manifiestos, hashes de captions y revisiones de la playlist; MASTER_AUDIT secciones 101?136 para las incorporaciones posteriores. Las comparaciones visuales 2026 y los inventarios de mercado son investigaci?n, no prueba de fills ni de rentabilidad. VPR/BPR, equivalencia y geometr?a siguen sin resolver.
+
+## Addendum ? Day28 original video recovered (section 139)
+
+Day28 original 1080p video recovered; 16 inspected samples. Written historical close-beyond definition visible at 02:44/49; March12 15m wick beyond far edge with body inside marked zone (6 readings, one event). Caption referent/audio unresolved; no universal tolerance or rule transfer to 2026. Historical full human-verification and 2026 gate unchanged. 20 focused existing tests passed. See Fede_Day28_IFVG_Primary_Visual_Reconciliation_v2_2026-12-09.md.
