@@ -805,3 +805,7 @@ POI/FVG sensitivity: 65 existing causal path rows, 13 event/target cases (seven 
 ### 2026-12-08 - Causal liquidity hierarchy inventory
 
 Causal liquidity inventory joins existing prior-day/week target, MNQ Daily FVG and 15m/1H/4H confirmed pivot snapshots for six primary events; 5/6 Daily zones ahead, 4/6 positive overlap with proxy path, 5/6 HTF directional points strictly before proxy, 1/6 previously touched proxy. Preserve all same-price reference provenance. Lifecycle, untaken status of HTF pivots, external/protected range and target selection unresolved. No OHLC recomputation or automatic ranking. See Fede_Liquidity_Hierarchy_Inventory_v1_2026-12-08.md. F01-01/F01-02/F01-06 PARTIAL.
+
+### 2026-12-08 - Frozen swing confirmation reconciliation
+
+Frozen swing reconciliation: 151 existing rows -> 116 event-variant/pivot references across seven variants/six sweeps; 35 shared widths with distinct confirmation times, zero observed transition disagreements, 15 changes after freeze. Historical Protected High and Low remain non-symmetric examples; SMT expiry separate. No OHLC recomputation, causal/protected swing selection, structure labels or execution. See Fede_Swing_Confirmation_Reconciliation_v1_2026-12-08.md. F01-01/F01-04 PARTIAL.

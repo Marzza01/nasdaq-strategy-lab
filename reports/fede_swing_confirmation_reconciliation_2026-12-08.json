@@ -1,0 +1,5308 @@
+{
+  "source": "reports/fede_causal_swing_break_audit_2026-12-04.json",
+  "source_sha256": "7415538bbf0ca901cd0fc321e9c367880f902f6ba69c03610929c6f08dcf43ce",
+  "summary": {
+    "input_rows": 151,
+    "event_variants": 7,
+    "unique_sweeps": 6,
+    "event_pivot_references": 116,
+    "shared_width_references": 35,
+    "different_confirmation_times": 35,
+    "transition_disagreements": 0,
+    "changed_after_freeze": 15,
+    "decision_status_counts": {
+      "wick_then_close_beyond_later_bar": 17,
+      "wick_only_by_cutoff": 14,
+      "wick_and_close_beyond_same_bar": 44,
+      "no_strict_wick_breach": 41
+    }
+  },
+  "references": [
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-06-03T06:00:00-04:00",
+      "price": 30785.5,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-06-03T06:45:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-03T07:15:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T07:30:00-04:00",
+            "open": 30774.0,
+            "high": 30785.75,
+            "low": 30765.0,
+            "close": 30776.0
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-06-03T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T08:15:00-04:00",
+            "open": 30780.25,
+            "high": 30797.5,
+            "low": 30772.5,
+            "close": 30791.25
+          },
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-06-03T07:30:00-04:00",
+      "price": 30794.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-06-03T08:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-03T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T08:15:00-04:00",
+            "open": 30780.25,
+            "high": 30797.5,
+            "low": 30772.5,
+            "close": 30791.25
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-06-03T08:00:00-04:00",
+      "price": 30797.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-06-03T08:30:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-03T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T09:45:00-04:00",
+            "open": 30754.75,
+            "high": 30807.75,
+            "low": 30622.75,
+            "close": 30625.5
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-06-03T08:45:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-03T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T09:45:00-04:00",
+            "open": 30754.75,
+            "high": 30807.75,
+            "low": 30622.75,
+            "close": 30625.5
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-06-03T06:00:00-04:00",
+      "price": 30715.75,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-06-03T06:45:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-03T08:30:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T08:45:00-04:00",
+            "open": 30754.25,
+            "high": 30755.5,
+            "low": 30703.75,
+            "close": 30726.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-06-03T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T09:45:00-04:00",
+            "open": 30754.75,
+            "high": 30807.75,
+            "low": 30622.75,
+            "close": 30625.5
+          },
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-06-03T07:45:00-04:00",
+      "price": 30766.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-06-03T08:15:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-03T08:15:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T08:30:00-04:00",
+            "open": 30791.25,
+            "high": 30791.75,
+            "low": 30754.0,
+            "close": 30754.0
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-06-03T08:15:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T08:30:00-04:00",
+            "open": 30791.25,
+            "high": 30791.75,
+            "low": 30754.0,
+            "close": 30754.0
+          },
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-06-03T08:45:00-04:00",
+      "price": 30699.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-06-03T09:15:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-03T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T09:45:00-04:00",
+            "open": 30754.75,
+            "high": 30807.75,
+            "low": 30622.75,
+            "close": 30625.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-06-03T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T09:45:00-04:00",
+            "open": 30754.75,
+            "high": 30807.75,
+            "low": 30622.75,
+            "close": 30625.5
+          },
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-06-03T09:30:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-03T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T09:45:00-04:00",
+            "open": 30754.75,
+            "high": 30807.75,
+            "low": 30622.75,
+            "close": 30625.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-06-03T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T09:45:00-04:00",
+            "open": 30754.75,
+            "high": 30807.75,
+            "low": 30622.75,
+            "close": 30625.5
+          },
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-06-02T12:00:00-04:00",
+      "price": 30712.5,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-06-02T15:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-02T15:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-02T16:00:00-04:00",
+            "open": 30638.75,
+            "high": 30720.5,
+            "low": 30637.5,
+            "close": 30707.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-06-02T16:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-02T17:00:00-04:00",
+            "open": 30707.0,
+            "high": 30763.5,
+            "low": 30697.75,
+            "close": 30743.0
+          },
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-06-02T20:00:00-04:00",
+      "price": 30726.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-06-02T22:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-03T00:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T01:00:00-04:00",
+            "open": 30706.25,
+            "high": 30730.75,
+            "low": 30700.25,
+            "close": 30702.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-06-03T05:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T06:00:00-04:00",
+            "open": 30717.0,
+            "high": 30772.25,
+            "low": 30711.5,
+            "close": 30734.0
+          },
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-06-03T00:00:00-04:00",
+      "price": 30730.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-06-03T02:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-03T03:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T04:00:00-04:00",
+            "open": 30698.0,
+            "high": 30740.0,
+            "low": 30686.25,
+            "close": 30722.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-06-03T05:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T06:00:00-04:00",
+            "open": 30717.0,
+            "high": 30772.25,
+            "low": 30711.5,
+            "close": 30734.0
+          },
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-06-03T03:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-03T03:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T04:00:00-04:00",
+            "open": 30698.0,
+            "high": 30740.0,
+            "low": 30686.25,
+            "close": 30722.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-06-03T05:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-03T06:00:00-04:00",
+            "open": 30717.0,
+            "high": 30772.25,
+            "low": 30711.5,
+            "close": 30734.0
+          },
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-06-02T14:00:00-04:00",
+      "price": 30597.75,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-06-02T17:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-02T19:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-02T20:00:00-04:00",
+            "open": 30704.5,
+            "high": 30714.25,
+            "low": 30566.25,
+            "close": 30707.25
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-06-02T21:00:00-04:00",
+      "price": 30652.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-06-02T23:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-06-03T02:00:00-04:00",
+      "price": 30672.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-06-03T04:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-06-03T05:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-05-27T06:00:00-04:00",
+      "price": 30380.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-05-27T14:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-05-29T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-05-29T10:00:00-04:00",
+            "open": 30332.5,
+            "high": 30520.5,
+            "low": 30294.25,
+            "close": 30518.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-05-29T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-05-29T10:00:00-04:00",
+            "open": 30332.5,
+            "high": 30520.5,
+            "low": 30294.25,
+            "close": 30518.5
+          },
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-05-31T22:00:00-04:00",
+      "price": 30595.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-06-01T06:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-06-01T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-01T14:00:00-04:00",
+            "open": 30313.75,
+            "high": 30692.0,
+            "low": 30295.0,
+            "close": 30670.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-06-01T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-06-01T14:00:00-04:00",
+            "open": 30313.75,
+            "high": 30692.0,
+            "low": 30295.0,
+            "close": 30670.5
+          },
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-06-01T22:00:00-04:00",
+      "price": 30317.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-06-02T06:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-06-02T06:00:00-04:00",
+      "price": 30423.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-06-02T14:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-06-03T09:49:00-04:00",
+          "decision_et": "2026-06-03T09:55:00-04:00",
+          "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-07-31T05:00:00-04:00",
+      "price": 28642.0,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-07-31T05:45:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T09:45:00-04:00",
+            "open": 28576.25,
+            "high": 28725.75,
+            "low": 28415.0,
+            "close": 28419.25
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-07-31T07:00:00-04:00",
+      "price": 28626.0,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-07-31T07:45:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T09:45:00-04:00",
+            "open": 28576.25,
+            "high": 28725.75,
+            "low": 28415.0,
+            "close": 28419.25
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-07-31T07:45:00-04:00",
+      "price": 28561.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-31T08:15:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T09:15:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T09:30:00-04:00",
+            "open": 28529.75,
+            "high": 28584.25,
+            "low": 28528.25,
+            "close": 28576.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-07-31T09:15:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T09:30:00-04:00",
+            "open": 28529.75,
+            "high": 28584.25,
+            "low": 28528.25,
+            "close": 28576.75
+          },
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-07-31T09:30:00-04:00",
+      "price": 28725.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-31T10:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-07-31T06:00:00-04:00",
+      "price": 28519.25,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-07-31T06:45:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T08:15:00-04:00",
+            "open": 28554.75,
+            "high": 28555.75,
+            "low": 28476.0,
+            "close": 28480.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-07-31T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T08:15:00-04:00",
+            "open": 28554.75,
+            "high": 28555.75,
+            "low": 28476.0,
+            "close": 28480.75
+          },
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-07-31T07:30:00-04:00",
+      "price": 28522.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-31T08:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T08:15:00-04:00",
+            "open": 28554.75,
+            "high": 28555.75,
+            "low": 28476.0,
+            "close": 28480.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-07-31T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T08:15:00-04:00",
+            "open": 28554.75,
+            "high": 28555.75,
+            "low": 28476.0,
+            "close": 28480.75
+          },
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-07-31T08:30:00-04:00",
+      "price": 28432.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-31T09:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T09:45:00-04:00",
+            "open": 28576.25,
+            "high": 28725.75,
+            "low": 28415.0,
+            "close": 28419.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-07-31T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T09:45:00-04:00",
+            "open": 28576.25,
+            "high": 28725.75,
+            "low": 28415.0,
+            "close": 28419.25
+          },
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-07-31T09:15:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T09:45:00-04:00",
+            "open": 28576.25,
+            "high": 28725.75,
+            "low": 28415.0,
+            "close": 28419.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-07-31T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T09:45:00-04:00",
+            "open": 28576.25,
+            "high": 28725.75,
+            "low": 28415.0,
+            "close": 28419.25
+          },
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-07-31T02:00:00-04:00",
+      "price": 28612.25,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-07-31T05:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T05:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T06:00:00-04:00",
+            "open": 28602.75,
+            "high": 28642.0,
+            "low": 28529.25,
+            "close": 28532.25
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-07-31T05:00:00-04:00",
+      "price": 28642.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-31T07:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T09:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T10:00:00-04:00",
+            "open": 28467.75,
+            "high": 28725.75,
+            "low": 28294.75,
+            "close": 28359.5
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-07-31T08:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T09:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T10:00:00-04:00",
+            "open": 28467.75,
+            "high": 28725.75,
+            "low": 28294.75,
+            "close": 28359.5
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-07-31T07:00:00-04:00",
+      "price": 28626.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-31T09:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T09:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T10:00:00-04:00",
+            "open": 28467.75,
+            "high": 28725.75,
+            "low": 28294.75,
+            "close": 28359.5
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-07-30T04:00:00-04:00",
+      "price": 27337.0,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-07-30T07:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-07-30T22:00:00-04:00",
+      "price": 28389.75,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-07-31T01:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T09:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T10:00:00-04:00",
+            "open": 28467.75,
+            "high": 28725.75,
+            "low": 28294.75,
+            "close": 28359.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-07-31T09:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T10:00:00-04:00",
+            "open": 28467.75,
+            "high": 28725.75,
+            "low": 28294.75,
+            "close": 28359.5
+          },
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-07-31T02:00:00-04:00",
+      "price": 28450.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-31T04:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T09:00:00-04:00",
+            "open": 28554.75,
+            "high": 28555.75,
+            "low": 28432.0,
+            "close": 28468.0
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-07-31T09:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T10:00:00-04:00",
+            "open": 28467.75,
+            "high": 28725.75,
+            "low": 28294.75,
+            "close": 28359.5
+          },
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-07-31T06:00:00-04:00",
+      "price": 28519.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-31T08:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-31T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T09:00:00-04:00",
+            "open": 28554.75,
+            "high": 28555.75,
+            "low": 28432.0,
+            "close": 28468.0
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-07-31T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-31T09:00:00-04:00",
+            "open": 28554.75,
+            "high": 28555.75,
+            "low": 28432.0,
+            "close": 28468.0
+          },
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-07-27T02:00:00-04:00",
+      "price": 28763.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-27T10:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-07-27T14:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-07-29T02:00:00-04:00",
+      "price": 28060.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-29T10:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-30T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-30T10:00:00-04:00",
+            "open": 27516.25,
+            "high": 28155.0,
+            "low": 27488.0,
+            "close": 28151.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-07-30T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-30T10:00:00-04:00",
+            "open": 27516.25,
+            "high": 28155.0,
+            "low": 27488.0,
+            "close": 28151.25
+          },
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-07-28T22:00:00-04:00",
+      "price": 27640.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-29T06:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-07-29T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-29T14:00:00-04:00",
+            "open": 27734.75,
+            "high": 27827.0,
+            "low": 27409.0,
+            "close": 27721.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-07-29T22:00:00-04:00",
+            "available_at_bar_close_et": "2026-07-30T02:00:00-04:00",
+            "open": 27651.25,
+            "high": 27687.75,
+            "low": 27420.5,
+            "close": 27487.75
+          },
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-07-30T02:00:00-04:00",
+      "price": 27337.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-07-30T10:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-07-31T10:06:00-04:00",
+          "decision_et": "2026-07-31T10:30:00-04:00",
+          "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-08-07T03:15:00-04:00",
+      "price": 29593.0,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-08-07T04:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-08-07T04:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T04:15:00-04:00",
+            "open": 29584.0,
+            "high": 29627.75,
+            "low": 29583.25,
+            "close": 29624.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-08-07T04:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T04:15:00-04:00",
+            "open": 29584.0,
+            "high": 29627.75,
+            "low": 29583.25,
+            "close": 29624.25
+          },
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-08-07T05:15:00-04:00",
+      "price": 29650.5,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-08-07T06:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-08-07T07:15:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T07:30:00-04:00",
+            "open": 29637.25,
+            "high": 29662.0,
+            "low": 29635.75,
+            "close": 29653.0
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-08-07T07:15:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T07:30:00-04:00",
+            "open": 29637.25,
+            "high": 29662.0,
+            "low": 29635.75,
+            "close": 29653.0
+          },
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-08-07T06:30:00-04:00",
+      "price": 29625.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-07T07:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-08-07T07:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T07:15:00-04:00",
+            "open": 29606.75,
+            "high": 29648.5,
+            "low": 29606.25,
+            "close": 29638.0
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-08-07T07:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T07:15:00-04:00",
+            "open": 29606.75,
+            "high": 29648.5,
+            "low": 29606.25,
+            "close": 29638.0
+          },
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-08-07T07:30:00-04:00",
+      "price": 29669.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-07T08:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-08-07T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T08:15:00-04:00",
+            "open": 29614.0,
+            "high": 29673.0,
+            "low": 29604.75,
+            "close": 29658.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-08-07T08:15:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T08:30:00-04:00",
+            "open": 29658.5,
+            "high": 29685.5,
+            "low": 29596.0,
+            "close": 29674.5
+          },
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-08-07T03:45:00-04:00",
+      "price": 29562.25,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-08-07T04:30:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-08-07T06:15:00-04:00",
+      "price": 29592.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-07T06:45:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-08-07T07:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-08-07T06:45:00-04:00",
+      "price": 29600.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-07T07:15:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-08-07T08:15:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T08:30:00-04:00",
+            "open": 29658.5,
+            "high": 29685.5,
+            "low": 29596.0,
+            "close": 29674.5
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-08-06T14:00:00-04:00",
+      "price": 29576.0,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-08-06T17:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-08-06T18:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-06T19:00:00-04:00",
+            "open": 29515.0,
+            "high": 29581.0,
+            "low": 29494.0,
+            "close": 29564.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-08-06T19:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-06T20:00:00-04:00",
+            "open": 29564.75,
+            "high": 29604.0,
+            "low": 29553.75,
+            "close": 29595.25
+          },
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-08-06T20:00:00-04:00",
+      "price": 29619.25,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-08-06T23:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-08-07T04:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T05:00:00-04:00",
+            "open": 29584.0,
+            "high": 29647.5,
+            "low": 29583.25,
+            "close": 29633.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-08-07T04:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T05:00:00-04:00",
+            "open": 29584.0,
+            "high": 29647.5,
+            "low": 29583.25,
+            "close": 29633.25
+          },
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-08-06T23:00:00-04:00",
+      "price": 29549.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-07T01:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-08-07T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T02:00:00-04:00",
+            "open": 29508.75,
+            "high": 29557.0,
+            "low": 29505.5,
+            "close": 29522.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-08-07T02:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T03:00:00-04:00",
+            "open": 29523.25,
+            "high": 29584.75,
+            "low": 29520.5,
+            "close": 29552.75
+          },
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-08-07T05:00:00-04:00",
+      "price": 29650.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-07T07:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-08-07T07:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T08:00:00-04:00",
+            "open": 29606.75,
+            "high": 29669.75,
+            "low": 29606.25,
+            "close": 29613.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-08-07T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-07T09:00:00-04:00",
+            "open": 29614.0,
+            "high": 29867.25,
+            "low": 29596.0,
+            "close": 29843.5
+          },
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-08-06T12:00:00-04:00",
+      "price": 29448.75,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-08-06T15:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-08-07T00:00:00-04:00",
+      "price": 29455.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-07T02:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-08-07T03:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-08-07T06:00:00-04:00",
+      "price": 29592.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-07T08:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-08-02T22:00:00-04:00",
+      "price": 28698.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-03T06:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-08-03T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-03T14:00:00-04:00",
+            "open": 28624.25,
+            "high": 28921.75,
+            "low": 28525.0,
+            "close": 28917.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-08-03T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-08-03T14:00:00-04:00",
+            "open": 28624.25,
+            "high": 28921.75,
+            "low": 28525.0,
+            "close": 28917.75
+          },
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-08-05T06:00:00-04:00",
+      "price": 30073.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-05T14:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-08-06T06:00:00-04:00",
+      "price": 29241.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-06T14:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-08-06T22:00:00-04:00",
+      "price": 29455.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-08-07T06:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-08-07T08:30:00-04:00",
+          "decision_et": "2026-08-07T10:00:00-04:00",
+          "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-09-24T22:15:00-04:00",
+      "price": 30814.5,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-09-24T23:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-09-24T23:30:00-04:00",
+      "price": 30814.25,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-09-25T00:15:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-09-25T00:30:00-04:00",
+      "price": 30792.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-25T01:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:15:00-04:00",
+            "open": 30778.0,
+            "high": 30813.75,
+            "low": 30775.75,
+            "close": 30801.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:15:00-04:00",
+            "open": 30778.0,
+            "high": 30813.75,
+            "low": 30775.75,
+            "close": 30801.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-09-25T01:00:00-04:00",
+      "price": 30813.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-25T01:30:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-09-24T22:30:00-04:00",
+      "price": 30760.75,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-09-24T23:15:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T10:15:00-04:00",
+            "open": 30899.5,
+            "high": 30906.0,
+            "low": 30735.0,
+            "close": 30741.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T10:15:00-04:00",
+            "open": 30899.5,
+            "high": 30906.0,
+            "low": 30735.0,
+            "close": 30741.25
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-09-25T00:15:00-04:00",
+      "price": 30766.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-25T00:45:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T10:15:00-04:00",
+            "open": 30899.5,
+            "high": 30906.0,
+            "low": 30735.0,
+            "close": 30741.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T10:15:00-04:00",
+            "open": 30899.5,
+            "high": 30906.0,
+            "low": 30735.0,
+            "close": 30741.25
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-25T01:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T10:15:00-04:00",
+            "open": 30899.5,
+            "high": 30906.0,
+            "low": 30735.0,
+            "close": 30741.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T10:15:00-04:00",
+            "open": 30899.5,
+            "high": 30906.0,
+            "low": 30735.0,
+            "close": 30741.25
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-09-25T00:45:00-04:00",
+      "price": 30767.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-25T01:15:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T10:15:00-04:00",
+            "open": 30899.5,
+            "high": 30906.0,
+            "low": 30735.0,
+            "close": 30741.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T10:15:00-04:00",
+            "open": 30899.5,
+            "high": 30906.0,
+            "low": 30735.0,
+            "close": 30741.25
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-09-24T13:00:00-04:00",
+      "price": 30827.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-24T15:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-24T16:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-09-24T22:00:00-04:00",
+      "price": 30814.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-25T00:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-25T01:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-09-24T05:00:00-04:00",
+      "price": 30370.75,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-09-24T08:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-09-24T14:00:00-04:00",
+      "price": 30622.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-24T16:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-09-24T20:00:00-04:00",
+      "price": 30680.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-24T22:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-24T23:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-09-18T02:00:00-04:00",
+      "price": 29967.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-18T10:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-20T18:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-20T22:00:00-04:00",
+            "open": 29938.25,
+            "high": 30128.75,
+            "low": 29903.5,
+            "close": 30071.0
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-20T18:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-20T22:00:00-04:00",
+            "open": 29938.25,
+            "high": 30128.75,
+            "low": 29903.5,
+            "close": 30071.0
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-18T14:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-20T18:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-20T22:00:00-04:00",
+            "open": 29938.25,
+            "high": 30128.75,
+            "low": 29903.5,
+            "close": 30071.0
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-20T18:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-20T22:00:00-04:00",
+            "open": 29938.25,
+            "high": 30128.75,
+            "low": 29903.5,
+            "close": 30071.0
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-09-23T02:00:00-04:00",
+      "price": 31094.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-23T10:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-23T14:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-09-22T02:00:00-04:00",
+      "price": 30671.0,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-09-22T14:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-23T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-23T14:00:00-04:00",
+            "open": 30846.5,
+            "high": 30870.75,
+            "low": 30640.25,
+            "close": 30771.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-23T22:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-24T02:00:00-04:00",
+            "open": 30743.25,
+            "high": 30751.0,
+            "low": 30607.5,
+            "close": 30608.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-09-22T22:00:00-04:00",
+      "price": 30983.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-23T06:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-23T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-23T10:00:00-04:00",
+            "open": 31012.5,
+            "high": 31039.5,
+            "low": 30833.0,
+            "close": 30846.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-23T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-23T10:00:00-04:00",
+            "open": 31012.5,
+            "high": 31039.5,
+            "low": 30833.0,
+            "close": 30846.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-09-24T02:00:00-04:00",
+      "price": 30370.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-24T10:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-24T14:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:15:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-09-24T22:15:00-04:00",
+      "price": 30814.5,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-09-24T23:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-09-24T23:30:00-04:00",
+      "price": 30814.25,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-09-25T00:15:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-09-25T00:30:00-04:00",
+      "price": 30792.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-25T01:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:15:00-04:00",
+            "open": 30778.0,
+            "high": 30813.75,
+            "low": 30775.75,
+            "close": 30801.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:15:00-04:00",
+            "open": 30778.0,
+            "high": 30813.75,
+            "low": 30775.75,
+            "close": 30801.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-09-25T01:00:00-04:00",
+      "price": 30813.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-25T01:30:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:30:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T01:45:00-04:00",
+            "open": 30805.0,
+            "high": 30866.5,
+            "low": 30801.75,
+            "close": 30865.75
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-09-24T22:30:00-04:00",
+      "price": 30760.75,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-09-24T23:15:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-09-25T00:15:00-04:00",
+      "price": 30766.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-25T00:45:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-25T01:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-09-25T00:45:00-04:00",
+      "price": 30767.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-25T01:15:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-09-24T13:00:00-04:00",
+      "price": 30827.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-24T15:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-24T16:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-09-24T22:00:00-04:00",
+      "price": 30814.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-25T00:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-25T01:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-25T01:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-25T02:00:00-04:00",
+            "open": 30778.0,
+            "high": 30869.0,
+            "low": 30775.75,
+            "close": 30850.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-09-24T05:00:00-04:00",
+      "price": 30370.75,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-09-24T08:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-09-24T14:00:00-04:00",
+      "price": 30622.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-24T16:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-09-24T20:00:00-04:00",
+      "price": 30680.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-24T22:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-24T23:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-09-18T02:00:00-04:00",
+      "price": 29967.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-18T10:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-20T18:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-20T22:00:00-04:00",
+            "open": 29938.25,
+            "high": 30128.75,
+            "low": 29903.5,
+            "close": 30071.0
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-20T18:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-20T22:00:00-04:00",
+            "open": 29938.25,
+            "high": 30128.75,
+            "low": 29903.5,
+            "close": 30071.0
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-18T14:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-20T18:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-20T22:00:00-04:00",
+            "open": 29938.25,
+            "high": 30128.75,
+            "low": 29903.5,
+            "close": 30071.0
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-20T18:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-20T22:00:00-04:00",
+            "open": 29938.25,
+            "high": 30128.75,
+            "low": 29903.5,
+            "close": 30071.0
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-09-23T02:00:00-04:00",
+      "price": 31094.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-23T10:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-23T14:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-09-22T02:00:00-04:00",
+      "price": 30671.0,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-09-22T14:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-23T10:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-23T14:00:00-04:00",
+            "open": 30846.5,
+            "high": 30870.75,
+            "low": 30640.25,
+            "close": 30771.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-23T22:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-24T02:00:00-04:00",
+            "open": 30743.25,
+            "high": 30751.0,
+            "low": 30607.5,
+            "close": 30608.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-09-22T22:00:00-04:00",
+      "price": 30983.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-23T06:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-09-23T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-23T10:00:00-04:00",
+            "open": 31012.5,
+            "high": 31039.5,
+            "low": 30833.0,
+            "close": 30846.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-09-23T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-09-23T10:00:00-04:00",
+            "open": 31012.5,
+            "high": 31039.5,
+            "low": 30833.0,
+            "close": 30846.5
+          },
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-09-24T02:00:00-04:00",
+      "price": 30370.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-09-24T10:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-09-24T14:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-09-25T01:31:00-04:00",
+          "decision_et": "2026-09-25T10:05:00-04:00",
+          "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-10-07T08:15:00-04:00",
+      "price": 31281.5,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-10-07T09:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-10-07T09:00:00-04:00",
+      "price": 31273.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-07T09:30:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-07T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T09:45:00-04:00",
+            "open": 31234.25,
+            "high": 31276.0,
+            "low": 31150.0,
+            "close": 31192.5
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-10-07T09:30:00-04:00",
+      "price": 31276.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-07T10:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-07T10:15:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-10-07T07:30:00-04:00",
+      "price": 31216.75,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-10-07T08:15:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-07T08:15:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T08:30:00-04:00",
+            "open": 31268.5,
+            "high": 31281.5,
+            "low": 31206.75,
+            "close": 31227.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-07T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T09:45:00-04:00",
+            "open": 31234.25,
+            "high": 31276.0,
+            "low": 31150.0,
+            "close": 31192.5
+          },
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-10-07T08:15:00-04:00",
+      "price": 31206.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-07T08:45:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-07T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T09:45:00-04:00",
+            "open": 31234.25,
+            "high": 31276.0,
+            "low": 31150.0,
+            "close": 31192.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-07T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T09:45:00-04:00",
+            "open": 31234.25,
+            "high": 31276.0,
+            "low": 31150.0,
+            "close": 31192.5
+          },
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-07T09:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-07T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T09:45:00-04:00",
+            "open": 31234.25,
+            "high": 31276.0,
+            "low": 31150.0,
+            "close": 31192.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-07T09:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T09:45:00-04:00",
+            "open": 31234.25,
+            "high": 31276.0,
+            "low": 31150.0,
+            "close": 31192.5
+          },
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-10-07T09:45:00-04:00",
+      "price": 31144.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-07T10:15:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-10-06T11:00:00-04:00",
+      "price": 31616.5,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-10-06T14:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-10-07T01:00:00-04:00",
+      "price": 31496.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-07T03:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-07T04:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-10-07T03:00:00-04:00",
+      "price": 31482.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-07T05:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-10-05T22:00:00-04:00",
+      "price": 31308.75,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-10-06T01:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-07T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T07:00:00-04:00",
+            "open": 31359.25,
+            "high": 31368.5,
+            "low": 31281.0,
+            "close": 31298.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-07T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T07:00:00-04:00",
+            "open": 31359.25,
+            "high": 31368.5,
+            "low": 31281.0,
+            "close": 31298.75
+          },
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-10-06T22:00:00-04:00",
+      "price": 31430.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-07T00:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-07T03:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T04:00:00-04:00",
+            "open": 31455.5,
+            "high": 31482.0,
+            "low": 31401.25,
+            "close": 31429.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-07T03:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T04:00:00-04:00",
+            "open": 31455.5,
+            "high": 31482.0,
+            "low": 31401.25,
+            "close": 31429.75
+          },
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-07T01:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-07T03:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T04:00:00-04:00",
+            "open": 31455.5,
+            "high": 31482.0,
+            "low": 31401.25,
+            "close": 31429.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-07T03:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T04:00:00-04:00",
+            "open": 31455.5,
+            "high": 31482.0,
+            "low": 31401.25,
+            "close": 31429.75
+          },
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-10-07T03:00:00-04:00",
+      "price": 31401.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-07T05:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-07T05:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T06:00:00-04:00",
+            "open": 31411.5,
+            "high": 31413.0,
+            "low": 31325.25,
+            "close": 31358.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-07T05:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T06:00:00-04:00",
+            "open": 31411.5,
+            "high": 31413.0,
+            "low": 31325.25,
+            "close": 31358.75
+          },
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-10-01T02:00:00-04:00",
+      "price": 31150.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-01T10:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-02T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-02T10:00:00-04:00",
+            "open": 31006.25,
+            "high": 31223.5,
+            "low": 30913.25,
+            "close": 31184.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-02T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-02T10:00:00-04:00",
+            "open": 31006.25,
+            "high": 31223.5,
+            "low": 30913.25,
+            "close": 31184.75
+          },
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-01T14:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-02T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-02T10:00:00-04:00",
+            "open": 31006.25,
+            "high": 31223.5,
+            "low": 30913.25,
+            "close": 31184.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-02T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-02T10:00:00-04:00",
+            "open": 31006.25,
+            "high": 31223.5,
+            "low": 30913.25,
+            "close": 31184.75
+          },
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-10-05T02:00:00-04:00",
+      "price": 30958.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-05T10:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-05T14:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-10-05T22:00:00-04:00",
+      "price": 31308.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-06T06:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-07T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T10:00:00-04:00",
+            "open": 31359.25,
+            "high": 31368.5,
+            "low": 31144.25,
+            "close": 31237.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-07T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-07T10:00:00-04:00",
+            "open": 31359.25,
+            "high": 31368.5,
+            "low": 31144.25,
+            "close": 31237.75
+          },
+          "freeze_et": "2026-10-07T10:25:00-04:00",
+          "decision_et": "2026-10-07T10:28:00-04:00",
+          "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-10-14T05:15:00-04:00",
+      "price": 30809.0,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-10-14T06:00:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-14T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:15:00-04:00",
+            "open": 30762.25,
+            "high": 30812.5,
+            "low": 30758.25,
+            "close": 30805.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-14T08:15:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:30:00-04:00",
+            "open": 30806.5,
+            "high": 30860.0,
+            "low": 30781.0,
+            "close": 30842.0
+          },
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-10-14T05:45:00-04:00",
+      "price": 30799.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-14T06:15:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-14T06:15:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T06:30:00-04:00",
+            "open": 30787.5,
+            "high": 30804.75,
+            "low": 30777.5,
+            "close": 30781.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-14T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:15:00-04:00",
+            "open": 30762.25,
+            "high": 30812.5,
+            "low": 30758.25,
+            "close": 30805.25
+          },
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 15,
+      "side": "high",
+      "pivot_et": "2026-10-14T06:15:00-04:00",
+      "price": 30804.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-14T06:45:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-14T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:15:00-04:00",
+            "open": 30762.25,
+            "high": 30812.5,
+            "low": 30758.25,
+            "close": 30805.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-14T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:15:00-04:00",
+            "open": 30762.25,
+            "high": 30812.5,
+            "low": 30758.25,
+            "close": 30805.25
+          },
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-14T07:00:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-14T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:15:00-04:00",
+            "open": 30762.25,
+            "high": 30812.5,
+            "low": 30758.25,
+            "close": 30805.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-14T08:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:15:00-04:00",
+            "open": 30762.25,
+            "high": 30812.5,
+            "low": 30758.25,
+            "close": 30805.25
+          },
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-10-14T05:30:00-04:00",
+      "price": 30741.75,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-10-14T06:15:00-04:00",
+          "before": "wick_then_close_beyond_later_bar",
+          "after": "wick_then_close_beyond_later_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-14T07:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T07:15:00-04:00",
+            "open": 30756.75,
+            "high": 30757.25,
+            "low": 30716.0,
+            "close": 30751.25
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-14T07:15:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T07:30:00-04:00",
+            "open": 30750.75,
+            "high": 30763.5,
+            "low": 30731.25,
+            "close": 30735.75
+          },
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_then_close_beyond_later_bar",
+          "wick_then_close_beyond_later_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-10-14T06:00:00-04:00",
+      "price": 30755.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-14T06:30:00-04:00",
+          "before": "wick_and_close_beyond_same_bar",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-14T06:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T06:45:00-04:00",
+            "open": 30781.25,
+            "high": 30790.0,
+            "low": 30752.0,
+            "close": 30753.75
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-14T06:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T06:45:00-04:00",
+            "open": 30781.25,
+            "high": 30790.0,
+            "low": 30752.0,
+            "close": 30753.75
+          },
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_and_close_beyond_same_bar",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 15,
+      "side": "low",
+      "pivot_et": "2026-10-14T07:00:00-04:00",
+      "price": 30716.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-14T07:30:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-14T08:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:45:00-04:00",
+            "open": 30842.25,
+            "high": 30851.75,
+            "low": 30556.0,
+            "close": 30581.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-14T08:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:45:00-04:00",
+            "open": 30842.25,
+            "high": 30851.75,
+            "low": 30556.0,
+            "close": 30581.5
+          },
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-14T07:45:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "wick_and_close_beyond_same_bar",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-14T08:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:45:00-04:00",
+            "open": 30842.25,
+            "high": 30851.75,
+            "low": 30556.0,
+            "close": 30581.5
+          },
+          "first_close_at": {
+            "bar_start_et": "2026-10-14T08:30:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:45:00-04:00",
+            "open": 30842.25,
+            "high": 30851.75,
+            "low": 30556.0,
+            "close": 30581.5
+          },
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "wick_and_close_beyond_same_bar"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-10-13T23:00:00-04:00",
+      "price": 30891.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-14T01:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-14T02:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 60,
+      "side": "high",
+      "pivot_et": "2026-10-14T04:00:00-04:00",
+      "price": 30862.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-14T06:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-14T07:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-10-13T20:00:00-04:00",
+      "price": 30744.5,
+      "width_observations": [
+        {
+          "width": 2,
+          "available_et": "2026-10-13T23:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-14T02:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T03:00:00-04:00",
+            "open": 30752.75,
+            "high": 30805.0,
+            "low": 30705.75,
+            "close": 30784.0
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-10-14T02:00:00-04:00",
+      "price": 30705.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-14T04:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-14T05:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 60,
+      "side": "low",
+      "pivot_et": "2026-10-14T05:00:00-04:00",
+      "price": 30741.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-14T07:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-14T07:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-14T08:00:00-04:00",
+            "open": 30756.75,
+            "high": 30769.0,
+            "low": 30716.0,
+            "close": 30762.5
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-10-09T02:00:00-04:00",
+      "price": 31267.0,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-09T10:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-11T18:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-11T22:00:00-04:00",
+            "open": 31144.5,
+            "high": 31290.0,
+            "low": 31123.5,
+            "close": 31222.25
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        },
+        {
+          "width": 2,
+          "available_et": "2026-10-09T14:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-11T18:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-11T22:00:00-04:00",
+            "open": 31144.5,
+            "high": 31290.0,
+            "low": 31123.5,
+            "close": 31222.25
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": true,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 240,
+      "side": "high",
+      "pivot_et": "2026-10-13T22:00:00-04:00",
+      "price": 30891.5,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-14T06:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-10-12T22:00:00-04:00",
+      "price": 30606.75,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-13T06:00:00-04:00",
+          "before": "wick_only_by_cutoff",
+          "after": "wick_only_by_cutoff",
+          "first_wick_at": {
+            "bar_start_et": "2026-10-13T06:00:00-04:00",
+            "available_at_bar_close_et": "2026-10-13T10:00:00-04:00",
+            "open": 30762.0,
+            "high": 30806.5,
+            "low": 30591.25,
+            "close": 30792.5
+          },
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "wick_only_by_cutoff",
+          "wick_only_by_cutoff"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "timeframe_minutes": 240,
+      "side": "low",
+      "pivot_et": "2026-10-13T06:00:00-04:00",
+      "price": 30591.25,
+      "width_observations": [
+        {
+          "width": 1,
+          "available_et": "2026-10-13T14:00:00-04:00",
+          "before": "no_strict_wick_breach",
+          "after": "no_strict_wick_breach",
+          "first_wick_at": null,
+          "first_close_at": null,
+          "freeze_et": "2026-10-14T08:35:00-04:00",
+          "decision_et": "2026-10-14T08:47:00-04:00",
+          "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00"
+        }
+      ],
+      "transition_agreement": true,
+      "transitions": [
+        [
+          "no_strict_wick_breach",
+          "no_strict_wick_breach"
+        ]
+      ],
+      "different_confirmation_times": false,
+      "causal_swing_selected": false,
+      "protected_swing_selected": false,
+      "structure_label": null,
+      "execution_authorized": false
+    }
+  ],
+  "protected_high_low_symmetric_rule_confirmed": false,
+  "smt_expiry_is_protected_swing_expiry": false,
+  "definitive_2026_break_rule_confirmed": false,
+  "automatic_swing_selection_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
