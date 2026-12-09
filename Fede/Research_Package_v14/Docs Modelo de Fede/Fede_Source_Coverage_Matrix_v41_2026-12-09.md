@@ -1,0 +1,72 @@
+# Fede ? matriz vigente de cobertura de fuentes (v41)
+
+**Corte:** 9 de diciembre de 2026. Sustituye la lectura de estado vigente de v40; conserva las matrices hist?ricas y sus evidencias. No nueva revisi?n de audio en este checkpoint.
+
+| Corpus | Disponibilidad y trabajo documentado | L?mite vigente |
+|---|---|---|
+| Bootcamp 2025 | 50/50 captions oficiales ASR, 65,814 cues seg?n auditor?a previa; 50 informes individuales localizados y verificados en Git | No certificaci?n audiovisual integral; los informes de alcance/psicolog?a/administraci?n no son estrategias |
+| Playlist IFVG hist?rica | 27/27 captions archivados y 27/27 revisiones ASR dedicadas seg?n cierre v40 | Exactitud de audio, gr?ficos y variantes no resuelta por el mero ASR |
+| Definitiva 2026 | IzV6U0RjU7k; horario Asia PM y NY AM identificado visualmente; M1/M2/M3 revisados en muestras | IFVG cuerpo/mecha, selecci?n, causalidad operativa y ejecuci?n pendientes |
+
+Descript fue una v?a de acceso, no el l?mite de disponibilidad del corpus. Day37 ya tiene revisi?n ASR espa?ola documentada; el antiguo export ingl?s no es el estado actual de la investigaci?n. Day17/19 cuentan con revisiones v2, Day15 v3. El nombre del proveedor del Position Sizer y la exacta atribuci?n de contrato/valor de punto siguen abiertos.
+
+## ?ndice actual de las 50 lecciones
+
+Cada fila apunta al informe individual vigente localizado, no certifica toda la fuente ni promueve reglas a 2026. Se conserva su clasificaci?n original.
+
+| D?a | Informe | Estado documental |
+|---:|---|---|
+| 01 | Fede_Day01_Intro_Bootcamp_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; INTRODUCTORY/MOTIVATIONAL; ASR_SCOPE_REVIEWED. |
+| 02 | Fede_Day02_What_is_Trading_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; FOUNDATIONAL_EDUCATION; ASR_SCOPE_REVIEWED. |
+| 03 | Fede_Day03_Patience_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; PSYCHOLOGY/PROCESS; ASR_SCOPE_REVIEWED. |
+| 04 | Fede_Day04_Platforms_Brokers_Tooling_Audit_v1_2026-12-07.md | Estado: ASR_CONTENT_REVIEWED; HUMAN_AUDIO/VISUAL_REVIEW_PENDING; TOOL_IDENTITIES_PARTIAL |
+| 05 | Fede_Day05_Goals_Objectives_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; PROCESS/GOAL SETTING; ASR_SCOPE_REVIEWED. |
+| 06 | Fede_Day06_Market_Hours_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; SESSION_VISUAL/TIMEZONE_REVIEW_PENDING. |
+| 07 | Fede_Day07_Candlestick_Basics_Audit_v1_2026-12-07.md | Estado: ASR_CONTENT_REVIEWED; VISUAL/AUDIO_REVIEW_PENDING; NO_RULE_THRESHOLD_SPECIFIED |
+| 08 | Fede_Day08_Trend_Recognition_Source_Review_v1_2026-12-07.md | Clasificaci?n: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 09 | Fede_Day09_Structure_Breaks_Source_Review_v1_2026-12-07.md | Clasificaci?n: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 10 | Fede_Day10_Discipline_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; PSYCHOLOGY/PROCESS; ASR_SCOPE_REVIEWED. |
+| 11 | Fede_Day11_Supply_Demand_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 12 | Fede_Day12_Liquidity_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 13 | Fede_Day13_Liquidity_Sweeps_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 14 | Fede_Day14_Fear_Conra_Trading_Psychology_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; SPEAKER_ATTRIBUTION_PARTIAL; VISUAL_NOT_APPLICABLE. |
+| 15 | Fede_Day15_Risk_Management_Source_Review_v3_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_REVIEWED; TABLE_VISUAL_REVIEW_PENDING. |
+| 16 | Fede_Day16_Fair_Value_Gap_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 17 | Fede_Day17_Stop_Loss_Take_Profit_Source_Review_v2_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; CHART_VISUAL_ADJUDICATION_PENDING. |
+| 18 | Fede_Day18_Order_Block_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; SPEAKER_ATTRIBUTION_PENDING; VISUAL_ADJUDICATION_PENDING. |
+| 19 | Fede_Day19_Risk_Calculation_Entry_Types_Source_Review_v2_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; NATIVE_TRANSCRIPT_COMPLETE; TOOL/VALUE VISUAL REVIEW PENDING. |
+| 20 | Fede_Day20_Equilibrium_Premium_Discount_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 21 | Fede_Day21_Trading_Without_Emotions_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_NOT_APPLICABLE. |
+| 22 | Fede_Day22_Daily_Bias_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 23 | Fede_Day23_Overconfidence_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_NOT_APPLICABLE. |
+| 24 | Fede_Day24_News_Trading_Data_High_Low_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 25 | Fede_Day25_How_to_Take_a_Loss_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_NOT_APPLICABLE. |
+| 26 | Fede_Day26_SMT_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 27 | Fede_Day27_PreMarket_Advice_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; PERSONAL_ROUTINE_NOT_UNIVERSAL. |
+| 28 | Fede_Day28_IFVG_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; HUMAN_AUDIO_AND_VISUAL_VERIFICATION_PENDING. |
+| 29 | Fede_Day29_Post_Trading_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_NOT_APPLICABLE. |
+| 30 | Fede_Day30_Theory_of_Quarters_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; TIMEZONE/CHART_ADJUDICATION_PENDING. |
+| 31 | Fede_Day31_Trading_Plan_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; CHART/NOTEBOOK_VISUAL_ADJUDICATION_PENDING. |
+| 32 | Fede_Day32_Internal_External_Liquidity_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 33 | Fede_Day33_Journal_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; JOURNAL_TEMPLATE_VISUAL_REVIEW_PENDING. |
+| 34 | Fede_Day34_CISD_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 35 | Fede_Day35_Complicating_Things_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED. |
+| 36 | Fede_Day36_Backtesting_Method_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; PLATFORM_WORKFLOW_VISUAL_REVIEW_PENDING. |
+| 37 | Fede_Day37_When_Not_to_Trade_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; VISUAL_ADJUDICATION_PENDING. |
+| 38 | Fede_Day38_Lifetime_Strategy_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; CHART/PLAN_VISUAL_ADJUDICATION_PENDING. |
+| 39 | Fede_Day39_Repetitive_Patterns_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; CHART/JOURNAL_VISUAL_REVIEW_PENDING. |
+| 40 | Fede_Day40_Funding_Account_Replication_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; PLATFORM/POLICY_CURRENTNESS_NOT_CHECKED. |
+| 41 | Fede_Day41_Futures_Backtesting_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; CHART/REPLAY_VISUAL_REVIEW_PENDING. |
+| 42 | Fede_Day42_Live_Winning_Trade_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; CHART_VISUAL_REVIEW_PENDING. |
+| 43 | Fede_Day43_Scaling_Trading_Plan_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; PROP_RULES_CURRENTNESS_NOT_CHECKED. |
+| 44 | Fede_Day44_Forex_Strategy_Backtest_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; CHART_VISUAL_REVIEW_PENDING. |
+| 45 | Fede_Day45_Live_Losing_Trade_Recap_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; CHART_VISUAL_REVIEW_PENDING. |
+| 46 | Fede_Day46_LLC_Business_Context_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; NON_TRADING_TOPIC; LEGAL/TAX_CLAIMS_NOT_VERIFIED. |
+| 47 | Fede_Day47_Top_Down_Analysis_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; ASR_CONTENT_REVIEWED; CHART_VISUAL_REVIEW_PENDING. |
+| 48 | Fede_Day48_Motivation_Psychology_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; PSYCHOLOGY_TOPIC; ASR_CONTENT_REVIEWED. |
+| 49 | Fede_Day49_Profit_Management_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; FINANCIAL/BUSINESS_TOPIC; NOT_INVESTMENT_ADVICE. |
+| 50 | Fede_Day50_Final_Course_Closure_Source_Review_v1_2026-12-07.md | Estado: HISTORICAL_2025_ONLY; COURSE_CLOSURE; ASR_CONTENT_REVIEWED. |
+
+## Fuentes y continuidad
+
+Ver v40 para el cat?logo, IDs, manifiestos, hashes de captions y revisiones de la playlist; MASTER_AUDIT secciones 101?136 para las incorporaciones posteriores. Las comparaciones visuales 2026 y los inventarios de mercado son investigaci?n, no prueba de fills ni de rentabilidad. VPR/BPR, equivalencia y geometr?a siguen sin resolver.

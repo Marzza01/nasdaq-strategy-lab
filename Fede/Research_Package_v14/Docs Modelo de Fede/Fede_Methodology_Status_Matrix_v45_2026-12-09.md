@@ -1,0 +1,54 @@
+# Fede ? matriz maestra vigente de metodolog?a y herramientas (v45)
+
+**Corte:** 9 de diciembre de 2026. **Alcance:** Fede exclusivamente; Fabio y Mixta pausados.
+
+**Estado global:** PARTIAL_RESEARCH / INTEGRATION_PENDING / B2026_BLOCKED. Esta matriz es la lectura vigente; v44 y sus addenda quedan como historial, no se reescriben. No se eleva el estado global por tests ni por n?mero de detectores. VERIFIED exige fuente primaria revisada, especificaci?n reproducible, implementaci?n inspeccionada y pruebas.
+
+## Estados
+
+SOURCE_CLOCK_VERIFIED: confirmaci?n visual del horario, sin autorizaci?n de ejecuci?n. MANUAL_REVIEW_IMPLEMENTED: herramienta de revisi?n funcional, no decisi?n fuente automatizada. PARTIAL: evidencia o software parcial. DOCUMENTED_ONLY: fuente documentada, integraci?n no demostrada. BLOCKED_SOURCE / BLOCKED_INTEGRATION: bloqueo expl?cito.
+
+## Matriz de trabajo
+
+| Componente | Estado | Evidencia/alcance | Herramientas | Bloqueo o criterio pendiente |
+|---|---|---|---|---|
+| Horario NY AM y Asia PM | SOURCE_CLOCK_VERIFIED | 108 ? 09:30?11:00 y 20:00?21:30 NY; prep 15 min. Solo clasificaci?n de reloj. | fede_2026_source_schedule.py; fede_2026_session_migration_audit.py | Migraci?n de identificadores y calendario de futuros; Asia AM hist?rica no autorizada. |
+| Geometr?a FVG / IFVG | PARTIAL | 101, 123, 127?129 ? FVG estricto de tres velas; inversi?n hist?rica por cierre. | fede_2026_ifvg.py | Cuerpo/mecha y primera se?al elegible 2026 no adjudicados. |
+| Liquidez externa/interna y sweeps | PARTIAL | 104, 110, 114, 117 ? Inventarios de niveles y recuperaci?n causal; contexto de 2573 inversiones. | fede_liquidity_events.py; fede_2026_asia_pm_unfiltered_context.py | Selecci?n relevante, criterio de barrido/recuperaci?n por TF y protected swing. |
+| Swings, BOS/MSS/CHoCH | PARTIAL | 105, 118 ? Confirmaci?n, mecha/cierre y estructura geom?trica. | fede_causal_swing_break_audit.py; fede_2026_asia_pm_structure_context.py; fede_protected_swing_source_protocol.py | Swing protegido y selecci?n estructural del creador. |
+| HTF y Daily Bias | PARTIAL | 104, 114, 119 ? Bias hist?rico separado; contexto 15m/1H/4H y sensibilidad. | fede_daily_bias_2025.py; fede_2026_htf_alignment.py; fede_2026_asia_pm_multisession_htf.py | Causalidad y jerarqu?a discrecional 2026; no veto universal. |
+| SMT NQ/ES | PARTIAL | 111?112 ? Comparaci?n causal de niveles/pivotes y disponibilidad. | fede_smt_pivot_audit.py; fede_2026_asia_pm_smt_swings.py | Selecci?n de pivotes, expiraci?n y uso por modelo. |
+| CISD | PARTIAL | 106, 125?126 ? Anclas alternativas y orden temporal. | fede_cisd_anchor_sensitivity.py; fede_context_rules.py | Ancla exacta y necesidad 2026 no confirmadas. |
+| POI FVG, ciclo de vida y reacci?n | PARTIAL | 113?117, 126, 133 ? Cobertura actual 5/15/30/60m, previa 15/30/60/240m y Daily disponible. | fede_2026_asia_pm_poi_targets.py; fede_2026_asia_pm_poi_30m.py | Reacci?n vs contacto y elecci?n de zona; no TF universal. |
+| OB, Breaker, Reject Block | PARTIAL | 102?103 ? Anclas y gate de fuente; no detector Breaker certificado. | fede_zone_anchor_review.py; fede_ob_cisd_anchor_separation.py; fede_breaker_source_gate.py | Definici?n visual, invalidaci?n, relaci?n Reject Block y OB. |
+| VPR/BPR | BLOCKED_SOURCE | 102 ? Inventario literal de captions. | fede_vpr_bpr_caption_inventory.py | Significado, equivalencia y geometr?a sin resolver. |
+| Recorrido y FVG ?nico | PARTIAL | 120?126 ? Recorrido y alternativas causales de origen/mitigaci?n; gate manual. | fede_ifvg_path_gate.py; fede_2026_asia_pm_preinversion_path.py; fede_2026_asia_pm_local_leg_path.py | Leg y FVG seleccionado, claridad visual; no escoger por frecuencia. |
+| Objetivo final/intermedio | PARTIAL | 127?129, 134 ? 2571/2573 con alg?n precio no alcanzado en inventario fusionado; pares de referencias. | fede_2026_asia_pm_1m_target_references.py; fede_2026_asia_pm_expanded_target_path.py | Jerarqu?a, calidad y selecci?n final; no inferir BE. |
+| M1 manipulaci?n | PARTIAL | 128, 132 ? Ejemplo 17 ago: POI 30m/objetivo 1m compatibles. | fede_2026_m1_poi_target_crosscheck.py | Dos IFVG simult?neos; m?ximos y primer disparador sin adjudicar. |
+| M2 continuaci?n | PARTIAL | 127, 132 ? Ejemplo 19 ago: POI 5m, IFVG 1m, nivel intermedio 1m y objetivo 5m. | fede_2026_m2_poi_target_crosscheck.py | Liquidez seleccionada, recorrido y presupuesto de sesi?n; posible M1 previo. |
+| M3 retroceso | PARTIAL | 129?132 ? Ejemplo 20 ago: POI 5m, disparador mostrado 30s. | fede_2026_m3_poi_target_crosscheck.py; fede_2026_subminute_coverage.py | Datos originales subminuto ausentes; no sustituir por 1m; fallback. |
+| Precedencia y abstenci?n | MANUAL_REVIEW_IMPLEMENTED | 101, 131?132 ? Evidencias fechadas, presupuesto, d?a, oportunidades anteriores y datos; 2573 pendientes. | fede_2026_scenario_precedence.py; fede_2026_model_review_contract.py | Adjudicaci?n real por sesi?n, empate/missed, automatizaci?n; no autorizaci?n. |
+| SL y TP | MANUAL_REVIEW_IMPLEMENTED | 107, 136 ? Geometr?a manual swing/IFVG/POI, buffer expl?cito y R:R. | fede_day17_19_execution_review.py | Buffer/stop/target fuente y umbral de calidad sin confirmar. |
+| Sizing y costes MNQ | MANUAL_REVIEW_IMPLEMENTED | 107, 135?136 ? Presupuesto exacto, contratos enteros, costes y BE te?rico. | fede_b2026_execution_spec.py; fede_management_cost_review.py | Base monetaria, especificaci?n de contrato/broker y fills. |
+| Market/limit y parciales | MANUAL_REVIEW_IMPLEMENTED | 136 ? Una entrada completa suministrada; parciales de salida y comisiones. | fede_day17_19_execution_review.py | Entrada parcial, ciclo de ?rdenes, sizing Forex y sincronizaci?n de stop. |
+| BE y modificaci?n de stop | MANUAL_REVIEW_IMPLEMENTED | 135 ? Touch, decisi?n, solicitud, confirmaci?n, salida diferenciadas. | fede_2026_management_event_review.py | Destino y disparador fuente; m?ltiples cambios/rechazos; no broker. |
+| Datos subminuto | PARTIAL | 130 ? 173207 velas 30s agregadas de 10s; 942 prefijos Asia reconciliados. | fede_2026_subminute_coverage.py | Original M3 no cubierto; autenticaci?n de proveedor y resoluci?n. |
+| Riesgo de sesi?n y guardrails | PARTIAL | 107, 108, 131 ? Guardrails de referencia y presupuesto por sesi?n; no ?rdenes. | Fede/Research_Package_v14/Docs Modelo de Fede/fede_2026_risk_guard.py; Fede/Research_Package_v14/Docs Modelo de Fede/fede_2026_strategy_guard.py | Migraci?n Asia PM y esquema de ra?z/v14, riesgo agregado. |
+| Motor B-2026 | BLOCKED_INTEGRATION | 108, 131, 136 ? Plantilla manual, simulaci?n de bracket y guardas existentes. | fede_b2026_execution_spec.py; fede_b2026_bracket_replay.py; fede_b2026_scenario_replay.py | IFVG definitivo, adjudicaci?n, horario y reconciliaci?n de esquemas; sin backtest aprobado. |
+| Validaci?n de rendimiento | BLOCKED_INTEGRATION | 36, 41 (lecciones); 131?136 ? Herramientas de revisi?n y simulaci?n, no rendimiento confirmado. | fede_b2026_bracket_replay.py; fede_integrated_case_review.py | Muestra ciega, costes, holdout, verificaci?n independiente y evitar lookahead. |
+| Variantes hist?ricas 2024/2025 | PARTIAL | 78?102, 107 ? Reglas y planes versionados; Turtle Soup, Rebalance, Unicorn y Forex SMC/ICT documentados. | fede_2025_bootcamp_bias_guard.py; fede_ifvg_path_gate.py | Geometr?a exacta, pruebas independientes y no trasplantar a 2026. |
+| Equilibrium, quarter theory, Midnight Open | PARTIAL | Day 20/30/4 ? Contexto OHLC y TF, fuentes hist?ricas documentadas. | fede_context_features.py; fede_additional_timeframes.py | Config. exacta e indicadores propietarios; no equivalencia autom?tica. |
+| Noticias, disciplina, journal y plan | DOCUMENTED_ONLY | Day 24/27/29/31/33/37 ? Fuente hist?rica: Forex Factory y Notion; abstenci?n y proceso. | No verificaci?n de integraci?n | Filtro 2026, calendario, plantilla y reproducci?n de rutina no certificada. |
+| Software hist?rico y copia de cuentas | DOCUMENTED_ONLY | Day 4/19/40; 107, 136 ? TradingView, FX Replay, Notion, MetaTrader, Investing.com, NinjaTrader y Apex Copier nombrados en fuentes. | No verificaci?n de integraci?n | No instalaci?n/replicaci?n; versiones, preset, conexi?n Tradovate/Rithmic, identidad Position Sizer y condiciones vigentes pendientes. |
+
+## Fuentes, herramientas y criterios de cierre
+
+Ver Fede_Source_Coverage_Matrix_v41_2026-12-09.md para el ?ndice de las 50 lecciones; 27/27 revisiones ASR de playlist y 50/50 informes individuales, no auditor?a audiovisual integral. Las fuentes hist?ricas no son defaults 2026. Conservar cada variante y su evidencia en v44 y MASTER_AUDIT, no reducir las metodolog?as a estas filas agregadas.
+
+Las 28 filas son categor?as de cobertura, no un denominador de avance porcentual. La lista de m?dulos es evidencia representativa, no equivalencia con todos los programas de terceros. Los seis campos de ejemplo pendientes en secci?n 132 y los otros 17 con bloqueos deben permanecer abiertos. Confirmar datos subminuto original o declarar no reproducible; resolver IFVG/path y adjudicaci?n antes de migrar el motor.
+
+## Validaci?n
+
+Regresi?n del c?digo en 54d686953c8d5adc3cd85dfd832e7b61f20be043: 1650 pruebas ra?z (253 m?dulos) y 151 pruebas v14 (4 m?dulos), 1801 ?nicas aprobadas, 0 fallos, 0 errores, 0 omitidas. Un lote agot? 150 s; los 15 m?dulos se repitieron individualmente y aprobaron. Sin doble conteo. Entorno .venv existente; no nueva restauraci?n independiente. Se excluyen copias hist?ricas y duplicadas, no m?dulos activos. Reporte: reports/fede_full_regression_2026-12-09.json.
+
+Sin nuevas operaciones, se?ales, backtests o claims de rentabilidad. No se ha modificado el motor ni el c?digo de Fabio.

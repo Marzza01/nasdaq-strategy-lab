@@ -1,0 +1,625 @@
+{
+  "commit": "54d686953c8d5adc3cd85dfd832e7b61f20be043",
+  "python": "3.14.10",
+  "runs": [
+    {
+      "label": "root_000",
+      "directory": ".",
+      "modules": [
+        "test_ab_stability_audit",
+        "test_amt_absorption",
+        "test_amt_migration",
+        "test_amt_ohlcv_multiday",
+        "test_amt_rejection",
+        "test_april_independent",
+        "test_backtest",
+        "test_backup_local_assets",
+        "test_campaign_paper",
+        "test_chronological_tail_diagnostic",
+        "test_context_filters",
+        "test_cross_model_portfolio_audit",
+        "test_exclusive_portfolio_replay",
+        "test_f01_a01_fixed_reference",
+        "test_f01_a01_range_weekly"
+      ],
+      "exit": 0,
+      "tests": 102,
+      "seconds": 5.77,
+      "skips": 0
+    },
+    {
+      "label": "root_015",
+      "directory": ".",
+      "modules": [
+        "test_fabio_anchored_profiles",
+        "test_fabio_auction_acceptance_review",
+        "test_fabio_candle_profile_alignment",
+        "test_fabio_candle_profile_scalp_review",
+        "test_fabio_cross_market_study",
+        "test_fabio_deep_effort_side_study",
+        "test_fabio_deep_effort_vsa",
+        "test_fabio_deep_frame_engine_primary_caption_review",
+        "test_fabio_deep_trades_reversal_primary_review",
+        "test_fabio_developing_profile_timeline",
+        "test_fabio_drift_box_trail",
+        "test_fabio_effort_forward_study",
+        "test_fabio_es_auction_profile_observation",
+        "test_fabio_event_dependence_audit",
+        "test_fabio_executed_footprint"
+      ],
+      "exit": 0,
+      "tests": 109,
+      "seconds": 18.63,
+      "skips": 0
+    },
+    {
+      "label": "root_030",
+      "directory": ".",
+      "modules": [
+        "test_fabio_layered_context",
+        "test_fabio_mbo_data_access_audit",
+        "test_fabio_multiday_intake",
+        "test_fabio_official_tool_source_audit",
+        "test_fabio_orb_ivb_source_reconciliation",
+        "test_fabio_orb_path_audit",
+        "test_fabio_orderflow_causality",
+        "test_fabio_orderflow_features",
+        "test_fabio_profile_framing",
+        "test_fabio_profile_framing_review",
+        "test_fabio_regime_context_audit",
+        "test_fabio_syncster_auction_episodes",
+        "test_fabio_syncster_composite_context",
+        "test_fabio_syncster_minute_reconciliation",
+        "test_fabio_syncster_opening_context"
+      ],
+      "exit": 0,
+      "tests": 94,
+      "seconds": 5.0,
+      "skips": 0
+    },
+    {
+      "label": "root_045",
+      "directory": ".",
+      "modules": [
+        "test_fabio_syncster_profile_sensitivity",
+        "test_fabio_syncster_sample_audit",
+        "test_fede_2022_ict_model_reject_block_source_review",
+        "test_fede_2024_ifvg_entry_types_a_plus_confirmations",
+        "test_fede_2024_ifvg_strategy_primary_review",
+        "test_fede_2024_trading_plan_source_review",
+        "test_fede_2025_best_day_trading_strategy_source_review",
+        "test_fede_2025_bootcamp_bias_guard",
+        "test_fede_2025_four_step_checklist_primary_review",
+        "test_fede_2025_ifvg_primary_review",
+        "test_fede_2025_two_entry_methods_source_review",
+        "test_fede_2026_asia_pm_1m_target_references",
+        "test_fede_2026_asia_pm_adjudication",
+        "test_fede_2026_asia_pm_candidates",
+        "test_fede_2026_asia_pm_coverage"
+      ],
+      "exit": 0,
+      "tests": 73,
+      "seconds": 22.55,
+      "skips": 0
+    },
+    {
+      "label": "root_060",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_delivery_chronology",
+        "test_fede_2026_asia_pm_delivery_origin",
+        "test_fede_2026_asia_pm_evidence_join",
+        "test_fede_2026_asia_pm_expanded_target_path",
+        "test_fede_2026_asia_pm_local_leg_path",
+        "test_fede_2026_asia_pm_multisession_htf",
+        "test_fede_2026_asia_pm_poi_30m",
+        "test_fede_2026_asia_pm_poi_targets",
+        "test_fede_2026_asia_pm_preinversion_path",
+        "test_fede_2026_asia_pm_prior_htf",
+        "test_fede_2026_asia_pm_scenario_review",
+        "test_fede_2026_asia_pm_smt",
+        "test_fede_2026_asia_pm_smt_swings",
+        "test_fede_2026_asia_pm_structure_context",
+        "test_fede_2026_asia_pm_unfiltered_context"
+      ],
+      "exit": null,
+      "tests": null,
+      "seconds": 150.01,
+      "skips": 0,
+      "diagnostic": "Timeout"
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_delivery_chronology",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_delivery_chronology"
+      ],
+      "exit": 0,
+      "tests": 4,
+      "seconds": 6.82,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_delivery_origin",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_delivery_origin"
+      ],
+      "exit": 0,
+      "tests": 3,
+      "seconds": 7.05,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_evidence_join",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_evidence_join"
+      ],
+      "exit": 0,
+      "tests": 6,
+      "seconds": 0.98,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_expanded_target_path",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_expanded_target_path"
+      ],
+      "exit": 0,
+      "tests": 4,
+      "seconds": 17.67,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_local_leg_path",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_local_leg_path"
+      ],
+      "exit": 0,
+      "tests": 4,
+      "seconds": 14.55,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_multisession_htf",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_multisession_htf"
+      ],
+      "exit": 0,
+      "tests": 4,
+      "seconds": 36.13,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_poi_30m",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_poi_30m"
+      ],
+      "exit": 0,
+      "tests": 3,
+      "seconds": 5.58,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_poi_targets",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_poi_targets"
+      ],
+      "exit": 0,
+      "tests": 5,
+      "seconds": 5.25,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_preinversion_path",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_preinversion_path"
+      ],
+      "exit": 0,
+      "tests": 3,
+      "seconds": 21.4,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_prior_htf",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_prior_htf"
+      ],
+      "exit": 0,
+      "tests": 6,
+      "seconds": 6.35,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_scenario_review",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_scenario_review"
+      ],
+      "exit": 0,
+      "tests": 4,
+      "seconds": 3.5,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_smt",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_smt"
+      ],
+      "exit": 0,
+      "tests": 4,
+      "seconds": 8.29,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_smt_swings",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_smt_swings"
+      ],
+      "exit": 0,
+      "tests": 3,
+      "seconds": 11.52,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_structure_context",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_structure_context"
+      ],
+      "exit": 0,
+      "tests": 4,
+      "seconds": 7.31,
+      "skips": 0
+    },
+    {
+      "label": "retry_test_fede_2026_asia_pm_unfiltered_context",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_unfiltered_context"
+      ],
+      "exit": 0,
+      "tests": 4,
+      "seconds": 15.81,
+      "skips": 0
+    },
+    {
+      "label": "root_075",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_htf_alignment",
+        "test_fede_2026_ifvg_source_version",
+        "test_fede_2026_m1_ifvg_sequence_review",
+        "test_fede_2026_m1_poi_target_crosscheck",
+        "test_fede_2026_m2_ifvg_sequence_review",
+        "test_fede_2026_m2_poi_target_crosscheck",
+        "test_fede_2026_m3_ifvg_sequence_review",
+        "test_fede_2026_m3_poi_target_crosscheck",
+        "test_fede_2026_management_event_review",
+        "test_fede_2026_model_review_contract",
+        "test_fede_2026_rules",
+        "test_fede_2026_scenario_precedence",
+        "test_fede_2026_session_opportunities",
+        "test_fede_2026_source_case_review_matrix",
+        "test_fede_2026_source_example_path_crosscheck"
+      ],
+      "exit": 0,
+      "tests": 95,
+      "seconds": 23.0,
+      "skips": 0
+    },
+    {
+      "label": "root_090",
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_source_schedule",
+        "test_fede_2026_subminute_coverage",
+        "test_fede_additional_timeframes",
+        "test_fede_b2026_alternative_targets",
+        "test_fede_b2026_artifact_reconciliation",
+        "test_fede_b2026_bias_smt_gallery",
+        "test_fede_b2026_bracket_replay",
+        "test_fede_b2026_candidate",
+        "test_fede_b2026_chart_review_v2",
+        "test_fede_b2026_cross_timeframe_poi_overlap",
+        "test_fede_b2026_daily_fvg_inventory",
+        "test_fede_b2026_decision_mitigation_audit",
+        "test_fede_b2026_decision_target_review",
+        "test_fede_b2026_deferred_candidate_audit",
+        "test_fede_b2026_event_197_chronology_review"
+      ],
+      "exit": 0,
+      "tests": 149,
+      "seconds": 10.79,
+      "skips": 0
+    },
+    {
+      "label": "root_105",
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_execution_spec",
+        "test_fede_b2026_expanded_economic_sensitivity",
+        "test_fede_b2026_full_session_targets",
+        "test_fede_b2026_fvg_selection_sensitivity",
+        "test_fede_b2026_htf_context_coverage_audit",
+        "test_fede_b2026_ifvg_wick_body_sensitivity",
+        "test_fede_b2026_incremental_review",
+        "test_fede_b2026_liquidity_hierarchy_inventory",
+        "test_fede_b2026_liquidity_history_audit",
+        "test_fede_b2026_manual_adjudication_packet",
+        "test_fede_b2026_manual_review_gallery",
+        "test_fede_b2026_manual_review_template",
+        "test_fede_b2026_ob_breaker_gallery",
+        "test_fede_b2026_ob_breaker_lifecycle_audit",
+        "test_fede_b2026_poi_evidence"
+      ],
+      "exit": 0,
+      "tests": 105,
+      "seconds": 13.74,
+      "skips": 0
+    },
+    {
+      "label": "root_120",
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_priority_chronology_audit",
+        "test_fede_b2026_priority_economic_sensitivity",
+        "test_fede_b2026_priority_entry_boundary_audit",
+        "test_fede_b2026_priority_event_time_context",
+        "test_fede_b2026_priority_execution_path_audit",
+        "test_fede_b2026_priority_htf_direction_descriptors",
+        "test_fede_b2026_priority_path_timeframes",
+        "test_fede_b2026_priority_reclaim_latency_audit",
+        "test_fede_b2026_range_nesting_gallery",
+        "test_fede_b2026_range_nesting_review",
+        "test_fede_b2026_review_console",
+        "test_fede_b2026_review_validation",
+        "test_fede_b2026_same_sweep_variant_expansion",
+        "test_fede_b2026_scenario_replay",
+        "test_fede_b2026_september_early_review"
+      ],
+      "exit": 0,
+      "tests": 140,
+      "seconds": 30.13,
+      "skips": 0
+    },
+    {
+      "label": "root_135",
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_six_event_visual_chronology_triage",
+        "test_fede_b2026_structure_poi_adjudication_packet",
+        "test_fede_b2026_structure_poi_gallery",
+        "test_fede_b2026_subminute_data_availability_audit",
+        "test_fede_b2026_target_fvg_path_audit",
+        "test_fede_b2026_target_horizon_diagnostics",
+        "test_fede_b2026_ten_second_chronology_audit",
+        "test_fede_b2026_ten_second_provenance_reconciliation",
+        "test_fede_b2026_tick_chronology",
+        "test_fede_b2026_visual_review",
+        "test_fede_b2026_window_sequence_review",
+        "test_fede_breaker_source_gate",
+        "test_fede_causal_swing_break_audit",
+        "test_fede_cisd_anchor_sensitivity",
+        "test_fede_cisd_primary_source_review"
+      ],
+      "exit": 0,
+      "tests": 96,
+      "seconds": 46.55,
+      "skips": 0
+    },
+    {
+      "label": "root_150",
+      "directory": ".",
+      "modules": [
+        "test_fede_context_features",
+        "test_fede_context_rules",
+        "test_fede_daily_bias_2025",
+        "test_fede_daily_bias_2025_source_review",
+        "test_fede_daily_bias_htf_context_review",
+        "test_fede_daily_bias_review",
+        "test_fede_day08_trend_structure_primary_crosscheck",
+        "test_fede_day09_structure_break_primary_crosscheck",
+        "test_fede_day13_day22_day26_liquidity_hierarchy_crosscheck",
+        "test_fede_day17_19_execution_review",
+        "test_fede_day22_audio_review",
+        "test_fede_day22_day37_transcript_crosscheck",
+        "test_fede_day22_visual_adjudication",
+        "test_fede_day32_internal_external_visual_review",
+        "test_fede_day37_day22_bias_preservation_crosscheck"
+      ],
+      "exit": 0,
+      "tests": 130,
+      "seconds": 3.01,
+      "skips": 0
+    },
+    {
+      "label": "root_165",
+      "directory": ".",
+      "modules": [
+        "test_fede_day37_no_trade_review",
+        "test_fede_day47_topdown_visual_review",
+        "test_fede_definitive_2026_daily_bias_coverage",
+        "test_fede_definitive_2026_model_framework_poi_review",
+        "test_fede_definitive_2026_visual_review",
+        "test_fede_descript_crosscheck",
+        "test_fede_early_2024_trading_plan_source_review",
+        "test_fede_exact_geometry",
+        "test_fede_extended_bootcamp_caption_audit",
+        "test_fede_external_sample_audit",
+        "test_fede_f01_07_htf_poi_visual_crosscheck",
+        "test_fede_f01_07_scenario_precedence_refinement",
+        "test_fede_f01_2026_visual_crosscheck",
+        "test_fede_f01_bootcamp_caption_availability",
+        "test_fede_f01_day37_asr_alignment"
+      ],
+      "exit": 0,
+      "tests": 76,
+      "seconds": 16.83,
+      "skips": 0
+    },
+    {
+      "label": "root_180",
+      "directory": ".",
+      "modules": [
+        "test_fede_f01_sep25_bar_reconciliation",
+        "test_fede_forex_smc_ict_strategy_source_review",
+        "test_fede_full_session_data",
+        "test_fede_funding_accounts_source_review",
+        "test_fede_fvg_mitigation",
+        "test_fede_htf_swing_review",
+        "test_fede_ict_guide_daily_bias_vpr_source_review",
+        "test_fede_ifvg_27_video_source_inventory",
+        "test_fede_ifvg_daily_bias_source_review",
+        "test_fede_ifvg_day28",
+        "test_fede_ifvg_path_gate",
+        "test_fede_liquidity_cycle_adjudication_template",
+        "test_fede_liquidity_cycle_priority_workbook",
+        "test_fede_liquidity_cycle_review_queue",
+        "test_fede_liquidity_cycle_variant_triage"
+      ],
+      "exit": 0,
+      "tests": 79,
+      "seconds": 4.23,
+      "skips": 0
+    },
+    {
+      "label": "root_195",
+      "directory": ".",
+      "modules": [
+        "test_fede_liquidity_event_cycle_audit",
+        "test_fede_liquidity_events",
+        "test_fede_management_cost_review",
+        "test_fede_model3_primary_visual_review",
+        "test_fede_ob_cisd_anchor_separation",
+        "test_fede_oct07_case_adjudication",
+        "test_fede_oct07_early_poi_target_review",
+        "test_fede_oct07_opening_opportunity_review",
+        "test_fede_order_block_primary_review",
+        "test_fede_poi_reaction_timeframe_crosscheck",
+        "test_fede_primary_caption_audit",
+        "test_fede_protected_high_low_primary_review",
+        "test_fede_protected_swing_f01_crosscheck",
+        "test_fede_protected_swing_source_protocol",
+        "test_fede_smt_pivot_audit"
+      ],
+      "exit": 0,
+      "tests": 114,
+      "seconds": 40.79,
+      "skips": 0
+    },
+    {
+      "label": "root_210",
+      "directory": ".",
+      "modules": [
+        "test_fede_smt_primary_review",
+        "test_fede_structure_external_internal_primary_review",
+        "test_fede_sweep_ifvg_confluence_audit",
+        "test_fede_swing_confirmation_reconciliation",
+        "test_fede_tool_source_inventory",
+        "test_fede_turtle_soup_source_review",
+        "test_fede_unicorn_breaker_primary_review",
+        "test_fede_vpr_bpr_caption_inventory",
+        "test_fede_vpr_bpr_terminology_review",
+        "test_funding_screen",
+        "test_hfd_fede_chronology_handoff",
+        "test_hfd_mnq_tick_intake",
+        "test_hybrid_c_stability_audit",
+        "test_hybrid_regime_attribution",
+        "test_hybrid_replay"
+      ],
+      "exit": 0,
+      "tests": 98,
+      "seconds": 3.77,
+      "skips": 0
+    },
+    {
+      "label": "root_225",
+      "directory": ".",
+      "modules": [
+        "test_import_databento",
+        "test_import_databento_mbo_boundary",
+        "test_local_proxy_replay",
+        "test_local_results_dashboard",
+        "test_market_data_audit",
+        "test_methodology_case_contrast_review",
+        "test_methodology_checkpoint",
+        "test_methodology_completion_gate",
+        "test_methodology_integrated_management",
+        "test_methodology_parallel_review",
+        "test_methodology_smt_range_candle",
+        "test_methodology_task_tracker",
+        "test_methodology_zone_large_execution",
+        "test_model_readiness_gate",
+        "test_multi_paper"
+      ],
+      "exit": 0,
+      "tests": 74,
+      "seconds": 3.29,
+      "skips": 0
+    },
+    {
+      "label": "root_240",
+      "directory": ".",
+      "modules": [
+        "test_normalize_methodology_evidence",
+        "test_paper_stream",
+        "test_prewindow_and_intake_gate",
+        "test_repository_backup_manifest",
+        "test_risk_paper",
+        "test_risk_stress",
+        "test_smt_april",
+        "test_smt_direction_candidate",
+        "test_smt_marginal_value",
+        "test_smt_replay",
+        "test_strategy_fidelity_gate",
+        "test_tick_bar_reconciliation",
+        "test_tick_execution"
+      ],
+      "exit": 0,
+      "tests": 55,
+      "seconds": 3.4,
+      "skips": 0
+    },
+    {
+      "label": "v14",
+      "directory": "Fede/Research_Package_v14/Docs Modelo de Fede",
+      "modules": [
+        "test_fede_2026_model_adjudication",
+        "test_fede_2026_risk_guard",
+        "test_fede_2026_strategy_guard",
+        "test_fede_b2026_10s_1m_source_reconciliation"
+      ],
+      "exit": 0,
+      "tests": 151,
+      "seconds": 2.95,
+      "skips": 0
+    }
+  ],
+  "summary": {
+    "root_modules": 253,
+    "root_tests": 1650,
+    "v14_modules": 4,
+    "v14_tests": 151,
+    "total_unique_completed_tests": 1801,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "initial_batch_timeouts": 1,
+    "timeout_modules_completed_individually": 15,
+    "environment": "existing project .venv; not an independent fresh clone",
+    "excluded": "historical archived and duplicate Downloads_Addenda test copies",
+    "execution_performance_validation": false
+  },
+  "warning_policy": "-W error; sequential batches"
+}
