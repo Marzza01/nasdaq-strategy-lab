@@ -845,3 +845,7 @@ Asia PM POI/target geometry: 1174 associations, 527 preexisting directional POI 
 ### 2026-12-08 - Asia PM prior-session HTF inventory
 
 Asia PM prior HTF: 1174 associations; 1006 prior POI contacts, 215 first observed contacts, 196 first contact plus close beyond near edge, 504 with far edge not previously observed reached. 31 Daily geometries in full sample. 1153 directional prior target associations, 1114 with unreached observed target; 5229 grouped prices, 3017 unreached. Strict full-session/weekly proxies, no calendar or missing-history validation. Previous session intraday zones plus available Daily geometry; no source adjudication, target selection or execution. 17 focused tests passed. See Fede_Asia_PM_Prior_HTF_Inventory_v1_2026-12-08.md.
+
+### 2026-12-08 - Asia PM exact evidence consolidation
+
+Asia PM consolidated five local inventories by exact association identity: 1174 associations, 1065 inversions, 150 paired sweep clocks, 21 tied earliest groups. 1071 current/prior POI contacts; 7694 merged target price associations, 5189 observed unreached, 970 shared and seven reach disagreements, 2130 prior-only without path. 940 descriptive POI+target+prior swing overlaps, 318 also fixed and 260 alternative path subset. No source promotion; all M1/M2/M3 unresolved, no execution. 15 focused tests pass. See Fede_Asia_PM_Evidence_Consolidation_v1_2026-12-08.md.

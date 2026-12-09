@@ -1,0 +1,40 @@
+{
+  "input_artifact_sha256": {
+    "base": "d667d8f3bd9dab43dbd8192988c930ca2c99638c57ef59b354703a4304e988e6",
+    "fixed_smt": "f95388a115b8d4143e6952ef87bab3b824469d646ea75f102bbc543e095b6354",
+    "swing_smt": "a9915b700b4eca162cab201417ed03a3432ecea0b7864fcabca8d77b6c268c4b",
+    "current_poi": "afb4ad03e9f08b96c4ac9bde52abda57160281bfce7a4bb831088130d4e16dad",
+    "prior_htf": "81f679921cb4e3b2e6c29544f1d50008fe9a0145c58fbaaa60b9ecb2baf501c2"
+  },
+  "counts": {
+    "associations": 1174,
+    "current_or_prior_poi": 1071,
+    "both_poi_inventories": 462,
+    "any_first_observed_poi_contact": 220,
+    "fixed_and_swing_observed": 341,
+    "fixed_only_observed": 19,
+    "swing_only_observed": 687,
+    "swing_prior_fixed_unavailable": 15,
+    "swing_prior_fixed_known_not_one_sided": 672,
+    "unreached_merged_target": 1174,
+    "merged_target_price_associations": 7694,
+    "merged_unreached_target_price_associations": 5189,
+    "shared_target_prices": 970,
+    "shared_target_reach_disagreement": 7,
+    "prior_only_unreached_without_path": 2130,
+    "poi_unreached_and_swing_prior": 940,
+    "poi_unreached_swing_prior_and_fixed": 318,
+    "poi_unreached_swing_prior_single_untouched_current_path": 260,
+    "distinct_inversions": 1065,
+    "paired_sweep_clocks": 150,
+    "inversions_with_multiple_level_references": 109,
+    "paired_sweep_clocks_with_tied_earliest_associations": 21
+  },
+  "scope": "exact archived association join; no independent OHLC recomputation",
+  "overlap_is_not_methodology_gate": true,
+  "missing_smt_is_not_negative_evidence": true,
+  "all_model_states_unresolved": true,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
