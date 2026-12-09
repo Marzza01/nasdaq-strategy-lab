@@ -1,0 +1,40 @@
+{
+  "input_sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+  "counts": {
+    "dates": 132,
+    "prior_full_dates": 128,
+    "strict_prior_week_dates": 108,
+    "associations": 1174,
+    "with_prior_poi_contact": 1006,
+    "with_first_observed_contact": 215,
+    "with_first_contact_and_close_beyond_near_edge": 196,
+    "with_contact_far_edge_not_previously_reached": 504,
+    "with_prior_target": 1153,
+    "with_observed_unreached_prior_target": 1114,
+    "target_price_associations": 5229,
+    "unreached_target_price_associations": 3017
+  },
+  "daily_geometry_zones_total_sample": 31,
+  "contact_associations_by_tf": {
+    "15": 770,
+    "60": 423,
+    "240": 43,
+    "1380": 600
+  },
+  "first_observed_contact_associations_by_tf": {
+    "15": 129,
+    "60": 70,
+    "240": 15,
+    "1380": 23
+  },
+  "scope": "previous complete observed session 15m/1H/4H FVGs and 1H/4H pivots, all available strict full-session Daily triples, strict previous observed Mon-Fri week extremes",
+  "observed_history_only": true,
+  "calendar_validated": false,
+  "no_missing_price_imputation": true,
+  "poi_reaction_adjudicated": false,
+  "target_selected": false,
+  "definitive_2026_rule_confirmed": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

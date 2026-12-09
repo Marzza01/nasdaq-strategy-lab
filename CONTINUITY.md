@@ -232,3 +232,7 @@ Asia PM causal swing SMT sensitivity: 9 TF/width configurations, 1174 associatio
 ## Asia PM POI and target geometry
 
 Asia PM POI/target geometry: 1174 associations, 527 preexisting directional POI intersections (519 5m, 163 15m, 0 60m), 14 first touches during event, 0 first-touch+decision-close beyond near edge under engineering definition. 3435 grouped target-price/association references, 3066 unreached, all associations have at least one unreached reference. Single path gap on IFVG TF 144/661/592 for geometry/untouched/far-edge-not-reached. No prior-session FVGs, ranking, visual adjudication or execution; local details only. See Fede_Asia_PM_POI_Target_Inventory_v1_2026-12-08.md.
+
+## Asia PM prior-session HTF inventory
+
+Asia PM prior HTF: 1174 associations; 1006 prior POI contacts, 215 first observed contacts, 196 first contact plus close beyond near edge, 504 with far edge not previously observed reached. 31 Daily geometries in full sample. 1153 directional prior target associations, 1114 with unreached observed target; 5229 grouped prices, 3017 unreached. Strict full-session/weekly proxies, no calendar or missing-history validation. Previous session intraday zones plus available Daily geometry; no source adjudication, target selection or execution. 17 focused tests passed. See Fede_Asia_PM_Prior_HTF_Inventory_v1_2026-12-08.md.
