@@ -14,7 +14,9 @@
         "00:16:41",
         "00:18:18"
       ],
-      "finding": "An inverse FVG produces a VPR; later Fede distinguishes inverted FVG, VPR and MSS."
+      "finding": "An inverse FVG produces a VPR; later Fede distinguishes inverted FVG, VPR and MSS.",
+      "review_status": "ASR_CONTENT_REVIEWED",
+      "boundary": "Repeated captioned relationship with inverse FVG and MSS; exact formation and distinction unconfirmed."
     },
     {
       "video_id": "jtJpwD6B2G4",
@@ -40,7 +42,9 @@
         "00:11:22",
         "00:11:26"
       ],
-      "finding": "Says price entering a VPR would be preferable before looking for an inverse FVG."
+      "finding": "Full ASR review: BPR caption after wick crossing an imbalance, then VPR caption as preferable POI before searching for IFVG.",
+      "review_status": "ASR_CONTENT_REVIEWED",
+      "boundary": "Alternating caption spellings do not establish distinct spoken concepts or equivalence."
     },
     {
       "video_id": "IENxxlTLcpU",
@@ -52,7 +56,9 @@
         "00:11:50",
         "00:11:56"
       ],
-      "finding": "Says an FVG is invalidated, creating another FVG or an inverse FVG / VPR."
+      "finding": "Full ASR review: bearish close invalidates an FVG; caption labels the example inverse FVG / VPR at 00:11:50-00:11:56.",
+      "review_status": "ASR_CONTENT_REVIEWED",
+      "boundary": "No acronym expansion, independent geometry or definitive 2026 rule established."
     },
     {
       "video_id": "KNJv6YVXxOI",
@@ -77,7 +83,7 @@
       "00:10:53"
     ],
     "finding": "The captions mention a BPR, then separately mention price entering a VPR at 00:11:22-00:11:26 before looking for an inverse FVG.",
-    "interpretation": "The caption track distinguishes BPR from VPR in adjacent context. Exact expansions and geometry remain unconfirmed."
+    "interpretation": "The caption track uses both spellings in adjacent context. A systematic B/V ASR spelling ambiguity is plausible; neither semantic distinction nor equivalence is confirmed."
   },
   "related_reject_block": {
     "video_id": "Fn3ag4ZCtv8",
@@ -95,7 +101,11 @@
     "Exact VPR geometry, formation and invalidation.",
     "Expansion and exact geometry of BPR in Fede's use.",
     "Whether VPR is a distinct zone/model produced by IFVG or a related confirmation; the captions do not settle this.",
-    "Whether these 2024 labels remain relevant to the definitive 2026 model."
+    "Whether these 2024 labels remain relevant to the definitive 2026 model.",
+    "Whether the BPR/VPR caption spellings represent separate concepts or a recurring B/V transcription ambiguity."
   ],
-  "implementation_decision": "Preserve VPR and BPR as separate unresolved labels. Do not map either to generic FVG, IFVG, Breaker or Order Block and do not build detectors until original audio/chart or definitive 2026 source confirms the definitions."
+  "implementation_decision": "Preserve VPR and BPR as separate unresolved labels. Do not map either to generic FVG, IFVG, Breaker or Order Block and do not build detectors until original audio/chart or definitive 2026 source confirms the definitions.",
+  "caption_inventory": "reports/fede_vpr_bpr_caption_inventory_2026-12-08.json",
+  "semantic_distinction_confirmed": false,
+  "semantic_equivalence_confirmed": false
 }

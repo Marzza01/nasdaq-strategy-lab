@@ -1092,3 +1092,7 @@ M1 17-Aug-2026: 26 inspected samples, broad 30m POI mapped onto 1m opening manip
 ## 101. Cross-model reconciliation and missed-opportunity review
 
 Cross-model matrix compares the three sampled examples (74 views). Added review_2026_session_opportunities as an additive manual-only gate distinguishing unresolved/no_entry/missed/available from actual trade consumption; M3 following a missed earlier opportunity is flagged for adjudication, not strict confirmed fallback. Unknown budget or earlier status and bad/unknown day conditions fail closed. No automated chronology or eligibility, no B-2026 integration, historical selector unchanged. See Fede_2026_M1_M2_M3_Reconciliation_v1_2026-12-08.md. F01-07 remains PARTIAL; IFVG definitive unresolved_body_vs_wick.
+
+## 102. VPR/BPR caption reconciliation
+
+27/27 caption tracks scanned: 30 matching cues, five tracks, nine VPR and one BPR rolling-caption groups; no searched expansion text. All five source reviews reconciled. B/V spelling variation can be systematic in Spanish ASR, so recurring VPR spelling is not proof of an independent concept, and adjacent BPR/VPR captions establish neither semantic distinction nor equivalence. Preserve literal labels; no detector or 2026 authorization. See reports/fede_vpr_bpr_caption_inventory_2026-12-08.json. Earlier source-scan absence and assertions of distinct concepts are superseded; no independent audio or chart confirmation.

@@ -53,3 +53,7 @@ At approximately 20:07-21:00, the auto-caption appears to say a candle should cl
 - Scribd course-text mirror: shares the broad IFVG approach but adds Breaker/CISD lesson content absent from this public 2024 strategy video. The mirror remains third-party, unverified secondary evidence.
 
 **Implementation decision:** historical reference only. Do not use this video to close 2026 manual adjudications, enable a Breaker detector, select a canonical CISD anchor or generate a trade signal. No signals, backtest trades or live orders were created.
+
+## Superseding cross-caption inventory
+
+27/27 caption tracks scanned: 30 matching cues, five tracks, nine VPR and one BPR rolling-caption groups; no searched expansion text. All five source reviews reconciled. B/V spelling variation can be systematic in Spanish ASR, so recurring VPR spelling is not proof of an independent concept, and adjacent BPR/VPR captions establish neither semantic distinction nor equivalence. Preserve literal labels; no detector or 2026 authorization. See reports/fede_vpr_bpr_caption_inventory_2026-12-08.json. Earlier source-scan absence and assertions of distinct concepts are superseded; no independent audio or chart confirmation.

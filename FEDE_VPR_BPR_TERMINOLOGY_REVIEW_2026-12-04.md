@@ -47,3 +47,7 @@ The acronym is not expanded and the example does not define full VPR geometry/fo
 ## Full ASR review of The Best Forex Strategy 2024 - SMC x ICT (2026-12-08)
 
 The full 13:50 caption track for KNJv6YVXxOI was reviewed (913 es-orig cues; SHA-256 ba60d17ca534967c31bb5f20ad72abb80717e436803b059b94d7d65ca58e55aa). The video mentions VPR as one possible higher-timeframe POI alongside FVG and Order Block (00:04:27-00:04:35 and 00:08:02-00:08:15), but does not expand the acronym or define its geometry/invalidation. BPR is not defined in this source. Unicorn Model is described separately as Breaker Block + FVG.
+
+## 2026-12-08 complete playlist scan and semantic boundary
+
+27/27 caption tracks scanned: 30 matching cues, five tracks, nine VPR and one BPR rolling-caption groups; no searched expansion text. All five source reviews reconciled. B/V spelling variation can be systematic in Spanish ASR, so recurring VPR spelling is not proof of an independent concept, and adjacent BPR/VPR captions establish neither semantic distinction nor equivalence. Preserve literal labels; no detector or 2026 authorization. See reports/fede_vpr_bpr_caption_inventory_2026-12-08.json. Earlier source-scan absence and assertions of distinct concepts are superseded; no independent audio or chart confirmation.

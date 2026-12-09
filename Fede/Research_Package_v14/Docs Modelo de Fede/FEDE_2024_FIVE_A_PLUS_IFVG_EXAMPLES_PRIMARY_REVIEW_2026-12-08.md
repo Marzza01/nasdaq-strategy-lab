@@ -67,3 +67,7 @@ These may refer to different concepts or examples, or may be ASR errors. The vid
 - Do not merge BPR/VPR terminology with IFVG.
 - Do not change the 2026 backtest gate or production code.
 - No signals, backtest trades, live orders or production-code changes were created.
+
+## Literal BPR/VPR spelling correction
+
+27/27 caption tracks scanned: 30 matching cues, five tracks, nine VPR and one BPR rolling-caption groups; no searched expansion text. All five source reviews reconciled. B/V spelling variation can be systematic in Spanish ASR, so recurring VPR spelling is not proof of an independent concept, and adjacent BPR/VPR captions establish neither semantic distinction nor equivalence. Preserve literal labels; no detector or 2026 authorization. See reports/fede_vpr_bpr_caption_inventory_2026-12-08.json. Earlier source-scan absence and assertions of distinct concepts are superseded; no independent audio or chart confirmation.
