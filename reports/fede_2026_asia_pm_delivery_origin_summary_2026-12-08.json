@@ -1,0 +1,237 @@
+{
+  "source_hashes": {
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "packets": "907e9b37798021da1143cb54d856e203e8ce2add51a54036b1bf2e1fd43557b3",
+    "prepath": "873ab73bfb82767e712d264279e7fb942d06b1b3997ca4afddd99b40ed1d6975"
+  },
+  "dates": 132,
+  "counts": {
+    "inversions": 2573
+  },
+  "by_freeze_and_tf": {
+    "formation": {
+      "1": {
+        "inversions": 2124,
+        "run_available": 2124,
+        "run_ended": 629,
+        "next_open_differs_from_last_close": 476,
+        "first_opposite_open_not_observed": 1595,
+        "last_opposite_open_not_observed": 247,
+        "last_opposite_close_already_beyond_observed": 576,
+        "next_completed_candle_open_same_decision": 186,
+        "different_level_states": 2064,
+        "run_start_trigger_in_leg": 1456,
+        "run_start_geometric_inversions": 998,
+        "run_start_untouched_inversions": 1011,
+        "run_start_far_edge_not_reached_inversions": 1001,
+        "one_preceding_bar_trigger_in_leg": 2119,
+        "one_preceding_bar_geometric_inversions": 1455,
+        "one_preceding_bar_untouched_inversions": 1469,
+        "one_preceding_bar_far_edge_not_reached_inversions": 1460,
+        "first_opposite_open_same_decision": 529,
+        "last_opposite_open_strictly_before_decision": 912,
+        "last_opposite_close_strictly_before_decision": 1262,
+        "next_completed_candle_open_unavailable": 1495,
+        "last_opposite_open_same_decision": 965,
+        "next_completed_candle_open_strictly_before_decision": 443,
+        "run_start_trigger_outside_leg": 668,
+        "last_opposite_close_same_decision": 285,
+        "one_preceding_bar_unavailable": 5,
+        "last_opposite_close_not_observed": 1
+      },
+      "5": {
+        "inversions": 357,
+        "run_available": 357,
+        "run_ended": 102,
+        "next_open_differs_from_last_close": 74,
+        "first_opposite_open_not_observed": 249,
+        "last_opposite_open_same_decision": 179,
+        "last_opposite_close_strictly_before_decision": 209,
+        "next_completed_candle_open_unavailable": 255,
+        "different_level_states": 342,
+        "run_start_trigger_in_leg": 257,
+        "run_start_geometric_inversions": 178,
+        "run_start_untouched_inversions": 181,
+        "run_start_far_edge_not_reached_inversions": 178,
+        "one_preceding_bar_trigger_in_leg": 353,
+        "one_preceding_bar_geometric_inversions": 245,
+        "one_preceding_bar_untouched_inversions": 246,
+        "one_preceding_bar_far_edge_not_reached_inversions": 245,
+        "last_opposite_open_strictly_before_decision": 141,
+        "last_opposite_open_not_observed": 37,
+        "last_opposite_close_already_beyond_observed": 96,
+        "next_completed_candle_open_strictly_before_decision": 60,
+        "last_opposite_close_same_decision": 52,
+        "run_start_trigger_outside_leg": 100,
+        "first_opposite_open_same_decision": 108,
+        "next_completed_candle_open_same_decision": 42,
+        "one_preceding_bar_unavailable": 4
+      },
+      "15": {
+        "inversions": 92,
+        "run_available": 92,
+        "run_ended": 28,
+        "next_open_differs_from_last_close": 24,
+        "first_opposite_open_same_decision": 34,
+        "last_opposite_open_same_decision": 67,
+        "last_opposite_close_strictly_before_decision": 38,
+        "next_completed_candle_open_unavailable": 64,
+        "different_level_states": 85,
+        "run_start_trigger_in_leg": 68,
+        "run_start_geometric_inversions": 51,
+        "run_start_untouched_inversions": 52,
+        "run_start_far_edge_not_reached_inversions": 52,
+        "one_preceding_bar_trigger_in_leg": 86,
+        "one_preceding_bar_geometric_inversions": 58,
+        "one_preceding_bar_untouched_inversions": 59,
+        "one_preceding_bar_far_edge_not_reached_inversions": 59,
+        "last_opposite_open_strictly_before_decision": 20,
+        "first_opposite_open_not_observed": 58,
+        "last_opposite_close_same_decision": 26,
+        "last_opposite_open_not_observed": 5,
+        "last_opposite_close_already_beyond_observed": 28,
+        "next_completed_candle_open_strictly_before_decision": 16,
+        "one_preceding_bar_unavailable": 6,
+        "next_completed_candle_open_same_decision": 12,
+        "run_start_trigger_outside_leg": 24
+      }
+    },
+    "inversion_bar_start": {
+      "1": {
+        "inversions": 2124,
+        "run_available": 2124,
+        "run_ended": 1577,
+        "next_open_differs_from_last_close": 1253,
+        "first_opposite_open_already_beyond_observed": 805,
+        "last_opposite_open_already_beyond_observed": 1153,
+        "last_opposite_close_already_beyond_observed": 1556,
+        "next_completed_candle_open_same_decision": 722,
+        "different_level_states": 1186,
+        "run_start_trigger_outside_leg": 1642,
+        "run_start_geometric_inversions": 228,
+        "run_start_untouched_inversions": 176,
+        "run_start_far_edge_not_reached_inversions": 200,
+        "one_preceding_bar_trigger_outside_leg": 1419,
+        "one_preceding_bar_geometric_inversions": 349,
+        "one_preceding_bar_untouched_inversions": 258,
+        "one_preceding_bar_far_edge_not_reached_inversions": 303,
+        "first_opposite_open_same_decision": 769,
+        "last_opposite_open_same_decision": 877,
+        "last_opposite_close_same_decision": 567,
+        "next_completed_candle_open_unavailable": 547,
+        "first_opposite_open_not_observed": 550,
+        "run_start_trigger_in_leg": 482,
+        "one_preceding_bar_trigger_in_leg": 705,
+        "last_opposite_open_not_observed": 94,
+        "next_completed_candle_open_already_beyond_observed": 855,
+        "last_opposite_close_not_observed": 1
+      },
+      "5": {
+        "inversions": 357,
+        "run_available": 357,
+        "run_ended": 251,
+        "next_open_differs_from_last_close": 198,
+        "first_opposite_open_not_observed": 107,
+        "last_opposite_open_already_beyond_observed": 160,
+        "last_opposite_close_already_beyond_observed": 248,
+        "next_completed_candle_open_already_beyond_observed": 120,
+        "different_level_states": 212,
+        "run_start_trigger_in_leg": 107,
+        "run_start_geometric_inversions": 56,
+        "run_start_untouched_inversions": 44,
+        "run_start_far_edge_not_reached_inversions": 48,
+        "one_preceding_bar_trigger_in_leg": 145,
+        "one_preceding_bar_geometric_inversions": 65,
+        "one_preceding_bar_untouched_inversions": 54,
+        "one_preceding_bar_far_edge_not_reached_inversions": 56,
+        "first_opposite_open_same_decision": 150,
+        "last_opposite_open_same_decision": 184,
+        "next_completed_candle_open_same_decision": 131,
+        "run_start_trigger_outside_leg": 250,
+        "one_preceding_bar_trigger_outside_leg": 212,
+        "last_opposite_close_same_decision": 109,
+        "next_completed_candle_open_unavailable": 106,
+        "first_opposite_open_already_beyond_observed": 100,
+        "last_opposite_open_not_observed": 13
+      },
+      "15": {
+        "inversions": 92,
+        "run_available": 92,
+        "run_ended": 57,
+        "next_open_differs_from_last_close": 48,
+        "first_opposite_open_same_decision": 44,
+        "last_opposite_open_already_beyond_observed": 27,
+        "last_opposite_close_already_beyond_observed": 57,
+        "next_completed_candle_open_already_beyond_observed": 21,
+        "different_level_states": 71,
+        "run_start_trigger_in_leg": 51,
+        "run_start_geometric_inversions": 25,
+        "run_start_untouched_inversions": 23,
+        "run_start_far_edge_not_reached_inversions": 24,
+        "one_preceding_bar_trigger_in_leg": 64,
+        "one_preceding_bar_geometric_inversions": 28,
+        "one_preceding_bar_untouched_inversions": 23,
+        "one_preceding_bar_far_edge_not_reached_inversions": 24,
+        "first_opposite_open_not_observed": 40,
+        "next_completed_candle_open_same_decision": 36,
+        "last_opposite_open_same_decision": 62,
+        "last_opposite_close_same_decision": 35,
+        "next_completed_candle_open_unavailable": 35,
+        "first_opposite_open_already_beyond_observed": 8,
+        "run_start_trigger_outside_leg": 41,
+        "one_preceding_bar_trigger_outside_leg": 26,
+        "last_opposite_open_not_observed": 3,
+        "one_preceding_bar_unavailable": 2
+      }
+    }
+  },
+  "bounded_MNQ_source_example_diagnostic": {
+    "M1": {
+      "same_close_inversions": 2,
+      "origins": {
+        "run_start": {
+          "clock": "09:30",
+          "retained_triplets": 0
+        },
+        "one_preceding_bar": {
+          "clock": "09:29",
+          "retained_triplets": 1
+        }
+      },
+      "close_states": {
+        "first_opposite_open": "same_decision",
+        "last_opposite_open": "same_decision",
+        "last_opposite_close": "already_beyond_observed",
+        "next_completed_candle_open": "same_decision"
+      }
+    },
+    "M2": {
+      "same_close_inversions": 1,
+      "origins": {
+        "run_start": {
+          "clock": "09:42",
+          "retained_triplets": 1
+        },
+        "one_preceding_bar": {
+          "clock": "09:41",
+          "retained_triplets": 1
+        }
+      },
+      "close_states": {
+        "first_opposite_open": "not_observed",
+        "last_opposite_open": "not_observed",
+        "last_opposite_close": "already_beyond_observed",
+        "next_completed_candle_open": "already_beyond_observed"
+      }
+    }
+  },
+  "scope": "same-TF opposing body runs at two causal freezes; four historical level proxies; two local leg origins; pre-frozen target prices",
+  "historical_inversion_conditioned_cohort": true,
+  "postfreeze_observations_retrospective": true,
+  "cisd_requires_source_context_not_just_body_close": true,
+  "source_origin_adjudicated": false,
+  "definitive_cisd_rule_confirmed": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

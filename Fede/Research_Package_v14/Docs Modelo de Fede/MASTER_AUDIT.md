@@ -1183,3 +1183,7 @@ Definitive 2026 source example path crosscheck: 5 new full-frame observations; a
 ## 124. Asia PM causal local-leg path sensitivity
 
 Asia PM causal local-leg sensitivity: 2573 inversions, eight anchors at formation and inversion candle start. Any full-trigger geometric unique 1697/732; last 1m width1 low before M1 excludes both historical triplets, width2 unavailable in bounded sample; M2 both widths retain single inversion. No source leg adjudicated, no signals or trades. See Fede_Asia_PM_Causal_Local_Leg_Path_v1_2026-12-08.md.
+
+## 125. Asia PM delivery origin and CISD sensitivity
+
+Asia PM delivery-origin sensitivity: 2573 inversions; full trigger unique geometric run vs preceding candle 1227/1758 at formation, 309/442 at inversion start. Four CISD levels, next open vs last close differs 574/1499; different confirmation states 2491/1469. Bounded MNQ M1 retains 0/1, M2 1/1 same-close triplets. No source-selected origin or mandatory CISD, no signals/backtest. See Fede_Asia_PM_Delivery_Origin_CISD_Sensitivity_v1_2026-12-08.md.
