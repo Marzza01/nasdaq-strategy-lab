@@ -936,3 +936,7 @@ Day17/19 execution tool coverage: manual structural SL/TP geometry for swing/IFV
 ### 2026-12-09 - Reconciliaci?n maestra y regresi?n completa
 
 Reconciliaci?n maestra vigente v45 y fuentes v41: 50 informes individuales, 27/27 revisiones ASR de playlist, horario Asia PM confirmado; 28 categor?as con estados separados de fuente, herramienta e integraci?n. Regresi?n del c?digo en 54d686953c8d5adc3cd85dfd832e7b61f20be043: 1650 pruebas ra?z (253 m?dulos) y 151 pruebas v14 (4 m?dulos), 1801 ?nicas aprobadas, 0 fallos, 0 errores, 0 omitidas. Un lote agot? 150 s; los 15 m?dulos se repitieron individualmente y aprobaron. Sin doble conteo. Entorno .venv existente; no nueva restauraci?n independiente. Se excluyen copias hist?ricas y duplicadas, no m?dulos activos. Reporte: reports/fede_full_regression_2026-12-09.json. B-2026 sigue bloqueado; no nuevas se?ales/backtests. Fabio pausado.
+
+### 2026-12-09 - M2 IFVG annotation chronology correction
+
+M2 IFVG annotation chronology correction: 10 newly inspected samples, IFVG label visible 17:43, first sampled short tool 17:50/51 while body remains above edge, later visible body beyond 17:52. Supersedes inference tool followed body close; neither wick acceptance nor universal body-close confirmed. 23 focused tests passed; gates unchanged. See Fede_2026_M2_IFVG_Annotation_Sequence_v1_2026-12-09.md.

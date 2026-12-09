@@ -52,3 +52,7 @@ Las 28 filas son categor?as de cobertura, no un denominador de avance porcentual
 Regresi?n del c?digo en 54d686953c8d5adc3cd85dfd832e7b61f20be043: 1650 pruebas ra?z (253 m?dulos) y 151 pruebas v14 (4 m?dulos), 1801 ?nicas aprobadas, 0 fallos, 0 errores, 0 omitidas. Un lote agot? 150 s; los 15 m?dulos se repitieron individualmente y aprobaron. Sin doble conteo. Entorno .venv existente; no nueva restauraci?n independiente. Se excluyen copias hist?ricas y duplicadas, no m?dulos activos. Reporte: reports/fede_full_regression_2026-12-09.json.
 
 Sin nuevas operaciones, se?ales, backtests o claims de rentabilidad. No se ha modificado el motor ni el c?digo de Fabio.
+
+## Addendum ? IFVG source chronology (section 138)
+
+M2 IFVG annotation chronology correction: 10 newly inspected samples, IFVG label visible 17:43, first sampled short tool 17:50/51 while body remains above edge, later visible body beyond 17:52. Supersedes inference tool followed body close; neither wick acceptance nor universal body-close confirmed. 23 focused tests passed; gates unchanged. See Fede_2026_M2_IFVG_Annotation_Sequence_v1_2026-12-09.md.
