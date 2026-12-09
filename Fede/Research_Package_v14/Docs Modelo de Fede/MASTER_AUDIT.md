@@ -1080,3 +1080,7 @@ Visual source availability corrected: Descript remains audio-only, but the origi
 ## 98. M3 IFVG sequence review
 
 M3 20-Aug-2026: 21 samples inspected from four 12s contact sheets and five exact crops; narrow gap drawn retrospectively at 14:55 after rebound candles visible; wick-before-body geometry remains non-dispositive. Position tool at 15:15 (32.25/32.25, R:R 1), 15:16 (32.25/28.25, 1.14), 15:27 (35/34.50, 1.01, displayed -34.50). These are hypothetical adjustments of one chart, not realized trades; 15:27 near-1:1 setting supplements earlier 0.60/0.84 readings. See Fede_IFVG_2026_M3_Sequence_Review_v1_2026-12-08.md and reports/fede_definitive_2026_m3_ifvg_sequence_2026-12-08/manifest.json. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick; B-2026 backtest remains blocked.
+
+## 99. M2 IFVG and break-even sequence review
+
+M2 19-Aug-2026: 27 inspected samples, 5m POI / 1m IFVG; short drawing at/below IFVG lower edge after apparent wick crossing; replay reveals subsequent decline. Intermediate low is marked apart from final target. At 18:20 stop tool is edited to 0.25 points (one tick), not an executed amendment or universal buffer; original risk is 37 points, not post-edit R:R 377. 17:00 poor M1 example does not override explicit 18:24-18:57 one-variable/TP/SL restriction. See Fede_IFVG_2026_M2_Sequence_Review_v1_2026-12-08.md and reports/fede_definitive_2026_m2_ifvg_sequence_2026-12-08/manifest.json. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick; B-2026 backtest remains blocked.
