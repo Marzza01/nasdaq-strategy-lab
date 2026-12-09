@@ -1,0 +1,1871 @@
+{
+  "sources": {
+    "fede_b2026_target_inventory_2026-12-03.csv": "abf9339c2c683844d607a065e95a2fc9f410c1c3ac8b03f940af507bd24d2d4f",
+    "fede_b2026_daily_fvg_event_context_2026-12-03.csv": "08764536b446ae08726515ec65dbaeb97a6e1354607f22b457b9bbe5ca638c5b",
+    "fede_b2026_daily_fvg_event_summary_2026-12-03.csv": "509833fc4fa8b2a788d819a44509b520cc6b3b4fd296ea44cbfb0099bbd77827",
+    "fede_htf_swing_review_2026-12-03.json": "9b6492d24916d991189774b81b086dd3f67a52c2f85900ae8fd9fbaf7681d789"
+  },
+  "events": [
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00",
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "direction": "short",
+      "decision_close": 30572.5,
+      "existing_proxy": "prev_day_low",
+      "existing_proxy_price": 30317.75,
+      "proxy_previously_touched": false,
+      "daily_history_truncated": true,
+      "daily_fvg_candidates": [],
+      "directional_point_candidates": [
+        {
+          "price": 29743.0,
+          "distance_points": 829.5,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "prior_period_level",
+              "label": "prev_week_low",
+              "touched_in_observed_session": false
+            }
+          ]
+        },
+        {
+          "price": 30317.75,
+          "distance_points": 254.75,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "prior_period_level",
+              "label": "prev_day_low",
+              "touched_in_observed_session": false
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 240,
+              "pivot_width": 1,
+              "pivot_et": "2026-06-01T22:00:00-04:00",
+              "available_et": "2026-06-02T06:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 30423.75,
+          "distance_points": 148.75,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 240,
+              "pivot_width": 1,
+              "pivot_et": "2026-06-02T06:00:00-04:00",
+              "available_et": "2026-06-02T14:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "daily_fvgs": 0,
+        "daily_fvgs_entirely_ahead": 0,
+        "daily_fvgs_overlapping_proxy_path": 0,
+        "unique_directional_points": 3,
+        "htf_points_before_proxy": 1
+      },
+      "selected_target": null,
+      "selected_external_range": null,
+      "selected_protected_swing": null,
+      "trade_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00",
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "direction": "long",
+      "decision_close": 28250.75,
+      "existing_proxy": "prev_day_high",
+      "existing_proxy_price": 28410.0,
+      "proxy_previously_touched": true,
+      "daily_history_truncated": true,
+      "daily_fvg_candidates": [
+        {
+          "id": "MNQ|2026-06-05|bearish|30423.00|30477.75",
+          "lower": 30423.0,
+          "upper": 30477.75,
+          "formed_at_et": "2026-06-05T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-08|bearish|29743.00|30152.25",
+          "lower": 29743.0,
+          "upper": 30152.25,
+          "formed_at_et": "2026-06-08T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-15|bullish|29542.25|30100.00",
+          "lower": 29542.25,
+          "upper": 30100.0,
+          "formed_at_et": "2026-06-15T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-16|bullish|29759.25|30273.75",
+          "lower": 29759.25,
+          "upper": 30273.75,
+          "formed_at_et": "2026-06-16T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-24|bearish|30158.75|30336.75",
+          "lower": 30158.75,
+          "upper": 30336.75,
+          "formed_at_et": "2026-06-24T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-30|bullish|29893.75|29935.25",
+          "lower": 29893.75,
+          "upper": 29935.25,
+          "formed_at_et": "2026-06-30T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-03|bearish|29956.00|30009.25",
+          "lower": 29956.0,
+          "upper": 30009.25,
+          "formed_at_et": "2026-07-03T13:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-08|bearish|29558.00|29683.25",
+          "lower": 29558.0,
+          "upper": 29683.25,
+          "formed_at_et": "2026-07-08T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-10|bullish|29558.00|29677.50",
+          "lower": 29558.0,
+          "upper": 29677.5,
+          "formed_at_et": "2026-07-10T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-17|bearish|29220.00|29396.75",
+          "lower": 29220.0,
+          "upper": 29396.75,
+          "formed_at_et": "2026-07-17T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-24|bearish|28734.75|28961.25",
+          "lower": 28734.75,
+          "upper": 28961.25,
+          "formed_at_et": "2026-07-24T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        }
+      ],
+      "directional_point_candidates": [
+        {
+          "price": 28410.0,
+          "distance_points": 159.25,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "prior_period_level",
+              "label": "prev_day_high",
+              "touched_in_observed_session": true
+            }
+          ]
+        },
+        {
+          "price": 28561.5,
+          "distance_points": 310.75,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 15,
+              "pivot_width": 1,
+              "pivot_et": "2026-07-31T07:45:00-04:00",
+              "available_et": "2026-07-31T08:15:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 28612.25,
+          "distance_points": 361.5,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 60,
+              "pivot_width": 2,
+              "pivot_et": "2026-07-31T02:00:00-04:00",
+              "available_et": "2026-07-31T05:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 28626.0,
+          "distance_points": 375.25,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 15,
+              "pivot_width": 2,
+              "pivot_et": "2026-07-31T07:00:00-04:00",
+              "available_et": "2026-07-31T07:45:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 60,
+              "pivot_width": 1,
+              "pivot_et": "2026-07-31T07:00:00-04:00",
+              "available_et": "2026-07-31T09:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 28642.0,
+          "distance_points": 391.25,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 60,
+              "pivot_width": 1,
+              "pivot_et": "2026-07-31T05:00:00-04:00",
+              "available_et": "2026-07-31T07:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 60,
+              "pivot_width": 2,
+              "pivot_et": "2026-07-31T05:00:00-04:00",
+              "available_et": "2026-07-31T08:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 28725.75,
+          "distance_points": 475.0,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 15,
+              "pivot_width": 1,
+              "pivot_et": "2026-07-31T09:30:00-04:00",
+              "available_et": "2026-07-31T10:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 15,
+              "pivot_width": 2,
+              "pivot_et": "2026-07-31T09:30:00-04:00",
+              "available_et": "2026-07-31T10:15:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 28763.75,
+          "distance_points": 513.0,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 240,
+              "pivot_width": 1,
+              "pivot_et": "2026-07-27T02:00:00-04:00",
+              "available_et": "2026-07-27T10:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 240,
+              "pivot_width": 2,
+              "pivot_et": "2026-07-27T02:00:00-04:00",
+              "available_et": "2026-07-27T14:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 29363.5,
+          "distance_points": 1112.75,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "prior_period_level",
+              "label": "prev_week_high",
+              "touched_in_observed_session": false
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "daily_fvgs": 11,
+        "daily_fvgs_entirely_ahead": 11,
+        "daily_fvgs_overlapping_proxy_path": 0,
+        "unique_directional_points": 8,
+        "htf_points_before_proxy": 0
+      },
+      "selected_target": null,
+      "selected_external_range": null,
+      "selected_protected_swing": null,
+      "trade_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00",
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "direction": "short",
+      "decision_close": 29678.75,
+      "existing_proxy": "prev_day_low",
+      "existing_proxy_price": 29241.0,
+      "proxy_previously_touched": false,
+      "daily_history_truncated": true,
+      "daily_fvg_candidates": [
+        {
+          "id": "MNQ|2026-06-05|bearish|30423.00|30477.75",
+          "lower": 30423.0,
+          "upper": 30477.75,
+          "formed_at_et": "2026-06-05T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-08|bearish|29743.00|30152.25",
+          "lower": 29743.0,
+          "upper": 30152.25,
+          "formed_at_et": "2026-06-08T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-15|bullish|29542.25|30100.00",
+          "lower": 29542.25,
+          "upper": 30100.0,
+          "formed_at_et": "2026-06-15T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": true,
+          "overlap_points": 136.5,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-16|bullish|29759.25|30273.75",
+          "lower": 29759.25,
+          "upper": 30273.75,
+          "formed_at_et": "2026-06-16T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-24|bearish|30158.75|30336.75",
+          "lower": 30158.75,
+          "upper": 30336.75,
+          "formed_at_et": "2026-06-24T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-30|bullish|29893.75|29935.25",
+          "lower": 29893.75,
+          "upper": 29935.25,
+          "formed_at_et": "2026-06-30T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-03|bearish|29956.00|30009.25",
+          "lower": 29956.0,
+          "upper": 30009.25,
+          "formed_at_et": "2026-07-03T13:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-08|bearish|29558.00|29683.25",
+          "lower": 29558.0,
+          "upper": 29683.25,
+          "formed_at_et": "2026-07-08T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": true,
+          "overlap_points": 120.75,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-10|bullish|29558.00|29677.50",
+          "lower": 29558.0,
+          "upper": 29677.5,
+          "formed_at_et": "2026-07-10T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": true,
+          "overlap_points": 119.5,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-17|bearish|29220.00|29396.75",
+          "lower": 29220.0,
+          "upper": 29396.75,
+          "formed_at_et": "2026-07-17T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": true,
+          "overlap_points": 155.75,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-24|bearish|28734.75|28961.25",
+          "lower": 28734.75,
+          "upper": 28961.25,
+          "formed_at_et": "2026-07-24T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-04|bullish|28725.75|28831.50",
+          "lower": 28725.75,
+          "upper": 28831.5,
+          "formed_at_et": "2026-08-04T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-05|bullish|28965.00|29530.75",
+          "lower": 28965.0,
+          "upper": 29530.75,
+          "formed_at_et": "2026-08-05T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": true,
+          "overlap_points": 289.75,
+          "lifecycle_adjudicated": false
+        }
+      ],
+      "directional_point_candidates": [
+        {
+          "price": 27200.0,
+          "distance_points": 2478.75,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "prior_period_level",
+              "label": "prev_week_low",
+              "touched_in_observed_session": false
+            }
+          ]
+        },
+        {
+          "price": 29241.0,
+          "distance_points": 437.75,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "prior_period_level",
+              "label": "prev_day_low",
+              "touched_in_observed_session": false
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 240,
+              "pivot_width": 1,
+              "pivot_et": "2026-08-06T06:00:00-04:00",
+              "available_et": "2026-08-06T14:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 29448.75,
+          "distance_points": 230.0,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 60,
+              "pivot_width": 2,
+              "pivot_et": "2026-08-06T12:00:00-04:00",
+              "available_et": "2026-08-06T15:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 29455.0,
+          "distance_points": 223.75,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 60,
+              "pivot_width": 2,
+              "pivot_et": "2026-08-07T00:00:00-04:00",
+              "available_et": "2026-08-07T03:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 240,
+              "pivot_width": 1,
+              "pivot_et": "2026-08-06T22:00:00-04:00",
+              "available_et": "2026-08-07T06:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 29592.25,
+          "distance_points": 86.5,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 15,
+              "pivot_width": 2,
+              "pivot_et": "2026-08-07T06:15:00-04:00",
+              "available_et": "2026-08-07T07:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 60,
+              "pivot_width": 1,
+              "pivot_et": "2026-08-07T06:00:00-04:00",
+              "available_et": "2026-08-07T08:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 29596.0,
+          "distance_points": 82.75,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 15,
+              "pivot_width": 1,
+              "pivot_et": "2026-08-07T08:15:00-04:00",
+              "available_et": "2026-08-07T08:45:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 15,
+              "pivot_width": 2,
+              "pivot_et": "2026-08-07T08:15:00-04:00",
+              "available_et": "2026-08-07T09:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 60,
+              "pivot_width": 1,
+              "pivot_et": "2026-08-07T08:00:00-04:00",
+              "available_et": "2026-08-07T10:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 29600.5,
+          "distance_points": 78.25,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 15,
+              "pivot_width": 1,
+              "pivot_et": "2026-08-07T06:45:00-04:00",
+              "available_et": "2026-08-07T07:15:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "daily_fvgs": 13,
+        "daily_fvgs_entirely_ahead": 5,
+        "daily_fvgs_overlapping_proxy_path": 5,
+        "unique_directional_points": 7,
+        "htf_points_before_proxy": 5
+      },
+      "selected_target": null,
+      "selected_external_range": null,
+      "selected_protected_swing": null,
+      "trade_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00",
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "direction": "short",
+      "decision_close": 30804.0,
+      "existing_proxy": "prev_day_low",
+      "existing_proxy_price": 30370.75,
+      "proxy_previously_touched": false,
+      "daily_history_truncated": true,
+      "daily_fvg_candidates": [
+        {
+          "id": "MNQ|2026-06-05|bearish|30423.00|30477.75",
+          "lower": 30423.0,
+          "upper": 30477.75,
+          "formed_at_et": "2026-06-05T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": true,
+          "overlap_points": 54.75,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-08|bearish|29743.00|30152.25",
+          "lower": 29743.0,
+          "upper": 30152.25,
+          "formed_at_et": "2026-06-08T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-15|bullish|29542.25|30100.00",
+          "lower": 29542.25,
+          "upper": 30100.0,
+          "formed_at_et": "2026-06-15T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-16|bullish|29759.25|30273.75",
+          "lower": 29759.25,
+          "upper": 30273.75,
+          "formed_at_et": "2026-06-16T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-24|bearish|30158.75|30336.75",
+          "lower": 30158.75,
+          "upper": 30336.75,
+          "formed_at_et": "2026-06-24T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-30|bullish|29893.75|29935.25",
+          "lower": 29893.75,
+          "upper": 29935.25,
+          "formed_at_et": "2026-06-30T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-03|bearish|29956.00|30009.25",
+          "lower": 29956.0,
+          "upper": 30009.25,
+          "formed_at_et": "2026-07-03T13:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-08|bearish|29558.00|29683.25",
+          "lower": 29558.0,
+          "upper": 29683.25,
+          "formed_at_et": "2026-07-08T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-10|bullish|29558.00|29677.50",
+          "lower": 29558.0,
+          "upper": 29677.5,
+          "formed_at_et": "2026-07-10T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-17|bearish|29220.00|29396.75",
+          "lower": 29220.0,
+          "upper": 29396.75,
+          "formed_at_et": "2026-07-17T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-24|bearish|28734.75|28961.25",
+          "lower": 28734.75,
+          "upper": 28961.25,
+          "formed_at_et": "2026-07-24T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-04|bullish|28725.75|28831.50",
+          "lower": 28725.75,
+          "upper": 28831.5,
+          "formed_at_et": "2026-08-04T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-05|bullish|28965.00|29530.75",
+          "lower": 28965.0,
+          "upper": 29530.75,
+          "formed_at_et": "2026-08-05T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-10|bullish|29686.25|29719.00",
+          "lower": 29686.25,
+          "upper": 29719.0,
+          "formed_at_et": "2026-08-10T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-14|bullish|30001.50|30025.00",
+          "lower": 30001.5,
+          "upper": 30025.0,
+          "formed_at_et": "2026-08-14T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-19|bearish|29759.00|30053.25",
+          "lower": 29759.0,
+          "upper": 30053.25,
+          "formed_at_et": "2026-08-19T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-02|bearish|29212.50|29273.50",
+          "lower": 29212.5,
+          "upper": 29273.5,
+          "formed_at_et": "2026-09-02T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-04|bullish|29212.50|29468.25",
+          "lower": 29212.5,
+          "upper": 29468.25,
+          "formed_at_et": "2026-09-04T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-18|bullish|29552.50|29647.50",
+          "lower": 29552.5,
+          "upper": 29647.5,
+          "formed_at_et": "2026-09-18T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-21|bullish|29793.25|29903.50",
+          "lower": 29793.25,
+          "upper": 29903.5,
+          "formed_at_et": "2026-09-21T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-22|bullish|29993.50|30671.00",
+          "lower": 29993.5,
+          "upper": 30671.0,
+          "formed_at_et": "2026-09-22T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": true,
+          "overlap_points": 300.25,
+          "lifecycle_adjudicated": false
+        }
+      ],
+      "directional_point_candidates": [
+        {
+          "price": 29052.75,
+          "distance_points": 1751.25,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "prior_period_level",
+              "label": "prev_week_low",
+              "touched_in_observed_session": false
+            }
+          ]
+        },
+        {
+          "price": 30370.75,
+          "distance_points": 433.25,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "prior_period_level",
+              "label": "prev_day_low",
+              "touched_in_observed_session": false
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 240,
+              "pivot_width": 1,
+              "pivot_et": "2026-09-24T02:00:00-04:00",
+              "available_et": "2026-09-24T10:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 240,
+              "pivot_width": 2,
+              "pivot_et": "2026-09-24T02:00:00-04:00",
+              "available_et": "2026-09-24T14:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 30671.0,
+          "distance_points": 133.0,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 240,
+              "pivot_width": 2,
+              "pivot_et": "2026-09-22T02:00:00-04:00",
+              "available_et": "2026-09-22T14:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 30680.0,
+          "distance_points": 124.0,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 60,
+              "pivot_width": 2,
+              "pivot_et": "2026-09-24T20:00:00-04:00",
+              "available_et": "2026-09-24T23:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 30767.25,
+          "distance_points": 36.75,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 15,
+              "pivot_width": 1,
+              "pivot_et": "2026-09-25T09:30:00-04:00",
+              "available_et": "2026-09-25T10:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "daily_fvgs": 21,
+        "daily_fvgs_entirely_ahead": 21,
+        "daily_fvgs_overlapping_proxy_path": 2,
+        "unique_directional_points": 5,
+        "htf_points_before_proxy": 3
+      },
+      "selected_target": null,
+      "selected_external_range": null,
+      "selected_protected_swing": null,
+      "trade_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00",
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "direction": "short",
+      "decision_close": 31249.0,
+      "existing_proxy": "prev_week_low",
+      "existing_proxy_price": 30356.5,
+      "proxy_previously_touched": false,
+      "daily_history_truncated": true,
+      "daily_fvg_candidates": [
+        {
+          "id": "MNQ|2026-06-05|bearish|30423.00|30477.75",
+          "lower": 30423.0,
+          "upper": 30477.75,
+          "formed_at_et": "2026-06-05T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": true,
+          "overlap_points": 54.75,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-08|bearish|29743.00|30152.25",
+          "lower": 29743.0,
+          "upper": 30152.25,
+          "formed_at_et": "2026-06-08T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-15|bullish|29542.25|30100.00",
+          "lower": 29542.25,
+          "upper": 30100.0,
+          "formed_at_et": "2026-06-15T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-16|bullish|29759.25|30273.75",
+          "lower": 29759.25,
+          "upper": 30273.75,
+          "formed_at_et": "2026-06-16T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-24|bearish|30158.75|30336.75",
+          "lower": 30158.75,
+          "upper": 30336.75,
+          "formed_at_et": "2026-06-24T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-30|bullish|29893.75|29935.25",
+          "lower": 29893.75,
+          "upper": 29935.25,
+          "formed_at_et": "2026-06-30T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-03|bearish|29956.00|30009.25",
+          "lower": 29956.0,
+          "upper": 30009.25,
+          "formed_at_et": "2026-07-03T13:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-08|bearish|29558.00|29683.25",
+          "lower": 29558.0,
+          "upper": 29683.25,
+          "formed_at_et": "2026-07-08T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-10|bullish|29558.00|29677.50",
+          "lower": 29558.0,
+          "upper": 29677.5,
+          "formed_at_et": "2026-07-10T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-17|bearish|29220.00|29396.75",
+          "lower": 29220.0,
+          "upper": 29396.75,
+          "formed_at_et": "2026-07-17T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-24|bearish|28734.75|28961.25",
+          "lower": 28734.75,
+          "upper": 28961.25,
+          "formed_at_et": "2026-07-24T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-04|bullish|28725.75|28831.50",
+          "lower": 28725.75,
+          "upper": 28831.5,
+          "formed_at_et": "2026-08-04T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-05|bullish|28965.00|29530.75",
+          "lower": 28965.0,
+          "upper": 29530.75,
+          "formed_at_et": "2026-08-05T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-10|bullish|29686.25|29719.00",
+          "lower": 29686.25,
+          "upper": 29719.0,
+          "formed_at_et": "2026-08-10T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-14|bullish|30001.50|30025.00",
+          "lower": 30001.5,
+          "upper": 30025.0,
+          "formed_at_et": "2026-08-14T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-19|bearish|29759.00|30053.25",
+          "lower": 29759.0,
+          "upper": 30053.25,
+          "formed_at_et": "2026-08-19T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-02|bearish|29212.50|29273.50",
+          "lower": 29212.5,
+          "upper": 29273.5,
+          "formed_at_et": "2026-09-02T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-04|bullish|29212.50|29468.25",
+          "lower": 29212.5,
+          "upper": 29468.25,
+          "formed_at_et": "2026-09-04T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-18|bullish|29552.50|29647.50",
+          "lower": 29552.5,
+          "upper": 29647.5,
+          "formed_at_et": "2026-09-18T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-21|bullish|29793.25|29903.50",
+          "lower": 29793.25,
+          "upper": 29903.5,
+          "formed_at_et": "2026-09-21T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-22|bullish|29993.50|30671.00",
+          "lower": 29993.5,
+          "upper": 30671.0,
+          "formed_at_et": "2026-09-22T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": true,
+          "overlap_points": 314.5,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-10-06|bullish|31282.75|31308.75",
+          "lower": 31282.75,
+          "upper": 31308.75,
+          "formed_at_et": "2026-10-06T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        }
+      ],
+      "directional_point_candidates": [
+        {
+          "price": 30356.5,
+          "distance_points": 892.5,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "prior_period_level",
+              "label": "prev_week_low",
+              "touched_in_observed_session": false
+            }
+          ]
+        },
+        {
+          "price": 30958.75,
+          "distance_points": 290.25,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 240,
+              "pivot_width": 1,
+              "pivot_et": "2026-10-05T02:00:00-04:00",
+              "available_et": "2026-10-05T10:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 240,
+              "pivot_width": 2,
+              "pivot_et": "2026-10-05T02:00:00-04:00",
+              "available_et": "2026-10-05T14:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 31144.25,
+          "distance_points": 104.75,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 15,
+              "pivot_width": 1,
+              "pivot_et": "2026-10-07T09:45:00-04:00",
+              "available_et": "2026-10-07T10:15:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 31206.75,
+          "distance_points": 42.25,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 15,
+              "pivot_width": 1,
+              "pivot_et": "2026-10-07T08:15:00-04:00",
+              "available_et": "2026-10-07T08:45:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 15,
+              "pivot_width": 2,
+              "pivot_et": "2026-10-07T08:15:00-04:00",
+              "available_et": "2026-10-07T09:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 31216.75,
+          "distance_points": 32.25,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "low",
+              "tf_minutes": 15,
+              "pivot_width": 2,
+              "pivot_et": "2026-10-07T07:30:00-04:00",
+              "available_et": "2026-10-07T08:15:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "daily_fvgs": 22,
+        "daily_fvgs_entirely_ahead": 21,
+        "daily_fvgs_overlapping_proxy_path": 2,
+        "unique_directional_points": 5,
+        "htf_points_before_proxy": 4
+      },
+      "selected_target": null,
+      "selected_external_range": null,
+      "selected_protected_swing": null,
+      "trade_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00",
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "direction": "long",
+      "decision_close": 30593.75,
+      "existing_proxy": "prev_day_high",
+      "existing_proxy_price": 30905.5,
+      "proxy_previously_touched": false,
+      "daily_history_truncated": true,
+      "daily_fvg_candidates": [
+        {
+          "id": "MNQ|2026-06-05|bearish|30423.00|30477.75",
+          "lower": 30423.0,
+          "upper": 30477.75,
+          "formed_at_et": "2026-06-05T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-08|bearish|29743.00|30152.25",
+          "lower": 29743.0,
+          "upper": 30152.25,
+          "formed_at_et": "2026-06-08T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-15|bullish|29542.25|30100.00",
+          "lower": 29542.25,
+          "upper": 30100.0,
+          "formed_at_et": "2026-06-15T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-16|bullish|29759.25|30273.75",
+          "lower": 29759.25,
+          "upper": 30273.75,
+          "formed_at_et": "2026-06-16T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-24|bearish|30158.75|30336.75",
+          "lower": 30158.75,
+          "upper": 30336.75,
+          "formed_at_et": "2026-06-24T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-06-30|bullish|29893.75|29935.25",
+          "lower": 29893.75,
+          "upper": 29935.25,
+          "formed_at_et": "2026-06-30T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-03|bearish|29956.00|30009.25",
+          "lower": 29956.0,
+          "upper": 30009.25,
+          "formed_at_et": "2026-07-03T13:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-08|bearish|29558.00|29683.25",
+          "lower": 29558.0,
+          "upper": 29683.25,
+          "formed_at_et": "2026-07-08T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-10|bullish|29558.00|29677.50",
+          "lower": 29558.0,
+          "upper": 29677.5,
+          "formed_at_et": "2026-07-10T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-17|bearish|29220.00|29396.75",
+          "lower": 29220.0,
+          "upper": 29396.75,
+          "formed_at_et": "2026-07-17T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-07-24|bearish|28734.75|28961.25",
+          "lower": 28734.75,
+          "upper": 28961.25,
+          "formed_at_et": "2026-07-24T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-04|bullish|28725.75|28831.50",
+          "lower": 28725.75,
+          "upper": 28831.5,
+          "formed_at_et": "2026-08-04T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-05|bullish|28965.00|29530.75",
+          "lower": 28965.0,
+          "upper": 29530.75,
+          "formed_at_et": "2026-08-05T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-10|bullish|29686.25|29719.00",
+          "lower": 29686.25,
+          "upper": 29719.0,
+          "formed_at_et": "2026-08-10T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-14|bullish|30001.50|30025.00",
+          "lower": 30001.5,
+          "upper": 30025.0,
+          "formed_at_et": "2026-08-14T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-08-19|bearish|29759.00|30053.25",
+          "lower": 29759.0,
+          "upper": 30053.25,
+          "formed_at_et": "2026-08-19T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-02|bearish|29212.50|29273.50",
+          "lower": 29212.5,
+          "upper": 29273.5,
+          "formed_at_et": "2026-09-02T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-04|bullish|29212.50|29468.25",
+          "lower": 29212.5,
+          "upper": 29468.25,
+          "formed_at_et": "2026-09-04T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-18|bullish|29552.50|29647.50",
+          "lower": 29552.5,
+          "upper": 29647.5,
+          "formed_at_et": "2026-09-18T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-21|bullish|29793.25|29903.50",
+          "lower": 29793.25,
+          "upper": 29903.5,
+          "formed_at_et": "2026-09-21T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-09-22|bullish|29993.50|30671.00",
+          "lower": 29993.5,
+          "upper": 30671.0,
+          "formed_at_et": "2026-09-22T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": false,
+          "positive_overlap_with_proxy_path": true,
+          "overlap_points": 77.25,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-10-06|bullish|31282.75|31308.75",
+          "lower": 31282.75,
+          "upper": 31308.75,
+          "formed_at_et": "2026-10-06T17:00:00-04:00",
+          "direction": "bullish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        },
+        {
+          "id": "MNQ|2026-10-13|bearish|30905.50|30952.25",
+          "lower": 30905.5,
+          "upper": 30952.25,
+          "formed_at_et": "2026-10-13T17:00:00-04:00",
+          "direction": "bearish",
+          "entirely_ahead": true,
+          "positive_overlap_with_proxy_path": false,
+          "overlap_points": 0.0,
+          "lifecycle_adjudicated": false
+        }
+      ],
+      "directional_point_candidates": [
+        {
+          "price": 30804.75,
+          "distance_points": 211.0,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 15,
+              "pivot_width": 1,
+              "pivot_et": "2026-10-14T06:15:00-04:00",
+              "available_et": "2026-10-14T06:45:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 15,
+              "pivot_width": 2,
+              "pivot_et": "2026-10-14T06:15:00-04:00",
+              "available_et": "2026-10-14T07:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 30809.0,
+          "distance_points": 215.25,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 15,
+              "pivot_width": 2,
+              "pivot_et": "2026-10-14T05:15:00-04:00",
+              "available_et": "2026-10-14T06:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 30860.0,
+          "distance_points": 266.25,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 15,
+              "pivot_width": 1,
+              "pivot_et": "2026-10-14T08:15:00-04:00",
+              "available_et": "2026-10-14T08:45:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 30862.0,
+          "distance_points": 268.25,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 60,
+              "pivot_width": 1,
+              "pivot_et": "2026-10-14T04:00:00-04:00",
+              "available_et": "2026-10-14T06:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 60,
+              "pivot_width": 2,
+              "pivot_et": "2026-10-14T04:00:00-04:00",
+              "available_et": "2026-10-14T07:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 30891.5,
+          "distance_points": 297.75,
+          "strictly_before_proxy": true,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 60,
+              "pivot_width": 1,
+              "pivot_et": "2026-10-13T23:00:00-04:00",
+              "available_et": "2026-10-14T01:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 60,
+              "pivot_width": 2,
+              "pivot_et": "2026-10-13T23:00:00-04:00",
+              "available_et": "2026-10-14T02:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 240,
+              "pivot_width": 1,
+              "pivot_et": "2026-10-13T22:00:00-04:00",
+              "available_et": "2026-10-14T06:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 30905.5,
+          "distance_points": 311.75,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "prior_period_level",
+              "label": "prev_day_high",
+              "touched_in_observed_session": false
+            }
+          ]
+        },
+        {
+          "price": 31267.0,
+          "distance_points": 673.25,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 240,
+              "pivot_width": 1,
+              "pivot_et": "2026-10-09T02:00:00-04:00",
+              "available_et": "2026-10-09T10:00:00-04:00",
+              "touched_in_observed_session": null
+            },
+            {
+              "kind": "htf_pivot_candidate",
+              "side": "high",
+              "tf_minutes": 240,
+              "pivot_width": 2,
+              "pivot_et": "2026-10-09T02:00:00-04:00",
+              "available_et": "2026-10-09T14:00:00-04:00",
+              "touched_in_observed_session": null
+            }
+          ]
+        },
+        {
+          "price": 31616.5,
+          "distance_points": 1022.75,
+          "strictly_before_proxy": false,
+          "references": [
+            {
+              "kind": "prior_period_level",
+              "label": "prev_week_high",
+              "touched_in_observed_session": false
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "daily_fvgs": 23,
+        "daily_fvgs_entirely_ahead": 2,
+        "daily_fvgs_overlapping_proxy_path": 1,
+        "unique_directional_points": 8,
+        "htf_points_before_proxy": 5
+      },
+      "selected_target": null,
+      "selected_external_range": null,
+      "selected_protected_swing": null,
+      "trade_authorized": false
+    }
+  ],
+  "summary": {
+    "unique_events": 6,
+    "events_with_daily_fvg_ahead": 5,
+    "events_with_daily_fvg_on_proxy_path": 4,
+    "events_with_htf_point_before_proxy": 5,
+    "events_with_previously_touched_proxy": 1
+  },
+  "daily_internal_external_definition_scope": "historical 2025 Day22/Day32; not definitive 2026 selection",
+  "point_inventory_complete": false,
+  "daily_lifecycle_verified": false,
+  "automatic_ranking_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

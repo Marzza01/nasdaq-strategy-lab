@@ -1100,3 +1100,7 @@ Cross-model matrix compares the three sampled examples (74 views). Added review_
 ## 103. FVG/POI selection sensitivity
 
 POI/FVG sensitivity: 65 existing causal path rows, 13 event/target cases (seven proxy variants, six unique sweeps). Count definition changes candidate TF set in 12/13 cases; same-trigger-TF single-gap count 2/10/3 for geometric/untouched/not-fully-filled. Historical same-timeframe confirmation is distinct from HTF POI plus LTF entry; 10/13 cases need new confirmation review for alternative TFs. No ranking, source-rule promotion, signal or backtest. See Fede_FVG_POI_Selection_Sensitivity_v1_2026-12-08.md. F01-03/F01-07 remain PARTIAL.
+
+## 104. Causal liquidity hierarchy inventory
+
+Causal liquidity inventory joins existing prior-day/week target, MNQ Daily FVG and 15m/1H/4H confirmed pivot snapshots for six primary events; 5/6 Daily zones ahead, 4/6 positive overlap with proxy path, 5/6 HTF directional points strictly before proxy, 1/6 previously touched proxy. Preserve all same-price reference provenance. Lifecycle, untaken status of HTF pivots, external/protected range and target selection unresolved. No OHLC recomputation or automatic ranking. See Fede_Liquidity_Hierarchy_Inventory_v1_2026-12-08.md. F01-01/F01-02/F01-06 PARTIAL.
