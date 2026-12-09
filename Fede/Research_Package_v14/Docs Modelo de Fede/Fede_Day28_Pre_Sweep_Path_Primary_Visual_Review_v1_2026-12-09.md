@@ -1,0 +1,23 @@
+# Day28 ? pre-sweep path identity and timeframe clarity
+
+Date: 2026-12-09. Source NTnjdu_rwWI; recovered original video-only 1080p in section 139. Seventeen newly inspected sampled frames; Spanish official ASR windows re-read. No independent audio verification or continuous frame inspection. Historical 2025 scope only.
+
+## Positive examples
+
+07:19-07:33: March13 MNQH2025 5m long drawing (frame439), marked bearish gap on the prior descent toward lower liquidity, distinct upper profit target. At 07:30 the view changes to 1m with the prior rectangle and long tool retained. ASR 07:30-07:36 contains an imprecise one-or-two statement, so do not treat this specific count as resolved or as a verified exception.
+
+07:45-07:54: March13 1m short example. Upper horizontal line swept; at 07:47 the narrow bullish rectangle lies in the local upward approach just below that reference and the following bearish body is visibly below it. Approximate 1920x1080 coordinates in frame467: sweep high wick y214, line y234, zone top/bottom y282/308, bearish body end y321. The rectangle is present before the short position tool is drawn in video order; all are retrospective chart annotations. At 07:54 the displayed position tool has a 22.5 point stop and 46.25 point objective, gross 2.06 R, anchored near chart 15:04. These are drawing measurements, not fills or universal risk thresholds. At 08:00 the chart is 5m with the drawing retained; ASR describes switching timeframe to seek a clearer minimum. Exact final selected target identity remains unresolved; do not infer chart timezone.
+
+## Negative example and timeframe changes
+
+09:24-09:37: March12 MNQH2025 3m. Frame571 shows two separately marked bearish zones above the horizontal lower liquidity line, traversed during the decline into the sweep and subsequently crossed by rising bodies. Approximate screen coordinates: upper rectangle y394-453, lower y497-520, liquidity line y569, low wick y684. Captions explicitly reject this two-gap approach despite the subsequent reversal. This supports counting the relevant prior approach, not only obstacles between entry and future profit target. At 09:43 (frame583) 5m is selected, but both earlier drawings persist. The drawings are NOT independently identified native 5m FVGs; no accepted alternate configuration demonstrated. No inference from retained rectangle alone.
+
+14:41-15:09: retrospective March13 5m illustrations, then March12 recap; ASR refers to single gap toward swept liquidity, SMT and swing targets, then rejects or devalues multiple IFVG and lists 1/2/3/5m for finding clarity. No independent SMT comparison visible in sampled frame890, no exact local count established by merely seeing several rectangles in a wide chart. No fixed TF search order or obligation to force a valid result. Do not infer a numerical displacement, maximum candles, pivot width, expiry or mitigation filter.
+
+## Implications for existing software
+
+Section 121 already identified the distinction between invalidated trigger and other zones in the post-close profit path. These primary visual examples strengthen that distinction. Existing fede_ifvg_path_gate.py evaluates geometric price overlap between supplied current_price and liquidity_target, with manual visual clarity; it does not establish the temporal leg identity or require the selected trigger to belong to it. Its result must not be treated as complete source-defined pre-sweep path selection. Keep previous geometry sensitivity inventories as diagnostic observations, not trade validity labels. The preinversion and local-leg inventories (sections 122/124-126) already support relevant exploratory views; no need for additional parameter grids. Next concrete task: specify a source-scoped manual review of swept reference, temporal approach boundaries, eligible zones and selected inversion identity, distinct from final/intermediate targets, then test positive and negative fixtures. Do not automatically pass that review into B2026Evidence or modify execution gates. Exact start of approach and source selection/lifecycle criteria remain pending; the ambiguous one-or-two passage and audio remain unresolved.
+
+## Reproduction and validation
+
+reports/fede_day28_pre_sweep_path_visual_review_2026-12-09.json stores 17 frame hashes, two approximate screen geometries, video/VTT hashes, source offsets and explicit scope flags. Local ignored data/derived/fede_full_session/day28_primary_review/frame_OFFSET.jpg. No raw prices/media published. Existing 20 targeted tests passed (Day28, historical/definitive source version, path gate, M2 annotation). No detector code changes; no new backtests, signals, trades or execution. 2026 IFVG status unresolved_body_vs_wick and B-2026 blocked. Fabio paused.

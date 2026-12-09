@@ -60,3 +60,7 @@ M2 IFVG annotation chronology correction: 10 newly inspected samples, IFVG label
 ## Addendum ? historical IFVG visual support (section 139)
 
 Day28 original 1080p video recovered; 16 inspected samples. Written historical close-beyond definition visible at 02:44/49; March12 15m wick beyond far edge with body inside marked zone (6 readings, one event). Caption referent/audio unresolved; no universal tolerance or rule transfer to 2026. Historical full human-verification and 2026 gate unchanged. 20 focused existing tests passed. See Fede_Day28_IFVG_Primary_Visual_Reconciliation_v2_2026-12-09.md.
+
+## Addendum ? source path distinction (section 140)
+
+Day28 primary path review: 17 sampled frames, March13 short example one marked gap before upper sweep; March12 3m rejection with two zones before lower sweep, retained rectangles in 5m not proof of native gaps or accepted alternative. Supports prior-leg vs post-entry path distinction already identified section 121. Exact origin, one-or-two caption/audio, lifecycle and selection pending. 20 existing focused tests passed; no source promotion. See Fede_Day28_Pre_Sweep_Path_Primary_Visual_Review_v1_2026-12-09.md.
