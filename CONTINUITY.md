@@ -168,3 +168,7 @@ M2 19-Aug-2026: 27 inspected samples, 5m POI / 1m IFVG; short drawing at/below I
 ## M1 IFVG sequence review
 
 M1 17-Aug-2026: 26 inspected samples, broad 30m POI mapped onto 1m opening manipulation example; narration specifies candle-close entry, but exact lower-timeframe gap bounds and first eligible candle unresolved. 19:42 tool TP/SL 48.50/25.25, R:R 1.92; 19:48 34.25/25.25, R:R 1.36 compatible with narrated approximate 1:1.3. Hypothetical drawings, not broker fills. All three models now have sampled example-level reviews, not complete validation. See Fede_IFVG_2026_M1_Sequence_Review_v1_2026-12-08.md and reports/fede_definitive_2026_m1_ifvg_sequence_2026-12-08/manifest.json. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick; B-2026 backtest remains blocked.
+
+## Repository backup reconciliation (2026-12-08)
+
+All 243 refs in 118 bundles now reachable from four published branch tips; fe65daa preserved on independent archive branch. Local asset inventory 520 files; 133/146 caption-cache files have exact repo copies, seven distinct raw VTT hashes remain local under existing retention rules. See docs/REPOSITORY_RECOVERY_2026-12-08.md. No methodology changes. Raw media/market data still require approved independent backup; clean-clone and dependency validation remain separate.
