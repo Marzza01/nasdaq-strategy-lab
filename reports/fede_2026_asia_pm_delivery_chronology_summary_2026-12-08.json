@@ -1,0 +1,67 @@
+{
+  "source_hashes": {
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "context": "a392e1ab6337511cccc54369151fb4652f52bfac30b87d536ee31f92a5eea186",
+    "delivery": "97755b4f199ee604bcf3a2a49597cd5a798c794e819f8ab00e27bd86e5e7d7bd"
+  },
+  "dates": 132,
+  "counts": {
+    "inversions": 2573,
+    "with_run_to_decision_contact": 2348,
+    "with_contact_by_formation": 2263,
+    "with_contact_strictly_before_formation": 2193,
+    "with_newly_included_preformation_contact": 654,
+    "with_reclaim": 1797,
+    "with_reclaim_by_formation": 1343,
+    "reclaim_before_poi": 1201,
+    "poi_before_reclaim": 866,
+    "same_close_availability": 193,
+    "both_strictly_before_formation": 1074,
+    "both_strictly_before_decision": 1574,
+    "with_any_cisd_level_strictly_before_decision_after_freeze": 1997,
+    "with_ordered_reclaim_poi_and_prior_cisd_level": 818
+  },
+  "by_archived_link": {
+    "linked": {
+      "inversions": 1065,
+      "with_run_to_decision_contact": 947,
+      "with_contact_by_formation": 920,
+      "with_contact_strictly_before_formation": 906,
+      "with_newly_included_preformation_contact": 280,
+      "with_reclaim": 1027,
+      "with_reclaim_by_formation": 820,
+      "reclaim_before_poi": 729,
+      "poi_before_reclaim": 481,
+      "same_close_availability": 92,
+      "both_strictly_before_formation": 671,
+      "both_strictly_before_decision": 890,
+      "with_any_cisd_level_strictly_before_decision_after_freeze": 833,
+      "with_ordered_reclaim_poi_and_prior_cisd_level": 507
+    },
+    "unlinked": {
+      "inversions": 1508,
+      "with_run_to_decision_contact": 1401,
+      "with_contact_by_formation": 1343,
+      "with_contact_strictly_before_formation": 1287,
+      "with_newly_included_preformation_contact": 374,
+      "with_reclaim": 770,
+      "with_reclaim_by_formation": 523,
+      "reclaim_before_poi": 472,
+      "poi_before_reclaim": 385,
+      "same_close_availability": 101,
+      "both_strictly_before_formation": 403,
+      "both_strictly_before_decision": 684,
+      "with_any_cisd_level_strictly_before_decision_after_freeze": 1164,
+      "with_ordered_reclaim_poi_and_prior_cisd_level": 311
+    }
+  },
+  "scope": "formation-frozen opposing body run, observed same-direction preexisting FVGs through decision, archived first recovery references and historical CISD level proxies",
+  "run_origin_not_known_until_formation_freeze": true,
+  "earlier_contacts_outside_run_not_exhaustively_classified": true,
+  "pair_existence_not_selected_sequence": true,
+  "same_close_intrabar_order_unknown": true,
+  "source_rules_adjudicated": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

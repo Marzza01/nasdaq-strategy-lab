@@ -1187,3 +1187,7 @@ Asia PM causal local-leg sensitivity: 2573 inversions, eight anchors at formatio
 ## 125. Asia PM delivery origin and CISD sensitivity
 
 Asia PM delivery-origin sensitivity: 2573 inversions; full trigger unique geometric run vs preceding candle 1227/1758 at formation, 309/442 at inversion start. Four CISD levels, next open vs last close differs 574/1499; different confirmation states 2491/1469. Bounded MNQ M1 retains 0/1, M2 1/1 same-close triplets. No source-selected origin or mandatory CISD, no signals/backtest. See Fede_Asia_PM_Delivery_Origin_CISD_Sensitivity_v1_2026-12-08.md.
+
+## 126. Asia PM delivery chronology and closure queue
+
+Asia PM delivery chronology: 2573 inversions; 2348 run-to-decision POI contacts, 2193 strictly before formation, 654 with additional preformation-only zone contact; 1574 both recovery/contact strictly before decision, 818 ordered recovery/contact/prior CISD-level proxy close. No source selection; closure ledger separates source-supported boundaries from blockers. See Fede_Asia_PM_Delivery_Chronology_and_Closure_v1_2026-12-08.md.
