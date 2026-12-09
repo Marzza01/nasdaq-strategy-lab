@@ -869,3 +869,6 @@ Asia PM multi-session HTF: up to ten prior observed full sessions, 92/132 dates 
 ### 2026-12-08 - Asia PM expanded target path
 
 Asia PM expanded path: all 2573 inversions, 14819 archived price/inversion targets, 9860 observed-unreached, 9728 paired with prior full session. 1/2/3/5/15m paths, three lifecycle definitions, same-TF counts change 9190/4454/5348 under extended history. No visual clarity, target/timeframe selection, source rule promotion or execution. 15 targeted tests passed. See Fede_Asia_PM_Expanded_Target_Path_v1_2026-12-08.md.
+
+
+121. Asia PM source-scoped adjudication: 2,573 chronological templates / 14 null review fields each; exact five-inventory join; every post-confirmation same-TF single FVG is another zone (trigger excluded by construction); HTF conflict 1,771, both structure and HTF conflict 65; no models or trades adjudicated. 19 targeted tests passed. Next: causal trigger-inclusive pre-inversion path sensitivity.

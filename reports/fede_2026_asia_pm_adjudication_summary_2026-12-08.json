@@ -1,0 +1,86 @@
+{
+  "source_hashes": {
+    "scenario": "afdb30f870c0da7d9f8b996b019bb241e82855f48c3597f056399a3535eabb75",
+    "context": "a392e1ab6337511cccc54369151fb4652f52bfac30b87d536ee31f92a5eea186",
+    "structure": "bbaf09b0efa85658b32bf79929e5143c6ba483f7b28765c00d11b14f58105a0c",
+    "htf": "f126ba8a05b409f5a8fa2b398332bb2fa62d5e7c297b3ede9c826550819214e4",
+    "path": "85e0a65d846bb84558db70ff51c88c9df695285dc1a464b3a3d44356848410e3"
+  },
+  "minute_sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+  "source_contract": {
+    "shared": [
+      "09:48-10:43",
+      "12:07-12:39"
+    ],
+    "M1": [
+      "10:43-11:00",
+      "19:11-19:50"
+    ],
+    "M2": [
+      "11:01-11:32",
+      "17:18-17:45"
+    ],
+    "M3": [
+      "11:51-12:39",
+      "13:53-15:42"
+    ],
+    "HTF": [
+      "13:28-13:53",
+      "19:11-19:30"
+    ],
+    "precedence": [
+      "13:12-13:27",
+      "16:02-16:21",
+      "18:24-18:56",
+      "20:05-20:30"
+    ],
+    "historical_path": [
+      "Day28 07:19-08:03",
+      "Day28 09:24-09:37",
+      "Day28 14:41-15:09"
+    ]
+  },
+  "source_ids": {
+    "definitive_2026": "IzV6U0RjU7k",
+    "historical_Day28": "NTnjdu_rwWI"
+  },
+  "counts": {
+    "inversions": 2573,
+    "structure_opposed_only": 441,
+    "htf_neither": 69,
+    "with_both_structure_and_htf_conflict": 65,
+    "with_observed_unreached_target": 2551,
+    "with_prior_reclaim_observation": 1797,
+    "with_poi_contact": 2287,
+    "with_smt_prior_observation": 1715,
+    "unreached_target_prices": 9860,
+    "current_geometric_not_single": 9227,
+    "current_untouched_not_single": 7900,
+    "current_far_edge_not_reached_other_zone": 1953,
+    "current_far_edge_not_reached_not_single": 7907,
+    "structure_neither": 1457,
+    "structure_aligned_only": 583,
+    "current_untouched_other_zone": 1960,
+    "htf_aligned_only": 341,
+    "htf_opposed_only": 392,
+    "htf_conflict": 1771,
+    "current_plus_prior_geometric_not_single": 9625,
+    "current_plus_prior_untouched_not_single": 8197,
+    "current_plus_prior_far_edge_not_reached_not_single": 8474,
+    "current_geometric_other_zone": 633,
+    "current_plus_prior_untouched_other_zone": 1531,
+    "current_plus_prior_far_edge_not_reached_other_zone": 1254,
+    "current_plus_prior_geometric_other_zone": 103,
+    "structure_conflict": 92,
+    "decision_batches": 2135,
+    "multi_candidate_batches": 353,
+    "manual_fields_unresolved": 36022
+  },
+  "dates": 132,
+  "trigger_path_distinction": "strict historical close lies beyond trigger far edge; open segment toward directional target excludes trigger; path singles are other zones",
+  "source_path_rule_adjudicated": false,
+  "manual_review_only": true,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
