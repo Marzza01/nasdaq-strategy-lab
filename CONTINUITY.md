@@ -343,3 +343,7 @@ Day28 primary path review: 17 sampled frames, March13 short example one marked g
 ## Day28 pre-sweep structural review contract
 
 Historical Day28 pre-sweep structural review contract: manually selected origin, swept level, exact trigger, full pre-sweep triplets, separate sweep-bar/post-sweep formations, separate target roles, causal cutoff and clarity. Eight new tests, 28 focused tests passed. Both original source case assertions remain null. Conservative engineering conventions only; no B-2026 integration. See Fede_Day28_Pre_Sweep_Structural_Review_Contract_v1_2026-12-09.md.
+
+## M1 swing identity and approach boundaries
+
+M1 swing identity review: 4 new frames and 6 rechecked. 09:27 cursor vicinity supports candidate not explicit selection; 09:10 first breach 09:25, 09:27 first breach 09:30, 09:30 extreme first breach 09:31 without confirmed high pivot. Historical 09:26/31 gap formations before/after/on candidate first breaches; strict pre-sweep-only convention cannot be transferred as source rule. 16 focused tests passed (2 new). See Fede_2026_M1_Swing_Identity_and_Approach_Boundaries_v1_2026-12-09.md.

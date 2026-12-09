@@ -1,0 +1,277 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "case_date": "2026-08-17",
+  "symbols": {
+    "NQ": {
+      "references": [
+        {
+          "reference_bar": "09:10",
+          "first_strict_breach": "09:25",
+          "all_observed_breach_bars": [
+            "09:25",
+            "09:26",
+            "09:27",
+            "09:29",
+            "09:30",
+            "09:31",
+            "09:32"
+          ],
+          "pivot_confirmation": {
+            "1": [
+              "09:12"
+            ],
+            "2": [
+              "09:13"
+            ]
+          },
+          "confirmed_by_breach_bar_start": {
+            "1": true,
+            "2": true
+          },
+          "completed_bar_extreme_available": "09:11",
+          "historical_inversions_vs_first_breach": [
+            {
+              "formation_bar": "09:26",
+              "formation_available": "09:27",
+              "relation": "formed_after",
+              "first_strict_close_bar": "09:32"
+            },
+            {
+              "formation_bar": "09:31",
+              "formation_available": "09:32",
+              "relation": "formed_after",
+              "first_strict_close_bar": "09:32"
+            }
+          ],
+          "source_selected": null
+        },
+        {
+          "reference_bar": "09:27",
+          "first_strict_breach": "09:30",
+          "all_observed_breach_bars": [
+            "09:30",
+            "09:31",
+            "09:32"
+          ],
+          "pivot_confirmation": {
+            "1": [
+              "09:29"
+            ],
+            "2": [
+              "09:30"
+            ]
+          },
+          "confirmed_by_breach_bar_start": {
+            "1": true,
+            "2": true
+          },
+          "completed_bar_extreme_available": "09:28",
+          "historical_inversions_vs_first_breach": [
+            {
+              "formation_bar": "09:26",
+              "formation_available": "09:27",
+              "relation": "formed_before",
+              "first_strict_close_bar": "09:32"
+            },
+            {
+              "formation_bar": "09:31",
+              "formation_available": "09:32",
+              "relation": "formed_after",
+              "first_strict_close_bar": "09:32"
+            }
+          ],
+          "source_selected": null
+        },
+        {
+          "reference_bar": "09:30",
+          "first_strict_breach": "09:31",
+          "all_observed_breach_bars": [
+            "09:31"
+          ],
+          "pivot_confirmation": {
+            "1": [],
+            "2": []
+          },
+          "confirmed_by_breach_bar_start": {
+            "1": false,
+            "2": false
+          },
+          "completed_bar_extreme_available": "09:31",
+          "historical_inversions_vs_first_breach": [
+            {
+              "formation_bar": "09:26",
+              "formation_available": "09:27",
+              "relation": "formed_before",
+              "first_strict_close_bar": "09:32"
+            },
+            {
+              "formation_bar": "09:31",
+              "formation_available": "09:32",
+              "relation": "formed_on_breach_bar",
+              "first_strict_close_bar": "09:32"
+            }
+          ],
+          "source_selected": null
+        }
+      ],
+      "both_comparators_formed_before_any_single_candidate_first_breach": false,
+      "opening_0930_high_confirmed_pivot_before_0931": false
+    },
+    "MNQ": {
+      "references": [
+        {
+          "reference_bar": "09:10",
+          "first_strict_breach": "09:25",
+          "all_observed_breach_bars": [
+            "09:25",
+            "09:26",
+            "09:27",
+            "09:29",
+            "09:30",
+            "09:31",
+            "09:32"
+          ],
+          "pivot_confirmation": {
+            "1": [
+              "09:12"
+            ],
+            "2": [
+              "09:13"
+            ]
+          },
+          "confirmed_by_breach_bar_start": {
+            "1": true,
+            "2": true
+          },
+          "completed_bar_extreme_available": "09:11",
+          "historical_inversions_vs_first_breach": [
+            {
+              "formation_bar": "09:26",
+              "formation_available": "09:27",
+              "relation": "formed_after",
+              "first_strict_close_bar": "09:32"
+            },
+            {
+              "formation_bar": "09:31",
+              "formation_available": "09:32",
+              "relation": "formed_after",
+              "first_strict_close_bar": "09:32"
+            }
+          ],
+          "source_selected": null
+        },
+        {
+          "reference_bar": "09:27",
+          "first_strict_breach": "09:30",
+          "all_observed_breach_bars": [
+            "09:30",
+            "09:31",
+            "09:32"
+          ],
+          "pivot_confirmation": {
+            "1": [
+              "09:29"
+            ],
+            "2": [
+              "09:30"
+            ]
+          },
+          "confirmed_by_breach_bar_start": {
+            "1": true,
+            "2": true
+          },
+          "completed_bar_extreme_available": "09:28",
+          "historical_inversions_vs_first_breach": [
+            {
+              "formation_bar": "09:26",
+              "formation_available": "09:27",
+              "relation": "formed_before",
+              "first_strict_close_bar": "09:32"
+            },
+            {
+              "formation_bar": "09:31",
+              "formation_available": "09:32",
+              "relation": "formed_after",
+              "first_strict_close_bar": "09:32"
+            }
+          ],
+          "source_selected": null
+        },
+        {
+          "reference_bar": "09:30",
+          "first_strict_breach": "09:31",
+          "all_observed_breach_bars": [
+            "09:31"
+          ],
+          "pivot_confirmation": {
+            "1": [],
+            "2": []
+          },
+          "confirmed_by_breach_bar_start": {
+            "1": false,
+            "2": false
+          },
+          "completed_bar_extreme_available": "09:31",
+          "historical_inversions_vs_first_breach": [
+            {
+              "formation_bar": "09:26",
+              "formation_available": "09:27",
+              "relation": "formed_before",
+              "first_strict_close_bar": "09:32"
+            },
+            {
+              "formation_bar": "09:31",
+              "formation_available": "09:32",
+              "relation": "formed_on_breach_bar",
+              "first_strict_close_bar": "09:32"
+            }
+          ],
+          "source_selected": null
+        }
+      ],
+      "both_comparators_formed_before_any_single_candidate_first_breach": false,
+      "opening_0930_high_confirmed_pivot_before_0931": false
+    }
+  },
+  "source_frame_hashes": {
+    "1176": "50b67107cdaa08d277478fed0f5b128a6c042ee9f24114174f1fca6728b9beb3",
+    "1177": "f66bee1273b36207132c2a8b8930d32771af1a55c929aeba6f7f5c574849a04b",
+    "1178": "93d09cbb4569f94ebbbc0b5d8802348279ccc7798b38d60b8195307d8901fa80",
+    "1179": "639e14414db4d342767556d73886b9085fb3497a8fc27e09dd1cc150cae3364e",
+    "1180": "ae55a35fed333d916b8aa13547f3ed3fea27200a525a716a46f31e6de7e3b01f",
+    "1181": "d1addca2494c190dd559a5e3ec521842f6d68337975eec2c40327dd599b6579d",
+    "1182": "8f1d4914bc83db0dd5d25de2bef84e7ea8752e8536677eb79dcf74aedd5081f4"
+  },
+  "input_hashes": {
+    "fede_day28_pre_sweep_path_visual_review_2026-12-09.json": "1a4027ef4211a6df038bd5f4976a71cc19d111c4e729fa08e85688efabd1a16c",
+    "fede_2026_m1_poi_target_crosscheck_2026-12-08.json": "45b814824279371123f9aa15bfdcd4b99b082bec2279af27a4c94b027f80c42a",
+    "Fede_Day09_Structure_Breaks_Source_Review_v1_2026-12-07.md": "972ad06fd72a62088989c5bf4759f56291706117de2c98007946bdee663418a8",
+    "Fede_Day12_Liquidity_Source_Review_v1_2026-12-07.md": "91cb8dcaaf394dbe795d1f5da5a7474634b2d484827ebfc13e47cfc6a5fb2d70",
+    "Fede_Day26_SMT_Source_Review_v1_2026-12-07.md": "95ed583328f4cff8a4ce6634b1fe822e8418352a21634de1e93ede5df77e3c99",
+    "Fede_Day32_Internal_External_Liquidity_Source_Review_v1_2026-12-07.md": "760d443ec7b2df8d281dfb7c37f3fb755bc1a3e00f8ffe1d0e058112f6c11d43",
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f"
+  },
+  "source_visual": {
+    "1179": "cursor at 09:27 high area; not a labeled selected swing",
+    "1177_1178": "cursor moving across chart; no selected approach start",
+    "1180_1181_1182": "position tool edited across successive frames; not execution",
+    "target_line_0849": "previously matched; not proof of approach origin"
+  },
+  "historical_scope": {
+    "day28": "single/two marked gap examples, pre-sweep approach relevant",
+    "day9": "historical close and displacement for BOS; no quantified swing selection",
+    "day12": "historical pools include swing, equal highs/lows, range and trendline",
+    "day26": "historical protected high contextual SMT, not every swing",
+    "day32": "daily IRL/ERL distinction; no universal pivot selection"
+  },
+  "source_sweep_selected": null,
+  "source_leg_selected": null,
+  "source_trigger_selected": null,
+  "strict_pre_sweep_rule_transfer_authorized": false,
+  "source_2026_ifvg_rule_confirmed": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false
+}
