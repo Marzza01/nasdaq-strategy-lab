@@ -45,7 +45,7 @@
   "raw_media_and_market_data_uploaded": false,
   "off_device_backup_verified": false,
   "clean_clone_verified": true,
-  "dependency_install_verified": false,
+  "dependency_install_verified": true,
   "unique_unversioned_vtt_hashes": 7,
   "clean_clone_commit": "7688bc532b144f81cc93709b26496f5eb2c281f2",
   "clean_clone_tracked_files": 2027,
@@ -85,5 +85,23 @@
     "off_device": false,
     "raw_payloads_uploaded": false
   },
-  "private_pack_tool_tests_passed": 13
+  "private_pack_tool_tests_passed": 13,
+  "dependency_install_details": {
+    "fresh_virtual_environment": true,
+    "pip_initial_command_timed_out": true,
+    "all_locked_versions_verified": true,
+    "pip_check_passed": true,
+    "core_imports_passed": true,
+    "used_local_pip_cache": true
+  },
+  "restored_clone_batched_validation": {
+    "validated_commit": "8c82449e25effda9f41ee11dfba8ec3be16cb263",
+    "modules": 217,
+    "tests": 1492,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "method": "sequential subprocess batches; two timeouts completed by isolated retries; completed prefix modules counted once",
+    "report": "docs/REPOSITORY_RESTORED_VALIDATION_2026-12-08.json"
+  }
 }
