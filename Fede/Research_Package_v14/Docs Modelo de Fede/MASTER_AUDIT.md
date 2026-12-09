@@ -1108,3 +1108,7 @@ Causal liquidity inventory joins existing prior-day/week target, MNQ Daily FVG a
 ## 105. Frozen swing confirmation reconciliation
 
 Frozen swing reconciliation: 151 existing rows -> 116 event-variant/pivot references across seven variants/six sweeps; 35 shared widths with distinct confirmation times, zero observed transition disagreements, 15 changes after freeze. Historical Protected High and Low remain non-symmetric examples; SMT expiry separate. No OHLC recomputation, causal/protected swing selection, structure labels or execution. See Fede_Swing_Confirmation_Reconciliation_v1_2026-12-08.md. F01-01/F01-04 PARTIAL.
+
+## 106. CISD anchor sensitivity and chronology
+
+CISD anchor sensitivity: 56 existing observations across 14 event/TF groups, seven variants/six sweeps; last close vs next open differ 12/13 available groups; eight groups differ in first postfreeze close presence/time. 12 first closes by freeze; postfreeze 12 same reclaim availability, 21 after, 22 absent, one unavailable. Same timestamp does not establish intrabar order; no fresh CISD or causal linkage inferred. No canonical anchor/expiry or 2026 promotion. See Fede_CISD_Anchor_Sensitivity_v1_2026-12-08.md.

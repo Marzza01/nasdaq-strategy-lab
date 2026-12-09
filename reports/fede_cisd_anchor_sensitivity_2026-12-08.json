@@ -1,0 +1,617 @@
+{
+  "source_hashes": {
+    "reports/fede_b2026_ob_breaker_anchor_lifecycle_2026-12-03.csv": "a9d1abb8ed6310f400e2730ff8a5a66f30c3d176761871f395ef126c87954a10",
+    "reports/fede_b2026_priority_chronology_audit_2026-11-30.csv": "cb8ad7fd1a05b32de46a298652cd865fd04c881fb813f1e6ecb78d18b29bf5e1"
+  },
+  "summary": {
+    "anchor_rows": 56,
+    "event_timeframe_groups": 14,
+    "event_variants": 7,
+    "unique_sweeps": 6,
+    "close_next_open_differ": 12,
+    "close_next_open_unavailable": 1,
+    "different_postfreeze_observations": 8,
+    "first_close_by_freeze": 12,
+    "postfreeze_phase_counts": {
+      "same_reclaim_availability": 12,
+      "after_reclaim": 21,
+      "not_observed": 22,
+      "unavailable": 1
+    }
+  },
+  "cases": [
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00",
+      "review_tf_minutes": 1,
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "reclaim_et": "2026-06-03T09:50:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 30734.5,
+          "first_close": "2026-06-03T09:41:00-04:00",
+          "first_postfreeze_close": "2026-06-03T09:50:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "same_reclaim_availability"
+        },
+        "first_opposite_open": {
+          "level": 30667.5,
+          "first_close": "2026-06-03T09:45:00-04:00",
+          "first_postfreeze_close": "2026-06-03T09:50:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "same_reclaim_availability"
+        },
+        "last_opposite_open": {
+          "level": 30721.25,
+          "first_close": "2026-06-03T09:42:00-04:00",
+          "first_postfreeze_close": "2026-06-03T09:50:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "same_reclaim_availability"
+        },
+        "next_completed_candle_open": {
+          "level": 30734.75,
+          "first_close": "2026-06-03T09:41:00-04:00",
+          "first_postfreeze_close": "2026-06-03T09:50:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "same_reclaim_availability"
+        }
+      },
+      "next_open_minus_last_close": 0.25,
+      "different_postfreeze_observations": false,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "sweep_group_id": "2026-06-03|prev_week_high|30535.75|2026-06-03T09:50:00-04:00",
+      "review_tf_minutes": 5,
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "reclaim_et": "2026-06-03T09:50:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 30734.5,
+          "first_close": "2026-06-03T09:45:00-04:00",
+          "first_postfreeze_close": "2026-06-03T09:55:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "first_opposite_open": {
+          "level": 30715.0,
+          "first_close": "2026-06-03T09:45:00-04:00",
+          "first_postfreeze_close": "2026-06-03T09:55:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "last_opposite_open": {
+          "level": 30715.0,
+          "first_close": "2026-06-03T09:45:00-04:00",
+          "first_postfreeze_close": "2026-06-03T09:55:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "next_completed_candle_open": {
+          "level": 30734.75,
+          "first_close": "2026-06-03T09:45:00-04:00",
+          "first_postfreeze_close": "2026-06-03T09:55:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "after_reclaim"
+        }
+      },
+      "next_open_minus_last_close": 0.25,
+      "different_postfreeze_observations": false,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00",
+      "review_tf_minutes": 1,
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "reclaim_et": "2026-07-31T10:21:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 28242.5,
+          "first_close": "2026-07-31T10:06:00-04:00",
+          "first_postfreeze_close": "2026-07-31T10:29:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "first_opposite_open": {
+          "level": 28359.75,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "last_opposite_open": {
+          "level": 28282.5,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "next_completed_candle_open": {
+          "level": 28243.0,
+          "first_close": "2026-07-31T10:06:00-04:00",
+          "first_postfreeze_close": "2026-07-31T10:29:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "after_reclaim"
+        }
+      },
+      "next_open_minus_last_close": 0.5,
+      "different_postfreeze_observations": true,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "sweep_group_id": "2026-07-31|prev_week_low|28212.5|2026-07-31T10:21:00-04:00",
+      "review_tf_minutes": 5,
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "reclaim_et": "2026-07-31T10:21:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 28242.5,
+          "first_close": "2026-07-31T10:30:00-04:00",
+          "first_postfreeze_close": "2026-07-31T10:30:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "first_opposite_open": {
+          "level": 28359.75,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "last_opposite_open": {
+          "level": 28359.75,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "next_completed_candle_open": {
+          "level": 28243.0,
+          "first_close": "2026-07-31T10:30:00-04:00",
+          "first_postfreeze_close": "2026-07-31T10:30:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        }
+      },
+      "next_open_minus_last_close": 0.5,
+      "different_postfreeze_observations": true,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00",
+      "review_tf_minutes": 1,
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "reclaim_et": "2026-08-07T09:58:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 29677.0,
+          "first_close": "2026-08-07T08:30:00-04:00",
+          "first_postfreeze_close": "2026-08-07T09:58:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "same_reclaim_availability"
+        },
+        "first_opposite_open": {
+          "level": 29643.75,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "last_opposite_open": {
+          "level": 29662.0,
+          "first_close": "2026-08-07T09:59:00-04:00",
+          "first_postfreeze_close": "2026-08-07T09:59:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "next_completed_candle_open": {
+          "level": 29675.75,
+          "first_close": "2026-08-07T08:30:00-04:00",
+          "first_postfreeze_close": "2026-08-07T09:58:00-04:00",
+          "first_close_by_freeze": true,
+          "postfreeze_phase": "same_reclaim_availability"
+        }
+      },
+      "next_open_minus_last_close": -1.25,
+      "different_postfreeze_observations": true,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "sweep_group_id": "2026-08-07|prev_day_high|29686.25|2026-08-07T09:58:00-04:00",
+      "review_tf_minutes": 5,
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "reclaim_et": "2026-08-07T09:58:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 29674.5,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "first_opposite_open": {
+          "level": 29655.5,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "last_opposite_open": {
+          "level": 29655.5,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "next_completed_candle_open": {
+          "level": 29667.25,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        }
+      },
+      "next_open_minus_last_close": -7.25,
+      "different_postfreeze_observations": false,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00",
+      "review_tf_minutes": 1,
+      "decision_et": "2026-09-25T10:15:00-04:00",
+      "reclaim_et": "2026-09-25T09:30:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 30820.75,
+          "first_close": "2026-09-25T09:30:00-04:00",
+          "first_postfreeze_close": "2026-09-25T09:30:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "same_reclaim_availability"
+        },
+        "first_opposite_open": {
+          "level": 30805.0,
+          "first_close": "2026-09-25T09:31:00-04:00",
+          "first_postfreeze_close": "2026-09-25T09:31:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "last_opposite_open": {
+          "level": 30805.0,
+          "first_close": "2026-09-25T09:31:00-04:00",
+          "first_postfreeze_close": "2026-09-25T09:31:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "next_completed_candle_open": {
+          "level": 30821.25,
+          "first_close": "2026-09-25T09:30:00-04:00",
+          "first_postfreeze_close": "2026-09-25T09:30:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "same_reclaim_availability"
+        }
+      },
+      "next_open_minus_last_close": 0.5,
+      "different_postfreeze_observations": true,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|15m|64",
+      "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00",
+      "review_tf_minutes": 5,
+      "decision_et": "2026-09-25T10:15:00-04:00",
+      "reclaim_et": "2026-09-25T09:30:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 30805.5,
+          "first_close": "2026-09-25T10:05:00-04:00",
+          "first_postfreeze_close": "2026-09-25T10:05:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "first_opposite_open": {
+          "level": 30790.0,
+          "first_close": "2026-09-25T10:15:00-04:00",
+          "first_postfreeze_close": "2026-09-25T10:15:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "last_opposite_open": {
+          "level": 30790.0,
+          "first_close": "2026-09-25T10:15:00-04:00",
+          "first_postfreeze_close": "2026-09-25T10:15:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "next_completed_candle_open": {
+          "level": 30805.0,
+          "first_close": "2026-09-25T10:05:00-04:00",
+          "first_postfreeze_close": "2026-09-25T10:05:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        }
+      },
+      "next_open_minus_last_close": -0.5,
+      "different_postfreeze_observations": true,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00",
+      "review_tf_minutes": 1,
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "reclaim_et": "2026-09-25T09:30:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 30820.75,
+          "first_close": "2026-09-25T09:30:00-04:00",
+          "first_postfreeze_close": "2026-09-25T09:30:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "same_reclaim_availability"
+        },
+        "first_opposite_open": {
+          "level": 30805.0,
+          "first_close": "2026-09-25T09:31:00-04:00",
+          "first_postfreeze_close": "2026-09-25T09:31:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "last_opposite_open": {
+          "level": 30805.0,
+          "first_close": "2026-09-25T09:31:00-04:00",
+          "first_postfreeze_close": "2026-09-25T09:31:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "next_completed_candle_open": {
+          "level": 30821.25,
+          "first_close": "2026-09-25T09:30:00-04:00",
+          "first_postfreeze_close": "2026-09-25T09:30:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "same_reclaim_availability"
+        }
+      },
+      "next_open_minus_last_close": 0.5,
+      "different_postfreeze_observations": true,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "sweep_group_id": "2026-09-25|prev_day_high|30827.5|2026-09-25T09:30:00-04:00",
+      "review_tf_minutes": 5,
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "reclaim_et": "2026-09-25T09:30:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 30805.5,
+          "first_close": "2026-09-25T10:05:00-04:00",
+          "first_postfreeze_close": "2026-09-25T10:05:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "first_opposite_open": {
+          "level": 30790.0,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "last_opposite_open": {
+          "level": 30790.0,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "next_completed_candle_open": {
+          "level": 30805.0,
+          "first_close": "2026-09-25T10:05:00-04:00",
+          "first_postfreeze_close": "2026-09-25T10:05:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        }
+      },
+      "next_open_minus_last_close": -0.5,
+      "different_postfreeze_observations": true,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00",
+      "review_tf_minutes": 1,
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "reclaim_et": "2026-10-07T10:26:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 31270.5,
+          "first_close": "2026-10-07T10:26:00-04:00",
+          "first_postfreeze_close": "2026-10-07T10:26:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "same_reclaim_availability"
+        },
+        "first_opposite_open": {
+          "level": 31263.75,
+          "first_close": "2026-10-07T10:28:00-04:00",
+          "first_postfreeze_close": "2026-10-07T10:28:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "last_opposite_open": {
+          "level": 31263.75,
+          "first_close": "2026-10-07T10:28:00-04:00",
+          "first_postfreeze_close": "2026-10-07T10:28:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "after_reclaim"
+        },
+        "next_completed_candle_open": {
+          "level": 31270.5,
+          "first_close": "2026-10-07T10:26:00-04:00",
+          "first_postfreeze_close": "2026-10-07T10:26:00-04:00",
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "same_reclaim_availability"
+        }
+      },
+      "next_open_minus_last_close": 0.0,
+      "different_postfreeze_observations": true,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "sweep_group_id": "2026-10-07|prev_week_high|31282.75|2026-10-07T10:26:00-04:00",
+      "review_tf_minutes": 5,
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "reclaim_et": "2026-10-07T10:26:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 31270.5,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "first_opposite_open": {
+          "level": 31219.0,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "last_opposite_open": {
+          "level": 31243.0,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "next_completed_candle_open": {
+          "level": null,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "unavailable"
+        }
+      },
+      "next_open_minus_last_close": null,
+      "different_postfreeze_observations": false,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00",
+      "review_tf_minutes": 1,
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "reclaim_et": "2026-10-14T08:36:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 30613.5,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "first_opposite_open": {
+          "level": 30647.75,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "last_opposite_open": {
+          "level": 30623.75,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "next_completed_candle_open": {
+          "level": 30613.75,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        }
+      },
+      "next_open_minus_last_close": 0.25,
+      "different_postfreeze_observations": false,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "sweep_group_id": "2026-10-14|prev_day_low|30591.25|2026-10-14T08:36:00-04:00",
+      "review_tf_minutes": 5,
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "reclaim_et": "2026-10-14T08:36:00-04:00",
+      "anchors": {
+        "last_opposite_close": {
+          "level": 30613.5,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "first_opposite_open": {
+          "level": 30842.25,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "last_opposite_open": {
+          "level": 30842.25,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        },
+        "next_completed_candle_open": {
+          "level": 30613.75,
+          "first_close": null,
+          "first_postfreeze_close": null,
+          "first_close_by_freeze": false,
+          "postfreeze_phase": "not_observed"
+        }
+      },
+      "next_open_minus_last_close": 0.25,
+      "different_postfreeze_observations": false,
+      "selected_anchor": null,
+      "cisd_confirmed": false,
+      "execution_authorized": false
+    }
+  ],
+  "canonical_anchor_confirmed": false,
+  "invalidation_expiry_confirmed": false,
+  "definitive_2026_rule_confirmed": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
