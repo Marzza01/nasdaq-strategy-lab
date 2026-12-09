@@ -1,0 +1,135 @@
+{
+  "source_hashes": {
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "context": "a392e1ab6337511cccc54369151fb4652f52bfac30b87d536ee31f92a5eea186"
+  },
+  "dates": 132,
+  "counts": {
+    "inversions": 2573,
+    "any_aligned": 675,
+    "any_opposed": 533,
+    "both_aligned_and_opposed": 92,
+    "neither": 1457,
+    "any_aligned_close_continuation": 296,
+    "any_aligned_same_tf_close_continuation": 259,
+    "any_aligned_with_poi_and_unreached_target": 606
+  },
+  "structure_by_configuration": {
+    "1m_w1": {
+      "inversions": 2573,
+      "state_nonalternating": 1062,
+      "state_or_direction_changed": 1471,
+      "state_ambiguous_same_bar": 401,
+      "state_other_alternating": 788,
+      "state_ordered_expansion_pullback": 322,
+      "aligned": 254,
+      "aligned_close_continuation": 102,
+      "aligned_same_tf_close_continuation": 102,
+      "opposed": 68
+    },
+    "1m_w2": {
+      "inversions": 2573,
+      "state_nonalternating": 1276,
+      "state_or_direction_changed": 1279,
+      "state_other_alternating": 791,
+      "state_ordered_expansion_pullback": 375,
+      "aligned": 264,
+      "aligned_close_continuation": 121,
+      "aligned_same_tf_close_continuation": 121,
+      "opposed": 111,
+      "state_ambiguous_same_bar": 131
+    },
+    "5m_w1": {
+      "inversions": 2573,
+      "state_ordered_expansion_pullback": 290,
+      "opposed": 158,
+      "aligned_close_continuation": 48,
+      "aligned_same_tf_close_continuation": 33,
+      "state_or_direction_changed": 937,
+      "state_other_alternating": 738,
+      "aligned": 132,
+      "state_nonalternating": 1111,
+      "state_ambiguous_same_bar": 434
+    },
+    "5m_w2": {
+      "inversions": 2573,
+      "state_nonalternating": 1159,
+      "state_or_direction_changed": 872,
+      "state_ordered_expansion_pullback": 304,
+      "aligned": 110,
+      "aligned_close_continuation": 36,
+      "aligned_same_tf_close_continuation": 21,
+      "opposed": 194,
+      "state_other_alternating": 833,
+      "state_ambiguous_same_bar": 196,
+      "state_insufficient": 81
+    },
+    "15m_w1": {
+      "inversions": 2573,
+      "state_insufficient": 1321,
+      "state_or_direction_changed": 452,
+      "state_ordered_expansion_pullback": 118,
+      "aligned": 42,
+      "aligned_close_continuation": 16,
+      "aligned_same_tf_close_continuation": 8,
+      "opposed": 76,
+      "state_ambiguous_same_bar": 332,
+      "state_nonalternating": 415,
+      "state_other_alternating": 387
+    },
+    "15m_w2": {
+      "inversions": 2573,
+      "state_insufficient": 2492,
+      "state_or_direction_changed": 33,
+      "state_other_alternating": 46,
+      "state_nonalternating": 7,
+      "state_ambiguous_same_bar": 8,
+      "state_ordered_expansion_pullback": 20,
+      "aligned": 13,
+      "aligned_close_continuation": 4,
+      "aligned_same_tf_close_continuation": 0,
+      "opposed": 7
+    }
+  },
+  "prior_htf_by_configuration": {
+    "15m_w1": {
+      "unavailable": 80,
+      "higher_highs_lows": 791,
+      "lower_highs_lows": 814,
+      "mixed_or_equal": 888
+    },
+    "15m_w2": {
+      "unavailable": 80,
+      "higher_highs_lows": 647,
+      "mixed_or_equal": 853,
+      "lower_highs_lows": 993
+    },
+    "60m_w1": {
+      "unavailable": 80,
+      "mixed_or_equal": 1128,
+      "higher_highs_lows": 796,
+      "lower_highs_lows": 569
+    },
+    "60m_w2": {
+      "unavailable": 80,
+      "mixed_or_equal": 985,
+      "higher_highs_lows": 447,
+      "insufficient": 580,
+      "lower_highs_lows": 481
+    },
+    "240m_w1": {
+      "unavailable": 80,
+      "insufficient": 2493
+    },
+    "240m_w2": {
+      "unavailable": 80,
+      "insufficient": 2493
+    }
+  },
+  "scope": "latest four strict confirmed pivot occurrences in current 18:00 prefix, 1m/5m/15m widths 1/2; prior full-session independent HTF snapshots",
+  "source_rule_adjudicated": false,
+  "htf_trend_adjudicated": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

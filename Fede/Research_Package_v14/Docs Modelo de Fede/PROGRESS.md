@@ -857,3 +857,7 @@ Asia PM independent scenario review universe: 2573 historical strict-close inver
 ### 2026-12-08 - Asia PM unfiltered common context
 
 Asia PM common context for all 2573 distinct inversions; 1508 unlinked, 770 frozen-reference reclaims, 1370 POI contacts, 987 prior swing observations, 1486 observed-unreached targets; 699 reclaim+POI+target, 513 also prior swing. 1065 linked compared on identical definitions. Formation-to-decision scope differs from old sweep anchor, no source promotion or path audit. 14 focused tests passed. See Fede_Asia_PM_Unfiltered_Context_v1_2026-12-08.md.
+
+### 2026-12-08 - Asia PM expansion/pullback structure sensitivity
+
+Asia PM 2573 inversion structure sensitivity, six 1m/5m/15m width1/2 configs; 675 aligned, 533 opposed, 92 both, 1457 neither; 296 aligned post-confirmation 1m close, 259 same-TF close, 606 aligned+POI+observed-unreached target. Prior single-session 4H insufficient 2493/unavailable 80. Ambiguous same-bar pivots rejected including selection boundary; no source or scenario promotion. 23 focused tests passed. See Fede_Asia_PM_Expansion_Pullback_Structure_v1_2026-12-08.md.
