@@ -853,3 +853,7 @@ Asia PM consolidated five local inventories by exact association identity: 1174 
 ### 2026-12-08 - Asia PM scenario review universe
 
 Asia PM independent scenario review universe: 2573 historical strict-close inversions in 132 dates, 1065 archived linked and 1508 unlinked, all 1174 prior associations recovered. 2135 decision batches, 353 multi-candidate, seven mixed directions; 887 unlinked without post-open fixed-range breach at decision. No NY timing transplant or model classification by geometry/absence; all model and session annotations unresolved. 23 focused tests passed. See Fede_Asia_PM_Scenario_Review_Universe_v1_2026-12-08.md.
+
+### 2026-12-08 - Asia PM unfiltered common context
+
+Asia PM common context for all 2573 distinct inversions; 1508 unlinked, 770 frozen-reference reclaims, 1370 POI contacts, 987 prior swing observations, 1486 observed-unreached targets; 699 reclaim+POI+target, 513 also prior swing. 1065 linked compared on identical definitions. Formation-to-decision scope differs from old sweep anchor, no source promotion or path audit. 14 focused tests passed. See Fede_Asia_PM_Unfiltered_Context_v1_2026-12-08.md.

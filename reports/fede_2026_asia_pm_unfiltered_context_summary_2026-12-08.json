@@ -1,0 +1,42 @@
+{
+  "source_hashes": {
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "ES": "4915d35d7de73bfcc9c5be8dbecfac0aef78611e83e3a7266c690be65f105e84",
+    "cohort": "afdb30f870c0da7d9f8b996b019bb241e82855f48c3597f056399a3535eabb75"
+  },
+  "dates": 132,
+  "counts_by_archived_link": {
+    "linked": {
+      "inversions": 1065,
+      "with_frozen_reference_reclaim": 1027,
+      "with_reclaim_after_formation": 420,
+      "with_poi_contact": 917,
+      "with_first_observed_poi_contact": 129,
+      "with_swing_prior": 728,
+      "smt_unavailable": 58,
+      "with_observed_unreached_target": 1065,
+      "with_reclaim_poi_unreached_target": 879,
+      "with_reclaim_poi_unreached_target_swing_prior": 612
+    },
+    "unlinked": {
+      "inversions": 1508,
+      "with_frozen_reference_reclaim": 770,
+      "with_reclaim_after_formation": 282,
+      "with_poi_contact": 1370,
+      "with_first_observed_poi_contact": 219,
+      "with_swing_prior": 987,
+      "smt_unavailable": 74,
+      "with_observed_unreached_target": 1486,
+      "with_reclaim_poi_unreached_target": 699,
+      "with_reclaim_poi_unreached_target_swing_prior": 513
+    }
+  },
+  "scope": "formation-to-decision context; frozen opposing liquidity proxies; preexisting FVG contact; NQ/ES same-side pivot observations; directional target inventory",
+  "whole_prefix_is_offline_coverage_filter": true,
+  "unlinked_does_not_mean_no_liquidity": true,
+  "source_rules_adjudicated": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
