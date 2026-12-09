@@ -1199,3 +1199,7 @@ M2 original case 2026-08-19: approximate target 07:45 5m low, intermediate 09:42
 ## 128. M1 source POI and target identity
 
 M1 original case 2026-08-17: 30m bearish POI compatible with 08:30 gap available 09:00, contact 09:30 and close below 09:31; target 08:49 1m low, known 08:51/52, later hit 09:38. Illustrative highs 09:10/09:27 first breached 09:25/09:30, not source-selected; two same-close inversions. Tool entry ~19.28 above strict close and target ~3.78 below line. Six focused tests passed; no definitive selection or execution. See Fede_2026_M1_POI_Target_Identity_Review_v1_2026-12-08.md.
+
+## 129. M3 source POI and target identity
+
+M3 original case 2026-08-20: compatible 5m bullish POI 08:50 available 08:55, contact 09:53; 09:20 low breached 09:52 with 1m close below, recovered 09:53, completed 5m closes stay above; upper reference 09:48 high confirmed width1 09:50, width2 not confirmed, later hit 09:55. 30s trigger shown but no verified subminute OHLC; no 1m substitution. Eight focused tests passed. See Fede_2026_M3_POI_Target_Identity_Review_v1_2026-12-08.md.
