@@ -1207,3 +1207,7 @@ M3 original case 2026-08-20: compatible 5m bullish POI 08:50 available 08:55, co
 ## 130. Subminute coverage and model constraints
 
 Subminute coverage: 519825 actual 10s bars -> 173207 complete 30s, 105 partial discarded; 82370/85102 common minutes mapped OHLCV. Asia 62 complete operating windows, 55 full prefixes, 1082/2573 inversion prefixes with 30s, 942 fully reconciled. Tick sample only Nov9 UTC; no Aug original examples. Cross-model constraints consolidated without selecting rules; ten targeted tests. See Fede_2026_Subminute_Coverage_and_Model_Constraints_v1_2026-12-08.md.
+
+## 131. Model decision and abstention contract
+
+Manual decision/abstention contract: source clock and precedence, explicit timestamped evidence, shared/model-specific review conditions, coverage assertion, session/day status, conservative missed/multiple-opportunity blockers. All 2573 archived null-manual packets remain abstain_or_review; no automatic model labels or execution. 21 focused tests passed. See Fede_2026_Model_Decision_Abstention_Contract_v1_2026-12-08.md.
