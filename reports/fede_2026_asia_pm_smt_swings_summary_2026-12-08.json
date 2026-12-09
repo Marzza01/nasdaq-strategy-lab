@@ -1,0 +1,118 @@
+{
+  "source_hashes": {
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "ES": "4915d35d7de73bfcc9c5be8dbecfac0aef78611e83e3a7266c690be65f105e84"
+  },
+  "dates": 132,
+  "configuration_counts": {
+    "1m_w2": {
+      "complete_dates": 125,
+      "associations": 1174,
+      "prior": 967,
+      "exact_pivot_time_prior": 632,
+      "within_one_tf_prior": 683,
+      "not_observed": 137,
+      "same_only": 12,
+      "unavailable": 58
+    },
+    "1m_w3": {
+      "complete_dates": 125,
+      "associations": 1174,
+      "prior": 937,
+      "exact_pivot_time_prior": 525,
+      "within_one_tf_prior": 579,
+      "not_observed": 172,
+      "same_only": 7,
+      "unavailable": 58
+    },
+    "1m_w5": {
+      "complete_dates": 125,
+      "associations": 1174,
+      "same_only": 16,
+      "exact_pivot_time_prior": 403,
+      "within_one_tf_prior": 449,
+      "prior": 863,
+      "not_observed": 237,
+      "unavailable": 58
+    },
+    "5m_w2": {
+      "complete_dates": 125,
+      "associations": 1174,
+      "not_observed": 575,
+      "exact_pivot_time_prior": 170,
+      "within_one_tf_prior": 220,
+      "prior": 523,
+      "same_only": 18,
+      "unavailable": 58
+    },
+    "5m_w3": {
+      "complete_dates": 125,
+      "associations": 1174,
+      "not_observed": 608,
+      "exact_pivot_time_prior": 151,
+      "within_one_tf_prior": 186,
+      "prior": 490,
+      "same_only": 18,
+      "unavailable": 58
+    },
+    "5m_w5": {
+      "complete_dates": 125,
+      "associations": 1174,
+      "not_observed": 820,
+      "exact_pivot_time_prior": 91,
+      "within_one_tf_prior": 105,
+      "prior": 286,
+      "same_only": 10,
+      "unavailable": 58
+    },
+    "15m_w2": {
+      "complete_dates": 125,
+      "associations": 1174,
+      "not_observed": 1003,
+      "exact_pivot_time_prior": 46,
+      "within_one_tf_prior": 53,
+      "prior": 106,
+      "same_only": 7,
+      "unavailable": 58
+    },
+    "15m_w3": {
+      "complete_dates": 125,
+      "associations": 1174,
+      "not_observed": 1092,
+      "exact_pivot_time_prior": 15,
+      "within_one_tf_prior": 15,
+      "prior": 23,
+      "unavailable": 58,
+      "same_only": 1
+    },
+    "15m_w5": {
+      "complete_dates": 125,
+      "associations": 1174,
+      "not_observed": 1116,
+      "exact_pivot_time_prior": 0,
+      "within_one_tf_prior": 0,
+      "unavailable": 58
+    }
+  },
+  "association_sensitivity": {
+    "associations": 1174,
+    "any_prior": 1028,
+    "all_prior": 0,
+    "all_unavailable": 58,
+    "mixed_prior": 1028,
+    "same_only_any_no_prior": 15,
+    "none_observed_all": 73
+  },
+  "scope": "MNQ reclaim/IFVG associations; NQ/ES latest confirmed strict pivots; first emitted one-sided break per pivot pair/side/market; 18:00-21:30 complete prefixes",
+  "same_side_only": true,
+  "same_availability_not_ordering_proof": true,
+  "whole_prefix_coverage_is_offline_filter": true,
+  "pivot_matching_adjudicated": false,
+  "direction_adjudicated": false,
+  "objective_expiry_adjudicated": false,
+  "definitive_2026_smt_confirmed": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

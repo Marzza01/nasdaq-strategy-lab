@@ -833,3 +833,7 @@ Asia PM separate MNQ geometry inventory from original 1m data: 132 contiguous 18
 ### 2026-12-08 - Asia PM cross-market SMT inventory
 
 Asia PM fixed-reference SMT sensitivity: 152 MNQ reclaim references and 1,174 IFVG associations, NQ/ES one-sided at 74 reclaims and 360 associations; nine reclaim references unavailable, 73 associations unavailable. 125/132 common contiguous prefixes, 121 full prior sessions in common; offline cohort filter. Compare own-market corresponding levels at causal cutoffs, no future breach promotion. MNQ/NQ not independent. No swing matching, direction, expiry or source confirmation. Detailed data local only. See Fede_Asia_PM_SMT_Cross_Market_Inventory_v1_2026-12-08.md.
+
+### 2026-12-08 - Asia PM causal swing SMT sensitivity
+
+Asia PM causal swing SMT sensitivity: 9 TF/width configurations, 1174 associations; 1028 with same-side prior one-sided observation in any config, 0 all configs, 15 same-only anywhere/no prior, 73 none observed, 58 unavailable. 125 complete prefixes. No prior-session pivot carryover; 15m width5 sparse context. No source matching, expiry, directional or execution promotion; local details only. See Fede_Asia_PM_SMT_Causal_Swing_Sensitivity_v1_2026-12-08.md.
