@@ -204,3 +204,7 @@ Frozen swing reconciliation: 151 existing rows -> 116 event-variant/pivot refere
 ## CISD anchor sensitivity
 
 CISD anchor sensitivity: 56 existing observations across 14 event/TF groups, seven variants/six sweeps; last close vs next open differ 12/13 available groups; eight groups differ in first postfreeze close presence/time. 12 first closes by freeze; postfreeze 12 same reclaim availability, 21 after, 22 absent, one unavailable. Same timestamp does not establish intrabar order; no fresh CISD or causal linkage inferred. No canonical anchor/expiry or 2026 promotion. See Fede_CISD_Anchor_Sensitivity_v1_2026-12-08.md.
+
+## Risk and execution cost reconciliation
+
+Management reconciliation separates the two historical 2024 plans, 2025 Day15/17/19/31/38 and definitive 2026. Fixed exact contract budget floor (old epsilon could oversize); preserve decimal inputs. Fixed next-date manual BE trigger validation. Added separate cost-arithmetic review of nominal entry stop vs theoretical cost-covering reference, no stop amendment. 62 focused tests passed. SL/TP/BE/partials source geometry and 2026 sizing base remain unresolved; no historical replay or B-2026 promotion. See Fede_Management_Cost_Contract_Reconciliation_v1_2026-12-08.md.

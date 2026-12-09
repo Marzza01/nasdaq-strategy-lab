@@ -9,7 +9,9 @@ import argparse
 import csv
 import json
 from datetime import datetime, timedelta
-from math import floor, isfinite
+from math import isfinite
+from fractions import Fraction
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from fede_2026_ifvg import (
@@ -17,7 +19,7 @@ from fede_2026_ifvg import (
     IFVG_RULE_SOURCE_VERSION,
     IFVG_RULE_STATUS_FOR_DEFINITIVE_2026,
 )
-from fede_2026_rules import strategy_window, authorized_strategy_window
+from fede_2026_rules import NEW_YORK, strategy_window, authorized_strategy_window
 from fede_b2026_review_schema import FIELDS as REVIEW_FIELDS
 
 ROOT = Path(__file__).resolve().parent
@@ -88,15 +90,28 @@ def price_ticks(value, name: str) -> tuple[float, int]:
     return price, count
 
 
+def exact_number(value, name: str) -> Fraction:
+    """Parse decimal inputs without a binary floating-point budget tolerance."""
+    try:
+        d = Decimal(str(value))
+        if not d.is_finite():
+            raise ValueError
+        return Fraction(d)
+    except (InvalidOperation, TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} must be a finite decimal number") from exc
+
+
 def size_mnq(entry, stop, equity, risk_pct, commission, slip_ticks: int) -> dict:
-    """Whole-contract nominal sizing; gaps and broker/margin limits remain external."""
+    """Whole-contract nominal sizing with exact budget floor; no execution."""
     _, entry_ticks = price_ticks(entry, "entry_price")
     _, stop_ticks = price_ticks(stop, "stop_price")
-    equity = number(equity, "account_equity_usd", True)
-    risk_pct = number(risk_pct, "risk_percent", True)
-    if not 0.5 <= risk_pct <= 0.7:
+    equity = exact_number(equity, "account_equity_usd")
+    risk_pct = exact_number(risk_pct, "risk_percent")
+    commission = exact_number(commission, "commission_round_trip_usd")
+    if equity <= 0:
+        raise ValueError("account_equity_usd must be positive")
+    if not Fraction(1, 2) <= risk_pct <= Fraction(7, 10):
         raise ValueError("risk_percent must be between 0.5 and 0.7")
-    commission = number(commission, "commission_round_trip_usd")
     if commission < 0:
         raise ValueError("commission cannot be negative")
     if type(slip_ticks) is not int or slip_ticks < 0:
@@ -104,22 +119,25 @@ def size_mnq(entry, stop, equity, risk_pct, commission, slip_ticks: int) -> dict
     distance = abs(entry_ticks - stop_ticks)
     if not distance:
         raise ValueError("entry and stop cannot be equal")
-    budget = equity * risk_pct / 100.0
-    stop_cost = distance * USD_TICK
-    slippage_cost = 2 * slip_ticks * USD_TICK
+    budget = equity * risk_pct / 100
+    stop_cost = distance * Fraction(1, 2)
+    slippage_cost = slip_ticks * Fraction(1, 1)
     per_contract = stop_cost + slippage_cost + commission
-    contracts = floor((budget + 1e-10) / per_contract)
+    contracts = budget // per_contract
+    total = contracts * per_contract
+    def usd(x):
+        return float(round(x, 2))
     return {
-        "risk_budget_usd": round(budget, 2),
+        "risk_budget_usd": usd(budget),
         "stop_distance_ticks": distance,
         "stop_distance_points": round(distance * TICK, 2),
-        "stop_loss_before_costs_usd": round(stop_cost, 2),
-        "round_trip_slippage_usd": round(slippage_cost, 2),
-        "commission_round_trip_usd": round(commission, 2),
-        "estimated_risk_per_contract_usd": round(per_contract, 2),
+        "stop_loss_before_costs_usd": usd(stop_cost),
+        "round_trip_slippage_usd": usd(slippage_cost),
+        "commission_round_trip_usd": usd(commission),
+        "estimated_risk_per_contract_usd": usd(per_contract),
         "contracts": contracts,
-        "estimated_total_risk_usd": round(contracts * per_contract, 2),
-        "unused_risk_budget_usd": round(max(0.0, budget - contracts * per_contract), 2),
+        "estimated_total_risk_usd": usd(total),
+        "unused_risk_budget_usd": usd(budget - total),
     }
 
 
@@ -200,7 +218,7 @@ def validate_execution_row(row: dict[str, str]) -> dict:
                 raise ValueError("manual break-even requires trigger timestamp and price")
             trigger_time = timestamp(be_time, "break_even_trigger_timestamp")
             _, trigger_ticks = price_ticks(be_price, "break_even_trigger_price")
-            if trigger_time <= entry_time or strategy_window(trigger_time) != window:
+            if trigger_time <= entry_time or trigger_time.astimezone(NEW_YORK).date() != entry_time.astimezone(NEW_YORK).date() or strategy_window(trigger_time) != window:
                 raise ValueError("break-even trigger must occur after entry in the same window")
             if not min(entry_ticks, target_ticks) < trigger_ticks < max(entry_ticks, target_ticks):
                 raise ValueError("break-even trigger must lie between entry and target")
@@ -219,7 +237,8 @@ def validate_execution_row(row: dict[str, str]) -> dict:
             raise ValueError("source timestamp and reviewer notes are required")
         if not row.get("source_stop_reference", "").strip() or not row.get("source_take_profit_rule", "").strip():
             raise ValueError("adjudicated stop and take-profit evidence must be retained")
-        sizing = size_mnq(entry, stop, equity, risk, commission, int(slip_raw))
+        sizing = size_mnq(entry, stop, row["account_equity_usd"], row["risk_percent"],
+                          row["commission_round_trip_usd"], int(slip_raw))
         if sizing["contracts"] < 1:
             raise ValueError("risk budget is insufficient for one MNQ contract after costs")
         return {
@@ -407,7 +426,7 @@ def cost_sensitivity(row: dict[str, str], commissions: list[float], slippage_tic
             "slippage_ticks_per_side": slip,
             **size_mnq(
                 float(row["entry_price"]), float(row["stop_price"]),
-                float(row["account_equity_usd"]), float(row["risk_percent"]),
+                row["account_equity_usd"], row["risk_percent"],
                 fee, slip,
             ),
         }

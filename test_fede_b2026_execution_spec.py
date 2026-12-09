@@ -103,6 +103,13 @@ class ExecutionSpecTests(unittest.TestCase):
         row["break_even_trigger_price"]="102.00"
         self.assertIn("between entry and target",validate_execution_row(row)["errors"][0])
 
+    def test_break_even_cannot_use_next_trading_date(self):
+        row=self.valid_row()
+        row["break_even_mode"]="first_intermediate_swing_manual"
+        row["break_even_trigger_timestamp"]="2026-11-10T10:00:00-05:00"
+        row["break_even_trigger_price"]="101.00"
+        self.assertIn("same window",validate_execution_row(row)["errors"][0])
+
     def test_cost_sensitivity_requires_explicit_inputs(self):
         grid=cost_sensitivity(self.valid_row(),[1.5,3.0],[1,2])
         self.assertEqual(len(grid),4)
