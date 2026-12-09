@@ -1,0 +1,59 @@
+{
+  "source_video_id": "IzV6U0RjU7k",
+  "source_timezone": "America/New_York",
+  "source_windows": {
+    "asia_pm_2000_2130": [
+      "20:00",
+      "21:30"
+    ],
+    "ny_am_0930_1100": [
+      "09:30",
+      "11:00"
+    ]
+  },
+  "frame_evidence": [
+    {
+      "offset_seconds": 467,
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000747.jpg",
+      "sha256": "c49acfe51e2275dc49e30737e813f0be07381061326c56fa3462e8f389777e3c",
+      "visual_observation": "20:00-21:30 being written"
+    },
+    {
+      "offset_seconds": 510,
+      "path": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/frames_4k/def2026_4k_000830.jpg",
+      "sha256": "26921f0df6f98e01def8b287c55d3562ba09e24e31b2047f46cf8892e274e0e5",
+      "visual_observation": "20:00-21:30 (ASIA); 09:30-11:00 (NY AM)"
+    }
+  ],
+  "tables": [
+    {
+      "path": "reports/fede_b2026_execution_template_423.csv",
+      "sha256": "32811ff58d440c3aa63f3800e9d5fe44a869bf2e97d027e5692e742879c0930b",
+      "rows": 423,
+      "legacy_am_asia_rows": 167,
+      "ny_am_rows": 256
+    },
+    {
+      "path": "reports/fede_b2026_priority_chronology_audit_2026-11-30.csv",
+      "sha256": "cb8ad7fd1a05b32de46a298652cd865fd04c881fb813f1e6ecb78d18b29bf5e1",
+      "rows": 7,
+      "legacy_am_asia_rows": 1,
+      "ny_am_rows": 6
+    },
+    {
+      "path": "reports/fede_daily_bias_review_264.csv",
+      "sha256": "01d4a2ad6ccf021949746cc74e703ca26660f0387d13f522f6178a2b1d8a5891",
+      "rows": 264,
+      "legacy_am_asia_rows": 132,
+      "ny_am_rows": 132
+    }
+  ],
+  "counts_must_not_be_added_across_tables": true,
+  "legacy_am_asia_valid_for_source": false,
+  "legacy_rows_relabelled": false,
+  "evening_data_coverage_verified": false,
+  "evening_pipeline_migrated": false,
+  "historical_daily_bias_promoted_to_2026": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

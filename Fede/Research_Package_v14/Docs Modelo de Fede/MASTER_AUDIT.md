@@ -1116,3 +1116,7 @@ CISD anchor sensitivity: 56 existing observations across 14 event/TF groups, sev
 ## 107. Risk and execution cost reconciliation
 
 Management reconciliation separates the two historical 2024 plans, 2025 Day15/17/19/31/38 and definitive 2026. Fixed exact contract budget floor (old epsilon could oversize); preserve decimal inputs. Fixed next-date manual BE trigger validation. Added separate cost-arithmetic review of nominal entry stop vs theoretical cost-covering reference, no stop amendment. 62 focused tests passed. SL/TP/BE/partials source geometry and 2026 sizing base remain unresolved; no historical replay or B-2026 promotion. See Fede_Management_Cost_Contract_Reconciliation_v1_2026-12-08.md.
+
+## 108. Asia evening window visual resolution
+
+Source visual correction: existing 07:47 and 08:30 primary frames directly inspected; 08:30 explicitly shows 20:00-21:30 ASIA and 09:30-11:00 NY AM in New York time. AM/PM source ambiguity RESOLVED. Legacy 08:00-09:30 morning labels not source Asia; 167/423 execution rows, 1/7 priority variants, 132/264 context rows affected (overlapping tables). Added source-scoped schedule, preparation and DST tests, hash-verified impact report. Legacy gate unchanged and evening pipeline/data/trading-date migration pending; no relabeling, signal or replay. Historical Daily Bias not promoted. See Fede_2026_Asia_PM_Visual_Resolution_v1_2026-12-08.md. 77 focused tests passed.

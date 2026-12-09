@@ -152,3 +152,7 @@ Pruebas: 195/195 root Fede PASS y 116/116 v14 PASS; compilación y diff check PA
 La composición disponible de la fuente definitiva 2026 es audio-only. Describe la invalidación del FVG, pero no especifica cuerpo/mecha; la frase de entrar al cierre de una vela es contextual y no constituye un umbral universal. No hay gráficos disponibles para adjudicación visual.
 
 Day 28/2025 contiene captions ASR con menciones explícitas al cierre corporal (02:44.640–02:49.229 y 12:03.639–12:10.230), pero la revisión humana sigue pendiente y un pasaje posterior es ambiguo. El detector corporal es histórico, no una regla 2026 confirmada. Mantener `IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026 = False`.
+
+## 2026-12-08 source clock correction
+
+Source visual correction: existing 07:47 and 08:30 primary frames directly inspected; 08:30 explicitly shows 20:00-21:30 ASIA and 09:30-11:00 NY AM in New York time. AM/PM source ambiguity RESOLVED. Legacy 08:00-09:30 morning labels not source Asia; 167/423 execution rows, 1/7 priority variants, 132/264 context rows affected (overlapping tables). Added source-scoped schedule, preparation and DST tests, hash-verified impact report. Legacy gate unchanged and evening pipeline/data/trading-date migration pending; no relabeling, signal or replay. Historical Daily Bias not promoted. See Fede_2026_Asia_PM_Visual_Resolution_v1_2026-12-08.md. 77 focused tests passed.
