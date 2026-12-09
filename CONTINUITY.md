@@ -172,3 +172,7 @@ M1 17-Aug-2026: 26 inspected samples, broad 30m POI mapped onto 1m opening manip
 ## Repository backup reconciliation (2026-12-08)
 
 All 243 refs in 118 bundles now reachable from four published branch tips; fe65daa preserved on independent archive branch. Local asset inventory 520 files; 133/146 caption-cache files have exact repo copies, seven distinct raw VTT hashes remain local under existing retention rules. See docs/REPOSITORY_RECOVERY_2026-12-08.md. No methodology changes. Raw media/market data still require approved independent backup; clean-clone and dependency validation remain separate.
+
+Clean clone of 7688bc5 verified: 2,027 tracked files, four remote branches, git fsck PASS, 243 bundle refs reachable, Bootcamp ZIP integrity PASS, 87 targeted tests PASS. Full discovery: 1,386 tests, 37 missing-file errors, 3 missing-visual-source failures, 1 terminology wording failure corrected and retested, 2 skipped. Existing environment used. Full independent recovery is still blocked by local-only sources/data and fresh dependency install validation.
+
+Repository-equivalent restore tool tested on clean clone: 306 restored, one already present; second verification 307 existing, 0 conflicts, 213 local-only rows. No local originals deleted.

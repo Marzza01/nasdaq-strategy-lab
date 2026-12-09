@@ -44,7 +44,31 @@
   "raw_2026_caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
   "raw_media_and_market_data_uploaded": false,
   "off_device_backup_verified": false,
-  "clean_clone_verified": false,
+  "clean_clone_verified": true,
   "dependency_install_verified": false,
-  "unique_unversioned_vtt_hashes": 7
+  "unique_unversioned_vtt_hashes": 7,
+  "clean_clone_commit": "7688bc532b144f81cc93709b26496f5eb2c281f2",
+  "clean_clone_tracked_files": 2027,
+  "clean_clone_fsck_pass": true,
+  "clean_clone_bundle_refs_verified": 243,
+  "clean_clone_targeted_tests_passed": 87,
+  "clean_clone_used_existing_venv": true,
+  "clean_clone_full_suite": {
+    "ran": 1386,
+    "failures": 4,
+    "errors": 37,
+    "skipped": 2,
+    "exit_code": 1,
+    "missing_local_assets": 40,
+    "independent_report_wording_failure": 1
+  },
+  "report_wording_regression_fixed": true,
+  "repository_equivalent_restore": {
+    "restored": 306,
+    "already_present": 1,
+    "verified_total": 307,
+    "local_only_rows": 213,
+    "conflicts": 0,
+    "idempotent_second_run": true
+  }
 }

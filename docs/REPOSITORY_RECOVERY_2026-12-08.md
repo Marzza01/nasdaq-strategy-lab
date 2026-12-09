@@ -28,3 +28,11 @@ LOCAL_ASSET_INTEGRITY_MANIFEST_2026-12-08.csv inventories 520 selected local fil
 ## Closure boundary
 
 Git history preservation and code/document migration are separate from a complete off-device backup and from methodology completeness. Do not mark full-project disaster recovery complete until restricted/local-only source and market assets have an approved independent copy, and recovery has been tested. The JSON status explicitly records outstanding validation. No change to active Fede/Fabio trading logic.
+
+## Actual clean-clone verification
+
+Remote clone of 7688bc5 into a new temporary directory: 2,027 tracked paths, four remote branches, git fsck PASS, 243 bundle refs reachable, Bootcamp ZIP 105 entries and testzip PASS, 87 targeted tests PASS. Existing local Python environment used; no raw local files restored. Full discovery ran 1,386 tests, with 37 missing-file errors, three missing-source assertion failures, one independent terminology wording failure and two skips. The independent wording failure was corrected by making the existing non-equivalence boundary explicit; the six terminology tests now pass. No detector or risk rules changed. Full-suite recovery remains dependent on restoring local-only data and source assets.
+
+## Verified repository-only asset restoration
+
+Run python restore_repository_assets.py for a dry run; run python restore_repository_assets.py --apply to restore missing exact repository equivalents. The tool rejects paths outside the repository, verifies SHA-256 and size, does not download or overwrite existing files, and counts unresolved local-only rows. On the clean clone it restored 306 files, with one already present; the second dry run verified all 307 exact copies, zero conflicts and 213 local-only rows. This does not recover missing raw media, unapproved captions or market data from GitHub.
