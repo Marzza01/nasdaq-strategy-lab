@@ -1,0 +1,35 @@
+{
+  "historical_source_reports": {
+    "fede_day09_primary_visual_reconciliation_2026-12-09.json": "77ee9a63a569ed57108de48d3360c9afb4bdb040adef2b005f0da2dd30f89226",
+    "fede_day13_primary_visual_reconciliation_2026-12-09.json": "83b949515499e4a867dee466ef3a6184b151d508b619f46f2242390576bd923e",
+    "fede_day28_pre_sweep_path_visual_review_2026-12-09.json": "1a4027ef4211a6df038bd5f4976a71cc19d111c4e729fa08e85688efabd1a16c"
+  },
+  "source_ids": [
+    "SuJNZM2pzmI",
+    "66XrQphkgbE",
+    "NTnjdu_rwWI"
+  ],
+  "review_timeframes": [
+    1,
+    2,
+    3,
+    5,
+    15,
+    30,
+    60,
+    240
+  ],
+  "original_case_assertions": {
+    "day09_4h_mss": null,
+    "day13_4h_repeated_example": null,
+    "day28_single_gap": null,
+    "day28_two_gap": null
+  },
+  "day09_day13_4h_examples_not_counted_as_independent": true,
+  "manual_creator_relation_not_selection": true,
+  "internal_exception_automated": false,
+  "source_2026_rule_confirmed": false,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

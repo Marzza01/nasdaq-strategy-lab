@@ -355,3 +355,7 @@ Day13 primary visual reconciliation: recovered original 1080p video; 14 inspecte
 ## Day09 structural breaks primary visual reconciliation
 
 Day09 primary visual reconciliation: 13 samples; written close criterion and conflicting BOS terminology distinguished from continuation/MSS drawing. February 4H wick-before-close MSS visually compatible with Day13 (not independent). Creator-low role supported by ASR, internal/external schematic and unusual-displacement exception documented; exact selection and thresholds unresolved. 30 existing focused tests passed. No detector change or 2026 promotion. See Fede_Day09_Structure_Breaks_Primary_Visual_Reconciliation_v1_2026-12-09.md.
+
+## Integrated historical structural review contract
+
+Historical Day09/13/28 integrated structural review: selected creator/extreme geometry, frozen external range, internal reference, strict penetration/close, manual displacement, existing pre-sweep IFVG review and comparison of availability clocks. Nine new tests; 58 focused tests passed. Source labels/actual case assertions null, no internal promotion or verified common feed; B-2026 unchanged. See Fede_Day09_13_28_Integrated_Structural_Review_v1_2026-12-09.md.
