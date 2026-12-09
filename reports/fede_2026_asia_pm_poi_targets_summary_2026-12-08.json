@@ -1,0 +1,33 @@
+{
+  "input_sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+  "counts": {
+    "dates": 132,
+    "associations": 1174,
+    "with_poi_touch": 527,
+    "with_first_poi_touch_in_event": 14,
+    "with_first_touch_and_close_beyond_near_edge": 0,
+    "with_directional_target": 1174,
+    "with_unreached_target": 1174,
+    "with_poi_touch_and_unreached_target": 527,
+    "target_price_references": 3435,
+    "unreached_target_price_references": 3066
+  },
+  "associations_with_poi_touch_by_tf": {
+    "5": 519,
+    "15": 163,
+    "60": 0
+  },
+  "unreached_target_associations_single_path_gap_on_ifvg_tf": {
+    "geometric": 144,
+    "untouched": 661,
+    "far_edge_not_reached": 592
+  },
+  "scope": "MNQ 18:00 prefix FVGs only; prior full observed extremes, opening range, latest width-2 confirmed 5m/15m swing per side; no prior-session FVGs",
+  "poi_reaction_adjudicated": false,
+  "target_ranking_adjudicated": false,
+  "visual_clarity_adjudicated": false,
+  "source_rule_confirmed": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

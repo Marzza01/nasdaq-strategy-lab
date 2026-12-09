@@ -228,3 +228,7 @@ Asia PM fixed-reference SMT sensitivity: 152 MNQ reclaim references and 1,174 IF
 ## Asia PM causal swing SMT sensitivity
 
 Asia PM causal swing SMT sensitivity: 9 TF/width configurations, 1174 associations; 1028 with same-side prior one-sided observation in any config, 0 all configs, 15 same-only anywhere/no prior, 73 none observed, 58 unavailable. 125 complete prefixes. No prior-session pivot carryover; 15m width5 sparse context. No source matching, expiry, directional or execution promotion; local details only. See Fede_Asia_PM_SMT_Causal_Swing_Sensitivity_v1_2026-12-08.md.
+
+## Asia PM POI and target geometry
+
+Asia PM POI/target geometry: 1174 associations, 527 preexisting directional POI intersections (519 5m, 163 15m, 0 60m), 14 first touches during event, 0 first-touch+decision-close beyond near edge under engineering definition. 3435 grouped target-price/association references, 3066 unreached, all associations have at least one unreached reference. Single path gap on IFVG TF 144/661/592 for geometry/untouched/far-edge-not-reached. No prior-session FVGs, ranking, visual adjudication or execution; local details only. See Fede_Asia_PM_POI_Target_Inventory_v1_2026-12-08.md.
