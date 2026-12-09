@@ -1171,3 +1171,7 @@ Asia PM expanded path: all 2573 inversions, 14819 archived price/inversion targe
 
 
 121. Asia PM source-scoped adjudication: 2,573 chronological templates / 14 null review fields each; exact five-inventory join; every post-confirmation same-TF single FVG is another zone (trigger excluded by construction); HTF conflict 1,771, both structure and HTF conflict 65; no models or trades adjudicated. 19 targeted tests passed. Next: causal trigger-inclusive pre-inversion path sensitivity.
+
+## 122. Asia PM pre-inversion trigger path
+
+Asia PM pre-inversion trigger path: 2573 identities; independent frozen target snapshots at formation/candle start/last minute. Full-zone geometric unique trigger on current prefix 123/86/41 inversions, extended 15/18/4; lifecycle sensitivities preserved. Future inversion conditions cohort, decision reach retrospective only. No source rule or execution promotion. See Fede_Asia_PM_Preinversion_Trigger_Path_v1_2026-12-08.md.

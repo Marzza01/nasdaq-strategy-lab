@@ -1,0 +1,17 @@
+# Asia PM pre-inversion trigger-inclusive path sensitivity
+
+Date: 2026-12-08. Section 121 established that post-confirmation directional paths exclude the historical strict-close trigger by construction. Historical Day28 and definitive 2026 M1/M2 examples describe a clear/unique FVG; the exact causal anchor and eligible zone lifecycle remain unresolved. No source rule promotion.
+
+Recompute all 2573 inversion identities and zone bounds against section 121 packets. Three snapshots: formation close, start of the TF inversion candle (previous completed close), last completed minute before inversion close. All at or after formation, strictly before inversion availability. For 1m, last two are identical. Independently inventory targets using section 117 references at each anchor, retain those observed unreached at that anchor; do not use the later target set to select them. Retrospective reach by decision and same-price membership in later observed-unreached inventory are separately labeled (membership is not identical provenance). Compare current prefix and current+previous complete observed session, original IFVG TF only. No earlier session context when missing; no cross-session triples or imputed bars. Historical inversion identities condition the cohort on a later event; this is not an ex-ante scan of every formed FVG or a predictive feature.
+
+Path uses open segment from snapshot close to directional target; distinguish full trigger traversal, partial overlap, excluded trigger. Exact trigger identity includes formation clock, direction and bounds. Count all geometry, not observed touched, and far edge not observed reached separately using contact timestamps through anchor. A unique other zone is not a unique trigger. Neither wick-only crossing nor a gap proves a tradable fill. No visual clarity adjudication.
+
+| Anchor | Frozen price references current / extended | Full trigger single, geometry current / extended | Untouched current / extended | Far edge current / extended |
+|---|---:|---:|---:|---:|
+| Formation | 9217 / 9122 | 377 / 21 | 3392 / 1649 | 2296 / 832 |
+| Inversion candle start | 10131 / 9992 | 289 / 26 | 1001 / 528 | 974 / 431 |
+| Last completed minute | 9985 / 9848 | 130 / 7 | 719 / 336 | 642 / 256 |
+
+Distinct inversions with at least one frozen target and full-zone unique trigger (geometry, untouched, far edge): formation current 123/1129/778, extended 15/928/528; inversion candle start current 86/319/327, extended 18/281/259; last minute current 41/233/228, extended 4/199/174. Current 2573 and extended 2493 inversions. Counts overlap and anchors need not select same targets. Targets reached by decision in current inventory: 148/347/201; retrospective only. No rule that these should be excluded preemptively. No automatic selection of anchor, target, model or timeframe. No historical performance or authorization.
+
+Tool fede_2026_asia_pm_preinversion_path.py; detailed ignored local output data/derived/fede_full_session/asia_pm_preinversion_path_inventory.json; public aggregate reports/fede_2026_asia_pm_preinversion_path_summary_2026-12-08.json. Tests cover reproduction, directional full/partial/excluded geometry, lifecycle cutoff, identity, and equal 1m anchors. Full suite not rerun. Next: source-chart adjudication of path origin and causal target selection; compare pre-inversion evidence in chronological manual packets without ranking on outcomes.
