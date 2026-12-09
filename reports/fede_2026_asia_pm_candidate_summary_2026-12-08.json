@@ -1,0 +1,32 @@
+{
+  "input_sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+  "observed_dates": 132,
+  "counts": {
+    "complete_prefix_dates": 132,
+    "prior_full_session_available_dates": 128,
+    "level_references": 520,
+    "reclaim_dates": 113,
+    "paired_dates": 112,
+    "window_reclaims": 152,
+    "prewindow_reclaims": 26,
+    "window_reclaims_with_strict_prior_penetration": 3,
+    "reclaims_with_pairs": 151,
+    "pairs": 1174,
+    "same_availability_pairs": 35,
+    "distinct_directional_penetration_reclaim_clocks": 151,
+    "distinct_paired_inversions": 1065
+  },
+  "pairs_by_timeframe": {
+    "1": 949,
+    "5": 181,
+    "15": 44
+  },
+  "scope": "MNQ only; 18:00-21:30 prefix; prior observed full 1380-minute session and 18:00-20:00 range; first reclaim per named level",
+  "body_close_historical_proxy": true,
+  "same_availability_not_ordering_proof": true,
+  "raw_prices_published": false,
+  "source_rules_adjudicated": false,
+  "smt_evaluated": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

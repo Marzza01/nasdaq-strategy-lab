@@ -216,3 +216,7 @@ Source visual correction: existing 07:47 and 08:30 primary frames directly inspe
 ## Asia PM coverage and HTF availability
 
 Asia PM raw timestamp coverage verified: 132/132 observed dates (May26-Nov25) each MNQ/NQ/ES, all 15 prep and 90 operation minutes; no duplicates. 15m at opening complete 132 each, 1H MNQ/NQ 132 and ES 125, current-session 4H unavailable at 20:00, prior observed 10-14 4H candidate complete 128 each. Offline coverage only; observed date convention is not exchange calendar validation. No raw prices published, no trend/target/entry promotion. See Fede_Asia_PM_Coverage_and_HTF_Availability_v1_2026-12-08.md.
+
+## Asia PM liquidity and IFVG inventory
+
+Asia PM separate MNQ geometry inventory from original 1m data: 132 contiguous 18:00-21:30 prefixes, 128 full previous observed references, 520 named levels; 152 in-window first reclaims / 151 distinct directional clocks, 1,174 pairs / 1,065 distinct inversions, 35 same-availability pairs. Historical strict-close proxy only. No weekly/swing/SMT/POI/target or execution adjudication; detailed prices remain Git-ignored locally. See Fede_Asia_PM_Liquidity_IFVG_Inventory_v1_2026-12-08.md.
