@@ -36,3 +36,9 @@ Remote clone of 7688bc5 into a new temporary directory: 2,027 tracked paths, fou
 ## Verified repository-only asset restoration
 
 Run python restore_repository_assets.py for a dry run; run python restore_repository_assets.py --apply to restore missing exact repository equivalents. The tool rejects paths outside the repository, verifies SHA-256 and size, does not download or overwrite existing files, and counts unresolved local-only rows. On the clean clone it restored 306 files, with one already present; the second dry run verified all 307 exact copies, zero conflicts and 213 local-only rows. This does not recover missing raw media, unapproved captions or market data from GitHub.
+
+## Private local asset pack (verified on 2026-12-08)
+
+The 213 manifest rows without exact GitHub equivalents have been preserved in a local ZIP with 207 distinct SHA-256-addressed payloads (3,805,585,323 payload bytes; 3,805,706,898 ZIP bytes). The source D: volume is physical disk 0 and C: is physical disk 1. The archive is outside the repository in the user's home folder NASDAQ_Strategy_Lab_Recovery. The market sample README permits private/internal research and backtesting but excludes redistribution and sharing; raw market and audiovisual assets remain outside Git. A separate physical disk in the same computer is not an off-device backup.
+
+Use python backup_local_assets.py build PATH_TO_PRIVATE_ZIP on an intact workspace, verify PATH_TO_PRIVATE_ZIP to check all payload hashes and the repository manifest, and restore PATH_TO_PRIVATE_ZIP --root PATH_TO_CLONE to restore missing bytes (including the explicitly inventoried parent-folder archives). Do not put the private ZIP in Git. A real restore from the pack recovered 213/213 paths in the GitHub clone, no conflicts; the earlier repository-only restore verified the other 307 rows. Four new synthetic tests and nine existing recovery/terminology tests passed. The source originals remain unchanged.

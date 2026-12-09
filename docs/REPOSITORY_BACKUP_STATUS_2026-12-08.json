@@ -70,5 +70,20 @@
     "local_only_rows": 213,
     "conflicts": 0,
     "idempotent_second_run": true
-  }
+  },
+  "private_local_pack": {
+    "filename": "nasdaq-private-local-assets-2026-12-08.zip",
+    "archive_bytes": 3805706898,
+    "manifest_paths": 213,
+    "unique_payloads": 207,
+    "payload_bytes": 3805585323,
+    "source_disk": 0,
+    "backup_disk": 1,
+    "verified": true,
+    "restored_from_pack": 213,
+    "restore_conflicts": 0,
+    "off_device": false,
+    "raw_payloads_uploaded": false
+  },
+  "private_pack_tool_tests_passed": 13
 }
