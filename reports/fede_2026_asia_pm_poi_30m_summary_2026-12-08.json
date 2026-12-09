@@ -1,0 +1,72 @@
+{
+  "source_hashes": {
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "context": "a392e1ab6337511cccc54369151fb4652f52bfac30b87d536ee31f92a5eea186",
+    "chronology": "efd426320b7c737cae6beea50841e178fabfe9af7a9d2a2ce4d51053245a4336",
+    "packets": "907e9b37798021da1143cb54d856e203e8ce2add51a54036b1bf2e1fd43557b3"
+  },
+  "counts": {
+    "dates": 132,
+    "prior_full_dates": 128,
+    "current_zone_count": 133,
+    "prior_zone_count_per_session": 1140,
+    "inversions": 2573,
+    "old_run_contact": 2348,
+    "old_postformation_contact": 2287,
+    "with_30m_run_contact": 1191,
+    "with_30m_current_contact": 223,
+    "with_30m_prior_contact": 1071,
+    "new_run_contact": 6,
+    "new_postformation_contact": 10,
+    "with_30m_postformation_contact": 1104,
+    "with_30m_contact_by_formation": 1030,
+    "with_30m_first_postformation_contact": 72,
+    "with_30m_near_edge_close_without_far_edge": 214,
+    "with_30m_late_formation_contact": 26,
+    "with_30m_run_contact_and_reclaim": 858,
+    "contact_associations": 1933
+  },
+  "by_archived_link": {
+    "linked": {
+      "inversions": 1065,
+      "old_run_contact": 947,
+      "old_postformation_contact": 917,
+      "with_30m_run_contact": 504,
+      "with_30m_current_contact": 20,
+      "with_30m_prior_contact": 494,
+      "new_run_contact": 5,
+      "new_postformation_contact": 6,
+      "with_30m_postformation_contact": 455,
+      "with_30m_contact_by_formation": 441,
+      "with_30m_first_postformation_contact": 24,
+      "with_30m_near_edge_close_without_far_edge": 74,
+      "with_30m_late_formation_contact": 0,
+      "with_30m_run_contact_and_reclaim": 475,
+      "contact_associations": 782
+    },
+    "unlinked": {
+      "inversions": 1508,
+      "old_run_contact": 1401,
+      "old_postformation_contact": 1370,
+      "with_30m_run_contact": 687,
+      "with_30m_current_contact": 203,
+      "with_30m_prior_contact": 577,
+      "new_run_contact": 1,
+      "new_postformation_contact": 4,
+      "with_30m_postformation_contact": 649,
+      "with_30m_contact_by_formation": 589,
+      "with_30m_first_postformation_contact": 48,
+      "with_30m_near_edge_close_without_far_edge": 140,
+      "with_30m_late_formation_contact": 26,
+      "with_30m_run_contact_and_reclaim": 383,
+      "contact_associations": 1151
+    }
+  },
+  "scope": "completed 30m zones in current 18:00 prefix and immediately previous full observed session, formation-frozen same-direction contact and separate later-formed diagnostic",
+  "source_poi_selected": false,
+  "reaction_rule_confirmed": false,
+  "calendar_certified": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

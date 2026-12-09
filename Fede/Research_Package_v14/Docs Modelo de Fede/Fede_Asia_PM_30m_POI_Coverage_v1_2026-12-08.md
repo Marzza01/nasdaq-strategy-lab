@@ -1,0 +1,15 @@
+# Asia PM 30m POI coverage supplement
+
+Date: 2026-12-08. Section 128 M1 original example broad bearish POI is compatible with completed 30m FVG; section 132 identifies missing 30m coverage in the section 117/126 Asia context inventories. This supplement closes that specific research coverage omission; no mandatory 30m POI or source-defined reaction rule.
+
+## Method
+
+Preserve previous inventories unchanged. Exact join of context, chronology and adjudication packet inversion identities; independently reproduce 1/5/15m strict-close historical inversions and trigger bounds from complete observed MNQ evening prefixes. Add 30m zones only, strict complete buckets anchored at 18:00 NY, current 18:00-21:30 prefix and immediately previous full observed session if available. Do not bridge incomplete sessions or presume exchange calendar certification. No earlier multi-session 30m coverage claim. 133 current zones in 132 prefixes and 1140 prior zones summed across 128 available prior sessions. Same hypothetical reversal direction. Freeze zone availability at lower FVG formation, observe contacts from the formation-frozen opposing run origin through historical inversion decision, compare original postformation inventory window. Require zone known before contact bar starts. Record first observed contact, previous contact/far-edge state, phase, decision close beyond near edge and far-edge reach. Separately record late-formed 30m zones with contact after formation but by decision; never merge them into the formation-frozen counts. Far-edge observation is not proof of traded path or a valid reaction. No intrabar ordering.
+
+## Results
+
+2573 inversion identities, 132 dates, 128 available previous full observed sessions. 1191 have 30m run-to-decision contacts (1933 zone/inversion associations), 223 current, 1071 prior (overlap). 1104 have postformation contact, 1030 contact by formation, 72 first observed contact after formation in the postformation window. 214 have at least one contact with decision close beyond near edge and no observed far-edge reach through decision. 858 have a 30m run contact plus an archived recovery. 26 have separate late-formed contact. Baseline 2348 run contacts rises to 2354 (+6); 2287 postformation rises to 2297 (+10). All are distinct historical inversion counts except explicitly labeled associations. No source selection, model label, or execution authority.
+
+## Reproduction
+
+fede_2026_asia_pm_poi_30m.py; local ignored data/derived/fede_full_session/asia_pm_poi_30m_inventory.json; aggregate reports/fede_2026_asia_pm_poi_30m_summary_2026-12-08.json. Input hashes in report. Targeted tests cover completed 30m buckets, cutoff, late formation separation, exact cohort reproduction and null selection. Full suite not rerun. No raw prices published. Existing B-2026 and source review gates unchanged. Next: identify missing source-supported target-reference coverage (the 1m M1 target and M2 management level versus the existing latest 5/15m target pivot inventory), with separate final/intermediate references; no automatic nearest-target rule.

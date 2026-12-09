@@ -1215,3 +1215,7 @@ Manual decision/abstention contract: source clock and precedence, explicit times
 ## 132. Source case review matrix
 
 Source case review matrix: 23 fields across M1/M2/M3; 8 example supported, 9 approximate local matches, 6 unresolved. All 23 actual decision-time assertions null; three cases abstain_or_review. M2 source mentions poor prior M1 trade: possible session budget conflict, no verified fill or earlier opportunity status. Missing 30m POI research coverage identified; original 30s M3 data still unavailable. See Fede_2026_Source_Case_Review_Matrix_v1_2026-12-08.md.
+
+## 133. Asia PM 30m POI coverage
+
+30m POI coverage supplement: 2573 inversions, 1191 with same-direction run contact (1933 associations), 1104 postformation, 6/10 new run/postformation coverage, 26 separate late-formed contacts. Current/prior completed 30m buckets; no source selection or execution. See Fede_Asia_PM_30m_POI_Coverage_v1_2026-12-08.md.
