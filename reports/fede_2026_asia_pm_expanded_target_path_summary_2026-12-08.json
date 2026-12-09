@@ -1,0 +1,96 @@
+{
+  "source_hashes": {
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "context": "a392e1ab6337511cccc54369151fb4652f52bfac30b87d536ee31f92a5eea186"
+  },
+  "counts": {
+    "dates": 132,
+    "dates_with_full_prior": 128,
+    "inversions": 2573,
+    "inversions_prior_unavailable": 80,
+    "inversions_without_target": 16,
+    "target_price_inversions": 14819,
+    "observed_unreached_target_price_inversions": 9860
+  },
+  "unreached_path_counts": {
+    "current": {
+      "geometric": {
+        "unreached_prices_reviewed": 9860,
+        "same_tf_single": 633,
+        "any_tf_single": 4284,
+        "multiple_tf_single": 943,
+        "alternative_only": 3651,
+        "inversions_with_any_tf_single": 1279
+      },
+      "untouched": {
+        "unreached_prices_reviewed": 9860,
+        "same_tf_single": 1960,
+        "any_tf_single": 5078,
+        "multiple_tf_single": 2715,
+        "alternative_only": 3118,
+        "inversions_with_any_tf_single": 1411
+      },
+      "far_edge_not_reached": {
+        "unreached_prices_reviewed": 9860,
+        "same_tf_single": 1953,
+        "any_tf_single": 5695,
+        "multiple_tf_single": 3058,
+        "alternative_only": 3742,
+        "inversions_with_any_tf_single": 1576
+      }
+    },
+    "current_plus_prior": {
+      "geometric": {
+        "unreached_prices_reviewed": 9728,
+        "same_tf_single": 103,
+        "any_tf_single": 1169,
+        "multiple_tf_single": 200,
+        "alternative_only": 1066,
+        "inversions_with_any_tf_single": 759
+      },
+      "untouched": {
+        "unreached_prices_reviewed": 9728,
+        "same_tf_single": 1531,
+        "any_tf_single": 5198,
+        "multiple_tf_single": 2492,
+        "alternative_only": 3667,
+        "inversions_with_any_tf_single": 1907
+      },
+      "far_edge_not_reached": {
+        "unreached_prices_reviewed": 9728,
+        "same_tf_single": 1254,
+        "any_tf_single": 4637,
+        "multiple_tf_single": 2243,
+        "alternative_only": 3383,
+        "inversions_with_any_tf_single": 1974
+      }
+    }
+  },
+  "same_tf_history_sensitivity": {
+    "geometric": {
+      "paired_unreached_prices": 9728,
+      "count_changed": 9190,
+      "single_lost": 566,
+      "single_gained": 43
+    },
+    "untouched": {
+      "paired_unreached_prices": 9728,
+      "count_changed": 4454,
+      "single_lost": 850,
+      "single_gained": 441
+    },
+    "far_edge_not_reached": {
+      "paired_unreached_prices": 9728,
+      "count_changed": 5348,
+      "single_lost": 1058,
+      "single_gained": 385
+    }
+  },
+  "scope": "all archived directional target-price/inversion combinations; current prefix and optional immediately previous complete observed session; 1/2/3/5/15m full buckets; observed lifecycle through decision",
+  "prior_missing_not_zero": true,
+  "geometric_single_not_visual_clarity": true,
+  "source_rule_adjudicated": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

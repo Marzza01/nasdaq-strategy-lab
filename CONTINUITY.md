@@ -256,3 +256,7 @@ Asia PM 2573 inversion structure sensitivity, six 1m/5m/15m width1/2 configs; 67
 ## Asia PM multi-session HTF sensitivity
 
 Asia PM multi-session HTF: up to ten prior observed full sessions, 92/132 dates at full depth. 2283/2573 sufficient 4H in some config, 1213 aligned, 1147 opposed, 319 both; width1 boundary policy differs 991 (57 opposed), width2 differs 2034. No cross-gap continuous-clock claim, no calendar or chart alignment certification, no source direction or execution promotion. See Fede_Asia_PM_Multisession_HTF_v1_2026-12-08.md.
+
+## Asia PM expanded target path
+
+Asia PM expanded path: all 2573 inversions, 14819 archived price/inversion targets, 9860 observed-unreached, 9728 paired with prior full session. 1/2/3/5/15m paths, three lifecycle definitions, same-TF counts change 9190/4454/5348 under extended history. No visual clarity, target/timeframe selection, source rule promotion or execution. 15 targeted tests passed. See Fede_Asia_PM_Expanded_Target_Path_v1_2026-12-08.md.
