@@ -1,0 +1,82 @@
+{
+  "input_sha256": {
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "ES": "4915d35d7de73bfcc9c5be8dbecfac0aef78611e83e3a7266c690be65f105e84"
+  },
+  "counts": {
+    "dates": 132,
+    "all_three_contiguous_prefixes": 125,
+    "all_three_full_prior_sessions": 121,
+    "reclaim_references": 152,
+    "ifvg_associations": 1174,
+    "nq_es_one_sided_at_reclaim": 74,
+    "nq_es_one_sided_associations": 360
+  },
+  "states_by_market_pair": {
+    "NQ_ES": {
+      "penetration": {
+        "both": 56,
+        "first_only": 78,
+        "neither": 6,
+        "second_only": 3,
+        "unavailable": 9
+      },
+      "reclaim": {
+        "both": 64,
+        "first_only": 71,
+        "neither": 5,
+        "second_only": 3,
+        "unavailable": 9
+      },
+      "ifvg": {
+        "both": 736,
+        "first_only": 357,
+        "neither": 5,
+        "unavailable": 73,
+        "second_only": 3
+      }
+    },
+    "MNQ_ES": {
+      "penetration": {
+        "both": 59,
+        "first_only": 84,
+        "unavailable": 9
+      },
+      "reclaim": {
+        "both": 67,
+        "first_only": 76,
+        "unavailable": 9
+      },
+      "ifvg": {
+        "both": 739,
+        "first_only": 362,
+        "unavailable": 73
+      }
+    },
+    "MNQ_NQ": {
+      "penetration": {
+        "both": 142,
+        "first_only": 10
+      },
+      "reclaim": {
+        "both": 143,
+        "first_only": 9
+      },
+      "ifvg": {
+        "both": 1166,
+        "first_only": 8
+      }
+    }
+  },
+  "scope": "fixed corresponding prior full observed session or 18:00-20:00 range extremes; cumulative strict wick breaches by cutoff",
+  "missing_prefix_policy": "whole 18:00-21:30 prefix completeness is offline cohort filter, not live information",
+  "mnq_nq_not_independent_confirmation": true,
+  "swing_matching_adjudicated": false,
+  "direction_adjudicated": false,
+  "objective_expiry_adjudicated": false,
+  "definitive_2026_smt_confirmed": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

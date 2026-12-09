@@ -1128,3 +1128,7 @@ Asia PM raw timestamp coverage verified: 132/132 observed dates (May26-Nov25) ea
 ## 110. Asia PM liquidity and IFVG inventory
 
 Asia PM separate MNQ geometry inventory from original 1m data: 132 contiguous 18:00-21:30 prefixes, 128 full previous observed references, 520 named levels; 152 in-window first reclaims / 151 distinct directional clocks, 1,174 pairs / 1,065 distinct inversions, 35 same-availability pairs. Historical strict-close proxy only. No weekly/swing/SMT/POI/target or execution adjudication; detailed prices remain Git-ignored locally. See Fede_Asia_PM_Liquidity_IFVG_Inventory_v1_2026-12-08.md.
+
+## 111. Asia PM cross-market SMT inventory
+
+Asia PM fixed-reference SMT sensitivity: 152 MNQ reclaim references and 1,174 IFVG associations, NQ/ES one-sided at 74 reclaims and 360 associations; nine reclaim references unavailable, 73 associations unavailable. 125/132 common contiguous prefixes, 121 full prior sessions in common; offline cohort filter. Compare own-market corresponding levels at causal cutoffs, no future breach promotion. MNQ/NQ not independent. No swing matching, direction, expiry or source confirmation. Detailed data local only. See Fede_Asia_PM_SMT_Cross_Market_Inventory_v1_2026-12-08.md.

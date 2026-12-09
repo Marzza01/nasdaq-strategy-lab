@@ -18,9 +18,9 @@ OPEN=120
 END=210
 TFS=(1,5,15)
 
-def load():
+def load(path=DATA):
     rows={}
-    with DATA.open(encoding="utf-8-sig",newline="") as f:
+    with path.open(encoding="utf-8-sig",newline="") as f:
         for r in csv.DictReader(f):
             t=datetime.fromisoformat(r["timestamp"])
             if t.utcoffset() is None or t.second or t.microsecond:
