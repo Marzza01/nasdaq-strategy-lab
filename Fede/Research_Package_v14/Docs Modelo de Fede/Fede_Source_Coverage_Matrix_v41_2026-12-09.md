@@ -82,3 +82,7 @@ Day13 primary visual reconciliation: recovered original 1080p video; 14 inspecte
 ## Addendum ? Day09 original video recovered (section 144)
 
 Day09 primary visual reconciliation: 13 samples; written close criterion and conflicting BOS terminology distinguished from continuation/MSS drawing. February 4H wick-before-close MSS visually compatible with Day13 (not independent). Creator-low role supported by ASR, internal/external schematic and unusual-displacement exception documented; exact selection and thresholds unresolved. 30 existing focused tests passed. No detector change or 2026 promotion. See Fede_Day09_Structure_Breaks_Primary_Visual_Reconciliation_v1_2026-12-09.md.
+
+## Addendum ? Day26 original video recovered (section 146)
+
+Day26 primary visual reconciliation: original 1080p recovered, 17 inspected samples (16 usable). MNQ/MES micro families visible; Feb21 MNQ 3m protected-high context, two SMT endpoints, local break, second POI and target crossed. Feb21 MNQ vs March7 MES at 17:15/20 explicitly unsynchronized viewport/TF. Objective expiry supported by ASR plus visible target crossing; protected-swing lifecycle, exact endpoint and pairing still unresolved. 53 focused tests passed; no detector change or 2026 promotion. See Fede_Day26_SMT_Protected_High_Primary_Visual_Reconciliation_v1_2026-12-09.md.
