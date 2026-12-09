@@ -1096,3 +1096,7 @@ Cross-model matrix compares the three sampled examples (74 views). Added review_
 ## 102. VPR/BPR caption reconciliation
 
 27/27 caption tracks scanned: 30 matching cues, five tracks, nine VPR and one BPR rolling-caption groups; no searched expansion text. All five source reviews reconciled. B/V spelling variation can be systematic in Spanish ASR, so recurring VPR spelling is not proof of an independent concept, and adjacent BPR/VPR captions establish neither semantic distinction nor equivalence. Preserve literal labels; no detector or 2026 authorization. See reports/fede_vpr_bpr_caption_inventory_2026-12-08.json. Earlier source-scan absence and assertions of distinct concepts are superseded; no independent audio or chart confirmation.
+
+## 103. FVG/POI selection sensitivity
+
+POI/FVG sensitivity: 65 existing causal path rows, 13 event/target cases (seven proxy variants, six unique sweeps). Count definition changes candidate TF set in 12/13 cases; same-trigger-TF single-gap count 2/10/3 for geometric/untouched/not-fully-filled. Historical same-timeframe confirmation is distinct from HTF POI plus LTF entry; 10/13 cases need new confirmation review for alternative TFs. No ranking, source-rule promotion, signal or backtest. See Fede_FVG_POI_Selection_Sensitivity_v1_2026-12-08.md. F01-03/F01-07 remain PARTIAL.
