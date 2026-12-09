@@ -821,3 +821,7 @@ Management reconciliation separates the two historical 2024 plans, 2025 Day15/17
 ### 2026-12-08 - Asia evening window visual resolution
 
 Source visual correction: existing 07:47 and 08:30 primary frames directly inspected; 08:30 explicitly shows 20:00-21:30 ASIA and 09:30-11:00 NY AM in New York time. AM/PM source ambiguity RESOLVED. Legacy 08:00-09:30 morning labels not source Asia; 167/423 execution rows, 1/7 priority variants, 132/264 context rows affected (overlapping tables). Added source-scoped schedule, preparation and DST tests, hash-verified impact report. Legacy gate unchanged and evening pipeline/data/trading-date migration pending; no relabeling, signal or replay. Historical Daily Bias not promoted. See Fede_2026_Asia_PM_Visual_Resolution_v1_2026-12-08.md. 77 focused tests passed.
+
+### 2026-12-08 - Asia PM coverage and HTF availability
+
+Asia PM raw timestamp coverage verified: 132/132 observed dates (May26-Nov25) each MNQ/NQ/ES, all 15 prep and 90 operation minutes; no duplicates. 15m at opening complete 132 each, 1H MNQ/NQ 132 and ES 125, current-session 4H unavailable at 20:00, prior observed 10-14 4H candidate complete 128 each. Offline coverage only; observed date convention is not exchange calendar validation. No raw prices published, no trend/target/entry promotion. See Fede_Asia_PM_Coverage_and_HTF_Availability_v1_2026-12-08.md.
