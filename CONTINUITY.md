@@ -311,3 +311,7 @@ Source case review matrix: 23 fields across M1/M2/M3; 8 example supported, 9 app
 ## Asia PM 30m POI coverage
 
 30m POI coverage supplement: 2573 inversions, 1191 with same-direction run contact (1933 associations), 1104 postformation, 6/10 new run/postformation coverage, 26 separate late-formed contacts. Current/prior completed 30m buckets; no source selection or execution. See Fede_Asia_PM_30m_POI_Coverage_v1_2026-12-08.md.
+
+## Asia PM 1m target and intermediate references
+
+1m target supplement: 2573 inversions, 2490 with unreached 1m prices, 2281 with new unreached price refs; merged coverage 2551->2571, 104 same-price disagreements preserved. 2456 with distinct intermediate/final pairs (45794 price pairs). No source selection or BE authorization. See Fede_Asia_PM_1m_Target_and_Intermediate_References_v1_2026-12-08.md.

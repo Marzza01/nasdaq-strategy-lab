@@ -1,0 +1,72 @@
+{
+  "source_hashes": {
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "context": "a392e1ab6337511cccc54369151fb4652f52bfac30b87d536ee31f92a5eea186",
+    "packets": "907e9b37798021da1143cb54d856e203e8ce2add51a54036b1bf2e1fd43557b3"
+  },
+  "dates": 132,
+  "counts": {
+    "inversions": 2573,
+    "with_1m_directional": 2537,
+    "with_1m_unreached_since_origin": 2490,
+    "with_1m_unreached_since_available": 2490,
+    "with_1m_unreached_at_formation": 2555,
+    "with_new_1m_unreached_price": 2281,
+    "with_old_unreached": 2551,
+    "with_merged_unreached": 2571,
+    "new_coverage": 20,
+    "lost_coverage_conservative_merge": 0,
+    "with_reach_disagreement_same_price": 104,
+    "with_newly_confirmed_unreached_1m": 441,
+    "with_distinct_intermediate_final_pair": 2456,
+    "1m_unreached_price_associations": 13358,
+    "new_1m_unreached_price_associations": 10139,
+    "intermediate_final_pairs": 45794
+  },
+  "by_archived_link": {
+    "linked": {
+      "inversions": 1065,
+      "with_1m_directional": 1059,
+      "with_1m_unreached_since_origin": 1039,
+      "with_1m_unreached_since_available": 1039,
+      "with_1m_unreached_at_formation": 1059,
+      "with_new_1m_unreached_price": 990,
+      "with_old_unreached": 1065,
+      "with_merged_unreached": 1065,
+      "new_coverage": 0,
+      "lost_coverage_conservative_merge": 0,
+      "with_reach_disagreement_same_price": 62,
+      "with_newly_confirmed_unreached_1m": 169,
+      "with_distinct_intermediate_final_pair": 1039,
+      "1m_unreached_price_associations": 7148,
+      "new_1m_unreached_price_associations": 5674,
+      "intermediate_final_pairs": 25472
+    },
+    "unlinked": {
+      "inversions": 1508,
+      "with_1m_directional": 1478,
+      "with_1m_unreached_since_origin": 1451,
+      "with_1m_unreached_since_available": 1451,
+      "with_1m_unreached_at_formation": 1496,
+      "with_new_1m_unreached_price": 1291,
+      "with_old_unreached": 1486,
+      "with_merged_unreached": 1506,
+      "new_coverage": 20,
+      "lost_coverage_conservative_merge": 0,
+      "with_reach_disagreement_same_price": 42,
+      "with_newly_confirmed_unreached_1m": 272,
+      "with_distinct_intermediate_final_pair": 1417,
+      "1m_unreached_price_associations": 6210,
+      "new_1m_unreached_price_associations": 4465,
+      "intermediate_final_pairs": 20322
+    }
+  },
+  "scope": "all confirmed strict 1m pivots widths 1/2 from current observed 18:00 prefix; favorable price references at formation and decision; conservative exact-price merge with archived targets; distinct 1m intermediate and archived final price pairs",
+  "historical_inversion_conditioned_cohort": true,
+  "pair_geometry_not_management_rule": true,
+  "source_target_selected": false,
+  "break_even_rule_confirmed": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
