@@ -1211,3 +1211,7 @@ Subminute coverage: 519825 actual 10s bars -> 173207 complete 30s, 105 partial d
 ## 131. Model decision and abstention contract
 
 Manual decision/abstention contract: source clock and precedence, explicit timestamped evidence, shared/model-specific review conditions, coverage assertion, session/day status, conservative missed/multiple-opportunity blockers. All 2573 archived null-manual packets remain abstain_or_review; no automatic model labels or execution. 21 focused tests passed. See Fede_2026_Model_Decision_Abstention_Contract_v1_2026-12-08.md.
+
+## 132. Source case review matrix
+
+Source case review matrix: 23 fields across M1/M2/M3; 8 example supported, 9 approximate local matches, 6 unresolved. All 23 actual decision-time assertions null; three cases abstain_or_review. M2 source mentions poor prior M1 trade: possible session budget conflict, no verified fill or earlier opportunity status. Missing 30m POI research coverage identified; original 30s M3 data still unavailable. See Fede_2026_Source_Case_Review_Matrix_v1_2026-12-08.md.

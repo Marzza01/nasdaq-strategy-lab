@@ -1,0 +1,430 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "input_hashes": {
+    "fede_2026_subminute_coverage_2026-12-08.json": "70863ed3c3276258fc9bc822cdfce97d62eaaf122196e7a6c935f3e606f5ae50",
+    "fede_2026_m1_poi_target_crosscheck_2026-12-08.json": "45b814824279371123f9aa15bfdcd4b99b082bec2279af27a4c94b027f80c42a",
+    "Fede_IFVG_2026_M1_Sequence_Review_v1_2026-12-08.md": "a47f1db7c4ba8c66bbdb75279e442c38e5de118b25d688ffa191a374fd11eeb0",
+    "fede_2026_m2_poi_target_crosscheck_2026-12-08.json": "f7252a838aac46587b072673c57075ce46c53b48c08c0b92524a8857daf0eac7",
+    "Fede_IFVG_2026_M2_Sequence_Review_v1_2026-12-08.md": "1479c361a5efd1f300715b5e4b7f3944378658485a18d7baf73068239bd7a6f0",
+    "fede_2026_m3_poi_target_crosscheck_2026-12-08.json": "d7e97d0d1b73a71533bbbb90d3bcf174b328a98de1291b32c772697c3d0f77ee",
+    "Fede_IFVG_2026_M3_Sequence_Review_v1_2026-12-08.md": "e5153d9261fe12f529c52c23d386e9129e523ae44a7689990ed2a8dc2df58bc6"
+  },
+  "cases": {
+    "M1": {
+      "date": "2026-08-17",
+      "cut": "09:33",
+      "seconds": 60,
+      "cut_kind": "historical_strict_close_comparator",
+      "fields": {
+        "liquidity_selection": {
+          "status": "approximate_local_match",
+          "video_offsets": "19:30-19:46",
+          "observation": "Two illustrative highs 09:10/09:27; first breaches 09:25/09:30.",
+          "remaining_blocker": "Neither high uniquely identified by source.",
+          "local_market_observation_available_by": "09:33",
+          "decision_time_assertion": null
+        },
+        "poi_reaction": {
+          "status": "approximate_local_match",
+          "video_offsets": "19:21-19:39",
+          "observation": "30m bearish gap known 09:00, contact by 09:31, close below by 09:32.",
+          "remaining_blocker": "Exact source lower edge and qualifying reaction not certified.",
+          "local_market_observation_available_by": "09:32",
+          "decision_time_assertion": null
+        },
+        "ifvg_invalidation": {
+          "status": "unresolved",
+          "video_offsets": "19:30-19:46",
+          "observation": "Two historical 1m inversions at the same completed close.",
+          "remaining_blocker": "Selected gap and first accepted wick/body trigger unresolved.",
+          "local_market_observation_available_by": "09:33",
+          "decision_time_assertion": null
+        },
+        "target_selection": {
+          "status": "approximate_local_match",
+          "video_offsets": "18:57-19:15;19:42",
+          "observation": "08:49 low known 08:51/08:52; observed unreached through comparator.",
+          "remaining_blocker": "Exact reference price and rule for ranking targets unresolved.",
+          "local_market_observation_available_by": "09:33",
+          "decision_time_assertion": null
+        },
+        "path_clarity": {
+          "status": "unresolved",
+          "video_offsets": "19:30-19:46",
+          "observation": "Narration describes one invalidated FVG; local full-prefix count is two.",
+          "remaining_blocker": "Source leg origin and zone eligibility unresolved.",
+          "local_market_observation_available_by": "09:33",
+          "decision_time_assertion": null
+        },
+        "htf_context_reviewed": {
+          "status": "source_example_supported",
+          "video_offsets": "19:11-19:36",
+          "observation": "Bearish context and higher timeframe views described.",
+          "remaining_blocker": "No independently reconstructed source-selected swings or causal bias.",
+          "local_market_observation_available_by": null,
+          "decision_time_assertion": null
+        },
+        "opening_manipulation": {
+          "status": "source_example_supported",
+          "video_offsets": "19:30-19:46",
+          "observation": "Opening spike into upper POI and bearish displacement illustrated.",
+          "remaining_blocker": "Exact selected highs and manipulation definition not fixed.",
+          "local_market_observation_available_by": "09:33",
+          "decision_time_assertion": null
+        }
+      },
+      "session_review": {
+        "day_suitable": "unresolved",
+        "trade_taken": "unresolved",
+        "earlier_opportunities": "unresolved",
+        "note": "Source labels the teaching example; no complete decision-time session ledger."
+      },
+      "data_review": "local_1m_geometry_compatible_exact_feed_unverified",
+      "contract_result": {
+        "ny_calendar_date": "2026-08-17",
+        "source_window": "ny_am_0930_1100",
+        "status": "abstain_or_review",
+        "candidate_for_review": null,
+        "blockers": [
+          "session_trade_status_unresolved",
+          "day_conditions_unresolved",
+          "trigger_data_not_reconciled",
+          "opportunity_review_unresolved"
+        ],
+        "opportunities": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "condition_states": {
+          "M1": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "opening_manipulation": "unresolved"
+          },
+          "M2": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "expansion": "unresolved",
+            "pullback": "unresolved",
+            "continuation": "unresolved"
+          },
+          "M3": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "retracement": "unresolved"
+          }
+        },
+        "trigger_seconds": 60,
+        "coverage_state": null,
+        "source_precedence": "session_trade_status_unresolved",
+        "manual_assertions_not_independently_verified": true,
+        "engineering_policy": true,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "source_label_is_not_live_adjudication": true
+    },
+    "M2": {
+      "date": "2026-08-19",
+      "cut": "09:47",
+      "seconds": 60,
+      "cut_kind": "historical_strict_close_comparator",
+      "fields": {
+        "liquidity_selection": {
+          "status": "unresolved",
+          "video_offsets": "17:18-17:45",
+          "observation": "Continuation narrative does not require an identical M1 sweep.",
+          "remaining_blocker": "No selected prior sweep reference or adjudicated absence.",
+          "local_market_observation_available_by": null,
+          "decision_time_assertion": null
+        },
+        "poi_reaction": {
+          "status": "approximate_local_match",
+          "video_offsets": "17:18-17:45",
+          "observation": "5m bearish POI and 1m gap both available 09:45; contact by 09:46.",
+          "remaining_blocker": "Drawn POI lower boundary differs; reaction rule unresolved.",
+          "local_market_observation_available_by": "09:47",
+          "decision_time_assertion": null
+        },
+        "ifvg_invalidation": {
+          "status": "approximate_local_match",
+          "video_offsets": "17:38-17:54",
+          "observation": "Marked 1m zone compatible with prior wick and later strict close.",
+          "remaining_blocker": "No explicit rejection of wick-only or verified first accepted trigger.",
+          "local_market_observation_available_by": "09:47",
+          "decision_time_assertion": null
+        },
+        "target_selection": {
+          "status": "approximate_local_match",
+          "video_offsets": "17:24-17:45;18:01",
+          "observation": "07:45 5m low known 07:55/08:00; separate 09:42 1m intermediate level.",
+          "remaining_blocker": "Exact target rank and drawing offset unresolved.",
+          "local_market_observation_available_by": "09:47",
+          "decision_time_assertion": null
+        },
+        "path_clarity": {
+          "status": "unresolved",
+          "video_offsets": "17:35",
+          "observation": "Single FVG narrated; one same-close local inversion.",
+          "remaining_blocker": "Same-close count does not establish full selected path.",
+          "local_market_observation_available_by": null,
+          "decision_time_assertion": null
+        },
+        "htf_context_reviewed": {
+          "status": "source_example_supported",
+          "video_offsets": "17:18-17:38",
+          "observation": "Higher context and 5m POI reviewed in teaching example.",
+          "remaining_blocker": "No causal source-selected HTF direction reconstruction.",
+          "local_market_observation_available_by": null,
+          "decision_time_assertion": null
+        },
+        "expansion": {
+          "status": "source_example_supported",
+          "video_offsets": "17:18-17:38",
+          "observation": "Source identifies directional expansion before pullback.",
+          "remaining_blocker": "Quantitative start/end and structure selection unresolved.",
+          "local_market_observation_available_by": null,
+          "decision_time_assertion": null
+        },
+        "pullback": {
+          "status": "source_example_supported",
+          "video_offsets": "17:38-17:45",
+          "observation": "Source identifies retracement into marked area.",
+          "remaining_blocker": "No exact source-eligible pullback definition.",
+          "local_market_observation_available_by": null,
+          "decision_time_assertion": null
+        },
+        "continuation": {
+          "status": "source_example_supported",
+          "video_offsets": "17:35-17:54",
+          "observation": "Source labels illustrative bearish continuation.",
+          "remaining_blocker": "Future continuation outcome cannot certify a decision-time assertion.",
+          "local_market_observation_available_by": null,
+          "decision_time_assertion": null
+        }
+      },
+      "session_review": {
+        "day_suitable": "unresolved",
+        "trade_taken": "unresolved",
+        "earlier_opportunities": "unresolved",
+        "note": "At 17:00 the source mentions a poor M1 trade on the M2 example date. This raises a budget conflict if executed; exact prior execution and timing not independently verified. Do not infer M1 no_entry or missed."
+      },
+      "data_review": "local_1m_geometry_compatible_exact_feed_unverified",
+      "contract_result": {
+        "ny_calendar_date": "2026-08-19",
+        "source_window": "ny_am_0930_1100",
+        "status": "abstain_or_review",
+        "candidate_for_review": null,
+        "blockers": [
+          "session_trade_status_unresolved",
+          "day_conditions_unresolved",
+          "trigger_data_not_reconciled",
+          "opportunity_review_unresolved"
+        ],
+        "opportunities": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "condition_states": {
+          "M1": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "opening_manipulation": "unresolved"
+          },
+          "M2": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "expansion": "unresolved",
+            "pullback": "unresolved",
+            "continuation": "unresolved"
+          },
+          "M3": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "retracement": "unresolved"
+          }
+        },
+        "trigger_seconds": 60,
+        "coverage_state": null,
+        "source_precedence": "session_trade_status_unresolved",
+        "manual_assertions_not_independently_verified": true,
+        "engineering_policy": true,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "source_label_is_not_live_adjudication": true
+    },
+    "M3": {
+      "date": "2026-08-20",
+      "cut": "09:55",
+      "seconds": 30,
+      "cut_kind": "context_cut_not_trigger",
+      "fields": {
+        "liquidity_selection": {
+          "status": "approximate_local_match",
+          "video_offsets": "13:53-14:48",
+          "observation": "09:20 low; breach 09:52, recovery 09:53; 1m and 5m close differ.",
+          "remaining_blocker": "Exact source sweep/reclaim timeframe rule unresolved.",
+          "local_market_observation_available_by": "09:55",
+          "decision_time_assertion": null
+        },
+        "poi_reaction": {
+          "status": "approximate_local_match",
+          "video_offsets": "14:40-14:55",
+          "observation": "5m bullish FVG known 08:55, contact by 09:54.",
+          "remaining_blocker": "Exact upper edge and qualifying reaction unresolved.",
+          "local_market_observation_available_by": "09:54",
+          "decision_time_assertion": null
+        },
+        "ifvg_invalidation": {
+          "status": "unresolved",
+          "video_offsets": "14:48-15:28",
+          "observation": "Retrospective 30s zone, wick/body geometry; only minute comparator.",
+          "remaining_blocker": "Missing original subminute OHLC and first accepted trigger.",
+          "local_market_observation_available_by": null,
+          "decision_time_assertion": null
+        },
+        "target_selection": {
+          "status": "approximate_local_match",
+          "video_offsets": "15:15-15:28",
+          "observation": "09:48 high known 09:50 in width 1; unreached through context cut.",
+          "remaining_blocker": "Tool endpoint changes and exact selected objective unresolved.",
+          "local_market_observation_available_by": "09:55",
+          "decision_time_assertion": null
+        },
+        "path_clarity": {
+          "status": "unresolved",
+          "video_offsets": "14:55-15:28",
+          "observation": "30s marked zone; no independent path reconstruction.",
+          "remaining_blocker": "Need verified 30s bars and source path definition.",
+          "local_market_observation_available_by": null,
+          "decision_time_assertion": null
+        },
+        "htf_context_reviewed": {
+          "status": "source_example_supported",
+          "video_offsets": "13:28-14:48",
+          "observation": "Source describes bearish overall context with bullish retracement.",
+          "remaining_blocker": "No universal countertrend rule or causal swing selection.",
+          "local_market_observation_available_by": null,
+          "decision_time_assertion": null
+        },
+        "retracement": {
+          "status": "source_example_supported",
+          "video_offsets": "11:51-12:39;13:53-15:28",
+          "observation": "Source labels example as retracement.",
+          "remaining_blocker": "Earlier opportunities and precise fallback eligibility not adjudicated.",
+          "local_market_observation_available_by": null,
+          "decision_time_assertion": null
+        }
+      },
+      "session_review": {
+        "day_suitable": "unresolved",
+        "trade_taken": "unresolved",
+        "earlier_opportunities": "unresolved",
+        "note": "Source labels the teaching example; no complete decision-time session ledger."
+      },
+      "data_review": "original_30s_unavailable",
+      "contract_result": {
+        "ny_calendar_date": "2026-08-20",
+        "source_window": "ny_am_0930_1100",
+        "status": "abstain_or_review",
+        "candidate_for_review": null,
+        "blockers": [
+          "session_trade_status_unresolved",
+          "day_conditions_unresolved",
+          "trigger_data_not_reconciled",
+          "opportunity_review_unresolved"
+        ],
+        "opportunities": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "condition_states": {
+          "M1": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "opening_manipulation": "unresolved"
+          },
+          "M2": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "expansion": "unresolved",
+            "pullback": "unresolved",
+            "continuation": "unresolved"
+          },
+          "M3": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "retracement": "unresolved"
+          }
+        },
+        "trigger_seconds": 30,
+        "coverage_state": null,
+        "source_precedence": "session_trade_status_unresolved",
+        "manual_assertions_not_independently_verified": true,
+        "engineering_policy": true,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "source_label_is_not_live_adjudication": true
+    }
+  },
+  "field_counts": {
+    "approximate_local_match": 9,
+    "unresolved": 6,
+    "source_example_supported": 8,
+    "fields": 23
+  },
+  "source_examples": 3,
+  "decision_time_assertions": 0,
+  "ready_cases": 0,
+  "retrospective_only": true,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false
+}
