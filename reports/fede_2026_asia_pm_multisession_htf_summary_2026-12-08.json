@@ -1,0 +1,196 @@
+{
+  "source_hashes": {
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "structure": "bbaf09b0efa85658b32bf79929e5143c6ba483f7b28765c00d11b14f58105a0c"
+  },
+  "counts": {
+    "dates": 132,
+    "dates_with_ten_full_prior_sessions": 92,
+    "inversions": 2573,
+    "any_4h_sufficient": 2283,
+    "any_4h_aligned": 1213,
+    "any_4h_opposed": 1147,
+    "4h_both_aligned_and_opposed": 319
+  },
+  "history_dates_by_count": {
+    "0": 4,
+    "1": 4,
+    "2": 4,
+    "3": 4,
+    "4": 4,
+    "5": 4,
+    "6": 4,
+    "7": 4,
+    "8": 4,
+    "9": 4,
+    "10": 92
+  },
+  "configurations": {
+    "15m_w1_within_session": {
+      "inversions": 2573,
+      "state_insufficient": 69,
+      "state_changed_since_open": 860,
+      "aligned": 652,
+      "opposed": 918,
+      "state_lower_highs_lows": 861,
+      "state_mixed_or_equal": 934,
+      "state_higher_highs_lows": 709
+    },
+    "15m_w1_adjacent_observed_buckets": {
+      "inversions": 2573,
+      "state_insufficient": 69,
+      "state_changed_since_open": 878,
+      "aligned": 629,
+      "opposed": 925,
+      "state_lower_highs_lows": 841,
+      "state_mixed_or_equal": 950,
+      "state_higher_highs_lows": 713
+    },
+    "15m_w2_within_session": {
+      "inversions": 2573,
+      "state_insufficient": 80,
+      "state_changed_since_open": 650,
+      "aligned": 704,
+      "opposed": 801,
+      "state_higher_highs_lows": 656,
+      "state_mixed_or_equal": 988,
+      "state_lower_highs_lows": 849
+    },
+    "15m_w2_adjacent_observed_buckets": {
+      "inversions": 2573,
+      "state_insufficient": 80,
+      "state_changed_since_open": 569,
+      "aligned": 727,
+      "opposed": 824,
+      "state_lower_highs_lows": 797,
+      "state_mixed_or_equal": 942,
+      "state_higher_highs_lows": 754
+    },
+    "60m_w1_within_session": {
+      "inversions": 2573,
+      "state_insufficient": 80,
+      "state_changed_since_open": 135,
+      "aligned": 666,
+      "opposed": 684,
+      "state_mixed_or_equal": 1143,
+      "state_higher_highs_lows": 784,
+      "state_lower_highs_lows": 566
+    },
+    "60m_w1_adjacent_observed_buckets": {
+      "inversions": 2573,
+      "state_insufficient": 80,
+      "state_changed_since_open": 127,
+      "aligned": 745,
+      "opposed": 727,
+      "state_mixed_or_equal": 1021,
+      "state_higher_highs_lows": 741,
+      "state_lower_highs_lows": 731
+    },
+    "60m_w2_within_session": {
+      "inversions": 2573,
+      "state_insufficient": 100,
+      "state_changed_since_open": 0,
+      "aligned": 641,
+      "opposed": 702,
+      "state_mixed_or_equal": 1130,
+      "state_higher_highs_lows": 676,
+      "state_lower_highs_lows": 667
+    },
+    "60m_w2_adjacent_observed_buckets": {
+      "inversions": 2573,
+      "state_insufficient": 80,
+      "state_changed_since_open": 128,
+      "aligned": 698,
+      "opposed": 719,
+      "state_lower_highs_lows": 657,
+      "state_mixed_or_equal": 1076,
+      "state_higher_highs_lows": 760
+    },
+    "240m_w1_within_session": {
+      "inversions": 2573,
+      "state_insufficient": 423,
+      "state_changed_since_open": 0,
+      "aligned": 614,
+      "opposed": 569,
+      "state_higher_highs_lows": 453,
+      "state_mixed_or_equal": 967,
+      "state_lower_highs_lows": 730
+    },
+    "240m_w1_adjacent_observed_buckets": {
+      "inversions": 2573,
+      "state_insufficient": 290,
+      "state_changed_since_open": 0,
+      "aligned": 736,
+      "opposed": 716,
+      "state_mixed_or_equal": 831,
+      "state_higher_highs_lows": 747,
+      "state_lower_highs_lows": 705
+    },
+    "240m_w2_within_session": {
+      "inversions": 2573,
+      "state_insufficient": 2359,
+      "state_changed_since_open": 0,
+      "aligned": 31,
+      "opposed": 32,
+      "state_higher_highs_lows": 63,
+      "state_mixed_or_equal": 151
+    },
+    "240m_w2_adjacent_observed_buckets": {
+      "inversions": 2573,
+      "state_insufficient": 428,
+      "state_changed_since_open": 0,
+      "aligned": 839,
+      "opposed": 755,
+      "state_higher_highs_lows": 736,
+      "state_lower_highs_lows": 858,
+      "state_mixed_or_equal": 551
+    }
+  },
+  "boundary_policy_comparison": {
+    "15m_w1": {
+      "same_state": 2232,
+      "different_state": 341,
+      "opposite_directions": 1,
+      "within_insufficient_adjacent_sufficient": 0
+    },
+    "15m_w2": {
+      "same_state": 1718,
+      "different_state": 855,
+      "opposite_directions": 67,
+      "within_insufficient_adjacent_sufficient": 0
+    },
+    "60m_w1": {
+      "same_state": 1583,
+      "different_state": 990,
+      "opposite_directions": 88,
+      "within_insufficient_adjacent_sufficient": 0
+    },
+    "60m_w2": {
+      "same_state": 1695,
+      "different_state": 878,
+      "opposite_directions": 16,
+      "within_insufficient_adjacent_sufficient": 20
+    },
+    "240m_w1": {
+      "same_state": 1582,
+      "different_state": 991,
+      "opposite_directions": 57,
+      "within_insufficient_adjacent_sufficient": 133
+    },
+    "240m_w2": {
+      "same_state": 539,
+      "different_state": 2034,
+      "opposite_directions": 0,
+      "within_insufficient_adjacent_sufficient": 1931
+    }
+  },
+  "scope": "up to ten consecutive observed full sessions plus current prefix; strict confirmed pivots, full 15m/1H/4H buckets anchored at 18:00",
+  "calendar_validated": false,
+  "partial_trailing_buckets_excluded": true,
+  "missing_observed_sessions_break_history": true,
+  "adjacent_observed_buckets_not_continuous_clock": true,
+  "htf_trend_adjudicated": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

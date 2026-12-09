@@ -252,3 +252,7 @@ Asia PM common context for all 2573 distinct inversions; 1508 unlinked, 770 froz
 ## Asia PM expansion/pullback structure sensitivity
 
 Asia PM 2573 inversion structure sensitivity, six 1m/5m/15m width1/2 configs; 675 aligned, 533 opposed, 92 both, 1457 neither; 296 aligned post-confirmation 1m close, 259 same-TF close, 606 aligned+POI+observed-unreached target. Prior single-session 4H insufficient 2493/unavailable 80. Ambiguous same-bar pivots rejected including selection boundary; no source or scenario promotion. 23 focused tests passed. See Fede_Asia_PM_Expansion_Pullback_Structure_v1_2026-12-08.md.
+
+## Asia PM multi-session HTF sensitivity
+
+Asia PM multi-session HTF: up to ten prior observed full sessions, 92/132 dates at full depth. 2283/2573 sufficient 4H in some config, 1213 aligned, 1147 opposed, 319 both; width1 boundary policy differs 991 (57 opposed), width2 differs 2034. No cross-gap continuous-clock claim, no calendar or chart alignment certification, no source direction or execution promotion. See Fede_Asia_PM_Multisession_HTF_v1_2026-12-08.md.
