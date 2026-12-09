@@ -1,0 +1,142 @@
+{
+  "source_id": "SuJNZM2pzmI",
+  "source_version": "historical_2025_day09",
+  "video_format": "399 video-only 1080p",
+  "video_sha256": "965b951b1e1c1f87b3b22924bb84b111dc6fbc56e645a849e83ad3a8d10ec968",
+  "video_bytes": 78036126,
+  "caption_sha256": "afcc42c3fe7d596fed0b588faa6a1c1287b87234df87d9ab4206d3c5ef92c188",
+  "day13_report_sha256": "83b949515499e4a867dee466ef3a6184b151d508b619f46f2242390576bd923e",
+  "frames": [
+    {
+      "offset_seconds": 250,
+      "sha256": "246e3861c5f553c4f6da7c06ed14fba5fc6aa09f0e7eb7aa92ac8634a7107f3e",
+      "scope": "document",
+      "observation": "Written continuation BOS definition and highlighted completed close requirement; BOS vs CHoCH diagram; lower instructions use BOS for reversal."
+    },
+    {
+      "offset_seconds": 320,
+      "sha256": "08ed671e112a794ec698c3aad04adbe4e039b636cd1967fff88cd79f3b8fef21",
+      "scope": "document",
+      "observation": "Same highlighted close requirement, written reversal examples and schematic headings inconsistent with drawn directions."
+    },
+    {
+      "offset_seconds": 400,
+      "sha256": "aafcd30d62a627d2e8d34d991057c9b2c772053183a5c7cec2913311e594c97c",
+      "scope": "schematic",
+      "observation": "Hand-drawn rising structure with successive BOS levels and break of prior higher low; no real candles."
+    },
+    {
+      "offset_seconds": 442,
+      "sha256": "95f32aef22d5813058de74690665f245277b8e5b29fdee649edf30b0554fe435",
+      "scope": "schematic",
+      "observation": "Same illustrative sequence now labels first opposite break MSS and subsequent lower-low breaks BOS."
+    },
+    {
+      "offset_seconds": 625,
+      "sha256": "653fbbda6b21d5e4f62a46c092756292f652dc100e737b422fdd303b7fe19dcb",
+      "scope": "MNQH2025_4h",
+      "observation": "February 2025 real chart: rising BOS marks and bearish MSS at previous low; first wick beyond line while close above, following close below."
+    },
+    {
+      "offset_seconds": 645,
+      "sha256": "bdf726611e87d5232cc97bf84b38c1babaaecd9a7328cb3e574f668c6aa10e5e",
+      "scope": "MNQH2025_4h",
+      "observation": "Rescaled same structure, additional horizontal highs and large bearish candle; not independent sample of MSS."
+    },
+    {
+      "offset_seconds": 680,
+      "sha256": "ff8ef8a836e07cdf95191d90dac4184a12cf90a8d24221cac3c8c2ba8b8c2780",
+      "scope": "MNQH2025_30m",
+      "observation": "Lower timeframe displays retained BOS line and rising candles; not proof of a separately adjudicated native 30m BOS."
+    },
+    {
+      "offset_seconds": 740,
+      "sha256": "99862eaadbd839e711dca9a17acae7f62b95777548e30a57bae34afc7c2a4ac8",
+      "scope": "MNQH2025_30m",
+      "observation": "Wider same February chart, retained MSS/BOS marks and additional high lines."
+    },
+    {
+      "offset_seconds": 1025,
+      "sha256": "beced842faf49b8a6bb58d41f78cbf5c07a21fe8a8a0270da8b3d0b0fa8cd16f",
+      "scope": "schematic",
+      "observation": "15m chart background, hand-drawn internal low broken while broader low remains intact."
+    },
+    {
+      "offset_seconds": 1065,
+      "sha256": "2d4361ebc52728c382af014a2dd88c00c69da13c63dbece6461b6090565e4a4c",
+      "scope": "transition",
+      "observation": "Blank/panned chart; no usable geometry."
+    },
+    {
+      "offset_seconds": 1080,
+      "sha256": "1f37edaf70188a424e6793bc29bb546f67d4d1797dc84ab8fdbc4cb7d11b8639",
+      "scope": "schematic",
+      "observation": "Hand-drawn large decline followed by small internal rising structure; captions describe unusually large displacement exception."
+    },
+    {
+      "offset_seconds": 1244,
+      "sha256": "2dc1b82c4d3f57fe0470a7ee94ececdba8e29bf5e1d9ae2a6d6d5b592603f443",
+      "scope": "MNQH2025_15m",
+      "observation": "Feb21-24 real chart, circled local lows and later larger decline."
+    },
+    {
+      "offset_seconds": 1300,
+      "sha256": "14861d810c4fb5f9e9efdb9b19a55d59aff00b5c34a3cab845d9028fc69ebc55",
+      "scope": "MNQH2025_15m",
+      "observation": "Feb24 chart, circled low and local horizontal levels, rebound within larger declining context."
+    }
+  ],
+  "approximate_screen_geometry_1920x1080": {
+    "625_mss": {
+      "line_y": 454,
+      "first_bearish_close_y": 438,
+      "first_low_wick_y": 499,
+      "next_bearish_close_y": 510
+    },
+    "625_bos": {
+      "line_y": 303,
+      "bullish_close_y": 277
+    },
+    "1025_schematic": {
+      "external_low_y": 688,
+      "internal_low_y": 596,
+      "subsequent_internal_low_y": 619
+    }
+  },
+  "samples_inspected": 13,
+  "transition_samples": 1,
+  "findings": {
+    "written_close_requirement_visible": true,
+    "written_bos_reversal_terminology_conflicts_with_later_diagram": true,
+    "schematic_bos_continuation_mss_change_visible": true,
+    "same_marked_4h_mss_wick_before_close_visible": true,
+    "day13_4h_example_visually_compatible_not_independent": true,
+    "internal_break_without_external_break_schematic_visible": true,
+    "creator_swing_role_caption_supported": true,
+    "unusually_large_displacement_exception_caption_supported": true,
+    "numerical_displacement_threshold_confirmed": false,
+    "source_swing_selection_algorithm_confirmed": false,
+    "retained_marks_prove_native_lower_tf_structure": false
+  },
+  "source_offsets": {
+    "written_definition": "04:10;05:20",
+    "bos_mss_distinction": "06:32-07:19",
+    "creator_swing": "10:12-10:49",
+    "internal_external": "16:59-17:31",
+    "internal_exception": "17:40-18:04",
+    "choch_alternate_name": "20:36-20:48"
+  },
+  "implementation_boundary": {
+    "fede_causal_swing_break_audit.py": "separate wick and close clocks; scope and structure label unassigned",
+    "fede_protected_swing_source_protocol.py": "protected swing and SMT manual adjudication; no promotion",
+    "fede_2026_asia_pm_structure_context.py": "geometric pivots and sequence snapshots; not source swing selection"
+  },
+  "audio_independently_verified": false,
+  "exact_ohlc_alignment_verified": false,
+  "source_2026_rule_confirmed": false,
+  "raw_media_published": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false,
+  "focused_tests_passed": 30
+}

@@ -1259,3 +1259,7 @@ M1 swing identity review: 4 new frames and 6 rechecked. 09:27 cursor vicinity su
 ## 143. Day13 liquidity sweep primary visual reconciliation
 
 Day13 primary visual reconciliation: recovered original 1080p video; 14 inspected samples (12 usable, 2 transitions). Written wick definition and broader caption discussion distinguished; marked 4h MSS wick before body break, Feb20-21 15m body beyond and 1h wick beyond, inducement/POI relational evidence. Exact timeframe mapping and audio unresolved; existing reclaim proxy not universal. 26 existing focused tests passed. No detector changes or 2026 promotion. See Fede_Day13_Liquidity_Sweep_Primary_Visual_Reconciliation_v1_2026-12-09.md.
+
+## 144. Day09 structural breaks primary visual reconciliation
+
+Day09 primary visual reconciliation: 13 samples; written close criterion and conflicting BOS terminology distinguished from continuation/MSS drawing. February 4H wick-before-close MSS visually compatible with Day13 (not independent). Creator-low role supported by ASR, internal/external schematic and unusual-displacement exception documented; exact selection and thresholds unresolved. 30 existing focused tests passed. No detector change or 2026 promotion. See Fede_Day09_Structure_Breaks_Primary_Visual_Reconciliation_v1_2026-12-09.md.
