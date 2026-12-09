@@ -876,3 +876,7 @@ Asia PM expanded path: all 2573 inversions, 14819 archived price/inversion targe
 ### 2026-12-08 - Asia PM pre-inversion trigger path
 
 Asia PM pre-inversion trigger path: 2573 identities; independent frozen target snapshots at formation/candle start/last minute. Full-zone geometric unique trigger on current prefix 123/86/41 inversions, extended 15/18/4; lifecycle sensitivities preserved. Future inversion conditions cohort, decision reach retrospective only. No source rule or execution promotion. See Fede_Asia_PM_Preinversion_Trigger_Path_v1_2026-12-08.md.
+
+### 2026-12-08 - Source example path crosscheck
+
+Definitive 2026 source example path crosscheck: 5 new full-frame observations; approximate close-y alignment NQ/MNQ vs ES on M1 and M2. M1 09:32 two historical bullish FVG inversions in bounded NQ/MNQ sample, one after illustrative 09:29 leg restriction; M2 09:44 formation, 09:45 wick, 09:46 strict close with marked rectangle compatible. Exact feed, selected M1 FVG, path anchor and universal 2026 rule unresolved. No execution promotion. See Fede_2026_Source_Example_Path_Crosscheck_v1_2026-12-08.md.

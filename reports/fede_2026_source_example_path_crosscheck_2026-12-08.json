@@ -1,0 +1,201 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "source_hashes": {
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "ES": "4915d35d7de73bfcc9c5be8dbecfac0aef78611e83e3a7266c690be65f105e84"
+  },
+  "frame_hashes": {
+    "1059": "a942beffb990b3be552ee5cb25cb402a61ccff8fe2ac5c178aa36382438acfe6",
+    "1062": "7fc024256eb6feb4624143c8b0b20a2917c8fce40eb6f13c899e6df635e8838e",
+    "1065": "f17f83b8be3d5436d42e058d90bdfb6bdd9d31b9103f6e73707919b61be39bd5",
+    "1074": "7a2b40669d9851adbad0ea6f70593c5a9cc803ef3e8798a1929d19c05e16c988",
+    "1176": "50b67107cdaa08d277478fed0f5b128a6c042ee9f24114174f1fca6728b9beb3"
+  },
+  "cases": {
+    "M1": {
+      "case": {
+        "day": "2026-08-17",
+        "start": "09:24",
+        "end": "09:36",
+        "frame": 1176,
+        "close_y": {
+          "09:25": 669,
+          "09:26": 649,
+          "09:27": 695,
+          "09:28": 708,
+          "09:29": 723,
+          "09:30": 516,
+          "09:31": 545,
+          "09:32": 804,
+          "09:33": 688
+        },
+        "inversion_bar": "09:32",
+        "local_leg": "09:29",
+        "source_marked_gap": false
+      },
+      "symbols": {
+        "NQ": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.005013,
+            "max_error_pixels": 2.21
+          },
+          "same_close_bearish_inversions": 2,
+          "within_local_leg": 1,
+          "gap_observations": [
+            {
+              "creation_bar": "09:26",
+              "first_strict_wick_bar": "09:30",
+              "strict_close_bar": "09:32",
+              "wick_precedes_close": true,
+              "triplet_inside_local_leg": false,
+              "predicted_gap_y_top": 670.9,
+              "predicted_gap_y_bottom": 771.0
+            },
+            {
+              "creation_bar": "09:31",
+              "first_strict_wick_bar": "09:32",
+              "strict_close_bar": "09:32",
+              "wick_precedes_close": false,
+              "triplet_inside_local_leg": true,
+              "predicted_gap_y_top": 649.6,
+              "predicted_gap_y_bottom": 658.7
+            }
+          ]
+        },
+        "MNQ": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.002179,
+            "max_error_pixels": 1.15
+          },
+          "same_close_bearish_inversions": 2,
+          "within_local_leg": 1,
+          "gap_observations": [
+            {
+              "creation_bar": "09:26",
+              "first_strict_wick_bar": "09:30",
+              "strict_close_bar": "09:32",
+              "wick_precedes_close": true,
+              "triplet_inside_local_leg": false,
+              "predicted_gap_y_top": 672.4,
+              "predicted_gap_y_bottom": 774.0
+            },
+            {
+              "creation_bar": "09:31",
+              "first_strict_wick_bar": "09:32",
+              "strict_close_bar": "09:32",
+              "wick_precedes_close": false,
+              "triplet_inside_local_leg": true,
+              "predicted_gap_y_top": 652.7,
+              "predicted_gap_y_bottom": 657.2
+            }
+          ]
+        },
+        "ES": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.200434,
+            "max_error_pixels": 81.88
+          },
+          "same_close_bearish_inversions": 1,
+          "within_local_leg": 1,
+          "gap_observations": [
+            {
+              "creation_bar": "09:31",
+              "first_strict_wick_bar": "09:32",
+              "strict_close_bar": "09:32",
+              "wick_precedes_close": false,
+              "triplet_inside_local_leg": true,
+              "predicted_gap_y_top": 653.3,
+              "predicted_gap_y_bottom": 665.6
+            }
+          ]
+        }
+      }
+    },
+    "M2": {
+      "case": {
+        "day": "2026-08-19",
+        "start": "09:36",
+        "end": "09:50",
+        "frame": 1062,
+        "close_y": {
+          "09:37": 388,
+          "09:38": 526,
+          "09:39": 698,
+          "09:40": 653,
+          "09:41": 835,
+          "09:42": 635,
+          "09:43": 483,
+          "09:44": 539,
+          "09:45": 564
+        },
+        "inversion_bar": "09:46",
+        "local_leg": "09:42",
+        "source_marked_gap": true
+      },
+      "symbols": {
+        "NQ": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.004728,
+            "max_error_pixels": 5.22
+          },
+          "same_close_bearish_inversions": 1,
+          "within_local_leg": 1,
+          "gap_observations": [
+            {
+              "creation_bar": "09:44",
+              "first_strict_wick_bar": "09:45",
+              "strict_close_bar": "09:46",
+              "wick_precedes_close": true,
+              "triplet_inside_local_leg": true,
+              "predicted_gap_y_top": 594.1,
+              "predicted_gap_y_bottom": 631.9
+            }
+          ]
+        },
+        "MNQ": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.002024,
+            "max_error_pixels": 2.14
+          },
+          "same_close_bearish_inversions": 1,
+          "within_local_leg": 1,
+          "gap_observations": [
+            {
+              "creation_bar": "09:44",
+              "first_strict_wick_bar": "09:45",
+              "strict_close_bar": "09:46",
+              "wick_precedes_close": true,
+              "triplet_inside_local_leg": true,
+              "predicted_gap_y_top": 601.3,
+              "predicted_gap_y_bottom": 630.9
+            }
+          ]
+        },
+        "ES": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.211736,
+            "max_error_pixels": 171.92
+          },
+          "same_close_bearish_inversions": 0,
+          "within_local_leg": 0,
+          "gap_observations": []
+        }
+      }
+    }
+  },
+  "manual_pixel_approximation": true,
+  "local_leg_is_engineering_sensitivity": true,
+  "exact_feed_verified": false,
+  "source_path_rule_adjudicated": false,
+  "definitive_ifvg_rule_confirmed": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
