@@ -948,3 +948,7 @@ Day28 original 1080p video recovered; 16 inspected samples. Written historical c
 ### 2026-12-09 - Day28 pre-sweep path primary visual review
 
 Day28 primary path review: 17 sampled frames, March13 short example one marked gap before upper sweep; March12 3m rejection with two zones before lower sweep, retained rectangles in 5m not proof of native gaps or accepted alternative. Supports prior-leg vs post-entry path distinction already identified section 121. Exact origin, one-or-two caption/audio, lifecycle and selection pending. 20 existing focused tests passed; no source promotion. See Fede_Day28_Pre_Sweep_Path_Primary_Visual_Review_v1_2026-12-09.md.
+
+### 2026-12-09 - Day28 pre-sweep structural review contract
+
+Historical Day28 pre-sweep structural review contract: manually selected origin, swept level, exact trigger, full pre-sweep triplets, separate sweep-bar/post-sweep formations, separate target roles, causal cutoff and clarity. Eight new tests, 28 focused tests passed. Both original source case assertions remain null. Conservative engineering conventions only; no B-2026 integration. See Fede_Day28_Pre_Sweep_Structural_Review_Contract_v1_2026-12-09.md.

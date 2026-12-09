@@ -1,0 +1,22 @@
+{
+  "source_id": "NTnjdu_rwWI",
+  "source_report_sha256": "1a4027ef4211a6df038bd5f4976a71cc19d111c4e729fa08e85688efabd1a16c",
+  "historical_review_only": true,
+  "supported_review_timeframes_minutes": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "source_case_assertions": {
+    "2025-03-13-short": null,
+    "2025-03-12-rejected": null
+  },
+  "source_case_blocker": "retrospective screenshots lack independently verified full OHLC prefix and decision-time selection assertions",
+  "engineering_count": "full triplets before sweep bar; count all and opposing separately; same-bar formation blocks readiness",
+  "selected_leg_source_confirmed": false,
+  "source_rule_confirmed": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false
+}
