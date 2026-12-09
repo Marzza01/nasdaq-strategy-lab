@@ -1,0 +1,135 @@
+{
+  "source_video_id": "IzV6U0RjU7k",
+  "source_manifest": "reports/fede_definitive_2026_primary_visual_evidence_2026-12-05/manifest.json",
+  "source_video_sha256": "b16fefc9f525226a69a704919d6a0597c549a195d334bcba02d2abe866ca02f3",
+  "source_video_format": "625 3840x2160 VP9",
+  "chart_date": "2026-08-17",
+  "status": "EXAMPLE_LEVEL_VISUAL_SUPPORT_ONLY",
+  "reviewed_samples": 26,
+  "grid_extraction": "ffmpeg -ss START -i SOURCE -t 12 -vf fps=1/3,crop=2820:2160:0:0,scale=1250:-2,tile=2x2 -frames:v 1 -q:v 3",
+  "exact_extraction": "ffmpeg -ss OFFSET -i SOURCE -vf crop=2820:2160:0:0,scale=1800:-2 -frames:v 1 -q:v 2",
+  "files": [
+    {
+      "file": "m1_1137_grid.jpg",
+      "kind": "grid",
+      "offset_seconds": 1137,
+      "duration_seconds": 12,
+      "sample_interval_seconds": 3,
+      "sha256": "90f52282a72430c7bbc4659138b47f2d1a7e4b929a399c7dd278f562eb17e4bb",
+      "bytes": 236433
+    },
+    {
+      "file": "m1_1149_grid.jpg",
+      "kind": "grid",
+      "offset_seconds": 1149,
+      "duration_seconds": 12,
+      "sample_interval_seconds": 3,
+      "sha256": "fdb612b73e8b7902aab48d7a57845b6ac9064d6219ba9e6fe385b4fff0ccc19e",
+      "bytes": 269227
+    },
+    {
+      "file": "m1_1161_grid.jpg",
+      "kind": "grid",
+      "offset_seconds": 1161,
+      "duration_seconds": 12,
+      "sample_interval_seconds": 3,
+      "sha256": "93684e098a37e6221c374ba159eda31141c589e7bb29c1787d084caeec51b3e7",
+      "bytes": 303201
+    },
+    {
+      "file": "m1_1173_grid.jpg",
+      "kind": "grid",
+      "offset_seconds": 1173,
+      "duration_seconds": 12,
+      "sample_interval_seconds": 3,
+      "sha256": "f35680aea2bb90ab88fb09870c089f90164515a7ed04f67c6e681b3246fa0897",
+      "bytes": 301903
+    },
+    {
+      "file": "m1_1185_grid.jpg",
+      "kind": "grid",
+      "offset_seconds": 1185,
+      "duration_seconds": 12,
+      "sample_interval_seconds": 3,
+      "sha256": "485d294af29fd701d41afb9758cf597b6ce0d45014c8be97238bc949d67d42a5",
+      "bytes": 293731
+    },
+    {
+      "file": "m1_exact_1155.jpg",
+      "kind": "exact",
+      "offset_seconds": 1155,
+      "duration_seconds": null,
+      "sample_interval_seconds": null,
+      "sha256": "6fd43124645b51e080ad1216c6881d021030081e8432638ccfd04417be648cb7",
+      "bytes": 128899
+    },
+    {
+      "file": "m1_exact_1173.jpg",
+      "kind": "exact",
+      "offset_seconds": 1173,
+      "duration_seconds": null,
+      "sample_interval_seconds": null,
+      "sha256": "726f855e0c8dbbb4c29b9fd968fa0b0a520862200c9d4fc42e192b1fd490bc83",
+      "bytes": 143154
+    },
+    {
+      "file": "m1_exact_1179.jpg",
+      "kind": "exact",
+      "offset_seconds": 1179,
+      "duration_seconds": null,
+      "sample_interval_seconds": null,
+      "sha256": "1e9cafe156d410e2713f6b67ab839898f7fc0a893ba481aac9296de4e8c3e137",
+      "bytes": 129288
+    },
+    {
+      "file": "m1_exact_1182.jpg",
+      "kind": "exact",
+      "offset_seconds": 1182,
+      "duration_seconds": null,
+      "sample_interval_seconds": null,
+      "sha256": "dcfd78c5c2fa9a23aa7b8bc4f14d060f083d22a25b7570bdc423abf4715ae6be",
+      "bytes": 155271
+    },
+    {
+      "file": "m1_exact_1188.jpg",
+      "kind": "exact",
+      "offset_seconds": 1188,
+      "duration_seconds": null,
+      "sample_interval_seconds": null,
+      "sha256": "7506758f734e34cd3874a346201cb9add4abf76c6ea51408c0ce78bab54f3eaa",
+      "bytes": 159538
+    },
+    {
+      "file": "m1_exact_1194.jpg",
+      "kind": "exact",
+      "offset_seconds": 1194,
+      "duration_seconds": null,
+      "sample_interval_seconds": null,
+      "sha256": "41af637b959bd0467321a3a2de73913adb3de2dc2ca0c5ce58164439c362bcf0",
+      "bytes": 138639
+    }
+  ],
+  "hypothetical_position_tool": [
+    {
+      "video_second": 1182,
+      "target_points": 48.5,
+      "stop_points": 25.25,
+      "rr_display": 1.92,
+      "open_tool_points": 0.0
+    },
+    {
+      "video_second": 1188,
+      "target_points": 34.25,
+      "stop_points": 25.25,
+      "rr_display": 1.36,
+      "closed_tool_points": 34.25
+    }
+  ],
+  "entry_at_candle_close_narrated": true,
+  "exact_gap_boundaries_verified": false,
+  "first_eligible_candle_verified": false,
+  "rule_confirmed_for_definitive_2026": false,
+  "invalidation_rule_status": "unresolved_body_vs_wick",
+  "actual_execution_verified": false,
+  "backtest_authorized": false
+}

@@ -785,3 +785,7 @@ M3 20-Aug-2026: 21 samples inspected from four 12s contact sheets and five exact
 ### 2026-12-08 - M2 IFVG sequence review
 
 M2 19-Aug-2026: 27 inspected samples, 5m POI / 1m IFVG; short drawing at/below IFVG lower edge after apparent wick crossing; replay reveals subsequent decline. Intermediate low is marked apart from final target. At 18:20 stop tool is edited to 0.25 points (one tick), not an executed amendment or universal buffer; original risk is 37 points, not post-edit R:R 377. 17:00 poor M1 example does not override explicit 18:24-18:57 one-variable/TP/SL restriction. See Fede_IFVG_2026_M2_Sequence_Review_v1_2026-12-08.md and reports/fede_definitive_2026_m2_ifvg_sequence_2026-12-08/manifest.json. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick; B-2026 backtest remains blocked.
+
+### 2026-12-08 - M1 IFVG sequence review
+
+M1 17-Aug-2026: 26 inspected samples, broad 30m POI mapped onto 1m opening manipulation example; narration specifies candle-close entry, but exact lower-timeframe gap bounds and first eligible candle unresolved. 19:42 tool TP/SL 48.50/25.25, R:R 1.92; 19:48 34.25/25.25, R:R 1.36 compatible with narrated approximate 1:1.3. Hypothetical drawings, not broker fills. All three models now have sampled example-level reviews, not complete validation. See Fede_IFVG_2026_M1_Sequence_Review_v1_2026-12-08.md and reports/fede_definitive_2026_m1_ifvg_sequence_2026-12-08/manifest.json. IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; unresolved_body_vs_wick; B-2026 backtest remains blocked.
