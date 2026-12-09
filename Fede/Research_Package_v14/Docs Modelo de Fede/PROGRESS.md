@@ -849,3 +849,7 @@ Asia PM prior HTF: 1174 associations; 1006 prior POI contacts, 215 first observe
 ### 2026-12-08 - Asia PM exact evidence consolidation
 
 Asia PM consolidated five local inventories by exact association identity: 1174 associations, 1065 inversions, 150 paired sweep clocks, 21 tied earliest groups. 1071 current/prior POI contacts; 7694 merged target price associations, 5189 observed unreached, 970 shared and seven reach disagreements, 2130 prior-only without path. 940 descriptive POI+target+prior swing overlaps, 318 also fixed and 260 alternative path subset. No source promotion; all M1/M2/M3 unresolved, no execution. 15 focused tests pass. See Fede_Asia_PM_Evidence_Consolidation_v1_2026-12-08.md.
+
+### 2026-12-08 - Asia PM scenario review universe
+
+Asia PM independent scenario review universe: 2573 historical strict-close inversions in 132 dates, 1065 archived linked and 1508 unlinked, all 1174 prior associations recovered. 2135 decision batches, 353 multi-candidate, seven mixed directions; 887 unlinked without post-open fixed-range breach at decision. No NY timing transplant or model classification by geometry/absence; all model and session annotations unresolved. 23 focused tests passed. See Fede_Asia_PM_Scenario_Review_Universe_v1_2026-12-08.md.

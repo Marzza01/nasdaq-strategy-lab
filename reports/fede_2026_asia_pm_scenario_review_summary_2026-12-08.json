@@ -1,0 +1,61 @@
+{
+  "source_hashes": {
+    "minute": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "joined": "62d8a3dc209fe3daa8eab2640378dbae9bf115416693b47a585c5a58aa8307d3"
+  },
+  "counts": {
+    "dates": 132,
+    "dates_with_inversions": 132,
+    "dates_with_linked_inversions": 112,
+    "dates_with_unlinked_inversions": 127,
+    "decision_batches": 2135,
+    "multi_candidate_batches": 353,
+    "mixed_direction_batches": 7,
+    "batches_with_only_unlinked_inversions": 1253,
+    "inversions": 2573,
+    "linked_inversions": 1065,
+    "unlinked_inversions": 1508,
+    "linked_associations": 1174,
+    "unlinked_before_any_opening_range_breach": 887
+  },
+  "by_tf": {
+    "1": {
+      "unlinked": 1259,
+      "linked": 865
+    },
+    "15": {
+      "linked": 39,
+      "unlinked": 53
+    },
+    "5": {
+      "unlinked": 196,
+      "linked": 161
+    }
+  },
+  "by_opening_range_breach": {
+    "both": {
+      "linked": 186,
+      "unlinked": 5
+    },
+    "high_only": {
+      "linked": 451,
+      "unlinked": 318
+    },
+    "low_only": {
+      "unlinked": 298,
+      "linked": 415
+    },
+    "neither": {
+      "unlinked": 887,
+      "linked": 13
+    }
+  },
+  "scope": "all strict-close first inversions of current 18:00 prefix FVGs; 1m/5m/15m; independent of archived reclaim prefilter",
+  "unlinked_does_not_mean_no_liquidity_or_m2": true,
+  "opening_range_is_engineering_proxy": true,
+  "ny_model_cutoffs_transferred_to_asia": false,
+  "all_model_states_unresolved": true,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
