@@ -1,0 +1,142 @@
+{
+  "source_id": "66XrQphkgbE",
+  "source_version": "historical_2025_day13",
+  "video_format": "399 video-only 1080p",
+  "video_sha256": "3582d0fa0d5a3f901c3f258ad4e9464ada99766545dd3c09f83af3eb18a21938",
+  "video_bytes": 66546020,
+  "caption_sha256": "6fd3c781056d66beacb9fcd59348d991959645e91eafc1004c0babbbb6dae217",
+  "frames": [
+    {
+      "offset_seconds": 78,
+      "sha256": "e4c0f55955ce3a256f389b83fa1d311afdfb7eb58677dced74c5f06804b8daf4",
+      "scope": "written_definition",
+      "observation": "Course document defines sweep through wick; false BOS/CHoCH expectation."
+    },
+    {
+      "offset_seconds": 92,
+      "sha256": "7cd57f3455843d5eb0f9e96bffcad073eb0ae27cd987e13bece35a9b9e8d7482",
+      "scope": "written_definition",
+      "observation": "Same page, not independent example; captions mention closes beyond and wick-only excursions."
+    },
+    {
+      "offset_seconds": 198,
+      "sha256": "89413d311854faa69535e39db833a7149dc1be9f237223550199c916f01a0af0",
+      "scope": "written_context",
+      "observation": "Previous-day liquidity and bias discussed; strong preference for sweep, not universal 2026 gate."
+    },
+    {
+      "offset_seconds": 360,
+      "sha256": "f79618005a0eaeb9e4a632a0f1e78c721e76ad816d19b81faef91c1051753687",
+      "scope": "document_chart",
+      "observation": "Two historical gold charts with BSL markings and later declines; no causal or statistical verification."
+    },
+    {
+      "offset_seconds": 410,
+      "sha256": "53b89385cdf695127704a8998f88a85dd5315bea544890c073f67df04bfac7ce",
+      "scope": "MNQH2025_4h",
+      "observation": "Marked MSS line at prior low; one bearish candle wick below line with body end above, following bearish body below."
+    },
+    {
+      "offset_seconds": 440,
+      "sha256": "22cb83665488f2d62f66664ec7d3e6bd5608c460d9725ecf031fd1d4fb3a6c14",
+      "scope": "MNQH2025_4h",
+      "observation": "Same MSS view re-scaled, circled high/low and additional horizontal high reference."
+    },
+    {
+      "offset_seconds": 550,
+      "sha256": "43d9a42c6b23a475729538e2de9fea741c7f7653cb484403d5e643878725f3d0",
+      "scope": "MNQH2025_3m",
+      "observation": "Feb21 local chart, horizontal references and upper gray zone; not independent higher-timeframe setup."
+    },
+    {
+      "offset_seconds": 605,
+      "sha256": "63bedd01fe7cf69b73819a56f9a87e8166a3cfb08a37764695886e8af0a9d7fe",
+      "scope": "MNQH2025_15m",
+      "observation": "Feb20-21 high reference and short position illustration; no actual fill."
+    },
+    {
+      "offset_seconds": 735,
+      "sha256": "ba6e29405cb6b1f576fe0294be460fb3c4d27758e5452185bf82df0dfb5aefb1",
+      "scope": "transition",
+      "observation": "Chart blank during timeframe transition; no geometric evidence."
+    },
+    {
+      "offset_seconds": 990,
+      "sha256": "ed2b5b39a99957802de4d9f9951fe5eaaa194a320d5ce12e3ab1dd3cef5eb325",
+      "scope": "MNQH2025_15m",
+      "observation": "Feb20-21 high line, visible bullish body closes beyond then later body returns below; gray zone selected."
+    },
+    {
+      "offset_seconds": 1080,
+      "sha256": "b2ea6f3cd60e92d5b2034fabf6a3a40e12c22c3192fd52afc2b94b7daca784ba",
+      "scope": "MNQH2025_15m",
+      "observation": "Same high line and gray zone, ascending line through earlier lows; inducement topic."
+    },
+    {
+      "offset_seconds": 1100,
+      "sha256": "69c35ab7a640776c68a62cf05fad5cd1e20a271bda0828f5a40430ff6c006996",
+      "scope": "transition",
+      "observation": "Panned to blank region; not a usable chart example."
+    },
+    {
+      "offset_seconds": 1215,
+      "sha256": "fc3aa1be9b00f105969c5fc30b93605a01d7d5c64c674cedb3921dee3d16b3f1",
+      "scope": "MNQH2025_1h",
+      "observation": "Feb20-21 high line, high wick above line with bullish body end below, upper broad zone and lower retained zone; sloped earlier references."
+    },
+    {
+      "offset_seconds": 1265,
+      "sha256": "c5b28c2d7926ab2eaaeea58739a99129963c4ec61369926ff921ac52dcaa1bd0",
+      "scope": "MNQH2025_30m",
+      "observation": "Feb17-19 view, descending line across earlier highs followed by rally into upper zone; refined context."
+    }
+  ],
+  "approximate_screen_geometry_1920x1080": {
+    "410_mss_low": {
+      "line_y": 582,
+      "first_bearish_body_end_y": 559,
+      "first_low_wick_y": 649,
+      "next_bearish_body_end_y": 664
+    },
+    "990_15m_high": {
+      "line_y": 323,
+      "bullish_body_end_y": 270,
+      "later_bearish_body_end_y": 335
+    },
+    "1215_1h_high": {
+      "line_y": 404,
+      "bullish_body_end_y": 414,
+      "upper_wick_y": 343
+    }
+  },
+  "samples_inspected": 14,
+  "transition_samples": 2,
+  "source_findings": {
+    "written_wick_definition_visible": true,
+    "caption_close_beyond_also_discussed": true,
+    "same_4h_mss_example_wick_before_body_break_visible": true,
+    "15m_close_above_reference_visible": true,
+    "1h_wick_beyond_reference_body_below_visible": true,
+    "same_exact_15m_1h_bar_mapping_verified": false,
+    "inducement_prior_liquidity_and_poi_context_supported": true,
+    "fixed_inducement_detector_confirmed": false,
+    "universal_reclaim_gate_confirmed": false,
+    "source_selected_reference_algorithm_confirmed": false
+  },
+  "source_offsets": {
+    "definition": "01:15-01:35",
+    "structure": "06:39-07:26",
+    "inducement": "17:58-18:22;20:09-21:18"
+  },
+  "implementation_boundary": {
+    "fede_liquidity_events.py": "already logs touch, penetration, close_outside, reclaim_candidate separately; fixed prior-day/week scope and legacy session clock",
+    "fede_2026_asia_pm_candidates.py": "first_reclaim is research proxy, not universal sweep definition",
+    "fede_day28_pre_sweep_review.py": "strict penetration and manual reference; historical conservative review only"
+  },
+  "audio_independently_verified": false,
+  "source_2026_rule_confirmed": false,
+  "raw_media_published": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false
+}

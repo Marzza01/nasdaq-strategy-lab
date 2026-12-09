@@ -1255,3 +1255,7 @@ Historical Day28 pre-sweep structural review contract: manually selected origin,
 ## 142. M1 swing identity and approach boundaries
 
 M1 swing identity review: 4 new frames and 6 rechecked. 09:27 cursor vicinity supports candidate not explicit selection; 09:10 first breach 09:25, 09:27 first breach 09:30, 09:30 extreme first breach 09:31 without confirmed high pivot. Historical 09:26/31 gap formations before/after/on candidate first breaches; strict pre-sweep-only convention cannot be transferred as source rule. 16 focused tests passed (2 new). See Fede_2026_M1_Swing_Identity_and_Approach_Boundaries_v1_2026-12-09.md.
+
+## 143. Day13 liquidity sweep primary visual reconciliation
+
+Day13 primary visual reconciliation: recovered original 1080p video; 14 inspected samples (12 usable, 2 transitions). Written wick definition and broader caption discussion distinguished; marked 4h MSS wick before body break, Feb20-21 15m body beyond and 1h wick beyond, inducement/POI relational evidence. Exact timeframe mapping and audio unresolved; existing reclaim proxy not universal. 26 existing focused tests passed. No detector changes or 2026 promotion. See Fede_Day13_Liquidity_Sweep_Primary_Visual_Reconciliation_v1_2026-12-09.md.
