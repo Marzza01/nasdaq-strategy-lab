@@ -287,3 +287,7 @@ Asia PM delivery chronology: 2573 inversions; 2348 run-to-decision POI contacts,
 ## M2 source POI and target identity
 
 M2 original case 2026-08-19: approximate target 07:45 5m low, intermediate 09:42 1m low; known 07:55/08:00 and 09:44/09:45; later hit bars 09:49/09:48. 5m POI compatible with 09:40 bearish gap available 09:45, simultaneous 1m FVG formation; first subsequent contact 09:45 bar, strict inversion 09:46 available 09:47. Lower POI edge differs ~3 points in 1m views; tool target ~3.1 below line. 8 targeted tests pass; no exact source rule or execution promotion. See Fede_2026_M2_POI_Target_Identity_Review_v1_2026-12-08.md.
+
+## M1 source POI and target identity
+
+M1 original case 2026-08-17: 30m bearish POI compatible with 08:30 gap available 09:00, contact 09:30 and close below 09:31; target 08:49 1m low, known 08:51/52, later hit 09:38. Illustrative highs 09:10/09:27 first breached 09:25/09:30, not source-selected; two same-close inversions. Tool entry ~19.28 above strict close and target ~3.78 below line. Six focused tests passed; no definitive selection or execution. See Fede_2026_M1_POI_Target_Identity_Review_v1_2026-12-08.md.
