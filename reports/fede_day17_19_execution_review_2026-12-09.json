@@ -1,0 +1,66 @@
+{
+  "source_version": "HISTORICAL_2025_ONLY",
+  "source_ids": [
+    "nDY8aNVU0mA",
+    "-FO1uJdtWPU"
+  ],
+  "input_hashes": {
+    "Fede_Day17_Stop_Loss_Take_Profit_Source_Review_v2_2026-12-07.md": "057bb362ba48ec5cf7c8b38fffcb294c7f1e831e4c22ee2f27d6ae7d621bf116",
+    "Fede_Day19_Risk_Calculation_Entry_Types_Source_Review_v2_2026-12-07.md": "c261c1cda0d3aa16e1bd4bff0c7c1e1ae9672668b34162993f392f2e3e570d1b",
+    "Fede_Management_Cost_Contract_Reconciliation_v1_2026-12-08.md": "4c51773af0f5f0c48685eb0e4373e47ccd01cba7d30983df8b68cf39a3f34903"
+  },
+  "tool_hashes": {
+    "fede_b2026_execution_spec.py": "6a08a496c25a8fd95602513131ced54439a9d4b477727e1adc69c8ba8939890f",
+    "fede_b2026_bracket_replay.py": "f6b924cd6b644f9be66e7cc9ecf26307d968f8728af113e721959e0ece5255ae",
+    "fede_management_cost_review.py": "812cc380e12045f87a9133765c24ad3df42cef71d90e0da70c7771166435c36d",
+    "fede_2026_management_event_review.py": "1f8b3f2421f7cc57816e111bf0957cc0339470685e1bf087d9f2552cf1c95be5",
+    "fede_day17_19_execution_review.py": "23ff6a1aa4cfa582f0c0030b28bd3c612187db9bdabc11401de779b998b8f9ea"
+  },
+  "coverage": [
+    {
+      "concept": "structural SL: swing/IFVG creator/POI boundary",
+      "status": "manual_geometry_implemented",
+      "gap": "visual selection and buffer"
+    },
+    {
+      "concept": "TP at relevant liquidity",
+      "status": "manual_geometry_implemented",
+      "gap": "ranking and quality threshold"
+    },
+    {
+      "concept": "MNQ monetary sizing",
+      "status": "existing_exact_budget_floor",
+      "gap": "account risk base, contract/broker verification"
+    },
+    {
+      "concept": "market and limit entry",
+      "status": "supplied_order_fill_review_implemented",
+      "gap": "actual order lifecycle and source confirmation"
+    },
+    {
+      "concept": "partial exits",
+      "status": "supplied_full_entry_partial_exit_accounting_implemented",
+      "gap": "source selection, allocation, partial entry, stop quantity synchronization"
+    },
+    {
+      "concept": "break-even",
+      "status": "existing_manual_event_review_and_cost_arithmetic",
+      "gap": "source trigger/destination and multiple amendments"
+    },
+    {
+      "concept": "Forex lots and MetaTrader Position Sizer Calculator",
+      "status": "historical_source_documented",
+      "gap": "publisher/version, cross-currency sizing not implemented"
+    },
+    {
+      "concept": "TradingView position measurement",
+      "status": "risk_geometry_functional_coverage",
+      "gap": "exact historical tool identity and full UI parity"
+    }
+  ],
+  "source_chart_visual_adjudication_complete": false,
+  "source_2026_rule_promoted": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false
+}

@@ -319,3 +319,7 @@ Source case review matrix: 23 fields across M1/M2/M3; 8 example supported, 9 app
 ## Management event review and BE chronology
 
 Management event review: separates observed touch, discretionary move, request, acknowledgement and exit, with causal clocks and supplied fee/fill arithmetic. M2 market clocks 09:49/09:50 availability; actual event slots null. 54 focused tests passed. No source stop destination, partial schedule or execution authorization. See Fede_2026_Management_Event_Review_v1_2026-12-08.md.
+
+## Day17/19 execution tool coverage
+
+Day17/19 execution tool coverage: manual structural SL/TP geometry for swing/IFVG creator/POI, explicit buffer; supplied market/limit full entry and partial exits with exact fee allocation. Eight coverage rows; 60 focused tests passed. Historical source versions preserved; selection, Forex sizing/tool identity, partial entry, multiple amendments and protective quantity synchronization unresolved. No B-2026 promotion. See Fede_Day17_19_Execution_Tool_Coverage_v1_2026-12-09.md.
