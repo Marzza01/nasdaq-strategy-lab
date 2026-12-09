@@ -892,3 +892,7 @@ Asia PM delivery-origin sensitivity: 2573 inversions; full trigger unique geomet
 ### 2026-12-08 - Asia PM delivery chronology and closure queue
 
 Asia PM delivery chronology: 2573 inversions; 2348 run-to-decision POI contacts, 2193 strictly before formation, 654 with additional preformation-only zone contact; 1574 both recovery/contact strictly before decision, 818 ordered recovery/contact/prior CISD-level proxy close. No source selection; closure ledger separates source-supported boundaries from blockers. See Fede_Asia_PM_Delivery_Chronology_and_Closure_v1_2026-12-08.md.
+
+### 2026-12-08 - M2 source POI and target identity
+
+M2 original case 2026-08-19: approximate target 07:45 5m low, intermediate 09:42 1m low; known 07:55/08:00 and 09:44/09:45; later hit bars 09:49/09:48. 5m POI compatible with 09:40 bearish gap available 09:45, simultaneous 1m FVG formation; first subsequent contact 09:45 bar, strict inversion 09:46 available 09:47. Lower POI edge differs ~3 points in 1m views; tool target ~3.1 below line. 8 targeted tests pass; no exact source rule or execution promotion. See Fede_2026_M2_POI_Target_Identity_Review_v1_2026-12-08.md.

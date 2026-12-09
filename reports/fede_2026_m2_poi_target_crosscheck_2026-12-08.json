@@ -1,0 +1,311 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "case_date": "2026-08-19",
+  "frame_hashes": {
+    "1038": "9585d196fa6f9c4434dd287a8df5a643a1b8c89276412ede2e4320134b63f8db",
+    "1044": "2ddcbce34c0cf9239b4475e79c69f1dc2c58c0ee75dd124885b0ae86d1ed80c7",
+    "1050": "d4870476ce3f4b0af9969d8a96112bc67b76d8f3a5fe39bad1596e43528ed4d6",
+    "1053": "91bcd58796986fd7cf5ac3744604a3581ce2ac2922711c1ec8a8af6040599d2d",
+    "1056": "64c3339e877002435c5a1495fa0aa29430762218b044fd980a072e07c083ee4b",
+    "1081": "1355078be1a1202b999a5bf43e95d17a0619bff890690bfb85be7a51d8e2c716"
+  },
+  "input_hashes": {
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "ES": "4915d35d7de73bfcc9c5be8dbecfac0aef78611e83e3a7266c690be65f105e84"
+  },
+  "manual_screen_samples": {
+    "1050": {
+      "tf": 5,
+      "closes": {
+        "09:00": 369,
+        "09:05": 287,
+        "09:10": 250,
+        "09:15": 248,
+        "09:20": 174,
+        "09:25": 327,
+        "09:30": 405,
+        "09:35": 683,
+        "09:40": 617
+      },
+      "marks": {
+        "poi_upper": 487,
+        "poi_lower": 549,
+        "target_line": 963
+      }
+    },
+    "1053": {
+      "tf": 1,
+      "closes": {
+        "09:36": 544,
+        "09:37": 535,
+        "09:38": 594,
+        "09:39": 666,
+        "09:40": 647,
+        "09:41": 725,
+        "09:42": 639,
+        "09:43": 576,
+        "09:44": 599
+      },
+      "marks": {
+        "poi_upper": 472,
+        "poi_lower": 546,
+        "target_line": 946
+      }
+    },
+    "1081": {
+      "tf": 1,
+      "closes": {
+        "09:36": 380,
+        "09:37": 367,
+        "09:38": 457,
+        "09:39": 569,
+        "09:40": 539,
+        "09:41": 658,
+        "09:42": 528,
+        "09:43": 430,
+        "09:44": 467
+      },
+      "marks": {
+        "poi_upper": 269,
+        "poi_lower": 385,
+        "intermediate_line": 720,
+        "target_line": 999,
+        "tool_target": 1015,
+        "tool_entry": 528,
+        "tool_stop": 337
+      }
+    }
+  },
+  "symbols": {
+    "NQ": {
+      "frames": {
+        "1050": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.009139,
+            "max_error_pixels": 12.31
+          },
+          "mark_minus_local_reference_points": {
+            "target_line": -1.639,
+            "poi_upper": 0.097,
+            "poi_lower": 1.158
+          },
+          "tool_target_minus_line_points": null
+        },
+        "1053": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.004341,
+            "max_error_pixels": 1.71
+          },
+          "mark_minus_local_reference_points": {
+            "target_line": -0.402,
+            "poi_upper": -0.837,
+            "poi_lower": -3.149
+          },
+          "tool_target_minus_line_points": null
+        },
+        "1081": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.003979,
+            "max_error_pixels": 2.41
+          },
+          "mark_minus_local_reference_points": {
+            "target_line": -0.454,
+            "intermediate_line": -0.08,
+            "tool_entry": -0.084,
+            "tool_stop": -0.031,
+            "poi_upper": -0.59,
+            "poi_lower": -3.343
+          },
+          "tool_target_minus_line_points": -3.104
+        }
+      },
+      "five_minute_poi": {
+        "creation_bar": "09:40",
+        "available": "09:45",
+        "first_postformation_contact_bar": "09:45",
+        "contact_by_inversion": true,
+        "upper_edge_reached_by_inversion": false,
+        "decision_close_below_lower": true
+      },
+      "one_minute_inversion_identity": true,
+      "target": {
+        "origin_bar": "07:45",
+        "pivot_available": {
+          "1": [
+            "07:55"
+          ],
+          "2": [
+            "08:00"
+          ]
+        },
+        "first_hit_after_bar_before_decision": null,
+        "first_hit_after_decision": "09:49"
+      },
+      "intermediate": {
+        "origin_bar": "09:42",
+        "pivot_available": {
+          "1": [
+            "09:44"
+          ],
+          "2": [
+            "09:45"
+          ]
+        },
+        "first_hit_after_bar_before_decision": null,
+        "first_hit_after_decision": "09:48"
+      }
+    },
+    "MNQ": {
+      "frames": {
+        "1050": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.006728,
+            "max_error_pixels": 9.08
+          },
+          "mark_minus_local_reference_points": {
+            "target_line": -1.276,
+            "poi_upper": 0.369,
+            "poi_lower": 1.192
+          },
+          "tool_target_minus_line_points": null
+        },
+        "1053": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.001946,
+            "max_error_pixels": 0.61
+          },
+          "mark_minus_local_reference_points": {
+            "target_line": -0.553,
+            "poi_upper": -0.257,
+            "poi_lower": -2.933
+          },
+          "tool_target_minus_line_points": null
+        },
+        "1081": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.002403,
+            "max_error_pixels": 1.35
+          },
+          "mark_minus_local_reference_points": {
+            "target_line": -0.608,
+            "intermediate_line": -0.203,
+            "tool_entry": -0.013,
+            "tool_stop": 0.232,
+            "poi_upper": -0.008,
+            "poi_lower": -3.128
+          },
+          "tool_target_minus_line_points": -3.12
+        }
+      },
+      "five_minute_poi": {
+        "creation_bar": "09:40",
+        "available": "09:45",
+        "first_postformation_contact_bar": "09:45",
+        "contact_by_inversion": true,
+        "upper_edge_reached_by_inversion": false,
+        "decision_close_below_lower": true
+      },
+      "one_minute_inversion_identity": true,
+      "target": {
+        "origin_bar": "07:45",
+        "pivot_available": {
+          "1": [
+            "07:55"
+          ],
+          "2": [
+            "08:00"
+          ]
+        },
+        "first_hit_after_bar_before_decision": null,
+        "first_hit_after_decision": "09:49"
+      },
+      "intermediate": {
+        "origin_bar": "09:42",
+        "pivot_available": {
+          "1": [
+            "09:44"
+          ],
+          "2": [
+            "09:45"
+          ]
+        },
+        "first_hit_after_bar_before_decision": null,
+        "first_hit_after_decision": "09:48"
+      }
+    },
+    "ES": {
+      "frames": {
+        "1050": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.137028,
+            "max_error_pixels": 151.68
+          },
+          "mark_minus_local_reference_points": {
+            "target_line": 10.171
+          },
+          "tool_target_minus_line_points": null
+        },
+        "1053": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.217408,
+            "max_error_pixels": 54.77
+          },
+          "mark_minus_local_reference_points": {
+            "target_line": -0.988
+          },
+          "tool_target_minus_line_points": null
+        },
+        "1081": {
+          "fit": {
+            "negative_slope": true,
+            "normalized_rmse": 0.219529,
+            "max_error_pixels": 85.25
+          },
+          "mark_minus_local_reference_points": {
+            "target_line": -1.157,
+            "intermediate_line": -5.899,
+            "tool_entry": -5.119,
+            "tool_stop": -0.636
+          },
+          "tool_target_minus_line_points": -0.732
+        }
+      },
+      "five_minute_poi": null,
+      "one_minute_inversion_identity": false,
+      "target": {
+        "origin_bar": "07:45",
+        "pivot_available": {
+          "1": [],
+          "2": []
+        },
+        "first_hit_after_bar_before_decision": "08:00",
+        "first_hit_after_decision": null
+      },
+      "intermediate": {
+        "origin_bar": "09:42",
+        "pivot_available": {
+          "1": [],
+          "2": []
+        },
+        "first_hit_after_bar_before_decision": null,
+        "first_hit_after_decision": "09:48"
+      }
+    }
+  },
+  "source_drawings_approximate": true,
+  "exact_poi_bounds_verified": false,
+  "target_selection_rule_confirmed": false,
+  "source_execution_verified": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
