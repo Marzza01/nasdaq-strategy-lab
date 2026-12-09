@@ -924,3 +924,7 @@ Source case review matrix: 23 fields across M1/M2/M3; 8 example supported, 9 app
 ### 2026-12-08 - Asia PM 1m target and intermediate references
 
 1m target supplement: 2573 inversions, 2490 with unreached 1m prices, 2281 with new unreached price refs; merged coverage 2551->2571, 104 same-price disagreements preserved. 2456 with distinct intermediate/final pairs (45794 price pairs). No source selection or BE authorization. See Fede_Asia_PM_1m_Target_and_Intermediate_References_v1_2026-12-08.md.
+
+### 2026-12-08 - Management event review and BE chronology
+
+Management event review: separates observed touch, discretionary move, request, acknowledgement and exit, with causal clocks and supplied fee/fill arithmetic. M2 market clocks 09:49/09:50 availability; actual event slots null. 54 focused tests passed. No source stop destination, partial schedule or execution authorization. See Fede_2026_Management_Event_Review_v1_2026-12-08.md.
