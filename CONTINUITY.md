@@ -271,3 +271,7 @@ Asia PM pre-inversion trigger path: 2573 identities; independent frozen target s
 ## Source example path crosscheck
 
 Definitive 2026 source example path crosscheck: 5 new full-frame observations; approximate close-y alignment NQ/MNQ vs ES on M1 and M2. M1 09:32 two historical bullish FVG inversions in bounded NQ/MNQ sample, one after illustrative 09:29 leg restriction; M2 09:44 formation, 09:45 wick, 09:46 strict close with marked rectangle compatible. Exact feed, selected M1 FVG, path anchor and universal 2026 rule unresolved. No execution promotion. See Fede_2026_Source_Example_Path_Crosscheck_v1_2026-12-08.md.
+
+## Asia PM causal local-leg path sensitivity
+
+Asia PM causal local-leg sensitivity: 2573 inversions, eight anchors at formation and inversion candle start. Any full-trigger geometric unique 1697/732; last 1m width1 low before M1 excludes both historical triplets, width2 unavailable in bounded sample; M2 both widths retain single inversion. No source leg adjudicated, no signals or trades. See Fede_Asia_PM_Causal_Local_Leg_Path_v1_2026-12-08.md.
