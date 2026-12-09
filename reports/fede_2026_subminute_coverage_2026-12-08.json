@@ -1,0 +1,1406 @@
+{
+  "sources": [
+    {
+      "file": "cme.mnq.bars.10s.2026-09.parquet",
+      "sha256": "9c5ae7ca3b6e0ed636f421a7e1ad01da26db3a1c0b8a916d2615b5758683da67"
+    },
+    {
+      "file": "cme.mnq.bars.10s.2026-10.parquet",
+      "sha256": "85fe0e8944059f6110cd3b8bcacb7784abbbf683c61f6818697584a61d342f86"
+    },
+    {
+      "file": "cme.mnq.bars.10s.2026-11.parquet",
+      "sha256": "27982d03da7384a5ba210edffe3640c29c836ea2cdd331d1bae88ce614d8a2a2"
+    }
+  ],
+  "minute_baseline_sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+  "packets_sha256": "907e9b37798021da1143cb54d856e203e8ce2add51a54036b1bf2e1fd43557b3",
+  "10s_rows": 519825,
+  "30s_complete": 173207,
+  "30s_partial_discarded": 105,
+  "60s_partial_discarded": 99,
+  "first_30s_utc": "2026-09-01T00:00:00+00:00",
+  "last_30s_utc": "2026-11-27T04:16:00+00:00",
+  "matched_complete_minutes": 85102,
+  "exact_ohlc_minutes": 70376,
+  "mapped_ohlc_minutes": 82425,
+  "mapped_ohlcv_minutes": 82370,
+  "asia_counts": {
+    "dates": 132,
+    "inversions": 2573,
+    "dates_any_30s_prefix": 62,
+    "dates_complete_30s_prefix": 55,
+    "dates_complete_30s_operating_window": 62,
+    "dates_mapped_ohlcv_prefix": 49,
+    "dates_mapped_ohlcv_operating_window": 57,
+    "inversions_with_complete_prefix_30s": 1082,
+    "inversions_with_mapped_ohlcv_prefix": 942
+  },
+  "asia_by_date": [
+    {
+      "research_date": "2026-05-26",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 23,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-05-27",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 17,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-05-28",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 28,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-05-29",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 14,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-01",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 11,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-02",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 15,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-03",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 20,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-04",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 18,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-05",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 14,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-08",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 22,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-09",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 25,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-10",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 27,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-11",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 15,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-12",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 19,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-15",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 10,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-16",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 27,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-17",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 18,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-18",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 18,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-19",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 11,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-22",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 25,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-23",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 29,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-24",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 22,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-25",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 15,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-26",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 27,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-29",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 29,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-06-30",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 22,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-01",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 11,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-02",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 24,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-03",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 9,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-06",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 21,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-07",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 20,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-08",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 29,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-09",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 22,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-10",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 24,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-13",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 20,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-14",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 26,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-15",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 24,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-16",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 16,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-17",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 15,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-20",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 16,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-21",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 27,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-22",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 19,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-23",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 8,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-24",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 19,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-27",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 25,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-28",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 14,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-29",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 22,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-30",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 23,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-07-31",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 20,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-03",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 18,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-04",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 16,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-05",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 21,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-06",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 14,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-07",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 25,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-10",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 22,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-11",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 26,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-12",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 12,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-13",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 12,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-14",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 15,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-17",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 20,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-18",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 16,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-19",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 24,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-20",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 28,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-21",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 23,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-24",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 30,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-25",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 18,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-26",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 4,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-27",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 19,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-28",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 13,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-08-31",
+      "prefix_30s": 0,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 0,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 17,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-09-01",
+      "prefix_30s": 180,
+      "prefix_mapped_ohlcv_minutes": 90,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 16,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-09-02",
+      "prefix_30s": 419,
+      "prefix_mapped_ohlcv_minutes": 209,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 17,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-09-03",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 25,
+      "inversions_with_complete_prefix_30s": 25,
+      "inversions_with_mapped_ohlcv_prefix": 25
+    },
+    {
+      "research_date": "2026-09-04",
+      "prefix_30s": 417,
+      "prefix_mapped_ohlcv_minutes": 207,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 18,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-09-07",
+      "prefix_30s": 417,
+      "prefix_mapped_ohlcv_minutes": 207,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 18,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-09-08",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 11,
+      "inversions_with_complete_prefix_30s": 11,
+      "inversions_with_mapped_ohlcv_prefix": 11
+    },
+    {
+      "research_date": "2026-09-09",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 19,
+      "inversions_with_complete_prefix_30s": 19,
+      "inversions_with_mapped_ohlcv_prefix": 19
+    },
+    {
+      "research_date": "2026-09-10",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 20,
+      "inversions_with_complete_prefix_30s": 20,
+      "inversions_with_mapped_ohlcv_prefix": 20
+    },
+    {
+      "research_date": "2026-09-11",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 209,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 29,
+      "inversions_with_complete_prefix_30s": 29,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-09-14",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 22,
+      "inversions_with_complete_prefix_30s": 22,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-09-15",
+      "prefix_30s": 395,
+      "prefix_mapped_ohlcv_minutes": 0,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 0,
+      "inversions": 20,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-09-16",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 21,
+      "inversions_with_complete_prefix_30s": 21,
+      "inversions_with_mapped_ohlcv_prefix": 21
+    },
+    {
+      "research_date": "2026-09-17",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 19,
+      "inversions_with_complete_prefix_30s": 19,
+      "inversions_with_mapped_ohlcv_prefix": 19
+    },
+    {
+      "research_date": "2026-09-18",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 12,
+      "inversions_with_complete_prefix_30s": 12,
+      "inversions_with_mapped_ohlcv_prefix": 12
+    },
+    {
+      "research_date": "2026-09-21",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 8,
+      "inversions_with_complete_prefix_30s": 8,
+      "inversions_with_mapped_ohlcv_prefix": 8
+    },
+    {
+      "research_date": "2026-09-22",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 12,
+      "inversions_with_complete_prefix_30s": 12,
+      "inversions_with_mapped_ohlcv_prefix": 12
+    },
+    {
+      "research_date": "2026-09-23",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 21,
+      "inversions_with_complete_prefix_30s": 21,
+      "inversions_with_mapped_ohlcv_prefix": 21
+    },
+    {
+      "research_date": "2026-09-24",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 11,
+      "inversions_with_complete_prefix_30s": 11,
+      "inversions_with_mapped_ohlcv_prefix": 11
+    },
+    {
+      "research_date": "2026-09-25",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 25,
+      "inversions_with_complete_prefix_30s": 25,
+      "inversions_with_mapped_ohlcv_prefix": 25
+    },
+    {
+      "research_date": "2026-09-28",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 23,
+      "inversions_with_complete_prefix_30s": 23,
+      "inversions_with_mapped_ohlcv_prefix": 23
+    },
+    {
+      "research_date": "2026-09-29",
+      "prefix_30s": 419,
+      "prefix_mapped_ohlcv_minutes": 209,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 13,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-09-30",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 19,
+      "inversions_with_complete_prefix_30s": 19,
+      "inversions_with_mapped_ohlcv_prefix": 19
+    },
+    {
+      "research_date": "2026-10-01",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 33,
+      "inversions_with_complete_prefix_30s": 33,
+      "inversions_with_mapped_ohlcv_prefix": 33
+    },
+    {
+      "research_date": "2026-10-02",
+      "prefix_30s": 419,
+      "prefix_mapped_ohlcv_minutes": 209,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 21,
+      "inversions_with_complete_prefix_30s": 0,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-10-05",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 17,
+      "inversions_with_complete_prefix_30s": 17,
+      "inversions_with_mapped_ohlcv_prefix": 17
+    },
+    {
+      "research_date": "2026-10-06",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 17,
+      "inversions_with_complete_prefix_30s": 17,
+      "inversions_with_mapped_ohlcv_prefix": 17
+    },
+    {
+      "research_date": "2026-10-07",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 14,
+      "inversions_with_complete_prefix_30s": 14,
+      "inversions_with_mapped_ohlcv_prefix": 14
+    },
+    {
+      "research_date": "2026-10-08",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 13,
+      "inversions_with_complete_prefix_30s": 13,
+      "inversions_with_mapped_ohlcv_prefix": 13
+    },
+    {
+      "research_date": "2026-10-09",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 23,
+      "inversions_with_complete_prefix_30s": 23,
+      "inversions_with_mapped_ohlcv_prefix": 23
+    },
+    {
+      "research_date": "2026-10-12",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 209,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 89,
+      "inversions": 27,
+      "inversions_with_complete_prefix_30s": 27,
+      "inversions_with_mapped_ohlcv_prefix": 4
+    },
+    {
+      "research_date": "2026-10-13",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 26,
+      "inversions_with_complete_prefix_30s": 26,
+      "inversions_with_mapped_ohlcv_prefix": 26
+    },
+    {
+      "research_date": "2026-10-14",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 27,
+      "inversions_with_complete_prefix_30s": 27,
+      "inversions_with_mapped_ohlcv_prefix": 27
+    },
+    {
+      "research_date": "2026-10-15",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 25,
+      "inversions_with_complete_prefix_30s": 25,
+      "inversions_with_mapped_ohlcv_prefix": 25
+    },
+    {
+      "research_date": "2026-10-16",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 27,
+      "inversions_with_complete_prefix_30s": 27,
+      "inversions_with_mapped_ohlcv_prefix": 27
+    },
+    {
+      "research_date": "2026-10-19",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 11,
+      "inversions_with_complete_prefix_30s": 11,
+      "inversions_with_mapped_ohlcv_prefix": 11
+    },
+    {
+      "research_date": "2026-10-20",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 14,
+      "inversions_with_complete_prefix_30s": 14,
+      "inversions_with_mapped_ohlcv_prefix": 14
+    },
+    {
+      "research_date": "2026-10-21",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 209,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 89,
+      "inversions": 32,
+      "inversions_with_complete_prefix_30s": 32,
+      "inversions_with_mapped_ohlcv_prefix": 2
+    },
+    {
+      "research_date": "2026-10-22",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 28,
+      "inversions_with_complete_prefix_30s": 28,
+      "inversions_with_mapped_ohlcv_prefix": 28
+    },
+    {
+      "research_date": "2026-10-23",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 18,
+      "inversions_with_complete_prefix_30s": 18,
+      "inversions_with_mapped_ohlcv_prefix": 18
+    },
+    {
+      "research_date": "2026-10-26",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 25,
+      "inversions_with_complete_prefix_30s": 25,
+      "inversions_with_mapped_ohlcv_prefix": 25
+    },
+    {
+      "research_date": "2026-10-27",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 21,
+      "inversions_with_complete_prefix_30s": 21,
+      "inversions_with_mapped_ohlcv_prefix": 21
+    },
+    {
+      "research_date": "2026-10-28",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 27,
+      "inversions_with_complete_prefix_30s": 27,
+      "inversions_with_mapped_ohlcv_prefix": 27
+    },
+    {
+      "research_date": "2026-10-29",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 20,
+      "inversions_with_complete_prefix_30s": 20,
+      "inversions_with_mapped_ohlcv_prefix": 20
+    },
+    {
+      "research_date": "2026-10-30",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 14,
+      "inversions_with_complete_prefix_30s": 14,
+      "inversions_with_mapped_ohlcv_prefix": 14
+    },
+    {
+      "research_date": "2026-11-02",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 10,
+      "inversions_with_complete_prefix_30s": 10,
+      "inversions_with_mapped_ohlcv_prefix": 10
+    },
+    {
+      "research_date": "2026-11-03",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 10,
+      "inversions_with_complete_prefix_30s": 10,
+      "inversions_with_mapped_ohlcv_prefix": 10
+    },
+    {
+      "research_date": "2026-11-04",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 208,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 16,
+      "inversions_with_complete_prefix_30s": 16,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-11-05",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 22,
+      "inversions_with_complete_prefix_30s": 22,
+      "inversions_with_mapped_ohlcv_prefix": 22
+    },
+    {
+      "research_date": "2026-11-06",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 11,
+      "inversions_with_complete_prefix_30s": 11,
+      "inversions_with_mapped_ohlcv_prefix": 11
+    },
+    {
+      "research_date": "2026-11-09",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 23,
+      "inversions_with_complete_prefix_30s": 23,
+      "inversions_with_mapped_ohlcv_prefix": 23
+    },
+    {
+      "research_date": "2026-11-10",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 21,
+      "inversions_with_complete_prefix_30s": 21,
+      "inversions_with_mapped_ohlcv_prefix": 21
+    },
+    {
+      "research_date": "2026-11-11",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 14,
+      "inversions_with_complete_prefix_30s": 14,
+      "inversions_with_mapped_ohlcv_prefix": 14
+    },
+    {
+      "research_date": "2026-11-12",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 19,
+      "inversions_with_complete_prefix_30s": 19,
+      "inversions_with_mapped_ohlcv_prefix": 19
+    },
+    {
+      "research_date": "2026-11-13",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 27,
+      "inversions_with_complete_prefix_30s": 27,
+      "inversions_with_mapped_ohlcv_prefix": 27
+    },
+    {
+      "research_date": "2026-11-16",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 16,
+      "inversions_with_complete_prefix_30s": 16,
+      "inversions_with_mapped_ohlcv_prefix": 16
+    },
+    {
+      "research_date": "2026-11-17",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 17,
+      "inversions_with_complete_prefix_30s": 17,
+      "inversions_with_mapped_ohlcv_prefix": 17
+    },
+    {
+      "research_date": "2026-11-18",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 208,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 89,
+      "inversions": 20,
+      "inversions_with_complete_prefix_30s": 20,
+      "inversions_with_mapped_ohlcv_prefix": 0
+    },
+    {
+      "research_date": "2026-11-19",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 27,
+      "inversions_with_complete_prefix_30s": 27,
+      "inversions_with_mapped_ohlcv_prefix": 27
+    },
+    {
+      "research_date": "2026-11-20",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 21,
+      "inversions_with_complete_prefix_30s": 21,
+      "inversions_with_mapped_ohlcv_prefix": 21
+    },
+    {
+      "research_date": "2026-11-23",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 12,
+      "inversions_with_complete_prefix_30s": 12,
+      "inversions_with_mapped_ohlcv_prefix": 12
+    },
+    {
+      "research_date": "2026-11-24",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 19,
+      "inversions_with_complete_prefix_30s": 19,
+      "inversions_with_mapped_ohlcv_prefix": 19
+    },
+    {
+      "research_date": "2026-11-25",
+      "prefix_30s": 420,
+      "prefix_mapped_ohlcv_minutes": 210,
+      "operating_30s": 180,
+      "operating_mapped_ohlcv_minutes": 90,
+      "inversions": 21,
+      "inversions_with_complete_prefix_30s": 21,
+      "inversions_with_mapped_ohlcv_prefix": 21
+    }
+  ],
+  "source_examples": {
+    "2026-08-17": {
+      "30s_bars_0915_1100": 0,
+      "tick_file_range_overlaps_window": false
+    },
+    "2026-08-19": {
+      "30s_bars_0915_1100": 0,
+      "tick_file_range_overlaps_window": false
+    },
+    "2026-08-20": {
+      "30s_bars_0915_1100": 0,
+      "tick_file_range_overlaps_window": false
+    }
+  },
+  "tick_file_ranges": [
+    {
+      "file": "data/sample/es-nq-tick-sample-2026-11-09/ESZ6_2026-11-09_ticks.parquet",
+      "rows": 1481669,
+      "first_utc": "2026-11-09T00:00:00.008000+00:00",
+      "last_utc": "2026-11-09T23:59:57.434000+00:00",
+      "sha256": "3621f1d2adea0ac866674b21769387ac7dbc00c7619dbfe7700a1bda0ffeeba9"
+    },
+    {
+      "file": "data/sample/es-nq-tick-sample-2026-11-09/NQZ6_2026-11-09_ticks.parquet",
+      "rows": 710815,
+      "first_utc": "2026-11-09T00:00:00.035000+00:00",
+      "last_utc": "2026-11-09T23:59:58.470000+00:00",
+      "sha256": "89a50dc88c4beacafd95b8cc4e2f7ee9000af498549dcb0910aa08feed82dba0"
+    },
+    {
+      "file": "data/sample/hfd/cme.mnq.tick.MNQZ6.2026-11-09.parquet",
+      "rows": 3254762,
+      "first_utc": "2026-11-09T00:00:00.002000+00:00",
+      "last_utc": "2026-11-09T23:59:59.858000+00:00",
+      "sha256": "0d2c7066dcd0b174b1ca93f866e820c1ea8df6b9b3f37f399e0f5b58197986c9"
+    }
+  ],
+  "price_basis": "existing roll-ledger proxy: subtract 289.5 before 2026-09-15T22:00Z, otherwise zero; compare each observed minute, not a blanket equivalence",
+  "30s_output_native_vendor_basis": true,
+  "vendor_binary_authenticated": false,
+  "tick_completeness_certified": false,
+  "source_trigger_adjudicated": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

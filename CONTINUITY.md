@@ -295,3 +295,7 @@ M1 original case 2026-08-17: 30m bearish POI compatible with 08:30 gap available
 ## M3 source POI and target identity
 
 M3 original case 2026-08-20: compatible 5m bullish POI 08:50 available 08:55, contact 09:53; 09:20 low breached 09:52 with 1m close below, recovered 09:53, completed 5m closes stay above; upper reference 09:48 high confirmed width1 09:50, width2 not confirmed, later hit 09:55. 30s trigger shown but no verified subminute OHLC; no 1m substitution. Eight focused tests passed. See Fede_2026_M3_POI_Target_Identity_Review_v1_2026-12-08.md.
+
+## Subminute coverage and model constraints
+
+Subminute coverage: 519825 actual 10s bars -> 173207 complete 30s, 105 partial discarded; 82370/85102 common minutes mapped OHLCV. Asia 62 complete operating windows, 55 full prefixes, 1082/2573 inversion prefixes with 30s, 942 fully reconciled. Tick sample only Nov9 UTC; no Aug original examples. Cross-model constraints consolidated without selecting rules; ten targeted tests. See Fede_2026_Subminute_Coverage_and_Model_Constraints_v1_2026-12-08.md.
