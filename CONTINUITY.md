@@ -672,3 +672,8 @@ Official Databento no-trade omission semantics checked; separate sparse manual g
 ## Original M3 acquisition decision - section 220
 
 TradingView dated-contract route distinguished from continuous 30-day seconds limit; NQU6 first candidate (prior NQ visual fit, not authenticated). Reopened original 895s full frame; expiry/cadence visible, instrument prefix cropped. NinjaTrader standard paths absent, ticksstart free week fixed, HFD nonmatching free samples, Databento quote/eligibility unverified. No data, purchase, account or credits accessed. 15 existing intake tests passed; matrix v71. Fabio paused.
+
+
+## Cadence contract consistency - section 221
+
+Selected model incompatible trigger cadence now blocks manual readiness and downstream risk/synthetic preparation. M1/M2 60s, M3 30s are engineering route limits, not universal source restrictions. 167 final focused tests passed (5 new), five dependent reports updated hashes only after stale journal manifest failures. Matrix v72. No source promotion, data purchase or backtest. Fabio paused.

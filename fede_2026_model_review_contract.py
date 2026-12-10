@@ -15,6 +15,8 @@ from fede_2026_asia_pm_candidates import ROOT
 
 PUBLIC=ROOT/"reports/fede_2026_model_review_contract_2026-12-08.json"
 MODELS=("M1","M2","M3")
+# Implemented review routes, not a universal rule of the source.
+SUPPORTED_TRIGGER_SECONDS={"M1":60,"M2":60,"M3":30}
 SHARED=("liquidity_selection","poi_reaction","ifvg_invalidation","target_selection","path_clarity","htf_context_reviewed")
 SPECIFIC={"M1":("opening_manipulation",),"M2":("expansion","pullback","continuation"),"M3":("retracement",)}
 STATES=("confirmed","rejected","unresolved")
@@ -74,6 +76,7 @@ def review(*,decision,opportunities,trade_taken,day_suitable,conditions,trigger_
     if precedent["missed_earlier_opportunities"] and model is not None:
         blockers.append("eligibility_after_missed_unresolved")
     if model is not None:
+        if trigger_seconds!=SUPPORTED_TRIGGER_SECONDS[model]: blockers.append("trigger_cadence_not_supported")
         if any(v=="rejected" for v in checks[model].values()): blockers.append("review_condition_rejected")
         if any(v=="unresolved" for v in checks[model].values()): blockers.append("review_condition_unresolved")
     blockers=list(dict.fromkeys(blockers))
