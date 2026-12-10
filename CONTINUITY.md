@@ -455,3 +455,7 @@ Section 173: verified single-store SQLite + all revision-linked PNG bundle, stri
 ## Historical journal source parity review
 
 Section 174: bounded Day33/TradePath journal parity review, 17 visible properties (15 represented, 2 partial), 9 workflows (4 represented, 3 partial, 2 missing), 8 historical TradePath functions (4 represented, 4 partial). 31 focused tests passed (4 new); exact vendor parity unverified. Calendar and recurring-error review remain source-supported gaps. No new media, user records, execution or backtest. See Fede_Journal_Source_Parity_Review_v1_2026-12-09.md.
+
+## Local opportunity calendar
+
+Section 175: historical opportunity calendar with explicit origin, multiple civil-date entries, latest revisions, reported statuses and no-record distinction, month navigation and editor integration. 27 focused tests passed (6 new), hidden native Tk9.0 smoke passed. Calendar source workflow now has a local counterpart; no exact Notion parity or real trade inference. No user data or backtest. See Fede_Local_Opportunity_Calendar_v1_2026-12-09.md.
