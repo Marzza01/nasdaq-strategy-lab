@@ -1,0 +1,3 @@
+﻿# Section 198 - synthetic fixed-bracket integration
+
+Verified 95 focused tests, including 11 new. Eight positive synthetic controls cover M1/M2, NY AM/Asia PM and both sides. The frozen plan binds context, budget, risk, review evidence and target before numerical replay. Only explicitly synthetic paths are supported. M3, missing evidence, excessive risk, asymmetric slippage and changed plan are blocked. No persistent account reservation, partial simulated exits or historical source certification. No orders or backtests. Full regression remains 2129 at bba3b0d. B-2026 remains blocked for definitive integration; Fabio paused.
