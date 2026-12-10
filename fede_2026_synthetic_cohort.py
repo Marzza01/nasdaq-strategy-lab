@@ -3,6 +3,7 @@ import json
 import sqlite3
 from contextlib import closing
 from fede_2026_synthetic_pipeline import prepare,run,path_digest,FLAGS
+from fede_2026_managed_synthetic import prepare as managed_prepare,run as managed_run
 from fede_2026_bound_context_review import digest
 from fede_2026_session_budget_review import review_budget
 from fede_2026_opportunity_ledger_review import ident,clock
@@ -10,8 +11,9 @@ from datetime import datetime,timedelta
 from fede_day17_19_execution_review import ticks
 
 def connect(path):
-    db=sqlite3.connect(path,timeout=5,isolation_level=None)
-    db.execute("PRAGMA foreign_keys=ON")
+    return sqlite3.connect(path,timeout=60,isolation_level=None)
+
+def initialize(db):
     db.execute("""CREATE TABLE IF NOT EXISTS synthetic_days(
       cohort TEXT, account TEXT, day TEXT, mode TEXT,
       PRIMARY KEY(cohort,account,day))""")
@@ -21,13 +23,16 @@ def connect(path):
       result TEXT, PRIMARY KEY(cohort,account,day,frozen),
       UNIQUE(cohort,account,day,session,opportunity),
       FOREIGN KEY(cohort,account,day) REFERENCES synthetic_days(cohort,account,day))""")
-    return db
 
-def process(path,*,cohort_id,context_packet,plan,target,frozen_sha256,bars,path_binding):
+def process(path,*,cohort_id,context_packet,plan,target,frozen_sha256,bars,path_binding,management=None,managed_sha256=None):
     """Replay one explicit synthetic case; atomic consumption, no live side effects."""
     cohort=ident(cohort_id)
     p=prepare(context_packet=context_packet,plan=plan,target=target)
     if p["frozen_sha256"]!=frozen_sha256:raise ValueError("Frozen plan changed")
+    if (management is None)!=(managed_sha256 is None):raise ValueError("Complete managed plan binding required")
+    if management is not None:
+        mp=managed_prepare(context_packet=context_packet,plan=plan,target=target,management=management)
+        if mp["managed_sha256"]!=managed_sha256:raise ValueError("Frozen management changed")
     f=p["frozen"];ctx=f["context"]
     base={"status":"abstain_or_review","numerical_result":None,"synthetic_slot_consumed":False,
           "synthetic_slot_released":False,"reentry_authorized":False,**FLAGS}
@@ -52,9 +57,12 @@ def process(path,*,cohort_id,context_packet,plan,target,frozen_sha256,bars,path_
         if not l<=min(o,c)<=max(o,c)<=h:raise ValueError("Invalid OHLC")
     req=digest({"frozen":frozen_sha256,"path":ph,"binding":{
         **path_binding,"known_at":clock(path_binding["known_at"]).isoformat()}})
+    if management is not None:req=digest({"base_request":req,"managed_sha256":managed_sha256})
     with closing(connect(path)) as db:
-        db.execute("BEGIN IMMEDIATE")
         try:
+            db.execute("PRAGMA foreign_keys=ON")
+            db.execute("BEGIN IMMEDIATE")
+            initialize(db)
             old=db.execute("SELECT mode FROM synthetic_days WHERE cohort=? AND account=? AND day=?",key).fetchone()
             if old and old[0]!=mode:raise ValueError("Cohort daily budget mode changed")
             prior=db.execute("""SELECT request_hash,result FROM synthetic_results
@@ -72,6 +80,9 @@ def process(path,*,cohort_id,context_packet,plan,target,frozen_sha256,bars,path_
             used=any(n and (mode=="one_daily" or s==ctx["session"]) for s,c,o,n in rows)
             if used:
                 result={**base,"status":"synthetic_budget_blocked","blockers":["synthetic_budget_consumed"]}
+            elif management is not None:
+                result=managed_run(context_packet=context_packet,plan=plan,target=target,management=management,managed_sha256=managed_sha256,
+                    frozen_sha256=frozen_sha256,bars=bars,path_binding=path_binding)
             else:
                 result=run(context_packet=context_packet,plan=plan,target=target,
                     frozen_sha256=frozen_sha256,bars=bars,path_binding=path_binding)

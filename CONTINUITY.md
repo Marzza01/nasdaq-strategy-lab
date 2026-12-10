@@ -567,3 +567,8 @@ Historical VPR/BPR remains source-blocked but not required by explicit 2026 manu
 ## Synthetic integration and persistent cohort - sections 198-199
 
 Frozen fixed-bracket synthetic pipeline and SQLite transactional cohort budget implemented. 107 focused tests passed (12 new in 199; 11 in 198). Matrix v50; no source promotions. B-2026 remains blocked for definitive integration, Fabio paused. Full regression remains 2129 at bba3b0d.
+
+
+## Managed synthetic replay - section 200
+
+Partial exits and delayed BE integrated with fixed/managed shared persistent budget. Concurrent DDL failure and Windows file-handle cleanup corrected; 119 focused tests passed, 12 new. Matrix v51. No source promotion, native M3, historical performance or actual execution. B-2026 blocked; Fabio paused.

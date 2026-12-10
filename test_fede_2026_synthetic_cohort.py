@@ -84,3 +84,17 @@ class CohortTests(unittest.TestCase):
         a=case();a["path_binding"]["kind"]="historical"
         self.assertEqual(self.run_case(a)["status"],"abstain_or_review")
         self.assertFalse(self.db.exists())
+    def test_schema_failure_rolls_back_and_closes(self):
+        from unittest.mock import patch
+        from fede_2026_synthetic_cohort import initialize
+        import sqlite3
+        def fail(db):
+            initialize(db)
+            raise RuntimeError("synthetic schema failure")
+        with patch("fede_2026_synthetic_cohort.initialize",side_effect=fail):
+            with self.assertRaisesRegex(RuntimeError,"schema failure"):self.run_case(case())
+        from contextlib import closing
+        with closing(sqlite3.connect(self.db)) as db:
+            self.assertEqual(db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall(),[])
+        self.db.unlink()
+        self.assertTrue(self.run_case(case())["synthetic_slot_consumed"])
