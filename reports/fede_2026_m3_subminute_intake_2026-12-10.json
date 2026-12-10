@@ -1,0 +1,116 @@
+{
+  "source_case": "IzV6U0RjU7k M3 2026-08-20",
+  "requested_contract_candidates": [
+    "NQU6",
+    "MNQU6"
+  ],
+  "request_start_utc": "2026-08-20T12:00:00+00:00",
+  "context_cut_utc": "2026-08-20T13:55:00+00:00",
+  "request_end_exclusive_utc": "2026-08-20T15:00:00+00:00",
+  "requested_ny_window": "08:00-11:00",
+  "expected_30s_prefix": 230,
+  "expected_30s_window": 360,
+  "earlier_overnight_context_requires_separate_coverage": true,
+  "inventory_scope": "repo data/mnq, data/sample and prior derived 30s artifact; not entire computer",
+  "files": [
+    {
+      "file": "data/mnq/cme.mnq.bars.10s.2026-09.parquet",
+      "sha256": "9c5ae7ca3b6e0ed636f421a7e1ad01da26db3a1c0b8a916d2615b5758683da67",
+      "rows": 180608,
+      "first_utc": "2026-09-01T00:00:00+00:00",
+      "last_utc": "2026-09-30T23:59:50+00:00",
+      "overlaps_requested_window": false
+    },
+    {
+      "file": "data/mnq/cme.mnq.bars.10s.2026-10.parquet",
+      "sha256": "85fe0e8944059f6110cd3b8bcacb7784abbbf683c61f6818697584a61d342f86",
+      "rows": 181438,
+      "first_utc": "2026-10-01T00:00:00+00:00",
+      "last_utc": "2026-10-30T20:59:50+00:00",
+      "overlaps_requested_window": false
+    },
+    {
+      "file": "data/mnq/cme.mnq.bars.10s.2026-11.parquet",
+      "sha256": "27982d03da7384a5ba210edffe3640c29c836ea2cdd331d1bae88ce614d8a2a2",
+      "rows": 157779,
+      "first_utc": "2026-11-01T23:00:00+00:00",
+      "last_utc": "2026-11-27T04:16:20+00:00",
+      "overlaps_requested_window": false
+    },
+    {
+      "file": "data/sample/es-nq-tick-sample-2026-11-09/ES_2026-11-09_1m.parquet",
+      "sha256": "cb1895bf98f06d5a9e4567135654810a34388f3bf667e4f00fe4cd9225f7692a",
+      "rows": 1380,
+      "first_utc": "2026-11-09T00:00:00+00:00",
+      "last_utc": "2026-11-09T23:59:00+00:00",
+      "overlaps_requested_window": false
+    },
+    {
+      "file": "data/sample/es-nq-tick-sample-2026-11-09/ESZ6_2026-11-09_ticks.parquet",
+      "sha256": "3621f1d2adea0ac866674b21769387ac7dbc00c7619dbfe7700a1bda0ffeeba9",
+      "rows": 1481669,
+      "first_utc": "2026-11-09T00:00:00.008000+00:00",
+      "last_utc": "2026-11-09T23:59:57.434000+00:00",
+      "overlaps_requested_window": false
+    },
+    {
+      "file": "data/sample/es-nq-tick-sample-2026-11-09/NQ_2026-11-09_1m.parquet",
+      "sha256": "85e43266e9453aa45960ea84746c1d21498f2c6850fbc0558076ef96e01c36da",
+      "rows": 1380,
+      "first_utc": "2026-11-09T00:00:00+00:00",
+      "last_utc": "2026-11-09T23:59:00+00:00",
+      "overlaps_requested_window": false
+    },
+    {
+      "file": "data/sample/es-nq-tick-sample-2026-11-09/NQZ6_2026-11-09_ticks.parquet",
+      "sha256": "89a50dc88c4beacafd95b8cc4e2f7ee9000af498549dcb0910aa08feed82dba0",
+      "rows": 710815,
+      "first_utc": "2026-11-09T00:00:00.035000+00:00",
+      "last_utc": "2026-11-09T23:59:58.470000+00:00",
+      "overlaps_requested_window": false
+    },
+    {
+      "file": "data/sample/hfd/cme.mnq.tick.MNQZ6.2026-11-09.parquet",
+      "sha256": "0d2c7066dcd0b174b1ca93f866e820c1ea8df6b9b3f37f399e0f5b58197986c9",
+      "rows": 3254762,
+      "first_utc": "2026-11-09T00:00:00.002000+00:00",
+      "last_utc": "2026-11-09T23:59:59.858000+00:00",
+      "overlaps_requested_window": false
+    },
+    {
+      "file": "data/derived/fede_full_session/MNQ_observed_30s.parquet",
+      "sha256": "4700e90d3ac9ee88efbc8ecbbe051b999bf59378c04020f3a301c9040b8fca9c",
+      "rows": 173207,
+      "first_utc": "2026-09-01T00:00:00+00:00",
+      "last_utc": "2026-11-27T04:16:00+00:00",
+      "overlaps_requested_window": false
+    }
+  ],
+  "overlapping_inventory_files": 0,
+  "prior_coverage_report_sha256": "70863ed3c3276258fc9bc822cdfce97d62eaaf122196e7a6c935f3e606f5ae50",
+  "providers": [
+    {
+      "name": "Databento",
+      "dataset": "GLBX.MDP3",
+      "schema": "ohlcv-1s or trades",
+      "symbol_type": "raw_symbol",
+      "docs": "https://databento.com/docs/schemas/ohlcv",
+      "cost_estimate": "https://databento.com/docs/api-historical/metadata/metadata-get-cost?lang=python",
+      "access_or_cost_verified": false
+    },
+    {
+      "name": "Historical Futures Data",
+      "catalog": "https://historicalfuturesdata.com/en/browse/NQ",
+      "mnq_catalog": "https://historicalfuturesdata.com/es/browse/MNQ",
+      "public_samples_cover_case": false,
+      "advertised_full_archive_usd": 59,
+      "access_verified": false
+    }
+  ],
+  "new_dataset_downloaded": false,
+  "purchase_made": false,
+  "source_trigger_adjudicated": false,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

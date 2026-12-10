@@ -1379,3 +1379,7 @@ Section 177: read-only v14 adjudication and reservation compatibility diagnostic
 ## 178. Bound operational review context
 
 Section 178: common identity-bound manual review context for model/opportunity/account scope/instrument/feed/session/cutoff/duration; explicit account budget snapshot and condition bindings, no cross-context promotion. 51 focused tests passed (10 new), six synthetic model/session combinations. Three original cases abstain, zero source assertions. No legacy guard activation or authenticated account data. See Fede_2026_Bound_Operational_Review_Context_v1_2026-12-09.md.
+
+## 179. M3 subminute acquisition and intake
+
+Section 179: original M3 subminute acquisition specification, 9 repository Parquet ranges/hashes verified (0 overlap), provider availability review and strict 1/10/30s raw-contract CSV intake with observed aggregation and minute OHLCV comparison. 23 tests passed (9 new). No purchase, new Aug 20 delivery, source trigger adjudication or backtest. See Fede_2026_M3_Subminute_Data_Intake_v1_2026-12-10.md.
