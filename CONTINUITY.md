@@ -527,3 +527,8 @@ Five prior complete weekday sessions plus current prefix for 32 records, 24 inst
 ## HTF session continuity sensitivity - section 190
 
 Original VTT reopened/hash matched: 1H/4H/15m alignment stated, exact chart settings unresolved. Observed complete-bucket neighbors across sessions recover all four 4h variants for 32/32 records; 19/32 unanimous, 13 width-sensitive. 60m width2 changes 13, 15m unchanged. 20 focused tests passed (5 new). No source bias or eligibility certified; see Fede_2026_HTF_Session_Continuity_v1_2026-12-10.md. B-2026 blocked, Fabio paused.
+
+
+## HTF alignment sensitivity - section 191
+
+32 records, eight matched settings each. Across-session width1: 2 aligned with comparator, 9 against, 6 directional conflict, 15 non-directional; width2: 1/6/3/22. 11/32 same status across four across-session settings, zero universally aligned with comparator. 13 focused tests passed (6 new). No source bias or model eligibility promoted. See Fede_2026_HTF_Alignment_Sensitivity_v1_2026-12-10.md. B-2026 blocked, Fabio paused.
