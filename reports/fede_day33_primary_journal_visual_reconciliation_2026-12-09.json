@@ -1,0 +1,266 @@
+{
+  "source_id": "4lS0aS8TIG0",
+  "source_version": "historical_2025_day33",
+  "video_format": "398 video-only 720p",
+  "video_bytes": 17176753,
+  "video_sha256": "d497abf232e690ab948fbb9effbe1b06db9076cec8a0e289be21f136eeead7ff",
+  "caption_sha256": "37396900048f7aeaeb76e0075c2ef40e4bab316491e6a41c02576f563919a51d",
+  "sample_count": 12,
+  "frames": [
+    {
+      "offset_seconds": 70,
+      "sha256": "3c5dc6aeb2a2aad182b04c2789b27b019bd39a6614d361f6da4bc8287f003777",
+      "scope": "Notion_March10",
+      "observation": "No Trade title; bearish bias, A+ grade, zero risk, RRR field 1:3, time 09:45, result None and chart links. Reason and correction separate."
+    },
+    {
+      "offset_seconds": 90,
+      "sha256": "12b437a9bccbef831ade232ef88f8498d3cf43918e146fa7bbe1b6a919ff698d",
+      "scope": "Notion_March10",
+      "observation": "Same no-trade record; not an independent observation. Five after-picture groups and separate ideal-trade reference."
+    },
+    {
+      "offset_seconds": 120,
+      "sha256": "8478489c6667e3b681f0bcb69caec73a0a9f80fb078bbfe0a6306512a0aad8fc",
+      "scope": "Notion_March11",
+      "observation": "Positive reported result, A+ grade, risk field, confluence tags and analysis/correction/emotions fields."
+    },
+    {
+      "offset_seconds": 151,
+      "sha256": "b2e160365bf1cedc59c3ffddff3b4d5942450041b5764fffb7451fb6fc3a43f8",
+      "scope": "Notion_March11",
+      "observation": "Same record; visible Turtle Soup and CISD tags, multiple links in lower-timeframe picture field."
+    },
+    {
+      "offset_seconds": 185,
+      "sha256": "7a086b785b92fa9914b54f595f4ecaf543d6dab36bf82b61fb65051b95911d33",
+      "scope": "TradingView_March11",
+      "observation": "Linked 15m MNQ and ES static chart screenshot; not broker history or verified paired series."
+    },
+    {
+      "offset_seconds": 305,
+      "sha256": "e87cd69ac34ce1fc7ef1720ec5268fdd3fb5b165956639f704fcc2c29d5951cd",
+      "scope": "Notion_March11",
+      "observation": "Same record; cursor points at RRR field; correction discusses alternative stop."
+    },
+    {
+      "offset_seconds": 400,
+      "sha256": "2acf716c8370049c343be6686706e7a5b4f41a517638d8b23f61d1068624b609",
+      "scope": "Notion_March12",
+      "observation": "Negative reported result, A+ grade, RRR 1:2.5; corrections discuss bearish 4H/daily context and 5m CISD. Multiple ideal-trade links."
+    },
+    {
+      "offset_seconds": 550,
+      "sha256": "61af7830fec662c603679390ed5bc9ce27a29887f86717e26c33bb17993998dd",
+      "scope": "TradingView_March12",
+      "observation": "Retrospective 5m chart with short position drawing; not authenticated execution."
+    },
+    {
+      "offset_seconds": 590,
+      "sha256": "ed18746852f1b74195f7446e16044997f4f808c687f1832ca794aa461f2078a1",
+      "scope": "Notion_March13",
+      "observation": "Positive reported result, A+ grade; IFVG tag selected although correction text states absence of IFVG and mentions CISD."
+    },
+    {
+      "offset_seconds": 650,
+      "sha256": "06173667212d8f479f2ea81342f3349538122c5f781d1f1f3292030c0efd8a0c",
+      "scope": "Notion_March13",
+      "observation": "Same record; multiple 1H/4H picture links. Trigger identity remains unresolved."
+    },
+    {
+      "offset_seconds": 780,
+      "sha256": "4b7e4538910bb040721a82718495eb51fc56cfdd51e1a2b9e2888f99dfaf6d3d",
+      "scope": "Notion_calendar_July2023",
+      "observation": "Historical calendar with multiple entries on dates and NO ENTRY records, visible WIN/LOSS/None labels; not 2026 session rule or audited performance."
+    },
+    {
+      "offset_seconds": 832,
+      "sha256": "a925c26fb556762753dbfddce1d59ae2156f393998187aba4ad45814cb1d5d65",
+      "scope": "presenter_only",
+      "observation": "No journal UI visible; recap captions only."
+    }
+  ],
+  "source_tool": "Notion",
+  "separate_later_tool": "TradePath",
+  "visible_page_properties": 17,
+  "property_coverage": [
+    {
+      "property": "date",
+      "status": "implemented",
+      "limit": "NY entry-date grouping is engineering convention"
+    },
+    {
+      "property": "bias",
+      "status": "implemented",
+      "limit": "manual daily bias"
+    },
+    {
+      "property": "confluences",
+      "status": "implemented",
+      "limit": "manual list, not trigger confirmation"
+    },
+    {
+      "property": "risk_percent",
+      "status": "partial",
+      "limit": "supplied planned USD risk, no separate percentage field"
+    },
+    {
+      "property": "trade_type_grade",
+      "status": "partial",
+      "limit": "trade rating only; no independent non-executed setup rating"
+    },
+    {
+      "property": "trade_reason",
+      "status": "implemented",
+      "limit": "daily/trade notes and no-trade reason"
+    },
+    {
+      "property": "corrections",
+      "status": "implemented",
+      "limit": "daily correction notes"
+    },
+    {
+      "property": "emotions",
+      "status": "implemented",
+      "limit": "daily emotional state"
+    },
+    {
+      "property": "RRR",
+      "status": "partial",
+      "limit": "computed final net R is not reported or planned RRR"
+    },
+    {
+      "property": "schedule_time",
+      "status": "partial",
+      "limit": "supplied fill clocks; no hypothetical opportunity clock"
+    },
+    {
+      "property": "after_picture_1m_3m",
+      "status": "partial",
+      "limit": "untyped after-chart refs"
+    },
+    {
+      "property": "after_picture_5m",
+      "status": "partial",
+      "limit": "untyped after-chart refs"
+    },
+    {
+      "property": "after_picture_15m",
+      "status": "partial",
+      "limit": "untyped after-chart refs"
+    },
+    {
+      "property": "after_picture_1h_4h",
+      "status": "partial",
+      "limit": "untyped after-chart refs"
+    },
+    {
+      "property": "after_picture_1d",
+      "status": "partial",
+      "limit": "untyped after-chart refs"
+    },
+    {
+      "property": "result",
+      "status": "partial",
+      "limit": "reported day status and computed closed net, no independent source result label"
+    },
+    {
+      "property": "ideal_trade",
+      "status": "partial",
+      "limit": "textual counterfactual, no dedicated chart references"
+    }
+  ],
+  "additional_view": {
+    "calendar": "missing",
+    "multiple_entries_per_date_visible": true,
+    "source_rule_for_trade_count_confirmed": false
+  },
+  "case_observations": [
+    {
+      "date": "2025-03-10",
+      "frame": 70,
+      "reported_status": "no_trade",
+      "risk_percent_displayed": 0,
+      "grade_displayed": "A+",
+      "rrr_displayed": "1:3",
+      "clock_displayed": "09:45",
+      "outcome_displayed": "None",
+      "actual_fill": null,
+      "reported_rrr_is_realized_R": false,
+      "exact_rrr_definition": null
+    },
+    {
+      "date": "2025-03-11",
+      "frame": 120,
+      "reported_status": "win",
+      "grade_displayed": "A+",
+      "actual_fill": null
+    },
+    {
+      "date": "2025-03-12",
+      "frame": 400,
+      "reported_status": "loss",
+      "grade_displayed": "A+",
+      "rrr_displayed": "1:2.5",
+      "actual_fill": null,
+      "exact_rrr_definition": null
+    },
+    {
+      "date": "2025-03-13",
+      "frame": 590,
+      "reported_status": "win",
+      "grade_displayed": "A+",
+      "ifvg_tag_visible": true,
+      "correction_indicates_no_ifvg_and_cisd": true,
+      "source_trigger_selected": null,
+      "actual_fill": null
+    }
+  ],
+  "source_tags_observed": [
+    "BIAS Claro",
+    "Liq Sweep",
+    "FVG",
+    "IFVG",
+    "BSL / SSL",
+    "SMT",
+    "Continuacion",
+    "PDL",
+    "Turtle Soup",
+    "CISD",
+    "Data High",
+    "DESCUENTO",
+    "Order Block",
+    "Inducement"
+  ],
+  "findings": {
+    "no_trade_can_have_grade_and_rrr": true,
+    "loss_can_have_A_plus_grade": true,
+    "ifvg_tag_not_sufficient_for_trigger": true,
+    "actual_and_ideal_trade_separate": true,
+    "calendar_repeated_dates_not_2026_budget_rule": true,
+    "recurring_errors_caption_supported": true,
+    "automatic_score_confirmed": false,
+    "full_notion_schema_verified": false
+  },
+  "caption_windows": {
+    "no_trade": "01:10-01:38",
+    "recurring_errors": "09:30-10:15",
+    "daily_journal": "13:55-14:10"
+  },
+  "input_hashes": {
+    "fede_historical_journal_review.py": "b9373f5dae67beb47487f5b6d4c8dcc9e8218b3f655411cd3fe0fd2e2f6290b5",
+    "fede_local_journal_store.py": "7631a05d3f8fea9a981f5270fe267afcf65d7b30f9c383acf6bfd597ae33e0d6",
+    "fede_local_journal_ui.py": "e44529da14a5f244cfeed4f8d58df8bbf5c26c2b72100817a6b0f8cbed333171",
+    "reports/fede_2025_checklist_protected_low_visual_reconciliation_2026-12-09.json": "d3bdc16bca2e9499218cdd3e8205bc0d3c1212d60bb45172f5d69fe3260a6f58"
+  },
+  "download_limitation": "1080p request returned HTTP 403; 720p format 398 recovered successfully",
+  "audio_independently_verified": false,
+  "chart_timezone_verified": false,
+  "fills_authenticated": false,
+  "raw_media_published": false,
+  "source_2026_rule_confirmed": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false,
+  "focused_tests_passed": 35
+}

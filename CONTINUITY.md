@@ -383,3 +383,7 @@ SQLite local journal persistence v1: validated inputs and review snapshots, appe
 ## Offline journal interface v1
 
 Offline Tk journal UI v1: four tabs, day/context form, technical JSON supplied MNQ trades, preview, explicit save, correction reason/history and listing. Six new tests; 35 focused passed; separate native Windows Tk9 smoke passed on temporary synthetic data, hidden root. Fixed initial syntax and absent-vs-null roundtrip. No actual DB created, visual layout not human-reviewed; guided fill form, backup, source fidelity pending. See Fede_Local_Journal_Offline_Interface_v1_2026-12-09.md.
+
+## Day33 original journal visual reconciliation
+
+Day33 original Notion journal recovered at 720p after 1080p HTTP403, 12 sampled frames. 17 visible properties mapped (6 covered/11 partial), calendar pending. March10 no-trade A+/RRR and March12 loss A+/RRR prove separation from realized R; March13 IFVG tag conflicts with correction mentioning absent IFVG/CISD, trigger unresolved. 35 existing focused tests passed. No schema change or source promotion. See Fede_Day33_Journal_Primary_Visual_Reconciliation_v1_2026-12-09.md.

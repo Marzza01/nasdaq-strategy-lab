@@ -90,3 +90,7 @@ Day26 primary visual reconciliation: original 1080p recovered, 17 inspected samp
 ## Addendum ? July checklist primary visual review (section 148)
 
 July checklist protected-low visual reconciliation: 21 nominal samples, positive July3 1m sweep and 5m marked POI; negative July11 hypothetical buy rejection during short context, not independent long trade. Four written checklist items vs five with DOL in July11; SMT management context. TradePath journal UI directly visible, DOCUMENTED_ONLY, exact integration unverified. Protection timing/symmetry/lifecycle unresolved; H264 seek warnings/no exact PTS. 39 existing focused tests passed. See Fede_2025_Checklist_Protected_Low_Primary_Visual_Reconciliation_v1_2026-12-09.md.
+
+## Addendum ? Day33 original video recovered (section 152)
+
+Day33 original Notion journal recovered at 720p after 1080p HTTP403, 12 sampled frames. 17 visible properties mapped (6 covered/11 partial), calendar pending. March10 no-trade A+/RRR and March12 loss A+/RRR prove separation from realized R; March13 IFVG tag conflicts with correction mentioning absent IFVG/CISD, trigger unresolved. 35 existing focused tests passed. No schema change or source promotion. See Fede_Day33_Journal_Primary_Visual_Reconciliation_v1_2026-12-09.md.
