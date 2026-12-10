@@ -607,3 +607,8 @@ Five caption tracks and three Day28 frames rechecked. 2024 contextual wick/MSS p
 ## Historical visual recovery - section 207
 
 Two public video-only clips and 13 inspected frames. 5m SPX example corrects prior contextual 3m description; wick/body and drawn MSS references distinct. XAUUSD BPR/VPR same-zone context supported, no exact equivalence. 21 focused tests passed (3 new), matrix v58. All source and integration classifications unchanged; no market data purchase, backtest or execution. Fabio paused.
+
+
+## ICT guide VPR visual comparison - section 208
+
+Recovered clip and seven frames. Explicit outside-session historical 30m IFVG/VPR illustration, short drawing differs from displayed price; no marked opposing overlap. No equivalence or source promotion. 25 focused tests passed (3 new), matrix v59. Remaining three VPR/BPR video reviews pending; no market data acquisition or backtest. Fabio paused.
