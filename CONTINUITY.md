@@ -502,3 +502,8 @@ Reopened original automatic VTT (verified hash), distinguished FVG formation, in
 ## Liquidity and POI cutoff review - section 185
 
 Six policy/candidate prefixes per feed, matched NQ/MNQ hashes. M1 earlier gap: at 09:31 one pair breached, none both reclaimed, close not below POI; at 09:33 three pairs both reclaimed and close below POI. M2 both cutoffs close below POI and targets unreached; no inferred sweep. 24 focused tests passed (10 new). No source selection promoted, no native M3 30s or backtest; B-2026 blocked. See Fede_2026_Liquidity_POI_Cutoff_Review_v1_2026-12-10.md. Fabio paused.
+
+
+## Objective alternatives and distance ordering - section 186
+
+Bounded prefix objective inventory: M1 illustrated final farthest of 6 then 4 distinct low levels; M2 intermediate nearest and final farthest of 7 NQ / 9 MNQ at both cutoffs. M3 3m destination nearest near edge at 09:54/55; overlap by 09:56, far edge untouched. Context only; no native 30s or source ranking. 26 focused tests passed (6 new). See Fede_2026_Objective_Alternatives_v1_2026-12-10.md. B-2026 blocked, Fabio paused.
