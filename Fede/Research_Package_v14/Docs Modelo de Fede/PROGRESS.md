@@ -1012,3 +1012,7 @@ Contextual objective review: separate manual DOL point/zone, intermediate and fi
 ### 2026-12-09 - Day22 PDCC and DOL replay identity reconciliation
 
 Day22 PDCC/DOL replay review: 20 additional samples supplement 26 prior. Feb10 21415 and Feb4 21240.75 levels retained before advance; Feb12 penetrates Feb11 21669.50, not earlier lows; Feb11 annotation first observed after advance/rewind. Exact ex-ante target unresolved. March optional PDH sweep example visually supported; PDCC component not full bias. 57 existing focused tests passed. No detector changes or 2026 promotion. See Fede_Day22_PDCC_DOL_Replay_Identity_Reconciliation_v1_2026-12-09.md.
+
+### 2026-12-09 - Definitive 2026 target drawing and role reconciliation
+
+Definitive 2026 target drawing reconciliation: 12 reused samples, seven drawing states. M1 target changes from beyond to before marked low; M2 distances revised and separate intermediate visible; M3 native 30s drawing revised relative to upper line, narration aims at unreached POI/FVG. Local touch availability 09:39 M1, 09:49 intermediate/09:50 final M2, 09:56 M3 upper. No exact decision selections, daily DOL, orders or fills inferred. Four new tests; 27 focused passed. See Fede_2026_Target_Drawing_Role_Reconciliation_v1_2026-12-09.md.
