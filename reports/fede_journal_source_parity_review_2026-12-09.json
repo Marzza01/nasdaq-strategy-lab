@@ -1,0 +1,272 @@
+{
+  "source_id": "4lS0aS8TIG0",
+  "source_version": "historical_2025_only",
+  "input_hashes": {
+    "reports/fede_day33_primary_journal_visual_reconciliation_2026-12-09.json": "04c379ea65845b7f539c4b05d6e86632fceb60357a539eb599fc60392535ac8c",
+    "reports/fede_historical_journal_and_checklist_review_2026-12-09.json": "d4e8e4b87c08005f930702ccb562684f0b7b6435bba486678087eb118fbebbbe",
+    "reports/fede_day33_opportunity_review_2026-12-09.json": "5053067393b0995c5140d0db080bc6fea804c368e398a9b8240b6730bb2abb07",
+    "reports/fede_local_opportunity_store_2026-12-09.json": "b4c3ef673f55231bfc39e168e18b49796efe378ecbd1f977c5abe36b32f05685",
+    "reports/fede_local_opportunity_ui_2026-12-09.json": "5d71f8e7e7e62bd1144fca997eabd1ce0bdc6741c67f75f631351592e722dafe",
+    "reports/fede_local_chart_journal_ui_2026-12-09.json": "564f261a93bbc86ff9bd0cae4bb860737d327df95ecf8574e09d6720063b20ba",
+    "reports/fede_local_journal_bundle_2026-12-09.json": "3d1cb0b10da7d88622d4833073d2513168eedbc31b51c724b1ab24425eb94b54",
+    "reports/fede_local_journal_backup_2026-12-09.json": "db778bbb7308101bdd2024616258940173993c6abe5982b9d43fd36c40953442",
+    "reports/fede_local_journal_store_2026-12-09.json": "f6cab0a26cc688fe75939fce272d9c42781ec08ce4c8e59c93f8ff39f5cffc2f",
+    "reports/fede_local_journal_ui_2026-12-09.json": "3d216377eda3b8396ecb8bd2bc06bc0ffd4b489051d52d5a3a9a8585143cef54",
+    "Fede/Research_Package_v14/Docs Modelo de Fede/Fede_Day33_Journal_Source_Review_v1_2026-12-07.md": "56eeee09f559cfa8212f559fb146060bbe279313ff61069ffa011477ea9147bf",
+    "Fede/Research_Package_v14/Docs Modelo de Fede/Fede_Day33_Journal_Primary_Visual_Reconciliation_v1_2026-12-09.md": "79cd1394475c5f1f1224ee60cbb6da629859e7192c0cf98b062cad530e86edb0",
+    "Fede/Research_Package_v14/Docs Modelo de Fede/Fede_Historical_Journal_and_Checklist_Review_v1_2026-12-09.md": "c900f6b7a6d447475fe5c607f74eac54148a63306263f9f66376c6c37e50ff6a"
+  },
+  "property_rows": [
+    {
+      "property": "date",
+      "at_section_152": "implemented",
+      "local_counterpart": "source_date",
+      "status": "represented",
+      "limit": "Civil source date; source timezone not established."
+    },
+    {
+      "property": "bias",
+      "at_section_152": "implemented",
+      "local_counterpart": "bias",
+      "status": "represented",
+      "limit": "Manual label, no automatic bias adjudication."
+    },
+    {
+      "property": "confluences",
+      "at_section_152": "implemented",
+      "local_counterpart": "confluences",
+      "status": "represented",
+      "limit": "Manual supplied list; tags not proof of triggers."
+    },
+    {
+      "property": "risk_percent",
+      "at_section_152": "partial",
+      "local_counterpart": "reported_risk_percent",
+      "status": "represented",
+      "limit": "Exact nonnegative reported percentage; no sizing or mandatory historical risk."
+    },
+    {
+      "property": "trade_type_grade",
+      "at_section_152": "partial",
+      "local_counterpart": "grade",
+      "status": "represented",
+      "limit": "Manual grade even on unexecuted setups; no A/A+ classifier."
+    },
+    {
+      "property": "trade_reason",
+      "at_section_152": "implemented",
+      "local_counterpart": "analysis_notes / abstention_reason",
+      "status": "represented",
+      "limit": "Manual reason; may remain unknown in retrospective opportunities."
+    },
+    {
+      "property": "corrections",
+      "at_section_152": "implemented",
+      "local_counterpart": "correction_notes",
+      "status": "represented",
+      "limit": "Revisions separate from initial assertions."
+    },
+    {
+      "property": "emotions",
+      "at_section_152": "implemented",
+      "local_counterpart": "emotional_state",
+      "status": "represented",
+      "limit": "Manual free text."
+    },
+    {
+      "property": "RRR",
+      "at_section_152": "partial",
+      "local_counterpart": "reported_rrr / rrr_interpretation / planned_rrr",
+      "status": "partial",
+      "limit": "Original RRR meaning unresolved; computed net R is separate."
+    },
+    {
+      "property": "schedule_time",
+      "at_section_152": "partial",
+      "local_counterpart": "reported_clock / event_at",
+      "status": "partial",
+      "limit": "HH:MM label stored; actual aware event clock unknown in source cases."
+    },
+    {
+      "property": "after_picture_1m_3m",
+      "at_section_152": "partial",
+      "local_counterpart": "after_chart_refs.1m_3m",
+      "status": "represented",
+      "limit": "Multiple manual refs; PNG local preview, external links retained as text only."
+    },
+    {
+      "property": "after_picture_5m",
+      "at_section_152": "partial",
+      "local_counterpart": "after_chart_refs.5m",
+      "status": "represented",
+      "limit": "Multiple manual refs; PNG local preview, external links retained as text only."
+    },
+    {
+      "property": "after_picture_15m",
+      "at_section_152": "partial",
+      "local_counterpart": "after_chart_refs.15m",
+      "status": "represented",
+      "limit": "Multiple manual refs; PNG local preview, external links retained as text only."
+    },
+    {
+      "property": "after_picture_1h_4h",
+      "at_section_152": "partial",
+      "local_counterpart": "after_chart_refs.1h_4h",
+      "status": "represented",
+      "limit": "Multiple manual refs; PNG local preview, external links retained as text only."
+    },
+    {
+      "property": "after_picture_1d",
+      "at_section_152": "partial",
+      "local_counterpart": "after_chart_refs.1d",
+      "status": "represented",
+      "limit": "Multiple manual refs; PNG local preview, external links retained as text only."
+    },
+    {
+      "property": "result",
+      "at_section_152": "partial",
+      "local_counterpart": "reported_outcome",
+      "status": "represented",
+      "limit": "Reported win/loss/none is not authenticated P&L."
+    },
+    {
+      "property": "ideal_trade",
+      "at_section_152": "partial",
+      "local_counterpart": "ideal_trade_notes / ideal_chart_refs",
+      "status": "represented",
+      "limit": "Separate counterfactual, never promoted to execution."
+    }
+  ],
+  "property_counts": {
+    "represented": 15,
+    "partial": 2,
+    "missing": 0
+  },
+  "workflow_rows": [
+    {
+      "workflow": "daily_journaling",
+      "status": "represented",
+      "evidence": "Day33 13:54-14:17",
+      "limit": "Explicit no-trade status and reason; absent day distinct from reported no trade."
+    },
+    {
+      "workflow": "multiple_entries_per_date",
+      "status": "represented",
+      "evidence": "Day33 frame 780",
+      "limit": "Opportunity IDs separate per origin; not a 2026 trade-count rule."
+    },
+    {
+      "workflow": "calendar_view",
+      "status": "missing",
+      "evidence": "Day33 frame 780",
+      "limit": "Current list by origin, no calendar view."
+    },
+    {
+      "workflow": "no_trade_review",
+      "status": "represented",
+      "evidence": "Day33 frame 70",
+      "limit": "No-trade may have grade/risk/RRR; no execution inferred."
+    },
+    {
+      "workflow": "actual_vs_ideal",
+      "status": "partial",
+      "evidence": "Day33 09:03-09:22 / frames 90,400",
+      "limit": "Separate notes and chart references; no explicit identity link between supplied fill and opportunity."
+    },
+    {
+      "workflow": "recurring_error_review",
+      "status": "partial",
+      "evidence": "Day33 09:28-10:13",
+      "limit": "Daily mistake tags and correction notes stored, no scoped recurring-error counts."
+    },
+    {
+      "workflow": "result_consistency_review",
+      "status": "partial",
+      "evidence": "Day33 12:57-13:45",
+      "limit": "Individual supplied MNQ metrics only; no verified complete-day or period result distribution."
+    },
+    {
+      "workflow": "multi_timeframe_chart_review",
+      "status": "represented",
+      "evidence": "Day33 frames 90,151,185,650",
+      "limit": "Five groups plus ideal refs; local PNG, no synchronized chart series or external access."
+    },
+    {
+      "workflow": "external_notion_tradepath_integration",
+      "status": "missing",
+      "evidence": "Day33 / July historical report",
+      "limit": "No original workspace, vendor submission, API or full schema access."
+    }
+  ],
+  "workflow_counts": {
+    "represented": 4,
+    "partial": 3,
+    "missing": 2
+  },
+  "tradepath_rows": [
+    {
+      "function": "analysis notes",
+      "local_counterpart": "manual day/trade notes",
+      "status": "represented"
+    },
+    {
+      "function": "realized RR",
+      "local_counterpart": "closed MNQ net over supplied initial risk",
+      "status": "partial"
+    },
+    {
+      "function": "entry and exit times",
+      "local_counterpart": "aware supplied entry and distinct exits",
+      "status": "partial"
+    },
+    {
+      "function": "points and costs",
+      "local_counterpart": "contract-weighted MNQ points, supplied commission",
+      "status": "partial"
+    },
+    {
+      "function": "mistake tags",
+      "local_counterpart": "manual daily list",
+      "status": "represented"
+    },
+    {
+      "function": "emotional state",
+      "local_counterpart": "manual text",
+      "status": "represented"
+    },
+    {
+      "function": "setup rating",
+      "local_counterpart": "manual supplied trade rating",
+      "status": "represented"
+    },
+    {
+      "function": "submit",
+      "local_counterpart": "local confirmed SQLite save",
+      "status": "partial"
+    }
+  ],
+  "tradepath_counts": {
+    "represented": 4,
+    "partial": 4,
+    "missing": 0
+  },
+  "engineering_gaps": [
+    "guided order/fill form; currently technical JSON",
+    "daily supplied-fill store lacks explicit origin namespace",
+    "no authenticated account or fill data; MNQ only, one full entry and distinct exit clocks",
+    "no automatic backup, encryption, off-device backup, asset cleanup or human layout certification",
+    "no automatic source import; external references are text only",
+    "no quantitative grading, probability, mandatory universal risk or 2026 ledger bridge"
+  ],
+  "source_examples": 4,
+  "causal_assertions_added": 0,
+  "actual_trades_inferred": 0,
+  "source_template_exact_parity": false,
+  "vendor_integration": false,
+  "new_media_reviewed": false,
+  "actual_user_data_accessed": false,
+  "source_2026_rule_confirmed": false,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

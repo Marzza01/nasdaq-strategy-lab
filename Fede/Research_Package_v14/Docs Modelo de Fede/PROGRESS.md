@@ -1060,3 +1060,7 @@ Section 172: optional native PNG chart menus in both existing journal editors, b
 ### 2026-12-09 - Journal chart bundle
 
 Section 173: verified single-store SQLite + all revision-linked PNG bundle, strict scope/hash/membership checks, external references text only, orphan assets untouched, restore new directory. 26 focused tests passed (11 new); synthetic only. No encryption, scheduled or off-device copy. Existing stores unchanged. See Fede_Local_Journal_Chart_Bundle_v1_2026-12-09.md.
+
+### 2026-12-09 - Journal source parity review
+
+Section 174: bounded Day33/TradePath journal parity review, 17 visible properties (15 represented, 2 partial), 9 workflows (4 represented, 3 partial, 2 missing), 8 historical TradePath functions (4 represented, 4 partial). 31 focused tests passed (4 new); exact vendor parity unverified. Calendar and recurring-error review remain source-supported gaps. No new media, user records, execution or backtest. See Fede_Journal_Source_Parity_Review_v1_2026-12-09.md.
