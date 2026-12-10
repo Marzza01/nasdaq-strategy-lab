@@ -391,3 +391,7 @@ Day33 original Notion journal recovered at 720p after 1080p HTTP403, 12 sampled 
 ## Day33 independent opportunity review
 
 Day33 independent opportunity review: source/simulation/personal origin, reported disposition, field evidence clocks, grade, reported vs planned RRR, risk percent, time, typed chart refs and ideal/trigger review. No actual fill or P&L inference. Four documentary source summaries remain unadjudicated. Nine new tests; 44 focused passed. SQLite/UI v1 unchanged; persistence pending. See Fede_Day33_Independent_Opportunity_Review_v1_2026-12-09.md.
+
+## Day32 DOL primary visual reconciliation
+
+Day32 DOL review: 14 sampled frames supplement earlier 20-frame review. Original written daily IRL/ERL and intraday subset, local Jan14 nearby target drawing, Feb daily expectation even without full high reach; nine-item historical A+ overlay visually corroborated. Daily/context and local targets separate; exact selection, ranking, audio and OHLC mapping unresolved. 24 existing focused tests passed. No 2026 promotion. See Fede_Day32_DOL_Primary_Visual_Reconciliation_v1_2026-12-09.md.

@@ -1,0 +1,190 @@
+{
+  "source_id": "f6s15gIdifA",
+  "source_version": "historical_2025_day32",
+  "video_format": "137 video-only 1080p",
+  "video_bytes": 160452341,
+  "video_sha256": "5bc9ebf37fd55a79016a606aadd0cc7b91d2cd082c2015942ca5f21db3588473",
+  "caption_sha256": "763ef14928f14edf987a914c82cfb34bb47eca4d6565c688ff96bff5ad7a69ef",
+  "input_hashes": {
+    "manifest.json": "3703e3a04099c16f95d28da24350a06dd5592ba2eb4854e990725daa6795a1d5",
+    "FEDE_DAY32_INTERNAL_EXTERNAL_VISUAL_CROSSCHECK_2026-12-05.md": "0adb22bc45cba1a365991a76013a0070018edf5623638f7f675ff561b02b79fa",
+    "Fede_Day32_Internal_External_Liquidity_Source_Review_v1_2026-12-07.md": "760d443ec7b2df8d281dfb7c37f3fb755bc1a3e00f8ffe1d0e058112f6c11d43",
+    "fede_b2026_decision_target_review.py": "de6e42c51ead5295cf6644113097f34c572c2960a5199cf27322abccc7bad77d",
+    "fede_b2026_liquidity_hierarchy_inventory.py": "a9ec1ebfc208d482eca5072ae458e7611108371d0a81166628ff3ea78775bd70"
+  },
+  "samples_inspected": 14,
+  "prior_visual_manifest_frame_count": 20,
+  "frames": [
+    {
+      "offset_seconds": 55,
+      "sha256": "5d9463edc2a881c0aec6d4f7bb78d7cd39921ef951c6afc684f0dffff010964c",
+      "scope": "written_definition",
+      "observation": "Daily IRL three-candle FVG and ERL relevant daily swing high/low; schematic bearish excursion toward marked low."
+    },
+    {
+      "offset_seconds": 105,
+      "sha256": "3bf7f99710a90cbcf10b4affa3d953690636c0a7f9e219f51a97e43e1a6af02a",
+      "scope": "written_context",
+      "observation": "Text describes daily internal-to-external and sometimes external-to-external movement, and pre-open identification of probable daily/week direction."
+    },
+    {
+      "offset_seconds": 150,
+      "sha256": "cabbce43f18a4096cc45786d71f8b8ba36811d60a8f1df94048a80eaaa53d528",
+      "scope": "document_schematic",
+      "observation": "Illustrated rising sequence: internal marked area contacted then higher external line exceeded. Intraday movement is only a portion of daily context."
+    },
+    {
+      "offset_seconds": 180,
+      "sha256": "55fe642e2927bb2acb5ae3f34061865c705b5e776e9d503f9e34c83ee9fc6a6f",
+      "scope": "document_chart",
+      "observation": "Historical chart screenshot with two marked external references and lower internal zone; wick through lower marked reference and into zone before later rising sequence. Not quantified probability."
+    },
+    {
+      "offset_seconds": 345,
+      "sha256": "3a2c649d777c491f61f5d614c0bea90abbdd45b73c4f134dd102852647dcfe7f",
+      "scope": "TradingView_daily",
+      "observation": "MNQH2025/MESH2025 daily panels with SMT drawings and visible A+ checklist, not verified synchronized exact endpoint data."
+    },
+    {
+      "offset_seconds": 390,
+      "sha256": "229382ea2bc2232de9f311c65eadfe89c7ea47badd05401703e0241c3c2deccd",
+      "scope": "TradingView_daily",
+      "observation": "MNQ March11 versus MES February21 cursor dates; different chart viewports. Readable nine-item A+ overlay. No synchronized pair inference."
+    },
+    {
+      "offset_seconds": 475,
+      "sha256": "d0066445d8bfaf39f7d07761733ff5b2bf0e6479cc3a02fd964ed67b7e86c7d8",
+      "scope": "FXReplay_daily",
+      "observation": "MNQ/MES daily context prior to January14 example; replay interface with no realized PnL displayed. Earlier review covered related context."
+    },
+    {
+      "offset_seconds": 505,
+      "sha256": "9046f2268b59440b558018293dbfc70f488d57ca9fa830514b6453ee6e3c2062",
+      "scope": "FXReplay_daily",
+      "observation": "December30 cursor, January daily sequence with marked external lows and gray internal zone; no exact selected future target."
+    },
+    {
+      "offset_seconds": 615,
+      "sha256": "3c9a8a9849c4626d98edc712d335ac2171c2458fc4c85db65876641f88c0d135",
+      "scope": "FXReplay_Jan14_5m",
+      "observation": "Local high/low lines and horizontal zone near 21030; lower reference under early low. Both panels 5m but viewport clocks differ."
+    },
+    {
+      "offset_seconds": 775,
+      "sha256": "59cf27e5e9798d0d3b3665c7d66a54dc6807caf13ac577c9ab162d32324f134e",
+      "scope": "FXReplay_Jan14_5m",
+      "observation": "Retrospective short drawing toward nearby lower reference, chart prices stop 21116.75, entry 21076.50, target 20943.25; later move continues below. Drawing not fill."
+    },
+    {
+      "offset_seconds": 960,
+      "sha256": "55359b006c4e5fbdc6b221247e2130006f1c826dbdaba342363913376be3b963",
+      "scope": "FXReplay_daily",
+      "observation": "Later January bullish delivery, several marked internal zones and external lines; not proof of selected ex-ante sequence."
+    },
+    {
+      "offset_seconds": 1155,
+      "sha256": "c3a218a170db3a15a1676377ccdc98bc1cf2b47347fa399911dd46e25199591b",
+      "scope": "FXReplay_daily",
+      "observation": "February3 cursor on MNQ, SMT annotated between lows, upper daily references and zone. ASR expects possible move toward external high but not necessarily full reach."
+    },
+    {
+      "offset_seconds": 1205,
+      "sha256": "628f87cf9bf767b5787edb3946c947866d94b2e60b6730bcad1224ed8a143f41",
+      "scope": "FXReplay_Feb6_5m",
+      "observation": "MNQ local low penetration, upper horizontal reference crossed; MES stays daily. No authenticated IFVG identity or selected target."
+    },
+    {
+      "offset_seconds": 1335,
+      "sha256": "fdea6106cecd10d4492c7a7530c0bad1c7d5eeb271deffe2ecffb0678a7c7ef2",
+      "scope": "presenter_only",
+      "observation": "Closing discussion; no additional chart evidence."
+    }
+  ],
+  "findings": {
+    "daily_irl_erl_written_definition_visible": true,
+    "external_to_external_alternative_written": true,
+    "intraday_move_is_subset_of_daily_context_written": true,
+    "expectation_without_full_daily_target_reach_caption_supported": true,
+    "daily_target_equals_trade_tp_confirmed": false,
+    "universal_target_ranking_confirmed": false,
+    "fixed_daily_zone_lifecycle_confirmed": false,
+    "exact_source_target_selection_available_at_decision": false,
+    "cross_panel_sync_verified": false
+  },
+  "historical_a_plus_overlay": {
+    "frame": 390,
+    "items": [
+      "Daily BIAS Claro (PDCC)",
+      "Liquidez Relevante (4H / 1H / 15M)",
+      "POI HT Reaccion (FVG / OB / BB)",
+      "A favor de la estructura - Continuacion",
+      "Toma de liquidez (5M a 4H)",
+      "Liquidez contraria generada",
+      "IFVG",
+      "CISD de 5M a favor",
+      "SMT"
+    ],
+    "already_documented_concepts": true,
+    "all_items_mandatory_confirmed": false,
+    "source_2026_transfer_authorized": false
+  },
+  "case_observations": [
+    {
+      "case": "2025-01-14",
+      "frame": 775,
+      "chart_tf_minutes": 5,
+      "illustrative_position": {
+        "entry": 21076.5,
+        "stop": 21116.75,
+        "target": 20943.25,
+        "gross_rr_derived": 3.310559
+      },
+      "later_beyond_target_visible": true,
+      "daily_dol_exact": null,
+      "selected_target_at_decision": null,
+      "actual_fill": null
+    },
+    {
+      "case": "February_daily_context",
+      "frame": 1155,
+      "caption_window": "19:08-19:31",
+      "external_high_expected": true,
+      "full_reach_not_required_in_expectation": true,
+      "exact_daily_dol": null,
+      "selected_trade_target": null,
+      "actual_fill": null
+    },
+    {
+      "case": "2025-02-06",
+      "frame": 1205,
+      "chart_tf_minutes": 5,
+      "local_sweep_and_refinement": true,
+      "source_trigger_selected": null,
+      "actual_fill": null
+    }
+  ],
+  "caption_windows": {
+    "daily_context": "01:50-03:15",
+    "daily_previous_close": "08:05-08:45",
+    "nearby_liquidity": "12:45-13:03",
+    "external_high_expectation": "19:08-19:31",
+    "lower_tf_refinement": "19:56-20:20"
+  },
+  "tool_observation": {
+    "FXReplay": "existing known replay tool; visual demonstration, no integration or actual fills verified",
+    "TradingView": "existing chart tool"
+  },
+  "implementation_boundary": {
+    "fede_b2026_liquidity_hierarchy_inventory.py": "point and zone candidates without source ranking",
+    "fede_b2026_decision_target_review.py": "decision-only candidate/proxy evidence; nearest is not selected DOL",
+    "next": "manual source-scoped contextual objective vs local intermediate/final target review, with separate evidence and availability, no ranking"
+  },
+  "audio_independently_verified": false,
+  "exact_ohlc_alignment_verified": false,
+  "source_2026_rule_confirmed": false,
+  "raw_media_published": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false,
+  "focused_tests_passed": 24
+}

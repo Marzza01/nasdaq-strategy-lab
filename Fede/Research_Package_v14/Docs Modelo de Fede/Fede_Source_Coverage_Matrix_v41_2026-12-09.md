@@ -94,3 +94,7 @@ July checklist protected-low visual reconciliation: 21 nominal samples, positive
 ## Addendum ? Day33 original video recovered (section 152)
 
 Day33 original Notion journal recovered at 720p after 1080p HTTP403, 12 sampled frames. 17 visible properties mapped (6 covered/11 partial), calendar pending. March10 no-trade A+/RRR and March12 loss A+/RRR prove separation from realized R; March13 IFVG tag conflicts with correction mentioning absent IFVG/CISD, trigger unresolved. 35 existing focused tests passed. No schema change or source promotion. See Fede_Day33_Journal_Primary_Visual_Reconciliation_v1_2026-12-09.md.
+
+## Addendum ? Day32 additional original video review (section 154)
+
+Day32 DOL review: 14 sampled frames supplement earlier 20-frame review. Original written daily IRL/ERL and intraday subset, local Jan14 nearby target drawing, Feb daily expectation even without full high reach; nine-item historical A+ overlay visually corroborated. Daily/context and local targets separate; exact selection, ranking, audio and OHLC mapping unresolved. 24 existing focused tests passed. No 2026 promotion. See Fede_Day32_DOL_Primary_Visual_Reconciliation_v1_2026-12-09.md.
