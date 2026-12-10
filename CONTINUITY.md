@@ -371,3 +371,7 @@ Historical Day26 SMT lifecycle contract: aligned selected cross-index references
 ## July checklist Protected Low and journal-tool reconciliation
 
 July checklist protected-low visual reconciliation: 21 nominal samples, positive July3 1m sweep and 5m marked POI; negative July11 hypothetical buy rejection during short context, not independent long trade. Four written checklist items vs five with DOL in July11; SMT management context. TradePath journal UI directly visible, DOCUMENTED_ONLY, exact integration unverified. Protection timing/symmetry/lifecycle unresolved; H264 seek warnings/no exact PTS. 39 existing focused tests passed. See Fede_2025_Checklist_Protected_Low_Primary_Visual_Reconciliation_v1_2026-12-09.md.
+
+## Historical journal and checklist reconciliation
+
+Historical journal/TradePath coverage: eight observed functions audited; local MNQ day/trade record validation, no-trade reason, separate ideal trade, exact supplied fill accounting and final net R only for fully closed position with supplied risk. Versioned protected-low/DOL addendum preserves six pending cases. Seven new tests; 35 focused tests passed. Persistence/UI/vendor integration and other instruments pending; no source promotion. See Fede_Historical_Journal_and_Checklist_Review_v1_2026-12-09.md.

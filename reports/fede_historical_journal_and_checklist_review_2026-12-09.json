@@ -1,0 +1,90 @@
+{
+  "input_hashes": {
+    "fede_2025_checklist_protected_low_visual_reconciliation_2026-12-09.json": "d3bdc16bca2e9499218cdd3e8205bc0d3c1212d60bb45172f5d69fe3260a6f58",
+    "Fede_Day33_Journal_Source_Review_v1_2026-12-07.md": "56eeee09f559cfa8212f559fb146060bbe279313ff61069ffa011477ea9147bf",
+    "fede_day17_19_execution_review.py": "23ff6a1aa4cfa582f0c0030b28bd3c612187db9bdabc11401de779b998b8f9ea",
+    "fede_b2026_review_schema.py": "22be30e9a72f549ddefd5a13127628de922ee1b72a4b75fa25bdf7b5de00edb4",
+    "fede_b2026_review_console.py": "eb7cd14e682a3f46dd940fdeede20029443328975d90ccfe6ba2ad5a8c85cd7e",
+    "fede_2026_model_review_contract.py": "2d054ec3fc2dfbcf778cd416def57ef105e691d6db096cf9608f3f2481702c47",
+    "fede_2026_risk_guard.py": "3aa18d1e10509c6142746b41347fe8ac05a0e3a7f379c238442a64224c606c3e",
+    "fede_protected_swing_source_protocol.py": "05ea629fbff96b12f1cfb8b2663f05f84a83ad3004ff710b8c04b5704db81695"
+  },
+  "source_ids": [
+    "1lyqcNHUeo8",
+    "4lS0aS8TIG0"
+  ],
+  "historical_protocol_addendum": {
+    "protected_low_label_linked_to_sweep": true,
+    "full_setup_separate": true,
+    "sweep_alone_sufficient_confirmed": false,
+    "negative_case_hypothetical_buy_in_short_context": true,
+    "four_items": [
+      "clear_daily_bias",
+      "liquidity_sweep",
+      "FVG_reaction_min_5m",
+      "IFVG"
+    ],
+    "observed_additional_item": "DOL (day objective)",
+    "universal_five_step_rule_confirmed": false,
+    "symmetric_protection_confirmed": false,
+    "protected_lifecycle_confirmed": false,
+    "pending_worksheet_rows": 6,
+    "populated_manual_fields": 0
+  },
+  "tool": "TradePath",
+  "external_integration": false,
+  "coverage": [
+    {
+      "field": "analysis notes",
+      "existing": "manual review console reviewer_notes",
+      "new": "day and trade notes"
+    },
+    {
+      "field": "realized RR",
+      "existing": "gross bracket RR and supplied fill net separately",
+      "new": "closed MNQ net / supplied initial risk only"
+    },
+    {
+      "field": "entry and exit times",
+      "existing": "supplied fill review",
+      "new": "aware entry, last exit and final exit"
+    },
+    {
+      "field": "points and costs",
+      "existing": "MNQ tick/fee accounting",
+      "new": "contract-weighted closed points and allocated costs"
+    },
+    {
+      "field": "mistake tags",
+      "existing": "no dedicated field found in reviewed modules",
+      "new": "optional supplied list"
+    },
+    {
+      "field": "emotional state",
+      "existing": "no dedicated field found in reviewed modules",
+      "new": "optional supplied text"
+    },
+    {
+      "field": "setup rating",
+      "existing": "reviewer confidence is not setup rating",
+      "new": "optional supplied text; no automatic score"
+    },
+    {
+      "field": "submit",
+      "existing": "offline adjudication console, not journal submission",
+      "new": "validated record only; no persistence/UI/vendor submission"
+    }
+  ],
+  "day33_extension": "no-trade reason, HTF, bias, confluences, chart references, ideal-trade and correction notes",
+  "limitations": [
+    "MNQ one full entry fill and distinct exit clocks only",
+    "no broker authentication",
+    "no durable journal storage or UI yet",
+    "no automatic grading or performance claims",
+    "Day33 original visual template pending"
+  ],
+  "source_2026_rule_confirmed": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false
+}
