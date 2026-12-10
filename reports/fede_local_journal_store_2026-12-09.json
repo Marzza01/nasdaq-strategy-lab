@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "input_hashes": {
+    "fede_historical_journal_review.py": "b9373f5dae67beb47487f5b6d4c8dcc9e8218b3f655411cd3fe0fd2e2f6290b5",
+    "reports/fede_historical_journal_and_checklist_review_2026-12-09.json": "d4e8e4b87c08005f930702ccb562684f0b7b6435bba486678087eb118fbebbbe"
+  },
+  "storage": "SQLite local private; explicit path or ignored data/local/fede_journal.sqlite3",
+  "key": "NY entry calendar date and supplied exact trimmed session label",
+  "capabilities": [
+    "validated raw input and derived review",
+    "append-only revisions",
+    "expected revision conflict",
+    "idempotent identical current input",
+    "global trade ID reservation across journal keys",
+    "atomic transaction",
+    "revision checksums and previous hash",
+    "latest and history retrieval"
+  ],
+  "limits": [
+    "not tamper-proof or encrypted",
+    "no authenticated fills or complete-day certification",
+    "no UI, broker or vendor integration",
+    "no migration beyond schema v1",
+    "no actual user journal database created"
+  ],
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false
+}

@@ -375,3 +375,7 @@ July checklist protected-low visual reconciliation: 21 nominal samples, positive
 ## Historical journal and checklist reconciliation
 
 Historical journal/TradePath coverage: eight observed functions audited; local MNQ day/trade record validation, no-trade reason, separate ideal trade, exact supplied fill accounting and final net R only for fully closed position with supplied risk. Versioned protected-low/DOL addendum preserves six pending cases. Seven new tests; 35 focused tests passed. Persistence/UI/vendor integration and other instruments pending; no source promotion. See Fede_Historical_Journal_and_Checklist_Review_v1_2026-12-09.md.
+
+## Local journal SQLite persistence
+
+SQLite local journal persistence v1: validated inputs and review snapshots, append-only revisions, explicit reasons, optimistic conflict checks, reserved trade IDs, atomic rollback, history and integrity checks. Nine new tests; 29 focused tests passed. Two initial test cleanup errors corrected via explicit closure of auxiliary connections. No actual journal DB created; default path ignored. UI, account namespaces, migration, encryption/backup and source fidelity pending; no B-2026 promotion. See Fede_Local_Journal_Persistence_v1_2026-12-09.md.
