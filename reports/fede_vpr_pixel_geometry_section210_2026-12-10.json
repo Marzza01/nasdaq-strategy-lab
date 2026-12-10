@@ -1,0 +1,75 @@
+{
+  "parent_sha256": "8379ace79e54ac09e5ffdc4cc52f730b3b1ca1c6351eaf148ec5b37f01f305c2",
+  "frame_hashes": {
+    "rg_8": "be47e4c32d47381c5352f3eecf166328c21953ccf815741649d496f7becaedac",
+    "rg_12": "9e01182dc07ad649cc618f5a5424f107f98272e6db42e14e1b07dab7dd305ec4",
+    "ien_8": "ec47fdf86b9928509bb89bbb39d00d42e0af8937575de9c6735abf337c27a9ac"
+  },
+  "crop_transform": {
+    "rescale": [
+      1649,
+      928
+    ],
+    "ien_8_crop_xywh": [
+      850,
+      275,
+      135,
+      325
+    ],
+    "enlarge": 3
+  },
+  "manual_pixel_measurements": {
+    "first_high_y": 405,
+    "third_low_y": 277,
+    "fifth_high_y": 497,
+    "inversion_close_y": 624,
+    "narrow_upper_y": 277,
+    "narrow_lower_y": 329
+  },
+  "assumed_tolerance_enlarged_px": 6,
+  "diagnostic": {
+    "corner_variants": 64,
+    "detector_agreement_count": 64,
+    "intersection_width_range_px": [
+      116,
+      140
+    ],
+    "narrow_width_range_px": [
+      40,
+      64
+    ],
+    "narrow_lower_edge_above_intersection_range_px": [
+      64,
+      88
+    ],
+    "body_inversion_robust": true
+  },
+  "interpretation": {
+    "market_case": "SPX500USD OANDA 2023-12-14",
+    "chart_minutes": 3,
+    "candidate_bar_labels": [
+      "09:39",
+      "09:42",
+      "09:45",
+      "09:48",
+      "09:51"
+    ],
+    "conditional_completed_bar_availability": {
+      "first_fvg": "09:48",
+      "inversion": "09:51",
+      "opposing_gap": "09:54"
+    },
+    "same_case_not_independent": true,
+    "initial_inversion_precedes_opposing_gap_availability": true,
+    "narrower_rectangle_matches_full_intersection": false,
+    "geometry_scope": "one local candidate pair, not exhaustive; approximate pixel-space extrema",
+    "source_selected_pair": null,
+    "actual_ohlc_recovered": false,
+    "source_clock_certified": false
+  },
+  "source_vpr_equivalence": null,
+  "source_detector_authorized": false,
+  "execution_authorized": false,
+  "source_assertions_added": 0,
+  "backtest_trades": 0
+}

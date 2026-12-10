@@ -617,3 +617,8 @@ Recovered clip and seven frames. Explicit outside-session historical 30m IFVG/VP
 ## VPR/BPR cross-source visual inventory - section 209
 
 Three new clips, 19 frames; selected passages reviewed in all five matching videos, four distinct instrument/date cases. Repeated SPX Dec14 example with differing rectangle/entry drawings. Exact term and opposing geometry unresolved. 28 focused tests passed (3 new), matrix v60. No source promotion, market data purchase or performance backtest. Fabio paused.
+
+
+## Historical VPR pixel geometry - section 210
+
+Reopened three frames, approximate extrema for one Dec14 SPX candidate pair. Inversion precedes second gap completion on conditional chart alignment; marked narrow rectangle differs from full intersection under stated pixel tolerance. 64 synthetic corner witnesses, not market OHLC. 32 focused tests passed (4 new), matrix v61. Source equivalence, selection and historical performance unresolved. Fabio paused.
