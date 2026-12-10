@@ -1,0 +1,1319 @@
+{
+  "commit": "56ebab2bf880f62c3a821ec19ca397f4d35c1338",
+  "python": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "warning_policy": "-W error",
+  "created": "2026-12-10T06:25:26.912948+00:00",
+  "plan": [
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_bound_context_review",
+        "test_fede_2026_ledger_contract_integration",
+        "test_fede_2026_legacy_schema_review",
+        "test_fede_2026_m1_m2_joint_geometry",
+        "test_fede_2026_m1_swing_identity_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_m2_ifvg_annotation_sequence",
+        "test_fede_2026_m3_destination_poi_review",
+        "test_fede_2026_m3_destination_visual_reconciliation",
+        "test_fede_2026_m3_subminute_intake",
+        "test_fede_2026_opportunity_ledger_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_position_management_review",
+        "test_fede_2026_risk_position_review",
+        "test_fede_2026_session_budget_review",
+        "test_fede_2026_session_guard_clock_alignment",
+        "test_fede_2026_source_case_ledger_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_target_drawing_reconciliation",
+        "test_fede_contextual_objective_review",
+        "test_fede_day09_13_28_structural_review",
+        "test_fede_day26_smt_lifecycle_review",
+        "test_fede_day28_pre_sweep_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_day33_opportunity_review",
+        "test_fede_historical_journal_review",
+        "test_fede_journal_source_parity_review",
+        "test_fede_local_chart_assets",
+        "test_fede_local_chart_journal_ui"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_local_journal_backup",
+        "test_fede_local_journal_bundle",
+        "test_fede_local_journal_store",
+        "test_fede_local_journal_ui",
+        "test_fede_local_opportunity_calendar"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_local_opportunity_store",
+        "test_fede_local_opportunity_ui"
+      ]
+    },
+    {
+      "directory": "Fede/Research_Package_v14/Docs Modelo de Fede",
+      "modules": [
+        "test_fede_2026_model_adjudication",
+        "test_fede_2026_risk_guard",
+        "test_fede_2026_strategy_guard",
+        "test_fede_b2026_10s_1m_source_reconciliation"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_ab_stability_audit",
+        "test_amt_absorption",
+        "test_amt_migration",
+        "test_amt_ohlcv_multiday",
+        "test_amt_rejection"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_april_independent",
+        "test_backtest",
+        "test_backup_local_assets",
+        "test_campaign_paper",
+        "test_chronological_tail_diagnostic"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_context_filters",
+        "test_cross_model_portfolio_audit",
+        "test_exclusive_portfolio_replay",
+        "test_f01_a01_fixed_reference",
+        "test_f01_a01_range_weekly"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fabio_anchored_profiles",
+        "test_fabio_auction_acceptance_review",
+        "test_fabio_candle_profile_alignment",
+        "test_fabio_candle_profile_scalp_review",
+        "test_fabio_cross_market_study"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fabio_deep_effort_side_study",
+        "test_fabio_deep_effort_vsa",
+        "test_fabio_deep_frame_engine_primary_caption_review",
+        "test_fabio_deep_trades_reversal_primary_review",
+        "test_fabio_developing_profile_timeline"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fabio_drift_box_trail",
+        "test_fabio_effort_forward_study",
+        "test_fabio_es_auction_profile_observation",
+        "test_fabio_event_dependence_audit",
+        "test_fabio_executed_footprint"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fabio_layered_context",
+        "test_fabio_mbo_data_access_audit",
+        "test_fabio_multiday_intake",
+        "test_fabio_official_tool_source_audit",
+        "test_fabio_orb_ivb_source_reconciliation"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fabio_orb_path_audit",
+        "test_fabio_orderflow_causality",
+        "test_fabio_orderflow_features",
+        "test_fabio_profile_framing",
+        "test_fabio_profile_framing_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fabio_regime_context_audit",
+        "test_fabio_syncster_auction_episodes",
+        "test_fabio_syncster_composite_context",
+        "test_fabio_syncster_minute_reconciliation",
+        "test_fabio_syncster_opening_context"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fabio_syncster_profile_sensitivity",
+        "test_fabio_syncster_sample_audit",
+        "test_fede_2022_ict_model_reject_block_source_review",
+        "test_fede_2024_ifvg_entry_types_a_plus_confirmations",
+        "test_fede_2024_ifvg_strategy_primary_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2024_trading_plan_source_review",
+        "test_fede_2025_best_day_trading_strategy_source_review",
+        "test_fede_2025_bootcamp_bias_guard",
+        "test_fede_2025_four_step_checklist_primary_review",
+        "test_fede_2025_ifvg_primary_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2025_two_entry_methods_source_review",
+        "test_fede_2026_asia_pm_1m_target_references",
+        "test_fede_2026_asia_pm_adjudication",
+        "test_fede_2026_asia_pm_candidates",
+        "test_fede_2026_asia_pm_coverage"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_delivery_chronology",
+        "test_fede_2026_asia_pm_delivery_origin",
+        "test_fede_2026_asia_pm_evidence_join",
+        "test_fede_2026_asia_pm_expanded_target_path",
+        "test_fede_2026_asia_pm_local_leg_path"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_multisession_htf",
+        "test_fede_2026_asia_pm_poi_30m",
+        "test_fede_2026_asia_pm_poi_targets",
+        "test_fede_2026_asia_pm_preinversion_path",
+        "test_fede_2026_asia_pm_prior_htf"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_asia_pm_scenario_review",
+        "test_fede_2026_asia_pm_smt",
+        "test_fede_2026_asia_pm_smt_swings",
+        "test_fede_2026_asia_pm_structure_context",
+        "test_fede_2026_asia_pm_unfiltered_context"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_htf_alignment",
+        "test_fede_2026_ifvg_source_version",
+        "test_fede_2026_m1_ifvg_sequence_review",
+        "test_fede_2026_m1_poi_target_crosscheck",
+        "test_fede_2026_m2_ifvg_sequence_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_m2_poi_target_crosscheck",
+        "test_fede_2026_m3_ifvg_sequence_review",
+        "test_fede_2026_m3_poi_target_crosscheck",
+        "test_fede_2026_management_event_review",
+        "test_fede_2026_model_review_contract"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_rules",
+        "test_fede_2026_scenario_precedence",
+        "test_fede_2026_session_opportunities",
+        "test_fede_2026_source_case_review_matrix",
+        "test_fede_2026_source_example_path_crosscheck"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_2026_source_schedule",
+        "test_fede_2026_subminute_coverage",
+        "test_fede_additional_timeframes",
+        "test_fede_b2026_alternative_targets",
+        "test_fede_b2026_artifact_reconciliation"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_bias_smt_gallery",
+        "test_fede_b2026_bracket_replay",
+        "test_fede_b2026_candidate",
+        "test_fede_b2026_chart_review_v2",
+        "test_fede_b2026_cross_timeframe_poi_overlap"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_daily_fvg_inventory",
+        "test_fede_b2026_decision_mitigation_audit",
+        "test_fede_b2026_decision_target_review",
+        "test_fede_b2026_deferred_candidate_audit",
+        "test_fede_b2026_event_197_chronology_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_execution_spec",
+        "test_fede_b2026_expanded_economic_sensitivity",
+        "test_fede_b2026_full_session_targets",
+        "test_fede_b2026_fvg_selection_sensitivity",
+        "test_fede_b2026_htf_context_coverage_audit"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_ifvg_wick_body_sensitivity",
+        "test_fede_b2026_incremental_review",
+        "test_fede_b2026_liquidity_hierarchy_inventory",
+        "test_fede_b2026_liquidity_history_audit",
+        "test_fede_b2026_manual_adjudication_packet"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_manual_review_gallery",
+        "test_fede_b2026_manual_review_template",
+        "test_fede_b2026_ob_breaker_gallery",
+        "test_fede_b2026_ob_breaker_lifecycle_audit",
+        "test_fede_b2026_poi_evidence"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_priority_chronology_audit",
+        "test_fede_b2026_priority_economic_sensitivity",
+        "test_fede_b2026_priority_entry_boundary_audit",
+        "test_fede_b2026_priority_event_time_context",
+        "test_fede_b2026_priority_execution_path_audit"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_priority_htf_direction_descriptors",
+        "test_fede_b2026_priority_path_timeframes",
+        "test_fede_b2026_priority_reclaim_latency_audit",
+        "test_fede_b2026_range_nesting_gallery",
+        "test_fede_b2026_range_nesting_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_review_console",
+        "test_fede_b2026_review_validation",
+        "test_fede_b2026_same_sweep_variant_expansion",
+        "test_fede_b2026_scenario_replay",
+        "test_fede_b2026_september_early_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_six_event_visual_chronology_triage",
+        "test_fede_b2026_structure_poi_adjudication_packet",
+        "test_fede_b2026_structure_poi_gallery",
+        "test_fede_b2026_subminute_data_availability_audit",
+        "test_fede_b2026_target_fvg_path_audit"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_target_horizon_diagnostics",
+        "test_fede_b2026_ten_second_chronology_audit",
+        "test_fede_b2026_ten_second_provenance_reconciliation",
+        "test_fede_b2026_tick_chronology",
+        "test_fede_b2026_visual_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_b2026_window_sequence_review",
+        "test_fede_breaker_source_gate",
+        "test_fede_causal_swing_break_audit",
+        "test_fede_cisd_anchor_sensitivity",
+        "test_fede_cisd_primary_source_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_context_features",
+        "test_fede_context_rules",
+        "test_fede_daily_bias_2025",
+        "test_fede_daily_bias_2025_source_review",
+        "test_fede_daily_bias_htf_context_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_daily_bias_review",
+        "test_fede_day08_trend_structure_primary_crosscheck",
+        "test_fede_day09_structure_break_primary_crosscheck",
+        "test_fede_day13_day22_day26_liquidity_hierarchy_crosscheck",
+        "test_fede_day17_19_execution_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_day22_audio_review",
+        "test_fede_day22_day37_transcript_crosscheck",
+        "test_fede_day22_visual_adjudication",
+        "test_fede_day32_internal_external_visual_review",
+        "test_fede_day37_day22_bias_preservation_crosscheck"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_day37_no_trade_review",
+        "test_fede_day47_topdown_visual_review",
+        "test_fede_definitive_2026_daily_bias_coverage",
+        "test_fede_definitive_2026_model_framework_poi_review",
+        "test_fede_definitive_2026_visual_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_descript_crosscheck",
+        "test_fede_early_2024_trading_plan_source_review",
+        "test_fede_exact_geometry",
+        "test_fede_extended_bootcamp_caption_audit",
+        "test_fede_external_sample_audit"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_f01_07_htf_poi_visual_crosscheck",
+        "test_fede_f01_07_scenario_precedence_refinement",
+        "test_fede_f01_2026_visual_crosscheck",
+        "test_fede_f01_bootcamp_caption_availability",
+        "test_fede_f01_day37_asr_alignment"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_f01_sep25_bar_reconciliation",
+        "test_fede_forex_smc_ict_strategy_source_review",
+        "test_fede_full_session_data",
+        "test_fede_funding_accounts_source_review",
+        "test_fede_fvg_mitigation"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_htf_swing_review",
+        "test_fede_ict_guide_daily_bias_vpr_source_review",
+        "test_fede_ifvg_27_video_source_inventory",
+        "test_fede_ifvg_daily_bias_source_review",
+        "test_fede_ifvg_day28"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_ifvg_path_gate",
+        "test_fede_liquidity_cycle_adjudication_template",
+        "test_fede_liquidity_cycle_priority_workbook",
+        "test_fede_liquidity_cycle_review_queue",
+        "test_fede_liquidity_cycle_variant_triage"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_liquidity_event_cycle_audit",
+        "test_fede_liquidity_events",
+        "test_fede_management_cost_review",
+        "test_fede_model3_primary_visual_review",
+        "test_fede_ob_cisd_anchor_separation"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_oct07_case_adjudication",
+        "test_fede_oct07_early_poi_target_review",
+        "test_fede_oct07_opening_opportunity_review",
+        "test_fede_order_block_primary_review",
+        "test_fede_poi_reaction_timeframe_crosscheck"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_primary_caption_audit",
+        "test_fede_protected_high_low_primary_review",
+        "test_fede_protected_swing_f01_crosscheck",
+        "test_fede_protected_swing_source_protocol",
+        "test_fede_smt_pivot_audit"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_smt_primary_review",
+        "test_fede_structure_external_internal_primary_review",
+        "test_fede_sweep_ifvg_confluence_audit",
+        "test_fede_swing_confirmation_reconciliation",
+        "test_fede_tool_source_inventory"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_fede_turtle_soup_source_review",
+        "test_fede_unicorn_breaker_primary_review",
+        "test_fede_vpr_bpr_caption_inventory",
+        "test_fede_vpr_bpr_terminology_review",
+        "test_funding_screen"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_hfd_fede_chronology_handoff",
+        "test_hfd_mnq_tick_intake",
+        "test_hybrid_c_stability_audit",
+        "test_hybrid_regime_attribution",
+        "test_hybrid_replay"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_import_databento",
+        "test_import_databento_mbo_boundary",
+        "test_local_proxy_replay",
+        "test_local_results_dashboard",
+        "test_market_data_audit"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_methodology_case_contrast_review",
+        "test_methodology_checkpoint",
+        "test_methodology_completion_gate",
+        "test_methodology_integrated_management",
+        "test_methodology_parallel_review"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_methodology_smt_range_candle",
+        "test_methodology_task_tracker",
+        "test_methodology_zone_large_execution",
+        "test_model_readiness_gate",
+        "test_multi_paper"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_normalize_methodology_evidence",
+        "test_paper_stream",
+        "test_prewindow_and_intake_gate",
+        "test_repository_backup_manifest",
+        "test_risk_paper"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_risk_stress",
+        "test_smt_april",
+        "test_smt_direction_candidate",
+        "test_smt_marginal_value",
+        "test_smt_replay"
+      ]
+    },
+    {
+      "directory": ".",
+      "modules": [
+        "test_strategy_fidelity_gate",
+        "test_tick_bar_reconciliation",
+        "test_tick_execution"
+      ]
+    }
+  ],
+  "results": {
+    "0": {
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 9.11,
+      "completed": "2026-12-10T06:25:36.021607+00:00"
+    },
+    "1": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 11.95,
+      "completed": "2026-12-10T06:25:47.979524+00:00"
+    },
+    "2": {
+      "tests": 47,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.99,
+      "completed": "2026-12-10T06:25:49.967783+00:00"
+    },
+    "3": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 0.51,
+      "completed": "2026-12-10T06:25:58.153938+00:00"
+    },
+    "4": {
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.74,
+      "completed": "2026-12-10T06:25:59.891081+00:00"
+    },
+    "5": {
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 3.75,
+      "completed": "2026-12-10T06:26:03.647303+00:00"
+    },
+    "6": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.8,
+      "completed": "2026-12-10T06:26:05.447758+00:00"
+    },
+    "7": {
+      "tests": 152,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.93,
+      "completed": "2026-12-10T06:26:08.382480+00:00"
+    },
+    "8": {
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.65,
+      "completed": "2026-12-10T06:26:45.519576+00:00"
+    },
+    "9": {
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 3.08,
+      "completed": "2026-12-10T06:26:48.600982+00:00"
+    },
+    "10": {
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 3.85,
+      "completed": "2026-12-10T06:26:52.455412+00:00"
+    },
+    "11": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 17.13,
+      "completed": "2026-12-10T06:27:09.590093+00:00"
+    },
+    "12": {
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.02,
+      "completed": "2026-12-10T06:27:11.613912+00:00"
+    },
+    "13": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.46,
+      "completed": "2026-12-10T06:27:14.077534+00:00"
+    },
+    "14": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.43,
+      "completed": "2026-12-10T06:27:16.505082+00:00"
+    },
+    "15": {
+      "tests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.94,
+      "completed": "2026-12-10T06:27:19.444332+00:00"
+    },
+    "16": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.13,
+      "completed": "2026-12-10T06:27:21.577662+00:00"
+    },
+    "17": {
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.64,
+      "completed": "2026-12-10T06:27:23.223279+00:00"
+    },
+    "18": {
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 0.42,
+      "completed": "2026-12-10T06:27:23.641279+00:00"
+    },
+    "19": {
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 22.19,
+      "completed": "2026-12-10T06:27:45.834116+00:00"
+    },
+    "20": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 44.49,
+      "completed": "2026-12-10T06:30:40.279522+00:00"
+    },
+    "21": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 71.46,
+      "completed": "2026-12-10T06:31:51.737115+00:00"
+    },
+    "22": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 43.15,
+      "completed": "2026-12-10T06:32:34.889584+00:00"
+    },
+    "23": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 7.17,
+      "completed": "2026-12-10T06:32:42.057654+00:00"
+    },
+    "24": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 11.96,
+      "completed": "2026-12-10T06:32:54.022946+00:00"
+    },
+    "25": {
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 6.97,
+      "completed": "2026-12-10T06:33:00.994011+00:00"
+    },
+    "26": {
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 3.0,
+      "completed": "2026-12-10T06:33:03.992922+00:00"
+    },
+    "27": {
+      "tests": 86,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 6.68,
+      "completed": "2026-12-10T06:33:10.673899+00:00"
+    },
+    "28": {
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 3.2,
+      "completed": "2026-12-10T06:33:13.872102+00:00"
+    },
+    "29": {
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 5.66,
+      "completed": "2026-12-10T06:33:19.532695+00:00"
+    },
+    "30": {
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.97,
+      "completed": "2026-12-10T06:33:56.851402+00:00"
+    },
+    "31": {
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 9.01,
+      "completed": "2026-12-10T06:34:05.865415+00:00"
+    },
+    "32": {
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 5.29,
+      "completed": "2026-12-10T06:34:11.157238+00:00"
+    },
+    "33": {
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 16.51,
+      "completed": "2026-12-10T06:34:27.664314+00:00"
+    },
+    "34": {
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 11.16,
+      "completed": "2026-12-10T06:34:38.821159+00:00"
+    },
+    "35": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 35.18,
+      "completed": "2026-12-10T06:35:14.007286+00:00"
+    },
+    "36": {
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 11.41,
+      "completed": "2026-12-10T06:35:25.420667+00:00"
+    },
+    "37": {
+      "tests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.67,
+      "completed": "2026-12-10T06:35:27.087233+00:00"
+    },
+    "38": {
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.75,
+      "completed": "2026-12-10T06:35:28.840281+00:00"
+    },
+    "39": {
+      "tests": 45,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.78,
+      "completed": "2026-12-10T06:35:30.622637+00:00"
+    },
+    "40": {
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 0.4,
+      "completed": "2026-12-10T06:35:31.019675+00:00"
+    },
+    "41": {
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 0.42,
+      "completed": "2026-12-10T06:35:31.439819+00:00"
+    },
+    "42": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.63,
+      "completed": "2026-12-10T07:08:17.225067+00:00"
+    },
+    "43": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.01,
+      "completed": "2026-12-10T07:08:19.236679+00:00"
+    },
+    "44": {
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.06,
+      "completed": "2026-12-10T07:08:21.293903+00:00"
+    },
+    "45": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.71,
+      "completed": "2026-12-10T07:08:23.000454+00:00"
+    },
+    "46": {
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.95,
+      "completed": "2026-12-10T07:08:25.948526+00:00"
+    },
+    "47": {
+      "tests": 45,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 8.67,
+      "completed": "2026-12-10T07:08:34.616507+00:00"
+    },
+    "48": {
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.75,
+      "completed": "2026-12-10T07:08:36.372080+00:00"
+    },
+    "49": {
+      "tests": 45,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 32.81,
+      "completed": "2026-12-10T07:09:09.178595+00:00"
+    },
+    "50": {
+      "tests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.67,
+      "completed": "2026-12-10T07:09:10.848369+00:00"
+    },
+    "51": {
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.09,
+      "completed": "2026-12-10T07:09:11.938654+00:00"
+    },
+    "52": {
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.41,
+      "completed": "2026-12-10T07:09:14.352952+00:00"
+    },
+    "53": {
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.02,
+      "completed": "2026-12-10T07:09:16.371373+00:00"
+    },
+    "54": {
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.13,
+      "completed": "2026-12-10T07:09:18.501485+00:00"
+    },
+    "55": {
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.96,
+      "completed": "2026-12-10T07:09:20.463942+00:00"
+    },
+    "56": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 2.56,
+      "completed": "2026-12-10T07:09:23.025924+00:00"
+    },
+    "57": {
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.62,
+      "completed": "2026-12-10T07:09:24.647088+00:00"
+    },
+    "58": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "successful": true,
+      "exit": 0,
+      "seconds": 1.88,
+      "completed": "2026-12-10T07:09:26.529521+00:00"
+    }
+  },
+  "summary": {
+    "root_modules": 285,
+    "root_tests": 1898,
+    "v14_modules": 4,
+    "v14_tests": 152,
+    "total_unique_completed_tests": 2050,
+    "batches": 59,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "complete": true,
+    "environment": "existing Windows project virtual environment; not independent clean clone",
+    "excluded": "archived and duplicate test copies",
+    "execution_performance_validation": false
+  }
+}

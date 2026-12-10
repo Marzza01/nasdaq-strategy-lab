@@ -487,3 +487,8 @@ Section 181: optional management chain integrated with supplied MNQ partial/full
 ## Risk and position integration
 
 Section 182: exact MNQ monetary risk cap and whole-contract sizing linked to pre-entry opportunity/budget review, explicit costs/equity, supplied entry risk reconciliation without double counting entry estimates. 50 focused tests passed (9 new). No authenticated equity, margin or reservations, source cost policy, execution or backtest. See Fede_2026_Risk_Position_Integration_v1_2026-12-10.md.
+
+
+## Full active regression - section 183 (2026-12-10)
+
+2050/2050 tests passed at 56ebab2bf880f62c3a821ec19ca397f4d35c1338 (285 root + 4 v14 modules, 59 batches, no failures/errors/skips). See reports/fede_full_regression_2026-12-10.json and Fede_Methodology_Status_Matrix_v47_2026-12-10.md. No source promotion, backtest or execution; B-2026 blocked, Fabio paused. Next: source IFVG and liquidity/POI decision-time evidence.
