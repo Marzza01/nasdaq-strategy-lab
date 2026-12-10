@@ -512,3 +512,8 @@ Bounded prefix objective inventory: M1 illustrated final farthest of 6 then 4 di
 ## Precedence and contextual objective reconciliation - section 187
 
 14 bounded snapshots across NQ/MNQ. Earlier strict-close proxy events at M2 09:47: 5/6; M3 09:55: 7/6. Local market coverage is not source opportunity coverage. All model states, contextual DOL, selected target, prior execution and suitability remain unresolved; M3 fallback not satisfied. 40 focused tests passed (7 new). See Fede_2026_Precedence_Context_Reconciliation_v1_2026-12-10.md. B-2026 blocked; Fabio paused.
+
+
+## Individual adjudication queue - section 188
+
+32 individual strict-close comparator records (26 prior), 16 per instrument; 20 wick leads, 12 same completed clock, 22 same-bar reclaim proxy; all 32 insufficient bounded 4h structure. Source fields remain null across M1/M2/M3. 31 focused tests passed (6 new). See Fede_2026_Individual_Adjudication_Queue_v1_2026-12-10.md. No source coverage inferred, B-2026 blocked, Fabio paused.
