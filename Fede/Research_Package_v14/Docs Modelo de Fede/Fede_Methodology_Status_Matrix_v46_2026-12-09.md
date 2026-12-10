@@ -61,3 +61,7 @@ Archived manual cohort: 2573 abstain_or_review, all four baseline blocker counts
 Last full active regression: 1801 tests, 0 failures/errors/skips at 54d686953c8d5adc3cd85dfd832e7b61f20be043. It is NOT a full regression of this HEAD. Later checkpoints ran their focused suites. This reconciliation verifies report consistency and matrix counts only.
 No execution authorization, no new backtest. Fabio paused. Next: examine primary 2026 abstention and precedence wording against current manual contract, separating source conditions from conservative engineering policy; no new detector grids. If unresolved, record exact required missing evidence.
 Machine-readable report: reports/fede_master_reconciliation_section160_2026-12-09.json. All source hashes retained.
+
+## Addendum - opportunity ledger integration (161-166)
+
+Sections 161-166 integrated: source/engineering precedence reconciliation, chronological opportunity ledger, declared execution budget including unidentified model, adapter, timestamped provenance, exact transfer and AST compatibility checks. Six tested modules/test files; 78 real repository focused tests passed (7 suites, 0 failures/errors/skips). Original 2573 archived abstain_or_review and zero source decision-time assertions unchanged. Existing contract unchanged; no full regression or backtest. See Fede_2026_Opportunity_Ledger_and_Budget_Integration_v1_2026-12-09.md.

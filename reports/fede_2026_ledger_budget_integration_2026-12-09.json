@@ -1,0 +1,60 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "base_commit": "68cada988ee580b3ad25070d04659019ab627e84",
+  "sections_integrated": [
+    161,
+    162,
+    163,
+    164,
+    165,
+    166
+  ],
+  "transferred_files": 9,
+  "installed_files": {
+    "fede_2026_opportunity_ledger_review.py": "3d982f2d0c237e69f7f28331939e43f27bff2ebeb6ced47d0210fa5a5748c932",
+    "fede_2026_session_budget_review.py": "4afd55d5be035428acdff518af1eba15266efe08005a624f81a47b6122568af9",
+    "fede_2026_ledger_contract_adapter.py": "d31512450240f8b03c1f3c639f4586811171ce85a3d80405764e9e493c224e61",
+    "test_fede_2026_opportunity_ledger_review.py": "a3c1fd698b963610921dbe257f3b7bb24093c043ae64fb601308801bb39b57f1",
+    "test_fede_2026_session_budget_review.py": "7f788eb3fca8d2dbe34c3a075e40a802bb123b3ad5a6fa979dc1191f0e4811b5",
+    "test_fede_2026_ledger_contract_integration.py": "f23e31f50fa3cb0a04d81d2d926f4b61403863480d9fd7e4d6e2310c6d8cb293"
+  },
+  "source_hashes": {
+    "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md": "90d74398d93b65da2962a99a784b919ad08c3830fa085d9c5305ed59ef47fa50",
+    "reports/fede_2026_model_review_contract_2026-12-08.json": "cb95fe170c7e0cda1fd34f031e9d027c522e76727f7e4e979450b26772dfe647",
+    "reports/fede_2026_source_case_review_matrix_2026-12-08.json": "fd0a1530a6bf735c558b341f8bd7b926054bcd1626c28b36e94f3acc4df2f9d9"
+  },
+  "real_repo_tests": {
+    "count": 78,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "warnings_as_errors": true,
+    "suites": [
+      "test_fede_2026_opportunity_ledger_review",
+      "test_fede_2026_session_budget_review",
+      "test_fede_2026_ledger_contract_integration",
+      "test_fede_2026_scenario_precedence",
+      "test_fede_f01_07_scenario_precedence_refinement",
+      "test_fede_2026_model_review_contract",
+      "test_fede_2026_source_case_review_matrix"
+    ],
+    "log": "reports/fede_2026_ledger_budget_real_validation_2026-12-09.txt",
+    "log_sha256": "4dfb875a387b15b1d0c09936441e650fd2f72004488d6cbc30748b0dda5d9ac2"
+  },
+  "source_precedence": {
+    "no_entry_fallback_supported": true,
+    "missed_can_allow_other_opportunity_general": true,
+    "m3_after_missed_confirmed": false,
+    "same_clock_tie_confirmed": false,
+    "quantitative_day_filter_confirmed": false,
+    "approximate_model_times_hard_cutoffs": false
+  },
+  "original_decision_assertions": 0,
+  "archived_abstain_or_review": 2573,
+  "manual_evidence_authenticated": false,
+  "existing_contract_changed": false,
+  "full_regression_run": false,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

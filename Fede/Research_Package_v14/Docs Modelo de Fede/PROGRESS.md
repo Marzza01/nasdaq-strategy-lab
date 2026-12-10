@@ -1028,3 +1028,7 @@ M3 destination visual reconciliation: 18 new cached-video samples reveal actual 
 ### 2026-12-09 - Consolidated methodology blocker queue
 
 v46 reconciles sections 138-159 with 28-category matrix: 18 partial, 5 manual review, 1 source clock, 1 blocked source, 2 blocked integration, 1 documented only. Journal coverage now partial (not full parity). P0/P1/P2 closure evidence separated. Archived 2573 cases and original decision assertions unchanged; last full regression tied to original tested commit. Documentation checks only, no new tests or backtests. See Fede_Methodology_Status_Matrix_v46_2026-12-09.md.
+
+### 2026-12-09 - Sections 161-166 ledger integration
+
+Sections 161-166 integrated: source/engineering precedence reconciliation, chronological opportunity ledger, declared execution budget including unidentified model, adapter, timestamped provenance, exact transfer and AST compatibility checks. Six tested modules/test files; 78 real repository focused tests passed (7 suites, 0 failures/errors/skips). Original 2573 archived abstain_or_review and zero source decision-time assertions unchanged. Existing contract unchanged; no full regression or backtest. See Fede_2026_Opportunity_Ledger_and_Budget_Integration_v1_2026-12-09.md.
