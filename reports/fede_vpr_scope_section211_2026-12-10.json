@@ -1,0 +1,723 @@
+{
+  "frame_hashes": {
+    "ien_8": "ec47fdf86b9928509bb89bbb39d00d42e0af8937575de9c6735abf337c27a9ac",
+    "ien_12": "c7a699b170a96f572e7cf51d985048488fae8eaad88bcf2fa02d9b3e1b38056f",
+    "ien_16": "8878ebfda3a174359425115c5412fb8d34e83337c16aee81009c004337e32a55"
+  },
+  "crop_xywh": [
+    950,
+    300,
+    220,
+    420
+  ],
+  "enlargement": 3,
+  "manual_extrema_y": [
+    [
+      306,
+      777
+    ],
+    [
+      336,
+      648
+    ],
+    [
+      573,
+      821
+    ],
+    [
+      528,
+      940
+    ],
+    [
+      377,
+      589
+    ],
+    [
+      100,
+      380
+    ],
+    [
+      125,
+      629
+    ],
+    [
+      633,
+      929
+    ],
+    [
+      421,
+      750
+    ],
+    [
+      201,
+      735
+    ],
+    [
+      483,
+      945
+    ],
+    [
+      795,
+      1093
+    ]
+  ],
+  "rectangle_y": [
+    380,
+    440
+  ],
+  "tolerance_px": 15,
+  "geometry": {
+    "visible_bars": 12,
+    "gaps": [
+      {
+        "formation_bar": "09:42",
+        "available_if_completed": "09:45",
+        "direction": "bullish",
+        "top_y": 589,
+        "bottom_y": 573,
+        "guaranteed_positive_width": false,
+        "possible_top_range": [
+          574,
+          604
+        ],
+        "possible_bottom_range": [
+          558,
+          588
+        ]
+      },
+      {
+        "formation_bar": "09:45",
+        "available_if_completed": "09:48",
+        "direction": "bullish",
+        "top_y": 380,
+        "bottom_y": 528,
+        "guaranteed_positive_width": true,
+        "possible_top_range": [
+          365,
+          395
+        ],
+        "possible_bottom_range": [
+          513,
+          543
+        ]
+      },
+      {
+        "formation_bar": "09:51",
+        "available_if_completed": "09:54",
+        "direction": "bearish",
+        "top_y": 380,
+        "bottom_y": 633,
+        "guaranteed_positive_width": true,
+        "possible_top_range": [
+          365,
+          395
+        ],
+        "possible_bottom_range": [
+          618,
+          648
+        ]
+      },
+      {
+        "formation_bar": "10:03",
+        "available_if_completed": "10:06",
+        "direction": "bearish",
+        "top_y": 735,
+        "bottom_y": 795,
+        "guaranteed_positive_width": true,
+        "possible_top_range": [
+          720,
+          750
+        ],
+        "possible_bottom_range": [
+          780,
+          810
+        ]
+      }
+    ],
+    "opposing_pairs": [
+      {
+        "first": "09:42",
+        "second": "09:51",
+        "top_y": 589,
+        "bottom_y": 573,
+        "guaranteed_positive_width": false,
+        "rectangle_edge_match_possible": false,
+        "available_if_completed": "09:54"
+      },
+      {
+        "first": "09:45",
+        "second": "09:51",
+        "top_y": 380,
+        "bottom_y": 528,
+        "guaranteed_positive_width": true,
+        "rectangle_edge_match_possible": false,
+        "available_if_completed": "09:54"
+      }
+    ],
+    "possible_full_rectangle_matches": 0,
+    "scope": "local 12 visible candles only; last candle completion unverified; no other timeframes or prior gaps"
+  },
+  "static_dependency_audit": {
+    "entrypoints": [
+      "fede_2026_model_review_contract",
+      "fede_2026_bound_context_review",
+      "fede_2026_ledger_contract_adapter",
+      "fede_2026_risk_position_review",
+      "fede_2026_frozen_synthetic_cohort",
+      "fede_b2026_execution_spec",
+      "strategy_fidelity_gate"
+    ],
+    "local_modules": [
+      "fede_2026_asia_pm_adjudication",
+      "fede_2026_asia_pm_candidates",
+      "fede_2026_asia_pm_expanded_target_path",
+      "fede_2026_asia_pm_multisession_htf",
+      "fede_2026_asia_pm_poi_targets",
+      "fede_2026_asia_pm_prior_htf",
+      "fede_2026_asia_pm_scenario_review",
+      "fede_2026_asia_pm_smt_swings",
+      "fede_2026_asia_pm_structure_context",
+      "fede_2026_asia_pm_unfiltered_context",
+      "fede_2026_bound_context_review",
+      "fede_2026_frozen_synthetic_cohort",
+      "fede_2026_ifvg",
+      "fede_2026_ledger_contract_adapter",
+      "fede_2026_m3_synthetic_bridge",
+      "fede_2026_managed_synthetic",
+      "fede_2026_management_event_review",
+      "fede_2026_model_review_contract",
+      "fede_2026_opportunity_ledger_review",
+      "fede_2026_position_management_review",
+      "fede_2026_risk_position_review",
+      "fede_2026_rules",
+      "fede_2026_scenario_precedence",
+      "fede_2026_session_budget_review",
+      "fede_2026_source_schedule",
+      "fede_2026_synthetic_cohort",
+      "fede_2026_synthetic_pipeline",
+      "fede_b2026_bracket_replay",
+      "fede_b2026_candidate",
+      "fede_b2026_execution_spec",
+      "fede_b2026_review_schema",
+      "fede_b2026_review_validation",
+      "fede_day17_19_execution_review",
+      "fede_management_cost_review",
+      "fede_smt_pivot_audit",
+      "strategy_fidelity_gate"
+    ],
+    "local_edges": [
+      [
+        "fede_2026_asia_pm_adjudication",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_asia_pm_adjudication",
+        "fede_2026_asia_pm_expanded_target_path"
+      ],
+      [
+        "fede_2026_asia_pm_adjudication",
+        "fede_2026_asia_pm_multisession_htf"
+      ],
+      [
+        "fede_2026_asia_pm_adjudication",
+        "fede_2026_asia_pm_prior_htf"
+      ],
+      [
+        "fede_2026_asia_pm_adjudication",
+        "fede_2026_asia_pm_scenario_review"
+      ],
+      [
+        "fede_2026_asia_pm_adjudication",
+        "fede_2026_asia_pm_structure_context"
+      ],
+      [
+        "fede_2026_asia_pm_adjudication",
+        "fede_2026_asia_pm_unfiltered_context"
+      ],
+      [
+        "fede_2026_asia_pm_candidates",
+        "fede_2026_ifvg"
+      ],
+      [
+        "fede_2026_asia_pm_candidates",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_asia_pm_expanded_target_path",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_asia_pm_expanded_target_path",
+        "fede_2026_asia_pm_prior_htf"
+      ],
+      [
+        "fede_2026_asia_pm_expanded_target_path",
+        "fede_2026_asia_pm_scenario_review"
+      ],
+      [
+        "fede_2026_asia_pm_expanded_target_path",
+        "fede_2026_asia_pm_unfiltered_context"
+      ],
+      [
+        "fede_2026_asia_pm_expanded_target_path",
+        "fede_2026_ifvg"
+      ],
+      [
+        "fede_2026_asia_pm_expanded_target_path",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_asia_pm_multisession_htf",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_asia_pm_multisession_htf",
+        "fede_2026_asia_pm_prior_htf"
+      ],
+      [
+        "fede_2026_asia_pm_multisession_htf",
+        "fede_2026_asia_pm_scenario_review"
+      ],
+      [
+        "fede_2026_asia_pm_multisession_htf",
+        "fede_2026_asia_pm_smt_swings"
+      ],
+      [
+        "fede_2026_asia_pm_multisession_htf",
+        "fede_2026_asia_pm_structure_context"
+      ],
+      [
+        "fede_2026_asia_pm_multisession_htf",
+        "fede_2026_ifvg"
+      ],
+      [
+        "fede_2026_asia_pm_multisession_htf",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_asia_pm_multisession_htf",
+        "fede_smt_pivot_audit"
+      ],
+      [
+        "fede_2026_asia_pm_poi_targets",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_asia_pm_poi_targets",
+        "fede_2026_ifvg"
+      ],
+      [
+        "fede_2026_asia_pm_poi_targets",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_asia_pm_prior_htf",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_asia_pm_prior_htf",
+        "fede_2026_ifvg"
+      ],
+      [
+        "fede_2026_asia_pm_prior_htf",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_asia_pm_scenario_review",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_asia_pm_scenario_review",
+        "fede_2026_ifvg"
+      ],
+      [
+        "fede_2026_asia_pm_scenario_review",
+        "fede_2026_scenario_precedence"
+      ],
+      [
+        "fede_2026_asia_pm_scenario_review",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_asia_pm_smt_swings",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_asia_pm_smt_swings",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_asia_pm_smt_swings",
+        "fede_smt_pivot_audit"
+      ],
+      [
+        "fede_2026_asia_pm_structure_context",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_asia_pm_structure_context",
+        "fede_2026_asia_pm_prior_htf"
+      ],
+      [
+        "fede_2026_asia_pm_structure_context",
+        "fede_2026_asia_pm_scenario_review"
+      ],
+      [
+        "fede_2026_asia_pm_structure_context",
+        "fede_2026_asia_pm_smt_swings"
+      ],
+      [
+        "fede_2026_asia_pm_structure_context",
+        "fede_2026_asia_pm_unfiltered_context"
+      ],
+      [
+        "fede_2026_asia_pm_structure_context",
+        "fede_2026_ifvg"
+      ],
+      [
+        "fede_2026_asia_pm_structure_context",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_asia_pm_structure_context",
+        "fede_smt_pivot_audit"
+      ],
+      [
+        "fede_2026_asia_pm_unfiltered_context",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_asia_pm_unfiltered_context",
+        "fede_2026_asia_pm_poi_targets"
+      ],
+      [
+        "fede_2026_asia_pm_unfiltered_context",
+        "fede_2026_asia_pm_prior_htf"
+      ],
+      [
+        "fede_2026_asia_pm_unfiltered_context",
+        "fede_2026_asia_pm_scenario_review"
+      ],
+      [
+        "fede_2026_asia_pm_unfiltered_context",
+        "fede_2026_asia_pm_smt_swings"
+      ],
+      [
+        "fede_2026_asia_pm_unfiltered_context",
+        "fede_2026_ifvg"
+      ],
+      [
+        "fede_2026_asia_pm_unfiltered_context",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_asia_pm_unfiltered_context",
+        "fede_smt_pivot_audit"
+      ],
+      [
+        "fede_2026_bound_context_review",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_bound_context_review",
+        "fede_2026_ledger_contract_adapter"
+      ],
+      [
+        "fede_2026_bound_context_review",
+        "fede_2026_model_review_contract"
+      ],
+      [
+        "fede_2026_bound_context_review",
+        "fede_2026_opportunity_ledger_review"
+      ],
+      [
+        "fede_2026_bound_context_review",
+        "fede_2026_session_budget_review"
+      ],
+      [
+        "fede_2026_frozen_synthetic_cohort",
+        "fede_2026_bound_context_review"
+      ],
+      [
+        "fede_2026_frozen_synthetic_cohort",
+        "fede_2026_m3_synthetic_bridge"
+      ],
+      [
+        "fede_2026_frozen_synthetic_cohort",
+        "fede_2026_managed_synthetic"
+      ],
+      [
+        "fede_2026_frozen_synthetic_cohort",
+        "fede_2026_opportunity_ledger_review"
+      ],
+      [
+        "fede_2026_frozen_synthetic_cohort",
+        "fede_2026_session_budget_review"
+      ],
+      [
+        "fede_2026_frozen_synthetic_cohort",
+        "fede_2026_synthetic_cohort"
+      ],
+      [
+        "fede_2026_frozen_synthetic_cohort",
+        "fede_2026_synthetic_pipeline"
+      ],
+      [
+        "fede_2026_frozen_synthetic_cohort",
+        "fede_b2026_bracket_replay"
+      ],
+      [
+        "fede_2026_frozen_synthetic_cohort",
+        "fede_day17_19_execution_review"
+      ],
+      [
+        "fede_2026_ledger_contract_adapter",
+        "fede_2026_model_review_contract"
+      ],
+      [
+        "fede_2026_ledger_contract_adapter",
+        "fede_2026_opportunity_ledger_review"
+      ],
+      [
+        "fede_2026_ledger_contract_adapter",
+        "fede_2026_session_budget_review"
+      ],
+      [
+        "fede_2026_m3_synthetic_bridge",
+        "fede_2026_bound_context_review"
+      ],
+      [
+        "fede_2026_m3_synthetic_bridge",
+        "fede_2026_ifvg"
+      ],
+      [
+        "fede_2026_m3_synthetic_bridge",
+        "fede_2026_managed_synthetic"
+      ],
+      [
+        "fede_2026_m3_synthetic_bridge",
+        "fede_2026_opportunity_ledger_review"
+      ],
+      [
+        "fede_2026_m3_synthetic_bridge",
+        "fede_2026_synthetic_pipeline"
+      ],
+      [
+        "fede_2026_m3_synthetic_bridge",
+        "fede_day17_19_execution_review"
+      ],
+      [
+        "fede_2026_managed_synthetic",
+        "fede_2026_bound_context_review"
+      ],
+      [
+        "fede_2026_managed_synthetic",
+        "fede_2026_opportunity_ledger_review"
+      ],
+      [
+        "fede_2026_managed_synthetic",
+        "fede_2026_synthetic_pipeline"
+      ],
+      [
+        "fede_2026_managed_synthetic",
+        "fede_day17_19_execution_review"
+      ],
+      [
+        "fede_2026_management_event_review",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_management_event_review",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_management_event_review",
+        "fede_b2026_execution_spec"
+      ],
+      [
+        "fede_2026_management_event_review",
+        "fede_management_cost_review"
+      ],
+      [
+        "fede_2026_model_review_contract",
+        "fede_2026_asia_pm_adjudication"
+      ],
+      [
+        "fede_2026_model_review_contract",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_model_review_contract",
+        "fede_2026_asia_pm_prior_htf"
+      ],
+      [
+        "fede_2026_model_review_contract",
+        "fede_2026_scenario_precedence"
+      ],
+      [
+        "fede_2026_model_review_contract",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_position_management_review",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_position_management_review",
+        "fede_2026_management_event_review"
+      ],
+      [
+        "fede_2026_position_management_review",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_2026_position_management_review",
+        "fede_day17_19_execution_review"
+      ],
+      [
+        "fede_2026_risk_position_review",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_2026_risk_position_review",
+        "fede_2026_bound_context_review"
+      ],
+      [
+        "fede_2026_risk_position_review",
+        "fede_2026_opportunity_ledger_review"
+      ],
+      [
+        "fede_2026_risk_position_review",
+        "fede_2026_position_management_review"
+      ],
+      [
+        "fede_2026_risk_position_review",
+        "fede_b2026_execution_spec"
+      ],
+      [
+        "fede_2026_risk_position_review",
+        "fede_day17_19_execution_review"
+      ],
+      [
+        "fede_2026_session_budget_review",
+        "fede_2026_opportunity_ledger_review"
+      ],
+      [
+        "fede_2026_synthetic_cohort",
+        "fede_2026_bound_context_review"
+      ],
+      [
+        "fede_2026_synthetic_cohort",
+        "fede_2026_m3_synthetic_bridge"
+      ],
+      [
+        "fede_2026_synthetic_cohort",
+        "fede_2026_managed_synthetic"
+      ],
+      [
+        "fede_2026_synthetic_cohort",
+        "fede_2026_opportunity_ledger_review"
+      ],
+      [
+        "fede_2026_synthetic_cohort",
+        "fede_2026_session_budget_review"
+      ],
+      [
+        "fede_2026_synthetic_cohort",
+        "fede_2026_synthetic_pipeline"
+      ],
+      [
+        "fede_2026_synthetic_cohort",
+        "fede_day17_19_execution_review"
+      ],
+      [
+        "fede_2026_synthetic_pipeline",
+        "fede_2026_bound_context_review"
+      ],
+      [
+        "fede_2026_synthetic_pipeline",
+        "fede_2026_opportunity_ledger_review"
+      ],
+      [
+        "fede_2026_synthetic_pipeline",
+        "fede_2026_risk_position_review"
+      ],
+      [
+        "fede_2026_synthetic_pipeline",
+        "fede_b2026_bracket_replay"
+      ],
+      [
+        "fede_2026_synthetic_pipeline",
+        "fede_day17_19_execution_review"
+      ],
+      [
+        "fede_b2026_bracket_replay",
+        "fede_2026_rules"
+      ],
+      [
+        "fede_b2026_bracket_replay",
+        "fede_2026_source_schedule"
+      ],
+      [
+        "fede_b2026_bracket_replay",
+        "fede_b2026_review_validation"
+      ],
+      [
+        "fede_b2026_candidate",
+        "fede_2026_ifvg"
+      ],
+      [
+        "fede_b2026_candidate",
+        "fede_2026_rules"
+      ],
+      [
+        "fede_b2026_execution_spec",
+        "fede_2026_ifvg"
+      ],
+      [
+        "fede_b2026_execution_spec",
+        "fede_2026_rules"
+      ],
+      [
+        "fede_b2026_execution_spec",
+        "fede_b2026_review_schema"
+      ],
+      [
+        "fede_b2026_review_validation",
+        "fede_2026_rules"
+      ],
+      [
+        "fede_b2026_review_validation",
+        "fede_b2026_candidate"
+      ],
+      [
+        "fede_b2026_review_validation",
+        "fede_b2026_review_schema"
+      ],
+      [
+        "fede_day17_19_execution_review",
+        "fede_2026_asia_pm_candidates"
+      ],
+      [
+        "fede_day17_19_execution_review",
+        "fede_b2026_execution_spec"
+      ],
+      [
+        "fede_management_cost_review",
+        "fede_b2026_execution_spec"
+      ]
+    ],
+    "historical_modules_reachable": [],
+    "named_vpr_bpr_fields": [],
+    "dynamic_import_or_eval_sites": [],
+    "scope": "static root-level Python imports and explicit field names only; no proof of semantic source independence"
+  },
+  "historical_source_status": "BLOCKED_SOURCE",
+  "historical_vpr_equivalence": null,
+  "source_exclusion_certified": false,
+  "source_selected_pair": null,
+  "actual_ohlc_recovered": false,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}

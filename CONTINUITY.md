@@ -622,3 +622,8 @@ Three new clips, 19 frames; selected passages reviewed in all five matching vide
 ## Historical VPR pixel geometry - section 210
 
 Reopened three frames, approximate extrema for one Dec14 SPX candidate pair. Inversion precedes second gap completion on conditional chart alignment; marked narrow rectangle differs from full intersection under stated pixel tolerance. 64 synthetic corner witnesses, not market OHLC. 32 focused tests passed (4 new), matrix v61. Source equivalence, selection and historical performance unresolved. Fabio paused.
+
+
+## VPR scope and technical dependency audit - section 211
+
+12 visible candles, 10 triplets; three robust gaps and one uncertain, no local opposing intersection matches narrow rectangle under stated tolerance. Static 36-module/125-edge audit from seven 2026 entrypoints: no reachable named historical VPR/BPR modules or named required field. Historical blocker retained; not an observed technical dependency. 34 focused tests passed (3 new), matrix v62. No source promotion, purchases, backtest or execution. Fabio paused.
