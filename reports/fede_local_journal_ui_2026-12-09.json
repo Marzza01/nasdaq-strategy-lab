@@ -1,0 +1,28 @@
+{
+  "ui": "offline Tkinter desktop v1",
+  "input_hashes": {
+    "fede_local_journal_store.py": "7631a05d3f8fea9a981f5270fe267afcf65d7b30f9c383acf6bfd597ae33e0d6",
+    "fede_historical_journal_review.py": "b9373f5dae67beb47487f5b6d4c8dcc9e8218b3f655411cd3fe0fd2e2f6290b5",
+    "reports/fede_local_journal_store_2026-12-09.json": "f6cab0a26cc688fe75939fce272d9c42781ec08ce4c8e59c93f8ff39f5cffc2f"
+  },
+  "capabilities": [
+    "daily form",
+    "explicit unknown vs no-trade",
+    "technical JSON supplied trades",
+    "preview without saving",
+    "explicit confirmation",
+    "expected revision conflict",
+    "history and saved record listing"
+  ],
+  "limits": [
+    "no native guided trade/fill editor",
+    "no vendor connection",
+    "no encryption or backup",
+    "no automatic scoring",
+    "no original Day33 template fidelity claim",
+    "no actual user journal records created"
+  ],
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false
+}

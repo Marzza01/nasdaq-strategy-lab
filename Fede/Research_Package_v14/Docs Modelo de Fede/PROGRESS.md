@@ -988,3 +988,7 @@ Historical journal/TradePath coverage: eight observed functions audited; local M
 ### 2026-12-09 - Local journal SQLite persistence
 
 SQLite local journal persistence v1: validated inputs and review snapshots, append-only revisions, explicit reasons, optimistic conflict checks, reserved trade IDs, atomic rollback, history and integrity checks. Nine new tests; 29 focused tests passed. Two initial test cleanup errors corrected via explicit closure of auxiliary connections. No actual journal DB created; default path ignored. UI, account namespaces, migration, encryption/backup and source fidelity pending; no B-2026 promotion. See Fede_Local_Journal_Persistence_v1_2026-12-09.md.
+
+### 2026-12-09 - Offline journal interface v1
+
+Offline Tk journal UI v1: four tabs, day/context form, technical JSON supplied MNQ trades, preview, explicit save, correction reason/history and listing. Six new tests; 35 focused passed; separate native Windows Tk9 smoke passed on temporary synthetic data, hidden root. Fixed initial syntax and absent-vs-null roundtrip. No actual DB created, visual layout not human-reviewed; guided fill form, backup, source fidelity pending. See Fede_Local_Journal_Offline_Interface_v1_2026-12-09.md.
