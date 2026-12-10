@@ -552,3 +552,8 @@ Original captions reopened/hash matched. Actual 09:55 ledger remains unknown; 24
 ## Position lifecycle and session budget reconciliation - section 195
 
 Bound supplied MNQ entry/exit/optional stop amendment to later same-session ledger with identity, timing and budget hash. Entry consumes reported slot even if ledger link missing; partial/TP/SL/BE/manual full exit never releases it under conservative policy. Closure reason supplied separately. 51 focused tests passed (11 new), 79 new since last full regression. See Fede_2026_Position_Budget_Lifecycle_v1_2026-12-10.md. No source lifecycle promoted. B-2026 blocked; Fabio paused.
+
+
+## Full active regression and matrix v48 - section 196
+
+2129 tests passed at bba3b0d0f9c9a1f7f6b2975a006c42094e02092a; 300 modules, 61 batches, zero failures/errors/skips. See reports/fede_full_regression_section196_2026-12-10.json and Fede_Methodology_Status_Matrix_v48_2026-12-10.md. Fifteen category descriptions reconciled, 28 classifications unchanged. No source promotion, performance certification or backtest. B-2026 blocked, Fabio paused.

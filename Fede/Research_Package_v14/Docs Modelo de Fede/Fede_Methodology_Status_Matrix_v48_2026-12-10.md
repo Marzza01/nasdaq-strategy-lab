@@ -1,0 +1,144 @@
+# Fede methodology status matrix v48 - section 196
+
+Section 196 reconciles sections 184-195 and the completed active regression at bba3b0d0f9c9a1f7f6b2975a006c42094e02092a. Software regression is not source fidelity or performance certification; historical addenda retained.
+
+| Component | Status | Evidence and scope | Tools | Remaining blocker |
+|---|---|---|---|---|
+| Horario NY AM y Asia PM | SOURCE_CLOCK_VERIFIED | 176-178: source clock and compatibility guards; Asia PM blocked before reservation. | fede_2026_source_schedule.py; fede_2026_session_migration_audit.py; fede_2026_legacy_schema_review.py; fede_2026_bound_context_review.py | Execution/session schema migration and authenticated budget remain unresolved. |
+| Geometr?a FVG / IFVG | PARTIAL | 184: wick/strict close discrimination; M1 120s, M2 60s difference; 193 Aug20 candidate same completed clock. | fede_2026_ifvg.py; fede_2026_m2_ifvg_annotation_sequence.py; fede_2026_ifvg_discrimination_packet.py; fede_2026_aug20_short_m3_chronology.py | Source acceptance, exact selected gap and native trigger rule unresolved. |
+| Liquidez externa/interna y sweeps | PARTIAL | 185,188,193: prefix liquidity/POI chronology and individual observations, Aug20 short reference comparison. | fede_liquidity_events.py; fede_day28_pre_sweep_review.py; fede_contextual_objective_review.py; fede_2026_liquidity_poi_cutoff_review.py; fede_2026_individual_adjudication_queue.py; fede_2026_aug20_short_m3_chronology.py | Relevant reference selection, source sweep/reclaim and intrabar ordering unresolved. |
+| Swings, BOS/MSS/CHoCH | PARTIAL | 189-192: expanded HTF, cross-session and width/anchor sensitivity; original 4h view inspected. | fede_causal_swing_break_audit.py; fede_day09_13_28_structural_review.py; fede_2026_expanded_htf_context.py; fede_2026_htf_session_continuity.py | Source creator swing, chart settings, BOS/MSS selection and displacement remain unresolved. |
+| HTF y Daily Bias | PARTIAL | 189-192: 32 records; 256 matched settings, 11 stable across four across-session settings; no universal aligned-with comparator; stable source 4H. | fede_daily_bias_2025.py; fede_contextual_objective_review.py; fede_2026_asia_pm_multisession_htf.py; fede_2026_htf_alignment_sensitivity.py; fede_2026_htf_session_continuity.py | Source bias, anchor, width, neighbor policy and contextual DOL unresolved; no mandatory daily bias formula inferred. |
+| SMT NQ/ES | PARTIAL | 146-147: Day26 primary example and selected lifecycle review; objective touch, second penetration and protected close separate. | fede_smt_pivot_audit.py; fede_day26_smt_lifecycle_review.py | Exact pairs, expiry threshold, protected role/lifecycle and use by model unresolved. |
+| CISD | PARTIAL | 106, 125?126 ? Anclas alternativas y orden temporal. | fede_cisd_anchor_sensitivity.py; fede_context_rules.py | Ancla exacta y necesidad 2026 no confirmadas. |
+| POI FVG, ciclo de vida y reacci?n | PARTIAL | 185,188,193: causal overlap, far threshold and closed-bar checks across candidate zones. | fede_2026_asia_pm_poi_targets.py; fede_2026_m3_destination_poi_review.py; fede_2026_m3_destination_visual_reconciliation.py; fede_2026_liquidity_poi_cutoff_review.py; fede_2026_individual_adjudication_queue.py | Exact source zone selection/reaction and native timing unresolved. |
+| OB, Breaker, Reject Block | PARTIAL | 102?103 ? Anclas y gate de fuente; no detector Breaker certificado. | fede_zone_anchor_review.py; fede_ob_cisd_anchor_separation.py; fede_breaker_source_gate.py | Definici?n visual, invalidaci?n, relaci?n Reject Block y OB. |
+| VPR/BPR | BLOCKED_SOURCE | 102 ? Inventario literal de captions. | fede_vpr_bpr_caption_inventory.py | Significado, equivalencia y geometr?a sin resolver. |
+| Recorrido y FVG ?nico | PARTIAL | 184-185: gap identity and timing hypotheses separated from source selection; historical path tests retained. | fede_ifvg_path_gate.py; fede_day28_pre_sweep_review.py; fede_2026_ifvg_discrimination_packet.py | Source leg boundaries, unique-gap policy and exact accepted trigger unresolved. |
+| Objetivo final/intermedio | PARTIAL | 186-187,193: bounded target inventories, distance ranking not source rank, Aug20 short distance contacts and M3 context. | fede_contextual_objective_review.py; fede_2026_target_drawing_reconciliation.py; fede_2026_m3_destination_visual_reconciliation.py; fede_2026_objective_alternatives.py; fede_2026_precedence_context_reconciliation.py; fede_2026_aug20_short_m3_chronology.py | Contextual DOL, exact target identity and source ranking unresolved. |
+| M1 manipulaci?n | PARTIAL | 184-185,188: local gap/POI/sweep chronology varies by observation cutoff; no source selection. | fede_2026_m1_poi_target_crosscheck.py; fede_2026_target_drawing_reconciliation.py; fede_2026_m1_m2_joint_geometry.py; fede_2026_liquidity_poi_cutoff_review.py; fede_2026_individual_adjudication_queue.py | Exact source liquidity/IFVG and acceptance unresolved. |
+| M2 continuaci?n | PARTIAL | 184-188: wick/close 09:46/09:47, intermediate/final candidates ordered, earlier local events unadjudicated. | fede_2026_m2_poi_target_crosscheck.py; fede_2026_m2_ifvg_annotation_sequence.py; fede_2026_m1_m2_joint_geometry.py; fede_2026_objective_alternatives.py; fede_2026_precedence_context_reconciliation.py | Source trigger and prior M1 eligibility unresolved. |
+| M3 retroceso | PARTIAL | 186-194: minute destination context and Aug20 prior short linked; native 30s unavailable; missed fallback not certified. | fede_2026_m3_poi_target_crosscheck.py; fede_2026_m3_destination_visual_reconciliation.py; fede_2026_m3_subminute_intake.py; fede_2026_aug20_short_m3_chronology.py; fede_2026_aug20_session_coexistence.py | Original native trigger data, earlier opportunities and exact destination selection unresolved. |
+| Precedencia y abstenci?n | MANUAL_REVIEW_IMPLEMENTED | 187-194: actual 14 snapshots/32 local records unresolved; 24 synthetic prior-state/data controls through actual adapter. | fede_2026_scenario_precedence.py; fede_2026_model_review_contract.py; fede_2026_opportunity_ledger_review.py; fede_2026_bound_context_review.py; fede_2026_precedence_context_reconciliation.py; fede_2026_individual_adjudication_queue.py; fede_2026_aug20_session_coexistence.py | Complete adjudicated prior history and exact missed/invalidated fallback rules unresolved. |
+| SL y TP | MANUAL_REVIEW_IMPLEMENTED | 107, 136 ? Geometr?a manual swing/IFVG/POI, buffer expl?cito y R:R. | fede_day17_19_execution_review.py | Buffer/stop/target fuente y umbral de calidad sin confirmar. |
+| Sizing y costes MNQ | MANUAL_REVIEW_IMPLEMENTED | 182: exact integer MNQ sizing and supplied-fill reconciliation with explicit costs. | fede_b2026_execution_spec.py; fede_management_cost_review.py; fede_2026_risk_position_review.py | Authenticated equity, actual broker fills, margin and source cost policy missing. |
+| Market/limit y parciales | MANUAL_REVIEW_IMPLEMENTED | 195: supplied full MNQ entry and partial/full exits bound to later same-session ledger. | fede_day17_19_execution_review.py; fede_2026_position_management_review.py; fede_2026_position_budget_lifecycle.py | Partial entries, scale-in schedule, actual broker records and cross-session lifecycle unresolved. |
+| BE y modificaci?n de stop | MANUAL_REVIEW_IMPLEMENTED | 195: supplied stop acknowledgement and closure reason bound to remaining quantity, no automatic reentry. | fede_2026_management_event_review.py; fede_2026_position_management_review.py; fede_2026_position_budget_lifecycle.py | Source exact BE destination, fee policy, partial schedule and reentry rule unresolved. |
+| Datos subminuto | PARTIAL | 179: strict 1/10/30s intake and minute OHLCV reconciliation; no Aug20 overlap. | fede_2026_subminute_coverage.py; fede_2026_m3_subminute_intake.py | Original M3 30s feed and trigger missing. |
+| Riesgo de sesi?n y guardrails | PARTIAL | 194-195: one daily/one per session source plan; supplied entry consumes reported slot, conservative no release on exit. | Fede/Research_Package_v14/Docs Modelo de Fede/fede_2026_risk_guard.py; Fede/Research_Package_v14/Docs Modelo de Fede/fede_2026_strategy_guard.py; fede_2026_bound_context_review.py; fede_2026_risk_position_review.py; fede_2026_aug20_session_coexistence.py; fede_2026_position_budget_lifecycle.py | Actual account history and execution integration not authenticated. |
+| Motor B-2026 | BLOCKED_INTEGRATION | 184-195: review-only comparators and lifecycle controls; section 196 active regression passed. | fede_b2026_execution_spec.py; fede_b2026_bracket_replay.py; fede_b2026_scenario_replay.py; fede_2026_bound_context_review.py; fede_2026_risk_position_review.py; fede_2026_position_budget_lifecycle.py | Source decisions, native M3, actual account and execution integration remain blocked; no backtest. |
+| Validaci?n de rendimiento | BLOCKED_INTEGRATION | 36, 41 (lecciones); 131?136 ? Herramientas de revisi?n y simulaci?n, no rendimiento confirmado. | fede_b2026_bracket_replay.py; fede_integrated_case_review.py | Muestra ciega, costes, holdout, verificaci?n independiente y evitar lookahead. |
+| Variantes hist?ricas 2024/2025 | PARTIAL | 139-148,154-156: Day28 body-close historical, protected examples non-symmetric, 4/5/9-item historical checklist variants retained separately. | fede_2025_bootcamp_bias_guard.py; fede_day28_pre_sweep_review.py; fede_day09_13_28_structural_review.py | No universal conjunction or 2026 transfer; historical geometry and source exceptions pending. |
+| Equilibrium, quarter theory, Midnight Open | PARTIAL | Day 20/30/4 ? Contexto OHLC y TF, fuentes hist?ricas documentadas. | fede_context_features.py; fede_additional_timeframes.py | Config. exacta e indicadores propietarios; no equivalencia autom?tica. |
+| Noticias, disciplina, journal y plan | PARTIAL | 168-175: independent opportunity store, UI, chart attachments, bundle and calendar; parity 15 represented/2 partial. | fede_historical_journal_review.py; fede_local_journal_store.py; fede_local_journal_ui.py; fede_day33_opportunity_review.py; fede_local_opportunity_store.py; fede_local_opportunity_calendar.py; fede_local_journal_bundle.py | Recurring errors, real/ideal comparison, consistency, source routine and exact vendor parity remain incomplete. |
+| Software hist?rico y copia de cuentas | DOCUMENTED_ONLY | 148,152: TradePath visual historical journal and Notion original properties; local subset reproduced, external tools not integrated. | fede_historical_journal_review.py; fede_local_journal_ui.py | Vendor identities/presets, indicator/copying integrations not certified; no paid services contracted. |
+
+## Status counts
+
+- BLOCKED_INTEGRATION: 2
+- BLOCKED_SOURCE: 1
+- DOCUMENTED_ONLY: 1
+- MANUAL_REVIEW_IMPLEMENTED: 5
+- PARTIAL: 18
+- SOURCE_CLOCK_VERIFIED: 1
+
+## Prioritized closure queue
+
+| Priority | Blocker | Type | Required evidence |
+|---|---|---|---|
+| P0 | IFVG source trigger | SOURCE | Explicit primary explanation or independently adjudicated examples separating label, drawing, wick, body and accepted decision; ambiguity retained if unavailable. |
+| P0 | Liquidity/POI/path identity | SOURCE_AND_ADJUDICATION | Independent time-available selected IDs, swept reference, reaction, leg boundaries, clarity and selected TP; no frequency-based choice. |
+| P0 | M3 native 30s history | DATA | Obtain authorized original data covering Aug20 and reconcile feed/clock; no fabricated 30s from 1m. |
+| P0 | Precedence and abstention | SOURCE_AND_ADJUDICATION | Complete chronological session review for M1/M2/M3, no-entry versus missed, actual prior trade and unsuitable-day evidence; ties unresolved unless source supports choice. |
+| P1 | Risk and execution | SOURCE_AND_INTEGRATION | Selected stop/target, risk basis, cost/fill provenance and management decisions; no inferred acknowledgement. |
+| P1 | Session and schema migration | INTEGRATION | Explicit Asia PM calendar and schema/guard reconciliation, compatibility tests; source clock is not integrated execution. |
+| P2 | Performance validation | BLOCKED_DEPENDENCY | Only after preceding source/data/integration gates; blind sample, costs and holdout; no performance claim. |
+| PARALLEL_NOT_EXECUTION | Historical tools coverage | TOOLING | Finish independent journal persistence, origin isolation, backup and documented-only vendor inventory; not a prerequisite invented for 2026 trigger. |
+
+## Scope and regression
+
+Archived manual cohort: 2573 abstain_or_review, all four baseline blocker counts unchanged in archived packets. Original case matrix remains 8 supported example fields, 9 approximate local matches, 6 unresolved, 0 decision-time assertions; later documentary evidence is not a relabeling of those fields.
+Historical full active regression: 1801 tests, 0 failures/errors/skips at 54d686953c8d5adc3cd85dfd832e7b61f20be043. It was not a full regression of the section 160 HEAD. Later checkpoints ran their focused suites. This reconciliation verifies report consistency and matrix counts only.
+No execution authorization, no new backtest. Fabio paused. Next: examine primary 2026 abstention and precedence wording against current manual contract, separating source conditions from conservative engineering policy; no new detector grids. If unresolved, record exact required missing evidence.
+Machine-readable report: reports/fede_master_reconciliation_section160_2026-12-09.json. All source hashes retained.
+
+## Addendum - opportunity ledger integration (161-166)
+
+Sections 161-166 integrated: source/engineering precedence reconciliation, chronological opportunity ledger, declared execution budget including unidentified model, adapter, timestamped provenance, exact transfer and AST compatibility checks. Six tested modules/test files; 78 real repository focused tests passed (7 suites, 0 failures/errors/skips). Original 2573 archived abstain_or_review and zero source decision-time assertions unchanged. Existing contract unchanged; no full regression or backtest. See Fede_2026_Opportunity_Ledger_and_Budget_Integration_v1_2026-12-09.md.
+
+## Addendum - source-case ledger review (167)
+
+Section 167: all 3 documentary cases reviewed via integrated ledger/budget adapter; archived direct comparator reproduced exactly. Zero events/coverage assertions or source decisions added; 3 abstain_or_review, 0 ready. Explicit closure requirements and documentary evidence kept separate. 13 focused tests passed (4 new); original 2573 cohort unchanged. See Fede_2026_Source_Case_Ledger_Review_v1_2026-12-09.md.
+
+## Addendum - opportunity journal persistence (168)
+
+Section 168: separate Day33 OpportunityStore SQLite v1 with application identity, required origin namespace, immutable date/session per origin ID, append-only revisions, evidence validation and original event offset. Existing supplied-fill DB unchanged. 27 focused tests passed (9 new), synthetic temp DB only. No auto import, P&L, causal ledger bridge, backup or UI. See Fede_Local_Opportunity_Store_v1_2026-12-09.md.
+
+## Addendum - opportunity journal interface (169)
+
+Section 169: offline Tk opportunity UI, 4 tabs and 18 evidence-stamped properties, explicit origin filter, validated preview and confirmed revisions. 31 focused tests passed (7 new) and hidden native Tk9.0 smoke passed. No actual user DB created, human layout verification, backup or guided chart upload. Existing supplied-fill journal unchanged. See Fede_Local_Opportunity_Offline_Interface_v1_2026-12-09.md.
+
+## Addendum - journal backup and export (170)
+
+Section 170: local single-store SQLite backup/verify/restore, exact checked histories, explicit origin-scoped JSON export, non-overwriting restore including sidecar guard. 28 focused tests passed (10 new), synthetic temporary DBs only. No user DB, encryption, off-device copy, scheduling, GUI or full regression. See Fede_Local_Journal_Backup_Export_Restore_v1_2026-12-09.md.
+
+## Addendum - local chart assets (171)
+
+Section 171: local scoped content-addressed PNG store, exact bytes, SHA256, structural validation, no overwrite of corrupted asset. 14 focused tests passed (5 new). No real user assets, UI, pixel-decoding verification or chart backups yet. Existing DBs untouched. See Fede_Local_Chart_Assets_v1_2026-12-09.md.
+
+## Addendum - chart journal interface (172)
+
+Section 172: optional native PNG chart menus in both existing journal editors, before/after, five timeframe groups and ideal references, explicit scoped attach, decoder preview and evidence reset. 23 focused tests passed (5 new); native Tk9.0 hidden smoke passed for both editors. Existing DBs and original UI modules unchanged; no user assets, human layout review or asset backup yet. See Fede_Local_Chart_Journal_Interface_v1_2026-12-09.md.
+
+## Addendum - journal chart bundle (173)
+
+Section 173: verified single-store SQLite + all revision-linked PNG bundle, strict scope/hash/membership checks, external references text only, orphan assets untouched, restore new directory. 26 focused tests passed (11 new); synthetic only. No encryption, scheduled or off-device copy. Existing stores unchanged. See Fede_Local_Journal_Chart_Bundle_v1_2026-12-09.md.
+
+## Addendum - journal source parity review (174)
+
+Section 174: bounded Day33/TradePath journal parity review, 17 visible properties (15 represented, 2 partial), 9 workflows (4 represented, 3 partial, 2 missing), 8 historical TradePath functions (4 represented, 4 partial). 31 focused tests passed (4 new); exact vendor parity unverified. Calendar and recurring-error review remain source-supported gaps. No new media, user records, execution or backtest. See Fede_Journal_Source_Parity_Review_v1_2026-12-09.md.
+
+## Addendum - opportunity calendar (175)
+
+Section 175: historical opportunity calendar with explicit origin, multiple civil-date entries, latest revisions, reported statuses and no-record distinction, month navigation and editor integration. 27 focused tests passed (6 new), hidden native Tk9.0 smoke passed. Calendar source workflow now has a local counterpart; no exact Notion parity or real trade inference. No user data or backtest. See Fede_Local_Opportunity_Calendar_v1_2026-12-09.md.
+
+## Addendum - guard clock alignment (176)
+
+Section 176: v14 timing corrected to canonical evening Asia and NY AM source windows; legacy ASIA morning outside, evening active requests fail closed with ASIA_INTEGRATION_BLOCKED before reservation. 187 tests passed (152 v14 +35 root, 4 new), 23,040 session-clock comparisons across DST. IFVG source ambiguity remains; no ledger relabel, execution or full root regression. See Fede_2026_Guard_Clock_Alignment_v1_2026-12-09.md.
+
+## Addendum - legacy schema compatibility review (177)
+
+Section 177: read-only v14 adjudication and reservation compatibility diagnostics, canonical session/clock and provenance, null root assertions, no inferred execution or budget, 3 archived tables hash/count verified without relabel. 45 focused tests passed (10 new). Zero conversions, private ledger access or causal promotions. See Fede_2026_Legacy_Schema_Compatibility_Review_v1_2026-12-09.md.
+
+## Addendum - bound operational review context (178)
+
+Section 178: common identity-bound manual review context for model/opportunity/account scope/instrument/feed/session/cutoff/duration; explicit account budget snapshot and condition bindings, no cross-context promotion. 51 focused tests passed (10 new), six synthetic model/session combinations. Three original cases abstain, zero source assertions. No legacy guard activation or authenticated account data. See Fede_2026_Bound_Operational_Review_Context_v1_2026-12-09.md.
+
+## Addendum - M3 subminute intake (179)
+
+Section 179: original M3 subminute acquisition specification, 9 repository Parquet ranges/hashes verified (0 overlap), provider availability review and strict 1/10/30s raw-contract CSV intake with observed aggregation and minute OHLCV comparison. 23 tests passed (9 new). No purchase, new Aug 20 delivery, source trigger adjudication or backtest. See Fede_2026_M3_Subminute_Data_Intake_v1_2026-12-10.md.
+
+## Addendum - M1/M2 joint geometry (180)
+
+Section 180: joint M1/M2 POI, sweep, trigger and target chronology on bounded NQ/MNQ prefixes with matching prior hashes. 12 M1 combinations across feeds, only one per feed has both pre-breach gap availability and pivot confirmation under comparator convention; M2 wick observable 09:46 vs close 09:47, targets ahead and ordered. 21 tests passed (6 new). No source selection, trigger rule or actual trades inferred. See Fede_2026_M1_M2_Joint_Geometry_v1_2026-12-10.md.
+
+## Addendum - position management (181)
+
+Section 181: optional management chain integrated with supplied MNQ partial/full fill accounting, remaining quantities, plan evidence, same-clock and late-fill guards, no automatic amendment or inferred broker protection. 26 focused tests passed (9 new). Source stop destination/partial schedule unknown, zero actual source trades or new backtests. See Fede_2026_Position_Management_Integration_v1_2026-12-10.md.
+
+## Addendum - risk and position integration (182)
+
+Section 182: exact MNQ monetary risk cap and whole-contract sizing linked to pre-entry opportunity/budget review, explicit costs/equity, supplied entry risk reconciliation without double counting entry estimates. 50 focused tests passed (9 new). No authenticated equity, margin or reservations, source cost policy, execution or backtest. See Fede_2026_Risk_Position_Integration_v1_2026-12-10.md.
+
+## Section 183 - full active regression and closure reconciliation
+
+- Validated code: 56ebab2bf880f62c3a821ec19ca397f4d35c1338. 285 root modules and 4 active v14 modules, 59 sequential batches, 2050 tests (1898 root + 152 v14); zero failures, errors, skips, expected failures or unexpected successes. Warning policy -W error. Report: reports/fede_full_regression_2026-12-10.json.
+- 28 category classifications unchanged: 18 PARTIAL, 5 MANUAL_REVIEW_IMPLEMENTED, 2 BLOCKED_INTEGRATION, 1 BLOCKED_SOURCE, 1 DOCUMENTED_ONLY, 1 SOURCE_CLOCK_VERIFIED. No source status promoted by software tests.
+- 2573 archived abstain_or_review and zero original decision-time assertions unchanged; three original cases not certified. B-2026 remains blocked. No live trades, new backtests, source data purchases or Fabio development.
+- Next: prioritize independently reviewable decision-time evidence for IFVG and selected liquidity/POI/path; original M3 native data remains unavailable. Review-only integration is not execution authorization.
+
+## Section 196 - full active regression
+
+Validated code: bba3b0d0f9c9a1f7f6b2975a006c42094e02092a. 2129 tests in 300 tracked active modules (296 root, four v14); 61 sequential batches, no failures, errors or skips. Report: reports/fede_full_regression_section196_2026-12-10.json. 79 additional tests versus section 183.
+
+15 of 28 category descriptions reconciled; classifications unchanged. No source decision promotion, authenticated execution, new performance validation or M3 native source coverage. Fede percentage is not objectively measured by regression. B-2026 blocked; Fabio development paused.
