@@ -1,0 +1,456 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "case_date": "2026-08-20",
+  "context_cut_ny": "09:55",
+  "input_hashes": {
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f"
+  },
+  "source_report_hashes": {
+    "fede_2026_m3_poi_target_crosscheck_2026-12-08.json": "d7e97d0d1b73a71533bbbb90d3bcf174b328a98de1291b32c772697c3d0f77ee",
+    "fede_2026_target_drawing_reconciliation_2026-12-09.json": "6a13ce4b8bb45c9ac1202ca2625a0da868d2c79c1d2f592e89e5ff577e409a73"
+  },
+  "symbols": {
+    "NQ": {
+      "session_prefix": {
+        "minute_count": 955,
+        "by_tf": {
+          "1": {
+            "formed": 211,
+            "ahead": 197,
+            "unreached_ahead": 6
+          },
+          "2": {
+            "formed": 101,
+            "ahead": 90,
+            "unreached_ahead": 3
+          },
+          "3": {
+            "formed": 74,
+            "ahead": 62,
+            "unreached_ahead": 3
+          },
+          "5": {
+            "formed": 52,
+            "ahead": 47,
+            "unreached_ahead": 1
+          },
+          "15": {
+            "formed": 12,
+            "ahead": 10,
+            "unreached_ahead": 2
+          },
+          "30": {
+            "formed": 5,
+            "ahead": 5,
+            "unreached_ahead": 1
+          },
+          "60": {
+            "formed": 2,
+            "ahead": 2,
+            "unreached_ahead": 0
+          }
+        },
+        "candidates": [
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 03:24",
+            "point_relation": "above"
+          },
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 04:04",
+            "point_relation": "above"
+          },
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:02",
+            "point_relation": "above"
+          },
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:06",
+            "point_relation": "above"
+          },
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:21",
+            "point_relation": "above"
+          },
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:47",
+            "point_relation": "above"
+          },
+          {
+            "tf": 2,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:04",
+            "point_relation": "above"
+          },
+          {
+            "tf": 2,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:22",
+            "point_relation": "above"
+          },
+          {
+            "tf": 2,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:48",
+            "point_relation": "above"
+          },
+          {
+            "tf": 3,
+            "direction": -1,
+            "formed_ny": "2026-08-20 04:06",
+            "point_relation": "above"
+          },
+          {
+            "tf": 3,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:06",
+            "point_relation": "above"
+          },
+          {
+            "tf": 3,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:51",
+            "point_relation": "contains"
+          },
+          {
+            "tf": 5,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:10",
+            "point_relation": "above"
+          },
+          {
+            "tf": 15,
+            "direction": -1,
+            "formed_ny": "2026-08-20 03:30",
+            "point_relation": "above"
+          },
+          {
+            "tf": 15,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:30",
+            "point_relation": "above"
+          },
+          {
+            "tf": 30,
+            "direction": -1,
+            "formed_ny": "2026-08-20 04:00",
+            "point_relation": "above"
+          }
+        ],
+        "containing_upper_reference": [
+          {
+            "tf": 3,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:51",
+            "point_relation": "contains"
+          }
+        ],
+        "total_unreached_ahead": 16,
+        "source_selected_zone": null
+      },
+      "morning_prefix": {
+        "minute_count": 115,
+        "by_tf": {
+          "1": {
+            "formed": 15,
+            "ahead": 2,
+            "unreached_ahead": 1
+          },
+          "2": {
+            "formed": 12,
+            "ahead": 2,
+            "unreached_ahead": 1
+          },
+          "3": {
+            "formed": 11,
+            "ahead": 1,
+            "unreached_ahead": 1
+          },
+          "5": {
+            "formed": 5,
+            "ahead": 1,
+            "unreached_ahead": 0
+          },
+          "15": {
+            "formed": 1,
+            "ahead": 0,
+            "unreached_ahead": 0
+          },
+          "30": {
+            "formed": 0,
+            "ahead": 0,
+            "unreached_ahead": 0
+          },
+          "60": {
+            "formed": 0,
+            "ahead": 0,
+            "unreached_ahead": 0
+          }
+        },
+        "candidates": [
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:47",
+            "point_relation": "above"
+          },
+          {
+            "tf": 2,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:48",
+            "point_relation": "above"
+          },
+          {
+            "tf": 3,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:51",
+            "point_relation": "contains"
+          }
+        ],
+        "containing_upper_reference": [
+          {
+            "tf": 3,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:51",
+            "point_relation": "contains"
+          }
+        ],
+        "total_unreached_ahead": 3,
+        "source_selected_zone": null
+      }
+    },
+    "MNQ": {
+      "session_prefix": {
+        "minute_count": 955,
+        "by_tf": {
+          "1": {
+            "formed": 184,
+            "ahead": 169,
+            "unreached_ahead": 5
+          },
+          "2": {
+            "formed": 93,
+            "ahead": 83,
+            "unreached_ahead": 3
+          },
+          "3": {
+            "formed": 70,
+            "ahead": 59,
+            "unreached_ahead": 2
+          },
+          "5": {
+            "formed": 51,
+            "ahead": 45,
+            "unreached_ahead": 1
+          },
+          "15": {
+            "formed": 12,
+            "ahead": 10,
+            "unreached_ahead": 2
+          },
+          "30": {
+            "formed": 5,
+            "ahead": 5,
+            "unreached_ahead": 1
+          },
+          "60": {
+            "formed": 2,
+            "ahead": 2,
+            "unreached_ahead": 0
+          }
+        },
+        "candidates": [
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 03:24",
+            "point_relation": "above"
+          },
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:02",
+            "point_relation": "above"
+          },
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:06",
+            "point_relation": "above"
+          },
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:21",
+            "point_relation": "above"
+          },
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:47",
+            "point_relation": "above"
+          },
+          {
+            "tf": 2,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:04",
+            "point_relation": "above"
+          },
+          {
+            "tf": 2,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:22",
+            "point_relation": "above"
+          },
+          {
+            "tf": 2,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:48",
+            "point_relation": "above"
+          },
+          {
+            "tf": 3,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:06",
+            "point_relation": "above"
+          },
+          {
+            "tf": 3,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:51",
+            "point_relation": "contains"
+          },
+          {
+            "tf": 5,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:10",
+            "point_relation": "above"
+          },
+          {
+            "tf": 15,
+            "direction": -1,
+            "formed_ny": "2026-08-20 03:30",
+            "point_relation": "above"
+          },
+          {
+            "tf": 15,
+            "direction": -1,
+            "formed_ny": "2026-08-20 07:30",
+            "point_relation": "above"
+          },
+          {
+            "tf": 30,
+            "direction": -1,
+            "formed_ny": "2026-08-20 04:00",
+            "point_relation": "above"
+          }
+        ],
+        "containing_upper_reference": [
+          {
+            "tf": 3,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:51",
+            "point_relation": "contains"
+          }
+        ],
+        "total_unreached_ahead": 14,
+        "source_selected_zone": null
+      },
+      "morning_prefix": {
+        "minute_count": 115,
+        "by_tf": {
+          "1": {
+            "formed": 16,
+            "ahead": 2,
+            "unreached_ahead": 1
+          },
+          "2": {
+            "formed": 12,
+            "ahead": 2,
+            "unreached_ahead": 1
+          },
+          "3": {
+            "formed": 10,
+            "ahead": 1,
+            "unreached_ahead": 1
+          },
+          "5": {
+            "formed": 6,
+            "ahead": 1,
+            "unreached_ahead": 0
+          },
+          "15": {
+            "formed": 1,
+            "ahead": 0,
+            "unreached_ahead": 0
+          },
+          "30": {
+            "formed": 0,
+            "ahead": 0,
+            "unreached_ahead": 0
+          },
+          "60": {
+            "formed": 0,
+            "ahead": 0,
+            "unreached_ahead": 0
+          }
+        },
+        "candidates": [
+          {
+            "tf": 1,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:47",
+            "point_relation": "above"
+          },
+          {
+            "tf": 2,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:48",
+            "point_relation": "above"
+          },
+          {
+            "tf": 3,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:51",
+            "point_relation": "contains"
+          }
+        ],
+        "containing_upper_reference": [
+          {
+            "tf": 3,
+            "direction": -1,
+            "formed_ny": "2026-08-20 09:51",
+            "point_relation": "contains"
+          }
+        ],
+        "total_unreached_ahead": 3,
+        "source_selected_zone": null
+      }
+    }
+  },
+  "reaction_zone_reference": "5m available 08:55, contact 09:53 bar (previous crosscheck)",
+  "upper_point_reference": "09:48 1m high candidate",
+  "native_30s_data_verified": false,
+  "source_destination_selected": null,
+  "source_reaction_selected": null,
+  "source_trigger_selected": null,
+  "source_tp_selected": null,
+  "complete_session_prefix_not_complete_historical_inventory": true,
+  "source_rule_confirmed": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false
+}

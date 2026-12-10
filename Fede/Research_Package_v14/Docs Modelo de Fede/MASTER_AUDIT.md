@@ -1315,3 +1315,7 @@ Day22 PDCC/DOL replay review: 20 additional samples supplement 26 prior. Feb10 2
 ## 157. Definitive 2026 target drawing and role reconciliation
 
 Definitive 2026 target drawing reconciliation: 12 reused samples, seven drawing states. M1 target changes from beyond to before marked low; M2 distances revised and separate intermediate visible; M3 native 30s drawing revised relative to upper line, narration aims at unreached POI/FVG. Local touch availability 09:39 M1, 09:49 intermediate/09:50 final M2, 09:56 M3 upper. No exact decision selections, daily DOL, orders or fills inferred. Four new tests; 27 focused passed. See Fede_2026_Target_Drawing_Role_Reconciliation_v1_2026-12-09.md.
+
+## 158. M3 destination POI review
+
+M3 destination POI review: 955-minute session and nested 115-minute morning prefixes, NQ 16/MNQ 14 unreached-ahead TF identities vs 3 each in morning. Unique containing candidate bearish 3m available 09:51 at 09:48 local high in both, source identity null. Separate manual reaction/destination roles and completed reach/overlap clocks. Seven new tests; 28 focused passed. No 30s synthesis, raw prices, ranking or 2026 promotion. See Fede_2026_M3_Destination_POI_Review_v1_2026-12-09.md.
