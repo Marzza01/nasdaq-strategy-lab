@@ -1,0 +1,30 @@
+{
+  "scope": "retrospective supplied MNQ fills for one order",
+  "inputs": {
+    "fede_partial_entry_review.py": "fdfe3c17d00c4817002f75f9e8ccbbade2800a76b59ade4201f2d1ed5d038d33",
+    "test_fede_partial_entry_review.py": "b90e69efb2f19b0e4e62bd7b9613e24fa71145f353d1651a8f9020475291b46d",
+    "fede_day17_19_execution_review.py": "23ff6a1aa4cfa582f0c0030b28bd3c612187db9bdabc11401de779b998b8f9ea",
+    "fede_2026_risk_position_review.py": "07c170db2883b7fb3a08816ab107771f1ae9effedd06507a08d1fd5241242096",
+    "fede_2026_position_budget_lifecycle.py": "2ae09cba9becaf623f0ab5b6a69d25eb0bc574cb8db71b588df662cebe77e112"
+  },
+  "multiple_entry_fills": true,
+  "interleaved_exits_before_flat": true,
+  "accounting": "FIFO engineering convention",
+  "strict_unique_fill_ids": true,
+  "strict_distinct_event_clocks": true,
+  "exact_rational_money": true,
+  "remaining_order_status_not_inferred": true,
+  "initial_stop_fixed_scenario": true,
+  "cumulative_entry_risk_separate_from_peak_open_risk": true,
+  "realized_profit_not_credited": true,
+  "reentry_supported": false,
+  "position_lifecycle_integration": false,
+  "journal_schema_changed": false,
+  "focused_tests_passed": 48,
+  "new_tests": 6,
+  "synthetic_fixtures_only": true,
+  "source_partial_policy_confirmed": false,
+  "broker_fills_authenticated": false,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}
