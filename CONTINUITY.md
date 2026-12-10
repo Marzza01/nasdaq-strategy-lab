@@ -475,3 +475,7 @@ Section 178: common identity-bound manual review context for model/opportunity/a
 ## M3 subminute acquisition and intake
 
 Section 179: original M3 subminute acquisition specification, 9 repository Parquet ranges/hashes verified (0 overlap), provider availability review and strict 1/10/30s raw-contract CSV intake with observed aggregation and minute OHLCV comparison. 23 tests passed (9 new). No purchase, new Aug 20 delivery, source trigger adjudication or backtest. See Fede_2026_M3_Subminute_Data_Intake_v1_2026-12-10.md.
+
+## M1/M2 joint geometry
+
+Section 180: joint M1/M2 POI, sweep, trigger and target chronology on bounded NQ/MNQ prefixes with matching prior hashes. 12 M1 combinations across feeds, only one per feed has both pre-breach gap availability and pivot confirmation under comparator convention; M2 wick observable 09:46 vs close 09:47, targets ahead and ordered. 21 tests passed (6 new). No source selection, trigger rule or actual trades inferred. See Fede_2026_M1_M2_Joint_Geometry_v1_2026-12-10.md.
