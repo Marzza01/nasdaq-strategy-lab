@@ -1,0 +1,1046 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "report_hashes": {
+    "fede_2026_objective_alternatives_2026-12-10.json": "02b6621fec35d7e8826d67bbc81f788ad81058076d5ac7b3a49ae4e8abf24945",
+    "fede_2026_source_case_review_matrix_2026-12-08.json": "fd0a1530a6bf735c558b341f8bd7b926054bcd1626c28b36e94f3acc4df2f9d9",
+    "fede_2026_target_drawing_reconciliation_2026-12-09.json": "6a13ce4b8bb45c9ac1202ca2625a0da868d2c79c1d2f592e89e5ff577e409a73",
+    "fede_2026_liquidity_poi_cutoff_review_2026-12-10.json": "68b22395273ea71691c551770d62dd78a7bba882881b2ad71bb457bd6279df93"
+  },
+  "symbols": {
+    "NQ": {
+      "M1": [
+        {
+          "cut_ny": "2026-08-17T09:31:00-04:00",
+          "market": {
+            "completed_session_minutes": 1,
+            "historical_strict_close_events": 1,
+            "distinct_observation_clocks": 1,
+            "events_strictly_before_cut": 0,
+            "events_at_cut": 1,
+            "multi_gap_clocks": 0,
+            "direction_counts": {
+              "bullish": 1
+            },
+            "formed_before_session_count": 1,
+            "events": [
+              {
+                "formation": "2026-08-17T09:28:00-04:00",
+                "observed_at": "2026-08-17T09:31:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M1",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": null,
+            "execution_authorized": false
+          }
+        },
+        {
+          "cut_ny": "2026-08-17T09:33:00-04:00",
+          "market": {
+            "completed_session_minutes": 3,
+            "historical_strict_close_events": 3,
+            "distinct_observation_clocks": 2,
+            "events_strictly_before_cut": 1,
+            "events_at_cut": 2,
+            "multi_gap_clocks": 1,
+            "direction_counts": {
+              "bearish": 2,
+              "bullish": 1
+            },
+            "formed_before_session_count": 2,
+            "events": [
+              {
+                "formation": "2026-08-17T09:28:00-04:00",
+                "observed_at": "2026-08-17T09:31:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-17T09:26:00-04:00",
+                "observed_at": "2026-08-17T09:33:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-17T09:31:00-04:00",
+                "observed_at": "2026-08-17T09:33:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": false
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M1",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": null,
+            "execution_authorized": false
+          }
+        }
+      ],
+      "M2": [
+        {
+          "cut_ny": "2026-08-19T09:46:00-04:00",
+          "market": {
+            "completed_session_minutes": 16,
+            "historical_strict_close_events": 5,
+            "distinct_observation_clocks": 5,
+            "events_strictly_before_cut": 5,
+            "events_at_cut": 0,
+            "multi_gap_clocks": 0,
+            "direction_counts": {
+              "bearish": 4,
+              "bullish": 1
+            },
+            "formed_before_session_count": 4,
+            "events": [
+              {
+                "formation": "2026-08-19T08:45:00-04:00",
+                "observed_at": "2026-08-19T09:31:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:38:00-04:00",
+                "observed_at": "2026-08-19T09:37:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:37:00-04:00",
+                "observed_at": "2026-08-19T09:39:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:34:00-04:00",
+                "observed_at": "2026-08-19T09:42:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T09:40:00-04:00",
+                "observed_at": "2026-08-19T09:44:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": false
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M2",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": null,
+            "execution_authorized": false
+          }
+        },
+        {
+          "cut_ny": "2026-08-19T09:47:00-04:00",
+          "market": {
+            "completed_session_minutes": 17,
+            "historical_strict_close_events": 6,
+            "distinct_observation_clocks": 6,
+            "events_strictly_before_cut": 5,
+            "events_at_cut": 1,
+            "multi_gap_clocks": 0,
+            "direction_counts": {
+              "bearish": 5,
+              "bullish": 1
+            },
+            "formed_before_session_count": 4,
+            "events": [
+              {
+                "formation": "2026-08-19T08:45:00-04:00",
+                "observed_at": "2026-08-19T09:31:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:38:00-04:00",
+                "observed_at": "2026-08-19T09:37:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:37:00-04:00",
+                "observed_at": "2026-08-19T09:39:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:34:00-04:00",
+                "observed_at": "2026-08-19T09:42:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T09:40:00-04:00",
+                "observed_at": "2026-08-19T09:44:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": false
+              },
+              {
+                "formation": "2026-08-19T09:44:00-04:00",
+                "observed_at": "2026-08-19T09:47:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": false
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M2",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": null,
+            "execution_authorized": false
+          }
+        }
+      ],
+      "M3": [
+        {
+          "cut_ny": "2026-08-20T09:54:00-04:00",
+          "market": {
+            "completed_session_minutes": 24,
+            "historical_strict_close_events": 7,
+            "distinct_observation_clocks": 4,
+            "events_strictly_before_cut": 7,
+            "events_at_cut": 0,
+            "multi_gap_clocks": 1,
+            "direction_counts": {
+              "bearish": 2,
+              "bullish": 5
+            },
+            "formed_before_session_count": 6,
+            "events": [
+              {
+                "formation": "2026-08-20T07:46:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:47:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:55:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:56:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:45:00-04:00",
+                "observed_at": "2026-08-20T09:36:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T09:36:00-04:00",
+                "observed_at": "2026-08-20T09:41:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": false
+              },
+              {
+                "formation": "2026-08-20T08:53:00-04:00",
+                "observed_at": "2026-08-20T09:53:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M3",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": false,
+            "execution_authorized": false
+          }
+        },
+        {
+          "cut_ny": "2026-08-20T09:55:00-04:00",
+          "market": {
+            "completed_session_minutes": 25,
+            "historical_strict_close_events": 7,
+            "distinct_observation_clocks": 4,
+            "events_strictly_before_cut": 7,
+            "events_at_cut": 0,
+            "multi_gap_clocks": 1,
+            "direction_counts": {
+              "bearish": 2,
+              "bullish": 5
+            },
+            "formed_before_session_count": 6,
+            "events": [
+              {
+                "formation": "2026-08-20T07:46:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:47:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:55:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:56:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:45:00-04:00",
+                "observed_at": "2026-08-20T09:36:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T09:36:00-04:00",
+                "observed_at": "2026-08-20T09:41:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": false
+              },
+              {
+                "formation": "2026-08-20T08:53:00-04:00",
+                "observed_at": "2026-08-20T09:53:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M3",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": false,
+            "execution_authorized": false
+          }
+        },
+        {
+          "cut_ny": "2026-08-20T09:56:00-04:00",
+          "market": {
+            "completed_session_minutes": 26,
+            "historical_strict_close_events": 7,
+            "distinct_observation_clocks": 4,
+            "events_strictly_before_cut": 7,
+            "events_at_cut": 0,
+            "multi_gap_clocks": 1,
+            "direction_counts": {
+              "bearish": 2,
+              "bullish": 5
+            },
+            "formed_before_session_count": 6,
+            "events": [
+              {
+                "formation": "2026-08-20T07:46:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:47:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:55:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:56:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:45:00-04:00",
+                "observed_at": "2026-08-20T09:36:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T09:36:00-04:00",
+                "observed_at": "2026-08-20T09:41:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": false
+              },
+              {
+                "formation": "2026-08-20T08:53:00-04:00",
+                "observed_at": "2026-08-20T09:53:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M3",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": false,
+            "execution_authorized": false
+          }
+        }
+      ]
+    },
+    "MNQ": {
+      "M1": [
+        {
+          "cut_ny": "2026-08-17T09:31:00-04:00",
+          "market": {
+            "completed_session_minutes": 1,
+            "historical_strict_close_events": 1,
+            "distinct_observation_clocks": 1,
+            "events_strictly_before_cut": 0,
+            "events_at_cut": 1,
+            "multi_gap_clocks": 0,
+            "direction_counts": {
+              "bullish": 1
+            },
+            "formed_before_session_count": 1,
+            "events": [
+              {
+                "formation": "2026-08-17T09:28:00-04:00",
+                "observed_at": "2026-08-17T09:31:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M1",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": null,
+            "execution_authorized": false
+          }
+        },
+        {
+          "cut_ny": "2026-08-17T09:33:00-04:00",
+          "market": {
+            "completed_session_minutes": 3,
+            "historical_strict_close_events": 3,
+            "distinct_observation_clocks": 2,
+            "events_strictly_before_cut": 1,
+            "events_at_cut": 2,
+            "multi_gap_clocks": 1,
+            "direction_counts": {
+              "bearish": 2,
+              "bullish": 1
+            },
+            "formed_before_session_count": 2,
+            "events": [
+              {
+                "formation": "2026-08-17T09:28:00-04:00",
+                "observed_at": "2026-08-17T09:31:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-17T09:26:00-04:00",
+                "observed_at": "2026-08-17T09:33:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-17T09:31:00-04:00",
+                "observed_at": "2026-08-17T09:33:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": false
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M1",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": null,
+            "execution_authorized": false
+          }
+        }
+      ],
+      "M2": [
+        {
+          "cut_ny": "2026-08-19T09:46:00-04:00",
+          "market": {
+            "completed_session_minutes": 16,
+            "historical_strict_close_events": 6,
+            "distinct_observation_clocks": 5,
+            "events_strictly_before_cut": 6,
+            "events_at_cut": 0,
+            "multi_gap_clocks": 1,
+            "direction_counts": {
+              "bearish": 5,
+              "bullish": 1
+            },
+            "formed_before_session_count": 5,
+            "events": [
+              {
+                "formation": "2026-08-19T08:45:00-04:00",
+                "observed_at": "2026-08-19T09:31:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:46:00-04:00",
+                "observed_at": "2026-08-19T09:31:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:38:00-04:00",
+                "observed_at": "2026-08-19T09:37:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:37:00-04:00",
+                "observed_at": "2026-08-19T09:39:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:34:00-04:00",
+                "observed_at": "2026-08-19T09:42:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T09:40:00-04:00",
+                "observed_at": "2026-08-19T09:44:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": false
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M2",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": null,
+            "execution_authorized": false
+          }
+        },
+        {
+          "cut_ny": "2026-08-19T09:47:00-04:00",
+          "market": {
+            "completed_session_minutes": 17,
+            "historical_strict_close_events": 7,
+            "distinct_observation_clocks": 6,
+            "events_strictly_before_cut": 6,
+            "events_at_cut": 1,
+            "multi_gap_clocks": 1,
+            "direction_counts": {
+              "bearish": 6,
+              "bullish": 1
+            },
+            "formed_before_session_count": 5,
+            "events": [
+              {
+                "formation": "2026-08-19T08:45:00-04:00",
+                "observed_at": "2026-08-19T09:31:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:46:00-04:00",
+                "observed_at": "2026-08-19T09:31:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:38:00-04:00",
+                "observed_at": "2026-08-19T09:37:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:37:00-04:00",
+                "observed_at": "2026-08-19T09:39:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T08:34:00-04:00",
+                "observed_at": "2026-08-19T09:42:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-19T09:40:00-04:00",
+                "observed_at": "2026-08-19T09:44:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": false
+              },
+              {
+                "formation": "2026-08-19T09:44:00-04:00",
+                "observed_at": "2026-08-19T09:47:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": false
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M2",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": null,
+            "execution_authorized": false
+          }
+        }
+      ],
+      "M3": [
+        {
+          "cut_ny": "2026-08-20T09:54:00-04:00",
+          "market": {
+            "completed_session_minutes": 24,
+            "historical_strict_close_events": 6,
+            "distinct_observation_clocks": 4,
+            "events_strictly_before_cut": 6,
+            "events_at_cut": 0,
+            "multi_gap_clocks": 1,
+            "direction_counts": {
+              "bearish": 2,
+              "bullish": 4
+            },
+            "formed_before_session_count": 5,
+            "events": [
+              {
+                "formation": "2026-08-20T07:46:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:47:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:55:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:45:00-04:00",
+                "observed_at": "2026-08-20T09:36:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T09:36:00-04:00",
+                "observed_at": "2026-08-20T09:41:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": false
+              },
+              {
+                "formation": "2026-08-20T08:53:00-04:00",
+                "observed_at": "2026-08-20T09:53:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M3",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": false,
+            "execution_authorized": false
+          }
+        },
+        {
+          "cut_ny": "2026-08-20T09:55:00-04:00",
+          "market": {
+            "completed_session_minutes": 25,
+            "historical_strict_close_events": 6,
+            "distinct_observation_clocks": 4,
+            "events_strictly_before_cut": 6,
+            "events_at_cut": 0,
+            "multi_gap_clocks": 1,
+            "direction_counts": {
+              "bearish": 2,
+              "bullish": 4
+            },
+            "formed_before_session_count": 5,
+            "events": [
+              {
+                "formation": "2026-08-20T07:46:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:47:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:55:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:45:00-04:00",
+                "observed_at": "2026-08-20T09:36:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T09:36:00-04:00",
+                "observed_at": "2026-08-20T09:41:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": false
+              },
+              {
+                "formation": "2026-08-20T08:53:00-04:00",
+                "observed_at": "2026-08-20T09:53:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M3",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": false,
+            "execution_authorized": false
+          }
+        },
+        {
+          "cut_ny": "2026-08-20T09:56:00-04:00",
+          "market": {
+            "completed_session_minutes": 26,
+            "historical_strict_close_events": 6,
+            "distinct_observation_clocks": 4,
+            "events_strictly_before_cut": 6,
+            "events_at_cut": 0,
+            "multi_gap_clocks": 1,
+            "direction_counts": {
+              "bearish": 2,
+              "bullish": 4
+            },
+            "formed_before_session_count": 5,
+            "events": [
+              {
+                "formation": "2026-08-20T07:46:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:47:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:55:00-04:00",
+                "observed_at": "2026-08-20T09:32:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T07:45:00-04:00",
+                "observed_at": "2026-08-20T09:36:00-04:00",
+                "direction": "bullish",
+                "formed_before_session": true
+              },
+              {
+                "formation": "2026-08-20T09:36:00-04:00",
+                "observed_at": "2026-08-20T09:41:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": false
+              },
+              {
+                "formation": "2026-08-20T08:53:00-04:00",
+                "observed_at": "2026-08-20T09:53:00-04:00",
+                "direction": "bearish",
+                "formed_before_session": true
+              }
+            ],
+            "market_coverage_is_not_opportunity_coverage": true
+          },
+          "source": {
+            "illustrated_model_not_selected": "M3",
+            "contextual_dol": null,
+            "local_target_selection": null,
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "covered_source_scopes": [],
+            "prior_execution": null,
+            "day_suitability": null,
+            "ledger_blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "precedence_status": "session_trade_status_unresolved",
+            "selected_for_manual_review": null,
+            "m3_no_entry_fallback_satisfied": false,
+            "native_m3_trigger_available": false,
+            "execution_authorized": false
+          }
+        }
+      ]
+    }
+  },
+  "local_proxy_is_not_source_opportunity": true,
+  "source_assertions_added": 0,
+  "source_ranking_confirmed": false,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "raw_prices_published": false
+}

@@ -507,3 +507,8 @@ Six policy/candidate prefixes per feed, matched NQ/MNQ hashes. M1 earlier gap: a
 ## Objective alternatives and distance ordering - section 186
 
 Bounded prefix objective inventory: M1 illustrated final farthest of 6 then 4 distinct low levels; M2 intermediate nearest and final farthest of 7 NQ / 9 MNQ at both cutoffs. M3 3m destination nearest near edge at 09:54/55; overlap by 09:56, far edge untouched. Context only; no native 30s or source ranking. 26 focused tests passed (6 new). See Fede_2026_Objective_Alternatives_v1_2026-12-10.md. B-2026 blocked, Fabio paused.
+
+
+## Precedence and contextual objective reconciliation - section 187
+
+14 bounded snapshots across NQ/MNQ. Earlier strict-close proxy events at M2 09:47: 5/6; M3 09:55: 7/6. Local market coverage is not source opportunity coverage. All model states, contextual DOL, selected target, prior execution and suitability remain unresolved; M3 fallback not satisfied. 40 focused tests passed (7 new). See Fede_2026_Precedence_Context_Reconciliation_v1_2026-12-10.md. B-2026 blocked; Fabio paused.
