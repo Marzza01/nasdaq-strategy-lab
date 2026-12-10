@@ -1,0 +1,23 @@
+{
+  "source_id": "l568b_-taTY",
+  "source_report_sha256": "6cee47d8367bd1ac6862db5000d789759f8b46fcb6128de1b4846f545a1676e8",
+  "historical_review_only": true,
+  "source_case_assertions": {
+    "2025-02-21_protected_high": null
+  },
+  "original_case_blocker": "paired exact source OHLC, reference selection and decision-time evidence unavailable",
+  "separate_events": [
+    "one_sided_penetration",
+    "second_reference_penetration",
+    "objective_touch",
+    "protected_reference_penetration",
+    "protected_reference_close_beyond",
+    "comparison_objective_touch"
+  ],
+  "objective_touch_engineering_convention": true,
+  "symmetric_protected_rule_confirmed": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false,
+  "source_2026_rule_confirmed": false
+}

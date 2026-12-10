@@ -1271,3 +1271,7 @@ Historical Day09/13/28 integrated structural review: selected creator/extreme ge
 ## 146. Day26 SMT and protected-high primary visual reconciliation
 
 Day26 primary visual reconciliation: original 1080p recovered, 17 inspected samples (16 usable). MNQ/MES micro families visible; Feb21 MNQ 3m protected-high context, two SMT endpoints, local break, second POI and target crossed. Feb21 MNQ vs March7 MES at 17:15/20 explicitly unsynchronized viewport/TF. Objective expiry supported by ASR plus visible target crossing; protected-swing lifecycle, exact endpoint and pairing still unresolved. 53 focused tests passed; no detector change or 2026 promotion. See Fede_Day26_SMT_Protected_High_Primary_Visual_Reconciliation_v1_2026-12-09.md.
+
+## 147. Day26 selected SMT lifecycle review
+
+Historical Day26 SMT lifecycle contract: aligned selected cross-index references; prior penetration guard; separate first/second penetration, objective-touch candidate, protected reference penetration/close and comparison objective. Same-clock ordering unresolved. Nine new tests; 48 focused tests passed. Original source case and protected lifecycle remain unadjudicated; no execution integration. See Fede_Day26_SMT_Lifecycle_Review_Contract_v1_2026-12-09.md.
