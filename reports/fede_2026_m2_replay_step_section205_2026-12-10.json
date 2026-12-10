@@ -1,0 +1,98 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "frame_hashes": {
+    "1069": "21b66405e677afeda2e31515070c3163e56f5250880e31b7c9539d1b910fab2e",
+    "1070": "7d3033847f9cd4daab3fd76c4d0f9f4ac4529a7e9022f2b9f893927794b54bb4",
+    "1071": "8d2fc2d4655eef1e0885890abaa557393dc5e3a4a6ea99b1a06614a040e4b314",
+    "1071.5": "3e81294b0b9eaa979bc50ac08988d2d6795f9b049e4b5273e721db03e07a467e",
+    "1072": "4a2a3b95b2aa705a540a22c959f6ec6b299a80d9312cae30c19ad442dfe8790d",
+    "1073": "ce966176a3d2fe806948f17a8622e3ca8f3dd7cb5d22b895136fc1a026d4c92b",
+    "1074": "a3bf44d4d22bbbc658f2b705655fb6d5d440be890e78e71c0e608da91f40229f"
+  },
+  "screen_size": [
+    1920,
+    1080
+  ],
+  "manual_screen_px": {
+    "lower_edge_y": 544,
+    "upper_edge_y": 532,
+    "first_body_end_y": 519,
+    "first_wick_y": 551,
+    "drawing_entry_y": 551,
+    "drawing_stop_y": 440,
+    "next_body_end_y": 547,
+    "tolerance_each_px": 2
+  },
+  "screen_differences_px": {
+    "first_body_above_edge": 25,
+    "first_wick_below_edge": 7,
+    "next_body_below_edge": 3,
+    "drawing_entry_minus_first_wick": 0
+  },
+  "next_body_crossing_robust_to_combined_screen_tolerance": false,
+  "visual_observations": {
+    "1069": "wick only; no position drawing",
+    "1070": "short drawing at 09:45; stop 156 ticks, target 400 ticks",
+    "1071": "same entry line; target adjusted to 369 ticks",
+    "1071.5": "additional candle at adjacent one-minute x-position; cursor over step control",
+    "1072": "additional candle retained; captions start contextual IFVG entry description",
+    "1073": "cursor chart label 09:46; prior drawing retained",
+    "1074": "drawing left chart label 09:45; prior line retained"
+  },
+  "caption_entry_window_seconds": [
+    1072,
+    1075
+  ],
+  "first_sample_with_added_candle_seconds": 1071.5,
+  "drawing_precedes_added_candle": true,
+  "drawing_anchor_chart_bar": "09:45",
+  "local_comparators": {
+    "NQ": {
+      "formation_bar": "09:44",
+      "formation_available": "09:45",
+      "wick_bar": "09:45",
+      "wick_available": "09:46",
+      "strict_close_bar": "09:46",
+      "strict_close_available": "09:47",
+      "gap_width_ticks": 19,
+      "first_wick_below_edge_ticks": 2,
+      "first_close_above_edge_ticks": 33,
+      "next_close_below_edge_ticks": 1,
+      "source_selected": null
+    },
+    "MNQ": {
+      "formation_bar": "09:44",
+      "formation_available": "09:45",
+      "wick_bar": "09:45",
+      "wick_available": "09:46",
+      "strict_close_bar": "09:46",
+      "strict_close_available": "09:47",
+      "gap_width_ticks": 15,
+      "first_wick_below_edge_ticks": 10,
+      "first_close_above_edge_ticks": 34,
+      "next_close_below_edge_ticks": 2,
+      "source_selected": null
+    }
+  },
+  "source_feed_authenticated": false,
+  "source_clock_authenticated": false,
+  "source_first_accepted_trigger": null,
+  "source_first_rejected_trigger": null,
+  "source_actual_execution": null,
+  "universal_ifvg_rule_confirmed": false,
+  "source_m3_data_acquired": false,
+  "m3_prior_inventory_overlaps": 0,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "input_hashes": {
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f"
+  },
+  "parent_report_hashes": {
+    "fede_2026_ifvg_discrimination_packet_2026-12-10.json": "d5697406e789a9925c6a7d3272ab496d0e9852b0175140b7085911acd961eba1",
+    "fede_2026_m3_subminute_intake_2026-12-10.json": "646a5a09fcc6628eb3c7a4ceebc0ef09cff6a3ccb39278240636076b35645c53"
+  }
+}

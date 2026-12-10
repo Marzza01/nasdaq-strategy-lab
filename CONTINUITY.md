@@ -592,3 +592,8 @@ Common tape, preflight manifest and canonical order for mixed-cadence synthetic 
 ## Aug20 source illustration label - section 204
 
 Seven original cached/extracted frames and automatic captions rechecked. Retrospective short narrated M1; local decisions and actual execution remain unresolved. New drawing target 323 ticks after 317/324. 26 focused tests passed (5 new), matrix v55. No source decision promotion, original M3 data or performance certification. Fabio paused.
+
+
+## M2 replay-step discrimination - section 205
+
+Seven new frames; drawing precedes adjacent candle visible at 1071.5s, local wick/strict-close availability 09:46/09:47. Visual body crossing within combined measurement tolerance. Source acceptance and actual execution unresolved. M3 repository filename rescan found no new original data. 25 focused tests passed (5 new), matrix v56. No source promotion, purchases or performance backtest. Fabio paused.
