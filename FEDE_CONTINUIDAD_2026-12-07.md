@@ -161,3 +161,7 @@ La fuente definitiva 2026 disponible en Descript es audio-only y no resuelve cue
 - Mantener IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026=False; backtest bloqueado.
 - Regresión: 195 root Fede PASS, 116 v14 PASS; compilación y diff check PASS.
 - Siguiente: obtener video/gráficos originales o una declaración primaria inequívoca de Fede; continuar Day 8/9 y reconciliación de risk guard.
+
+## Full active regression - section 236
+
+Validated `2ac67f790b6e589fefe15712094ac05285598c28`: 2272 passed (2120 root, 152 active v14), 324 modules, 66/66 batches, zero failures/errors/skips/expected failures/unexpected successes. Existing Windows venv, warnings-as-errors; no independent clean-clone run. Report: `reports/fede_full_regression_section236_2026-12-10.json`. Matrix v73, all methodological statuses unchanged. Earlier failed regression preserved separately. Next priority: source-bounded B-2026 integration and outstanding VPR/BPR/M3 source evidence; independent market validation remains blocked. No live orders, performance certification, purchase or source promotion. Fabio and Hybrid paused.

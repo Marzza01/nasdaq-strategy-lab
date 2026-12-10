@@ -682,3 +682,7 @@ Selected model incompatible trigger cadence now blocks manual readiness and down
 ## Regression calendar hash correction - section 223
 
 Original efe08fd regression stopped at batch index 11: 444 executed, 443 passed, 1 stale calendar manifest failure, 11/66 successful batches. Preserved original ignored checkpoint and failure log. Calendar report regenerated with only journal parity hash changed; 37/37 batch recheck passed, no semantic change. New commit requires fresh exact-identity regression; original counts not transferred. Matrix v72 unchanged. No source promotion, purchase or performance. Fabio paused.
+
+## Full active regression - section 236
+
+Validated `2ac67f790b6e589fefe15712094ac05285598c28`: 2272 passed (2120 root, 152 active v14), 324 modules, 66/66 batches, zero failures/errors/skips/expected failures/unexpected successes. Existing Windows venv, warnings-as-errors; no independent clean-clone run. Report: `reports/fede_full_regression_section236_2026-12-10.json`. Matrix v73, all methodological statuses unchanged. Earlier failed regression preserved separately. Next priority: source-bounded B-2026 integration and outstanding VPR/BPR/M3 source evidence; independent market validation remains blocked. No live orders, performance certification, purchase or source promotion. Fabio and Hybrid paused.
