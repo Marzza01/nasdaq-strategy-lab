@@ -1,0 +1,31 @@
+{
+  "scope": "separate local versioned SQLite companion to existing journal v1",
+  "inputs": {
+    "fede_partial_journal_store.py": "6b5d53f48c39bb6899ec866125770720b96d75cbb77369173f264b97e1d7ed4a",
+    "test_fede_partial_journal_store.py": "79960ce0d307f56c05f65aa66fbe495d4de1c0a0c051098304657fa9c9761b6d",
+    "fede_local_journal_store.py": "7631a05d3f8fea9a981f5270fe267afcf65d7b30f9c383acf6bfd597ae33e0d6",
+    "fede_partial_entry_review.py": "fdfe3c17d00c4817002f75f9e8ccbbade2800a76b59ade4201f2d1ed5d038d33",
+    "fede_local_journal_backup.py": "cd22f4250b564fed6e55ad9b10a4aee11fa6be655c582232ee676aa5abdcea6a"
+  },
+  "pinned_parent_revision": true,
+  "partial_trade_and_order_identity": true,
+  "optimistic_revision_control": true,
+  "recomputed_review": true,
+  "v1_bytes_unchanged_in_fixture": true,
+  "overlapping_v1_trade_id_rejected": true,
+  "later_v1_conflict_detected_on_read": true,
+  "old_clients_can_write_conflicting_records_later": true,
+  "newer_parent_and_no_trade_warnings": true,
+  "combined_pnl_computed": false,
+  "cross_database_atomic_write": false,
+  "legacy_database_modified": false,
+  "actual_user_data_accessed": false,
+  "gui_integrated": false,
+  "joint_backup_integrated": false,
+  "focused_tests_passed": 48,
+  "new_tests": 5,
+  "synthetic_temporary_databases_only": true,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}
