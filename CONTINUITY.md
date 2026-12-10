@@ -691,3 +691,8 @@ Validated `2ac67f790b6e589fefe15712094ac05285598c28`: 2272 passed (2120 root, 15
 ## Historical bound-review diagnostics - section 237
 
 6351 historical geometry records across 172 cadence windows, 8421 model-scoped bound contexts (2070 M1, 2070 M2, 4281 M3), all abstain with missing account, budget, day, execution and opportunity evidence. Diagnostic identities not actual accounts/opportunities; no source assertions, no historical replay. 19 focused tests passed (4 new). Matrix v74, statuses unchanged. Full regression 2272/2272 belongs to 2ac67f7, not new code. Fabio and Hybrid paused.
+
+
+## Cutoff-only historical review export - section 238
+
+Section 238: cutoff-only observed review export, 6351 geometry records across 4661 distinct session cutoffs, 172 independent sampled cutoff reconstructions. No source assertions or execution. All methodology statuses unchanged. Reviewer-facing packets contain only completed bars and observed geometry through cutoff, no future totals or full-window hash. Minute bars floor to last complete minute. Reconstruct current geometry/context from prefix; canonical JSON digest fixes initial tuple/list representation mismatch. 19 focused tests passed (5 new), including future mutation/removal and tampering. Report samples, not exhaustive reconstruction at every cut; exports local only. Full regression remains tied to 2ac67f7. Matrix v75. Fabio and Hybrid paused.

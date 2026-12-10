@@ -1,0 +1,877 @@
+{
+  "kind": "observed_previously_exposed_research",
+  "parent_bound_sha256": "37a724f14aee97b84abbe421dce3f57918e1c2394f77b9fed94892432d48b34c",
+  "parent_context_sha256": "06e1d6d80c54eb140e01f1c438a08b3bb4b6fd641c3cfa4b26a5b2fa98f1b94f",
+  "windows": 86,
+  "geometry_records": 6351,
+  "distinct_review_cuts": 4661,
+  "half_minute_only_clock_cuts": 1952,
+  "independently_reconstructed_cut_samples": 172,
+  "rows": [
+    {
+      "day": "2026-09-15",
+      "session": "ASIA_PM",
+      "geometry_records": 81,
+      "distinct_cuts": 59,
+      "sample_hashes": {
+        "2026-09-16T00:00:30+00:00": "806e5c8d23e84e844902b3f97ca59dd1f37dfcbcbd29b3cc378cabee04001286",
+        "2026-09-16T01:27:00+00:00": "bec234febd2fbfb73cf2da162fe36019b685567472d7e8b8d28247db434fd7ec"
+      }
+    },
+    {
+      "day": "2026-09-16",
+      "session": "ASIA_PM",
+      "geometry_records": 69,
+      "distinct_cuts": 47,
+      "sample_hashes": {
+        "2026-09-17T00:11:30+00:00": "e997c6064c44ecd85e9a031ed351812c807a75b3a19f1170fad5071472b79668",
+        "2026-09-17T01:29:00+00:00": "539b65e65371dd2adc7fa5d6386abc8059a92f65b3b0b9bd1845c33e00b5216c"
+      }
+    },
+    {
+      "day": "2026-09-16",
+      "session": "NY_AM",
+      "geometry_records": 86,
+      "distinct_cuts": 64,
+      "sample_hashes": {
+        "2026-09-16T13:30:00+00:00": "9a59e63c61f879b4da7c08e89b3a815f468e01eef90a8852c3afab2b3445fd03",
+        "2026-09-16T14:58:00+00:00": "32d493de5b0f41b23b94dccf34f0625c655294002935293bd5aba54db8c547b9"
+      }
+    },
+    {
+      "day": "2026-09-17",
+      "session": "ASIA_PM",
+      "geometry_records": 84,
+      "distinct_cuts": 59,
+      "sample_hashes": {
+        "2026-09-18T00:00:30+00:00": "67a06339653e76a13110e32ea91818bfe703ffd0b014cf089f9fae29ec4c58aa",
+        "2026-09-18T01:29:00+00:00": "5a0b1ce6dd44b73d6450c818d52f3983d69e894d08841c379cfd6ab6dcc159f5"
+      }
+    },
+    {
+      "day": "2026-09-17",
+      "session": "NY_AM",
+      "geometry_records": 73,
+      "distinct_cuts": 58,
+      "sample_hashes": {
+        "2026-09-17T13:30:00+00:00": "6b7de970312f55a41db7321298a9f94e18fae3a00f23b9c4f0c2b99e8d9dcb27",
+        "2026-09-17T14:59:30+00:00": "b55d5add30253aca114098c3e7a5d86080bb4b4dc42a565c69d7824632525a16"
+      }
+    },
+    {
+      "day": "2026-09-18",
+      "session": "NY_AM",
+      "geometry_records": 67,
+      "distinct_cuts": 52,
+      "sample_hashes": {
+        "2026-09-18T13:30:00+00:00": "9d076306b57eb9745aa025dc138e667bde575b0c7d488d47256c2a0c56cda7b6",
+        "2026-09-18T14:59:00+00:00": "c00777a59770263a0b6bb5c15e7caf90b34ddc2415481d813bcb06f5858e93e5"
+      }
+    },
+    {
+      "day": "2026-09-20",
+      "session": "ASIA_PM",
+      "geometry_records": 39,
+      "distinct_cuts": 33,
+      "sample_hashes": {
+        "2026-09-21T00:01:00+00:00": "655d6635df48909ad9c1821cf66f4eb777a0c21639fc4acf722cdca4bfbbd5be",
+        "2026-09-21T01:29:30+00:00": "23c5fbf45b81fd2d34cc3a66826613f64cbf2aa8b68eca2d8fd750259bc96b35"
+      }
+    },
+    {
+      "day": "2026-09-21",
+      "session": "ASIA_PM",
+      "geometry_records": 59,
+      "distinct_cuts": 45,
+      "sample_hashes": {
+        "2026-09-22T00:13:30+00:00": "4b35f24ab26779a5add0fae0b195e3a0b64b694869c70fe234f3f16fb257bd2b",
+        "2026-09-22T01:29:30+00:00": "39dca49839c86594c1f02ea92c25c74f58af388d05f61a302ffd7434a71e9bda"
+      }
+    },
+    {
+      "day": "2026-09-22",
+      "session": "ASIA_PM",
+      "geometry_records": 73,
+      "distinct_cuts": 55,
+      "sample_hashes": {
+        "2026-09-23T00:00:30+00:00": "f2c40525734c66fed80a6e633ceb8e5c26fa9ac18b48adcc56518f3ab3ac6477",
+        "2026-09-23T01:28:30+00:00": "880f64a610ec967295ee74fb697e44399817a585d1dc368b7a483235b7267a30"
+      }
+    },
+    {
+      "day": "2026-09-22",
+      "session": "NY_AM",
+      "geometry_records": 79,
+      "distinct_cuts": 56,
+      "sample_hashes": {
+        "2026-09-22T13:30:30+00:00": "c5edab0ecb02f5bd2d514518ed714f673dc4a2f536758ecc17cda7b994c5ac87",
+        "2026-09-22T14:59:00+00:00": "2d3b9ca8e95f60df40219ce59f9707b97f6f344d53bcfb7d8d4bf28017210337"
+      }
+    },
+    {
+      "day": "2026-09-23",
+      "session": "ASIA_PM",
+      "geometry_records": 43,
+      "distinct_cuts": 36,
+      "sample_hashes": {
+        "2026-09-24T00:00:00+00:00": "56d8fb5e738edf5306a694dfcf0b1cf934b5781a1295a45b7ebcf1f04291c6ba",
+        "2026-09-24T01:26:30+00:00": "7537fcc8626feeef18a0faee717e1e8bdca257a7add822902d30daa96f5a6bbf"
+      }
+    },
+    {
+      "day": "2026-09-23",
+      "session": "NY_AM",
+      "geometry_records": 78,
+      "distinct_cuts": 49,
+      "sample_hashes": {
+        "2026-09-23T13:31:00+00:00": "60c1770729fd48dc8f87434cea2c4ffee19798c36cfad32b26ea009554781a74",
+        "2026-09-23T14:58:00+00:00": "7fc9e0a5152e28eab754dfb4aa866a81d9c43512baa24ce9efe973e8153bc990"
+      }
+    },
+    {
+      "day": "2026-09-24",
+      "session": "ASIA_PM",
+      "geometry_records": 91,
+      "distinct_cuts": 62,
+      "sample_hashes": {
+        "2026-09-25T00:00:30+00:00": "8e5f356188153b64d0d36ee75b58c873914c124f04120b2651879368105e04e6",
+        "2026-09-25T01:29:00+00:00": "57d377f9fe79887924cc0cc534a5c3032f829b3c9261b88f7f03b4b0454b7945"
+      }
+    },
+    {
+      "day": "2026-09-24",
+      "session": "NY_AM",
+      "geometry_records": 73,
+      "distinct_cuts": 55,
+      "sample_hashes": {
+        "2026-09-24T13:30:30+00:00": "fc77c916fdcdafcbefac30bad66cff639cb16d7140a2cc0133209a57f1e65650",
+        "2026-09-24T14:59:30+00:00": "0c6ddfd0e73919300936306f9fcf34a156e53a1d78d71d4191bd79264a844f42"
+      }
+    },
+    {
+      "day": "2026-09-25",
+      "session": "NY_AM",
+      "geometry_records": 90,
+      "distinct_cuts": 70,
+      "sample_hashes": {
+        "2026-09-25T13:34:00+00:00": "ba2e974da2cb00e85c012b36d5158c8ad74d4745b2886e7cdc6323355aa90d1b",
+        "2026-09-25T14:59:00+00:00": "92585eb4d8ba03b83c82d4433bc3bdfc5b198663776d1a2b5e17cc76f704114e"
+      }
+    },
+    {
+      "day": "2026-09-27",
+      "session": "ASIA_PM",
+      "geometry_records": 86,
+      "distinct_cuts": 63,
+      "sample_hashes": {
+        "2026-09-28T00:00:00+00:00": "dea1ac6055cb164c69a53f3a172a7448a439d86bad852160ee9d42c8e26f199a",
+        "2026-09-28T01:29:30+00:00": "a895db8dbf94c1d91f2e8c530f50859a2ac383c7f7916e25e5e14e49ced1bf2c"
+      }
+    },
+    {
+      "day": "2026-09-28",
+      "session": "NY_AM",
+      "geometry_records": 71,
+      "distinct_cuts": 51,
+      "sample_hashes": {
+        "2026-09-28T13:30:30+00:00": "81ff3eeb4d10b9cf659cfca04afe955b2e8f63938fcbba4dbfa6406110168282",
+        "2026-09-28T14:59:00+00:00": "e2540e8a17357a5a91c4cc0e08334c326ad3ebee0d0e8c010fe125fec6eef676"
+      }
+    },
+    {
+      "day": "2026-09-29",
+      "session": "ASIA_PM",
+      "geometry_records": 59,
+      "distinct_cuts": 45,
+      "sample_hashes": {
+        "2026-09-30T00:00:00+00:00": "681786308d8a0c6cd5348e99b12fb7440dea6d8efaa11ab43b27169ca376a264",
+        "2026-09-30T01:24:30+00:00": "c0ad72ad32b8602840b35967c171bdf2fe36290379650af2d85dcbfc6ddcda0b"
+      }
+    },
+    {
+      "day": "2026-09-29",
+      "session": "NY_AM",
+      "geometry_records": 75,
+      "distinct_cuts": 47,
+      "sample_hashes": {
+        "2026-09-29T13:30:00+00:00": "f3806afda9d4d608b9e3840fe6b364434e8d67bb3ccffec1838265bbe29b55a6",
+        "2026-09-29T14:59:30+00:00": "16d92db8271813fc2cc382832bf27a02c82de333f774c75e4ed2d352731846eb"
+      }
+    },
+    {
+      "day": "2026-09-30",
+      "session": "ASIA_PM",
+      "geometry_records": 97,
+      "distinct_cuts": 61,
+      "sample_hashes": {
+        "2026-10-01T00:00:30+00:00": "82312a34bf53d1bf5d0ff0235cfb7db46e9c5d84117bd2778176265179dcd2de",
+        "2026-10-01T01:29:00+00:00": "373b9a041493b32c09f7e09ca346ad3fbfe0e159a07dc0db28e377389947dcb2"
+      }
+    },
+    {
+      "day": "2026-09-30",
+      "session": "NY_AM",
+      "geometry_records": 77,
+      "distinct_cuts": 61,
+      "sample_hashes": {
+        "2026-09-30T13:30:30+00:00": "6fc9c9e860e273b2be9134e6074c677eb53fbed9bdffb0ebf92f39f95b2b9ce9",
+        "2026-09-30T14:59:30+00:00": "219baf958c470ff22af38124e6d13da7e1677578ebdcd631b9dd478c62de5124"
+      }
+    },
+    {
+      "day": "2026-10-01",
+      "session": "NY_AM",
+      "geometry_records": 78,
+      "distinct_cuts": 60,
+      "sample_hashes": {
+        "2026-10-01T13:30:30+00:00": "f82631ffabd5d935dc103b189ff3efdfbcefe4c73323f8b7704e0ac347d7bed0",
+        "2026-10-01T14:56:00+00:00": "d58c9d8b579a820607608f07416e6ea670205cb3f8035a0460d242727caa4cce"
+      }
+    },
+    {
+      "day": "2026-10-04",
+      "session": "ASIA_PM",
+      "geometry_records": 69,
+      "distinct_cuts": 50,
+      "sample_hashes": {
+        "2026-10-05T00:00:00+00:00": "f4199b1cddf966532dc45203be4b87ab5e9af3f488b2c574b52459f0ad95c1f5",
+        "2026-10-05T01:26:30+00:00": "1b605c5c7a136a2d582ee9e311fd7fae87c9a7fad4c41322df49ac51c236edb5"
+      }
+    },
+    {
+      "day": "2026-10-05",
+      "session": "ASIA_PM",
+      "geometry_records": 57,
+      "distinct_cuts": 42,
+      "sample_hashes": {
+        "2026-10-06T00:00:00+00:00": "2e7136d48128c0b90e8bbd0764b34a55474417018fcb92c3a44d3d3bd7386cf7",
+        "2026-10-06T01:25:30+00:00": "5b4ae4b1637795d2a35f6c921bdddd4d5ba22e7226506c7a0466153718fe6334"
+      }
+    },
+    {
+      "day": "2026-10-05",
+      "session": "NY_AM",
+      "geometry_records": 57,
+      "distinct_cuts": 48,
+      "sample_hashes": {
+        "2026-10-05T13:30:00+00:00": "ff3f6b7bb0e8f8da446b915436e6deb09d70d719ecf487031443ea4565dafc06",
+        "2026-10-05T14:57:30+00:00": "48155639334b90e58df6186091befecf831fdb70fbf8e276e565c917e8d56c8b"
+      }
+    },
+    {
+      "day": "2026-10-06",
+      "session": "ASIA_PM",
+      "geometry_records": 72,
+      "distinct_cuts": 55,
+      "sample_hashes": {
+        "2026-10-07T00:00:00+00:00": "c58b617f438235a69191b26704e4f33e61edce335ac49e78dd01db414826a96e",
+        "2026-10-07T01:28:00+00:00": "24e49caba28cb034d8943fcaee5ea07c8f5da45bc99692dc217679579affc2d1"
+      }
+    },
+    {
+      "day": "2026-10-06",
+      "session": "NY_AM",
+      "geometry_records": 74,
+      "distinct_cuts": 57,
+      "sample_hashes": {
+        "2026-10-06T13:30:30+00:00": "7dfc7bbfb1288a7217718f9200e0de1a9d6ae7626f378c6247ca8f28804bbb6c",
+        "2026-10-06T14:58:30+00:00": "a81af42b1d22dc2dd6eb51940a1e2c240673c22fec353cc312bb89f267f5702c"
+      }
+    },
+    {
+      "day": "2026-10-07",
+      "session": "ASIA_PM",
+      "geometry_records": 63,
+      "distinct_cuts": 48,
+      "sample_hashes": {
+        "2026-10-08T00:00:00+00:00": "b06e0e880a998942ba821bdd447983f4c138ed023c9838c871eeb71d212fde49",
+        "2026-10-08T01:29:00+00:00": "a26188e5dee2f07555faf96f3504333c70ce844fcb0d2a72bc03c2546245c468"
+      }
+    },
+    {
+      "day": "2026-10-07",
+      "session": "NY_AM",
+      "geometry_records": 70,
+      "distinct_cuts": 56,
+      "sample_hashes": {
+        "2026-10-07T13:30:30+00:00": "d73e39669472aec09a0ffbb84284fc521ddcf6a9d8e3b8929358c4193d726e33",
+        "2026-10-07T14:59:00+00:00": "7cb2d503790cfaa23adbdfc8059c882724f9130a82b8ae67bf48eae9f2e5a5b5"
+      }
+    },
+    {
+      "day": "2026-10-08",
+      "session": "ASIA_PM",
+      "geometry_records": 102,
+      "distinct_cuts": 70,
+      "sample_hashes": {
+        "2026-10-09T00:00:30+00:00": "99e4ac1ed37cdcc38967fc41e8a0c70788716854e3bcec8182b060f65678be4f",
+        "2026-10-09T01:29:30+00:00": "3bdfa0676b2e14ae89c5d4310206e3866abe8fa44fdc9860e63da6726f78d396"
+      }
+    },
+    {
+      "day": "2026-10-08",
+      "session": "NY_AM",
+      "geometry_records": 78,
+      "distinct_cuts": 53,
+      "sample_hashes": {
+        "2026-10-08T13:30:30+00:00": "88aee9daf9e7facd60fddfe9b167b3f4fd20522adc5fef4701fc87e25728c035",
+        "2026-10-08T14:59:30+00:00": "85b078d49b327823e85677433c3f33dbf5bbbc5feaa18e8997a4711e69eb60bf"
+      }
+    },
+    {
+      "day": "2026-10-09",
+      "session": "NY_AM",
+      "geometry_records": 92,
+      "distinct_cuts": 62,
+      "sample_hashes": {
+        "2026-10-09T13:30:30+00:00": "80dc4be0cb8856747e14137ea469e1beb08addde4cbb199c2c6a70e934f4ac70",
+        "2026-10-09T14:59:30+00:00": "670a93783c641d48b69e97a80b1c9c6395d32d4195e0687ef923ce20a28c02b0"
+      }
+    },
+    {
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "geometry_records": 81,
+      "distinct_cuts": 56,
+      "sample_hashes": {
+        "2026-10-13T00:00:00+00:00": "21b1df57a45baed142bbd409ce8bc9727fd1f50aae0d38ee71fd230fd17350a2",
+        "2026-10-13T01:27:00+00:00": "4a7022f00289b132f0c76f8fa0460434289fce33af51f921ba27f793d1d719f9"
+      }
+    },
+    {
+      "day": "2026-10-13",
+      "session": "ASIA_PM",
+      "geometry_records": 79,
+      "distinct_cuts": 56,
+      "sample_hashes": {
+        "2026-10-14T00:02:00+00:00": "c3046330d9580fb107c55775996c36c3d5d4ddb23b24f6ff50edb010c4e3834c",
+        "2026-10-14T01:24:00+00:00": "e438a0d29d7bab5d541ff658af041a5dec9c1ef10af3931a7b620f2a735e9b8f"
+      }
+    },
+    {
+      "day": "2026-10-13",
+      "session": "NY_AM",
+      "geometry_records": 57,
+      "distinct_cuts": 51,
+      "sample_hashes": {
+        "2026-10-13T13:30:30+00:00": "0fd4e682b882276ca7fe666f70c3d502206fd7b9fc63d56cdd7bdf0a7624b5b4",
+        "2026-10-13T14:59:00+00:00": "7883d0a9d4b80877f8d2f6f5ed41c651f982f43fdbf374a4fd5d04986401cbdf"
+      }
+    },
+    {
+      "day": "2026-10-14",
+      "session": "ASIA_PM",
+      "geometry_records": 74,
+      "distinct_cuts": 52,
+      "sample_hashes": {
+        "2026-10-15T00:00:30+00:00": "b689587f32d635f697573cef26e78caae4364e80b3b18118aed374e08724c926",
+        "2026-10-15T01:24:00+00:00": "41359ac72a7ef7d65a487e819df51ffed849a5c22b1e5e5a1e50eba83d027dbc"
+      }
+    },
+    {
+      "day": "2026-10-14",
+      "session": "NY_AM",
+      "geometry_records": 76,
+      "distinct_cuts": 57,
+      "sample_hashes": {
+        "2026-10-14T13:30:00+00:00": "2ce4b64f998da39733805f56e43585fc3e55a4410f2522591426091cdcc4b51a",
+        "2026-10-14T14:59:00+00:00": "b1e07286017fb40b70a1d317bd8c6329e1492a88ca22653b31159522075c65c4"
+      }
+    },
+    {
+      "day": "2026-10-15",
+      "session": "ASIA_PM",
+      "geometry_records": 80,
+      "distinct_cuts": 61,
+      "sample_hashes": {
+        "2026-10-16T00:00:30+00:00": "5bda46f14e0490594082b977b6816ec9b4a9b3f0d9f82607f744080dc101498a",
+        "2026-10-16T01:28:30+00:00": "cf9a59bcbc8f98d81743c12d34068e91176a4926e34b0eb4052427d26168768f"
+      }
+    },
+    {
+      "day": "2026-10-15",
+      "session": "NY_AM",
+      "geometry_records": 74,
+      "distinct_cuts": 56,
+      "sample_hashes": {
+        "2026-10-15T13:31:30+00:00": "e6ea11e0bc18024caf992e5ace14aa0eb3d2480823475e6bf8adce3331b77dbf",
+        "2026-10-15T14:54:00+00:00": "64fd5a04703be4c97183b42a8098acb23ad84c71f2a80eddc9319497721b067f"
+      }
+    },
+    {
+      "day": "2026-10-16",
+      "session": "NY_AM",
+      "geometry_records": 53,
+      "distinct_cuts": 42,
+      "sample_hashes": {
+        "2026-10-16T13:30:00+00:00": "b038d43025a84cd9e0dee49a1fbe9bca1ebb179c9d4d708e6adb9473b7533b10",
+        "2026-10-16T14:56:30+00:00": "de95da4934fa9efa2d739683079b511d2c8d4ff3902ab0bd3e8dc803944f88fe"
+      }
+    },
+    {
+      "day": "2026-10-18",
+      "session": "ASIA_PM",
+      "geometry_records": 47,
+      "distinct_cuts": 35,
+      "sample_hashes": {
+        "2026-10-19T00:01:00+00:00": "92554d5771041ee39d278ab7f628693619930986ce52b05b92231d370a5dea4e",
+        "2026-10-19T01:28:00+00:00": "d3bdfb86ac01a222f3c8b60d500b5d8c1e7bea0b006d34ae6294bec33890b038"
+      }
+    },
+    {
+      "day": "2026-10-19",
+      "session": "ASIA_PM",
+      "geometry_records": 69,
+      "distinct_cuts": 47,
+      "sample_hashes": {
+        "2026-10-20T00:00:00+00:00": "ea2dabc0b609d51593903dd01497ae769dc46a39247713e9e169e31bee98b7c1",
+        "2026-10-20T01:29:00+00:00": "aba4ab80698bc6e70aea8fc60ac7a534494e2257d2297a820454a19149091aa8"
+      }
+    },
+    {
+      "day": "2026-10-19",
+      "session": "NY_AM",
+      "geometry_records": 76,
+      "distinct_cuts": 60,
+      "sample_hashes": {
+        "2026-10-19T13:30:00+00:00": "d5c0920d5c20007f17dbd04945785e4481595fb0e64878cea2fb61b2bf44e33d",
+        "2026-10-19T14:59:30+00:00": "e0cc0019fd874af2bdc3f93e31635ab167d27907b200ee6a2498c980203087a2"
+      }
+    },
+    {
+      "day": "2026-10-20",
+      "session": "NY_AM",
+      "geometry_records": 70,
+      "distinct_cuts": 46,
+      "sample_hashes": {
+        "2026-10-20T13:30:00+00:00": "6bf15df2d307c3932f27b2c676e3f2127cabbda10e07fe5deae8b4f2d45172b7",
+        "2026-10-20T14:56:00+00:00": "04aed174b1596c0770fab8ad04620e7bf7b42c023fc1b85fac22e4936dadc82e"
+      }
+    },
+    {
+      "day": "2026-10-21",
+      "session": "ASIA_PM",
+      "geometry_records": 86,
+      "distinct_cuts": 65,
+      "sample_hashes": {
+        "2026-10-22T00:00:30+00:00": "8e5040d944a4953ddc5154deef8585483197f696db46ad31f39c93161e54da85",
+        "2026-10-22T01:27:00+00:00": "d7144b40f9811cb716367b2237fa7872bd64eee93c71ef6ff7985a1d668a4e90"
+      }
+    },
+    {
+      "day": "2026-10-21",
+      "session": "NY_AM",
+      "geometry_records": 88,
+      "distinct_cuts": 67,
+      "sample_hashes": {
+        "2026-10-21T13:30:30+00:00": "94e6c89787604fe9caf9dcae63ed45d9adfc5f9d717a40b32c26be4f81ba661f",
+        "2026-10-21T14:59:30+00:00": "b059c466ff3aeb492b03891beaa7123f6b72d5844b3e61369bc199ec02564100"
+      }
+    },
+    {
+      "day": "2026-10-22",
+      "session": "ASIA_PM",
+      "geometry_records": 88,
+      "distinct_cuts": 64,
+      "sample_hashes": {
+        "2026-10-23T00:00:00+00:00": "efc40c6334551cc53b5a28930601ecc2c86fef049588eac0fd77701032d47fc9",
+        "2026-10-23T01:29:30+00:00": "e89eb3529a71bfd5c34525afa5bc1a3a819e697b8e25bfded90e4f5644ffa3f0"
+      }
+    },
+    {
+      "day": "2026-10-22",
+      "session": "NY_AM",
+      "geometry_records": 59,
+      "distinct_cuts": 40,
+      "sample_hashes": {
+        "2026-10-22T13:30:30+00:00": "c64b76bc8e2715dc3b884c63f36295541a06c90c9127eeedee3f405355315309",
+        "2026-10-22T14:59:30+00:00": "0377c324fcb0351c2a1e0640660280182c9b5850039f43d01d21809188f9d01e"
+      }
+    },
+    {
+      "day": "2026-10-23",
+      "session": "NY_AM",
+      "geometry_records": 66,
+      "distinct_cuts": 46,
+      "sample_hashes": {
+        "2026-10-23T13:31:00+00:00": "fb1215b635fdf5e810cf97b1e5b25022f2c66b97d4a045eab31ae3b948ddad10",
+        "2026-10-23T14:56:00+00:00": "2b11b4c5b1299530fabe9532c1bee679e05a6fe7be2fcee4be9fd591467e8de0"
+      }
+    },
+    {
+      "day": "2026-10-25",
+      "session": "ASIA_PM",
+      "geometry_records": 77,
+      "distinct_cuts": 60,
+      "sample_hashes": {
+        "2026-10-26T00:00:30+00:00": "262413ebc3e3948e96936662c279b8298ce521672eedf2cf9fe51e33064e2814",
+        "2026-10-26T01:27:30+00:00": "96c66c54bb5c3f0a740362c948aa09c7ae175b873e012467c00dbd46497d3221"
+      }
+    },
+    {
+      "day": "2026-10-26",
+      "session": "ASIA_PM",
+      "geometry_records": 77,
+      "distinct_cuts": 56,
+      "sample_hashes": {
+        "2026-10-27T00:07:00+00:00": "eb24c0a9beb60db230228422aff7d762bbb5ee8cc5a954fcbc657984b4fb634e",
+        "2026-10-27T01:29:00+00:00": "e3a83fc4ce1c42d2d8f4c246582d36f54ad9a9a256f541490466d89513cc4e2c"
+      }
+    },
+    {
+      "day": "2026-10-26",
+      "session": "NY_AM",
+      "geometry_records": 87,
+      "distinct_cuts": 60,
+      "sample_hashes": {
+        "2026-10-26T13:30:00+00:00": "08b05575ca2f3195bdca98b96d8bdf88f73002acebc8767faa67a956439bc223",
+        "2026-10-26T14:51:00+00:00": "1952ff59d570f4580912f2ccf3cd239cfc15b451f9acbf18087681efc9da1186"
+      }
+    },
+    {
+      "day": "2026-10-27",
+      "session": "ASIA_PM",
+      "geometry_records": 96,
+      "distinct_cuts": 63,
+      "sample_hashes": {
+        "2026-10-28T00:00:30+00:00": "c94358bd229542e0b25f27053b15c6251ed0a09a0e37476923a5c7c653a7e81e",
+        "2026-10-28T01:29:00+00:00": "7e597e9fd42cd4cb63445d6a49812a2ebde3702fa711e6ae2ad1e33548d79689"
+      }
+    },
+    {
+      "day": "2026-10-27",
+      "session": "NY_AM",
+      "geometry_records": 72,
+      "distinct_cuts": 52,
+      "sample_hashes": {
+        "2026-10-27T13:30:00+00:00": "46f60b1cb3f8f174be7890f1a51a69ab89100d2da05a6eedafe787b676d1058b",
+        "2026-10-27T14:58:00+00:00": "0d55e9bfd66b3dab785a2e889b7294616a5fe11a7a3956b17b5e3d29d58b3cf9"
+      }
+    },
+    {
+      "day": "2026-10-28",
+      "session": "ASIA_PM",
+      "geometry_records": 76,
+      "distinct_cuts": 57,
+      "sample_hashes": {
+        "2026-10-29T00:02:30+00:00": "a5b7d9dd7e2df89096d50f437ccb80f3bb61d1c146b899e99eb03f6c5b3cda70",
+        "2026-10-29T01:29:30+00:00": "728ca95b6200e0692a705a178f16f6a4c9f4f18169c70b10b0bd1a20cdc8e4f0"
+      }
+    },
+    {
+      "day": "2026-10-28",
+      "session": "NY_AM",
+      "geometry_records": 73,
+      "distinct_cuts": 48,
+      "sample_hashes": {
+        "2026-10-28T13:30:00+00:00": "d1de7f339cb9706e404fb347e728c8ed508c75d6789989f5cc66ff2e4a0f474a",
+        "2026-10-28T14:59:30+00:00": "5f27cc93676b52902d5f31d07077f7ef32b495a69fc78ee1fe4a74459eaef921"
+      }
+    },
+    {
+      "day": "2026-10-29",
+      "session": "ASIA_PM",
+      "geometry_records": 58,
+      "distinct_cuts": 44,
+      "sample_hashes": {
+        "2026-10-30T00:00:30+00:00": "190249e5289acca861dcc4e4c148b870f51843b777659f5ac53765e2e3170e0f",
+        "2026-10-30T01:29:30+00:00": "909db4e16ba96c7cf9e314885617680276df0dd17fc6e375fa112aca2b2ff65d"
+      }
+    },
+    {
+      "day": "2026-10-29",
+      "session": "NY_AM",
+      "geometry_records": 78,
+      "distinct_cuts": 57,
+      "sample_hashes": {
+        "2026-10-29T13:30:00+00:00": "d39998cc0e756111488279a01ec3e1718465ec7beba9793be039ce479e71f3ca",
+        "2026-10-29T14:57:30+00:00": "233aab9a4722732cfee7ad9fd83b08e0f822010ebcd40db8933a219e2ca70767"
+      }
+    },
+    {
+      "day": "2026-11-01",
+      "session": "ASIA_PM",
+      "geometry_records": 46,
+      "distinct_cuts": 40,
+      "sample_hashes": {
+        "2026-11-02T01:00:00+00:00": "be2624a735eb3620a5b0970a20ca6e05a5d6e00d57f1710671b92f94f9fce6d9",
+        "2026-11-02T02:26:00+00:00": "9a0f492dca7ff62290c2b29152a3f73e50582e95384e87c4c9dd5ae1265c9472"
+      }
+    },
+    {
+      "day": "2026-11-02",
+      "session": "ASIA_PM",
+      "geometry_records": 55,
+      "distinct_cuts": 46,
+      "sample_hashes": {
+        "2026-11-03T01:02:30+00:00": "f67ddd8aa00079df8ff2346b867d5569434eaebea9c957ecec6bcd4540706f62",
+        "2026-11-03T02:28:00+00:00": "3e51015779d52cf92c32df25f72ccdb3b3328443e1e6058d22fc4ce3348ac8ec"
+      }
+    },
+    {
+      "day": "2026-11-03",
+      "session": "NY_AM",
+      "geometry_records": 77,
+      "distinct_cuts": 61,
+      "sample_hashes": {
+        "2026-11-03T14:30:30+00:00": "2af24e81ea6ae9d59bd7359f63423db535824db07d9154f0ea6654a18aa15c3a",
+        "2026-11-03T15:57:00+00:00": "bb20a737724beef53de37f3b3e2fe51691183703ed795bd55034d9ff315bc0d4"
+      }
+    },
+    {
+      "day": "2026-11-04",
+      "session": "ASIA_PM",
+      "geometry_records": 77,
+      "distinct_cuts": 50,
+      "sample_hashes": {
+        "2026-11-05T01:10:30+00:00": "0dda53168786b75f764878549b35750d260610ea008d8659a7544c7a0f4ff273",
+        "2026-11-05T02:29:00+00:00": "c5e18acd4ef643e848aa89085447ee94bb5e7b3e05afc737516ffda3dcf8e699"
+      }
+    },
+    {
+      "day": "2026-11-04",
+      "session": "NY_AM",
+      "geometry_records": 89,
+      "distinct_cuts": 67,
+      "sample_hashes": {
+        "2026-11-04T14:30:00+00:00": "3b46457428ec91cc226b5d550347cd23455215342910f54b9c68a468c8d95031",
+        "2026-11-04T15:58:00+00:00": "fbab9577a948a5a73c0b20199fe6b0e04ecba41feb97aac3c958c90e5ea0f615"
+      }
+    },
+    {
+      "day": "2026-11-05",
+      "session": "ASIA_PM",
+      "geometry_records": 73,
+      "distinct_cuts": 57,
+      "sample_hashes": {
+        "2026-11-06T01:05:30+00:00": "97b44fc2d401913d42f48777d910ea32bbf2bf90214822f2cff0ae7a040faa36",
+        "2026-11-06T02:18:00+00:00": "5b0fa37da9bf1050d8478b7ee3547c23a34c793d5b63fdfa17d0b6901e7120e6"
+      }
+    },
+    {
+      "day": "2026-11-05",
+      "session": "NY_AM",
+      "geometry_records": 62,
+      "distinct_cuts": 49,
+      "sample_hashes": {
+        "2026-11-05T14:30:30+00:00": "5ccc7a991aba1ec338bf1c8bf9d0c16d51c5f10dedbd371f2128c2481163f752",
+        "2026-11-05T15:57:00+00:00": "0891a656e7ab4c51596d2fd6bec84523f01b9ac12ff3de8969c8dc69c6d1e280"
+      }
+    },
+    {
+      "day": "2026-11-08",
+      "session": "ASIA_PM",
+      "geometry_records": 68,
+      "distinct_cuts": 48,
+      "sample_hashes": {
+        "2026-11-09T01:00:00+00:00": "6f3216a18aa1e2492a9bbad38a837f9b8c1f32a80f4c9ac8a69bffc3ff4e1d20",
+        "2026-11-09T02:26:00+00:00": "72cb7167309d9571c879699b47968fbb2c6e82e5685a9f8e2a9324463eaeef23"
+      }
+    },
+    {
+      "day": "2026-11-09",
+      "session": "ASIA_PM",
+      "geometry_records": 81,
+      "distinct_cuts": 60,
+      "sample_hashes": {
+        "2026-11-10T01:00:30+00:00": "39692752b74c15d701efc7471814f7d2028af69f350e6c908a0703030fad4429",
+        "2026-11-10T02:28:30+00:00": "0cad5bfe8d4fa05184e47a81bfab7b610828565ed445653c3a95ca731facddf3"
+      }
+    },
+    {
+      "day": "2026-11-10",
+      "session": "ASIA_PM",
+      "geometry_records": 66,
+      "distinct_cuts": 47,
+      "sample_hashes": {
+        "2026-11-11T01:02:00+00:00": "2f0a35d77183eeaa844c87385a6040ccdd72851fd6f4416e09ac417e806124ce",
+        "2026-11-11T02:28:00+00:00": "daeb4ef0eaebfe9696ccd788b2e8e6ab6fdcbf68c440a3c5a980dd5352c395ec"
+      }
+    },
+    {
+      "day": "2026-11-11",
+      "session": "ASIA_PM",
+      "geometry_records": 80,
+      "distinct_cuts": 61,
+      "sample_hashes": {
+        "2026-11-12T01:00:00+00:00": "a890af60e485d1776a1ab78b53a86e105991ad8a2e27f55189d8b5c80edf3327",
+        "2026-11-12T02:29:30+00:00": "892bc8702e362af85f3eeadf50c678d2dd391e9af5b2547eb96a49246ad0ade4"
+      }
+    },
+    {
+      "day": "2026-11-11",
+      "session": "NY_AM",
+      "geometry_records": 58,
+      "distinct_cuts": 47,
+      "sample_hashes": {
+        "2026-11-11T14:30:30+00:00": "5038896856bfd84e437b45eb8b379a6198b58b018ad0f11e23cc4789d92d5184",
+        "2026-11-11T15:58:30+00:00": "067122b0be575dcb0dffe2ce3687fda1b47223a4f868c962e4316becc067bf8e"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "session": "ASIA_PM",
+      "geometry_records": 104,
+      "distinct_cuts": 76,
+      "sample_hashes": {
+        "2026-11-13T01:01:00+00:00": "3c12ab1a0504d0529720a50286b16c3b611571b749ce1e54f852e3275790d2ae",
+        "2026-11-13T02:29:30+00:00": "bff1e795309f92041dc58e3878a7efc12fc1fb5916fe644b20fca056ce241e6f"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "session": "NY_AM",
+      "geometry_records": 60,
+      "distinct_cuts": 46,
+      "sample_hashes": {
+        "2026-11-12T14:30:00+00:00": "51af857b5897f0c887795c75f7c034ab905f330ff58b4b0f18b07c3ecf3364b2",
+        "2026-11-12T15:49:00+00:00": "658fd699662e692064280cec75a3d5d384580390e0bb48a17a904aceb86e294f"
+      }
+    },
+    {
+      "day": "2026-11-15",
+      "session": "ASIA_PM",
+      "geometry_records": 61,
+      "distinct_cuts": 44,
+      "sample_hashes": {
+        "2026-11-16T01:00:30+00:00": "058e3e8db7a72ebb87216efa6b5061a241fb46bd0dd9c9a51a1a13f2db71147f",
+        "2026-11-16T02:29:30+00:00": "c1209c43d7b7d502479172285b342bf0687da2fc7dd2fdf97612c4d588a05eff"
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "session": "ASIA_PM",
+      "geometry_records": 74,
+      "distinct_cuts": 55,
+      "sample_hashes": {
+        "2026-11-17T01:00:30+00:00": "1651b8dedd6e103f18c6a94c5e471cd7d4832507f1f54cbbc13e78ceac37535c",
+        "2026-11-17T02:27:00+00:00": "648c61a02596746c299d317880559b18fca397cecb94dc7e3a0186deab3d3204"
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "session": "NY_AM",
+      "geometry_records": 74,
+      "distinct_cuts": 48,
+      "sample_hashes": {
+        "2026-11-16T14:30:30+00:00": "205f9056cb67a4a2e62d9e12e4b1ac00256428c3a191690f08bd59aa7949c69b",
+        "2026-11-16T15:56:00+00:00": "138aa22843a0942096945b580771c91b342c7834b8268b2206c5a986d7c92303"
+      }
+    },
+    {
+      "day": "2026-11-17",
+      "session": "NY_AM",
+      "geometry_records": 54,
+      "distinct_cuts": 42,
+      "sample_hashes": {
+        "2026-11-17T14:30:00+00:00": "64f880f7178d1fbb14891c8ea01ea4e6cc7b4fe8092146cab19605d8ab7b96b2",
+        "2026-11-17T15:58:00+00:00": "0519315632f06677787b9d86ffd4a8446f1a9c26460c43f05c87f4fdf3f58356"
+      }
+    },
+    {
+      "day": "2026-11-18",
+      "session": "ASIA_PM",
+      "geometry_records": 95,
+      "distinct_cuts": 70,
+      "sample_hashes": {
+        "2026-11-19T01:00:00+00:00": "c2675b92aee4de1deae3bf2e47fc2c433a07b427000a3c0981f97e0e8874162d",
+        "2026-11-19T02:29:30+00:00": "7250b74996fb1e79e0a11f395b72e56fbedc44c636b875c788aea6cbf037a19c"
+      }
+    },
+    {
+      "day": "2026-11-18",
+      "session": "NY_AM",
+      "geometry_records": 86,
+      "distinct_cuts": 62,
+      "sample_hashes": {
+        "2026-11-18T14:30:00+00:00": "8343bc140007c136decbfd67c4df5e1f19961201ae906b06ad3f6be54dc54826",
+        "2026-11-18T15:58:30+00:00": "09ac2b99b8409905d80dab7da10c2001c4244558d275349c1889d65281fe9a96"
+      }
+    },
+    {
+      "day": "2026-11-19",
+      "session": "ASIA_PM",
+      "geometry_records": 94,
+      "distinct_cuts": 69,
+      "sample_hashes": {
+        "2026-11-20T01:01:00+00:00": "926366bbd862ad976c8f564d43997c2eebbcfd09e9578509200afa0bbd87564a",
+        "2026-11-20T02:28:30+00:00": "47839b93bd75f951c3d7111abfa1022480e38faf713892850b334bdf65ff2f48"
+      }
+    },
+    {
+      "day": "2026-11-19",
+      "session": "NY_AM",
+      "geometry_records": 74,
+      "distinct_cuts": 51,
+      "sample_hashes": {
+        "2026-11-19T14:30:00+00:00": "623f563cf5bc31f61970461513a000487734e2dde588ab1971c0b6456e1ad275",
+        "2026-11-19T15:50:30+00:00": "1378f0df79e38886fbd9045a4161e5a6aafda2f88299e87c9200f5b60e50af54"
+      }
+    },
+    {
+      "day": "2026-11-22",
+      "session": "ASIA_PM",
+      "geometry_records": 70,
+      "distinct_cuts": 53,
+      "sample_hashes": {
+        "2026-11-23T01:00:30+00:00": "104ea12ac47391cd0717777e1ac760db8b9b0584cab2ddd4bc33317769bcf74e",
+        "2026-11-23T02:25:30+00:00": "f1d3abdea66f83144c2cb32c2ea0fa5adaed9dc79f4c58d6542655a3a8bd8fc9"
+      }
+    },
+    {
+      "day": "2026-11-23",
+      "session": "ASIA_PM",
+      "geometry_records": 63,
+      "distinct_cuts": 49,
+      "sample_hashes": {
+        "2026-11-24T01:00:30+00:00": "fa344b675933cd45099e18c284240ba67177cb769eb848defa4ac6a5516860d2",
+        "2026-11-24T02:28:30+00:00": "9463a82ffd538a1ac2a3dee3fe05d6fc89e32aa8cbd716bfefa84d62234c11c5"
+      }
+    },
+    {
+      "day": "2026-11-23",
+      "session": "NY_AM",
+      "geometry_records": 70,
+      "distinct_cuts": 52,
+      "sample_hashes": {
+        "2026-11-23T14:32:00+00:00": "ee256f5bc6c48265a6eceb88dd6e35fc60f62eeec18c7a91a53f5b494716d570",
+        "2026-11-23T15:58:30+00:00": "c6c20100a8db19256e6cd78d242f1237ead33b7a6bb41e6ced66f93258b4ed63"
+      }
+    },
+    {
+      "day": "2026-11-24",
+      "session": "ASIA_PM",
+      "geometry_records": 81,
+      "distinct_cuts": 63,
+      "sample_hashes": {
+        "2026-11-25T01:01:00+00:00": "e535323630711083dda26686cfc49d41df261bf5c997e56a194e2c1a145f051e",
+        "2026-11-25T02:29:00+00:00": "bda9283aeb35496a645240ea8a49e9af3c574237a134aedcf2c2bcd854275108"
+      }
+    },
+    {
+      "day": "2026-11-24",
+      "session": "NY_AM",
+      "geometry_records": 86,
+      "distinct_cuts": 60,
+      "sample_hashes": {
+        "2026-11-24T14:30:30+00:00": "dd49bac510f6fc52c3c04f9232796406a981060f3197255b327253050d87b3ae",
+        "2026-11-24T15:59:30+00:00": "d5d07f5b6f27509c1fff1cedbdf1a61012acb69b3f6cf577f8c89a14d7116361"
+      }
+    },
+    {
+      "day": "2026-11-25",
+      "session": "NY_AM",
+      "geometry_records": 94,
+      "distinct_cuts": 61,
+      "sample_hashes": {
+        "2026-11-25T14:33:30+00:00": "2552c0f8e3e87c5c1226cd59b2c164341dd8fc60ba01bf4a327c3ccab9f293a4",
+        "2026-11-25T15:57:30+00:00": "367edf7163d2ec3c45ea7bdaf2b89b5edc957b89bc4855316854d952f337d7a8"
+      }
+    }
+  ],
+  "source_assertions_added": 0,
+  "source_selected_opportunities": 0,
+  "execution_authorized": false,
+  "untouched_holdout": false,
+  "backtest_trades": 0
+}
