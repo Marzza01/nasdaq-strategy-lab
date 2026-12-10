@@ -467,3 +467,7 @@ Section 176: v14 timing corrected to canonical evening Asia and NY AM source win
 ## Legacy schema compatibility review
 
 Section 177: read-only v14 adjudication and reservation compatibility diagnostics, canonical session/clock and provenance, null root assertions, no inferred execution or budget, 3 archived tables hash/count verified without relabel. 45 focused tests passed (10 new). Zero conversions, private ledger access or causal promotions. See Fede_2026_Legacy_Schema_Compatibility_Review_v1_2026-12-09.md.
+
+## Bound operational review context
+
+Section 178: common identity-bound manual review context for model/opportunity/account scope/instrument/feed/session/cutoff/duration; explicit account budget snapshot and condition bindings, no cross-context promotion. 51 focused tests passed (10 new), six synthetic model/session combinations. Three original cases abstain, zero source assertions. No legacy guard activation or authenticated account data. See Fede_2026_Bound_Operational_Review_Context_v1_2026-12-09.md.
