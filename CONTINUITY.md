@@ -686,3 +686,8 @@ Original efe08fd regression stopped at batch index 11: 444 executed, 443 passed,
 ## Full active regression - section 236
 
 Validated `2ac67f790b6e589fefe15712094ac05285598c28`: 2272 passed (2120 root, 152 active v14), 324 modules, 66/66 batches, zero failures/errors/skips/expected failures/unexpected successes. Existing Windows venv, warnings-as-errors; no independent clean-clone run. Report: `reports/fede_full_regression_section236_2026-12-10.json`. Matrix v73, all methodological statuses unchanged. Earlier failed regression preserved separately. Next priority: source-bounded B-2026 integration and outstanding VPR/BPR/M3 source evidence; independent market validation remains blocked. No live orders, performance certification, purchase or source promotion. Fabio and Hybrid paused.
+
+
+## Historical bound-review diagnostics - section 237
+
+6351 historical geometry records across 172 cadence windows, 8421 model-scoped bound contexts (2070 M1, 2070 M2, 4281 M3), all abstain with missing account, budget, day, execution and opportunity evidence. Diagnostic identities not actual accounts/opportunities; no source assertions, no historical replay. 19 focused tests passed (4 new). Matrix v74, statuses unchanged. Full regression 2272/2272 belongs to 2ac67f7, not new code. Fabio and Hybrid paused.
