@@ -1036,3 +1036,7 @@ Sections 161-166 integrated: source/engineering precedence reconciliation, chron
 ### 2026-12-09 - Source-case opportunity ledger review
 
 Section 167: all 3 documentary cases reviewed via integrated ledger/budget adapter; archived direct comparator reproduced exactly. Zero events/coverage assertions or source decisions added; 3 abstain_or_review, 0 ready. Explicit closure requirements and documentary evidence kept separate. 13 focused tests passed (4 new); original 2573 cohort unchanged. See Fede_2026_Source_Case_Ledger_Review_v1_2026-12-09.md.
+
+### 2026-12-09 - Local opportunity persistence
+
+Section 168: separate Day33 OpportunityStore SQLite v1 with application identity, required origin namespace, immutable date/session per origin ID, append-only revisions, evidence validation and original event offset. Existing supplied-fill DB unchanged. 27 focused tests passed (9 new), synthetic temp DB only. No auto import, P&L, causal ledger bridge, backup or UI. See Fede_Local_Opportunity_Store_v1_2026-12-09.md.

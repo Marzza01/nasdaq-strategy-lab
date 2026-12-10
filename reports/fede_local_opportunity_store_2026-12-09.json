@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "sqlite_application_id": 1179603024,
+  "input_hashes": {
+    "fede_day33_opportunity_review.py": "ded0d76b40c57d625ad969957430e8ee00a74bb7d4673d9f2949df7b2b033945",
+    "fede_local_journal_store.py": "7631a05d3f8fea9a981f5270fe267afcf65d7b30f9c383acf6bfd597ae33e0d6",
+    "reports/fede_day33_opportunity_review_2026-12-09.json": "5053067393b0995c5140d0db080bc6fea804c368e398a9b8240b6730bb2abb07"
+  },
+  "storage": "separate private SQLite data/local/fede_opportunities.sqlite3",
+  "identity": "origin + opportunity_id; immutable civil date/session within namespace",
+  "origins": [
+    "source_example",
+    "simulation",
+    "personal_report"
+  ],
+  "explicit_origin_queries": true,
+  "raw_event_offset_preserved": true,
+  "revision_checksums": true,
+  "optimistic_concurrency": true,
+  "existing_journal_schema_unchanged": true,
+  "source_examples_auto_imported": false,
+  "actual_user_db_created": false,
+  "ui_integrated": false,
+  "limits": [
+    "caller-supplied evidence; not authenticated",
+    "no semantic duplicate detection across origins",
+    "not encrypted or tamper-proof; tail deletion not detected",
+    "no account namespace or backup manager",
+    "no actual fill/PNL aggregation or 2026 causal ledger bridge"
+  ],
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
