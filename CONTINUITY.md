@@ -696,3 +696,8 @@ Validated `2ac67f790b6e589fefe15712094ac05285598c28`: 2272 passed (2120 root, 15
 ## Cutoff-only historical review export - section 238
 
 Section 238: cutoff-only observed review export, 6351 geometry records across 4661 distinct session cutoffs, 172 independent sampled cutoff reconstructions. No source assertions or execution. All methodology statuses unchanged. Reviewer-facing packets contain only completed bars and observed geometry through cutoff, no future totals or full-window hash. Minute bars floor to last complete minute. Reconstruct current geometry/context from prefix; canonical JSON digest fixes initial tuple/list representation mismatch. 19 focused tests passed (5 new), including future mutation/removal and tampering. Report samples, not exhaustive reconstruction at every cut; exports local only. Full regression remains tied to 2ac67f7. Matrix v75. Fabio and Hybrid paused.
+
+
+## Complete visible geometry inventory - section 239
+
+Cutoff review now reconstructs all visible comparator records from completed bars in both cadences, including cadence without current event, and requires exact equality before returning packet. Prior record omission, duplication, altered identity/comparator/model/hash, and cross-cadence omission rejected. 21 focused tests passed (2 new); section 238 report reproduced including 172 first/last sample hashes, unchanged. Not exhaustive execution at 4661 cuts; prior context snapshots not independently rebuilt at every earlier record, current context remains independently verified. No source assertions or execution. Matrix v76, statuses unchanged; full regression belongs to 2ac67f7. Fabio and Hybrid paused.

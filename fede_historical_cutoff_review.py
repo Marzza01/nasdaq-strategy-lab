@@ -48,6 +48,23 @@ def load_windows():
         if len({p["record_id"] for p,x in packets})!=len(packets):raise ValueError("Duplicate record")
         yield t,packets
 
+def visible_from_events(t,sec,ev):
+    """Reconstruct the complete visible comparator inventory from completed bars."""
+    groups=defaultdict(list)
+    for e in ev:
+        if e["kind"] not in ("ifvg_first_wick","ifvg_first_strict_close"):
+            continue
+        if not t.start.isoformat()<=e["available_at"]<t.end.isoformat():
+            continue
+        groups[(e["available_at"],e["reference_index"],e["side"])].append(e["kind"])
+    out=[]
+    for (at,ref,side),policies in groups.items():
+        i=dict(day=t.day.isoformat(),session=t.session,seconds=sec,cut=at,gap_index=ref,side=side)
+        out.append(dict(record_id=digest(i),identity=i,comparators=sorted(policies),
+            candidate_models=["M1","M2"] if sec==60 else ["M3"]))
+    return out
+
+
 def review_at(t,packets,cut):
     cut=clock(cut)
     if not t.start<=cut<t.end or (cut-t.start)%timedelta(seconds=30):raise ValueError("In-window 30s cutoff required")
@@ -61,7 +78,7 @@ def review_at(t,packets,cut):
     if not current:raise ValueError("No geometry at this cutoff")
     # No future total or full-window hash in reviewer-facing packet.
     visible.sort(key=lambda r:(r["identity"]["cut"],r["identity"]["seconds"],r["record_id"]))
-    cadences={}; verified=[]
+    cadences={}; verified=[]; reconstructed=[]
     for sec in (30,60):
         step=timedelta(seconds=sec)
         last=t.start+((cut-t.start)//step)*step
@@ -69,8 +86,10 @@ def review_at(t,packets,cut):
         cadences[str(sec)]=dict(completed_through=last.isoformat(),prefix_sha256=v["prefix_sha256"],
             bars=[[b.start.isoformat(),*[ticks(getattr(b,k)) for k in ("open","high","low","close")],vol] for b,vol in zip(bars,v["volume"])])
         relevant=[(p,x) for p,x in current if p["identity"]["seconds"]==sec]
+        ev=events(bars,sec)
+        reconstructed.extend(visible_from_events(t,sec,ev))
         if not relevant:continue
-        ev=events(bars,sec);liq=liquidity(bars,ev);poi=zones(bars,sec);n=len(bars)-1
+        liq=liquidity(bars,ev);poi=zones(bars,sec);n=len(bars)-1
         for p,x in relevant:
             i=p["identity"]
             if last!=cut or digest(snapshot(bars,n,i["side"],liq,poi))!=digest(x):raise ValueError("Independent cutoff context mismatch")
@@ -81,6 +100,8 @@ def review_at(t,packets,cut):
             verified.append(dict(record=p,context=x,diagnostics=diagnostics,
                 reviewer_conditions={m:{f:None for f in fields} for m,fields in p["unresolved_conditions"].items()},
                 reviewer_source_evidence=None,reviewer_opportunity_decision=None))
+    reconstructed.sort(key=lambda r:(r["identity"]["cut"],r["identity"]["seconds"],r["record_id"]))
+    if reconstructed!=visible:raise ValueError("Incomplete or altered visible geometry inventory")
     if len(verified)!=len(current):raise ValueError("Current record loss")
     payload=dict(kind=KIND,day=t.day.isoformat(),session=t.session,cut=cut.isoformat(),
         price_unit="quarter_point_ticks",bar_columns=["start_utc","open","high","low","close","volume"],
