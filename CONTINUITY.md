@@ -647,3 +647,8 @@ Reopened three frames, approximate extrema for one Dec14 SPX candidate pair. Inv
 ## Historical context review - section 215
 
 6351 cutoff-only geometry records, 2044 dual comparator, 1916 with all three research contexts. Prior opposite reclaim is non-discriminating (6351/6351). 835 prefix-context checks agree; no source model/opportunity, target or POI selected. 15 focused tests passed (4 new), matrix v66. Private context cache ignored. No purchase or performance. Fabio paused.
+
+
+## Historical liquidity relevance - section 216
+
+6351 unresolved packets; 1873 recent15+prior aligned POI+strict target, 268 pre-session range reclaim+POI+target. No source filter selected. 344 sampled prefix checks agree; 8 focused tests passed (5 new), corrected opening boundary. Matrix v67; no source promotion, purchases, backtest or execution. Fabio paused.
