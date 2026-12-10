@@ -1,0 +1,3308 @@
+{
+  "kind": "observed_previously_exposed_research",
+  "parent_sequence_sha256": "7123abf72e023ef37421393d98a6d77d7e3755616f9f02d4af24c3aa10a4269e",
+  "windows": 86,
+  "reviewed_records": 6351,
+  "all_records_abstain": true,
+  "blocker_counts": {
+    "session_trade_status_unresolved": 6351,
+    "day_conditions_unresolved": 6351,
+    "trigger_data_not_reconciled": 6351,
+    "opportunity_review_unresolved": 6351
+  },
+  "counts_by_comparator": {
+    "ifvg_first_wick": {
+      "windows": 86,
+      "any_proxy": 63,
+      "multi_model_windows": 27,
+      "all_three_windows": 5,
+      "m3_earlier_windows": 7,
+      "windows_with_same_cut": 15,
+      "distinct_proxy_cuts": 308,
+      "multi_model_same_cut": 38,
+      "same_side_multi_model_cuts": 38,
+      "opposite_side_multi_model_cuts": 1,
+      "windows_with_M1": 47,
+      "windows_with_M2": 25,
+      "windows_with_M3": 23
+    },
+    "ifvg_first_strict_close": {
+      "windows": 86,
+      "any_proxy": 56,
+      "multi_model_windows": 27,
+      "all_three_windows": 4,
+      "m3_earlier_windows": 5,
+      "windows_with_same_cut": 16,
+      "distinct_proxy_cuts": 281,
+      "multi_model_same_cut": 42,
+      "same_side_multi_model_cuts": 42,
+      "opposite_side_multi_model_cuts": 0,
+      "windows_with_M1": 45,
+      "windows_with_M2": 25,
+      "windows_with_M3": 17
+    }
+  },
+  "first_model_set_differs_windows": 11,
+  "rows": [
+    {
+      "day": "2026-09-15",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-16",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-16",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-09-16T13:37:00+00:00"
+          },
+          "record_counts": {
+            "M1": 3
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-17",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-17",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-09-17T14:49:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-09-17T14:28:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-18",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-09-18T13:46:00+00:00",
+            "M3": "2026-09-18T14:56:30+00:00"
+          },
+          "record_counts": {
+            "M3": 2,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 3,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-09-18T13:46:00+00:00",
+            "M3": "2026-09-18T14:58:30+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-20",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-09-21T00:13:00+00:00",
+            "M1": "2026-09-21T00:22:00+00:00"
+          },
+          "record_counts": {
+            "M2": 2,
+            "M1": 2
+          },
+          "distinct_proxy_cuts": 3,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-09-21T00:13:00+00:00",
+            "M1": "2026-09-21T00:22:00+00:00"
+          },
+          "record_counts": {
+            "M2": 2,
+            "M1": 2
+          },
+          "distinct_proxy_cuts": 3,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-21",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-22",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-09-23T01:28:30+00:00"
+          },
+          "record_counts": {
+            "M3": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-22",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-09-22T13:59:00+00:00"
+          },
+          "record_counts": {
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-23",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-23",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-24",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-09-25T00:06:00+00:00",
+            "M2": "2026-09-25T00:12:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": true
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-09-25T00:12:00+00:00"
+          },
+          "record_counts": {
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-24",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-09-24T14:01:00+00:00"
+          },
+          "record_counts": {
+            "M1": 6
+          },
+          "distinct_proxy_cuts": 5,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-09-24T14:05:00+00:00"
+          },
+          "record_counts": {
+            "M1": 6
+          },
+          "distinct_proxy_cuts": 5,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-25",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-09-25T13:43:00+00:00",
+            "M1": "2026-09-25T13:57:00+00:00"
+          },
+          "record_counts": {
+            "M2": 1,
+            "M1": 8
+          },
+          "distinct_proxy_cuts": 8,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-09-25T13:44:00+00:00",
+            "M1": "2026-09-25T13:58:00+00:00"
+          },
+          "record_counts": {
+            "M2": 1,
+            "M1": 7
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-27",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-09-28T00:47:30+00:00",
+            "M1": "2026-09-28T00:49:00+00:00",
+            "M2": "2026-09-28T00:56:00+00:00"
+          },
+          "record_counts": {
+            "M3": 8,
+            "M1": 7,
+            "M2": 3
+          },
+          "distinct_proxy_cuts": 13,
+          "multi_model_same_cut": 4,
+          "same_side_multi_model_cuts": 4,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": true,
+          "m3_before_any_m1_m2": true
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-09-28T00:48:00+00:00",
+            "M1": "2026-09-28T00:49:00+00:00",
+            "M2": "2026-09-28T00:56:00+00:00"
+          },
+          "record_counts": {
+            "M3": 7,
+            "M1": 7,
+            "M2": 3
+          },
+          "distinct_proxy_cuts": 10,
+          "multi_model_same_cut": 4,
+          "same_side_multi_model_cuts": 4,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": true,
+          "m3_before_any_m1_m2": true
+        }
+      }
+    },
+    {
+      "day": "2026-09-28",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-09-28T13:33:00+00:00",
+            "M2": "2026-09-28T14:53:00+00:00"
+          },
+          "record_counts": {
+            "M1": 6,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 5,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-09-28T13:33:00+00:00",
+            "M2": "2026-09-28T14:55:00+00:00"
+          },
+          "record_counts": {
+            "M1": 5,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 5,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-29",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-09-30T00:27:30+00:00"
+          },
+          "record_counts": {
+            "M3": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-09-30T00:27:30+00:00"
+          },
+          "record_counts": {
+            "M3": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-29",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-09-29T14:21:00+00:00"
+          },
+          "record_counts": {
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-09-29T14:21:00+00:00"
+          },
+          "record_counts": {
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-09-30",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-10-01T00:20:30+00:00",
+            "M2": "2026-10-01T00:23:00+00:00",
+            "M1": "2026-10-01T01:05:00+00:00"
+          },
+          "record_counts": {
+            "M3": 6,
+            "M2": 4,
+            "M1": 3
+          },
+          "distinct_proxy_cuts": 11,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": true,
+          "m3_before_any_m1_m2": true
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-10-01T00:20:30+00:00",
+            "M2": "2026-10-01T00:23:00+00:00",
+            "M1": "2026-10-01T01:09:00+00:00"
+          },
+          "record_counts": {
+            "M3": 6,
+            "M2": 4,
+            "M1": 5
+          },
+          "distinct_proxy_cuts": 12,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": true,
+          "m3_before_any_m1_m2": true
+        }
+      }
+    },
+    {
+      "day": "2026-09-30",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-09-30T13:49:00+00:00"
+          },
+          "record_counts": {
+            "M1": 7
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-09-30T13:32:00+00:00"
+          },
+          "record_counts": {
+            "M1": 9
+          },
+          "distinct_proxy_cuts": 8,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-01",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-10-01T13:35:00+00:00",
+            "M3": "2026-10-01T14:50:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-10-01T13:36:00+00:00",
+            "M3": "2026-10-01T14:50:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-04",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-05",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-06T00:32:00+00:00"
+          },
+          "record_counts": {
+            "M1": 3
+          },
+          "distinct_proxy_cuts": 3,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-06T00:32:00+00:00"
+          },
+          "record_counts": {
+            "M1": 3
+          },
+          "distinct_proxy_cuts": 3,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-05",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-10-05T14:42:00+00:00",
+            "M2": "2026-10-05T14:47:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": true
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-10-05T14:42:30+00:00",
+            "M2": "2026-10-05T14:50:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": true
+        }
+      }
+    },
+    {
+      "day": "2026-10-06",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-07T01:16:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-07T01:24:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-06",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-06T13:36:00+00:00"
+          },
+          "record_counts": {
+            "M1": 6
+          },
+          "distinct_proxy_cuts": 5,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-06T13:39:00+00:00"
+          },
+          "record_counts": {
+            "M1": 6
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-07",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-07",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-07T14:32:00+00:00"
+          },
+          "record_counts": {
+            "M1": 3
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-07T14:32:00+00:00",
+            "M2": "2026-10-07T14:41:00+00:00"
+          },
+          "record_counts": {
+            "M1": 3,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 3,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-08",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-09T00:03:00+00:00",
+            "M3": "2026-10-09T00:41:30+00:00"
+          },
+          "record_counts": {
+            "M3": 7,
+            "M1": 10
+          },
+          "distinct_proxy_cuts": 15,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-09T00:03:00+00:00",
+            "M3": "2026-10-09T00:41:30+00:00"
+          },
+          "record_counts": {
+            "M3": 7,
+            "M1": 9
+          },
+          "distinct_proxy_cuts": 14,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-08",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-08T13:34:00+00:00"
+          },
+          "record_counts": {
+            "M1": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-08T13:35:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-09",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-10-09T14:21:00+00:00"
+          },
+          "record_counts": {
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-10-09T14:22:00+00:00"
+          },
+          "record_counts": {
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-13T00:18:00+00:00"
+          },
+          "record_counts": {
+            "M1": 9
+          },
+          "distinct_proxy_cuts": 8,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-13T00:18:00+00:00"
+          },
+          "record_counts": {
+            "M1": 9
+          },
+          "distinct_proxy_cuts": 8,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-13",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-14T00:17:00+00:00",
+            "M3": "2026-10-14T01:24:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M1": 4
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-14T00:21:00+00:00",
+            "M3": "2026-10-14T01:24:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M1": 4
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-13",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-10-13T14:55:30+00:00"
+          },
+          "record_counts": {
+            "M3": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-10-13T14:56:30+00:00"
+          },
+          "record_counts": {
+            "M3": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-14",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-15T00:11:00+00:00"
+          },
+          "record_counts": {
+            "M1": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-15T00:11:00+00:00"
+          },
+          "record_counts": {
+            "M1": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-14",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-14T13:45:00+00:00"
+          },
+          "record_counts": {
+            "M1": 4
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-14T13:52:00+00:00"
+          },
+          "record_counts": {
+            "M1": 4
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-15",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-16T00:18:00+00:00"
+          },
+          "record_counts": {
+            "M1": 4
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-16T00:18:00+00:00"
+          },
+          "record_counts": {
+            "M1": 3
+          },
+          "distinct_proxy_cuts": 3,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-15",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-15T14:19:00+00:00",
+            "M2": "2026-10-15T14:33:00+00:00"
+          },
+          "record_counts": {
+            "M1": 3,
+            "M2": 2
+          },
+          "distinct_proxy_cuts": 3,
+          "multi_model_same_cut": 2,
+          "same_side_multi_model_cuts": 2,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-15T14:20:00+00:00",
+            "M2": "2026-10-15T14:34:00+00:00"
+          },
+          "record_counts": {
+            "M1": 4,
+            "M2": 3
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 3,
+          "same_side_multi_model_cuts": 3,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-16",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-10-16T13:49:00+00:00"
+          },
+          "record_counts": {
+            "M2": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-10-16T13:49:00+00:00"
+          },
+          "record_counts": {
+            "M2": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-18",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-19",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1",
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-20T00:41:00+00:00",
+            "M2": "2026-10-20T00:41:00+00:00"
+          },
+          "record_counts": {
+            "M1": 4,
+            "M2": 2
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 2,
+          "same_side_multi_model_cuts": 2,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1",
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-20T00:41:00+00:00",
+            "M2": "2026-10-20T00:41:00+00:00"
+          },
+          "record_counts": {
+            "M1": 4,
+            "M2": 2
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 2,
+          "same_side_multi_model_cuts": 2,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-19",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-19T13:42:00+00:00",
+            "M2": "2026-10-19T14:43:00+00:00"
+          },
+          "record_counts": {
+            "M1": 7,
+            "M2": 2
+          },
+          "distinct_proxy_cuts": 7,
+          "multi_model_same_cut": 2,
+          "same_side_multi_model_cuts": 2,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-19T13:44:00+00:00",
+            "M2": "2026-10-19T14:41:00+00:00"
+          },
+          "record_counts": {
+            "M1": 5,
+            "M2": 3
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 2,
+          "same_side_multi_model_cuts": 2,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-20",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-20T14:42:00+00:00"
+          },
+          "record_counts": {
+            "M1": 2
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-20T14:42:00+00:00"
+          },
+          "record_counts": {
+            "M1": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-21",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-22T00:14:00+00:00",
+            "M3": "2026-10-22T00:23:30+00:00"
+          },
+          "record_counts": {
+            "M3": 3,
+            "M1": 8
+          },
+          "distinct_proxy_cuts": 10,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-22T00:14:00+00:00",
+            "M3": "2026-10-22T00:24:30+00:00"
+          },
+          "record_counts": {
+            "M3": 3,
+            "M1": 8
+          },
+          "distinct_proxy_cuts": 10,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-21",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-21T14:26:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-21T14:26:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-22",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-23T00:22:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-22",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-23",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-23T13:34:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-23T13:36:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-25",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-26T00:14:00+00:00",
+            "M3": "2026-10-26T00:32:00+00:00",
+            "M2": "2026-10-26T00:36:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M1": 7,
+            "M2": 4
+          },
+          "distinct_proxy_cuts": 8,
+          "multi_model_same_cut": 4,
+          "same_side_multi_model_cuts": 4,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": true,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-26T00:14:00+00:00",
+            "M2": "2026-10-26T00:39:00+00:00"
+          },
+          "record_counts": {
+            "M1": 8,
+            "M2": 5
+          },
+          "distinct_proxy_cuts": 8,
+          "multi_model_same_cut": 5,
+          "same_side_multi_model_cuts": 5,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-26",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-10-27T00:13:00+00:00",
+            "M3": "2026-10-27T01:12:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M2": 5
+          },
+          "distinct_proxy_cuts": 5,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-10-27T00:36:00+00:00",
+            "M3": "2026-10-27T01:12:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M2": 3
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-26",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-10-26T13:31:00+00:00",
+            "M1": "2026-10-26T14:29:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": true
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-27",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-27",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-27T14:02:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-28",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-28",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-28T14:01:00+00:00"
+          },
+          "record_counts": {
+            "M1": 6
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-28T13:37:00+00:00"
+          },
+          "record_counts": {
+            "M1": 7
+          },
+          "distinct_proxy_cuts": 7,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-29",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-30T00:09:00+00:00"
+          },
+          "record_counts": {
+            "M1": 7
+          },
+          "distinct_proxy_cuts": 7,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-10-30T00:09:00+00:00"
+          },
+          "record_counts": {
+            "M1": 8
+          },
+          "distinct_proxy_cuts": 7,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-10-29",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-01",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-02",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-03",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-03T14:53:00+00:00",
+            "M3": "2026-11-03T14:57:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M1": 9
+          },
+          "distinct_proxy_cuts": 10,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-03T14:43:00+00:00"
+          },
+          "record_counts": {
+            "M1": 11
+          },
+          "distinct_proxy_cuts": 10,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-04",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-11-05T01:41:00+00:00",
+            "M3": "2026-11-05T02:12:00+00:00"
+          },
+          "record_counts": {
+            "M3": 6,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-11-05T01:42:00+00:00",
+            "M3": "2026-11-05T02:14:30+00:00"
+          },
+          "record_counts": {
+            "M3": 6,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 5,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-04",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-11-04T15:32:00+00:00",
+            "M1": "2026-11-04T15:40:00+00:00"
+          },
+          "record_counts": {
+            "M3": 9,
+            "M1": 5
+          },
+          "distinct_proxy_cuts": 12,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": true
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-11-04T15:32:00+00:00",
+            "M1": "2026-11-04T15:41:00+00:00"
+          },
+          "record_counts": {
+            "M3": 10,
+            "M1": 5
+          },
+          "distinct_proxy_cuts": 11,
+          "multi_model_same_cut": 2,
+          "same_side_multi_model_cuts": 2,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": true
+        }
+      }
+    },
+    {
+      "day": "2026-11-05",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-06T01:15:00+00:00",
+            "M2": "2026-11-06T02:18:00+00:00"
+          },
+          "record_counts": {
+            "M1": 7,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-06T01:15:00+00:00",
+            "M2": "2026-11-06T02:18:00+00:00"
+          },
+          "record_counts": {
+            "M1": 7,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-05",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-08",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-09",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-10T01:07:00+00:00"
+          },
+          "record_counts": {
+            "M1": 7
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-10T01:07:00+00:00"
+          },
+          "record_counts": {
+            "M1": 6
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-10",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-11T01:12:00+00:00"
+          },
+          "record_counts": {
+            "M1": 4
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-11T01:12:00+00:00"
+          },
+          "record_counts": {
+            "M1": 4
+          },
+          "distinct_proxy_cuts": 4,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-11",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-12T01:39:00+00:00"
+          },
+          "record_counts": {
+            "M1": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-12T01:39:00+00:00",
+            "M2": "2026-11-12T01:47:00+00:00"
+          },
+          "record_counts": {
+            "M1": 2,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-11",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-11T15:10:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-11T15:10:00+00:00"
+          },
+          "record_counts": {
+            "M1": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-11-13T01:07:30+00:00",
+            "M1": "2026-11-13T01:09:00+00:00",
+            "M2": "2026-11-13T01:13:00+00:00"
+          },
+          "record_counts": {
+            "M3": 11,
+            "M1": 11,
+            "M2": 3
+          },
+          "distinct_proxy_cuts": 19,
+          "multi_model_same_cut": 4,
+          "same_side_multi_model_cuts": 4,
+          "opposite_side_multi_model_cuts": 1,
+          "all_three_present": true,
+          "m3_before_any_m1_m2": true
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-11-13T01:07:30+00:00",
+            "M1": "2026-11-13T01:11:00+00:00",
+            "M2": "2026-11-13T01:37:00+00:00"
+          },
+          "record_counts": {
+            "M3": 9,
+            "M1": 10,
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 15,
+          "multi_model_same_cut": 3,
+          "same_side_multi_model_cuts": 3,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": true,
+          "m3_before_any_m1_m2": true
+        }
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-15",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M3"
+          ],
+          "first_cut_by_model": {
+            "M3": "2026-11-17T02:18:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-17",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-18",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-19T01:05:00+00:00",
+            "M3": "2026-11-19T01:55:00+00:00",
+            "M2": "2026-11-19T02:16:00+00:00"
+          },
+          "record_counts": {
+            "M3": 8,
+            "M1": 14,
+            "M2": 2
+          },
+          "distinct_proxy_cuts": 20,
+          "multi_model_same_cut": 3,
+          "same_side_multi_model_cuts": 3,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": true,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-19T01:05:00+00:00",
+            "M3": "2026-11-19T01:55:30+00:00",
+            "M2": "2026-11-19T02:16:00+00:00"
+          },
+          "record_counts": {
+            "M3": 8,
+            "M1": 13,
+            "M2": 2
+          },
+          "distinct_proxy_cuts": 16,
+          "multi_model_same_cut": 3,
+          "same_side_multi_model_cuts": 3,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": true,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-18",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-18T14:56:00+00:00"
+          },
+          "record_counts": {
+            "M1": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-18T14:56:00+00:00"
+          },
+          "record_counts": {
+            "M1": 3
+          },
+          "distinct_proxy_cuts": 3,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-19",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1",
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-20T01:28:00+00:00",
+            "M2": "2026-11-20T01:28:00+00:00"
+          },
+          "record_counts": {
+            "M1": 7,
+            "M2": 7
+          },
+          "distinct_proxy_cuts": 7,
+          "multi_model_same_cut": 7,
+          "same_side_multi_model_cuts": 7,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1",
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-20T01:28:00+00:00",
+            "M2": "2026-11-20T01:28:00+00:00"
+          },
+          "record_counts": {
+            "M1": 8,
+            "M2": 8
+          },
+          "distinct_proxy_cuts": 8,
+          "multi_model_same_cut": 8,
+          "same_side_multi_model_cuts": 8,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-19",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-22",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-23T01:12:00+00:00",
+            "M3": "2026-11-23T01:55:30+00:00"
+          },
+          "record_counts": {
+            "M3": 2,
+            "M1": 5
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-23T01:12:00+00:00",
+            "M3": "2026-11-23T01:55:30+00:00"
+          },
+          "record_counts": {
+            "M3": 3,
+            "M1": 4
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-23",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M2"
+          ],
+          "first_cut_by_model": {
+            "M2": "2026-11-24T01:46:00+00:00"
+          },
+          "record_counts": {
+            "M2": 1
+          },
+          "distinct_proxy_cuts": 1,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-23",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-23T14:46:00+00:00",
+            "M2": "2026-11-23T15:01:00+00:00"
+          },
+          "record_counts": {
+            "M1": 8,
+            "M2": 5
+          },
+          "distinct_proxy_cuts": 7,
+          "multi_model_same_cut": 4,
+          "same_side_multi_model_cuts": 4,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-23T14:50:00+00:00",
+            "M2": "2026-11-23T15:02:00+00:00"
+          },
+          "record_counts": {
+            "M1": 7,
+            "M2": 5
+          },
+          "distinct_proxy_cuts": 6,
+          "multi_model_same_cut": 4,
+          "same_side_multi_model_cuts": 4,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-24",
+      "session": "ASIA_PM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-25T01:17:00+00:00"
+          },
+          "record_counts": {
+            "M1": 8
+          },
+          "distinct_proxy_cuts": 8,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-25T01:17:00+00:00"
+          },
+          "record_counts": {
+            "M1": 7
+          },
+          "distinct_proxy_cuts": 7,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-24",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-24T14:35:00+00:00"
+          },
+          "record_counts": {
+            "M1": 2
+          },
+          "distinct_proxy_cuts": 2,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [],
+          "first_cut_by_model": {},
+          "record_counts": {},
+          "distinct_proxy_cuts": 0,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    },
+    {
+      "day": "2026-11-25",
+      "session": "NY_AM",
+      "stats": {
+        "ifvg_first_wick": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-25T15:09:00+00:00"
+          },
+          "record_counts": {
+            "M1": 9
+          },
+          "distinct_proxy_cuts": 9,
+          "multi_model_same_cut": 0,
+          "same_side_multi_model_cuts": 0,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        },
+        "ifvg_first_strict_close": {
+          "first_models": [
+            "M1"
+          ],
+          "first_cut_by_model": {
+            "M1": "2026-11-25T15:09:00+00:00",
+            "M3": "2026-11-25T15:39:00+00:00"
+          },
+          "record_counts": {
+            "M3": 1,
+            "M1": 8
+          },
+          "distinct_proxy_cuts": 8,
+          "multi_model_same_cut": 1,
+          "same_side_multi_model_cuts": 1,
+          "opposite_side_multi_model_cuts": 0,
+          "all_three_present": false,
+          "m3_before_any_m1_m2": false
+        }
+      }
+    }
+  ],
+  "configuration_policy": "union of previously declared alternatives, not a selected filter",
+  "first_observation_is_not_opportunity_or_persistence": true,
+  "source_filter_selected": null,
+  "source_assertions_added": 0,
+  "source_selected_opportunities": 0,
+  "execution_authorized": false,
+  "untouched_holdout": false,
+  "backtest_trades": 0
+}

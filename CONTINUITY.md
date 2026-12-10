@@ -657,3 +657,8 @@ Reopened three frames, approximate extrema for one Dec14 SPX candidate pair. Inv
 ## Source-scoped scenario alternatives - section 217
 
 Reopened definitive-2026 captions; 2070 minute and 4281 half-minute records compared. M1 two pre-open levels+contact 286/327/353; M2 ordered structure/contact 28/37/15/6; M3 destination+contact+reclaim 298/190/97, local opposing structure with 3m destination 69/68/25/1. No adopted rule or source opportunity. 344 prefix feature checks agree, 6 focused tests passed (4 new), matrix v68. No purchase, performance or execution. Fabio paused.
+
+
+## Historical coexistence and abstention - section 218
+
+86 windows, 6351 records checked against prior hashes and manual review contract; all abstain. Wick/strict union proxies: 27/27 multi-model windows, 38/42 simultaneous cuts, first model set differs in 11 windows. No source precedence or opportunity selected. 21 focused tests passed (4 new), matrix v69. No purchase, backtest or execution. Fabio paused.
