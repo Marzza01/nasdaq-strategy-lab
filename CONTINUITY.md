@@ -652,3 +652,8 @@ Reopened three frames, approximate extrema for one Dec14 SPX candidate pair. Inv
 ## Historical liquidity relevance - section 216
 
 6351 unresolved packets; 1873 recent15+prior aligned POI+strict target, 268 pre-session range reclaim+POI+target. No source filter selected. 344 sampled prefix checks agree; 8 focused tests passed (5 new), corrected opening boundary. Matrix v67; no source promotion, purchases, backtest or execution. Fabio paused.
+
+
+## Source-scoped scenario alternatives - section 217
+
+Reopened definitive-2026 captions; 2070 minute and 4281 half-minute records compared. M1 two pre-open levels+contact 286/327/353; M2 ordered structure/contact 28/37/15/6; M3 destination+contact+reclaim 298/190/97, local opposing structure with 3m destination 69/68/25/1. No adopted rule or source opportunity. 344 prefix feature checks agree, 6 focused tests passed (4 new), matrix v68. No purchase, performance or execution. Fabio paused.
