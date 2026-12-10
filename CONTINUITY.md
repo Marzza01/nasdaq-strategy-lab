@@ -547,3 +547,8 @@ Original video and caption hashes matched. 12 new and four retained frames direc
 ## Aug20 session coexistence and budget controls - section 194
 
 Original captions reopened/hash matched. Actual 09:55 ledger remains unknown; 24 synthetic controls verify earlier missed versus rejected versus taken and native-data blockers through real adapter. Only two fully hypothetical positive controls reach manual review, never execution. 56 focused tests passed (7 new). See Fede_2026_Aug20_Session_Coexistence_v1_2026-12-10.md. B-2026 blocked; Fabio paused.
+
+
+## Position lifecycle and session budget reconciliation - section 195
+
+Bound supplied MNQ entry/exit/optional stop amendment to later same-session ledger with identity, timing and budget hash. Entry consumes reported slot even if ledger link missing; partial/TP/SL/BE/manual full exit never releases it under conservative policy. Closure reason supplied separately. 51 focused tests passed (11 new), 79 new since last full regression. See Fede_2026_Position_Budget_Lifecycle_v1_2026-12-10.md. No source lifecycle promoted. B-2026 blocked; Fabio paused.
