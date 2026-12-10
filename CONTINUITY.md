@@ -582,3 +582,8 @@ Bound 30s prefix geometry and separate managed synthetic replay implemented, bot
 ## Mixed synthetic cohort budget - section 202
 
 M1/M2 and M3 share one SQLite transaction and budget across cadences; 142 focused tests passed (11 new). Matrix v53. Frozen chronological cohort, source adjudication, original M3 data and independent performance remain unresolved. Fabio paused.
+
+
+## Frozen chronological synthetic cohorts - section 203
+
+Common tape, preflight manifest and canonical order for mixed-cadence synthetic cases. Same-clock and unresolved later same-day decisions blocked conservatively. 154 focused tests passed (12 new). Matrix v54. Historical opportunity completeness, original M3 data and performance remain unresolved. Fabio paused.
