@@ -1,0 +1,32 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "source_passages": {
+    "17:51-18:07": "Habitual intermediate-reference stop move, not universal mandatory move or exact price.",
+    "15:11": "Illustrative possible added contract and adjusted stop, not confirmed scale-in schedule.",
+    "20:05": "0.5-0.7 percent per trade and one daily or one per session plan; no partial schedule specified."
+  },
+  "input_hashes": {
+    "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md": "90d74398d93b65da2962a99a784b919ad08c3830fa085d9c5305ed59ef47fa50",
+    "reports/fede_2026_management_event_review_2026-12-08.json": "0bd54cd1cf43d58030777b9a5495bf63feb7db48751fdb55baa93de8f3f72402",
+    "reports/fede_2026_m1_m2_joint_geometry_2026-12-10.json": "7e1303117fe8d61cbc76de523444fc45e7397415026a4a71461ceb850d898574",
+    "fede_2026_management_event_review.py": "1f8b3f2421f7cc57816e111bf0957cc0339470685e1bf087d9f2552cf1c95be5",
+    "fede_day17_19_execution_review.py": "23ff6a1aa4cfa582f0c0030b28bd3c612187db9bdabc11401de779b998b8f9ea"
+  },
+  "management_optional": true,
+  "actual_event_inputs": {
+    "entry_fill": null,
+    "intermediate_touch": null,
+    "move_decision": null,
+    "amendment_request": null,
+    "amendment_acknowledged": null,
+    "exit_fill": null
+  },
+  "source_partial_schedule_confirmed": false,
+  "source_stop_destination_confirmed": false,
+  "supported": "one full MNQ entry, supplied distinct partial/full exits, one optional stop amendment",
+  "source_rules_promoted": 0,
+  "actual_trades_inferred": 0,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

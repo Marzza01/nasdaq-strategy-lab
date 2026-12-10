@@ -1088,3 +1088,7 @@ Section 179: original M3 subminute acquisition specification, 9 repository Parqu
 ### 2026-12-10 - M1/M2 joint geometry
 
 Section 180: joint M1/M2 POI, sweep, trigger and target chronology on bounded NQ/MNQ prefixes with matching prior hashes. 12 M1 combinations across feeds, only one per feed has both pre-breach gap availability and pivot confirmation under comparator convention; M2 wick observable 09:46 vs close 09:47, targets ahead and ordered. 21 tests passed (6 new). No source selection, trigger rule or actual trades inferred. See Fede_2026_M1_M2_Joint_Geometry_v1_2026-12-10.md.
+
+### 2026-12-10 - Position management integration
+
+Section 181: optional management chain integrated with supplied MNQ partial/full fill accounting, remaining quantities, plan evidence, same-clock and late-fill guards, no automatic amendment or inferred broker protection. 26 focused tests passed (9 new). Source stop destination/partial schedule unknown, zero actual source trades or new backtests. See Fede_2026_Position_Management_Integration_v1_2026-12-10.md.
