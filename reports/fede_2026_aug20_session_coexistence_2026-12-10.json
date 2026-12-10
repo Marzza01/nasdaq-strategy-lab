@@ -1,0 +1,613 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "parent_sha256": "f43c21fa7cfc60baa8dbaf78327cd3abd8bdb04478d1e2af3398a6b1e171286f",
+  "caption_sha256_reviewed": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "caption_windows_seconds": [
+    [
+      710,
+      735
+    ],
+    [
+      801,
+      809
+    ],
+    [
+      965,
+      995
+    ],
+    [
+      1211,
+      1232
+    ]
+  ],
+  "actual_source_review": {
+    "prior_comparator_ids": {
+      "NQ": "6c253a730e861b7f40363072367a8ce3db3e4afef2ed706aeb9eb35734a00f4c",
+      "MNQ": "1490d2d4b75248c08aa169d1c70eadd5b903642a8e6f76275158a62be7cef179"
+    },
+    "source_model": null,
+    "source_execution": null,
+    "model_states": {
+      "M1": "unresolved",
+      "M2": "unresolved",
+      "M3": "unresolved"
+    },
+    "covered_scopes": [],
+    "budget": "unresolved",
+    "session_taken": null,
+    "native_m3_data_available": false,
+    "contract_invoked": false,
+    "blockers": [
+      "execution_history_incomplete",
+      "day_suitability_unresolved",
+      "opportunity_history_unresolved",
+      "budget_plan_unresolved",
+      "applicable_budget_unresolved"
+    ],
+    "candidate_for_manual_review": null,
+    "execution_authorized": false
+  },
+  "synthetic_controls": [
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "unresolved",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "unresolved",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "opportunity_history_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "unresolved",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "unresolved",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "opportunity_history_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "rejected",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M3",
+      "strict_m3_fallback": true,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": true,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "contract:trigger_data_not_reconciled"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "rejected",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M3",
+      "strict_m3_fallback": true,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": true,
+      "manual_review_ready": true,
+      "candidate_for_manual_review": "M3",
+      "blockers": [],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "missed",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "missed",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M3",
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": true,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "missed_opportunity_eligibility_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "missed",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "missed",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M3",
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": true,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "missed_opportunity_eligibility_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "taken",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "unresolved",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "consumed_reported",
+      "session_taken": true,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "reported_session_budget_consumed",
+        "opportunity_history_unresolved",
+        "applicable_budget_consumed_reported"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "taken",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "unresolved",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "consumed_reported",
+      "session_taken": true,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "reported_session_budget_consumed",
+        "opportunity_history_unresolved",
+        "applicable_budget_consumed_reported"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "invalidated",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "unresolved",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "opportunity_history_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "invalidated",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "unresolved",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "opportunity_history_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "available",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "available",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M1",
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "simultaneous_availability_requires_adjudication"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M1",
+      "prior_hypothetical_state": "available",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "available",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M1",
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "simultaneous_availability_requires_adjudication"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "unresolved",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "unresolved",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "opportunity_history_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "unresolved",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "unresolved",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "opportunity_history_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "rejected",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M3",
+      "strict_m3_fallback": true,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": true,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "contract:trigger_data_not_reconciled"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "rejected",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "no_entry",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M3",
+      "strict_m3_fallback": true,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": true,
+      "manual_review_ready": true,
+      "candidate_for_manual_review": "M3",
+      "blockers": [],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "missed",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "missed",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M3",
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": true,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "missed_opportunity_eligibility_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "missed",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "missed",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M3",
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": true,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "missed_opportunity_eligibility_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "taken",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "unresolved",
+        "M3": "available"
+      },
+      "budget": "consumed_reported",
+      "session_taken": true,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "reported_session_budget_consumed",
+        "opportunity_history_unresolved",
+        "applicable_budget_consumed_reported"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "taken",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "unresolved",
+        "M3": "available"
+      },
+      "budget": "consumed_reported",
+      "session_taken": true,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "reported_session_budget_consumed",
+        "opportunity_history_unresolved",
+        "applicable_budget_consumed_reported"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "invalidated",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "unresolved",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "opportunity_history_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "invalidated",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "unresolved",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": null,
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "opportunity_history_unresolved"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "available",
+      "trigger_data_hypothesis": "unavailable",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "available",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M2",
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "simultaneous_availability_requires_adjudication"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "prior_hypothetical_model": "M2",
+      "prior_hypothetical_state": "available",
+      "trigger_data_hypothesis": "complete_reconciled",
+      "synthetic": true,
+      "model_states": {
+        "M1": "no_entry",
+        "M2": "available",
+        "M3": "available"
+      },
+      "budget": "not_consumed_reported",
+      "session_taken": false,
+      "precedence_review_candidate": "M2",
+      "strict_m3_fallback": false,
+      "missed_m3_requires_adjudication": false,
+      "contract_invoked": false,
+      "manual_review_ready": false,
+      "candidate_for_manual_review": null,
+      "blockers": [
+        "simultaneous_availability_requires_adjudication"
+      ],
+      "execution_authorized": false
+    }
+  ],
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "scope": "Actual source claims stay empty. Synthetic controls vary alternative earlier model identity, state and native data; never a historical trade or source-confirmed missed-entry rule."
+}

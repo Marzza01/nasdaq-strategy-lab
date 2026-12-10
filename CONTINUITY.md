@@ -542,3 +542,8 @@ Original video and caption hashes matched. 12 new and four retained frames direc
 ## Aug20 short illustration and M3 chronology - section 193
 
 11 screen closes: NQ/MNQ fit 0.003940/0.007931 vs ES 0.190449. Existing queue IDs matched for 09:36 gap, available 09:37 and inverted by 09:41. Both hypothetical target-distance contacts and M3 low breach observed 09:53, recovery 09:54. Intrabar order, source model and execution unresolved. 9 focused tests passed (5 new). See Fede_2026_Aug20_Short_M3_Chronology_v1_2026-12-10.md. B-2026 blocked; Fabio paused.
+
+
+## Aug20 session coexistence and budget controls - section 194
+
+Original captions reopened/hash matched. Actual 09:55 ledger remains unknown; 24 synthetic controls verify earlier missed versus rejected versus taken and native-data blockers through real adapter. Only two fully hypothetical positive controls reach manual review, never execution. 56 focused tests passed (7 new). See Fede_2026_Aug20_Session_Coexistence_v1_2026-12-10.md. B-2026 blocked; Fabio paused.
