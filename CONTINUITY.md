@@ -627,3 +627,8 @@ Reopened three frames, approximate extrema for one Dec14 SPX candidate pair. Inv
 ## VPR scope and technical dependency audit - section 211
 
 12 visible candles, 10 triplets; three robust gaps and one uncertain, no local opposing intersection matches narrow rectangle under stated tolerance. Static 36-module/125-edge audit from seven 2026 entrypoints: no reachable named historical VPR/BPR modules or named required field. Historical blocker retained; not an observed technical dependency. 34 focused tests passed (3 new), matrix v62. No source promotion, purchases, backtest or execution. Fabio paused.
+
+
+## Historical coverage and holdout separation - section 212
+
+127 complete operating 30s windows, 119 with 120-minute prefix, 86 post-roll prefix+window exact minute OHLCV; 30 NY civil dates both. All three source files previously exposed; zero untouched holdout windows. New dated-contract independent acquisition and source adjudication still required. 30 focused tests passed (3 new), matrix v63; no source promotion, purchase or historical performance. Fabio paused.
