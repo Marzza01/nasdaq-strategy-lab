@@ -1,0 +1,31 @@
+{
+  "input_hashes": {
+    "fede_2026_bound_context_review.py": "88f8c3f7fd7fa48a19fa047bc089f32296ddf293234d794a88e5063524283389",
+    "fede_2026_position_management_review.py": "802bd124d474bd2a5a38de1deb00c712909970be591d819574fe167f7f7ee4c6",
+    "fede_b2026_execution_spec.py": "6a08a496c25a8fd95602513131ced54439a9d4b477727e1adc69c8ba8939890f",
+    "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md": "90d74398d93b65da2962a99a784b919ad08c3830fa085d9c5305ed59ef47fa50",
+    "reports/fede_2026_bound_context_review_2026-12-09.json": "6efd706f21ee6bbca334a75d6b866afe2c35287d9c664663a58d509644e6fa2b"
+  },
+  "source_risk_percent_range": [
+    "0.5",
+    "0.7"
+  ],
+  "source_risk_passage": "20:05-20:30",
+  "whole_contract_floor": true,
+  "risk_range_applies_to_declared_plan_not_rounding_floor": true,
+  "account_trade_count_budget_separate": true,
+  "source_cost_policy_confirmed": false,
+  "actual_entry_replaces_estimates": true,
+  "real_account_data_accessed": false,
+  "limits": [
+    "MNQ only, one full entry",
+    "declared equity and costs; no authentication or reservation",
+    "initial risk estimate, not maximum realized loss",
+    "no daily cash-loss cap inferred",
+    "no broker margin check"
+  ],
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

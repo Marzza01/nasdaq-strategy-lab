@@ -483,3 +483,7 @@ Section 180: joint M1/M2 POI, sweep, trigger and target chronology on bounded NQ
 ## Position management integration
 
 Section 181: optional management chain integrated with supplied MNQ partial/full fill accounting, remaining quantities, plan evidence, same-clock and late-fill guards, no automatic amendment or inferred broker protection. 26 focused tests passed (9 new). Source stop destination/partial schedule unknown, zero actual source trades or new backtests. See Fede_2026_Position_Management_Integration_v1_2026-12-10.md.
+
+## Risk and position integration
+
+Section 182: exact MNQ monetary risk cap and whole-contract sizing linked to pre-entry opportunity/budget review, explicit costs/equity, supplied entry risk reconciliation without double counting entry estimates. 50 focused tests passed (9 new). No authenticated equity, margin or reservations, source cost policy, execution or backtest. See Fede_2026_Risk_Position_Integration_v1_2026-12-10.md.
