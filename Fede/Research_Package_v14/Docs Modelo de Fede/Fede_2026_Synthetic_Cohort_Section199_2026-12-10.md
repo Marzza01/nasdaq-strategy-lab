@@ -1,0 +1,3 @@
+# Section 199 - synthetic cohort persistence
+
+SQLite transaction per cohort/account/NY civil day; fixed daily or session budget mode, idempotent duplicate, rollback on invalid path, path identity and chronology checks, no slot release after simulated exit. Synthetic no-fill leaves the slot available. Second same-clock distinct request rejected; caller must supply independently adjudicated chronological cases, and the first submitted case is not an automatic source selection. No cross-cohort real account enforcement. Tests use temporary databases only. 107 focused tests passed, 12 new. No historical replay, real account, performance certification or native M3.

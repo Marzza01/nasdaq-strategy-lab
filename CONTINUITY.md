@@ -562,3 +562,8 @@ Bound supplied MNQ entry/exit/optional stop amendment to later same-session ledg
 ## Blocker closure - section 197
 
 Historical VPR/BPR remains source-blocked but not required by explicit 2026 manual contract; general BPR geometry isolated. Canonical numerical replay clock implemented for NY AM/Asia PM, legacy unchanged. 80 focused tests passed (7 new). Matrix v49 updated; full regression remains 2129 at bba3b0d. End-to-end source adjudication, M3 native and independent holdout still blocked. Fabio paused.
+
+
+## Synthetic integration and persistent cohort - sections 198-199
+
+Frozen fixed-bracket synthetic pipeline and SQLite transactional cohort budget implemented. 107 focused tests passed (12 new in 199; 11 in 198). Matrix v50; no source promotions. B-2026 remains blocked for definitive integration, Fabio paused. Full regression remains 2129 at bba3b0d.
