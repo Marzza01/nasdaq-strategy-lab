@@ -1,0 +1,322 @@
+{
+  "base_commit": "b95467ba57b47b4d45c5e2452ba9bb1070254ebc",
+  "previous_matrix_sha256": "9d6e7c9bcef4971834034e047a63b92a243437d91e974529df195e1e177b7f1f",
+  "source_reports": {
+    "fede_master_reconciliation_2026-12-09.json": "e0b79ea12d0c9b7da5d1bb0dd32dfccdd9f5442cef21a191e32d89441d61e039",
+    "fede_full_regression_2026-12-09.json": "6669794414638d9e9e13fc6eb56f40dd30febc98f4ca2119bea66ee7903bb48a",
+    "fede_2026_source_case_review_matrix_2026-12-08.json": "fd0a1530a6bf735c558b341f8bd7b926054bcd1626c28b36e94f3acc4df2f9d9",
+    "fede_2026_model_review_contract_2026-12-08.json": "cb95fe170c7e0cda1fd34f031e9d027c522e76727f7e4e979450b26772dfe647",
+    "fede_2026_m2_ifvg_annotation_sequence_2026-12-09.json": "3f087c98ef3622561e4296fcca3ed7366f9b60fd760b2da8e3aebf82457d8901",
+    "fede_2026_m3_destination_visual_reconciliation_2026-12-09.json": "854ff04c1aa0752624f566e7611fce8179d2ccff08c3f5b170316bddcd8c96bf",
+    "fede_2026_target_drawing_reconciliation_2026-12-09.json": "6a13ce4b8bb45c9ac1202ca2625a0da868d2c79c1d2f592e89e5ff577e409a73",
+    "fede_day28_primary_visual_reconciliation_2026-12-09.json": "b7acf27271e79b46b251f9320fb005b4ec5b36a7a7383411d4d04025bb1a427b",
+    "fede_day28_pre_sweep_review_2026-12-09.json": "c088807bdf25f464d37af81a265ad4a19507a3de340424c369715a906b5f095c",
+    "fede_day09_13_28_structural_review_2026-12-09.json": "a51de708a6465d03c64db970e1b52945b468038a01abfd7e869618b249fe5f14",
+    "fede_day26_smt_lifecycle_review_2026-12-09.json": "2f46c2586281ffb99ee0d80ee03009fdba7751332682d515ad94318c33807733",
+    "fede_2025_checklist_protected_low_visual_reconciliation_2026-12-09.json": "d3bdc16bca2e9499218cdd3e8205bc0d3c1212d60bb45172f5d69fe3260a6f58",
+    "fede_historical_journal_and_checklist_review_2026-12-09.json": "d4e8e4b87c08005f930702ccb562684f0b7b6435bba486678087eb118fbebbbe",
+    "fede_local_journal_store_2026-12-09.json": "f6cab0a26cc688fe75939fce272d9c42781ec08ce4c8e59c93f8ff39f5cffc2f",
+    "fede_local_journal_ui_2026-12-09.json": "3d216377eda3b8396ecb8bd2bc06bc0ffd4b489051d52d5a3a9a8585143cef54",
+    "fede_day33_opportunity_review_2026-12-09.json": "5053067393b0995c5140d0db080bc6fea804c368e398a9b8240b6730bb2abb07",
+    "fede_day32_dol_primary_reconciliation_2026-12-09.json": "7eecad6e510d2585821097a46c645b5cdd204084849406bb71d648431a518f40",
+    "fede_day22_pdcc_dol_visual_reconciliation_2026-12-09.json": "e2576f73fd30865a3f9d141d4caa8a41c15b348cdfe73aa79a348931be3c69a4",
+    "fede_contextual_objective_review_2026-12-09.json": "109f90e0eb8bc31b6b42a4a06933bb2507f3c550138d3d297364632b1d4a2b6f",
+    "fede_2026_m3_destination_poi_review_2026-12-09.json": "b94f7c81ff5fd05bce070caa7724ce916e78cdb0307f3bdc93c51ffe3e2295d3"
+  },
+  "categories": [
+    {
+      "component": "Horario NY AM y Asia PM",
+      "status": "SOURCE_CLOCK_VERIFIED",
+      "evidence": "108 ? 09:30?11:00 y 20:00?21:30 NY; prep 15 min. Solo clasificaci?n de reloj.",
+      "tools": "fede_2026_source_schedule.py; fede_2026_session_migration_audit.py",
+      "remaining": "Migraci?n de identificadores y calendario de futuros; Asia AM hist?rica no autorizada."
+    },
+    {
+      "component": "Geometr?a FVG / IFVG",
+      "status": "PARTIAL",
+      "evidence": "138-140: M2 label/drawing precede later visible body crossing; Day28 historical strict close visually supported, separate 15m ambiguity.",
+      "tools": "fede_2026_ifvg.py; fede_2026_m2_ifvg_annotation_sequence.py",
+      "remaining": "P0: actual first accepted 2026 trigger, body/wick and exact gap identity unresolved."
+    },
+    {
+      "component": "Liquidez externa/interna y sweeps",
+      "status": "PARTIAL",
+      "evidence": "141, 148, 155-156: manual swept leg/ref roles; historical protected-low linked to sweep, optional PDH example.",
+      "tools": "fede_liquidity_events.py; fede_day28_pre_sweep_review.py; fede_contextual_objective_review.py",
+      "remaining": "P0: relevant reference selection, source sweep/reclaim, protection timing."
+    },
+    {
+      "component": "Swings, BOS/MSS/CHoCH",
+      "status": "PARTIAL",
+      "evidence": "143-145: visual Day09/13 and integrated external/internal manual geometry; displacement supplied, not numerical.",
+      "tools": "fede_causal_swing_break_audit.py; fede_day09_13_28_structural_review.py",
+      "remaining": "P0: creator selection, actual BOS/MSS and internal displacement exception."
+    },
+    {
+      "component": "HTF y Daily Bias",
+      "status": "PARTIAL",
+      "evidence": "154-156: historical daily IRL/ERL vs local target, PDCC component; replay target annotation retrospective.",
+      "tools": "fede_daily_bias_2025.py; fede_contextual_objective_review.py; fede_2026_asia_pm_multisession_htf.py",
+      "remaining": "P0: contextual selection, no mandatory PDCC/DOL veto 2026."
+    },
+    {
+      "component": "SMT NQ/ES",
+      "status": "PARTIAL",
+      "evidence": "146-147: Day26 primary example and selected lifecycle review; objective touch, second penetration and protected close separate.",
+      "tools": "fede_smt_pivot_audit.py; fede_day26_smt_lifecycle_review.py",
+      "remaining": "Exact pairs, expiry threshold, protected role/lifecycle and use by model unresolved."
+    },
+    {
+      "component": "CISD",
+      "status": "PARTIAL",
+      "evidence": "106, 125?126 ? Anclas alternativas y orden temporal.",
+      "tools": "fede_cisd_anchor_sensitivity.py; fede_context_rules.py",
+      "remaining": "Ancla exacta y necesidad 2026 no confirmadas."
+    },
+    {
+      "component": "POI FVG, ciclo de vida y reacci?n",
+      "status": "PARTIAL",
+      "evidence": "158-159: M3 separate reaction/destination inventory and 3m visual corroboration, not selection at decision.",
+      "tools": "fede_2026_asia_pm_poi_targets.py; fede_2026_m3_destination_poi_review.py; fede_2026_m3_destination_visual_reconciliation.py",
+      "remaining": "P0: zone quality, native identity, reaction evidence and decision-time selection."
+    },
+    {
+      "component": "OB, Breaker, Reject Block",
+      "status": "PARTIAL",
+      "evidence": "102?103 ? Anclas y gate de fuente; no detector Breaker certificado.",
+      "tools": "fede_zone_anchor_review.py; fede_ob_cisd_anchor_separation.py; fede_breaker_source_gate.py",
+      "remaining": "Definici?n visual, invalidaci?n, relaci?n Reject Block y OB."
+    },
+    {
+      "component": "VPR/BPR",
+      "status": "BLOCKED_SOURCE",
+      "evidence": "102 ? Inventario literal de captions.",
+      "tools": "fede_vpr_bpr_caption_inventory.py",
+      "remaining": "Significado, equivalencia y geometr?a sin resolver."
+    },
+    {
+      "component": "Recorrido y FVG ?nico",
+      "status": "PARTIAL",
+      "evidence": "140-141: historical Day28 pre-sweep leg distinct from profit path; manual gap identity and clarity, conservative triplet containment.",
+      "tools": "fede_ifvg_path_gate.py; fede_day28_pre_sweep_review.py",
+      "remaining": "P0: source leg boundaries, one/two ambiguity, exact TF and 2026 transfer unresolved."
+    },
+    {
+      "component": "Objetivo final/intermedio",
+      "status": "PARTIAL",
+      "evidence": "155, 157-159: manual contextual/intermediate/final roles, mutable drawing states; M3 near-edge match and partial contact.",
+      "tools": "fede_contextual_objective_review.py; fede_2026_target_drawing_reconciliation.py; fede_2026_m3_destination_visual_reconciliation.py",
+      "remaining": "P0 selection and ranking; P1 actual target price and management rule; no mandatory daily DOL."
+    },
+    {
+      "component": "M1 manipulaci?n",
+      "status": "PARTIAL",
+      "evidence": "157: local candidate low 08:49, observed touch known 09:39; illustrated target changed relative to line.",
+      "tools": "fede_2026_m1_poi_target_crosscheck.py; fede_2026_target_drawing_reconciliation.py",
+      "remaining": "P0: selected liquidity, two candidate inversions, exact first accepted trigger and opportunity ledger."
+    },
+    {
+      "component": "M2 continuaci?n",
+      "status": "PARTIAL",
+      "evidence": "138, 157: drawing before body crossing; intermediate/final reference touches known 09:49/09:50; actual stop amendment null.",
+      "tools": "fede_2026_m2_poi_target_crosscheck.py; fede_2026_m2_ifvg_annotation_sequence.py",
+      "remaining": "P0: body/wick trigger, earlier M1 session eligibility, selected path and liquidity; P1 management."
+    },
+    {
+      "component": "M3 retroceso",
+      "status": "PARTIAL",
+      "evidence": "158-159: 3m destination line adjustment near local lower edge; original 30s trigger unresolved, fallback not verified.",
+      "tools": "fede_2026_m3_poi_target_crosscheck.py; fede_2026_m3_destination_visual_reconciliation.py",
+      "remaining": "P0: original subminute feed, exact source trigger, prior M1/M2 no-entry evidence."
+    },
+    {
+      "component": "Precedencia y abstenci?n",
+      "status": "MANUAL_REVIEW_IMPLEMENTED",
+      "evidence": "131-132 unchanged: 2573/2573 abstain_or_review in archived manual packets; zero decision-time assertions across three examples.",
+      "tools": "fede_2026_scenario_precedence.py; fede_2026_model_review_contract.py",
+      "remaining": "P0: full prior opportunity and trade ledger, suitable-day assessment, missed and simultaneous cases. Manual ready not execution."
+    },
+    {
+      "component": "SL y TP",
+      "status": "MANUAL_REVIEW_IMPLEMENTED",
+      "evidence": "107, 136 ? Geometr?a manual swing/IFVG/POI, buffer expl?cito y R:R.",
+      "tools": "fede_day17_19_execution_review.py",
+      "remaining": "Buffer/stop/target fuente y umbral de calidad sin confirmar."
+    },
+    {
+      "component": "Sizing y costes MNQ",
+      "status": "MANUAL_REVIEW_IMPLEMENTED",
+      "evidence": "107, 135?136 ? Presupuesto exacto, contratos enteros, costes y BE te?rico.",
+      "tools": "fede_b2026_execution_spec.py; fede_management_cost_review.py",
+      "remaining": "Base monetaria, especificaci?n de contrato/broker y fills."
+    },
+    {
+      "component": "Market/limit y parciales",
+      "status": "MANUAL_REVIEW_IMPLEMENTED",
+      "evidence": "136 ? Una entrada completa suministrada; parciales de salida y comisiones.",
+      "tools": "fede_day17_19_execution_review.py",
+      "remaining": "Entrada parcial, ciclo de ?rdenes, sizing Forex y sincronizaci?n de stop."
+    },
+    {
+      "component": "BE y modificaci?n de stop",
+      "status": "MANUAL_REVIEW_IMPLEMENTED",
+      "evidence": "135 ? Touch, decisi?n, solicitud, confirmaci?n, salida diferenciadas.",
+      "tools": "fede_2026_management_event_review.py",
+      "remaining": "Destino y disparador fuente; m?ltiples cambios/rechazos; no broker."
+    },
+    {
+      "component": "Datos subminuto",
+      "status": "PARTIAL",
+      "evidence": "130 ? 173207 velas 30s agregadas de 10s; 942 prefijos Asia reconciliados.",
+      "tools": "fede_2026_subminute_coverage.py",
+      "remaining": "Original M3 no cubierto; autenticaci?n de proveedor y resoluci?n."
+    },
+    {
+      "component": "Riesgo de sesi?n y guardrails",
+      "status": "PARTIAL",
+      "evidence": "107, 108, 131 ? Guardrails de referencia y presupuesto por sesi?n; no ?rdenes.",
+      "tools": "Fede/Research_Package_v14/Docs Modelo de Fede/fede_2026_risk_guard.py; Fede/Research_Package_v14/Docs Modelo de Fede/fede_2026_strategy_guard.py",
+      "remaining": "Migraci?n Asia PM y esquema de ra?z/v14, riesgo agregado."
+    },
+    {
+      "component": "Motor B-2026",
+      "status": "BLOCKED_INTEGRATION",
+      "evidence": "108, 131, 136 ? Plantilla manual, simulaci?n de bracket y guardas existentes.",
+      "tools": "fede_b2026_execution_spec.py; fede_b2026_bracket_replay.py; fede_b2026_scenario_replay.py",
+      "remaining": "IFVG definitivo, adjudicaci?n, horario y reconciliaci?n de esquemas; sin backtest aprobado."
+    },
+    {
+      "component": "Validaci?n de rendimiento",
+      "status": "BLOCKED_INTEGRATION",
+      "evidence": "36, 41 (lecciones); 131?136 ? Herramientas de revisi?n y simulaci?n, no rendimiento confirmado.",
+      "tools": "fede_b2026_bracket_replay.py; fede_integrated_case_review.py",
+      "remaining": "Muestra ciega, costes, holdout, verificaci?n independiente y evitar lookahead."
+    },
+    {
+      "component": "Variantes hist?ricas 2024/2025",
+      "status": "PARTIAL",
+      "evidence": "139-148,154-156: Day28 body-close historical, protected examples non-symmetric, 4/5/9-item historical checklist variants retained separately.",
+      "tools": "fede_2025_bootcamp_bias_guard.py; fede_day28_pre_sweep_review.py; fede_day09_13_28_structural_review.py",
+      "remaining": "No universal conjunction or 2026 transfer; historical geometry and source exceptions pending."
+    },
+    {
+      "component": "Equilibrium, quarter theory, Midnight Open",
+      "status": "PARTIAL",
+      "evidence": "Day 20/30/4 ? Contexto OHLC y TF, fuentes hist?ricas documentadas.",
+      "tools": "fede_context_features.py; fede_additional_timeframes.py",
+      "remaining": "Config. exacta e indicadores propietarios; no equivalencia autom?tica."
+    },
+    {
+      "component": "Noticias, disciplina, journal y plan",
+      "status": "PARTIAL",
+      "evidence": "149-153: local MNQ journal validator, SQLite v1, Tk UI tested, independent opportunity validator and Day33 Notion mapping.",
+      "tools": "fede_historical_journal_review.py; fede_local_journal_store.py; fede_local_journal_ui.py; fede_day33_opportunity_review.py",
+      "remaining": "Journal opportunities not persisted/UI; backup, provenance, guided fills/calendar; news and routine 2026 still unverified."
+    },
+    {
+      "component": "Software hist?rico y copia de cuentas",
+      "status": "DOCUMENTED_ONLY",
+      "evidence": "148,152: TradePath visual historical journal and Notion original properties; local subset reproduced, external tools not integrated.",
+      "tools": "fede_historical_journal_review.py; fede_local_journal_ui.py",
+      "remaining": "Vendor identities/presets, indicator/copying integrations not certified; no paid services contracted."
+    }
+  ],
+  "status_counts": {
+    "SOURCE_CLOCK_VERIFIED": 1,
+    "PARTIAL": 18,
+    "BLOCKED_SOURCE": 1,
+    "MANUAL_REVIEW_IMPLEMENTED": 5,
+    "BLOCKED_INTEGRATION": 2,
+    "DOCUMENTED_ONLY": 1
+  },
+  "priority_queue": [
+    {
+      "priority": "P0",
+      "blocker": "IFVG source trigger",
+      "type": "SOURCE",
+      "closure_evidence": "Explicit primary explanation or independently adjudicated examples separating label, drawing, wick, body and accepted decision; ambiguity retained if unavailable."
+    },
+    {
+      "priority": "P0",
+      "blocker": "Liquidity/POI/path identity",
+      "type": "SOURCE_AND_ADJUDICATION",
+      "closure_evidence": "Independent time-available selected IDs, swept reference, reaction, leg boundaries, clarity and selected TP; no frequency-based choice."
+    },
+    {
+      "priority": "P0",
+      "blocker": "M3 native 30s history",
+      "type": "DATA",
+      "closure_evidence": "Obtain authorized original data covering Aug20 and reconcile feed/clock; no fabricated 30s from 1m."
+    },
+    {
+      "priority": "P0",
+      "blocker": "Precedence and abstention",
+      "type": "SOURCE_AND_ADJUDICATION",
+      "closure_evidence": "Complete chronological session review for M1/M2/M3, no-entry versus missed, actual prior trade and unsuitable-day evidence; ties unresolved unless source supports choice."
+    },
+    {
+      "priority": "P1",
+      "blocker": "Risk and execution",
+      "type": "SOURCE_AND_INTEGRATION",
+      "closure_evidence": "Selected stop/target, risk basis, cost/fill provenance and management decisions; no inferred acknowledgement."
+    },
+    {
+      "priority": "P1",
+      "blocker": "Session and schema migration",
+      "type": "INTEGRATION",
+      "closure_evidence": "Explicit Asia PM calendar and schema/guard reconciliation, compatibility tests; source clock is not integrated execution."
+    },
+    {
+      "priority": "P2",
+      "blocker": "Performance validation",
+      "type": "BLOCKED_DEPENDENCY",
+      "closure_evidence": "Only after preceding source/data/integration gates; blind sample, costs and holdout; no performance claim."
+    },
+    {
+      "priority": "PARALLEL_NOT_EXECUTION",
+      "blocker": "Historical tools coverage",
+      "type": "TOOLING",
+      "closure_evidence": "Finish independent journal persistence, origin isolation, backup and documented-only vendor inventory; not a prerequisite invented for 2026 trigger."
+    }
+  ],
+  "archived_cohort": {
+    "inversions": 2573,
+    "abstain_or_review": 2573,
+    "blocker_session_trade_status_unresolved": 2573,
+    "blocker_day_conditions_unresolved": 2573,
+    "blocker_trigger_data_not_reconciled": 2573,
+    "blocker_opportunity_review_unresolved": 2573
+  },
+  "original_cases_last_review": {
+    "approximate_local_match": 9,
+    "unresolved": 6,
+    "source_example_supported": 8,
+    "fields": 23
+  },
+  "original_decision_time_assertions": 0,
+  "last_full_regression": {
+    "commit": "54d686953c8d5adc3cd85dfd832e7b61f20be043",
+    "summary": {
+      "root_modules": 253,
+      "root_tests": 1650,
+      "v14_modules": 4,
+      "v14_tests": 151,
+      "total_unique_completed_tests": 1801,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "initial_batch_timeouts": 1,
+      "timeout_modules_completed_individually": 15,
+      "environment": "existing project .venv; not an independent fresh clone",
+      "excluded": "historical archived and duplicate Downloads_Addenda test copies",
+      "execution_performance_validation": false
+    },
+    "current_head_tested_by_full_regression": false
+  },
+  "new_full_regression": false,
+  "new_focused_tests_run": false,
+  "audit_checks_passed": true,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

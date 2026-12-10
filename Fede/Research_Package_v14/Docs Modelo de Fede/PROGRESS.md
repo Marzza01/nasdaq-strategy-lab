@@ -1024,3 +1024,7 @@ M3 destination POI review: 955-minute session and nested 115-minute morning pref
 ### 2026-12-09 - M3 destination visual annotation reconciliation
 
 M3 destination visual reconciliation: 18 new cached-video samples reveal actual 30s?3m?1m?30s transition, 3m line moved near candidate lower edge (MNQ estimated +0.137pt, max fit residual 0.95px). 09:48 minute high equals candidate lower edge in both local Nasdaq datasets; first overlap known 09:56, far edge not observed through 10:05. Retrospective annotation, no ex-ante selection or mandatory 3m rule. Three new tests; 26 focused passed. See Fede_2026_M3_Destination_Visual_Reconciliation_v1_2026-12-09.md.
+
+### 2026-12-09 - Consolidated methodology blocker queue
+
+v46 reconciles sections 138-159 with 28-category matrix: 18 partial, 5 manual review, 1 source clock, 1 blocked source, 2 blocked integration, 1 documented only. Journal coverage now partial (not full parity). P0/P1/P2 closure evidence separated. Archived 2573 cases and original decision assertions unchanged; last full regression tied to original tested commit. Documentation checks only, no new tests or backtests. See Fede_Methodology_Status_Matrix_v46_2026-12-09.md.

@@ -1,0 +1,63 @@
+# Fede methodology status matrix v46 ? section 160
+
+Reconciliation of sections 138-159 against v45 (section137). Documentation audit only; prior reports remain unchanged. Status counts describe coverage, not percent completion. Source evidence and implementation are separate. No new automated tests or full regression in this checkpoint.
+
+| Component | Status | Evidence and scope | Tools | Remaining blocker |
+|---|---|---|---|---|
+| Horario NY AM y Asia PM | SOURCE_CLOCK_VERIFIED | 108 ? 09:30?11:00 y 20:00?21:30 NY; prep 15 min. Solo clasificaci?n de reloj. | fede_2026_source_schedule.py; fede_2026_session_migration_audit.py | Migraci?n de identificadores y calendario de futuros; Asia AM hist?rica no autorizada. |
+| Geometr?a FVG / IFVG | PARTIAL | 138-140: M2 label/drawing precede later visible body crossing; Day28 historical strict close visually supported, separate 15m ambiguity. | fede_2026_ifvg.py; fede_2026_m2_ifvg_annotation_sequence.py | P0: actual first accepted 2026 trigger, body/wick and exact gap identity unresolved. |
+| Liquidez externa/interna y sweeps | PARTIAL | 141, 148, 155-156: manual swept leg/ref roles; historical protected-low linked to sweep, optional PDH example. | fede_liquidity_events.py; fede_day28_pre_sweep_review.py; fede_contextual_objective_review.py | P0: relevant reference selection, source sweep/reclaim, protection timing. |
+| Swings, BOS/MSS/CHoCH | PARTIAL | 143-145: visual Day09/13 and integrated external/internal manual geometry; displacement supplied, not numerical. | fede_causal_swing_break_audit.py; fede_day09_13_28_structural_review.py | P0: creator selection, actual BOS/MSS and internal displacement exception. |
+| HTF y Daily Bias | PARTIAL | 154-156: historical daily IRL/ERL vs local target, PDCC component; replay target annotation retrospective. | fede_daily_bias_2025.py; fede_contextual_objective_review.py; fede_2026_asia_pm_multisession_htf.py | P0: contextual selection, no mandatory PDCC/DOL veto 2026. |
+| SMT NQ/ES | PARTIAL | 146-147: Day26 primary example and selected lifecycle review; objective touch, second penetration and protected close separate. | fede_smt_pivot_audit.py; fede_day26_smt_lifecycle_review.py | Exact pairs, expiry threshold, protected role/lifecycle and use by model unresolved. |
+| CISD | PARTIAL | 106, 125?126 ? Anclas alternativas y orden temporal. | fede_cisd_anchor_sensitivity.py; fede_context_rules.py | Ancla exacta y necesidad 2026 no confirmadas. |
+| POI FVG, ciclo de vida y reacci?n | PARTIAL | 158-159: M3 separate reaction/destination inventory and 3m visual corroboration, not selection at decision. | fede_2026_asia_pm_poi_targets.py; fede_2026_m3_destination_poi_review.py; fede_2026_m3_destination_visual_reconciliation.py | P0: zone quality, native identity, reaction evidence and decision-time selection. |
+| OB, Breaker, Reject Block | PARTIAL | 102?103 ? Anclas y gate de fuente; no detector Breaker certificado. | fede_zone_anchor_review.py; fede_ob_cisd_anchor_separation.py; fede_breaker_source_gate.py | Definici?n visual, invalidaci?n, relaci?n Reject Block y OB. |
+| VPR/BPR | BLOCKED_SOURCE | 102 ? Inventario literal de captions. | fede_vpr_bpr_caption_inventory.py | Significado, equivalencia y geometr?a sin resolver. |
+| Recorrido y FVG ?nico | PARTIAL | 140-141: historical Day28 pre-sweep leg distinct from profit path; manual gap identity and clarity, conservative triplet containment. | fede_ifvg_path_gate.py; fede_day28_pre_sweep_review.py | P0: source leg boundaries, one/two ambiguity, exact TF and 2026 transfer unresolved. |
+| Objetivo final/intermedio | PARTIAL | 155, 157-159: manual contextual/intermediate/final roles, mutable drawing states; M3 near-edge match and partial contact. | fede_contextual_objective_review.py; fede_2026_target_drawing_reconciliation.py; fede_2026_m3_destination_visual_reconciliation.py | P0 selection and ranking; P1 actual target price and management rule; no mandatory daily DOL. |
+| M1 manipulaci?n | PARTIAL | 157: local candidate low 08:49, observed touch known 09:39; illustrated target changed relative to line. | fede_2026_m1_poi_target_crosscheck.py; fede_2026_target_drawing_reconciliation.py | P0: selected liquidity, two candidate inversions, exact first accepted trigger and opportunity ledger. |
+| M2 continuaci?n | PARTIAL | 138, 157: drawing before body crossing; intermediate/final reference touches known 09:49/09:50; actual stop amendment null. | fede_2026_m2_poi_target_crosscheck.py; fede_2026_m2_ifvg_annotation_sequence.py | P0: body/wick trigger, earlier M1 session eligibility, selected path and liquidity; P1 management. |
+| M3 retroceso | PARTIAL | 158-159: 3m destination line adjustment near local lower edge; original 30s trigger unresolved, fallback not verified. | fede_2026_m3_poi_target_crosscheck.py; fede_2026_m3_destination_visual_reconciliation.py | P0: original subminute feed, exact source trigger, prior M1/M2 no-entry evidence. |
+| Precedencia y abstenci?n | MANUAL_REVIEW_IMPLEMENTED | 131-132 unchanged: 2573/2573 abstain_or_review in archived manual packets; zero decision-time assertions across three examples. | fede_2026_scenario_precedence.py; fede_2026_model_review_contract.py | P0: full prior opportunity and trade ledger, suitable-day assessment, missed and simultaneous cases. Manual ready not execution. |
+| SL y TP | MANUAL_REVIEW_IMPLEMENTED | 107, 136 ? Geometr?a manual swing/IFVG/POI, buffer expl?cito y R:R. | fede_day17_19_execution_review.py | Buffer/stop/target fuente y umbral de calidad sin confirmar. |
+| Sizing y costes MNQ | MANUAL_REVIEW_IMPLEMENTED | 107, 135?136 ? Presupuesto exacto, contratos enteros, costes y BE te?rico. | fede_b2026_execution_spec.py; fede_management_cost_review.py | Base monetaria, especificaci?n de contrato/broker y fills. |
+| Market/limit y parciales | MANUAL_REVIEW_IMPLEMENTED | 136 ? Una entrada completa suministrada; parciales de salida y comisiones. | fede_day17_19_execution_review.py | Entrada parcial, ciclo de ?rdenes, sizing Forex y sincronizaci?n de stop. |
+| BE y modificaci?n de stop | MANUAL_REVIEW_IMPLEMENTED | 135 ? Touch, decisi?n, solicitud, confirmaci?n, salida diferenciadas. | fede_2026_management_event_review.py | Destino y disparador fuente; m?ltiples cambios/rechazos; no broker. |
+| Datos subminuto | PARTIAL | 130 ? 173207 velas 30s agregadas de 10s; 942 prefijos Asia reconciliados. | fede_2026_subminute_coverage.py | Original M3 no cubierto; autenticaci?n de proveedor y resoluci?n. |
+| Riesgo de sesi?n y guardrails | PARTIAL | 107, 108, 131 ? Guardrails de referencia y presupuesto por sesi?n; no ?rdenes. | Fede/Research_Package_v14/Docs Modelo de Fede/fede_2026_risk_guard.py; Fede/Research_Package_v14/Docs Modelo de Fede/fede_2026_strategy_guard.py | Migraci?n Asia PM y esquema de ra?z/v14, riesgo agregado. |
+| Motor B-2026 | BLOCKED_INTEGRATION | 108, 131, 136 ? Plantilla manual, simulaci?n de bracket y guardas existentes. | fede_b2026_execution_spec.py; fede_b2026_bracket_replay.py; fede_b2026_scenario_replay.py | IFVG definitivo, adjudicaci?n, horario y reconciliaci?n de esquemas; sin backtest aprobado. |
+| Validaci?n de rendimiento | BLOCKED_INTEGRATION | 36, 41 (lecciones); 131?136 ? Herramientas de revisi?n y simulaci?n, no rendimiento confirmado. | fede_b2026_bracket_replay.py; fede_integrated_case_review.py | Muestra ciega, costes, holdout, verificaci?n independiente y evitar lookahead. |
+| Variantes hist?ricas 2024/2025 | PARTIAL | 139-148,154-156: Day28 body-close historical, protected examples non-symmetric, 4/5/9-item historical checklist variants retained separately. | fede_2025_bootcamp_bias_guard.py; fede_day28_pre_sweep_review.py; fede_day09_13_28_structural_review.py | No universal conjunction or 2026 transfer; historical geometry and source exceptions pending. |
+| Equilibrium, quarter theory, Midnight Open | PARTIAL | Day 20/30/4 ? Contexto OHLC y TF, fuentes hist?ricas documentadas. | fede_context_features.py; fede_additional_timeframes.py | Config. exacta e indicadores propietarios; no equivalencia autom?tica. |
+| Noticias, disciplina, journal y plan | PARTIAL | 149-153: local MNQ journal validator, SQLite v1, Tk UI tested, independent opportunity validator and Day33 Notion mapping. | fede_historical_journal_review.py; fede_local_journal_store.py; fede_local_journal_ui.py; fede_day33_opportunity_review.py | Journal opportunities not persisted/UI; backup, provenance, guided fills/calendar; news and routine 2026 still unverified. |
+| Software hist?rico y copia de cuentas | DOCUMENTED_ONLY | 148,152: TradePath visual historical journal and Notion original properties; local subset reproduced, external tools not integrated. | fede_historical_journal_review.py; fede_local_journal_ui.py | Vendor identities/presets, indicator/copying integrations not certified; no paid services contracted. |
+
+## Status counts
+
+- BLOCKED_INTEGRATION: 2
+- BLOCKED_SOURCE: 1
+- DOCUMENTED_ONLY: 1
+- MANUAL_REVIEW_IMPLEMENTED: 5
+- PARTIAL: 18
+- SOURCE_CLOCK_VERIFIED: 1
+
+## Prioritized closure queue
+
+| Priority | Blocker | Type | Required evidence |
+|---|---|---|---|
+| P0 | IFVG source trigger | SOURCE | Explicit primary explanation or independently adjudicated examples separating label, drawing, wick, body and accepted decision; ambiguity retained if unavailable. |
+| P0 | Liquidity/POI/path identity | SOURCE_AND_ADJUDICATION | Independent time-available selected IDs, swept reference, reaction, leg boundaries, clarity and selected TP; no frequency-based choice. |
+| P0 | M3 native 30s history | DATA | Obtain authorized original data covering Aug20 and reconcile feed/clock; no fabricated 30s from 1m. |
+| P0 | Precedence and abstention | SOURCE_AND_ADJUDICATION | Complete chronological session review for M1/M2/M3, no-entry versus missed, actual prior trade and unsuitable-day evidence; ties unresolved unless source supports choice. |
+| P1 | Risk and execution | SOURCE_AND_INTEGRATION | Selected stop/target, risk basis, cost/fill provenance and management decisions; no inferred acknowledgement. |
+| P1 | Session and schema migration | INTEGRATION | Explicit Asia PM calendar and schema/guard reconciliation, compatibility tests; source clock is not integrated execution. |
+| P2 | Performance validation | BLOCKED_DEPENDENCY | Only after preceding source/data/integration gates; blind sample, costs and holdout; no performance claim. |
+| PARALLEL_NOT_EXECUTION | Historical tools coverage | TOOLING | Finish independent journal persistence, origin isolation, backup and documented-only vendor inventory; not a prerequisite invented for 2026 trigger. |
+
+## Scope and regression
+
+Archived manual cohort: 2573 abstain_or_review, all four baseline blocker counts unchanged in archived packets. Original case matrix remains 8 supported example fields, 9 approximate local matches, 6 unresolved, 0 decision-time assertions; later documentary evidence is not a relabeling of those fields.
+Last full active regression: 1801 tests, 0 failures/errors/skips at 54d686953c8d5adc3cd85dfd832e7b61f20be043. It is NOT a full regression of this HEAD. Later checkpoints ran their focused suites. This reconciliation verifies report consistency and matrix counts only.
+No execution authorization, no new backtest. Fabio paused. Next: examine primary 2026 abstention and precedence wording against current manual contract, separating source conditions from conservative engineering policy; no new detector grids. If unresolved, record exact required missing evidence.
+Machine-readable report: reports/fede_master_reconciliation_section160_2026-12-09.json. All source hashes retained.
