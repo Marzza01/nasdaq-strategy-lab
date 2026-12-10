@@ -1,0 +1,3951 @@
+{
+  "manifest_sha256": "26fb999da62a64b8f8af3499d9be6382a3230bdfca7043ea7f8fe04a04518ffb",
+  "parent_report_sha256": "bf5eb4e97fade787f749cdff51150a6bb3485186ca54405244bf5295b891ddbb",
+  "windows": 86,
+  "cadence_windows": 172,
+  "prefix_event_recomputations": 688,
+  "pivot_widths": [
+    1,
+    2
+  ],
+  "counts": {
+    "ASIA_PM_30": {
+      "events_in_window": {
+        "pivot_confirmed": 5683,
+        "pivot_first_close_beyond": 5156,
+        "pivot_first_wick_beyond": 5343,
+        "ifvg_first_strict_close": 1452,
+        "ifvg_first_wick": 1464,
+        "fvg_formed": 1528
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 6,
+        "ifvg_first_wick": 13,
+        "pivot_confirmed": 26,
+        "pivot_first_close_beyond": 43,
+        "pivot_first_wick_beyond": 38,
+        "fvg_formed": 12
+      },
+      "wick_comparison": {
+        "same_completed_bar": 685,
+        "wick_before_strict": 686,
+        "strict_not_observed_before_end": 93
+      }
+    },
+    "ASIA_PM_60": {
+      "events_in_window": {
+        "pivot_first_wick_beyond": 2669,
+        "ifvg_first_strict_close": 705,
+        "ifvg_first_wick": 726,
+        "pivot_confirmed": 2911,
+        "pivot_first_close_beyond": 2501,
+        "fvg_formed": 757
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 28,
+        "pivot_first_close_beyond": 43,
+        "pivot_first_wick_beyond": 37,
+        "ifvg_first_strict_close": 9,
+        "ifvg_first_wick": 13,
+        "fvg_formed": 6
+      },
+      "wick_comparison": {
+        "wick_before_strict": 318,
+        "same_completed_bar": 342,
+        "strict_not_observed_before_end": 66
+      }
+    },
+    "NY_AM_30": {
+      "events_in_window": {
+        "fvg_formed": 1527,
+        "ifvg_first_strict_close": 1344,
+        "ifvg_first_wick": 1391,
+        "pivot_first_wick_beyond": 4794,
+        "pivot_confirmed": 5110,
+        "pivot_first_close_beyond": 4807
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 9,
+        "pivot_confirmed": 21,
+        "pivot_first_close_beyond": 16,
+        "pivot_first_wick_beyond": 14,
+        "ifvg_first_wick": 4,
+        "ifvg_first_strict_close": 4
+      },
+      "wick_comparison": {
+        "same_completed_bar": 685,
+        "wick_before_strict": 591,
+        "strict_not_observed_before_end": 115
+      }
+    },
+    "NY_AM_60": {
+      "events_in_window": {
+        "pivot_first_close_beyond": 2343,
+        "ifvg_first_strict_close": 648,
+        "ifvg_first_wick": 665,
+        "pivot_first_wick_beyond": 2343,
+        "pivot_confirmed": 2574,
+        "fvg_formed": 774
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 9,
+        "pivot_first_close_beyond": 19,
+        "pivot_first_wick_beyond": 23,
+        "pivot_confirmed": 22,
+        "ifvg_first_strict_close": 5,
+        "ifvg_first_wick": 6
+      },
+      "wick_comparison": {
+        "wick_before_strict": 262,
+        "strict_not_observed_before_end": 71,
+        "same_completed_bar": 332
+      }
+    }
+  },
+  "rows": [
+    {
+      "day": "2026-09-15",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 134,
+        "pivot_first_close_beyond": 153,
+        "pivot_first_wick_beyond": 144,
+        "ifvg_first_strict_close": 37,
+        "ifvg_first_wick": 36,
+        "fvg_formed": 36
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "same_completed_bar": 18,
+        "wick_before_strict": 17,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "f1552701041bc715090a030fb17ed84a711804b279d99ea5b7b25db7ee1f2736"
+    },
+    {
+      "day": "2026-09-15",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_wick_beyond": 78,
+        "ifvg_first_strict_close": 19,
+        "ifvg_first_wick": 18,
+        "pivot_confirmed": 66,
+        "pivot_first_close_beyond": 86,
+        "fvg_formed": 16
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 1,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 7,
+        "same_completed_bar": 11
+      },
+      "event_sha256": "b650941c8cd7e2ef2ae04760203ffc720bef3dba1fe58f3f648ddec9f874dc7d"
+    },
+    {
+      "day": "2026-09-16",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 122,
+        "pivot_first_close_beyond": 94,
+        "pivot_first_wick_beyond": 104,
+        "fvg_formed": 31,
+        "ifvg_first_strict_close": 27,
+        "ifvg_first_wick": 29
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 13,
+        "wick_before_strict": 13,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "249685d0b7ef5bbe5ca8334e0a8756fa183b1b1d3169cad139e8bfb3e15306df"
+    },
+    {
+      "day": "2026-09-16",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_close_beyond": 46,
+        "pivot_first_wick_beyond": 52,
+        "pivot_confirmed": 65,
+        "fvg_formed": 18,
+        "ifvg_first_strict_close": 17,
+        "ifvg_first_wick": 18
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 9,
+        "wick_before_strict": 8,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "ec8cad1b99dd49ffd5cff82b8a6e9557c9043e651f785e37b56c2931b8ca93e6"
+    },
+    {
+      "day": "2026-09-16",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "fvg_formed": 39,
+        "ifvg_first_strict_close": 37,
+        "ifvg_first_wick": 41,
+        "pivot_first_wick_beyond": 120,
+        "pivot_confirmed": 127,
+        "pivot_first_close_beyond": 122
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 20,
+        "wick_before_strict": 17,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "c75c2f7581a1ed5e0075e4bd315e6c25510daa62bd03ed508159bb870913bdd5"
+    },
+    {
+      "day": "2026-09-16",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_close_beyond": 61,
+        "ifvg_first_strict_close": 17,
+        "ifvg_first_wick": 18,
+        "pivot_first_wick_beyond": 61,
+        "pivot_confirmed": 69,
+        "fvg_formed": 18
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_first_close_beyond": 4,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 8,
+        "strict_not_observed_before_end": 3,
+        "same_completed_bar": 7
+      },
+      "event_sha256": "7502009cc4ed12028544f76384982f9fcf38df16eefef3a927101b82371de55c"
+    },
+    {
+      "day": "2026-09-17",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 135,
+        "ifvg_first_strict_close": 34,
+        "ifvg_first_wick": 40,
+        "pivot_first_close_beyond": 130,
+        "pivot_first_wick_beyond": 129,
+        "fvg_formed": 36
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "wick_before_strict": 22,
+        "strict_not_observed_before_end": 8
+      },
+      "event_sha256": "41c45e43f548b11ad1d95f9430d0449994c5665a317ef7c9a778f5003d0f6f17"
+    },
+    {
+      "day": "2026-09-17",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 63,
+        "pivot_first_close_beyond": 59,
+        "pivot_first_wick_beyond": 60,
+        "ifvg_first_strict_close": 11,
+        "ifvg_first_wick": 12,
+        "fvg_formed": 11
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 2,
+        "wick_before_strict": 7,
+        "same_completed_bar": 3
+      },
+      "event_sha256": "67a784bb698e8330cac596240dce074496bdebd1681ba56a7178c71d2578a4c6"
+    },
+    {
+      "day": "2026-09-17",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "fvg_formed": 38,
+        "pivot_first_wick_beyond": 129,
+        "ifvg_first_wick": 37,
+        "pivot_first_close_beyond": 138,
+        "pivot_confirmed": 130,
+        "ifvg_first_strict_close": 35
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 14,
+        "same_completed_bar": 21,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "42130b7d7ebde066c336038f0c2e26183f5759e4ebf0c4fd492d2cfeb2ce0811"
+    },
+    {
+      "day": "2026-09-17",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 14,
+        "ifvg_first_wick": 14,
+        "pivot_confirmed": 64,
+        "pivot_first_wick_beyond": 63,
+        "pivot_first_close_beyond": 71,
+        "fvg_formed": 11
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 6,
+        "same_completed_bar": 6,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "9b042c4cbc7246a7cd469a37727ca803e1ef698bbda8c551c3f4edfbf2af0db0"
+    },
+    {
+      "day": "2026-09-18",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_first_close_beyond": 99,
+        "pivot_first_wick_beyond": 97,
+        "fvg_formed": 38,
+        "ifvg_first_wick": 33,
+        "pivot_confirmed": 119,
+        "ifvg_first_strict_close": 30
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 18,
+        "same_completed_bar": 12,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "0d91f5694e3e7e14b990f10da1dedf61266b256b550c78874783f479f92287e8"
+    },
+    {
+      "day": "2026-09-18",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 12,
+        "ifvg_first_wick": 14,
+        "pivot_confirmed": 58,
+        "pivot_first_close_beyond": 44,
+        "pivot_first_wick_beyond": 45,
+        "fvg_formed": 17
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "wick_before_strict": 2,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "45fde504667a69cb8c5d356814d7451751fd9bf88eb4ca4a715039db21fb2609"
+    },
+    {
+      "day": "2026-09-20",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_first_wick_beyond": 100,
+        "ifvg_first_strict_close": 17,
+        "pivot_confirmed": 113,
+        "pivot_first_close_beyond": 101,
+        "fvg_formed": 27,
+        "ifvg_first_wick": 17
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 9,
+        "same_completed_bar": 7,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "471cbb5b9ab97b51129fc607a7170fe276d1ab5013356229093ff1def6093139"
+    },
+    {
+      "day": "2026-09-20",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_wick_beyond": 50,
+        "pivot_confirmed": 53,
+        "pivot_first_close_beyond": 47,
+        "fvg_formed": 15,
+        "ifvg_first_wick": 9,
+        "ifvg_first_strict_close": 6
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 3,
+        "same_completed_bar": 3,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "56d8cdc97e67589185fd08b96346ed6a8f167a6cc480a8faa5f71d3fd07b7b8b"
+    },
+    {
+      "day": "2026-09-21",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 124,
+        "pivot_first_close_beyond": 102,
+        "pivot_first_wick_beyond": 106,
+        "fvg_formed": 33,
+        "ifvg_first_wick": 27,
+        "ifvg_first_strict_close": 26
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1,
+        "pivot_first_wick_beyond": 4
+      },
+      "wick_comparison": {
+        "wick_before_strict": 13,
+        "same_completed_bar": 13,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "da5000736b86057b1fa76501cbf0a556db5dcaa16a1aed214c7221f4d57cb716"
+    },
+    {
+      "day": "2026-09-21",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 70,
+        "pivot_first_close_beyond": 44,
+        "pivot_first_wick_beyond": 50,
+        "fvg_formed": 18,
+        "ifvg_first_wick": 13,
+        "ifvg_first_strict_close": 12
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 6,
+        "same_completed_bar": 6,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "620897a949cf0d0e6aecceb2c6e819e40d7231124953fbd17ca0e56af52a8e96"
+    },
+    {
+      "day": "2026-09-22",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 124,
+        "ifvg_first_strict_close": 27,
+        "ifvg_first_wick": 31,
+        "pivot_first_close_beyond": 116,
+        "pivot_first_wick_beyond": 111,
+        "fvg_formed": 27
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 3
+      },
+      "wick_comparison": {
+        "wick_before_strict": 15,
+        "same_completed_bar": 12,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "8ab6febde9f2513018e44bce370977ca68fedb305eab8aaef5561f73a8ebe08b"
+    },
+    {
+      "day": "2026-09-22",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 15,
+        "pivot_first_close_beyond": 57,
+        "pivot_first_wick_beyond": 55,
+        "ifvg_first_strict_close": 18,
+        "ifvg_first_wick": 17,
+        "pivot_confirmed": 60
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 6,
+        "pivot_first_wick_beyond": 5
+      },
+      "wick_comparison": {
+        "wick_before_strict": 9,
+        "same_completed_bar": 8
+      },
+      "event_sha256": "1a6542f0d27f43221bf6fa39c37fa112d3af55f972dfc7f30de204f23d7de5b6"
+    },
+    {
+      "day": "2026-09-22",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 123,
+        "ifvg_first_strict_close": 33,
+        "ifvg_first_wick": 36,
+        "pivot_first_close_beyond": 112,
+        "pivot_first_wick_beyond": 118,
+        "fvg_formed": 42
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "same_completed_bar": 14,
+        "strict_not_observed_before_end": 3,
+        "wick_before_strict": 19
+      },
+      "event_sha256": "71e37115b878f37f9417c36644b0ee52cfc632ac30dfbe05a3832de08864ca99"
+    },
+    {
+      "day": "2026-09-22",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 21,
+        "pivot_confirmed": 70,
+        "ifvg_first_strict_close": 14,
+        "ifvg_first_wick": 17,
+        "pivot_first_close_beyond": 65,
+        "pivot_first_wick_beyond": 68
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 7,
+        "strict_not_observed_before_end": 3,
+        "wick_before_strict": 7
+      },
+      "event_sha256": "cbe8e3429d3196d0f883308e157f5dadeea23525a25b994938f9bb722849c133"
+    },
+    {
+      "day": "2026-09-23",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_wick": 19,
+        "pivot_first_close_beyond": 101,
+        "pivot_first_wick_beyond": 109,
+        "pivot_confirmed": 125,
+        "ifvg_first_strict_close": 17,
+        "fvg_formed": 23
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 10,
+        "strict_not_observed_before_end": 2,
+        "same_completed_bar": 7
+      },
+      "event_sha256": "59817549c2830fb2c404b24ea3861ec233f94b5cf40b8b25d01deb1fa28268ab"
+    },
+    {
+      "day": "2026-09-23",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_close_beyond": 45,
+        "pivot_first_wick_beyond": 51,
+        "pivot_confirmed": 65,
+        "fvg_formed": 13,
+        "ifvg_first_wick": 10,
+        "ifvg_first_strict_close": 10
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 4,
+        "same_completed_bar": 6
+      },
+      "event_sha256": "9fc7bf4008887c1fa5e701a8b75493db6b2eb15f0b244afbe1a857ba67012831"
+    },
+    {
+      "day": "2026-09-23",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 120,
+        "pivot_first_close_beyond": 110,
+        "pivot_first_wick_beyond": 114,
+        "fvg_formed": 45,
+        "ifvg_first_strict_close": 33,
+        "ifvg_first_wick": 37
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_confirmed": 2
+      },
+      "wick_comparison": {
+        "same_completed_bar": 17,
+        "wick_before_strict": 15,
+        "strict_not_observed_before_end": 5
+      },
+      "event_sha256": "2655f453497d67cf695be79bae3ba396045b109af4b7d4fe353d3db4e4f99a2b"
+    },
+    {
+      "day": "2026-09-23",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 15,
+        "ifvg_first_wick": 17,
+        "pivot_first_close_beyond": 49,
+        "pivot_first_wick_beyond": 49,
+        "fvg_formed": 19,
+        "pivot_confirmed": 66
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_wick_beyond": 3
+      },
+      "wick_comparison": {
+        "wick_before_strict": 7,
+        "same_completed_bar": 7,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "d1992a30acd463c19f805ac9b3470e9bd47d0860e9493c34e875f5d89d89770f"
+    },
+    {
+      "day": "2026-09-24",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 40,
+        "ifvg_first_wick": 37,
+        "pivot_first_close_beyond": 129,
+        "pivot_first_wick_beyond": 127,
+        "fvg_formed": 36,
+        "pivot_confirmed": 119
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 19,
+        "same_completed_bar": 17,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "5e610453cb8668adc323e72075d8a7e168e87802f1bed764538729816b822ff2"
+    },
+    {
+      "day": "2026-09-24",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 69,
+        "ifvg_first_strict_close": 21,
+        "ifvg_first_wick": 22,
+        "pivot_first_close_beyond": 60,
+        "pivot_first_wick_beyond": 64,
+        "fvg_formed": 21
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 12,
+        "wick_before_strict": 8,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "48ee74a3e216cf17dad65f0e0675fc68c89596a04a401d10d824c141bee98945"
+    },
+    {
+      "day": "2026-09-24",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 31,
+        "ifvg_first_wick": 32,
+        "pivot_first_close_beyond": 108,
+        "pivot_first_wick_beyond": 116,
+        "pivot_confirmed": 125,
+        "fvg_formed": 34
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 2,
+        "same_completed_bar": 12,
+        "wick_before_strict": 18
+      },
+      "event_sha256": "73a10b52aeac6cb9b2c39a4c7e4042701bacc212314505e8c97495a40466059f"
+    },
+    {
+      "day": "2026-09-24",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 67,
+        "pivot_first_wick_beyond": 59,
+        "pivot_first_close_beyond": 52,
+        "fvg_formed": 17,
+        "ifvg_first_wick": 15,
+        "ifvg_first_strict_close": 14
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 7,
+        "same_completed_bar": 7,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "3e0587314add0920911b3f869537eb5194582b750c2264afcf550a930adab262"
+    },
+    {
+      "day": "2026-09-25",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_first_close_beyond": 108,
+        "pivot_first_wick_beyond": 118,
+        "fvg_formed": 39,
+        "pivot_confirmed": 129,
+        "ifvg_first_strict_close": 35,
+        "ifvg_first_wick": 37
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 21,
+        "wick_before_strict": 14,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "6a485132fbb0dae2c92273fdc59892fe63eb6332ab4aa148f580572eda712031"
+    },
+    {
+      "day": "2026-09-25",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 26,
+        "pivot_confirmed": 57,
+        "pivot_first_wick_beyond": 53,
+        "ifvg_first_strict_close": 23,
+        "ifvg_first_wick": 26,
+        "pivot_first_close_beyond": 45
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "wick_before_strict": 13,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "e144a67aa51876846d8bc5b2c0dbc4cf8e9fc54229363f898987b815f7898817"
+    },
+    {
+      "day": "2026-09-27",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_wick": 36,
+        "pivot_first_close_beyond": 119,
+        "pivot_first_wick_beyond": 117,
+        "pivot_confirmed": 114,
+        "fvg_formed": 36,
+        "ifvg_first_strict_close": 35
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 20,
+        "same_completed_bar": 14,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "6862df7b4d5e0236ca412edfb2ba3f16f865375f4f2af26681093df1d28aa9c8"
+    },
+    {
+      "day": "2026-09-27",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_wick_beyond": 60,
+        "pivot_confirmed": 57,
+        "pivot_first_close_beyond": 58,
+        "fvg_formed": 19,
+        "ifvg_first_wick": 19,
+        "ifvg_first_strict_close": 18
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 10,
+        "same_completed_bar": 8,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "ae4676cc15f151f40b08b665bcb39aecc0cc24e7076ac7bb581585d576755995"
+    },
+    {
+      "day": "2026-09-28",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 119,
+        "ifvg_first_strict_close": 33,
+        "ifvg_first_wick": 33,
+        "pivot_first_close_beyond": 111,
+        "pivot_first_wick_beyond": 114,
+        "fvg_formed": 44
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 19,
+        "strict_not_observed_before_end": 2,
+        "wick_before_strict": 12
+      },
+      "event_sha256": "45a601efab476a890eddd75a12a3eea2dd35f0fb8cfaed8d547350fd68255eae"
+    },
+    {
+      "day": "2026-09-28",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 56,
+        "ifvg_first_strict_close": 15,
+        "ifvg_first_wick": 16,
+        "pivot_first_close_beyond": 54,
+        "pivot_first_wick_beyond": 53,
+        "fvg_formed": 24
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 7,
+        "strict_not_observed_before_end": 2,
+        "wick_before_strict": 7
+      },
+      "event_sha256": "afefa9e07267d70438d595fe96919d43de3b80b9ac30ada565ceb86395a97633"
+    },
+    {
+      "day": "2026-09-29",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 29,
+        "ifvg_first_wick": 24,
+        "pivot_confirmed": 121,
+        "pivot_first_close_beyond": 110,
+        "pivot_first_wick_beyond": 116,
+        "fvg_formed": 28
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 8,
+        "pivot_first_wick_beyond": 3
+      },
+      "wick_comparison": {
+        "same_completed_bar": 16,
+        "wick_before_strict": 8
+      },
+      "event_sha256": "e392cd728bd3027b3593d062f001e67ecc2513d9683187667f3f85a57b42623e"
+    },
+    {
+      "day": "2026-09-29",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_wick_beyond": 60,
+        "fvg_formed": 17,
+        "pivot_confirmed": 65,
+        "pivot_first_close_beyond": 65,
+        "ifvg_first_wick": 14,
+        "ifvg_first_strict_close": 14
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_first_close_beyond": 5,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 6,
+        "same_completed_bar": 6,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "6d14702c75958afdec16fc234660e012f773a4e14befc40bca6ebeabb19bd982"
+    },
+    {
+      "day": "2026-09-29",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 36,
+        "pivot_confirmed": 135,
+        "pivot_first_close_beyond": 138,
+        "pivot_first_wick_beyond": 143,
+        "ifvg_first_wick": 37,
+        "fvg_formed": 34
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_strict_close": 1
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 4,
+        "same_completed_bar": 21,
+        "wick_before_strict": 12
+      },
+      "event_sha256": "c51ee543c21c097b77cbd8dcbfce40f3510eb5e8f559ed02a3f1c7ebebda9982"
+    },
+    {
+      "day": "2026-09-29",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 15,
+        "pivot_first_close_beyond": 61,
+        "pivot_first_wick_beyond": 69,
+        "ifvg_first_wick": 15,
+        "pivot_confirmed": 69,
+        "fvg_formed": 12
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 1
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 2,
+        "wick_before_strict": 6,
+        "same_completed_bar": 7
+      },
+      "event_sha256": "6e14ccc4fab71b4a6048f82a0ba67a5df9b2ca600a574fa154f0071cdfe3dc45"
+    },
+    {
+      "day": "2026-09-30",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 112,
+        "ifvg_first_strict_close": 39,
+        "ifvg_first_wick": 38,
+        "pivot_first_close_beyond": 121,
+        "pivot_first_wick_beyond": 117,
+        "fvg_formed": 30
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 3,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "same_completed_bar": 14,
+        "wick_before_strict": 22,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "3c0cf385129f7a5810fc4cdabadd88f1391dde82dace932bcbf37e95a02856a3"
+    },
+    {
+      "day": "2026-09-30",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 56,
+        "ifvg_first_wick": 22,
+        "pivot_first_close_beyond": 59,
+        "pivot_first_wick_beyond": 61,
+        "fvg_formed": 18,
+        "ifvg_first_strict_close": 22
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 11,
+        "same_completed_bar": 10,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "9c54638360905bb9622a6d43acb0c551f3707c384bab3cbd5e651f177830a0fc"
+    },
+    {
+      "day": "2026-09-30",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 133,
+        "ifvg_first_strict_close": 33,
+        "pivot_first_wick_beyond": 126,
+        "ifvg_first_wick": 30,
+        "pivot_first_close_beyond": 109,
+        "fvg_formed": 35
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1,
+        "pivot_first_close_beyond": 1,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 15,
+        "wick_before_strict": 14,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "63b35d64134fce6104ae3fe9527237a801429b6b3fc2a8c2b1ca37ca2a8586dd"
+    },
+    {
+      "day": "2026-09-30",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 21,
+        "pivot_confirmed": 69,
+        "ifvg_first_strict_close": 16,
+        "ifvg_first_wick": 17,
+        "pivot_first_wick_beyond": 66,
+        "pivot_first_close_beyond": 53
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_strict_close": 2,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 4,
+        "wick_before_strict": 10,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "6d3769bf3c7d5639bc17d37c5177358cccbb76b275cd1cddc54a80486ab02f5b"
+    },
+    {
+      "day": "2026-10-01",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 133,
+        "pivot_first_close_beyond": 104,
+        "pivot_first_wick_beyond": 112,
+        "ifvg_first_strict_close": 34,
+        "ifvg_first_wick": 40,
+        "fvg_formed": 39
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "same_completed_bar": 20,
+        "strict_not_observed_before_end": 7,
+        "wick_before_strict": 13
+      },
+      "event_sha256": "f259e99067cbf98e866a0248caced5e43f093a1f3cb6477f77435ef9380a4883"
+    },
+    {
+      "day": "2026-10-01",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 68,
+        "pivot_first_close_beyond": 46,
+        "pivot_first_wick_beyond": 48,
+        "fvg_formed": 13,
+        "ifvg_first_strict_close": 11,
+        "ifvg_first_wick": 15
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_wick_beyond": 3
+      },
+      "wick_comparison": {
+        "same_completed_bar": 2,
+        "strict_not_observed_before_end": 4,
+        "wick_before_strict": 9
+      },
+      "event_sha256": "6443ac4543023000897a4669d6ac5dace6cd3126faaf19cdf0b94d42dce707bf"
+    },
+    {
+      "day": "2026-10-04",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "fvg_formed": 31,
+        "pivot_confirmed": 120,
+        "ifvg_first_wick": 28,
+        "ifvg_first_strict_close": 25,
+        "pivot_first_wick_beyond": 102,
+        "pivot_first_close_beyond": 98
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 17,
+        "same_completed_bar": 8,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "f0e81495bf3eb8c846b08b562d413010c71732435c0ac16030154e04e7a51c65"
+    },
+    {
+      "day": "2026-10-04",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 15,
+        "ifvg_first_wick": 17,
+        "pivot_first_close_beyond": 46,
+        "pivot_confirmed": 62,
+        "pivot_first_wick_beyond": 48,
+        "fvg_formed": 17
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 8,
+        "strict_not_observed_before_end": 2,
+        "wick_before_strict": 7
+      },
+      "event_sha256": "d98411ad8f09c82a1c25cb3d494cfa01cbc74e043cf3142bacb75eb87187ed2c"
+    },
+    {
+      "day": "2026-10-05",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_wick": 24,
+        "pivot_confirmed": 127,
+        "ifvg_first_strict_close": 26,
+        "pivot_first_close_beyond": 118,
+        "pivot_first_wick_beyond": 127,
+        "fvg_formed": 26
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 12,
+        "same_completed_bar": 11,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "d563898ba2bf9626dc5584148b5652c3a20d00f7fd4b8081851f7160126a1db1"
+    },
+    {
+      "day": "2026-10-05",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 67,
+        "pivot_first_close_beyond": 63,
+        "pivot_first_wick_beyond": 70,
+        "fvg_formed": 15,
+        "ifvg_first_strict_close": 13,
+        "ifvg_first_wick": 12
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 7,
+        "wick_before_strict": 5
+      },
+      "event_sha256": "184aa2c8cccc863f41d69c861609c3f2602c4d4cdf6573922ce5f9b55327d666"
+    },
+    {
+      "day": "2026-10-05",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 26,
+        "pivot_first_close_beyond": 92,
+        "pivot_first_wick_beyond": 95,
+        "fvg_formed": 35,
+        "ifvg_first_wick": 27,
+        "pivot_confirmed": 125
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 2,
+        "wick_before_strict": 15,
+        "same_completed_bar": 10
+      },
+      "event_sha256": "4eac183fe5a2be59588a2fde7516a696a65430af17046eddf141b5851bd8a496"
+    },
+    {
+      "day": "2026-10-05",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 14,
+        "ifvg_first_strict_close": 10,
+        "ifvg_first_wick": 10,
+        "pivot_first_close_beyond": 39,
+        "pivot_confirmed": 58,
+        "pivot_first_wick_beyond": 40
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 6,
+        "wick_before_strict": 4
+      },
+      "event_sha256": "66f648a4f85e4ba7f3700fc35b9fc98e2c61df409df1a5d00054ee34e79794d0"
+    },
+    {
+      "day": "2026-10-06",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "fvg_formed": 30,
+        "ifvg_first_strict_close": 34,
+        "pivot_confirmed": 130,
+        "pivot_first_close_beyond": 127,
+        "pivot_first_wick_beyond": 132,
+        "ifvg_first_wick": 33
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 15,
+        "same_completed_bar": 16,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "fd0ed6d01b65c8e0b9f53dbe5b0717b492b71ce8cb43078489a831eff982a212"
+    },
+    {
+      "day": "2026-10-06",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 12,
+        "pivot_first_close_beyond": 76,
+        "pivot_first_wick_beyond": 79,
+        "pivot_confirmed": 73,
+        "fvg_formed": 9,
+        "ifvg_first_wick": 11
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 7,
+        "strict_not_observed_before_end": 2,
+        "same_completed_bar": 2
+      },
+      "event_sha256": "eede346af68f2277de2163bd607e6e913ab58385ef0f24fdc475cecb7cf18659"
+    },
+    {
+      "day": "2026-10-06",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 28,
+        "ifvg_first_wick": 31,
+        "pivot_first_close_beyond": 120,
+        "pivot_first_wick_beyond": 123,
+        "pivot_confirmed": 124,
+        "fvg_formed": 29
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 15,
+        "same_completed_bar": 12,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "8362b030ceae04e0821683c16849fbe5d4160e8447fef187c42a6e9bb7cb685a"
+    },
+    {
+      "day": "2026-10-06",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 15,
+        "ifvg_first_wick": 17,
+        "pivot_first_close_beyond": 57,
+        "pivot_first_wick_beyond": 66,
+        "pivot_confirmed": 65,
+        "fvg_formed": 15
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 9,
+        "same_completed_bar": 5,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "c4e88ea7d8e3490c65c28bf3fefb959d5699e5b43fb3a9c758619ea195be55cd"
+    },
+    {
+      "day": "2026-10-07",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "fvg_formed": 34,
+        "pivot_confirmed": 136,
+        "pivot_first_wick_beyond": 123,
+        "ifvg_first_strict_close": 29,
+        "ifvg_first_wick": 31,
+        "pivot_first_close_beyond": 115
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_first_close_beyond": 2
+      },
+      "wick_comparison": {
+        "same_completed_bar": 14,
+        "wick_before_strict": 13,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "3544b0a64d8376366e595d0fb62949c6eb5d6a7a2c1d61fd24861a488517f0a7"
+    },
+    {
+      "day": "2026-10-07",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 10,
+        "pivot_first_close_beyond": 56,
+        "pivot_first_wick_beyond": 63,
+        "pivot_confirmed": 70,
+        "fvg_formed": 11,
+        "ifvg_first_wick": 11
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 5,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 4,
+        "same_completed_bar": 4,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "252c5dfae9ae664ddc4d0e8281d9281ad66420a97e254ebff6b76952fc83b5c5"
+    },
+    {
+      "day": "2026-10-07",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 126,
+        "pivot_first_wick_beyond": 126,
+        "ifvg_first_wick": 31,
+        "pivot_first_close_beyond": 137,
+        "ifvg_first_strict_close": 29,
+        "fvg_formed": 31
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 1,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 12,
+        "same_completed_bar": 17,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "2e73af684c6c734377ab398325fcdc787f38aa64b28621a91626680589168d41"
+    },
+    {
+      "day": "2026-10-07",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 60,
+        "pivot_first_wick_beyond": 59,
+        "ifvg_first_wick": 17,
+        "pivot_first_close_beyond": 69,
+        "fvg_formed": 19,
+        "ifvg_first_strict_close": 17
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 10,
+        "same_completed_bar": 7
+      },
+      "event_sha256": "0e04c72fd853b53e02b2dfc332cb1911aebed47dd69e564d4528595c7395b5f2"
+    },
+    {
+      "day": "2026-10-08",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 119,
+        "ifvg_first_strict_close": 47,
+        "pivot_first_close_beyond": 112,
+        "pivot_first_wick_beyond": 111,
+        "fvg_formed": 44,
+        "ifvg_first_wick": 48
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 21,
+        "same_completed_bar": 23,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "29a67059c0f1b809bdc6c5b10cbc09050c5d1fc122de1c861993b55600f56959"
+    },
+    {
+      "day": "2026-10-08",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 65,
+        "ifvg_first_strict_close": 19,
+        "ifvg_first_wick": 22,
+        "pivot_first_close_beyond": 57,
+        "pivot_first_wick_beyond": 59,
+        "fvg_formed": 18
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 11,
+        "wick_before_strict": 8,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "dc84684d68525713830b252ee4e24daf512b40eff944d21f083e71a140d20282"
+    },
+    {
+      "day": "2026-10-08",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 126,
+        "ifvg_first_strict_close": 33,
+        "ifvg_first_wick": 34,
+        "pivot_first_close_beyond": 112,
+        "pivot_first_wick_beyond": 120,
+        "fvg_formed": 36
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 17,
+        "same_completed_bar": 14,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "b11c65b508a8063c62e4ef5915a57e6ee02ce7ad2fa887b12ae5d7e39c0dbb08"
+    },
+    {
+      "day": "2026-10-08",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 63,
+        "ifvg_first_strict_close": 16,
+        "ifvg_first_wick": 15,
+        "pivot_first_close_beyond": 52,
+        "pivot_first_wick_beyond": 55,
+        "fvg_formed": 17
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 8,
+        "same_completed_bar": 6,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "1040a2fcd0d22a017e4a5ca08665a1428b8af6195dff521e74b1852fcd047b6b"
+    },
+    {
+      "day": "2026-10-09",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 43,
+        "ifvg_first_wick": 47,
+        "pivot_first_wick_beyond": 105,
+        "fvg_formed": 47,
+        "pivot_confirmed": 124,
+        "pivot_first_close_beyond": 95
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 27,
+        "strict_not_observed_before_end": 4,
+        "wick_before_strict": 16
+      },
+      "event_sha256": "0701b5c5a98260f9a58ab945503c59168cc2a796f0048fd218d71f9c60ae48b5"
+    },
+    {
+      "day": "2026-10-09",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 21,
+        "ifvg_first_strict_close": 19,
+        "ifvg_first_wick": 22,
+        "pivot_first_close_beyond": 38,
+        "pivot_first_wick_beyond": 45,
+        "pivot_confirmed": 57
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 12,
+        "strict_not_observed_before_end": 3,
+        "wick_before_strict": 7
+      },
+      "event_sha256": "dbcc283f60e77d2e60ffad9896e23b4f74df230e74a2180f5b80e38926183231"
+    },
+    {
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 34,
+        "pivot_first_wick_beyond": 103,
+        "ifvg_first_wick": 35,
+        "pivot_first_close_beyond": 97,
+        "pivot_confirmed": 107,
+        "fvg_formed": 41
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 3,
+        "pivot_first_wick_beyond": 3
+      },
+      "wick_comparison": {
+        "same_completed_bar": 20,
+        "wick_before_strict": 12,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "d28aa2e27a551cd150bdf20d13376e65c9cdf871782c646fd0031ad36e211d53"
+    },
+    {
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 54,
+        "ifvg_first_strict_close": 23,
+        "ifvg_first_wick": 22,
+        "pivot_first_wick_beyond": 46,
+        "fvg_formed": 25,
+        "pivot_first_close_beyond": 44
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 13,
+        "wick_before_strict": 9
+      },
+      "event_sha256": "e547ccfe6a0de14d57dc4725eb24b3a4571efd834e80644c2596af05a8342228"
+    },
+    {
+      "day": "2026-10-13",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 122,
+        "pivot_first_close_beyond": 132,
+        "pivot_first_wick_beyond": 132,
+        "fvg_formed": 32,
+        "ifvg_first_wick": 34,
+        "ifvg_first_strict_close": 36
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 5,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 15,
+        "same_completed_bar": 19
+      },
+      "event_sha256": "c22f890eeff2f931bacc831bc5a81aaee91c0574e8111f2fc964ed0b0f259088"
+    },
+    {
+      "day": "2026-10-13",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 65,
+        "pivot_first_close_beyond": 65,
+        "pivot_first_wick_beyond": 72,
+        "ifvg_first_wick": 19,
+        "fvg_formed": 14,
+        "ifvg_first_strict_close": 19
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 5,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 9,
+        "same_completed_bar": 10
+      },
+      "event_sha256": "50708f899f67a1a32623e10e73e081c5f6c143c2aa7cdbc0f36f70c66e75665d"
+    },
+    {
+      "day": "2026-10-13",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_first_close_beyond": 126,
+        "pivot_first_wick_beyond": 121,
+        "ifvg_first_strict_close": 29,
+        "ifvg_first_wick": 29,
+        "pivot_confirmed": 124,
+        "fvg_formed": 36
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 14,
+        "wick_before_strict": 14,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "d5c849caf59576f06ba2a80adea1c27c3afb2f8ea05b6a1323ee810cf3f91af3"
+    },
+    {
+      "day": "2026-10-13",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_wick_beyond": 63,
+        "pivot_confirmed": 59,
+        "ifvg_first_strict_close": 10,
+        "pivot_first_close_beyond": 71,
+        "fvg_formed": 15,
+        "ifvg_first_wick": 9
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 6,
+        "wick_before_strict": 3
+      },
+      "event_sha256": "51214ac0b1a9a8985c4fb74eb920b6cf627641f82916898dc6b96c760808480d"
+    },
+    {
+      "day": "2026-10-14",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 128,
+        "ifvg_first_wick": 31,
+        "pivot_first_close_beyond": 127,
+        "pivot_first_wick_beyond": 134,
+        "fvg_formed": 32,
+        "ifvg_first_strict_close": 33
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 14,
+        "same_completed_bar": 17
+      },
+      "event_sha256": "7f4b2e43f5e7e742d3ed0e1de983548a8b5776147ac02661601a0da486cc24ab"
+    },
+    {
+      "day": "2026-10-14",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 54,
+        "ifvg_first_wick": 18,
+        "pivot_first_close_beyond": 51,
+        "pivot_first_wick_beyond": 56,
+        "fvg_formed": 18,
+        "ifvg_first_strict_close": 20
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 7,
+        "same_completed_bar": 11
+      },
+      "event_sha256": "f756bf23a67a8475e3252d8144f55b8aee91683447e0c6c3b07aa56c36455b7d"
+    },
+    {
+      "day": "2026-10-14",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "fvg_formed": 43,
+        "ifvg_first_wick": 37,
+        "pivot_first_wick_beyond": 117,
+        "ifvg_first_strict_close": 37,
+        "pivot_confirmed": 123,
+        "pivot_first_close_beyond": 125
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 16,
+        "same_completed_bar": 20,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "63f476441945028a1c1b7407c1041abb792e79316a8ff95d88b5b916eecc0f03"
+    },
+    {
+      "day": "2026-10-14",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 16,
+        "ifvg_first_strict_close": 16,
+        "pivot_confirmed": 61,
+        "pivot_first_close_beyond": 61,
+        "pivot_first_wick_beyond": 59,
+        "ifvg_first_wick": 14
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 8,
+        "wick_before_strict": 6
+      },
+      "event_sha256": "9ecadfd7a3da1513507ac9de9dde731a470fc57147e2b4066a49be812061f0f6"
+    },
+    {
+      "day": "2026-10-15",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 135,
+        "ifvg_first_strict_close": 34,
+        "ifvg_first_wick": 34,
+        "pivot_first_close_beyond": 136,
+        "pivot_first_wick_beyond": 126,
+        "fvg_formed": 33
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 20,
+        "wick_before_strict": 13,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "35ae97497b67b68fe20c4c1febe9b3b3c19752ecf185714e7f4463be7c5302ae"
+    },
+    {
+      "day": "2026-10-15",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 20,
+        "ifvg_first_wick": 18,
+        "pivot_first_close_beyond": 72,
+        "pivot_first_wick_beyond": 66,
+        "fvg_formed": 14,
+        "pivot_confirmed": 68
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 6,
+        "wick_before_strict": 12
+      },
+      "event_sha256": "4dee28d56298d27b36b10212660a91bebcab19bd0f4626ce7873520f207218b7"
+    },
+    {
+      "day": "2026-10-15",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 116,
+        "pivot_first_close_beyond": 152,
+        "pivot_first_wick_beyond": 139,
+        "fvg_formed": 40,
+        "ifvg_first_wick": 31,
+        "ifvg_first_strict_close": 34
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 17,
+        "same_completed_bar": 13,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "8888aaa9bde97d8e6c5201ad838c342ab5af5baa9041c5e0361c7edea0dedf22"
+    },
+    {
+      "day": "2026-10-15",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 67,
+        "pivot_first_close_beyond": 83,
+        "pivot_first_wick_beyond": 84,
+        "ifvg_first_wick": 12,
+        "ifvg_first_strict_close": 13,
+        "fvg_formed": 18
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 8,
+        "same_completed_bar": 3,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "8fefc91adfcbbb8eb847cf403fcb5e2bf1499665832d4a44b2381f1434a5e1cd"
+    },
+    {
+      "day": "2026-10-16",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 26,
+        "pivot_first_close_beyond": 106,
+        "pivot_first_wick_beyond": 114,
+        "pivot_confirmed": 130,
+        "fvg_formed": 35,
+        "ifvg_first_wick": 26
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 5
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 1,
+        "same_completed_bar": 17,
+        "wick_before_strict": 8
+      },
+      "event_sha256": "fa259a225bd2bb0791cc330228d459bc3e46d07d378d3125f15679866af5a8c6"
+    },
+    {
+      "day": "2026-10-16",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 14,
+        "pivot_first_close_beyond": 45,
+        "pivot_first_wick_beyond": 46,
+        "fvg_formed": 20,
+        "ifvg_first_wick": 14,
+        "pivot_confirmed": 58
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 1,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 1,
+        "same_completed_bar": 10,
+        "wick_before_strict": 3
+      },
+      "event_sha256": "187bccb68d3876cb6721d035d7eeaf1ed0115b5029012ae5c1e05b50336f41dd"
+    },
+    {
+      "day": "2026-10-18",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 133,
+        "pivot_first_wick_beyond": 121,
+        "pivot_first_close_beyond": 119,
+        "ifvg_first_strict_close": 25,
+        "ifvg_first_wick": 25,
+        "fvg_formed": 29
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "same_completed_bar": 18,
+        "wick_before_strict": 7
+      },
+      "event_sha256": "5a43135de106c9328af63f8f7527a1e8be3ae10b1ae461f1889951db9893eb10"
+    },
+    {
+      "day": "2026-10-18",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 65,
+        "ifvg_first_strict_close": 11,
+        "pivot_first_wick_beyond": 62,
+        "pivot_first_close_beyond": 50,
+        "fvg_formed": 15,
+        "ifvg_first_wick": 10
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 6,
+        "wick_before_strict": 4
+      },
+      "event_sha256": "1fdb97b8286bd897b88af809f9198fc1a3d0d855bf03dfb2ebab21b617254771"
+    },
+    {
+      "day": "2026-10-19",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "fvg_formed": 30,
+        "ifvg_first_strict_close": 27,
+        "ifvg_first_wick": 27,
+        "pivot_first_close_beyond": 111,
+        "pivot_first_wick_beyond": 119,
+        "pivot_confirmed": 138
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 18,
+        "strict_not_observed_before_end": 3,
+        "same_completed_bar": 6
+      },
+      "event_sha256": "c9efb1a7af29ad2b40c0ac8f35f53d70bcea4ebffbb6598b7bf83df82f5af79c"
+    },
+    {
+      "day": "2026-10-19",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_wick": 13,
+        "pivot_confirmed": 62,
+        "ifvg_first_strict_close": 11,
+        "pivot_first_wick_beyond": 52,
+        "pivot_first_close_beyond": 47,
+        "fvg_formed": 15
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 8,
+        "strict_not_observed_before_end": 2,
+        "same_completed_bar": 3
+      },
+      "event_sha256": "51176e6535ae6eca0d7bd8eebaa6bee86879c420f6dacfe1394667f617677706"
+    },
+    {
+      "day": "2026-10-19",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_wick": 35,
+        "pivot_confirmed": 135,
+        "ifvg_first_strict_close": 32,
+        "pivot_first_wick_beyond": 137,
+        "pivot_first_close_beyond": 138,
+        "fvg_formed": 36
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 18,
+        "same_completed_bar": 11,
+        "strict_not_observed_before_end": 6
+      },
+      "event_sha256": "04d9061d5fa3c314eec756c73ecb60aa7f11a3d8392049e95f62b89581738915"
+    },
+    {
+      "day": "2026-10-19",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 74,
+        "pivot_first_wick_beyond": 65,
+        "pivot_first_close_beyond": 59,
+        "fvg_formed": 15,
+        "ifvg_first_wick": 13,
+        "ifvg_first_strict_close": 10
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 6,
+        "strict_not_observed_before_end": 4,
+        "same_completed_bar": 3
+      },
+      "event_sha256": "2d59e0b5352fc5851f5bd69ba0f661f4cb56875519533a9029ad67fd7ddbbac6"
+    },
+    {
+      "day": "2026-10-20",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 33,
+        "pivot_confirmed": 116,
+        "pivot_first_wick_beyond": 103,
+        "ifvg_first_wick": 33,
+        "pivot_first_close_beyond": 103,
+        "fvg_formed": 37
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 20,
+        "wick_before_strict": 11,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "2b6af3d3060032f1f676a7138bd31634577e5ec5d1537365f303a795b3cd62a9"
+    },
+    {
+      "day": "2026-10-20",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 17,
+        "pivot_confirmed": 60,
+        "pivot_first_close_beyond": 51,
+        "pivot_first_wick_beyond": 52,
+        "ifvg_first_wick": 18,
+        "fvg_formed": 24
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 11,
+        "wick_before_strict": 5,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "cffb7cc46f06a801b6418fe1688b52bea78b3cbcd8b8ba64d47672f173f62b72"
+    },
+    {
+      "day": "2026-10-21",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 134,
+        "ifvg_first_strict_close": 38,
+        "ifvg_first_wick": 36,
+        "pivot_first_close_beyond": 121,
+        "pivot_first_wick_beyond": 134,
+        "fvg_formed": 32
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1,
+        "pivot_first_close_beyond": 6,
+        "pivot_first_wick_beyond": 4
+      },
+      "wick_comparison": {
+        "wick_before_strict": 17,
+        "same_completed_bar": 17,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "16319b0ebc3d50e977927537b1ffa45f84412c7a5598727a060a31de1e9ca106"
+    },
+    {
+      "day": "2026-10-21",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 63,
+        "ifvg_first_strict_close": 21,
+        "pivot_first_close_beyond": 55,
+        "pivot_first_wick_beyond": 64,
+        "fvg_formed": 17,
+        "ifvg_first_wick": 18
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 1,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "wick_before_strict": 8
+      },
+      "event_sha256": "808af2c9678aedcb418fd60ce0d4cf0804c6e6954b4d04e4da9c3e51c4cbe7e3"
+    },
+    {
+      "day": "2026-10-21",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 38,
+        "pivot_confirmed": 128,
+        "pivot_first_close_beyond": 134,
+        "pivot_first_wick_beyond": 125,
+        "ifvg_first_wick": 37,
+        "fvg_formed": 36
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 19,
+        "same_completed_bar": 16,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "447bb6dab2fe58f2f30e33c2dd07f59f3efb2d0164139b8d579e3fcc47700faf"
+    },
+    {
+      "day": "2026-10-21",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 69,
+        "pivot_first_wick_beyond": 63,
+        "ifvg_first_wick": 20,
+        "ifvg_first_strict_close": 20,
+        "pivot_first_close_beyond": 71,
+        "fvg_formed": 23
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 8,
+        "same_completed_bar": 11,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "7a6b8038035b5f16acbfb5e7d5b11aa93e9982e30fb43661bbd9f87b192c91f0"
+    },
+    {
+      "day": "2026-10-22",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_wick": 40,
+        "pivot_confirmed": 133,
+        "fvg_formed": 39,
+        "ifvg_first_strict_close": 41,
+        "pivot_first_close_beyond": 134,
+        "pivot_first_wick_beyond": 134
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 19,
+        "same_completed_bar": 18,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "cd0294336a97d710e3079f53bb22aff3e2c3412372f1d4e58286f0c6ad485256"
+    },
+    {
+      "day": "2026-10-22",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 16,
+        "pivot_confirmed": 61,
+        "ifvg_first_wick": 13,
+        "ifvg_first_strict_close": 15,
+        "pivot_first_close_beyond": 62,
+        "pivot_first_wick_beyond": 64
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 9,
+        "same_completed_bar": 3,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "59644ee383849d172151ea98b119779caf5d55d9f031005bab7d2d7b3c6ffa6b"
+    },
+    {
+      "day": "2026-10-22",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 141,
+        "ifvg_first_strict_close": 28,
+        "ifvg_first_wick": 27,
+        "pivot_first_close_beyond": 119,
+        "pivot_first_wick_beyond": 133,
+        "fvg_formed": 31
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 10,
+        "same_completed_bar": 13,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "c5b7fc08c5f109283737a9dd646e64f4d3f8595a714f876c8910e5c5b30e2ffc"
+    },
+    {
+      "day": "2026-10-22",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 16,
+        "ifvg_first_strict_close": 11,
+        "ifvg_first_wick": 10,
+        "pivot_first_wick_beyond": 62,
+        "pivot_confirmed": 67,
+        "pivot_first_close_beyond": 55
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 6,
+        "same_completed_bar": 4
+      },
+      "event_sha256": "be3b39e9ee3ffb7f21683a750906c2d7eabddf662b06a86273924ea1aee7199f"
+    },
+    {
+      "day": "2026-10-23",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "fvg_formed": 28,
+        "pivot_first_wick_beyond": 120,
+        "ifvg_first_strict_close": 27,
+        "ifvg_first_wick": 29,
+        "pivot_confirmed": 115,
+        "pivot_first_close_beyond": 122
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "same_completed_bar": 13,
+        "wick_before_strict": 14,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "08e02ded578a64381c45339cc9813981062ae73832a474d632298108d59a9af0"
+    },
+    {
+      "day": "2026-10-23",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 18,
+        "ifvg_first_strict_close": 16,
+        "ifvg_first_wick": 16,
+        "pivot_first_wick_beyond": 67,
+        "pivot_confirmed": 62,
+        "pivot_first_close_beyond": 68
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 9,
+        "wick_before_strict": 6,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "86b331c06e35bf63f7d11be38dddad71d74863791a3bce990da8e405d6508141"
+    },
+    {
+      "day": "2026-10-25",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_wick": 34,
+        "pivot_first_wick_beyond": 105,
+        "pivot_confirmed": 117,
+        "ifvg_first_strict_close": 32,
+        "pivot_first_close_beyond": 107,
+        "fvg_formed": 34
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 14,
+        "same_completed_bar": 18,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "335c43471a1689e911c9918f7d0fb73673b74f80e1d0b22a22fe0e84af9a58ef"
+    },
+    {
+      "day": "2026-10-25",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 63,
+        "ifvg_first_strict_close": 21,
+        "ifvg_first_wick": 21,
+        "pivot_first_close_beyond": 56,
+        "pivot_first_wick_beyond": 52,
+        "fvg_formed": 23
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 7,
+        "same_completed_bar": 13,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "6c4295fba6e497bf3b50744bd592dbf74340947f4ba9161d85c8742055522636"
+    },
+    {
+      "day": "2026-10-26",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 126,
+        "pivot_first_close_beyond": 98,
+        "pivot_first_wick_beyond": 108,
+        "fvg_formed": 36,
+        "ifvg_first_strict_close": 37,
+        "ifvg_first_wick": 35
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 23,
+        "wick_before_strict": 12
+      },
+      "event_sha256": "ddac655fb725b9d409d1fa6944366a74add45421a7ebe872ebc8dc7b666fa5d9"
+    },
+    {
+      "day": "2026-10-26",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_close_beyond": 52,
+        "pivot_first_wick_beyond": 59,
+        "fvg_formed": 18,
+        "pivot_confirmed": 70,
+        "ifvg_first_wick": 18,
+        "ifvg_first_strict_close": 18
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 9,
+        "same_completed_bar": 8,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "16ea0552e21b1231c1ab4a7221a9c0e82cab01d418f6cd2792df30bb5a8b7d1d"
+    },
+    {
+      "day": "2026-10-26",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 127,
+        "ifvg_first_wick": 39,
+        "pivot_first_wick_beyond": 125,
+        "ifvg_first_strict_close": 39,
+        "pivot_first_close_beyond": 134,
+        "fvg_formed": 37
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 19,
+        "same_completed_bar": 19,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "cd1fba73f2c4b7651ce980f699b5cd66f907f4f7f4fe117434bad90937efd469"
+    },
+    {
+      "day": "2026-10-26",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_wick": 18,
+        "pivot_confirmed": 60,
+        "pivot_first_wick_beyond": 67,
+        "ifvg_first_strict_close": 19,
+        "pivot_first_close_beyond": 69,
+        "fvg_formed": 20
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 9,
+        "same_completed_bar": 9
+      },
+      "event_sha256": "adbc3100a30314358c78ca0abbe2192ce230d132f45e536019d3134d4146c3d0"
+    },
+    {
+      "day": "2026-10-27",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 126,
+        "ifvg_first_wick": 38,
+        "pivot_first_close_beyond": 112,
+        "pivot_first_wick_beyond": 122,
+        "fvg_formed": 35,
+        "ifvg_first_strict_close": 38
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 23,
+        "same_completed_bar": 14,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "62c8dc3aa3c2d030fec863e2282b5a58b97e2e00c5f30e40e28aef6c65164533"
+    },
+    {
+      "day": "2026-10-27",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 20,
+        "ifvg_first_wick": 22,
+        "ifvg_first_strict_close": 22,
+        "pivot_confirmed": 60,
+        "pivot_first_close_beyond": 52,
+        "pivot_first_wick_beyond": 62
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 11,
+        "same_completed_bar": 10,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "421e336da32cb6fbdb52d15ab0bf2cb41e788ecea2ab6a6b7205d3ff462004ba"
+    },
+    {
+      "day": "2026-10-27",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 34,
+        "pivot_confirmed": 129,
+        "pivot_first_close_beyond": 144,
+        "pivot_first_wick_beyond": 128,
+        "fvg_formed": 41,
+        "ifvg_first_wick": 35
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 20,
+        "wick_before_strict": 11,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "968f4158b5cb082a11f32181b76bc707804d1d6d55c27573a1c99d509ca77325"
+    },
+    {
+      "day": "2026-10-27",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 16,
+        "pivot_confirmed": 65,
+        "pivot_first_close_beyond": 73,
+        "pivot_first_wick_beyond": 64,
+        "ifvg_first_wick": 16,
+        "fvg_formed": 19
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 4,
+        "same_completed_bar": 9,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "288b60bafd278ec1d84083886cd79fd82be75f69dc44889065a54113dc5f3af9"
+    },
+    {
+      "day": "2026-10-28",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 127,
+        "pivot_first_wick_beyond": 125,
+        "pivot_first_close_beyond": 121,
+        "fvg_formed": 33,
+        "ifvg_first_strict_close": 32,
+        "ifvg_first_wick": 31
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_first_close_beyond": 4
+      },
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "wick_before_strict": 21
+      },
+      "event_sha256": "7e0f1c75d5219d605940baa3390ea660c54bb9c6471d2a9f0a716db2519067cf"
+    },
+    {
+      "day": "2026-10-28",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 70,
+        "pivot_first_wick_beyond": 66,
+        "pivot_first_close_beyond": 66,
+        "fvg_formed": 16,
+        "ifvg_first_strict_close": 17,
+        "ifvg_first_wick": 16
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 3,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "wick_before_strict": 5,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "673d86deef3a38ae895ea392e542bbf452b8eec60c48a7565065f4d80b1fc802"
+    },
+    {
+      "day": "2026-10-28",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 28,
+        "ifvg_first_wick": 30,
+        "pivot_confirmed": 126,
+        "pivot_first_close_beyond": 119,
+        "pivot_first_wick_beyond": 109,
+        "fvg_formed": 27
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 16,
+        "same_completed_bar": 10,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "4c43b85c143e21c9cae1ec8bb289ab7c3d6ba71cbda0f4d76bef73efea700bf3"
+    },
+    {
+      "day": "2026-10-28",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 18,
+        "ifvg_first_wick": 19,
+        "pivot_confirmed": 62,
+        "pivot_first_wick_beyond": 55,
+        "pivot_first_close_beyond": 63,
+        "fvg_formed": 17
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 5,
+        "same_completed_bar": 12,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "dce4cbd5339a5218dba877b5db8ef924eb074364d94e31aac98e37d0e07407a4"
+    },
+    {
+      "day": "2026-10-29",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 139,
+        "ifvg_first_strict_close": 27,
+        "pivot_first_close_beyond": 116,
+        "pivot_first_wick_beyond": 118,
+        "fvg_formed": 38,
+        "ifvg_first_wick": 30
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 2
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 5,
+        "wick_before_strict": 10,
+        "same_completed_bar": 15
+      },
+      "event_sha256": "74f0127268750a8734797e2bc3f01094f980a32e59cdf8ef564601ac169ab879"
+    },
+    {
+      "day": "2026-10-29",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 69,
+        "pivot_first_close_beyond": 49,
+        "pivot_first_wick_beyond": 56,
+        "ifvg_first_strict_close": 10,
+        "ifvg_first_wick": 11,
+        "fvg_formed": 16
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 4,
+        "same_completed_bar": 5,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "64d2f4b623bed7148524b444a55bb71aa7eade5ded6dce7ca59e97ac98f51202"
+    },
+    {
+      "day": "2026-10-29",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 38,
+        "pivot_confirmed": 121,
+        "ifvg_first_wick": 37,
+        "pivot_first_close_beyond": 91,
+        "pivot_first_wick_beyond": 101,
+        "fvg_formed": 38
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 15,
+        "same_completed_bar": 21,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "9f46fa27772a7e87d329c17df42438035fe1a60c5cdc670cc8905166c600a947"
+    },
+    {
+      "day": "2026-10-29",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 20,
+        "ifvg_first_wick": 20,
+        "pivot_confirmed": 60,
+        "pivot_first_close_beyond": 40,
+        "pivot_first_wick_beyond": 42,
+        "fvg_formed": 21
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 16,
+        "wick_before_strict": 3,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "caecef2942be3435224840c942cf5cb64f0a16b343094a740b7ea640c6f3018d"
+    },
+    {
+      "day": "2026-11-01",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 138,
+        "ifvg_first_wick": 20,
+        "pivot_first_close_beyond": 121,
+        "pivot_first_wick_beyond": 125,
+        "fvg_formed": 21,
+        "ifvg_first_strict_close": 17
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 11,
+        "strict_not_observed_before_end": 3,
+        "same_completed_bar": 6
+      },
+      "event_sha256": "3d346d4636baf95c839e38d10aaa210a531f414d02ecbb61206076c7104c2743"
+    },
+    {
+      "day": "2026-11-01",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 8,
+        "ifvg_first_wick": 7,
+        "pivot_confirmed": 73,
+        "pivot_first_wick_beyond": 63,
+        "pivot_first_close_beyond": 61,
+        "fvg_formed": 7
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 6,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "070ff1bfbcf5ed3989107e1c3f33b1546d7c10243127fc641e35048f3d45e278"
+    },
+    {
+      "day": "2026-11-02",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_first_wick_beyond": 131,
+        "pivot_confirmed": 125,
+        "pivot_first_close_beyond": 121,
+        "fvg_formed": 30,
+        "ifvg_first_strict_close": 29,
+        "ifvg_first_wick": 28
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 16,
+        "wick_before_strict": 11,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "567fec33b8e874a02397e2c968ce1a94cf0a5ae2b6d9ae1d4d000c4ed43a8c9c"
+    },
+    {
+      "day": "2026-11-02",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_close_beyond": 62,
+        "pivot_first_wick_beyond": 80,
+        "pivot_confirmed": 77,
+        "fvg_formed": 12,
+        "ifvg_first_strict_close": 10,
+        "ifvg_first_wick": 11
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "same_completed_bar": 7,
+        "strict_not_observed_before_end": 2,
+        "wick_before_strict": 2
+      },
+      "event_sha256": "e4cdd6ddbd16d754499e11e2ab93dfd7581c642a894953f951db8894399f8850"
+    },
+    {
+      "day": "2026-11-03",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 124,
+        "pivot_first_close_beyond": 128,
+        "pivot_first_wick_beyond": 129,
+        "fvg_formed": 36,
+        "ifvg_first_wick": 34,
+        "ifvg_first_strict_close": 35
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "strict_not_observed_before_end": 2,
+        "wick_before_strict": 16,
+        "same_completed_bar": 16
+      },
+      "event_sha256": "f246138d721c2197d8828118846d2bb35746ec4058411433994d3b4c484596f7"
+    },
+    {
+      "day": "2026-11-03",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 71,
+        "ifvg_first_wick": 17,
+        "pivot_first_wick_beyond": 65,
+        "pivot_first_close_beyond": 60,
+        "ifvg_first_strict_close": 18,
+        "fvg_formed": 19
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "strict_not_observed_before_end": 1,
+        "same_completed_bar": 11,
+        "wick_before_strict": 5
+      },
+      "event_sha256": "15a0fa6a8d56e34a29455314d5f8d8ca9498a8af0dadf538685e37b6d46c66d6"
+    },
+    {
+      "day": "2026-11-04",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 125,
+        "pivot_first_wick_beyond": 96,
+        "pivot_first_close_beyond": 90,
+        "fvg_formed": 43,
+        "ifvg_first_strict_close": 33,
+        "ifvg_first_wick": 33
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 1,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 17,
+        "wick_before_strict": 16
+      },
+      "event_sha256": "2768f732685f996cc94783716527c0e7ce5748908c9a3d7b0aa1179dafc5dc63"
+    },
+    {
+      "day": "2026-11-04",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 56,
+        "pivot_first_wick_beyond": 36,
+        "pivot_first_close_beyond": 35,
+        "fvg_formed": 27,
+        "ifvg_first_strict_close": 18,
+        "ifvg_first_wick": 20
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "wick_before_strict": 8,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "79f3e5ae0ac0191d3aca6b2aa34e5b75d15969390ea7900acd9f57c92086f08b"
+    },
+    {
+      "day": "2026-11-04",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 39,
+        "ifvg_first_wick": 42,
+        "pivot_first_wick_beyond": 100,
+        "pivot_confirmed": 117,
+        "pivot_first_close_beyond": 98,
+        "fvg_formed": 49
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 18,
+        "wick_before_strict": 21,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "2a5bbc3b65d0827775025b872ba47b10e2d20370a05a91f3c78be7cb33192925"
+    },
+    {
+      "day": "2026-11-04",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 57,
+        "pivot_first_close_beyond": 45,
+        "pivot_first_wick_beyond": 49,
+        "fvg_formed": 23,
+        "ifvg_first_wick": 16,
+        "ifvg_first_strict_close": 17
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 9,
+        "same_completed_bar": 7
+      },
+      "event_sha256": "7e17ef151403f719cfee861dc4014e516ada23827614b49a778d99438769c8d4"
+    },
+    {
+      "day": "2026-11-05",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 123,
+        "pivot_first_close_beyond": 107,
+        "pivot_first_wick_beyond": 117,
+        "fvg_formed": 40,
+        "ifvg_first_strict_close": 31,
+        "ifvg_first_wick": 33
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "same_completed_bar": 11,
+        "wick_before_strict": 18,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "68b2a473cdcb177a90e5fa2dea6756fa1e22c9b18e575b7a1816d59644405a0c"
+    },
+    {
+      "day": "2026-11-05",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 61,
+        "pivot_first_wick_beyond": 53,
+        "pivot_first_close_beyond": 49,
+        "fvg_formed": 20,
+        "ifvg_first_wick": 14,
+        "ifvg_first_strict_close": 11
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 6,
+        "same_completed_bar": 5,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "daa846c81491bded05a39045c6345be09e675dc099786412a66ce3a60997257d"
+    },
+    {
+      "day": "2026-11-05",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "fvg_formed": 48,
+        "pivot_first_close_beyond": 75,
+        "pivot_first_wick_beyond": 78,
+        "ifvg_first_wick": 33,
+        "pivot_confirmed": 114,
+        "ifvg_first_strict_close": 25
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 8,
+        "same_completed_bar": 14,
+        "wick_before_strict": 11
+      },
+      "event_sha256": "444be474034411915c73e8217b0785605e682d1992efe588a5e46723a4ea84c5"
+    },
+    {
+      "day": "2026-11-05",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 55,
+        "pivot_first_close_beyond": 33,
+        "pivot_first_wick_beyond": 33,
+        "fvg_formed": 25,
+        "ifvg_first_wick": 15,
+        "ifvg_first_strict_close": 9
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "strict_not_observed_before_end": 6,
+        "wick_before_strict": 3,
+        "same_completed_bar": 6
+      },
+      "event_sha256": "c48e9d2841a2307d8bcbfd2acae8d5028e6c51a9971f11448d411c6f0321d133"
+    },
+    {
+      "day": "2026-11-08",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 31,
+        "ifvg_first_wick": 31,
+        "pivot_confirmed": 120,
+        "pivot_first_close_beyond": 104,
+        "pivot_first_wick_beyond": 105,
+        "fvg_formed": 37
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "same_completed_bar": 20,
+        "wick_before_strict": 8,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "e3a5850155e6753ea1e5581673ab6941cc972af4d4a3423cb92ed4d955ea5adb"
+    },
+    {
+      "day": "2026-11-08",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 17,
+        "ifvg_first_wick": 19,
+        "fvg_formed": 22,
+        "pivot_confirmed": 63,
+        "pivot_first_wick_beyond": 51,
+        "pivot_first_close_beyond": 47
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "wick_before_strict": 7,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "18b81f387177cfe0200f00e180367db36af4f306de777fb615da7d209d225ca8"
+    },
+    {
+      "day": "2026-11-09",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 140,
+        "ifvg_first_strict_close": 38,
+        "ifvg_first_wick": 37,
+        "pivot_first_close_beyond": 109,
+        "pivot_first_wick_beyond": 123,
+        "fvg_formed": 34
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "same_completed_bar": 21,
+        "wick_before_strict": 15,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "aa33803d6046a84a43ea5008ef8eedbd8b4d09566832c787ba24cd4e8f5aae51"
+    },
+    {
+      "day": "2026-11-09",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 14,
+        "ifvg_first_strict_close": 17,
+        "ifvg_first_wick": 16,
+        "pivot_first_close_beyond": 48,
+        "pivot_first_wick_beyond": 60,
+        "pivot_confirmed": 74
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 9,
+        "same_completed_bar": 6,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "0325b575d18fa70eae45ff983c046cbace93bc6de1e1f57e9c7009cbc059b6e2"
+    },
+    {
+      "day": "2026-11-10",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_first_close_beyond": 103,
+        "pivot_confirmed": 135,
+        "fvg_formed": 28,
+        "ifvg_first_wick": 26,
+        "ifvg_first_strict_close": 27,
+        "pivot_first_wick_beyond": 110
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 16,
+        "same_completed_bar": 8,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "81ce1cb30fbf9ff2c7749f18b5f3d0e0419c7486840b6df345a61a7fe2dc9928"
+    },
+    {
+      "day": "2026-11-10",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 18,
+        "ifvg_first_strict_close": 13,
+        "ifvg_first_wick": 16,
+        "pivot_confirmed": 58,
+        "pivot_first_close_beyond": 39,
+        "pivot_first_wick_beyond": 45
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 1,
+        "pivot_first_close_beyond": 3,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 8,
+        "wick_before_strict": 4,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "b170b5d8fc5e95b69f4bb0fcb5f2074f48c5f67ed93eb3d3d816d2560f0c2c4b"
+    },
+    {
+      "day": "2026-11-11",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 117,
+        "pivot_first_wick_beyond": 123,
+        "ifvg_first_strict_close": 31,
+        "ifvg_first_wick": 33,
+        "pivot_first_close_beyond": 107,
+        "fvg_formed": 34
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 12,
+        "wick_before_strict": 17,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "d46db1c25456274b51a730dd7445741700ff50b4ee2d4a73ba1af0a14973319a"
+    },
+    {
+      "day": "2026-11-11",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_wick": 17,
+        "pivot_confirmed": 64,
+        "pivot_first_close_beyond": 59,
+        "pivot_first_wick_beyond": 61,
+        "ifvg_first_strict_close": 17,
+        "fvg_formed": 16
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 2,
+        "pivot_first_close_beyond": 1,
+        "pivot_first_wick_beyond": 4
+      },
+      "wick_comparison": {
+        "wick_before_strict": 9,
+        "same_completed_bar": 6,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "4a889d68d57168ffbe67a7b0a678dd0a74048246238ab2359c559cb259ffbb73"
+    },
+    {
+      "day": "2026-11-11",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 129,
+        "ifvg_first_wick": 26,
+        "pivot_first_wick_beyond": 116,
+        "ifvg_first_strict_close": 26,
+        "pivot_first_close_beyond": 120,
+        "fvg_formed": 36
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 10,
+        "same_completed_bar": 13,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "e3aff57720a02e107bb1925f380a915196f082cce469818a7ae86a1a4c50d466"
+    },
+    {
+      "day": "2026-11-11",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 20,
+        "ifvg_first_wick": 11,
+        "pivot_first_wick_beyond": 54,
+        "ifvg_first_strict_close": 13,
+        "pivot_confirmed": 63,
+        "pivot_first_close_beyond": 61
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 6,
+        "same_completed_bar": 5
+      },
+      "event_sha256": "356d1ae394d5bdf9ed3bd1522f783b533fab6793e33b80d711dafd6e72a45d45"
+    },
+    {
+      "day": "2026-11-12",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 131,
+        "pivot_first_close_beyond": 131,
+        "pivot_first_wick_beyond": 131,
+        "ifvg_first_strict_close": 45,
+        "ifvg_first_wick": 44,
+        "fvg_formed": 45
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 23,
+        "same_completed_bar": 21
+      },
+      "event_sha256": "71af1db0b1f20738c304462d503b1890018b30e29e3d9563b3a7e3ee0db53723"
+    },
+    {
+      "day": "2026-11-12",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 69,
+        "ifvg_first_wick": 23,
+        "pivot_first_wick_beyond": 66,
+        "pivot_first_close_beyond": 76,
+        "ifvg_first_strict_close": 20,
+        "fvg_formed": 19
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 12,
+        "same_completed_bar": 7,
+        "strict_not_observed_before_end": 4
+      },
+      "event_sha256": "a31197602e7b860d51d0002c1e8d5b9242e6e29f5d94a8f0e7828f72f1a79e82"
+    },
+    {
+      "day": "2026-11-12",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "fvg_formed": 34,
+        "ifvg_first_wick": 25,
+        "pivot_first_wick_beyond": 131,
+        "ifvg_first_strict_close": 25,
+        "pivot_confirmed": 128,
+        "pivot_first_close_beyond": 146
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "strict_not_observed_before_end": 3,
+        "same_completed_bar": 12,
+        "wick_before_strict": 10
+      },
+      "event_sha256": "63e4dd630f75478bffa0d9d05b667c21b95abe59a2595e1af03ef8192a5926b8"
+    },
+    {
+      "day": "2026-11-12",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_wick": 11,
+        "pivot_confirmed": 56,
+        "pivot_first_wick_beyond": 62,
+        "ifvg_first_strict_close": 12,
+        "pivot_first_close_beyond": 78,
+        "fvg_formed": 14
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 2,
+        "wick_before_strict": 8,
+        "same_completed_bar": 1
+      },
+      "event_sha256": "8ff41ada694bed3a40aea7c8874230ba7747a75212e0944b08d07a1cb56dca38"
+    },
+    {
+      "day": "2026-11-15",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 121,
+        "ifvg_first_strict_close": 28,
+        "ifvg_first_wick": 28,
+        "pivot_first_close_beyond": 92,
+        "pivot_first_wick_beyond": 107,
+        "fvg_formed": 36
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 15,
+        "same_completed_bar": 13
+      },
+      "event_sha256": "1dd99ef30f33f77cafe964d21de049e7806edac5e2948de5f5041565be7ade16"
+    },
+    {
+      "day": "2026-11-15",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 69,
+        "ifvg_first_strict_close": 12,
+        "ifvg_first_wick": 12,
+        "pivot_first_close_beyond": 49,
+        "pivot_first_wick_beyond": 56,
+        "fvg_formed": 18
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 2,
+        "ifvg_first_wick": 2
+      },
+      "wick_comparison": {
+        "same_completed_bar": 6,
+        "wick_before_strict": 6
+      },
+      "event_sha256": "32bece6487e97e322c7f52068ed12c747a0070d24ddbe4b8f9104838594a2687"
+    },
+    {
+      "day": "2026-11-16",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 134,
+        "ifvg_first_wick": 30,
+        "fvg_formed": 32,
+        "pivot_first_wick_beyond": 122,
+        "ifvg_first_strict_close": 31,
+        "pivot_first_close_beyond": 111
+      },
+      "events_at_exclusive_end": {},
+      "wick_comparison": {
+        "wick_before_strict": 14,
+        "same_completed_bar": 14,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "d9e77c9d7f4f5fdca21cffb931f70b0f3dca42cfecef81ab2c2c615ba899ebf1"
+    },
+    {
+      "day": "2026-11-16",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 15,
+        "ifvg_first_wick": 17,
+        "pivot_confirmed": 70,
+        "fvg_formed": 16,
+        "pivot_first_wick_beyond": 63,
+        "pivot_first_close_beyond": 51
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 5,
+        "wick_before_strict": 9,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "246361772baec6bcc9ba2bd1b462d72818a2ed62e204dcfe672c838c0f99d376"
+    },
+    {
+      "day": "2026-11-16",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 133,
+        "ifvg_first_strict_close": 37,
+        "ifvg_first_wick": 35,
+        "pivot_first_close_beyond": 128,
+        "pivot_first_wick_beyond": 121,
+        "fvg_formed": 33
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 21,
+        "wick_before_strict": 13,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "8aa83d9d6f892dda99dd25b06bba467a0e41e04912cc8d3b03235ea3aec45340"
+    },
+    {
+      "day": "2026-11-16",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 69,
+        "ifvg_first_strict_close": 18,
+        "ifvg_first_wick": 16,
+        "pivot_first_close_beyond": 69,
+        "pivot_first_wick_beyond": 60,
+        "fvg_formed": 14
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 11,
+        "wick_before_strict": 4,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "7e885ee13de89b986b34a53d1193738f068042039adea7f6a5b2e2f54d39de1f"
+    },
+    {
+      "day": "2026-11-17",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 23,
+        "pivot_first_close_beyond": 106,
+        "pivot_first_wick_beyond": 108,
+        "fvg_formed": 36,
+        "pivot_confirmed": 124,
+        "ifvg_first_wick": 25
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 4,
+        "same_completed_bar": 12,
+        "wick_before_strict": 9
+      },
+      "event_sha256": "153ffc06c52e78757eb08bfae064285c44d54828a40bef86163faad0e0c37879"
+    },
+    {
+      "day": "2026-11-17",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 20,
+        "ifvg_first_strict_close": 11,
+        "pivot_first_close_beyond": 44,
+        "pivot_first_wick_beyond": 49,
+        "pivot_confirmed": 60,
+        "ifvg_first_wick": 13
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1
+      },
+      "wick_comparison": {
+        "strict_not_observed_before_end": 3,
+        "same_completed_bar": 6,
+        "wick_before_strict": 4
+      },
+      "event_sha256": "60d1130785c61183427047046442d264c92d85412b719ee73555431a9235b4d7"
+    },
+    {
+      "day": "2026-11-18",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 49,
+        "ifvg_first_wick": 48,
+        "pivot_confirmed": 125,
+        "pivot_first_wick_beyond": 116,
+        "pivot_first_close_beyond": 113,
+        "fvg_formed": 45
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 4
+      },
+      "wick_comparison": {
+        "same_completed_bar": 29,
+        "wick_before_strict": 17,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "36c2906185aa547906f532dac64b28d7ad4993cc3a4c7ed7b48510f21ed3930a"
+    },
+    {
+      "day": "2026-11-18",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 69,
+        "pivot_first_wick_beyond": 63,
+        "pivot_first_close_beyond": 61,
+        "fvg_formed": 21,
+        "ifvg_first_strict_close": 21,
+        "ifvg_first_wick": 20
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 5,
+        "pivot_first_wick_beyond": 5
+      },
+      "wick_comparison": {
+        "same_completed_bar": 14,
+        "wick_before_strict": 5,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "b983f1e9e4d7e1dcfdb4391505fc6bea3330cd999aa5083edb4718ff5a043836"
+    },
+    {
+      "day": "2026-11-18",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 39,
+        "ifvg_first_wick": 39,
+        "pivot_first_close_beyond": 128,
+        "pivot_first_wick_beyond": 126,
+        "pivot_confirmed": 124,
+        "fvg_formed": 37
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "same_completed_bar": 20,
+        "wick_before_strict": 18,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "f7749d0927457ed5179f8418323fea1dbc6c5cd9527e7399feac1d5060d99f88"
+    },
+    {
+      "day": "2026-11-18",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 20,
+        "ifvg_first_strict_close": 21,
+        "ifvg_first_wick": 20,
+        "pivot_first_close_beyond": 63,
+        "pivot_first_wick_beyond": 65,
+        "pivot_confirmed": 63
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 13,
+        "wick_before_strict": 7
+      },
+      "event_sha256": "10ac62833b29d71e2a86291ceb0c2feefdd90be16de7b7d976f4382d0e18efe9"
+    },
+    {
+      "day": "2026-11-19",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_first_close_beyond": 101,
+        "fvg_formed": 40,
+        "ifvg_first_strict_close": 40,
+        "ifvg_first_wick": 42,
+        "pivot_confirmed": 124,
+        "pivot_first_wick_beyond": 116
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "ifvg_first_wick": 1,
+        "pivot_first_close_beyond": 3,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 17,
+        "wick_before_strict": 23,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "8b6978132b97d93425e941a2fae6dd3146d26846300f071fe7fc08550cbe93b6"
+    },
+    {
+      "day": "2026-11-19",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 19,
+        "pivot_first_close_beyond": 50,
+        "ifvg_first_strict_close": 19,
+        "ifvg_first_wick": 20,
+        "pivot_confirmed": 66,
+        "pivot_first_wick_beyond": 57
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 4,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "wick_before_strict": 9,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "8a2d351dfcc195d53a6dafdbe022de3555ac493ec73ee139e3a784f318854726"
+    },
+    {
+      "day": "2026-11-19",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 35,
+        "pivot_confirmed": 116,
+        "pivot_first_close_beyond": 112,
+        "pivot_first_wick_beyond": 114,
+        "ifvg_first_wick": 34,
+        "fvg_formed": 38
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_first_close_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 21,
+        "wick_before_strict": 12,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "e465fc2fdd598a06b45889e78e1ea2f126c630e313ddbc36e8dfa67bb94d2155"
+    },
+    {
+      "day": "2026-11-19",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_strict_close": 22,
+        "pivot_confirmed": 64,
+        "pivot_first_close_beyond": 64,
+        "pivot_first_wick_beyond": 60,
+        "ifvg_first_wick": 19,
+        "fvg_formed": 26
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 3,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 15,
+        "wick_before_strict": 4
+      },
+      "event_sha256": "deaf0f907cec696d96d28e707353e3f165cbb07f41c6f77446e75b8df009940d"
+    },
+    {
+      "day": "2026-11-22",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "fvg_formed": 40,
+        "ifvg_first_strict_close": 37,
+        "ifvg_first_wick": 38,
+        "pivot_confirmed": 139,
+        "pivot_first_close_beyond": 134,
+        "pivot_first_wick_beyond": 135
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 22,
+        "wick_before_strict": 13,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "3c3cda73d9df72ac68937643318f5335db11771e73058c3a598c0e3d1b15dca8"
+    },
+    {
+      "day": "2026-11-22",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 73,
+        "pivot_first_close_beyond": 58,
+        "pivot_first_wick_beyond": 69,
+        "fvg_formed": 13,
+        "ifvg_first_strict_close": 11,
+        "ifvg_first_wick": 11
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 5,
+        "strict_not_observed_before_end": 1,
+        "wick_before_strict": 5
+      },
+      "event_sha256": "8fd263cb063c28a3f2a1482d89c1434f91edcd75d4e185452fa27f7ae9e231c5"
+    },
+    {
+      "day": "2026-11-23",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "ifvg_first_strict_close": 28,
+        "pivot_first_close_beyond": 93,
+        "pivot_first_wick_beyond": 99,
+        "fvg_formed": 32,
+        "pivot_confirmed": 113,
+        "ifvg_first_wick": 29
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 14,
+        "wick_before_strict": 13,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "701436482f796da461802f2077a1e3c3f432bbbfb9ca1c9981677e11ebc0affd"
+    },
+    {
+      "day": "2026-11-23",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_wick_beyond": 49,
+        "pivot_first_close_beyond": 46,
+        "fvg_formed": 16,
+        "pivot_confirmed": 62,
+        "ifvg_first_strict_close": 14,
+        "ifvg_first_wick": 16
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_wick": 2,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "strict_not_observed_before_end": 2,
+        "wick_before_strict": 4
+      },
+      "event_sha256": "599962991598d5bcd992e6fd3f2b27301401f91e47fc4ded65d77f822eb3ebb3"
+    },
+    {
+      "day": "2026-11-23",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 119,
+        "pivot_first_close_beyond": 102,
+        "pivot_first_wick_beyond": 106,
+        "fvg_formed": 31,
+        "ifvg_first_strict_close": 30,
+        "ifvg_first_wick": 31
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 17,
+        "wick_before_strict": 11,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "0c0ce32a92a27fa2acd46fb6a6c8db47c8667a52e2525cdab0d90a185dc86ce7"
+    },
+    {
+      "day": "2026-11-23",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_first_close_beyond": 44,
+        "pivot_first_wick_beyond": 47,
+        "ifvg_first_strict_close": 18,
+        "ifvg_first_wick": 18,
+        "pivot_confirmed": 58,
+        "fvg_formed": 21
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "strict_not_observed_before_end": 2,
+        "wick_before_strict": 6
+      },
+      "event_sha256": "0c6673e935af7c8c3da0f4ae85052bfb0c6da5e8f3561a8f017df13c5abe96b3"
+    },
+    {
+      "day": "2026-11-24",
+      "session": "ASIA_PM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 133,
+        "pivot_first_wick_beyond": 131,
+        "fvg_formed": 39,
+        "pivot_first_close_beyond": 142,
+        "ifvg_first_strict_close": 34,
+        "ifvg_first_wick": 36
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 16,
+        "wick_before_strict": 15,
+        "strict_not_observed_before_end": 5
+      },
+      "event_sha256": "71967239698ffcd3718d3cfb4ec0b76098b39983997cc3f610f14b424d65faa5"
+    },
+    {
+      "day": "2026-11-24",
+      "session": "ASIA_PM",
+      "seconds": 60,
+      "events_in_window": {
+        "ifvg_first_wick": 21,
+        "pivot_confirmed": 57,
+        "ifvg_first_strict_close": 17,
+        "pivot_first_wick_beyond": 60,
+        "pivot_first_close_beyond": 65,
+        "fvg_formed": 21
+      },
+      "events_at_exclusive_end": {
+        "ifvg_first_strict_close": 1,
+        "ifvg_first_wick": 1,
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 5,
+        "same_completed_bar": 11,
+        "strict_not_observed_before_end": 5
+      },
+      "event_sha256": "237faefd1f99a76d4f033b41559ee809f2082fecab655670cbf8e04fda877450"
+    },
+    {
+      "day": "2026-11-24",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_first_close_beyond": 123,
+        "pivot_first_wick_beyond": 116,
+        "ifvg_first_strict_close": 37,
+        "fvg_formed": 38,
+        "ifvg_first_wick": 39,
+        "pivot_confirmed": 120
+      },
+      "events_at_exclusive_end": {
+        "pivot_confirmed": 1
+      },
+      "wick_comparison": {
+        "wick_before_strict": 11,
+        "same_completed_bar": 23,
+        "strict_not_observed_before_end": 5
+      },
+      "event_sha256": "b60ca4b3391e61b005662728f3e27353d5465ed5faa0b72f122736df66b0aa2a"
+    },
+    {
+      "day": "2026-11-24",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "fvg_formed": 19,
+        "pivot_confirmed": 61,
+        "ifvg_first_strict_close": 23,
+        "pivot_first_close_beyond": 66,
+        "pivot_first_wick_beyond": 61,
+        "ifvg_first_wick": 20
+      },
+      "events_at_exclusive_end": {
+        "fvg_formed": 1,
+        "pivot_confirmed": 1,
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "same_completed_bar": 10,
+        "wick_before_strict": 8,
+        "strict_not_observed_before_end": 2
+      },
+      "event_sha256": "b0fe94db2278f4ada8b6856ff74f876208a50b268e293d2164f693b4b2babc65"
+    },
+    {
+      "day": "2026-11-25",
+      "session": "NY_AM",
+      "seconds": 30,
+      "events_in_window": {
+        "pivot_confirmed": 113,
+        "pivot_first_close_beyond": 113,
+        "pivot_first_wick_beyond": 101,
+        "fvg_formed": 41,
+        "ifvg_first_wick": 40,
+        "ifvg_first_strict_close": 41
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 2,
+        "pivot_first_wick_beyond": 2
+      },
+      "wick_comparison": {
+        "wick_before_strict": 20,
+        "same_completed_bar": 19,
+        "strict_not_observed_before_end": 1
+      },
+      "event_sha256": "693367fa0e0fc0117eee3afd644b80450ce0d5cc1bbe7074ad7a9cbde8675ba5"
+    },
+    {
+      "day": "2026-11-25",
+      "session": "NY_AM",
+      "seconds": 60,
+      "events_in_window": {
+        "pivot_confirmed": 57,
+        "pivot_first_close_beyond": 51,
+        "pivot_first_wick_beyond": 50,
+        "fvg_formed": 26,
+        "ifvg_first_strict_close": 23,
+        "ifvg_first_wick": 25
+      },
+      "events_at_exclusive_end": {
+        "pivot_first_close_beyond": 3,
+        "pivot_first_wick_beyond": 1
+      },
+      "wick_comparison": {
+        "same_completed_bar": 16,
+        "wick_before_strict": 6,
+        "strict_not_observed_before_end": 3
+      },
+      "event_sha256": "3e349c3e5fb2bd945046f286bb277c72f6852cd5f00ae192bde2c1f1372ba2f9"
+    }
+  ],
+  "kind": "observed_previously_exposed_research",
+  "source_selected_opportunities": 0,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "source_fidelity_certified": false,
+  "untouched_holdout": false,
+  "backtest_trades": 0
+}

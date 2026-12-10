@@ -637,3 +637,8 @@ Reopened three frames, approximate extrema for one Dec14 SPX candidate pair. Inv
 ## Historical common tapes - section 213
 
 86 observed previously exposed windows, 36120 half-minute and 18060 minute bars including prefixes, exact cross-cadence OHLCV, 688 sampled prefix hashes. Historical kind rejected by synthetic route; no execution or source promotion. 40 focused tests passed (4 new), matrix v64. Private raw cache ignored. Fabio paused.
+
+
+## Observed historical geometry - section 214
+
+86 tapes, 172 cadence windows, 688 prefix recomputations agree. 4586 FVG formations, 4246 first-wick observations (2044 same bar, 1857 earlier than strict, 345 no strict before end), 4149 strict-close observations, 16278 pivot confirmations across widths. No model adjudication or execution. 35 actual tests passed across two runs (4 new; corrected initial module selection error), matrix v65. Raw event cache ignored. Fabio paused.
