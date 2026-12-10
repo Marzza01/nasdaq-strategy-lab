@@ -1,0 +1,32 @@
+{
+  "input_hashes": {
+    "fede_local_chart_assets.py": "65361a06b3b988f73f5a1f26f0a605e11267c072fcf07debd5571ffedd089ae0",
+    "fede_local_journal_ui.py": "e44529da14a5f244cfeed4f8d58df8bbf5c26c2b72100817a6b0f8cbed333171",
+    "fede_local_opportunity_ui.py": "3231f9040b43e5b266e8ac717067123144c86ee318a358f3ab00de753f5a0cc2"
+  },
+  "standalone_launchers": true,
+  "scope_namespaces": true,
+  "png_only": true,
+  "opportunity_groups": [
+    "1m_3m",
+    "5m",
+    "15m",
+    "1h_4h",
+    "1d"
+  ],
+  "journal_before_after": true,
+  "ideal_refs": true,
+  "native_preview": true,
+  "chart_assets_in_database_backups": false,
+  "actual_user_assets_accessed": false,
+  "limits": [
+    "PNG only; original bytes retain metadata",
+    "manual evidence; logical scope is not authentication or encryption",
+    "copies survive abandoned drafts; no deletion manager",
+    "no external references opened, no asset backup or source chart import",
+    "existing text fields may still contain unverified references"
+  ],
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

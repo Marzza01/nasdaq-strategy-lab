@@ -1052,3 +1052,7 @@ Section 170: local single-store SQLite backup/verify/restore, exact checked hist
 ### 2026-12-09 - Local chart assets
 
 Section 171: local scoped content-addressed PNG store, exact bytes, SHA256, structural validation, no overwrite of corrupted asset. 14 focused tests passed (5 new). No real user assets, UI, pixel-decoding verification or chart backups yet. Existing DBs untouched. See Fede_Local_Chart_Assets_v1_2026-12-09.md.
+
+### 2026-12-09 - Local chart journal interface
+
+Section 172: optional native PNG chart menus in both existing journal editors, before/after, five timeframe groups and ideal references, explicit scoped attach, decoder preview and evidence reset. 23 focused tests passed (5 new); native Tk9.0 hidden smoke passed for both editors. Existing DBs and original UI modules unchanged; no user assets, human layout review or asset backup yet. See Fede_Local_Chart_Journal_Interface_v1_2026-12-09.md.
