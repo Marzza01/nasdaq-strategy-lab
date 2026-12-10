@@ -537,3 +537,8 @@ Original VTT reopened/hash matched: 1H/4H/15m alignment stated, exact chart sett
 ## HTF primary visual reinspection - section 192
 
 Original video and caption hashes matched. 12 new and four retained frames directly inspected; stable 4h at 820/822s, 18:00 cursor during transition at 824s, no anchor certified. Aug20 short drawing distinct from Aug19 example and M3 long. 13 existing focused tests passed. See Fede_2026_HTF_Primary_Visual_Reinspection_v1_2026-12-10.md. Next: reconcile Aug20 short chronology. B-2026 blocked; Fabio paused.
+
+
+## Aug20 short illustration and M3 chronology - section 193
+
+11 screen closes: NQ/MNQ fit 0.003940/0.007931 vs ES 0.190449. Existing queue IDs matched for 09:36 gap, available 09:37 and inverted by 09:41. Both hypothetical target-distance contacts and M3 low breach observed 09:53, recovery 09:54. Intrabar order, source model and execution unresolved. 9 focused tests passed (5 new). See Fede_2026_Aug20_Short_M3_Chronology_v1_2026-12-10.md. B-2026 blocked; Fabio paused.

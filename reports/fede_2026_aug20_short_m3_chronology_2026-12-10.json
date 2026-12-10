@@ -1,0 +1,423 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "input_hashes": {
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "ES": "4915d35d7de73bfcc9c5be8dbecfac0aef78611e83e3a7266c690be65f105e84"
+  },
+  "report_hashes": {
+    "fede_2026_individual_adjudication_queue_2026-12-10.json": "11cb4ab5c1a70bc1a340a0afef40f7627f21b15b461b905702f712dc24e5f079",
+    "fede_2026_htf_primary_visual_reinspection_2026-12-10.json": "ecaf9418773f4fcd6748139617082f6f48175706f7d0a4231363db59d3595808",
+    "fede_2026_m3_poi_target_crosscheck_2026-12-08.json": "d7e97d0d1b73a71533bbbb90d3bcf174b328a98de1291b32c772697c3d0f77ee"
+  },
+  "frame_980_sha256": "dc8e1e79b95e99ffccbab0412de1835c54ac914b7ff39ef249d5ca9b2ebfdb69",
+  "manual_display_close_y": {
+    "35": 220,
+    "36": 218,
+    "37": 238,
+    "38": 262,
+    "39": 252,
+    "40": 391,
+    "41": 270,
+    "42": 249,
+    "43": 202,
+    "44": 240,
+    "45": 354
+  },
+  "manual_display_marks": {
+    "gap_top": 263,
+    "gap_bottom": 337,
+    "entry": 391,
+    "stop": 152,
+    "target_980": 694,
+    "target_974": 688
+  },
+  "symbols": {
+    "NQ": {
+      "fit": {
+        "negative_slope": true,
+        "normalized_rmse": 0.00394,
+        "max_error_pixels": 1.26
+      },
+      "gap_candidates": [
+        {
+          "formed_bar": "09:36",
+          "available": "09:37",
+          "wick_observed": "09:41",
+          "strict_close_observed": "09:41",
+          "upper_mark_minus_edge_points": -2.132,
+          "lower_mark_minus_edge_points": -0.189,
+          "queue_record_ids": [
+            "6c253a730e861b7f40363072367a8ce3db3e4afef2ed706aeb9eb35734a00f4c"
+          ],
+          "source_selected": null
+        }
+      ],
+      "reference_comparators": [
+        {
+          "bar": "09:31",
+          "breach_observed": "09:36",
+          "reclaim_observed": "09:41",
+          "pivot_confirmed_by_breach_start": {
+            "1": true,
+            "2": true
+          },
+          "source_selected": null
+        },
+        {
+          "bar": "09:35",
+          "breach_observed": "09:37",
+          "reclaim_observed": "09:37",
+          "pivot_confirmed_by_breach_start": {
+            "1": false,
+            "2": false
+          },
+          "source_selected": null
+        },
+        {
+          "bar": "09:36",
+          "breach_observed": "09:38",
+          "reclaim_observed": "09:38",
+          "pivot_confirmed_by_breach_start": {
+            "1": false,
+            "2": false
+          },
+          "source_selected": null
+        },
+        {
+          "bar": "09:37",
+          "breach_observed": null,
+          "reclaim_observed": null,
+          "pivot_confirmed_by_breach_start": {
+            "1": null,
+            "2": null
+          },
+          "source_selected": null
+        }
+      ],
+      "poi_overlap_inventory": {
+        "5": [
+          {
+            "available": "07:30",
+            "session_first_overlap_observed": "09:36",
+            "far_threshold_observed": "09:38",
+            "cut_close_below": true
+          },
+          {
+            "available": "07:55",
+            "session_first_overlap_observed": "09:32",
+            "far_threshold_observed": "09:32",
+            "cut_close_below": false
+          },
+          {
+            "available": "08:10",
+            "session_first_overlap_observed": "09:31",
+            "far_threshold_observed": "09:31",
+            "cut_close_below": false
+          }
+        ],
+        "15": [
+          {
+            "available": "07:45",
+            "session_first_overlap_observed": "09:36",
+            "far_threshold_observed": "09:37",
+            "cut_close_below": true
+          },
+          {
+            "available": "08:15",
+            "session_first_overlap_observed": "09:31",
+            "far_threshold_observed": "09:32",
+            "cut_close_below": false
+          },
+          {
+            "available": "08:30",
+            "session_first_overlap_observed": "09:31",
+            "far_threshold_observed": "09:31",
+            "cut_close_below": false
+          }
+        ],
+        "30": [
+          {
+            "available": "08:00",
+            "session_first_overlap_observed": "09:36",
+            "far_threshold_observed": null,
+            "cut_close_below": true
+          },
+          {
+            "available": "08:30",
+            "session_first_overlap_observed": "09:31",
+            "far_threshold_observed": "09:32",
+            "cut_close_below": false
+          }
+        ]
+      },
+      "drawing_entry_minus_cut_close_points": 0.107,
+      "drawing_stop_distance_points": 63.972,
+      "drawing_target_980_distance_points": 81.102,
+      "retrospective_thresholds": {
+        "anchor": "09:40 local close, not actual entry",
+        "first_low_at_or_below_close_minus_79_25": "09:53",
+        "first_low_at_or_below_close_minus_81": "09:53",
+        "first_high_at_or_above_close_plus_63_75": null,
+        "m3_reference_first_breach_observed": "09:53",
+        "m3_reference_first_recovery_observed": "09:54",
+        "m3_context_cut": "09:55",
+        "native_m3_trigger_available": false,
+        "intrabar_order_resolved": false
+      }
+    },
+    "MNQ": {
+      "fit": {
+        "negative_slope": true,
+        "normalized_rmse": 0.007931,
+        "max_error_pixels": 1.99
+      },
+      "gap_candidates": [
+        {
+          "formed_bar": "09:36",
+          "available": "09:37",
+          "wick_observed": "09:41",
+          "strict_close_observed": "09:41",
+          "upper_mark_minus_edge_points": -1.178,
+          "lower_mark_minus_edge_points": -0.341,
+          "queue_record_ids": [
+            "1490d2d4b75248c08aa169d1c70eadd5b903642a8e6f76275158a62be7cef179"
+          ],
+          "source_selected": null
+        }
+      ],
+      "reference_comparators": [
+        {
+          "bar": "09:31",
+          "breach_observed": "09:36",
+          "reclaim_observed": "09:41",
+          "pivot_confirmed_by_breach_start": {
+            "1": true,
+            "2": true
+          },
+          "source_selected": null
+        },
+        {
+          "bar": "09:35",
+          "breach_observed": "09:37",
+          "reclaim_observed": "09:37",
+          "pivot_confirmed_by_breach_start": {
+            "1": false,
+            "2": false
+          },
+          "source_selected": null
+        },
+        {
+          "bar": "09:36",
+          "breach_observed": "09:38",
+          "reclaim_observed": "09:38",
+          "pivot_confirmed_by_breach_start": {
+            "1": false,
+            "2": false
+          },
+          "source_selected": null
+        },
+        {
+          "bar": "09:37",
+          "breach_observed": null,
+          "reclaim_observed": null,
+          "pivot_confirmed_by_breach_start": {
+            "1": null,
+            "2": null
+          },
+          "source_selected": null
+        }
+      ],
+      "poi_overlap_inventory": {
+        "5": [
+          {
+            "available": "07:30",
+            "session_first_overlap_observed": "09:36",
+            "far_threshold_observed": "09:38",
+            "cut_close_below": true
+          },
+          {
+            "available": "07:55",
+            "session_first_overlap_observed": "09:32",
+            "far_threshold_observed": "09:32",
+            "cut_close_below": false
+          },
+          {
+            "available": "08:10",
+            "session_first_overlap_observed": "09:31",
+            "far_threshold_observed": "09:31",
+            "cut_close_below": false
+          }
+        ],
+        "15": [
+          {
+            "available": "07:45",
+            "session_first_overlap_observed": "09:36",
+            "far_threshold_observed": "09:37",
+            "cut_close_below": true
+          },
+          {
+            "available": "08:15",
+            "session_first_overlap_observed": "09:31",
+            "far_threshold_observed": "09:32",
+            "cut_close_below": false
+          },
+          {
+            "available": "08:30",
+            "session_first_overlap_observed": "09:31",
+            "far_threshold_observed": "09:31",
+            "cut_close_below": false
+          }
+        ],
+        "30": [
+          {
+            "available": "08:00",
+            "session_first_overlap_observed": "09:36",
+            "far_threshold_observed": null,
+            "cut_close_below": true
+          },
+          {
+            "available": "08:30",
+            "session_first_overlap_observed": "09:31",
+            "far_threshold_observed": "09:32",
+            "cut_close_below": false
+          }
+        ]
+      },
+      "drawing_entry_minus_cut_close_points": -0.19,
+      "drawing_stop_distance_points": 63.507,
+      "drawing_target_980_distance_points": 80.513,
+      "retrospective_thresholds": {
+        "anchor": "09:40 local close, not actual entry",
+        "first_low_at_or_below_close_minus_79_25": "09:53",
+        "first_low_at_or_below_close_minus_81": "09:53",
+        "first_high_at_or_above_close_plus_63_75": null,
+        "m3_reference_first_breach_observed": "09:53",
+        "m3_reference_first_recovery_observed": "09:54",
+        "m3_context_cut": "09:55",
+        "native_m3_trigger_available": false,
+        "intrabar_order_resolved": false
+      }
+    },
+    "ES": {
+      "fit": {
+        "negative_slope": true,
+        "normalized_rmse": 0.190449,
+        "max_error_pixels": 62.19
+      },
+      "gap_candidates": [],
+      "reference_comparators": [
+        {
+          "bar": "09:31",
+          "breach_observed": "09:34",
+          "reclaim_observed": null,
+          "pivot_confirmed_by_breach_start": {
+            "1": true,
+            "2": false
+          },
+          "source_selected": null
+        },
+        {
+          "bar": "09:35",
+          "breach_observed": "09:37",
+          "reclaim_observed": "09:37",
+          "pivot_confirmed_by_breach_start": {
+            "1": false,
+            "2": false
+          },
+          "source_selected": null
+        },
+        {
+          "bar": "09:36",
+          "breach_observed": null,
+          "reclaim_observed": null,
+          "pivot_confirmed_by_breach_start": {
+            "1": null,
+            "2": null
+          },
+          "source_selected": null
+        },
+        {
+          "bar": "09:37",
+          "breach_observed": null,
+          "reclaim_observed": null,
+          "pivot_confirmed_by_breach_start": {
+            "1": null,
+            "2": null
+          },
+          "source_selected": null
+        }
+      ],
+      "poi_overlap_inventory": {
+        "5": [
+          {
+            "available": "07:55",
+            "session_first_overlap_observed": "09:35",
+            "far_threshold_observed": "09:36",
+            "cut_close_below": true
+          },
+          {
+            "available": "08:00",
+            "session_first_overlap_observed": "09:35",
+            "far_threshold_observed": "09:35",
+            "cut_close_below": false
+          },
+          {
+            "available": "08:05",
+            "session_first_overlap_observed": "09:32",
+            "far_threshold_observed": "09:34",
+            "cut_close_below": false
+          },
+          {
+            "available": "08:10",
+            "session_first_overlap_observed": "09:31",
+            "far_threshold_observed": "09:32",
+            "cut_close_below": false
+          }
+        ],
+        "15": [
+          {
+            "available": "08:15",
+            "session_first_overlap_observed": "09:32",
+            "far_threshold_observed": "09:36",
+            "cut_close_below": false
+          },
+          {
+            "available": "08:30",
+            "session_first_overlap_observed": "09:31",
+            "far_threshold_observed": "09:32",
+            "cut_close_below": false
+          }
+        ],
+        "30": [
+          {
+            "available": "08:30",
+            "session_first_overlap_observed": "09:32",
+            "far_threshold_observed": "09:36",
+            "cut_close_below": false
+          },
+          {
+            "available": "09:00",
+            "session_first_overlap_observed": "09:31",
+            "far_threshold_observed": "09:32",
+            "cut_close_below": false
+          }
+        ]
+      },
+      "drawing_entry_minus_cut_close_points": -3.189,
+      "drawing_stop_distance_points": 13.197,
+      "drawing_target_980_distance_points": 16.732,
+      "retrospective_thresholds": null
+    }
+  },
+  "source_model": null,
+  "source_selected_gap": null,
+  "source_selected_poi": null,
+  "source_actual_execution": null,
+  "source_prior_opportunity_certified": false,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "scope": "Retrospective screen fit and bounded local geometry; threshold contacts after cut not fills; ES control only; no source feed identity."
+}
