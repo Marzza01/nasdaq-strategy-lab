@@ -642,3 +642,8 @@ Reopened three frames, approximate extrema for one Dec14 SPX candidate pair. Inv
 ## Observed historical geometry - section 214
 
 86 tapes, 172 cadence windows, 688 prefix recomputations agree. 4586 FVG formations, 4246 first-wick observations (2044 same bar, 1857 earlier than strict, 345 no strict before end), 4149 strict-close observations, 16278 pivot confirmations across widths. No model adjudication or execution. 35 actual tests passed across two runs (4 new; corrected initial module selection error), matrix v65. Raw event cache ignored. Fabio paused.
+
+
+## Historical context review - section 215
+
+6351 cutoff-only geometry records, 2044 dual comparator, 1916 with all three research contexts. Prior opposite reclaim is non-discriminating (6351/6351). 835 prefix-context checks agree; no source model/opportunity, target or POI selected. 15 focused tests passed (4 new), matrix v66. Private context cache ignored. No purchase or performance. Fabio paused.
