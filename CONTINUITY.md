@@ -532,3 +532,8 @@ Original VTT reopened/hash matched: 1H/4H/15m alignment stated, exact chart sett
 ## HTF alignment sensitivity - section 191
 
 32 records, eight matched settings each. Across-session width1: 2 aligned with comparator, 9 against, 6 directional conflict, 15 non-directional; width2: 1/6/3/22. 11/32 same status across four across-session settings, zero universally aligned with comparator. 13 focused tests passed (6 new). No source bias or model eligibility promoted. See Fede_2026_HTF_Alignment_Sensitivity_v1_2026-12-10.md. B-2026 blocked, Fabio paused.
+
+
+## HTF primary visual reinspection - section 192
+
+Original video and caption hashes matched. 12 new and four retained frames directly inspected; stable 4h at 820/822s, 18:00 cursor during transition at 824s, no anchor certified. Aug20 short drawing distinct from Aug19 example and M3 long. 13 existing focused tests passed. See Fede_2026_HTF_Primary_Visual_Reinspection_v1_2026-12-10.md. Next: reconcile Aug20 short chronology. B-2026 blocked; Fabio paused.
