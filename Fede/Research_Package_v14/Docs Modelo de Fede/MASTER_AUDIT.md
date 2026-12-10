@@ -1275,3 +1275,7 @@ Day26 primary visual reconciliation: original 1080p recovered, 17 inspected samp
 ## 147. Day26 selected SMT lifecycle review
 
 Historical Day26 SMT lifecycle contract: aligned selected cross-index references; prior penetration guard; separate first/second penetration, objective-touch candidate, protected reference penetration/close and comparison objective. Same-clock ordering unresolved. Nine new tests; 48 focused tests passed. Original source case and protected lifecycle remain unadjudicated; no execution integration. See Fede_Day26_SMT_Lifecycle_Review_Contract_v1_2026-12-09.md.
+
+## 148. July checklist Protected Low and journal-tool reconciliation
+
+July checklist protected-low visual reconciliation: 21 nominal samples, positive July3 1m sweep and 5m marked POI; negative July11 hypothetical buy rejection during short context, not independent long trade. Four written checklist items vs five with DOL in July11; SMT management context. TradePath journal UI directly visible, DOCUMENTED_ONLY, exact integration unverified. Protection timing/symmetry/lifecycle unresolved; H264 seek warnings/no exact PTS. 39 existing focused tests passed. See Fede_2025_Checklist_Protected_Low_Primary_Visual_Reconciliation_v1_2026-12-09.md.

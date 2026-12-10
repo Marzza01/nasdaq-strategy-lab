@@ -86,3 +86,7 @@ Day09 primary visual reconciliation: 13 samples; written close criterion and con
 ## Addendum ? Day26 original video recovered (section 146)
 
 Day26 primary visual reconciliation: original 1080p recovered, 17 inspected samples (16 usable). MNQ/MES micro families visible; Feb21 MNQ 3m protected-high context, two SMT endpoints, local break, second POI and target crossed. Feb21 MNQ vs March7 MES at 17:15/20 explicitly unsynchronized viewport/TF. Objective expiry supported by ASR plus visible target crossing; protected-swing lifecycle, exact endpoint and pairing still unresolved. 53 focused tests passed; no detector change or 2026 promotion. See Fede_Day26_SMT_Protected_High_Primary_Visual_Reconciliation_v1_2026-12-09.md.
+
+## Addendum ? July checklist primary visual review (section 148)
+
+July checklist protected-low visual reconciliation: 21 nominal samples, positive July3 1m sweep and 5m marked POI; negative July11 hypothetical buy rejection during short context, not independent long trade. Four written checklist items vs five with DOL in July11; SMT management context. TradePath journal UI directly visible, DOCUMENTED_ONLY, exact integration unverified. Protection timing/symmetry/lifecycle unresolved; H264 seek warnings/no exact PTS. 39 existing focused tests passed. See Fede_2025_Checklist_Protected_Low_Primary_Visual_Reconciliation_v1_2026-12-09.md.
