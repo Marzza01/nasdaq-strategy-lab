@@ -11,6 +11,10 @@ FLAGS=dict(execution_authorized=False,source_fidelity_certified=False,backtest_t
 POLICY="synthetic_fixed_bracket_next_open_exact_reference_no_be"
 
 def prepare(*,context_packet,plan,target):
+    return _prepare_for_cadence(context_packet=context_packet,plan=plan,target=target,seconds=60)
+
+def _prepare_for_cadence(*,context_packet,plan,target,seconds):
+    if type(seconds) is not int or seconds not in (30,60):raise ValueError("Unsupported cadence")
     r=review_plan(context_packet=context_packet,plan=plan)
     ctx=r["context"];q=r["risk_plan"];cut=clock(context_packet["context"]["as_of"])
     _,end=bounds(context_packet["context"]["day"],ctx["session"])
@@ -23,15 +27,15 @@ def prepare(*,context_packet,plan,target):
     tp=ticks(target["price"]);side=q["side"];entry=q["entry_ticks"]
     if side*(tp-entry)<=q["entry_slippage_ticks"]:raise ValueError("Target must be beyond adverse entry")
     blockers=list(r["blockers"])
-    if ctx["model"]=="M3" or ctx["trigger_seconds"]!=60:blockers.append("native_trigger_execution_bridge_unavailable")
-    if cut.second or cut.microsecond or cut>=end:blockers.append("minute_boundary_required")
+    if (ctx["model"]=="M3")!=(seconds==30) or ctx["trigger_seconds"]!=seconds:blockers.append("native_trigger_execution_bridge_unavailable")
+    if cut.second%seconds or cut.microsecond or cut>=end:blockers.append("minute_boundary_required" if seconds==60 else "half_minute_boundary_required")
     if q["entry_slippage_ticks"]!=q["exit_slippage_ticks"]:blockers.append("asymmetric_slippage_not_supported")
     bound=bound_review(**context_packet)
     if bound["context_sha256"]!=r["context_sha256"] or bound["budget_sha256"]!=r["budget_snapshot_sha256"]:
         raise ValueError("Review snapshot mismatch")
     frozen={"bound_review_sha256":digest(bound),"context":ctx,"context_sha256":r["context_sha256"],"budget_sha256":r["budget_snapshot_sha256"],
         "risk_plan_sha256":r["risk_plan_sha256"],"risk":q,"target_ticks":tp,"target_known_at":known.isoformat(),
-        "target_evidence_ref":ident(target["evidence_ref"]),"cut":cut.isoformat(),"end":end.isoformat(),"policy":POLICY,
+        "target_evidence_ref":ident(target["evidence_ref"]),"cut":cut.isoformat(),"end":end.isoformat(),"policy":POLICY if seconds==60 else "synthetic_native_30s_next_open_exact_reference",
         "blockers":list(dict.fromkeys(blockers))}
     return {"frozen":frozen,"frozen_sha256":digest(frozen),
         "status":"synthetic_replay_ready" if not blockers else "abstain_or_review",**FLAGS}

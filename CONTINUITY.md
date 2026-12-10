@@ -572,3 +572,8 @@ Frozen fixed-bracket synthetic pipeline and SQLite transactional cohort budget i
 ## Managed synthetic replay - section 200
 
 Partial exits and delayed BE integrated with fixed/managed shared persistent budget. Concurrent DDL failure and Windows file-handle cleanup corrected; 119 focused tests passed, 12 new. Matrix v51. No source promotion, native M3, historical performance or actual execution. B-2026 blocked; Fabio paused.
+
+
+## M3 synthetic 30s bridge - section 201
+
+Bound 30s prefix geometry and separate managed synthetic replay implemented, both sessions/sides; 131 focused tests passed (10 new). Matrix v52. Original data, native M3 persistent cohort route and source adjudication unresolved. No performance or execution. Fabio paused.

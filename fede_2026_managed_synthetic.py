@@ -10,6 +10,9 @@ POLICY="synthetic_partials_stop_first_be_next_bar"
 
 def prepare(*,context_packet,plan,target,management):
     base=base_prepare(context_packet=context_packet,plan=plan,target=target)
+    return _prepare_management(base,context_packet,management)
+
+def _prepare_management(base,context_packet,management):
     f=base["frozen"];q=f["risk"];side=q["side"];entry=q["entry_ticks"]+side*q["entry_slippage_ticks"]
     if not isinstance(management,dict) or set(management)!={"base_frozen_sha256","known_at","evidence_ref","partials","be_trigger"}:
         raise ValueError("Exact management plan required")
@@ -42,7 +45,12 @@ def run(*,context_packet,plan,target,management,managed_sha256,frozen_sha256,bar
     prior=base_run(context_packet=context_packet,plan=plan,target=target,frozen_sha256=frozen_sha256,bars=bars,path_binding=path_binding)
     if prior["status"]!="synthetic_scenario_complete":
         return {**prior,"managed_sha256":managed_sha256}
-    f=p["base"]["frozen"];q=f["risk"];m=p["management"];side=q["side"];slip=q["entry_slippage_ticks"]
+    numeric=_simulate(p["base"]["frozen"],p["management"],bars,60)
+    return {**prior,"numerical_result":numeric,"managed_sha256":managed_sha256,
+        "synthetic_slot_consumed":True,"synthetic_slot_released":False,**FLAGS}
+
+def _simulate(f,m,bars,seconds):
+    q=f["risk"];side=q["side"];slip=q["entry_slippage_ticks"]
     entry=q["entry_ticks"]+side*slip;stop=q["initial_stop_ticks"];target_tick=f["target_ticks"]
     rem=q["contracts"];partials=list(m["partials"]);be=m["be_trigger_ticks"]
     fills=[];ambiguous=[];activation=None;gross=Fraction(0);exit_fee=Fraction(q["exit_fee_per_contract"])
@@ -75,13 +83,11 @@ def run(*,context_packet,plan,target,management,managed_sha256,frozen_sha256,bar
         if i==len(bars)-1:
             close(rem,c,"window_close",ts);break
         if be is not None and activation is None and side*(fav-be)>=0:
-            stop=entry;activation=ts+timedelta(minutes=1)
+            stop=entry;activation=ts+timedelta(seconds=seconds)
     if rem!=0:raise AssertionError("Incomplete synthetic closure")
     fees=(Fraction(q["entry_fee_per_contract"])+exit_fee)*q["contracts"]
-    numeric={"status":"synthetic_managed_scenario_only","entry_ticks":entry,"contracts":q["contracts"],
+    return {"status":"synthetic_managed_scenario_only","entry_ticks":entry,"contracts":q["contracts"],
         "fills":fills,"remaining_contracts":rem,"gross_usd_exact":str(gross),
         "total_fees_usd_exact":str(fees),"net_usd_exact":str(gross-fees),
         "be_activation_at":activation.isoformat() if activation else None,
         "ambiguous_stop_favorable_bars":ambiguous,"policy":POLICY}
-    return {**prior,"numerical_result":numeric,"managed_sha256":managed_sha256,
-        "synthetic_slot_consumed":True,"synthetic_slot_released":False,**FLAGS}
