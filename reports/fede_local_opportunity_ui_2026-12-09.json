@@ -1,0 +1,55 @@
+{
+  "ui": "offline Tkinter",
+  "input_hashes": {
+    "fede_local_opportunity_store.py": "10fe5a432b01a89a35b10d50af576bb96abde3c6a3b35b78bba88e3ae5bc82d7",
+    "fede_day33_opportunity_review.py": "ded0d76b40c57d625ad969957430e8ee00a74bb7d4673d9f2949df7b2b033945",
+    "fede_local_journal_ui.py": "e44529da14a5f244cfeed4f8d58df8bbf5c26c2b72100817a6b0f8cbed333171",
+    "reports/fede_local_opportunity_store_2026-12-09.json": "b4c3ef673f55231bfc39e168e18b49796efe378ecbd1f977c5abe36b32f05685"
+  },
+  "fields": [
+    "grade",
+    "reported_rrr",
+    "rrr_interpretation",
+    "planned_rrr",
+    "reported_risk_percent",
+    "reported_outcome",
+    "reported_clock",
+    "event_at",
+    "bias",
+    "confluences",
+    "analysis_notes",
+    "correction_notes",
+    "emotional_state",
+    "abstention_reason",
+    "ideal_trade_notes",
+    "after_chart_refs",
+    "ideal_chart_refs",
+    "trigger_review"
+  ],
+  "origins": [
+    "source_example",
+    "simulation",
+    "personal_report"
+  ],
+  "field_evidence_editor": true,
+  "preview_without_save": true,
+  "explicit_origin_filter": true,
+  "revision_history": true,
+  "structured_fields_json": [
+    "after_chart_refs",
+    "confluences",
+    "ideal_chart_refs",
+    "planned_rrr",
+    "trigger_review"
+  ],
+  "actual_user_db_created": false,
+  "limits": [
+    "no automatic source import, fill or PNL",
+    "no guided chart upload or visual chart viewer",
+    "no encryption, backup or account namespace",
+    "no human visual layout certification"
+  ],
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

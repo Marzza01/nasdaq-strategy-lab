@@ -73,3 +73,7 @@ Section 167: all 3 documentary cases reviewed via integrated ledger/budget adapt
 ## Addendum - opportunity journal persistence (168)
 
 Section 168: separate Day33 OpportunityStore SQLite v1 with application identity, required origin namespace, immutable date/session per origin ID, append-only revisions, evidence validation and original event offset. Existing supplied-fill DB unchanged. 27 focused tests passed (9 new), synthetic temp DB only. No auto import, P&L, causal ledger bridge, backup or UI. See Fede_Local_Opportunity_Store_v1_2026-12-09.md.
+
+## Addendum - opportunity journal interface (169)
+
+Section 169: offline Tk opportunity UI, 4 tabs and 18 evidence-stamped properties, explicit origin filter, validated preview and confirmed revisions. 31 focused tests passed (7 new) and hidden native Tk9.0 smoke passed. No actual user DB created, human layout verification, backup or guided chart upload. Existing supplied-fill journal unchanged. See Fede_Local_Opportunity_Offline_Interface_v1_2026-12-09.md.
