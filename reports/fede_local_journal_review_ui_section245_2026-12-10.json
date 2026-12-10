@@ -1,0 +1,31 @@
+{
+  "scope": "optional local Tk chart-journal extension",
+  "inputs": {
+    "fede_local_journal_review_ui.py": "07d354bf82b4708a1034460a44c1544e497bf33199fc53a5d84ae62a3cb3b52c",
+    "test_fede_local_journal_review_ui.py": "c4fc9a4ff5b1739c5f09cc1b15c12fb95959fda9ea6d600ffde0f73418734d8c",
+    "smoke_fede_local_journal_review_ui.py": "8eae2dcb3092533458da0271c40aab09edb3e8b59a69065b3f3d14ce1248ec7f",
+    "fede_local_chart_journal_ui.py": "b7350fcf6d1c9af48497bda488a0bfb6651f76f356ae00c54622345f35047c75",
+    "fede_journal_actual_ideal.py": "130d0bf198e230b09f0030c9422628545df20d8b16fd6728054316f4537359ac",
+    "fede_journal_recurring_errors.py": "ef28837d0bab70abb5ea7c444d024532da347675936fa801278296624deceab9"
+  },
+  "launcher": "python fede_local_journal_review_ui.py --journal PATH --opportunities PATH --assets PATH",
+  "existing_databases_required": true,
+  "original_editors_unchanged": true,
+  "recurring_error_tab": true,
+  "actual_ideal_tab": true,
+  "latest_revision_selection": true,
+  "explicit_pinned_revision_link": true,
+  "link_export_no_overwrite": true,
+  "link_reopen_validation": true,
+  "focused_tests_passed": 33,
+  "new_tests": 2,
+  "native_smoke_passed": true,
+  "tk_version": "9.0",
+  "temporary_databases_only": true,
+  "actual_user_data_accessed": false,
+  "manual_visual_review": false,
+  "schemas_changed": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}
