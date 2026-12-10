@@ -612,3 +612,8 @@ Two public video-only clips and 13 inspected frames. 5m SPX example corrects pri
 ## ICT guide VPR visual comparison - section 208
 
 Recovered clip and seven frames. Explicit outside-session historical 30m IFVG/VPR illustration, short drawing differs from displayed price; no marked opposing overlap. No equivalence or source promotion. 25 focused tests passed (3 new), matrix v59. Remaining three VPR/BPR video reviews pending; no market data acquisition or backtest. Fabio paused.
+
+
+## VPR/BPR cross-source visual inventory - section 209
+
+Three new clips, 19 frames; selected passages reviewed in all five matching videos, four distinct instrument/date cases. Repeated SPX Dec14 example with differing rectangle/entry drawings. Exact term and opposing geometry unresolved. 28 focused tests passed (3 new), matrix v60. No source promotion, market data purchase or performance backtest. Fabio paused.

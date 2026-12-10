@@ -1,0 +1,116 @@
+{
+  "sources": {
+    "rg6Pk9doyAU": {
+      "requested_seconds": [
+        990,
+        1025
+      ],
+      "bytes": 2164744,
+      "clip_sha256": "f2bb21d43c81e5ba37d966f7cfb1026217b119918b2fbba977e4137548705e8e",
+      "caption_sha256": "4c4e64d89a568092bc5f5085a4b2bb392666a063130b44b4618b16d0ad8e27ed"
+    },
+    "IENxxlTLcpU": {
+      "requested_seconds": [
+        695,
+        725
+      ],
+      "bytes": 3102374,
+      "clip_sha256": "6063f93fea8ed9fcf0ae552de052f284babf9f782522971287a38b33e0bd6662",
+      "caption_sha256": "b50d010797dbbc25f0256f98d0068ddfdc617adb490ff271e91d5783607249d9"
+    },
+    "KNJv6YVXxOI": {
+      "requested_seconds": [
+        468,
+        505
+      ],
+      "bytes": 2615436,
+      "clip_sha256": "dc1b17099a1cacc2ef3df75175caba2d3d7cf6be1226aa43e5bba5c589802cfd",
+      "caption_sha256": "ba60d17ca534967c31bb5f20ad72abb80717e436803b059b94d7d65ca58e55aa"
+    }
+  },
+  "frame_hashes": {
+    "rg_3": "5f3436a586421baa7b5bf96b8e4f2b96b9dc1df2efedd17e2c0f0423682c9d68",
+    "rg_8": "be47e4c32d47381c5352f3eecf166328c21953ccf815741649d496f7becaedac",
+    "rg_12": "9e01182dc07ad649cc618f5a5424f107f98272e6db42e14e1b07dab7dd305ec4",
+    "rg_16": "b6d51c0e6d694284e29d845efcc0223445aa2d936fcff8447b25763ae7495cb6",
+    "rg_20": "a7b13e9dff15dba83909c98d4428616ed3238b625d974855ce38889301cec835",
+    "rg_25": "8cf26fa93ec5b089689bb357009c6baebd8bdf56e683a765a53f5d30cde22b21",
+    "rg_30": "b63e14567c5715535a35c622518ee4a80f5c22a1dad0cdbcdee0eb82ad246ac2",
+    "ien_3": "2d29d554ce694bc159e8f4ab6071445a58aeb0c1a33a0f53fd87b5e8b18f76cf",
+    "ien_8": "ec47fdf86b9928509bb89bbb39d00d42e0af8937575de9c6735abf337c27a9ac",
+    "ien_12": "c7a699b170a96f572e7cf51d985048488fae8eaad88bcf2fa02d9b3e1b38056f",
+    "ien_16": "8878ebfda3a174359425115c5412fb8d34e83337c16aee81009c004337e32a55",
+    "ien_20": "83e5883c07e3d7e86f65730a98fe4ec66e34c817d6a9c0ed55b76520ca085cd9",
+    "ien_25": "7958cfc34af3fc9771ceb901dedd557d9aba207316d0c24b061d54394822e88c",
+    "knj_5": "f9a9139a80fb90604c56d8774fc1d7f1b500de696a93c2f54b65e01c018863be",
+    "knj_10": "d7f98bb66c40efaf4ec745d0e89d7e3b81fe39331cf82e523da9a483600425fb",
+    "knj_16": "584e5c82069eb7e3dc2d1757c01882435e4cbb0293ef085300571dd99b2be59c",
+    "knj_20": "be0c6b5ad61bb09e1aeb4545155dce0c0474235f03ea148f2444cf7c885fde9e",
+    "knj_25": "365d6ebe07a14a11d1b73dffdbf6f046c81944a605cd2625e87461e1cc07fdf9",
+    "knj_32": "3a5bc9a21681c986a4c9a7dbb203ac7641644ac51179b985f3515e81295414eb"
+  },
+  "reviewed_video_count": 5,
+  "distinct_instrument_date_cases": 4,
+  "rows": [
+    {
+      "video_id": "8S2r0eqPt4g",
+      "market_case": "XAUUSD/2023-12-28",
+      "review_section": 207,
+      "observed_role": "higher-timeframe zone"
+    },
+    {
+      "video_id": "jtJpwD6B2G4",
+      "market_case": "SPX500USD/2023-08-04",
+      "review_section": 208,
+      "observed_role": "outside-session IFVG illustration"
+    },
+    {
+      "video_id": "rg6Pk9doyAU",
+      "market_case": "SPX500USD/2023-12-14",
+      "review_section": 209,
+      "observed_role": "3m inverted zone and return-price drawing",
+      "rectangle_labels": [
+        "4738.6",
+        "4740.6"
+      ],
+      "drawing_entry": "4738.8",
+      "displayed_price_after_inversion": "4735.2"
+    },
+    {
+      "video_id": "IENxxlTLcpU",
+      "market_case": "SPX500USD/2023-12-14",
+      "review_section": 209,
+      "observed_role": "3m close/inversion example and later narrower rectangle",
+      "rectangle_labels": [
+        "4739.8",
+        "4740.6"
+      ],
+      "drawing_entry": "4735.2",
+      "drawing_stop": "4744.7"
+    },
+    {
+      "video_id": "KNJv6YVXxOI",
+      "market_case": "XAUUSD/2024-06-20",
+      "review_section": 209,
+      "observed_role": "5m context band retained on 1m and separate illustrative long",
+      "drawing_entry": "2338.090",
+      "drawing_stop": "2335.385",
+      "drawing_target": "2339.780"
+    }
+  ],
+  "all_caption_occurrence_windows_visually_reviewed": false,
+  "same_market_case_reused": true,
+  "clip_relative_offsets_uncalibrated": true,
+  "exact_spoken_term_verified": false,
+  "opposing_triplets_certified": false,
+  "semantic_equivalence_confirmed": false,
+  "source_detector_authorized": false,
+  "definitive_2026_required": null,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0,
+  "parent_hashes": {
+    "fede_historical_visual_scope_section207_2026-12-10.json": "5d39436d761fb2eef3599788d071f0f63b9ead68108d824e50d3f3c210a64702",
+    "fede_vpr_ict_guide_visual_section208_2026-12-10.json": "c27cf556e25b340fe59a1f7f478603efc1e54d04e466d7e69971a478b94ea07c"
+  }
+}
