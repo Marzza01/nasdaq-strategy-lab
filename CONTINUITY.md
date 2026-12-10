@@ -492,3 +492,8 @@ Section 182: exact MNQ monetary risk cap and whole-contract sizing linked to pre
 ## Full active regression - section 183 (2026-12-10)
 
 2050/2050 tests passed at 56ebab2bf880f62c3a821ec19ca397f4d35c1338 (285 root + 4 v14 modules, 59 batches, no failures/errors/skips). See reports/fede_full_regression_2026-12-10.json and Fede_Methodology_Status_Matrix_v47_2026-12-10.md. No source promotion, backtest or execution; B-2026 blocked, Fabio paused. Next: source IFVG and liquidity/POI decision-time evidence.
+
+
+## IFVG decision-time discrimination - section 184
+
+Reopened original automatic VTT (verified hash), distinguished FVG formation, invalidation and entry timing. Read-only packet identifies completed-bar differences of 120/0/60 seconds for three M1/M2 local gap hypotheses; M2 entry narration around 17:52-17:54 distinct from 17:50 drawing. 25 focused tests passed (8 new). No source decision certified, M3 original 30s missing, B-2026 blocked. See Fede_2026_IFVG_Discrimination_Packet_v1_2026-12-10.md. Next: obtain independent source gap identity and accepted/rejected trigger evidence; advance liquidity/POI adjudication without inventing rule. Fabio paused.

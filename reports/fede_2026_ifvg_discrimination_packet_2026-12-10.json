@@ -1,0 +1,146 @@
+﻿{
+  "source_id": "IzV6U0RjU7k",
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "caption_scope": "automatic captions, not independent audio or visual verification",
+  "caption_review": [
+    {
+      "model": "M3",
+      "seconds": [
+        872,
+        900
+      ],
+      "meaning": "wick non-overlap defines formation; invalidation used for entry; threshold unspecified"
+    },
+    {
+      "model": "M3",
+      "seconds": [
+        911,
+        929
+      ],
+      "meaning": "alternative hypothetical entries and stop adjustments, not verified execution"
+    },
+    {
+      "model": "M2",
+      "seconds": [
+        1049,
+        1074
+      ],
+      "meaning": "POI, single one-minute IFVG and continuation; entry description at 1072-1074, threshold unspecified"
+    },
+    {
+      "model": "M1",
+      "seconds": [
+        1170,
+        1190
+      ],
+      "meaning": "two swept highs, single path FVG invalidated, entry on candle close in example; gap-edge criterion unspecified"
+    }
+  ],
+  "hypotheses": [
+    "wick observed at completed candle",
+    "strict close beyond gap",
+    "model/context-specific confirmation not yet defined"
+  ],
+  "cases": {
+    "M1": {
+      "date": "2026-08-17",
+      "comparator_rows": [
+        {
+          "formation_bar": "2026-08-17T09:26:00-04:00",
+          "formation_available_at": "2026-08-17T09:27:00-04:00",
+          "first_wick_observed_at_close": "2026-08-17T09:31:00-04:00",
+          "first_strict_body_close": "2026-08-17T09:33:00-04:00",
+          "discrimination_interval_start_inclusive": "2026-08-17T09:31:00-04:00",
+          "discrimination_interval_end_exclusive": "2026-08-17T09:33:00-04:00",
+          "interval_seconds": 120,
+          "completed_bar_policies_distinguishable": true,
+          "source_gap_identity": null,
+          "source_acceptance_time": null,
+          "source_rejection_time": null,
+          "source_decision_time_assertion": null
+        },
+        {
+          "formation_bar": "2026-08-17T09:31:00-04:00",
+          "formation_available_at": "2026-08-17T09:32:00-04:00",
+          "first_wick_observed_at_close": "2026-08-17T09:33:00-04:00",
+          "first_strict_body_close": "2026-08-17T09:33:00-04:00",
+          "discrimination_interval_start_inclusive": null,
+          "discrimination_interval_end_exclusive": null,
+          "interval_seconds": 0,
+          "completed_bar_policies_distinguishable": false,
+          "source_gap_identity": null,
+          "source_acceptance_time": null,
+          "source_rejection_time": null,
+          "source_decision_time_assertion": null
+        }
+      ],
+      "feed_scope": "NQ and MNQ correlated local comparators; source feed unverified",
+      "required_evidence": [
+        "exact original feed and gap boundaries",
+        "first accepted or explicitly rejected trigger at known chart time",
+        "complete prior opportunity chronology"
+      ],
+      "actual_entry": null
+    },
+    "M2": {
+      "date": "2026-08-19",
+      "comparator_rows": [
+        {
+          "formation_bar": "2026-08-19T09:44:00-04:00",
+          "formation_available_at": "2026-08-19T09:45:00-04:00",
+          "first_wick_observed_at_close": "2026-08-19T09:46:00-04:00",
+          "first_strict_body_close": "2026-08-19T09:47:00-04:00",
+          "discrimination_interval_start_inclusive": "2026-08-19T09:46:00-04:00",
+          "discrimination_interval_end_exclusive": "2026-08-19T09:47:00-04:00",
+          "interval_seconds": 60,
+          "completed_bar_policies_distinguishable": true,
+          "source_gap_identity": null,
+          "source_acceptance_time": null,
+          "source_rejection_time": null,
+          "source_decision_time_assertion": null
+        }
+      ],
+      "feed_scope": "NQ and MNQ correlated local comparators; source feed unverified",
+      "required_evidence": [
+        "exact original feed and gap boundaries",
+        "first accepted or explicitly rejected trigger at known chart time",
+        "complete prior opportunity chronology"
+      ],
+      "actual_entry": null,
+      "video_observations_seconds": {
+        "wick": 1060,
+        "label": 1063,
+        "drawing": 1070,
+        "later_body": 1072
+      },
+      "video_clock_is_not_market_clock": true,
+      "caption_entry_description_window_seconds": [
+        1072,
+        1074
+      ],
+      "annotation_before_visible_body_is_not_accepted_entry": true
+    },
+    "M3": {
+      "date": "2026-08-20",
+      "comparator_rows": [],
+      "native_resolution_seconds": 30,
+      "required_evidence": [
+        "original dated contract 30s or finer OHLC",
+        "exact source gap identity",
+        "first accepted or explicitly rejected trigger",
+        "prior M1/M2 eligibility history"
+      ],
+      "actual_entry": null
+    }
+  },
+  "source_rule_confirmed": false,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "input_hashes": {
+    "fede_2026_m1_m2_joint_geometry_2026-12-10.json": "7e1303117fe8d61cbc76de523444fc45e7397415026a4a71461ceb850d898574",
+    "fede_2026_m2_ifvg_annotation_sequence_2026-12-09.json": "3f087c98ef3622561e4296fcca3ed7366f9b60fd760b2da8e3aebf82457d8901",
+    "fede_2026_source_case_review_matrix_2026-12-08.json": "fd0a1530a6bf735c558b341f8bd7b926054bcd1626c28b36e94f3acc4df2f9d9"
+  }
+}
