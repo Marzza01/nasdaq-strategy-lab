@@ -497,3 +497,8 @@ Section 182: exact MNQ monetary risk cap and whole-contract sizing linked to pre
 ## IFVG decision-time discrimination - section 184
 
 Reopened original automatic VTT (verified hash), distinguished FVG formation, invalidation and entry timing. Read-only packet identifies completed-bar differences of 120/0/60 seconds for three M1/M2 local gap hypotheses; M2 entry narration around 17:52-17:54 distinct from 17:50 drawing. 25 focused tests passed (8 new). No source decision certified, M3 original 30s missing, B-2026 blocked. See Fede_2026_IFVG_Discrimination_Packet_v1_2026-12-10.md. Next: obtain independent source gap identity and accepted/rejected trigger evidence; advance liquidity/POI adjudication without inventing rule. Fabio paused.
+
+
+## Liquidity and POI cutoff review - section 185
+
+Six policy/candidate prefixes per feed, matched NQ/MNQ hashes. M1 earlier gap: at 09:31 one pair breached, none both reclaimed, close not below POI; at 09:33 three pairs both reclaimed and close below POI. M2 both cutoffs close below POI and targets unreached; no inferred sweep. 24 focused tests passed (10 new). No source selection promoted, no native M3 30s or backtest; B-2026 blocked. See Fede_2026_Liquidity_POI_Cutoff_Review_v1_2026-12-10.md. Fabio paused.
