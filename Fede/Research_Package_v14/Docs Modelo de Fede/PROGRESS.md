@@ -1020,3 +1020,7 @@ Definitive 2026 target drawing reconciliation: 12 reused samples, seven drawing 
 ### 2026-12-09 - M3 destination POI review
 
 M3 destination POI review: 955-minute session and nested 115-minute morning prefixes, NQ 16/MNQ 14 unreached-ahead TF identities vs 3 each in morning. Unique containing candidate bearish 3m available 09:51 at 09:48 local high in both, source identity null. Separate manual reaction/destination roles and completed reach/overlap clocks. Seven new tests; 28 focused passed. No 30s synthesis, raw prices, ranking or 2026 promotion. See Fede_2026_M3_Destination_POI_Review_v1_2026-12-09.md.
+
+### 2026-12-09 - M3 destination visual annotation reconciliation
+
+M3 destination visual reconciliation: 18 new cached-video samples reveal actual 30s?3m?1m?30s transition, 3m line moved near candidate lower edge (MNQ estimated +0.137pt, max fit residual 0.95px). 09:48 minute high equals candidate lower edge in both local Nasdaq datasets; first overlap known 09:56, far edge not observed through 10:05. Retrospective annotation, no ex-ante selection or mandatory 3m rule. Three new tests; 26 focused passed. See Fede_2026_M3_Destination_Visual_Reconciliation_v1_2026-12-09.md.

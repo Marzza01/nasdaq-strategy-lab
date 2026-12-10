@@ -1,0 +1,216 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "case_date": "2026-08-20",
+  "sample_count": 18,
+  "frames": [
+    {
+      "offset_seconds": 898,
+      "sha256": "3c81dbce1d1b38ae2cc0e1119fc010b09a6f2e1fcbf63ab680ede120d59ee5d2",
+      "observation": "30s, lower reaction zone and narrow rectangle; upper destination line not visible in sampled viewport"
+    },
+    {
+      "offset_seconds": 900,
+      "sha256": "a9d4ad11ab316a878edefba5c9c0edd7052152b78c58c3b87a48487d33d8ef0b",
+      "observation": "30s, lower sweep and recovery; upper destination line not visible"
+    },
+    {
+      "offset_seconds": 903,
+      "sha256": "03013966f47c84d7845009d53ae137ed482a07d7ca581b7d2b180d93b0d7a2ff",
+      "observation": "30s chart title, 3m button selected during switch; upper line visible"
+    },
+    {
+      "offset_seconds": 904,
+      "sha256": "531e73357ce0d5ee487e3239c1eb83514fa462b2b7f4bf8531ce71a368b431cd",
+      "observation": "30s chart still displayed during switch"
+    },
+    {
+      "offset_seconds": 905,
+      "sha256": "26247ddf63d464a3ed012524cb003b5e2573d8df2824e5bc7e4d9839d9bdbf5c",
+      "observation": "3m title and replay, selected horizontal line near upper part of candidate gap"
+    },
+    {
+      "offset_seconds": 906,
+      "sha256": "5cba901b726a27e2b066eaaee4fba147d8a676939d36516787aeced6d4e5e748",
+      "observation": "3m, selected line being adjusted"
+    },
+    {
+      "offset_seconds": 907,
+      "sha256": "7193bdc52c5728286cde18faf4dbeed4805cdfc8f140214352aed524982e16d6",
+      "observation": "3m, diagonal intermediate edit from lower endpoint to earlier upper endpoint"
+    },
+    {
+      "offset_seconds": 908,
+      "sha256": "7f4884b99a13e0e0a4804c6e89a5156f0461141bf7eebd356c8fa46beb83e907",
+      "observation": "3m, horizontal line adjusted to high of third candle; rising wick already beyond line"
+    },
+    {
+      "offset_seconds": 909,
+      "sha256": "e9ee64f719627f217e51299e07eb3f792940b143c9841dbd44dff2945ecbce9f",
+      "observation": "3m chart with interval dialog 1 minute"
+    },
+    {
+      "offset_seconds": 910,
+      "sha256": "224211925998767640361d4fb95c2a31d4c9c697ab57c691a1b39be79d74c22e",
+      "observation": "3m chart title with 1m selected, line retained in rescaled viewport"
+    },
+    {
+      "offset_seconds": 911,
+      "sha256": "30f9cefb1d1d0c8299233e17515a9d7d1005aa9d174c15709091c16a4d53bf3a",
+      "observation": "1m title, line retained"
+    },
+    {
+      "offset_seconds": 912,
+      "sha256": "97ea48e635c3103133ec444e473c8d23349a0f5f7fc31f0de99296c05e85392b",
+      "observation": "1m title with 30s selected during switch, line retained"
+    },
+    {
+      "offset_seconds": 920,
+      "sha256": "110b4ca69615dc35b472a485a9b74a58f16da33de9c166b6cb347a790e8c9e6f",
+      "observation": "30s, position drawing 35 points reward, 58.25 stop, 0.60 RRR"
+    },
+    {
+      "offset_seconds": 923,
+      "sha256": "34f73f1a9f58bca64777b2126bacf8a8fbedb001cbca71bdbc2b0a8aee5e207a",
+      "observation": "30s, drawing retained after adjustment"
+    },
+    {
+      "offset_seconds": 925,
+      "sha256": "037c3bd78a99bee3c09ae7f80e342c6f593f80bd7df2f798e81bc89b67fd7d0e",
+      "observation": "30s, position drawing 35 points reward, 41.50 stop, 0.84 RRR"
+    },
+    {
+      "offset_seconds": 930,
+      "sha256": "91c8ec57e06486e304cbc0ae32cd9cfdb8f3fb4eac27adafd8c6c48bd5fe1dab",
+      "observation": "15m chart, lower marked FVG and retained position drawing"
+    },
+    {
+      "offset_seconds": 934,
+      "sha256": "4d2a3dcc21bdcc8eacf2b5aaa44df7f66d292df8c27f517d8a345a34aee495bf",
+      "observation": "15m chart, lower marked FVG and retained position drawing"
+    },
+    {
+      "offset_seconds": 938,
+      "sha256": "efb96b0ddf9f67aaf506025a6548a7e170077a019e5231b96dd60d843c6c2623",
+      "observation": "3m chart, lower FVG rectangle selected"
+    }
+  ],
+  "source_report_hashes": {
+    "fede_2026_m3_destination_poi_review_2026-12-09.json": "b94f7c81ff5fd05bce070caa7724ce916e78cdb0307f3bdc93c51ffe3e2295d3",
+    "fede_2026_target_drawing_reconciliation_2026-12-09.json": "6a13ce4b8bb45c9ac1202ca2625a0da868d2c79c1d2f592e89e5ff577e409a73"
+  },
+  "input_hashes": {
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "ES": "4915d35d7de73bfcc9c5be8dbecfac0aef78611e83e3a7266c690be65f105e84"
+  },
+  "manual_screen_close_y": [
+    310,
+    117,
+    188,
+    204,
+    155,
+    493,
+    549,
+    858
+  ],
+  "manual_screen_marks": {
+    "initial_line_y": 309,
+    "adjusted_line_y": 398,
+    "third_high_y": 398,
+    "later_rising_wick_y": 394
+  },
+  "symbols": {
+    "NQ": {
+      "fit": {
+        "negative_slope": true,
+        "normalized_rmse": 0.003326,
+        "max_error_pixels": 5.79
+      },
+      "candidate_exists": true,
+      "candidate": {
+        "formed_ny": "09:51",
+        "triplet_start_ny": [
+          "09:42",
+          "09:45",
+          "09:48"
+        ],
+        "projected_lower_edge_y": 404.212,
+        "projected_upper_edge_y": 294.133,
+        "adjusted_line_minus_lower_points": 1.002,
+        "initial_line_minus_upper_points": -2.397,
+        "minute_high_equals_lower_edge": true,
+        "through_context_cut": {
+          "first_overlap": null,
+          "first_near_threshold": null,
+          "first_far_threshold": null,
+          "first_close_beyond_far": null
+        },
+        "after_context_cut": {
+          "first_overlap": "09:56",
+          "first_near_threshold": "09:56",
+          "first_far_threshold": null,
+          "first_close_beyond_far": null
+        }
+      }
+    },
+    "MNQ": {
+      "fit": {
+        "negative_slope": true,
+        "normalized_rmse": 0.000704,
+        "max_error_pixels": 0.95
+      },
+      "candidate_exists": true,
+      "candidate": {
+        "formed_ny": "09:51",
+        "triplet_start_ny": [
+          "09:42",
+          "09:45",
+          "09:48"
+        ],
+        "projected_lower_edge_y": 398.85,
+        "projected_upper_edge_y": 295.311,
+        "adjusted_line_minus_lower_points": 0.137,
+        "initial_line_minus_upper_points": -2.215,
+        "minute_high_equals_lower_edge": true,
+        "through_context_cut": {
+          "first_overlap": null,
+          "first_near_threshold": null,
+          "first_far_threshold": null,
+          "first_close_beyond_far": null
+        },
+        "after_context_cut": {
+          "first_overlap": "09:56",
+          "first_near_threshold": "09:56",
+          "first_far_threshold": null,
+          "first_close_beyond_far": null
+        }
+      }
+    },
+    "ES": {
+      "fit": {
+        "negative_slope": true,
+        "normalized_rmse": 0.230413,
+        "max_error_pixels": 263.39
+      },
+      "candidate_exists": false,
+      "candidate": null
+    }
+  },
+  "native_3m_view_confirmed": true,
+  "line_adjustment_on_3m_confirmed": true,
+  "adjusted_line_near_candidate_lower_edge_visually_supported": true,
+  "later_wick_beyond_adjusted_line_visible": true,
+  "source_zone_identity_authenticated": false,
+  "source_destination_selected_at_decision": null,
+  "source_tp_selected_at_decision": null,
+  "source_trigger_selected_at_decision": null,
+  "native_30s_data_verified": false,
+  "source_mandatory_3m_destination_confirmed": false,
+  "audio_independently_verified": false,
+  "actual_orders_verified": false,
+  "source_2026_rule_confirmed": false,
+  "raw_prices_published": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false
+}

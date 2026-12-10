@@ -106,3 +106,7 @@ Day22 PDCC/DOL replay review: 20 additional samples supplement 26 prior. Feb10 2
 ## Addendum ? definitive 2026 target drawing samples (section 157)
 
 Definitive 2026 target drawing reconciliation: 12 reused samples, seven drawing states. M1 target changes from beyond to before marked low; M2 distances revised and separate intermediate visible; M3 native 30s drawing revised relative to upper line, narration aims at unreached POI/FVG. Local touch availability 09:39 M1, 09:49 intermediate/09:50 final M2, 09:56 M3 upper. No exact decision selections, daily DOL, orders or fills inferred. Four new tests; 27 focused passed. See Fede_2026_Target_Drawing_Role_Reconciliation_v1_2026-12-09.md.
+
+## Addendum ? M3 3m annotation evidence (section 159)
+
+M3 destination visual reconciliation: 18 new cached-video samples reveal actual 30s?3m?1m?30s transition, 3m line moved near candidate lower edge (MNQ estimated +0.137pt, max fit residual 0.95px). 09:48 minute high equals candidate lower edge in both local Nasdaq datasets; first overlap known 09:56, far edge not observed through 10:05. Retrospective annotation, no ex-ante selection or mandatory 3m rule. Three new tests; 26 focused passed. See Fede_2026_M3_Destination_Visual_Reconciliation_v1_2026-12-09.md.
