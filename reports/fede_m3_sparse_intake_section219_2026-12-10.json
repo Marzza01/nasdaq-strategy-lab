@@ -1,0 +1,55 @@
+{
+  "parent_sha256": "646a5a09fcc6628eb3c7a4ceebc0ef09cff6a3ccb39278240636076b35645c53",
+  "provider_docs": "https://databento.com/docs/schemas/ohlcv",
+  "cost_docs": "https://databento.com/docs/api-historical/metadata/metadata-get-cost?lang=python",
+  "schema_semantics": "bar-start UTC, provider omits no-trade seconds; absent records alone cannot certify absence of trades",
+  "requests": [
+    {
+      "dataset": "GLBX.MDP3",
+      "schema": "ohlcv-1s",
+      "stype_in": "raw_symbol",
+      "symbols": [
+        "NQU6"
+      ],
+      "start": "2026-08-20T12:00:00+00:00",
+      "end": "2026-08-20T15:00:00+00:00"
+    },
+    {
+      "dataset": "GLBX.MDP3",
+      "schema": "ohlcv-1s",
+      "stype_in": "raw_symbol",
+      "symbols": [
+        "MNQU6"
+      ],
+      "start": "2026-08-20T12:00:00+00:00",
+      "end": "2026-08-20T15:00:00+00:00"
+    }
+  ],
+  "required_manifest_fields": [
+    "dataset",
+    "declared_record_count",
+    "delivery_ref",
+    "end",
+    "normalized_sha256",
+    "original_delivery_sha256",
+    "provider",
+    "schema",
+    "start",
+    "stype_in",
+    "symbol",
+    "unlimited_request"
+  ],
+  "prefix_expected_nonempty_buckets": 230,
+  "window_expected_nonempty_buckets": 360,
+  "prefix_expected_exact_minutes": 115,
+  "window_expected_exact_minutes": 180,
+  "dense_route_unchanged": true,
+  "normalization_requires_original_delivery_and_mapping_review": true,
+  "source_data_acquired": false,
+  "quote_requested": false,
+  "quote_usd": null,
+  "purchase_made": false,
+  "source_trigger_adjudicated": false,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}

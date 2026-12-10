@@ -662,3 +662,8 @@ Reopened definitive-2026 captions; 2070 minute and 4281 half-minute records comp
 ## Historical coexistence and abstention - section 218
 
 86 windows, 6351 records checked against prior hashes and manual review contract; all abstain. Wick/strict union proxies: 27/27 multi-model windows, 38/42 simultaneous cuts, first model set differs in 11 windows. No source precedence or opportunity selected. 21 focused tests passed (4 new), matrix v69. No purchase, backtest or execution. Fabio paused.
+
+
+## Sparse provider M3 intake - section 219
+
+Official Databento no-trade omission semantics checked; separate sparse manual geometry diagnostic requires every relevant 30s bucket nonempty and exact minute OHLCV, without imputation or delivery authentication. Dense route unchanged. 15 focused tests passed (6 new), matrix v70. Original Aug20 data not acquired, no quote, purchase or execution. Fabio paused.
