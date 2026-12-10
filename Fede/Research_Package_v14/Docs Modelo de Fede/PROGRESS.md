@@ -1004,3 +1004,7 @@ Day33 independent opportunity review: source/simulation/personal origin, reporte
 ### 2026-12-09 - Day32 DOL primary visual reconciliation
 
 Day32 DOL review: 14 sampled frames supplement earlier 20-frame review. Original written daily IRL/ERL and intraday subset, local Jan14 nearby target drawing, Feb daily expectation even without full high reach; nine-item historical A+ overlay visually corroborated. Daily/context and local targets separate; exact selection, ranking, audio and OHLC mapping unresolved. 24 existing focused tests passed. No 2026 promotion. See Fede_Day32_DOL_Primary_Visual_Reconciliation_v1_2026-12-09.md.
+
+### 2026-12-09 - Contextual DOL and local objective review contract
+
+Contextual objective review: separate manual DOL point/zone, intermediate and final point roles, identities, formation/availability/selection clocks, late-evidence flags, directional thresholds vs OHLC overlap, completeness and local geometry. Ten new tests; 34 focused tests passed. No target rank or mandatory DOL, five source-case assertions null, no 2026 execution promotion. See Fede_Contextual_Objective_Review_Contract_v1_2026-12-09.md.

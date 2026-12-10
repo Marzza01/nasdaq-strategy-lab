@@ -1,0 +1,33 @@
+{
+  "source_report_hashes": {
+    "fede_day32_dol_primary_reconciliation_2026-12-09.json": "7eecad6e510d2585821097a46c645b5cdd204084849406bb71d648431a518f40",
+    "fede_2026_m1_poi_target_crosscheck_2026-12-08.json": "45b814824279371123f9aa15bfdcd4b99b082bec2279af27a4c94b027f80c42a",
+    "fede_2026_m2_poi_target_crosscheck_2026-12-08.json": "f7252a838aac46587b072673c57075ce46c53b48c08c0b92524a8857daf0eac7",
+    "fede_2026_m3_poi_target_crosscheck_2026-12-08.json": "d7e97d0d1b73a71533bbbb90d3bcf174b328a98de1291b32c772697c3d0f77ee"
+  },
+  "roles": [
+    "contextual_dol",
+    "intermediate",
+    "final"
+  ],
+  "source_scopes": [
+    "historical_2025",
+    "definitive_2026_research"
+  ],
+  "manual_roles_required": true,
+  "contextual_point_or_zone": true,
+  "local_explicit_points_only": true,
+  "source_case_assertions": {
+    "Day32_Jan14": null,
+    "Day32_Feb_context": null,
+    "M1": null,
+    "M2": null,
+    "M3": null
+  },
+  "source_ranking_confirmed": false,
+  "daily_dol_mandatory_2026": null,
+  "source_2026_rule_confirmed": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "execution_authorized": false
+}
