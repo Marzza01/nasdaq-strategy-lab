@@ -81,3 +81,7 @@ Section 169: offline Tk opportunity UI, 4 tabs and 18 evidence-stamped propertie
 ## Addendum - journal backup and export (170)
 
 Section 170: local single-store SQLite backup/verify/restore, exact checked histories, explicit origin-scoped JSON export, non-overwriting restore including sidecar guard. 28 focused tests passed (10 new), synthetic temporary DBs only. No user DB, encryption, off-device copy, scheduling, GUI or full regression. See Fede_Local_Journal_Backup_Export_Restore_v1_2026-12-09.md.
+
+## Addendum - local chart assets (171)
+
+Section 171: local scoped content-addressed PNG store, exact bytes, SHA256, structural validation, no overwrite of corrupted asset. 14 focused tests passed (5 new). No real user assets, UI, pixel-decoding verification or chart backups yet. Existing DBs untouched. See Fede_Local_Chart_Assets_v1_2026-12-09.md.

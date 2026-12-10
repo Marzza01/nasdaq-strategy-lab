@@ -1,0 +1,28 @@
+{
+  "scopes": [
+    "supplied_journal",
+    "source_example",
+    "simulation",
+    "personal_report"
+  ],
+  "max_bytes": 16777216,
+  "max_side": 4096,
+  "format": "PNG",
+  "reference": "local-chart:scope:sha256",
+  "source_hashes": {
+    "fede_local_chart_assets.py": "65361a06b3b988f73f5a1f26f0a605e11267c072fcf07debd5571ffedd089ae0",
+    "test_fede_local_chart_assets.py": "dc4b6be099f3f8d6291e34158211509fd20280bc261bfcffccef520c93c42af2",
+    "fede_day33_opportunity_review.py": "ded0d76b40c57d625ad969957430e8ee00a74bb7d4673d9f2949df7b2b033945"
+  },
+  "tests": {
+    "focused_passed": 14,
+    "new_passed": 5
+  },
+  "pixel_decode_verified": false,
+  "ui_integrated": false,
+  "asset_backup_integrated": false,
+  "actual_user_assets_accessed": false,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
