@@ -77,3 +77,7 @@ Section 168: separate Day33 OpportunityStore SQLite v1 with application identity
 ## Addendum - opportunity journal interface (169)
 
 Section 169: offline Tk opportunity UI, 4 tabs and 18 evidence-stamped properties, explicit origin filter, validated preview and confirmed revisions. 31 focused tests passed (7 new) and hidden native Tk9.0 smoke passed. No actual user DB created, human layout verification, backup or guided chart upload. Existing supplied-fill journal unchanged. See Fede_Local_Opportunity_Offline_Interface_v1_2026-12-09.md.
+
+## Addendum - journal backup and export (170)
+
+Section 170: local single-store SQLite backup/verify/restore, exact checked histories, explicit origin-scoped JSON export, non-overwriting restore including sidecar guard. 28 focused tests passed (10 new), synthetic temporary DBs only. No user DB, encryption, off-device copy, scheduling, GUI or full regression. See Fede_Local_Journal_Backup_Export_Restore_v1_2026-12-09.md.

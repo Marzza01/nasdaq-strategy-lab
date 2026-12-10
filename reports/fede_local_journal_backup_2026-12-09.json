@@ -1,0 +1,30 @@
+{
+  "input_hashes": {
+    "fede_local_journal_store.py": "7631a05d3f8fea9a981f5270fe267afcf65d7b30f9c383acf6bfd597ae33e0d6",
+    "fede_local_opportunity_store.py": "10fe5a432b01a89a35b10d50af576bb96abde3c6a3b35b78bba88e3ae5bc82d7"
+  },
+  "kinds": [
+    "journal",
+    "opportunities"
+  ],
+  "sqlite_online_backup": true,
+  "full_revision_history": true,
+  "verify_before_restore": true,
+  "exclusive_destination": true,
+  "opportunity_export_origin_required": true,
+  "journal_origin_field": false,
+  "automatic_backup": false,
+  "encrypted": false,
+  "actual_user_records_accessed": false,
+  "max_db_bytes": 536870912,
+  "limits": [
+    "one database at a time; no cross-store atomicity",
+    "backups include all origins",
+    "JSON export is not an import format",
+    "checksums not authenticity or tail-deletion detection",
+    "caller selects private destination; no off-device copy or GUI"
+  ],
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
