@@ -10,6 +10,7 @@ from math import isfinite
 from pathlib import Path
 import json
 from fede_2026_rules import NEW_YORK, WINDOWS, strategy_window
+from fede_2026_source_schedule import SOURCE_WINDOWS, review_source_schedule
 from fede_b2026_review_validation import (
     DEFAULT_INPUT, TEMPLATE, read_rows, validate_rows, json_report,
 )
@@ -100,7 +101,7 @@ def _exit_result(
     }
 
 
-def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
+def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_research") -> dict:
     """Replay a fixed bracket or a separately evidenced manual BE scenario.
 
     Entry uses entry_reference_price when supplied, otherwise the first bar open,
@@ -113,13 +114,26 @@ def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
     inventing an intrabar path or same-bar stop movement.
     At window end: last bar close, then adverse slip.
 
+    clock_policy explicitly selects legacy research or source_2026_research.
+    Neither mode certifies an eligible source opportunity.
+
     These are OHLC simulation assumptions, not observed order fills or
     universal source rules from Fede.
     """
     t = plan.available_at
     if t.tzinfo is None or t.second or t.microsecond:
         raise ValueError("availability must be timezone-aware and minute aligned")
-    window = strategy_window(t)
+    if clock_policy == "legacy_research":
+        classify = strategy_window
+        windows = WINDOWS
+    elif clock_policy == "source_2026_research":
+        def classify(ts):
+            r=review_source_schedule(ts)
+            return r["source_window"] if r["phase"]=="operating_window" else None
+        windows = SOURCE_WINDOWS
+    else:
+        raise ValueError("Unknown research clock policy")
+    window = classify(t)
     if window is None:
         raise ValueError("availability outside strategy window")
     if type(plan.side) is not int or plan.side not in (-1, 1):
@@ -140,10 +154,10 @@ def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
     if be_at is not None:
         if be_at.tzinfo is None or be_at.second or be_at.microsecond:
             raise ValueError("break-even trigger must be timezone-aware and minute aligned")
-        if be_at <= t or strategy_window(be_at) != window:
+        if be_at <= t or classify(be_at) != window:
             raise ValueError("break-even trigger must be after entry in the same window")
     local = t.astimezone(NEW_YORK)
-    end = datetime.combine(local.date(), WINDOWS[window][1], tzinfo=NEW_YORK)
+    end = datetime.combine(local.date(), windows[window][1], tzinfo=NEW_YORK)
     if not bars:
         raise ValueError("missing bars")
     expected = t
@@ -179,7 +193,10 @@ def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
             if plan.entry_reference_price is None
             else "not_filled_invalid_bracket_at_entry_reference"
         )
-        return {"status": status}
+        result = {"status": status}
+        if clock_policy == "source_2026_research":
+            result.update(clock_policy=clock_policy,source_window=window,execution_authorized=False,source_fidelity_certified=False,backtest_trade=False)
+        return result
 
     if be_trigger is not None and not (
         (be_trigger - entry) * side > 0 and (target - be_trigger) * side > 0
@@ -213,7 +230,7 @@ def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
                 be_activated_at = ts + MINUTE
             continue
 
-        return _exit_result(
+        result = _exit_result(
             t=t, ts=ts, raw_exit=raw, entry=entry, side=side, slip=slip,
             fee=fee, reason=reason, ambiguous=ambiguous, be_active=be_active,
             be_activated_at=be_activated_at,
@@ -221,6 +238,10 @@ def replay_bracket(plan: Bracket, bars: list[Bar]) -> dict:
             entry_reference=entry_reference,
             contracts=plan.contracts,
         )
+        if clock_policy == "source_2026_research":
+            result.update(clock_policy=clock_policy,source_window=window,
+                execution_authorized=False,source_fidelity_certified=False,backtest_trade=False)
+        return result
     raise AssertionError("unreachable")
 
 

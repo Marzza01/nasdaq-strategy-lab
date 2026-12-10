@@ -557,3 +557,8 @@ Bound supplied MNQ entry/exit/optional stop amendment to later same-session ledg
 ## Full active regression and matrix v48 - section 196
 
 2129 tests passed at bba3b0d0f9c9a1f7f6b2975a006c42094e02092a; 300 modules, 61 batches, zero failures/errors/skips. See reports/fede_full_regression_section196_2026-12-10.json and Fede_Methodology_Status_Matrix_v48_2026-12-10.md. Fifteen category descriptions reconciled, 28 classifications unchanged. No source promotion, performance certification or backtest. B-2026 blocked, Fabio paused.
+
+
+## Blocker closure - section 197
+
+Historical VPR/BPR remains source-blocked but not required by explicit 2026 manual contract; general BPR geometry isolated. Canonical numerical replay clock implemented for NY AM/Asia PM, legacy unchanged. 80 focused tests passed (7 new). Matrix v49 updated; full regression remains 2129 at bba3b0d. End-to-end source adjudication, M3 native and independent holdout still blocked. Fabio paused.

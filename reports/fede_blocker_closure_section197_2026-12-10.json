@@ -1,0 +1,41 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "literal_matches_2026": 0,
+  "historical_group_counts": {
+    "VPR": 9,
+    "BPR": 1,
+    "EXPANSION_TEXT": 0
+  },
+  "historical_vpr_bpr_equivalence": null,
+  "historical_source_status": "BLOCKED_SOURCE",
+  "explicit_contract_fields": [
+    "continuation",
+    "expansion",
+    "htf_context_reviewed",
+    "ifvg_invalidation",
+    "liquidity_selection",
+    "opening_manipulation",
+    "path_clarity",
+    "poi_reaction",
+    "pullback",
+    "retracement",
+    "target_selection"
+  ],
+  "vpr_bpr_mandatory_in_current_contract": false,
+  "source_exclusion_certified": false,
+  "general_bpr_comparator": "fede_bpr_geometry_review.py",
+  "external_general_definition_urls": [
+    "https://docs.takingprophets.com/indicators/bpr/",
+    "https://www.thetradeskill.com/es/learn/library/fair-value-gaps-and-order-blocks/balanced-price-range-bpr"
+  ],
+  "canonical_numerical_replay_clock_implemented": true,
+  "legacy_rows_relabelled": false,
+  "full_engine_integrated": false,
+  "untouched_holdout_established": false,
+  "focused_tests_passed": 80,
+  "new_tests": 7,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}
