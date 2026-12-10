@@ -517,3 +517,8 @@ Bounded prefix objective inventory: M1 illustrated final farthest of 6 then 4 di
 ## Individual adjudication queue - section 188
 
 32 individual strict-close comparator records (26 prior), 16 per instrument; 20 wick leads, 12 same completed clock, 22 same-bar reclaim proxy; all 32 insufficient bounded 4h structure. Source fields remain null across M1/M2/M3. 31 focused tests passed (6 new). See Fede_2026_Individual_Adjudication_Queue_v1_2026-12-10.md. No source coverage inferred, B-2026 blocked, Fabio paused.
+
+
+## Expanded HTF context - section 189
+
+Five prior complete weekday sessions plus current prefix for 32 records, 24 instrument/cutoff pairs. 15m and 60m sufficient in all 32 across four variants. 4h width1 session18 sufficient 6/32, civil00 32/32; width2 insufficient all. Separate 20-session fixed-clock sensitivity still insufficient width2. 14 focused tests passed (8 new). No source bias or alignment certified; see Fede_2026_Expanded_HTF_Context_v1_2026-12-10.md. B-2026 blocked, Fabio paused.
