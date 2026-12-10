@@ -632,3 +632,8 @@ Reopened three frames, approximate extrema for one Dec14 SPX candidate pair. Inv
 ## Historical coverage and holdout separation - section 212
 
 127 complete operating 30s windows, 119 with 120-minute prefix, 86 post-roll prefix+window exact minute OHLCV; 30 NY civil dates both. All three source files previously exposed; zero untouched holdout windows. New dated-contract independent acquisition and source adjudication still required. 30 focused tests passed (3 new), matrix v63; no source promotion, purchase or historical performance. Fabio paused.
+
+
+## Historical common tapes - section 213
+
+86 observed previously exposed windows, 36120 half-minute and 18060 minute bars including prefixes, exact cross-cadence OHLCV, 688 sampled prefix hashes. Historical kind rejected by synthetic route; no execution or source promotion. 40 focused tests passed (4 new), matrix v64. Private raw cache ignored. Fabio paused.
