@@ -1,0 +1,41 @@
+{
+  "kind": "observed_previously_exposed_research",
+  "windows": 3,
+  "records": 236,
+  "cuts": 170,
+  "total_windows": 86,
+  "total_records": 6351,
+  "total_cuts": 4661,
+  "complete": false,
+  "identity_sha256": "84a71353b3c3077ef3ffa6e31b1a1821fe8796dbc0975eaedde910e41002518f",
+  "rows_sha256": "ffabe266cef898e3942c813cbb34c22553878fd1e13b7895b20f009cbf5faf8f",
+  "rows": [
+    {
+      "day": "2026-09-15",
+      "session": "ASIA_PM",
+      "records": 81,
+      "cuts": 59,
+      "cut_witness_sha256": "32729624b5c767efe688d9c54eb40a3fe84277f3347263932173cef5a5d571b0"
+    },
+    {
+      "day": "2026-09-16",
+      "session": "ASIA_PM",
+      "records": 69,
+      "cuts": 47,
+      "cut_witness_sha256": "1ceca21c5399a6a081104a1bc26deefc853841ed0909c6816a9f1594a68b05e7"
+    },
+    {
+      "day": "2026-09-16",
+      "session": "NY_AM",
+      "records": 86,
+      "cuts": 64,
+      "cut_witness_sha256": "45e0958791416b620c32066c0c16d0cf20acc2dd8536149cf0706304b177c354"
+    }
+  ],
+  "focused_tests_passed": 4,
+  "new_tests": 4,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "untouched_holdout": false,
+  "backtest_trades": 0
+}

@@ -701,3 +701,8 @@ Section 238: cutoff-only observed review export, 6351 geometry records across 46
 ## Complete visible geometry inventory - section 239
 
 Cutoff review now reconstructs all visible comparator records from completed bars in both cadences, including cadence without current event, and requires exact equality before returning packet. Prior record omission, duplication, altered identity/comparator/model/hash, and cross-cadence omission rejected. 21 focused tests passed (2 new); section 238 report reproduced including 172 first/last sample hashes, unchanged. Not exhaustive execution at 4661 cuts; prior context snapshots not independently rebuilt at every earlier record, current context remains independently verified. No source assertions or execution. Matrix v76, statuses unchanged; full regression belongs to 2ac67f7. Fabio and Hybrid paused.
+
+
+## Resumable exhaustive cutoff audit - section 240
+
+New runner audits every geometry-bearing cutoff in each observed window through review_at, reconciles current IDs and complete visible history, hashes ordered witnesses, saves atomically per window and refuses mismatched code/input fingerprints. First 3/86 windows, 170/4661 cuts and 236/6351 records passed, 4 new tests passed. Local checkpoint fede_exhaustive_cutoff_240_84a71353b3c3077e.json; resume with python -W error fede_historical_cutoff_exhaustive.py --windows N, next sorted window index 3. Fingerprint includes tracked Python files, parent reports and private tape/context cache, Python and pandas versions (not a fully frozen environment or authenticated checkpoint). Partial report only; 83 windows pending. Matrix v77, no methodological promotions, execution or performance. Full regression remains tied to 2ac67f7. Fabio and Hybrid paused.
