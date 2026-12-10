@@ -26,20 +26,27 @@ class SessionTimingTests(unittest.TestCase):
     def setUp(self):
         self.guard = Definitive2026StrategyGuard()
 
-    def test_asia_window_is_unresolved_not_assumed_to_be_morning(self):
-        # The source says 08:00–09:30 ET but omits AM/PM; neither morning nor
-        # evening is silently authorized by the guard.
-        for dt in (
-            datetime(2026, 12, 6, 12, 50, tzinfo=UTC),  # 07:50 ET
-            datetime(2026, 12, 6, 13, 0, tzinfo=UTC),   # 08:00 ET
-            datetime(2026, 12, 6, 14, 30, tzinfo=UTC),  # 09:30 ET
-            datetime(2026, 12, 7, 1, 0, tzinfo=UTC),    # 20:00 ET previous evening
+    def test_asia_pm_clock_not_legacy_morning(self):
+        for dt,expected in (
+            (datetime(2026,12,6,13,0,tzinfo=UTC),SessionPhase.OUTSIDE),
+            (datetime(2026,12,6,14,30,tzinfo=UTC),SessionPhase.OUTSIDE),
+            (datetime(2026,12,7,0,44,59,tzinfo=UTC),SessionPhase.OUTSIDE),
+            (datetime(2026,12,7,0,45,tzinfo=UTC),SessionPhase.PREPARATION),
+            (datetime(2026,12,7,1,0,tzinfo=UTC),SessionPhase.ACTIVE),
+            (datetime(2026,12,7,2,29,59,tzinfo=UTC),SessionPhase.ACTIVE),
+            (datetime(2026,12,7,2,30,tzinfo=UTC),SessionPhase.CLOSED),
         ):
-            timing = self.guard.evaluate_session_timing(Session.ASIA, dt)
-            self.assertEqual(timing.phase, SessionPhase.UNRESOLVED)
-            self.assertIsNone(timing.preparation_start)
-            self.assertIsNone(timing.session_start)
-            self.assertIsNone(timing.session_end)
+            timing=self.guard.evaluate_session_timing(Session.ASIA,dt)
+            self.assertEqual(timing.phase,expected)
+            self.assertEqual(timing.preparation_start.isoformat(),"19:45:00")
+            self.assertEqual(timing.session_start.isoformat(),"20:00:00")
+            self.assertEqual(timing.session_end.isoformat(),"21:30:00")
+
+    def test_asia_pm_dst_and_civil_date(self):
+        dt=datetime(2026,8,21,0,15,tzinfo=UTC)
+        timing=self.guard.evaluate_session_timing(Session.ASIA,dt)
+        self.assertEqual(timing.phase,SessionPhase.ACTIVE)
+        self.assertEqual(timing.local_timestamp.isoformat(),"2026-08-20T20:15:00-04:00")
 
     def test_ny_am_preparation_starts_15_minutes_before(self):
         dt = datetime(2026, 12, 6, 14, 20, tzinfo=UTC)  # 09:20 ET
@@ -185,7 +192,7 @@ class StrategyGateTests(unittest.TestCase):
         self.assertFalse(decision.allowed)
         self.assertEqual(decision.code, "ONE_TRADE_PER_SESSION")
 
-    def test_asia_trade_is_blocked_until_am_pm_is_confirmed(self):
+    def test_legacy_morning_asia_is_outside_source_window(self):
         asia_time = datetime(2026, 12, 6, 13, 15, tzinfo=UTC)
         asia_record = confirmed_record(asia_time, session=Session.ASIA)
         asia = self.request(
@@ -195,14 +202,14 @@ class StrategyGateTests(unittest.TestCase):
             trade_id="asia-1",
         )
         self.assertFalse(asia.allowed)
-        self.assertEqual(asia.code, "ASIA_WINDOW_UNRESOLVED")
+        self.assertEqual(asia.code, "OUTSIDE_SESSION_WINDOW")
 
-        # The unresolved Asia window must not prevent the separately confirmed
+        # The legacy Asia rejection must not change the separately confirmed
         # NY AM window from operating.
         ny = self.request(trade_id="ny-1")
         self.assertTrue(ny.allowed)
 
-    def test_asia_trade_is_also_blocked_at_evening_candidate_window(self):
+    def test_confirmed_evening_asia_still_integration_blocked(self):
         asia_time = datetime(2026, 12, 7, 1, 15, tzinfo=UTC)  # 20:15 ET on Dec 6
         asia_record = confirmed_record(asia_time, session=Session.ASIA)
         decision = self.request(
@@ -212,16 +219,17 @@ class StrategyGateTests(unittest.TestCase):
             trade_id="asia-evening-1",
         )
         self.assertFalse(decision.allowed)
-        self.assertEqual(decision.code, "ASIA_WINDOW_UNRESOLVED")
+        self.assertEqual(decision.code, "ASIA_INTEGRATION_BLOCKED")
 
-    def test_asia_unresolved_gate_precedes_model_adjudication(self):
+    def test_asia_integration_gate_precedes_model_adjudication(self):
         decision = self.request(
             session=Session.ASIA,
+            timestamp=datetime(2026,12,7,1,15,tzinfo=UTC),
             model_adjudication=None,
             trade_id="asia-no-record",
         )
         self.assertFalse(decision.allowed)
-        self.assertEqual(decision.code, "ASIA_WINDOW_UNRESOLVED")
+        self.assertEqual(decision.code, "ASIA_INTEGRATION_BLOCKED")
 
     def test_outcome_timestamp_cannot_precede_entry(self):
         self.assertTrue(self.request().allowed)

@@ -101,3 +101,7 @@ Section 174: bounded Day33/TradePath journal parity review, 17 visible propertie
 ## Addendum - opportunity calendar (175)
 
 Section 175: historical opportunity calendar with explicit origin, multiple civil-date entries, latest revisions, reported statuses and no-record distinction, month navigation and editor integration. 27 focused tests passed (6 new), hidden native Tk9.0 smoke passed. Calendar source workflow now has a local counterpart; no exact Notion parity or real trade inference. No user data or backtest. See Fede_Local_Opportunity_Calendar_v1_2026-12-09.md.
+
+## Addendum - guard clock alignment (176)
+
+Section 176: v14 timing corrected to canonical evening Asia and NY AM source windows; legacy ASIA morning outside, evening active requests fail closed with ASIA_INTEGRATION_BLOCKED before reservation. 187 tests passed (152 v14 +35 root, 4 new), 23,040 session-clock comparisons across DST. IFVG source ambiguity remains; no ledger relabel, execution or full root regression. See Fede_2026_Guard_Clock_Alignment_v1_2026-12-09.md.

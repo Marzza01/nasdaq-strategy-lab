@@ -1,0 +1,54 @@
+{
+  "base_commit": "7d3224f256463f2e5ff594f8ab714cbcf37062d3",
+  "source_video_id": "IzV6U0RjU7k",
+  "source_frame": 510,
+  "source_windows_ny": {
+    "NY_AM": [
+      "09:30",
+      "11:00"
+    ],
+    "ASIA": [
+      "20:00",
+      "21:30"
+    ]
+  },
+  "legacy_enum_ASIA_clock_only": true,
+  "legacy_ledger_relabelled": false,
+  "source_trading_date_verified": false,
+  "asia_integration_blocked": true,
+  "ny_manual_guard_behavior_unchanged": true,
+  "source_ifvg_rule_confirmed": false,
+  "source_ifvg_observations": {
+    "M1": "19:46 candle close narrated; exact selected gap unresolved",
+    "M2": "17:35 and 17:51 invalidation/entry narration; label/drawing precede later visible body crossing",
+    "M3": "14:48 invalidation described; exact 30s trigger unresolved"
+  },
+  "new_primary_ifvg_evidence": false,
+  "clock_alignment": {
+    "utc_minutes": 11520,
+    "session_comparisons": 23040,
+    "includes_dst_transitions": true
+  },
+  "tests": {
+    "v14": 152,
+    "root_focused": 35,
+    "total": 187,
+    "new": 4,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "source_hashes": {
+    "Fede/Research_Package_v14/Docs Modelo de Fede/fede_2026_strategy_guard.py": "9efecae321c0794ec5e34629b755c3f4646f50fa593130dc7d778e55a770ed50",
+    "Fede/Research_Package_v14/Docs Modelo de Fede/test_fede_2026_strategy_guard.py": "5c8730c8f3f81658658d77c67ae90fcf91206badd90c2ecb81a94fdd5d2f5d6f",
+    "test_fede_2026_session_guard_clock_alignment.py": "1e0fc96c6e4adecdadb57f6a32bc8b8c4a9b70e5b4de33205e79f93536f512f6",
+    "fede_2026_source_schedule.py": "366782b9b4063ea832e41f1f35a97757705ef4bf8328543752cbb29168d17900",
+    "reports/fede_2026_session_migration_audit_2026-12-08.json": "fbabc7c226be7eb762bd9ebcb0129a2e4df36cc341c39d537a139dc8710d92c1",
+    "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md": "90d74398d93b65da2962a99a784b919ad08c3830fa085d9c5305ed59ef47fa50",
+    "reports/fede_2026_m2_ifvg_annotation_sequence_2026-12-09.json": "3f087c98ef3622561e4296fcca3ed7366f9b60fd760b2da8e3aebf82457d8901"
+  },
+  "full_root_regression": false,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

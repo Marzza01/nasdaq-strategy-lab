@@ -38,12 +38,13 @@ class SessionWindow:
         return (start_dt - timedelta(minutes=self.preparation_minutes)).time()
 
 
-# The 2026 source says "08:00–09:30 New York time" for Asia but does not
-# specify AM/PM. Treating that as 08:00 AM would collide with the NY premarket;
-# 08:00 PM is plausible, but remains an inference until a primary visual/audio
-# source confirms it. Fail closed: Asia is not an authorized window yet.
+# Source video IzV6U0RjU7k, frame 510: evening Asia and NY AM.
+# This historical v14 module stays importable on its own. The root source
+# schedule is checked against these constants in cross-layer regression tests.
+# Clock recognition does not authorize Asia execution or migrate ledger keys.
 SESSION_WINDOWS = {
     Session.NY_AM: SessionWindow(start=time(9, 30), end=time(11, 0)),
+    Session.ASIA: SessionWindow(start=time(20, 0), end=time(21, 30)),
 }
 
 
@@ -96,16 +97,6 @@ class Definitive2026StrategyGuard:
             raise ValueError("timestamp must be timezone-aware")
 
         local = timestamp.astimezone(NEW_YORK)
-        if session is Session.ASIA:
-            return SessionTiming(
-                session=session,
-                phase=SessionPhase.UNRESOLVED,
-                local_timestamp=local,
-                preparation_start=None,
-                session_start=None,
-                session_end=None,
-            )
-
         local_time = local.timetz().replace(tzinfo=None)
         window = SESSION_WINDOWS[session]
         if window.preparation_start <= local_time < window.start:
@@ -144,17 +135,19 @@ class Definitive2026StrategyGuard:
             return Decision(False, "INVALID_SESSION_TIMESTAMP", str(exc))
 
         if timing.phase is SessionPhase.UNRESOLVED:
-            return Decision(
-                False,
-                "ASIA_WINDOW_UNRESOLVED",
-                "The 2026 source gives Asia as 08:00–09:30 New York time but omits AM/PM. No Asia trades are permitted until the primary source confirms the clock window.",
-            )
+            return Decision(False, "SESSION_WINDOW_UNRESOLVED", "Session clock could not be resolved.")
         if timing.phase is SessionPhase.PREPARATION:
             return Decision(False, "PREPARATION_ONLY", "Use the 15-minute preparation period; the trading window has not started.")
         if timing.phase is SessionPhase.CLOSED:
             return Decision(False, "SESSION_WINDOW_CLOSED", "The source-defined session window has ended.")
         if timing.phase is SessionPhase.OUTSIDE:
             return Decision(False, "OUTSIDE_SESSION_WINDOW", "The timestamp is outside the source-defined session window.")
+
+        # The source clock is now known; integration is not. In particular the
+        # legacy ASIA ledger key cannot establish an evening trade budget.
+        if session is Session.ASIA:
+            return Decision(False, "ASIA_INTEGRATION_BLOCKED",
+                "Evening Asia clock confirmed; session/date schema and budget integration remain unresolved.")
 
         if not isinstance(instrument, str) or not instrument.strip():
             return Decision(False, "INVALID_INSTRUMENT", "A non-empty instrument identifier is required.")
