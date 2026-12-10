@@ -4,6 +4,7 @@ import sqlite3
 from contextlib import closing
 from fede_2026_synthetic_pipeline import prepare,run,path_digest,FLAGS
 from fede_2026_managed_synthetic import prepare as managed_prepare,run as managed_run
+from fede_2026_m3_synthetic_bridge import prepare as native_prepare,run as native_run,validate as native_validate
 from fede_2026_bound_context_review import digest
 from fede_2026_session_budget_review import review_budget
 from fede_2026_opportunity_ledger_review import ident,clock
@@ -58,6 +59,48 @@ def process(path,*,cohort_id,context_packet,plan,target,frozen_sha256,bars,path_
     req=digest({"frozen":frozen_sha256,"path":ph,"binding":{
         **path_binding,"known_at":clock(path_binding["known_at"]).isoformat()}})
     if management is not None:req=digest({"base_request":req,"managed_sha256":managed_sha256})
+    def replay():
+        if management is not None:
+            return managed_run(context_packet=context_packet,plan=plan,target=target,management=management,managed_sha256=managed_sha256,
+                frozen_sha256=frozen_sha256,bars=bars,path_binding=path_binding)
+        return run(context_packet=context_packet,plan=plan,target=target,
+            frozen_sha256=frozen_sha256,bars=bars,path_binding=path_binding)
+    return _persist(path,cohort,key,mode,f,frozen_sha256,req,base,replay)
+
+def process_m3(path,*,cohort_id,context_packet,plan,target,prefix,trigger,management,native_sha256,bars,path_binding):
+    """Use the same transaction and budget for explicitly synthetic 30s M3."""
+    cohort=ident(cohort_id)
+    p=native_prepare(context_packet=context_packet,plan=plan,target=target,prefix=prefix,trigger=trigger,management=management)
+    if p["native_sha256"]!=native_sha256:raise ValueError("Frozen native plan changed")
+    f=p["base"]["frozen"];ctx=f["context"]
+    base={"status":"abstain_or_review","native_sha256":native_sha256,"numerical_result":None,
+          "synthetic_slot_consumed":False,"synthetic_slot_released":False,
+          "reentry_authorized":False,"source_trigger_adjudicated":False,**FLAGS}
+    if p["status"]!="synthetic_replay_ready":
+        return {**base,"blockers":p["frozen"]["blockers"]}
+    if not isinstance(path_binding,dict) or set(path_binding)!={"native_sha256","feed_id","instrument","path_sha256","kind","seconds","known_at","evidence_ref"}:
+        raise ValueError("Exact native path binding required")
+    if path_binding["kind"]!="synthetic_control":
+        return {**base,"blockers":["historical_source_replay_not_certified"]}
+    if type(path_binding["seconds"]) is not int or path_binding["seconds"]!=30:raise ValueError("Explicit 30s cadence required")
+    ph=path_digest(bars)
+    if any(path_binding[k]!=v for k,v in {"native_sha256":native_sha256,"feed_id":ctx["feed_id"],"instrument":"MNQ","path_sha256":ph}.items()):
+        raise ValueError("Native path identity mismatch")
+    cut,end=(datetime.fromisoformat(f[k]) for k in ("cut","end"))
+    if clock(path_binding["known_at"])<end:raise ValueError("Incomplete path availability")
+    ident(path_binding["evidence_ref"]);native_validate(bars,cut,end)
+    mode=review_budget(**context_packet["ledger_inputs"])["budget_mode"]
+    if mode not in ("one_daily","one_each_session"):raise ValueError("Explicit synthetic budget required")
+    key=(cohort,ctx["account_scope"],ctx["day"])
+    req=digest({"route":"native_30s","native":native_sha256,"path":ph,"binding":{
+        **path_binding,"known_at":clock(path_binding["known_at"]).isoformat()}})
+    def replay():
+        return native_run(context_packet=context_packet,plan=plan,target=target,prefix=prefix,trigger=trigger,
+            management=management,native_sha256=native_sha256,bars=bars,path_binding=path_binding)
+    return _persist(path,cohort,key,mode,f,native_sha256,req,base,replay)
+
+def _persist(path,cohort,key,mode,f,frozen_sha256,req,base,replay):
+    ctx=f["context"]
     with closing(connect(path)) as db:
         try:
             db.execute("PRAGMA foreign_keys=ON")
@@ -80,12 +123,8 @@ def process(path,*,cohort_id,context_packet,plan,target,frozen_sha256,bars,path_
             used=any(n and (mode=="one_daily" or s==ctx["session"]) for s,c,o,n in rows)
             if used:
                 result={**base,"status":"synthetic_budget_blocked","blockers":["synthetic_budget_consumed"]}
-            elif management is not None:
-                result=managed_run(context_packet=context_packet,plan=plan,target=target,management=management,managed_sha256=managed_sha256,
-                    frozen_sha256=frozen_sha256,bars=bars,path_binding=path_binding)
             else:
-                result=run(context_packet=context_packet,plan=plan,target=target,
-                    frozen_sha256=frozen_sha256,bars=bars,path_binding=path_binding)
+                result=replay()
             result={**result,"cohort_id":cohort,"budget_mode":mode,"persistent_synthetic_record":True,
                 "idempotent_replay":False}
             db.execute("INSERT OR IGNORE INTO synthetic_days VALUES(?,?,?,?)",(*key,mode))

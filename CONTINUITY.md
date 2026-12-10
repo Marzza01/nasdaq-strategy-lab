@@ -577,3 +577,8 @@ Partial exits and delayed BE integrated with fixed/managed shared persistent bud
 ## M3 synthetic 30s bridge - section 201
 
 Bound 30s prefix geometry and separate managed synthetic replay implemented, both sessions/sides; 131 focused tests passed (10 new). Matrix v52. Original data, native M3 persistent cohort route and source adjudication unresolved. No performance or execution. Fabio paused.
+
+
+## Mixed synthetic cohort budget - section 202
+
+M1/M2 and M3 share one SQLite transaction and budget across cadences; 142 focused tests passed (11 new). Matrix v53. Frozen chronological cohort, source adjudication, original M3 data and independent performance remain unresolved. Fabio paused.
