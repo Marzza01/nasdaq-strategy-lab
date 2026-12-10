@@ -602,3 +602,8 @@ Seven new frames; drawing precedes adjacent candle visible at 1071.5s, local wic
 ## Historical IFVG version scope and M3 acquisition - section 206
 
 Five caption tracks and three Day28 frames rechecked. 2024 contextual wick/MSS passage recorded as unresolved, not general exception; 2026 model comparators remain null. Public Databento signup-credit/cost estimate route documented, exact cost/access unverified; no purchase/download. 16 focused tests passed (3 new), matrix v57. Fabio paused.
+
+
+## Historical visual recovery - section 207
+
+Two public video-only clips and 13 inspected frames. 5m SPX example corrects prior contextual 3m description; wick/body and drawn MSS references distinct. XAUUSD BPR/VPR same-zone context supported, no exact equivalence. 21 focused tests passed (3 new), matrix v58. All source and integration classifications unchanged; no market data purchase, backtest or execution. Fabio paused.
