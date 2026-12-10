@@ -597,3 +597,8 @@ Seven original cached/extracted frames and automatic captions rechecked. Retrosp
 ## M2 replay-step discrimination - section 205
 
 Seven new frames; drawing precedes adjacent candle visible at 1071.5s, local wick/strict-close availability 09:46/09:47. Visual body crossing within combined measurement tolerance. Source acceptance and actual execution unresolved. M3 repository filename rescan found no new original data. 25 focused tests passed (5 new), matrix v56. No source promotion, purchases or performance backtest. Fabio paused.
+
+
+## Historical IFVG version scope and M3 acquisition - section 206
+
+Five caption tracks and three Day28 frames rechecked. 2024 contextual wick/MSS passage recorded as unresolved, not general exception; 2026 model comparators remain null. Public Databento signup-credit/cost estimate route documented, exact cost/access unverified; no purchase/download. 16 focused tests passed (3 new), matrix v57. Fabio paused.

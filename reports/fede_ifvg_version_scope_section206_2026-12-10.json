@@ -1,0 +1,94 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "caption_hashes": {
+    "rg6Pk9doyAU": "4c4e64d89a568092bc5f5085a4b2bb392666a063130b44b4618b16d0ad8e27ed",
+    "VKhWcTvovCc": "0c512affa9d0cd7bfa3dc538099af18bcf9077631dcd740ce7a3d44137660491",
+    "4pTAGalGa9U": "6985bc7ad266c284e30a37597c509a8829aab426ff5bed096b57c47dcb38d3dc",
+    "NTnjdu_rwWI": "dcd7b22bc148a19c12b4f2c475bf5ec176ead955c846f24c1db8a239c4d0f003",
+    "IzV6U0RjU7k": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e"
+  },
+  "reopened_historical_frames": {
+    "164": "bd94c9f97bf4be70bcc3032e20f9071ea985661d7b6aff9c7860f8000801c9ab",
+    "729": "58fa0c84995f89157491d4f4a2f6f935a43985fca2fc1496b2796c6b53536c1d",
+    "800": "9438312bf15eb7c1b4b5969a076a801e6a6f53de32bc609cd851bd950a166fb8"
+  },
+  "historical": [
+    {
+      "version": "2024 strategy",
+      "video_id": "rg6Pk9doyAU",
+      "seconds": [
+        370,
+        383
+      ],
+      "scope": "explicit general body-close criterion"
+    },
+    {
+      "version": "2024 strategy",
+      "video_id": "rg6Pk9doyAU",
+      "seconds": [
+        1236,
+        1285
+      ],
+      "scope": "3m contextual bullish example; wick mentioned near IFVG and then MSS; exact referent unresolved",
+      "general_exception_certified": false
+    },
+    {
+      "version": "2025 July",
+      "video_id": "VKhWcTvovCc",
+      "seconds": [
+        347,
+        362
+      ],
+      "scope": "explicit body-close definition"
+    },
+    {
+      "version": "2025 August",
+      "video_id": "4pTAGalGa9U",
+      "seconds": [
+        340,
+        346
+      ],
+      "scope": "3m invalidation close and entry at close in example"
+    },
+    {
+      "version": "2025 Day28",
+      "video_id": "NTnjdu_rwWI",
+      "seconds": [
+        164,
+        169
+      ],
+      "scope": "written body-close definition and schematics; frame729 narrow-zone example; frame800 wick beyond/body inside"
+    }
+  ],
+  "definitive_2026": [
+    {
+      "model": "M1",
+      "scope": "contextual candle-close entry at 1184-1189s; far-edge threshold not explicit",
+      "confirmed_comparator": null
+    },
+    {
+      "model": "M2",
+      "scope": "drawing before next candle, subsequent entry narration; source acceptance unresolved",
+      "confirmed_comparator": null
+    },
+    {
+      "model": "M3",
+      "scope": "formation by nonoverlap of wicks, inversion concept; native source bars missing",
+      "confirmed_comparator": null
+    }
+  ],
+  "hypotheses": [
+    "strict close beyond far edge",
+    "wick crossing observed at completed bar",
+    "context/model-specific rule or distinct MSS criterion"
+  ],
+  "historical_wick_exception_confirmed": false,
+  "universal_2026_rule_confirmed": false,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0,
+  "parent_report_hashes": {
+    "fede_2026_m2_replay_step_section205_2026-12-10.json": "4e42e5fd7c19b3da1c130b176f09066a41098b2bff9b9027e405b8ea95dca1e2",
+    "fede_2026_m3_subminute_intake_2026-12-10.json": "646a5a09fcc6628eb3c7a4ceebc0ef09cff6a3ccb39278240636076b35645c53"
+  }
+}
