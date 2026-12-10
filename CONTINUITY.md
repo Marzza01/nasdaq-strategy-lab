@@ -447,3 +447,7 @@ Section 171: local scoped content-addressed PNG store, exact bytes, SHA256, stru
 ## Local chart journal interface
 
 Section 172: optional native PNG chart menus in both existing journal editors, before/after, five timeframe groups and ideal references, explicit scoped attach, decoder preview and evidence reset. 23 focused tests passed (5 new); native Tk9.0 hidden smoke passed for both editors. Existing DBs and original UI modules unchanged; no user assets, human layout review or asset backup yet. See Fede_Local_Chart_Journal_Interface_v1_2026-12-09.md.
+
+## Journal chart bundle
+
+Section 173: verified single-store SQLite + all revision-linked PNG bundle, strict scope/hash/membership checks, external references text only, orphan assets untouched, restore new directory. 26 focused tests passed (11 new); synthetic only. No encryption, scheduled or off-device copy. Existing stores unchanged. See Fede_Local_Journal_Chart_Bundle_v1_2026-12-09.md.

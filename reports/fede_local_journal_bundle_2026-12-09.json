@@ -1,0 +1,24 @@
+{
+  "input_hashes": {
+    "fede_local_journal_backup.py": "cd22f4250b564fed6e55ad9b10a4aee11fa6be655c582232ee676aa5abdcea6a",
+    "fede_local_chart_assets.py": "65361a06b3b988f73f5a1f26f0a605e11267c072fcf07debd5571ffedd089ae0"
+  },
+  "all_revision_references": true,
+  "restore_new_directory_only": true,
+  "missing_or_mismatched_local_assets_fail_closed": true,
+  "external_references_followed": false,
+  "orphan_assets_included": false,
+  "encrypted": false,
+  "actual_user_data_accessed": false,
+  "limits": [
+    "single database per bundle",
+    "all origins in opportunity backup",
+    "external references retained as text only",
+    "logical scopes, not authentication",
+    "no automatic backup or crash-atomic publication",
+    "PNG structural checks, not pixel decoding"
+  ],
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
