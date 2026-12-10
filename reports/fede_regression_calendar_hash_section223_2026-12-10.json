@@ -1,0 +1,23 @@
+{
+  "tested_commit": "efe08fde6f182a1fa8a7e61b4e4f5e0ae289b79b",
+  "batches_attempted": 12,
+  "batches_passed": 11,
+  "batches_total": 66,
+  "tests_executed": 444,
+  "tests_passed": 443,
+  "failures": 1,
+  "errors": 0,
+  "skips": 0,
+  "failed_batch_zero_based": 11,
+  "failed_test": "test_fede_local_opportunity_calendar.CalendarTests.test_manifest",
+  "failure_reason": "stale transitive journal parity report hash",
+  "private_regression_checkpoint_sha256": "330c304226032a8bf2b0994703ed65d4d77f621229b88d9aac30f5edafeb488b",
+  "fix": "calendar report hash only; semantic equality verified",
+  "targeted_recheck_tests": 37,
+  "targeted_recheck_failures": 0,
+  "full_regression_complete": false,
+  "prior_results_not_transferred_to_new_commit": true,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}

@@ -677,3 +677,8 @@ TradingView dated-contract route distinguished from continuous 30-day seconds li
 ## Cadence contract consistency - section 221
 
 Selected model incompatible trigger cadence now blocks manual readiness and downstream risk/synthetic preparation. M1/M2 60s, M3 30s are engineering route limits, not universal source restrictions. 167 final focused tests passed (5 new), five dependent reports updated hashes only after stale journal manifest failures. Matrix v72. No source promotion, data purchase or backtest. Fabio paused.
+
+
+## Regression calendar hash correction - section 223
+
+Original efe08fd regression stopped at batch index 11: 444 executed, 443 passed, 1 stale calendar manifest failure, 11/66 successful batches. Preserved original ignored checkpoint and failure log. Calendar report regenerated with only journal parity hash changed; 37/37 batch recheck passed, no semantic change. New commit requires fresh exact-identity regression; original counts not transferred. Matrix v72 unchanged. No source promotion, purchase or performance. Fabio paused.
