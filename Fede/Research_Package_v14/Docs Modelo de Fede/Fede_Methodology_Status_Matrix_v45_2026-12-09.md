@@ -124,3 +124,7 @@ Day32 DOL review: 14 sampled frames supplement earlier 20-frame review. Original
 ## Addendum ? manual contextual and local objective review (section 155)
 
 Contextual objective review: separate manual DOL point/zone, intermediate and final point roles, identities, formation/availability/selection clocks, late-evidence flags, directional thresholds vs OHLC overlap, completeness and local geometry. Ten new tests; 34 focused tests passed. No target rank or mandatory DOL, five source-case assertions null, no 2026 execution promotion. See Fede_Contextual_Objective_Review_Contract_v1_2026-12-09.md.
+
+## Addendum ? Day22 replay reference identity (section 156)
+
+Day22 PDCC/DOL replay review: 20 additional samples supplement 26 prior. Feb10 21415 and Feb4 21240.75 levels retained before advance; Feb12 penetrates Feb11 21669.50, not earlier lows; Feb11 annotation first observed after advance/rewind. Exact ex-ante target unresolved. March optional PDH sweep example visually supported; PDCC component not full bias. 57 existing focused tests passed. No detector changes or 2026 promotion. See Fede_Day22_PDCC_DOL_Replay_Identity_Reconciliation_v1_2026-12-09.md.

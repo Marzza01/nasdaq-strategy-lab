@@ -98,3 +98,7 @@ Day33 original Notion journal recovered at 720p after 1080p HTTP403, 12 sampled 
 ## Addendum ? Day32 additional original video review (section 154)
 
 Day32 DOL review: 14 sampled frames supplement earlier 20-frame review. Original written daily IRL/ERL and intraday subset, local Jan14 nearby target drawing, Feb daily expectation even without full high reach; nine-item historical A+ overlay visually corroborated. Daily/context and local targets separate; exact selection, ranking, audio and OHLC mapping unresolved. 24 existing focused tests passed. No 2026 promotion. See Fede_Day32_DOL_Primary_Visual_Reconciliation_v1_2026-12-09.md.
+
+## Addendum ? Day22 additional visual review (section 156)
+
+Day22 PDCC/DOL replay review: 20 additional samples supplement 26 prior. Feb10 21415 and Feb4 21240.75 levels retained before advance; Feb12 penetrates Feb11 21669.50, not earlier lows; Feb11 annotation first observed after advance/rewind. Exact ex-ante target unresolved. March optional PDH sweep example visually supported; PDCC component not full bias. 57 existing focused tests passed. No detector changes or 2026 promotion. See Fede_Day22_PDCC_DOL_Replay_Identity_Reconciliation_v1_2026-12-09.md.
