@@ -667,3 +667,8 @@ Reopened definitive-2026 captions; 2070 minute and 4281 half-minute records comp
 ## Sparse provider M3 intake - section 219
 
 Official Databento no-trade omission semantics checked; separate sparse manual geometry diagnostic requires every relevant 30s bucket nonempty and exact minute OHLCV, without imputation or delivery authentication. Dense route unchanged. 15 focused tests passed (6 new), matrix v70. Original Aug20 data not acquired, no quote, purchase or execution. Fabio paused.
+
+
+## Original M3 acquisition decision - section 220
+
+TradingView dated-contract route distinguished from continuous 30-day seconds limit; NQU6 first candidate (prior NQ visual fit, not authenticated). Reopened original 895s full frame; expiry/cadence visible, instrument prefix cropped. NinjaTrader standard paths absent, ticksstart free week fixed, HFD nonmatching free samples, Databento quote/eligibility unverified. No data, purchase, account or credits accessed. 15 existing intake tests passed; matrix v71. Fabio paused.
