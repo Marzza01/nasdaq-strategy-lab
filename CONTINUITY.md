@@ -463,3 +463,7 @@ Section 175: historical opportunity calendar with explicit origin, multiple civi
 ## Source clock and v14 guard alignment
 
 Section 176: v14 timing corrected to canonical evening Asia and NY AM source windows; legacy ASIA morning outside, evening active requests fail closed with ASIA_INTEGRATION_BLOCKED before reservation. 187 tests passed (152 v14 +35 root, 4 new), 23,040 session-clock comparisons across DST. IFVG source ambiguity remains; no ledger relabel, execution or full root regression. See Fede_2026_Guard_Clock_Alignment_v1_2026-12-09.md.
+
+## Legacy schema compatibility review
+
+Section 177: read-only v14 adjudication and reservation compatibility diagnostics, canonical session/clock and provenance, null root assertions, no inferred execution or budget, 3 archived tables hash/count verified without relabel. 45 focused tests passed (10 new). Zero conversions, private ledger access or causal promotions. See Fede_2026_Legacy_Schema_Compatibility_Review_v1_2026-12-09.md.
