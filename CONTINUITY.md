@@ -587,3 +587,8 @@ M1/M2 and M3 share one SQLite transaction and budget across cadences; 142 focuse
 ## Frozen chronological synthetic cohorts - section 203
 
 Common tape, preflight manifest and canonical order for mixed-cadence synthetic cases. Same-clock and unresolved later same-day decisions blocked conservatively. 154 focused tests passed (12 new). Matrix v54. Historical opportunity completeness, original M3 data and performance remain unresolved. Fabio paused.
+
+
+## Aug20 source illustration label - section 204
+
+Seven original cached/extracted frames and automatic captions rechecked. Retrospective short narrated M1; local decisions and actual execution remain unresolved. New drawing target 323 ticks after 317/324. 26 focused tests passed (5 new), matrix v55. No source decision promotion, original M3 data or performance certification. Fabio paused.

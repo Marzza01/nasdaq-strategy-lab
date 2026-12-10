@@ -1,0 +1,117 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "frames": [
+    {
+      "second": 974,
+      "sha256": "5966c525698fcae157fcb89377f905866c4ce24d47ea43602dbac53dfc175a35",
+      "newly_extracted": false
+    },
+    {
+      "second": 980,
+      "sha256": "dc8e1e79b95e99ffccbab0412de1835c54ac914b7ff39ef249d5ca9b2ebfdb69",
+      "newly_extracted": false
+    },
+    {
+      "second": 982,
+      "sha256": "45bdc3a0c9180070f57111446323211ba9ba087a83bf63ae3f8ed39b210b5327",
+      "newly_extracted": true
+    },
+    {
+      "second": 989,
+      "sha256": "a11be778b008021e3c047450d829216f1d8645b01103e8f7afdfe4a38ffc7bae",
+      "newly_extracted": true
+    },
+    {
+      "second": 992,
+      "sha256": "751e53aae498e2eec7304935f625c51bc3e111434d947eb9b816cffdbfeac91e",
+      "newly_extracted": true
+    },
+    {
+      "second": 995,
+      "sha256": "bf8122077c5d8ff69586cf1513fdc88bf4e8ba140349c10295a58d317d87ff7f",
+      "newly_extracted": true
+    },
+    {
+      "second": 1000,
+      "sha256": "7915dd20edfd6666b7e918decccc2b867d9e9bfe121f19ce59f620a18d962366",
+      "newly_extracted": false
+    }
+  ],
+  "illustration": {
+    "chart_date": "2026-08-20",
+    "chart_timeframe_seconds": 60,
+    "direction": "bearish",
+    "narrated_model_label": "M1",
+    "label_scope": "retrospective illustration only; automatic captions plus visible chart continuity",
+    "label_caption_seconds": [
+      982,
+      995
+    ],
+    "also_described_as_trend_continuation": true,
+    "opening_chart_label": "09:30",
+    "drawing_left_chart_label": "09:40",
+    "ifvg_rectangle_left_chart_label": "09:33",
+    "rectangle_left_is_formation_certified": false,
+    "chart_timezone_authenticated": false,
+    "feed_authenticated": false,
+    "drawings": [
+      {
+        "video_second": 974,
+        "stop_ticks": 255,
+        "target_ticks": 317
+      },
+      {
+        "video_second": 980,
+        "stop_ticks": 255,
+        "target_ticks": 324
+      },
+      {
+        "video_second": 995,
+        "stop_ticks": 255,
+        "target_ticks": 323
+      }
+    ],
+    "target_changed_during_explanation": true
+  },
+  "local_candidate_correspondences": [
+    {
+      "instrument": "NQ",
+      "queue_record_ids": [
+        "6c253a730e861b7f40363072367a8ce3db3e4afef2ed706aeb9eb35734a00f4c"
+      ],
+      "formed_bar": "09:36",
+      "both_comparators_observed": "09:41",
+      "source_selected": null
+    },
+    {
+      "instrument": "MNQ",
+      "queue_record_ids": [
+        "1490d2d4b75248c08aa169d1c70eadd5b903642a8e6f76275158a62be7cef179"
+      ],
+      "formed_bar": "09:36",
+      "both_comparators_observed": "09:41",
+      "source_selected": null
+    }
+  ],
+  "local_candidates_discriminate_wick_vs_close": false,
+  "source_decision_model": null,
+  "source_selected_gap": null,
+  "source_selected_poi": null,
+  "source_actual_execution": null,
+  "source_opportunity_state": null,
+  "source_prior_opportunity_certified": false,
+  "m3_prior_entry_eligibility_resolved": false,
+  "universal_ifvg_rule_confirmed": false,
+  "source_evidence_scope": "new illustration label only; no decision-time assertions",
+  "illustration_labels_added": 1,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0,
+  "parent_report_hashes": {
+    "fede_2026_htf_primary_visual_reinspection_2026-12-10.json": "ecaf9418773f4fcd6748139617082f6f48175706f7d0a4231363db59d3595808",
+    "fede_2026_aug20_short_m3_chronology_2026-12-10.json": "f43c21fa7cfc60baa8dbaf78327cd3abd8bdb04478d1e2af3398a6b1e171286f",
+    "fede_2026_aug20_session_coexistence_2026-12-10.json": "6840be3b8bfeb7430b89e35416e8e29459a1d16637160bd3584e69cea222984a"
+  }
+}
