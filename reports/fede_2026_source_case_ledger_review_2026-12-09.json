@@ -1,0 +1,627 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "source_hashes": {
+    "fede_2026_source_case_review_matrix_2026-12-08.json": "fd0a1530a6bf735c558b341f8bd7b926054bcd1626c28b36e94f3acc4df2f9d9",
+    "fede_2026_ledger_budget_integration_2026-12-09.json": "35f940bfe0af0e765501051b9445ce23f4923eb760dcd265e150934a28e4848d",
+    "fede_2026_m2_ifvg_annotation_sequence_2026-12-09.json": "3f087c98ef3622561e4296fcca3ed7366f9b60fd760b2da8e3aebf82457d8901",
+    "fede_2026_target_drawing_reconciliation_2026-12-09.json": "6a13ce4b8bb45c9ac1202ca2625a0da868d2c79c1d2f592e89e5ff577e409a73",
+    "fede_2026_m3_destination_visual_reconciliation_2026-12-09.json": "854ff04c1aa0752624f566e7611fce8179d2ccff08c3f5b170316bddcd8c96bf",
+    "fede_2026_model_review_contract_2026-12-08.json": "cb95fe170c7e0cda1fd34f031e9d027c522e76727f7e4e979450b26772dfe647"
+  },
+  "cases": {
+    "M1": {
+      "case_date": "2026-08-17",
+      "comparator_cut_ny": "09:33",
+      "cut_kind": "historical_strict_close_comparator",
+      "comparator_seconds": 60,
+      "documentary_evidence": {
+        "source_offsets": [
+          "18:57-19:46"
+        ],
+        "documentary_model_label": "M1",
+        "additional_observation": "Two historical strict-close candidates; mutable short target drawing.",
+        "missing": "Selected sweep/gap, first accepted trigger, prior session history and actual execution."
+      },
+      "archived_field_status": {
+        "liquidity_selection": "approximate_local_match",
+        "poi_reaction": "approximate_local_match",
+        "ifvg_invalidation": "unresolved",
+        "target_selection": "approximate_local_match",
+        "path_clarity": "unresolved",
+        "htf_context_reviewed": "source_example_supported",
+        "opening_manipulation": "source_example_supported"
+      },
+      "local_observation_clocks": {
+        "liquidity_selection": "09:33",
+        "poi_reaction": "09:32",
+        "ifvg_invalidation": "09:33",
+        "target_selection": "09:33",
+        "path_clarity": "09:33",
+        "htf_context_reviewed": null,
+        "opening_manipulation": "09:33"
+      },
+      "documentary_evidence_used_as_ledger_event": false,
+      "unresolved_evidence_requirements": {
+        "opportunity_identity_and_state": null,
+        "full_model_history_through_cutoff": null,
+        "session_execution_history": null,
+        "day_suitability": null,
+        "budget_plan": null,
+        "prior_daily_execution_history_if_one_daily": null,
+        "reconciled_trigger_feed": null,
+        "selected_conditions_and_target": null
+      },
+      "causal_inputs": {
+        "events": [],
+        "coverage": [],
+        "day_suitability": null,
+        "budget_plan": null,
+        "execution_reports": [],
+        "prior_execution_coverage": null,
+        "trigger_coverage": null,
+        "conditions": {}
+      },
+      "direct_contract_comparator": {
+        "ny_calendar_date": "2026-08-17",
+        "source_window": "ny_am_0930_1100",
+        "status": "abstain_or_review",
+        "candidate_for_review": null,
+        "blockers": [
+          "session_trade_status_unresolved",
+          "day_conditions_unresolved",
+          "trigger_data_not_reconciled",
+          "opportunity_review_unresolved"
+        ],
+        "opportunities": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "condition_states": {
+          "M1": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "opening_manipulation": "unresolved"
+          },
+          "M2": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "expansion": "unresolved",
+            "pullback": "unresolved",
+            "continuation": "unresolved"
+          },
+          "M3": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "retracement": "unresolved"
+          }
+        },
+        "trigger_seconds": 60,
+        "coverage_state": null,
+        "source_precedence": "session_trade_status_unresolved",
+        "manual_assertions_not_independently_verified": true,
+        "engineering_policy": true,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "integrated_review": {
+        "budget_review": {
+          "ledger": {
+            "session": "NY_AM",
+            "ny_civil_date": "2026-08-17",
+            "as_of": "2026-08-17T13:33:00+00:00",
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "opportunity_states_by_model": {
+              "M1": [],
+              "M2": [],
+              "M3": []
+            },
+            "event_history_by_id": {},
+            "covered_scopes": [],
+            "coverage_evidence": {},
+            "coverage_assertions": [],
+            "day_suitability_evidence": null,
+            "reported_taken_ids": [],
+            "trade_already_taken": null,
+            "day_conditions_good": null,
+            "retrospective_ids": [],
+            "blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "source_tie_rule_confirmed": false,
+            "source_missed_fallback_confirmed": false,
+            "source_execution_authenticated": false,
+            "cross_session_budget_verified": false,
+            "selected_model": null,
+            "execution_authorized": false,
+            "trade_signal": false,
+            "backtest_trade": false,
+            "live_order": false
+          },
+          "budget_mode": null,
+          "budget_plan_evidence": null,
+          "day_grouping": "NY_civil_date_engineering_convention",
+          "prior_coverage_complete_reported": false,
+          "prior_coverage_evidence": null,
+          "execution_reports": [],
+          "matched_current_report_ids": [],
+          "unlinked_current_report_ids": [],
+          "inconsistent_current_report_ids": [],
+          "reported_opportunity_taken_ids": [],
+          "unique_actual_trade_count": null,
+          "session_trade_taken": null,
+          "earlier_day_trade_taken": null,
+          "day_trade_taken": null,
+          "applicable_budget_status": "unresolved",
+          "blockers": [
+            "execution_history_incomplete",
+            "day_suitability_unresolved",
+            "opportunity_history_unresolved",
+            "budget_plan_unresolved",
+            "applicable_budget_unresolved"
+          ],
+          "review_scope_only": true,
+          "cross_session_budget_authenticated": false,
+          "source_order_records_authenticated": false,
+          "execution_authorized": false,
+          "trade_signal": false,
+          "backtest_trade": false,
+          "live_order": false
+        },
+        "contract_review": null,
+        "candidate_for_manual_review": null,
+        "blockers": [
+          "execution_history_incomplete",
+          "day_suitability_unresolved",
+          "opportunity_history_unresolved",
+          "budget_plan_unresolved",
+          "applicable_budget_unresolved"
+        ],
+        "status": "abstain_or_review",
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "source_decision_time": null,
+      "source_selected_model_at_decision": null,
+      "actual_trade": null,
+      "execution_authorized": false
+    },
+    "M2": {
+      "case_date": "2026-08-19",
+      "comparator_cut_ny": "09:47",
+      "cut_kind": "historical_strict_close_comparator",
+      "comparator_seconds": 60,
+      "documentary_evidence": {
+        "source_offsets": [
+          "17:00-17:18",
+          "17:35-18:24"
+        ],
+        "documentary_model_label": "M2",
+        "additional_observation": "Earlier M1 described as poor; IFVG label and drawing precede later visible body crossing.",
+        "missing": "Earlier M1 disposition and actual execution, exact first accepted trigger and selected path."
+      },
+      "archived_field_status": {
+        "liquidity_selection": "unresolved",
+        "poi_reaction": "approximate_local_match",
+        "ifvg_invalidation": "approximate_local_match",
+        "target_selection": "approximate_local_match",
+        "path_clarity": "unresolved",
+        "htf_context_reviewed": "source_example_supported",
+        "expansion": "source_example_supported",
+        "pullback": "source_example_supported",
+        "continuation": "source_example_supported"
+      },
+      "local_observation_clocks": {
+        "liquidity_selection": null,
+        "poi_reaction": "09:47",
+        "ifvg_invalidation": "09:47",
+        "target_selection": "09:47",
+        "path_clarity": null,
+        "htf_context_reviewed": null,
+        "expansion": null,
+        "pullback": null,
+        "continuation": null
+      },
+      "documentary_evidence_used_as_ledger_event": false,
+      "unresolved_evidence_requirements": {
+        "opportunity_identity_and_state": null,
+        "full_model_history_through_cutoff": null,
+        "session_execution_history": null,
+        "day_suitability": null,
+        "budget_plan": null,
+        "prior_daily_execution_history_if_one_daily": null,
+        "reconciled_trigger_feed": null,
+        "selected_conditions_and_target": null
+      },
+      "causal_inputs": {
+        "events": [],
+        "coverage": [],
+        "day_suitability": null,
+        "budget_plan": null,
+        "execution_reports": [],
+        "prior_execution_coverage": null,
+        "trigger_coverage": null,
+        "conditions": {}
+      },
+      "direct_contract_comparator": {
+        "ny_calendar_date": "2026-08-19",
+        "source_window": "ny_am_0930_1100",
+        "status": "abstain_or_review",
+        "candidate_for_review": null,
+        "blockers": [
+          "session_trade_status_unresolved",
+          "day_conditions_unresolved",
+          "trigger_data_not_reconciled",
+          "opportunity_review_unresolved"
+        ],
+        "opportunities": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "condition_states": {
+          "M1": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "opening_manipulation": "unresolved"
+          },
+          "M2": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "expansion": "unresolved",
+            "pullback": "unresolved",
+            "continuation": "unresolved"
+          },
+          "M3": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "retracement": "unresolved"
+          }
+        },
+        "trigger_seconds": 60,
+        "coverage_state": null,
+        "source_precedence": "session_trade_status_unresolved",
+        "manual_assertions_not_independently_verified": true,
+        "engineering_policy": true,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "integrated_review": {
+        "budget_review": {
+          "ledger": {
+            "session": "NY_AM",
+            "ny_civil_date": "2026-08-19",
+            "as_of": "2026-08-19T13:47:00+00:00",
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "opportunity_states_by_model": {
+              "M1": [],
+              "M2": [],
+              "M3": []
+            },
+            "event_history_by_id": {},
+            "covered_scopes": [],
+            "coverage_evidence": {},
+            "coverage_assertions": [],
+            "day_suitability_evidence": null,
+            "reported_taken_ids": [],
+            "trade_already_taken": null,
+            "day_conditions_good": null,
+            "retrospective_ids": [],
+            "blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "source_tie_rule_confirmed": false,
+            "source_missed_fallback_confirmed": false,
+            "source_execution_authenticated": false,
+            "cross_session_budget_verified": false,
+            "selected_model": null,
+            "execution_authorized": false,
+            "trade_signal": false,
+            "backtest_trade": false,
+            "live_order": false
+          },
+          "budget_mode": null,
+          "budget_plan_evidence": null,
+          "day_grouping": "NY_civil_date_engineering_convention",
+          "prior_coverage_complete_reported": false,
+          "prior_coverage_evidence": null,
+          "execution_reports": [],
+          "matched_current_report_ids": [],
+          "unlinked_current_report_ids": [],
+          "inconsistent_current_report_ids": [],
+          "reported_opportunity_taken_ids": [],
+          "unique_actual_trade_count": null,
+          "session_trade_taken": null,
+          "earlier_day_trade_taken": null,
+          "day_trade_taken": null,
+          "applicable_budget_status": "unresolved",
+          "blockers": [
+            "execution_history_incomplete",
+            "day_suitability_unresolved",
+            "opportunity_history_unresolved",
+            "budget_plan_unresolved",
+            "applicable_budget_unresolved"
+          ],
+          "review_scope_only": true,
+          "cross_session_budget_authenticated": false,
+          "source_order_records_authenticated": false,
+          "execution_authorized": false,
+          "trade_signal": false,
+          "backtest_trade": false,
+          "live_order": false
+        },
+        "contract_review": null,
+        "candidate_for_manual_review": null,
+        "blockers": [
+          "execution_history_incomplete",
+          "day_suitability_unresolved",
+          "opportunity_history_unresolved",
+          "budget_plan_unresolved",
+          "applicable_budget_unresolved"
+        ],
+        "status": "abstain_or_review",
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "source_decision_time": null,
+      "source_selected_model_at_decision": null,
+      "actual_trade": null,
+      "execution_authorized": false
+    },
+    "M3": {
+      "case_date": "2026-08-20",
+      "comparator_cut_ny": "09:55",
+      "cut_kind": "context_cut_not_trigger",
+      "comparator_seconds": 30,
+      "documentary_evidence": {
+        "source_offsets": [
+          "13:12-13:27",
+          "14:48-15:28",
+          "16:02-16:21"
+        ],
+        "documentary_model_label": "M3",
+        "additional_observation": "M1 and M3 illustrated on same date; retrospective 3m destination line matches local candidate.",
+        "missing": "Earlier M1/M2 opportunity history, native 30s trigger, exact selection and actual execution."
+      },
+      "archived_field_status": {
+        "liquidity_selection": "approximate_local_match",
+        "poi_reaction": "approximate_local_match",
+        "ifvg_invalidation": "unresolved",
+        "target_selection": "approximate_local_match",
+        "path_clarity": "unresolved",
+        "htf_context_reviewed": "source_example_supported",
+        "retracement": "source_example_supported"
+      },
+      "local_observation_clocks": {
+        "liquidity_selection": "09:55",
+        "poi_reaction": "09:54",
+        "ifvg_invalidation": null,
+        "target_selection": "09:55",
+        "path_clarity": null,
+        "htf_context_reviewed": null,
+        "retracement": null
+      },
+      "documentary_evidence_used_as_ledger_event": false,
+      "unresolved_evidence_requirements": {
+        "opportunity_identity_and_state": null,
+        "full_model_history_through_cutoff": null,
+        "session_execution_history": null,
+        "day_suitability": null,
+        "budget_plan": null,
+        "prior_daily_execution_history_if_one_daily": null,
+        "reconciled_trigger_feed": null,
+        "selected_conditions_and_target": null
+      },
+      "causal_inputs": {
+        "events": [],
+        "coverage": [],
+        "day_suitability": null,
+        "budget_plan": null,
+        "execution_reports": [],
+        "prior_execution_coverage": null,
+        "trigger_coverage": null,
+        "conditions": {}
+      },
+      "direct_contract_comparator": {
+        "ny_calendar_date": "2026-08-20",
+        "source_window": "ny_am_0930_1100",
+        "status": "abstain_or_review",
+        "candidate_for_review": null,
+        "blockers": [
+          "session_trade_status_unresolved",
+          "day_conditions_unresolved",
+          "trigger_data_not_reconciled",
+          "opportunity_review_unresolved"
+        ],
+        "opportunities": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "condition_states": {
+          "M1": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "opening_manipulation": "unresolved"
+          },
+          "M2": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "expansion": "unresolved",
+            "pullback": "unresolved",
+            "continuation": "unresolved"
+          },
+          "M3": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "retracement": "unresolved"
+          }
+        },
+        "trigger_seconds": 30,
+        "coverage_state": null,
+        "source_precedence": "session_trade_status_unresolved",
+        "manual_assertions_not_independently_verified": true,
+        "engineering_policy": true,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "integrated_review": {
+        "budget_review": {
+          "ledger": {
+            "session": "NY_AM",
+            "ny_civil_date": "2026-08-20",
+            "as_of": "2026-08-20T13:55:00+00:00",
+            "model_states": {
+              "M1": "unresolved",
+              "M2": "unresolved",
+              "M3": "unresolved"
+            },
+            "opportunity_states_by_model": {
+              "M1": [],
+              "M2": [],
+              "M3": []
+            },
+            "event_history_by_id": {},
+            "covered_scopes": [],
+            "coverage_evidence": {},
+            "coverage_assertions": [],
+            "day_suitability_evidence": null,
+            "reported_taken_ids": [],
+            "trade_already_taken": null,
+            "day_conditions_good": null,
+            "retrospective_ids": [],
+            "blockers": [
+              "execution_history_incomplete",
+              "day_suitability_unresolved",
+              "opportunity_history_unresolved"
+            ],
+            "source_tie_rule_confirmed": false,
+            "source_missed_fallback_confirmed": false,
+            "source_execution_authenticated": false,
+            "cross_session_budget_verified": false,
+            "selected_model": null,
+            "execution_authorized": false,
+            "trade_signal": false,
+            "backtest_trade": false,
+            "live_order": false
+          },
+          "budget_mode": null,
+          "budget_plan_evidence": null,
+          "day_grouping": "NY_civil_date_engineering_convention",
+          "prior_coverage_complete_reported": false,
+          "prior_coverage_evidence": null,
+          "execution_reports": [],
+          "matched_current_report_ids": [],
+          "unlinked_current_report_ids": [],
+          "inconsistent_current_report_ids": [],
+          "reported_opportunity_taken_ids": [],
+          "unique_actual_trade_count": null,
+          "session_trade_taken": null,
+          "earlier_day_trade_taken": null,
+          "day_trade_taken": null,
+          "applicable_budget_status": "unresolved",
+          "blockers": [
+            "execution_history_incomplete",
+            "day_suitability_unresolved",
+            "opportunity_history_unresolved",
+            "budget_plan_unresolved",
+            "applicable_budget_unresolved"
+          ],
+          "review_scope_only": true,
+          "cross_session_budget_authenticated": false,
+          "source_order_records_authenticated": false,
+          "execution_authorized": false,
+          "trade_signal": false,
+          "backtest_trade": false,
+          "live_order": false
+        },
+        "contract_review": null,
+        "candidate_for_manual_review": null,
+        "blockers": [
+          "execution_history_incomplete",
+          "day_suitability_unresolved",
+          "opportunity_history_unresolved",
+          "budget_plan_unresolved",
+          "applicable_budget_unresolved"
+        ],
+        "status": "abstain_or_review",
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "source_decision_time": null,
+      "source_selected_model_at_decision": null,
+      "actual_trade": null,
+      "execution_authorized": false
+    }
+  },
+  "reviewed_cases": 3,
+  "ready_cases": 0,
+  "source_decision_time_assertions": 0,
+  "new_ledger_events": 0,
+  "new_coverage_assertions": 0,
+  "archived_cohort_unchanged": 2573,
+  "source_evidence_authenticated": false,
+  "execution_authorized": false,
+  "signals": 0,
+  "backtest_trades": 0
+}

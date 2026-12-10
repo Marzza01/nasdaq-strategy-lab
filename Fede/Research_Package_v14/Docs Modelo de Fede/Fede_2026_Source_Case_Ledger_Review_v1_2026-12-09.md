@@ -1,0 +1,9 @@
+# Source-case opportunity ledger review - section 167
+
+2026-12-09. Apply integrated chronology, budget and adapter to the three existing documentary source cases, using archived comparator cuts unchanged. No new source media, data or causal assertions. Retain original example/geometry classifications and local observation clocks, not as model eligibility events.
+
+The source M1 example Aug17 lacks selected liquidity/gap and first accepted trigger. The M2 example Aug19 refers to a poor prior M1; neither no-entry, missed, taken nor loss can be established. The M3 example Aug20 shows M1 and M3 on the same chart and a retrospective 3m destination, not full prior M1/M2 review or original 30s execution. The old comparator result is reproduced exactly before the new adapter review. Empty event/coverage lists mean missing adjudicated evidence, not evidence of absence. All three models unresolved, budget and day suitability unknown. No ledger event, coverage claim or trade is created. The adapter correctly stops before calling the existing contract because ledger/budget blockers remain; direct archived comparator is separately verified. Do not claim new trigger/condition validation merely because the adapter abstains.
+
+Each case explicitly lists missing opportunity identity/state, full earlier model history, execution history, suitability, plan, prior daily history if required, reconciled feed and selected conditions/target. These are closure requirements, not extra source trading rules. Original 2573 archived packets unchanged. No execution authorized.
+
+Four new tests; 13 focused tests passed with warnings as errors. No full regression or new backtest. Next: inspect existing independent Day33 opportunity validator and local journal storage; implement persistence/source-origin isolation only where missing. Keep 2025 journal tooling separate from 2026 causal ledger. Fabio paused.

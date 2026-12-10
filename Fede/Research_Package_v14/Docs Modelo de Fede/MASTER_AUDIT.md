@@ -1331,3 +1331,7 @@ v46 reconciles sections 138-159 with 28-category matrix: 18 partial, 5 manual re
 ## 161-166. Precedence, opportunity ledger and session budget integration
 
 Sections 161-166 integrated: source/engineering precedence reconciliation, chronological opportunity ledger, declared execution budget including unidentified model, adapter, timestamped provenance, exact transfer and AST compatibility checks. Six tested modules/test files; 78 real repository focused tests passed (7 suites, 0 failures/errors/skips). Original 2573 archived abstain_or_review and zero source decision-time assertions unchanged. Existing contract unchanged; no full regression or backtest. See Fede_2026_Opportunity_Ledger_and_Budget_Integration_v1_2026-12-09.md.
+
+## 167. Source-case opportunity ledger review
+
+Section 167: all 3 documentary cases reviewed via integrated ledger/budget adapter; archived direct comparator reproduced exactly. Zero events/coverage assertions or source decisions added; 3 abstain_or_review, 0 ready. Explicit closure requirements and documentary evidence kept separate. 13 focused tests passed (4 new); original 2573 cohort unchanged. See Fede_2026_Source_Case_Ledger_Review_v1_2026-12-09.md.
