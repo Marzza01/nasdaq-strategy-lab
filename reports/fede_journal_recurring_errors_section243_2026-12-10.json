@@ -1,0 +1,16 @@
+{
+  "scope": "local supplied journal latest revisions; retrospective only",
+  "source_parity_reference": "reports/fede_journal_source_parity_review_2026-12-09.json",
+  "source_parity_sha256": "d2472d5bc4d0a1d667f66a33ae32ca77622ae06943184864c5eaeeaacead5831",
+  "capability": "scoped recurring error-tag counts",
+  "count_unit": "distinct date/session keys and distinct dates; recurring at >=2 dates is engineering convention",
+  "exact_labels": true,
+  "absent_null_empty_distinct": true,
+  "correction_note_per_record_not_per_tag": true,
+  "tests_passed": 21,
+  "new_tests": 5,
+  "real_journal_accessed": false,
+  "ui_integrated": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false
+}
