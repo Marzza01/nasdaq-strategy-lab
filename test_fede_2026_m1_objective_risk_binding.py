@@ -187,3 +187,62 @@ class ObjectiveBindingTests(unittest.TestCase):
         args["selection"]["intermediate_level_id"]=None
         self.args=args
         self.check_durable_objective_position_and_backup()
+
+    def test_abstention_review_separates_evidence(self):
+        from fede_2026_m1_abstention_review import review
+        keys=("output","prefix_rows","record_id")
+        bare={k:self.args[k] for k in keys}
+        x=review(**bare)
+        self.assertEqual(len(x["source_condition_states"]),7)
+        self.assertEqual(set(x["source_condition_states"].values()),{"unresolved"})
+        self.assertIn("risk_plan_missing",x["missing_declarations"])
+        self.assertIn("bound_htf_history_missing",x["missing_declarations"])
+        self.assertIsNone(x["reported_budget_status"])
+        self.assertIsNone(x["declared_economics"])
+        full=review(**self.args)
+        self.assertEqual(full["status"],"abstain_or_review")
+        self.assertIsNotNone(full["objective_declaration_sha256"])
+        self.assertNotIn("risk_plan_missing",full["missing_declarations"])
+        self.assertIn("structural_stop_declaration_missing",full["missing_declarations"])
+        self.assertEqual(full["source_condition_states"],x["source_condition_states"])
+        self.assertFalse(full["execution_authorized"])
+        self.assertIsNone(full["minimum_source_rr"])
+        from fractions import Fraction
+        econ=full["declared_economics"]
+        self.assertEqual(Fraction(econ["declared_friction_usd_per_contract_exact"]),Fraction(5,2))
+        self.assertEqual(Fraction(econ["net_reward_usd_per_contract_exact"]),
+            Fraction(econ["gross_reward_usd_per_contract_exact"])-Fraction(5,2))
+        bad=deepcopy(self.args);bad["context_packet"]["context"]["opportunity_id"]="foreign"
+        with self.assertRaises(ValueError):review(**bad)
+        with self.assertRaises(ValueError):review(**bare,selection=self.args["selection"])
+
+    def test_abstention_nonpositive_reward_and_budget(self):
+        from fede_2026_m1_abstention_review import review
+        args=deepcopy(self.args)
+        args["plan"]["contracts"]=100
+        args["plan"]["exit_fee_per_contract"]="1000"
+        pre=review_observer_m1_risk(**{k:v for k,v in args.items() if k!="selection"})
+        args["selection"]["risk_plan_sha256"]=pre["declared_risk_review"]["risk_plan_sha256"]
+        x=review(**args)
+        self.assertIn("planned_quantity_exceeds_budget",x["reported_review_blockers"])
+        self.assertIn("nonpositive_net_reward_under_declared_costs",x["reported_review_blockers"])
+        self.assertFalse(x["declared_economics"]["positive_net_reward"])
+        self.assertTrue(x["geometry_absence_not_source_rejection"])
+        self.assertIsNone(x["minimum_source_rr"])
+        self.assertFalse(x["execution_authorized"])
+
+    def test_abstention_reported_consumption_not_source_confirmation(self):
+        from fede_2026_m1_abstention_review import review
+        args=deepcopy(self.args);ctx=args["context_packet"]
+        t=self.cut-timedelta(microseconds=1)
+        ctx["conditions"]={"path_clarity":dict(context_sha256=args["plan"]["context_sha256"],
+            value="confirmed",available_at=self.cut,evidence_ref="synthetic")}
+        ctx["ledger_inputs"]["execution_reports"]=[dict(trade_id="prior-synthetic",
+            opportunity_id="other-opportunity",event_at=t,known_at=t,evidence_ref="synthetic")]
+        x=review(**args)
+        self.assertEqual(x["reported_budget_status"],"consumed_reported")
+        self.assertIn("applicable_budget_consumed_reported",x["reported_review_blockers"])
+        self.assertEqual(x["manual_condition_evidence"]["path_clarity"]["value"],"confirmed")
+        self.assertEqual(x["source_condition_states"]["path_clarity"],"unresolved")
+        self.assertFalse(x["source_path_certified"])
+        self.assertFalse(x["execution_authorized"])
