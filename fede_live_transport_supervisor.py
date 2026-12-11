@@ -11,6 +11,9 @@ from datetime import date,timedelta
 from fede_live_market_calendar import review
 from fede_2026_opportunity_ledger_review import clock,ident
 
+class TransportIntegrityError(ValueError):
+    """Provider adapter reports a nonrecoverable integrity or permission fault."""
+
 class Supervisor:
     def __init__(self,store,transport,*,now,max_lag_seconds=5,timeout_seconds=2):
         if type(max_lag_seconds) is not int or max_lag_seconds<0 or type(timeout_seconds) is not int or timeout_seconds<1:
@@ -75,6 +78,8 @@ class Supervisor:
             if raw is None:return {"status":"awaiting_bar"}
             result=s.ingest_platform(self._stamp(raw,observed))
             return {"status":result["status"],"observation":result["output"]}
+        except TransportIntegrityError:
+            self._halt("invalid_platform_message");raise
         except OSError:
             self._halt("disconnected");return {"status":"disconnected"}
         except (ValueError,TypeError,KeyError,AttributeError):

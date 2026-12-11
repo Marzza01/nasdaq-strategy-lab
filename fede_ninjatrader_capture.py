@@ -1,0 +1,26 @@
+"""Explicitly invoked bounded local capture loop, no accounts or orders."""
+import argparse,json,time
+from datetime import date,datetime,timezone
+from pathlib import Path
+from fede_live_observer_store import ObserverStore
+from fede_live_transport_supervisor import Supervisor
+from fede_ninjatrader_spool import NinjaTraderSpool,FEED
+from fede_local_journal_ui import strict_json
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("db","spool","permission"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--day",type=date.fromisoformat,required=True);p.add_argument("--session",choices=("NY_AM","ASIA_PM"),required=True)
+    p.add_argument("--contract",required=True);p.add_argument("--steps",type=int,required=True)
+    a=p.parse_args()
+    if not 1<=a.steps<=10000:p.error("steps must be 1..10000")
+    now=lambda:datetime.now(timezone.utc)
+    permission=strict_json(a.permission.read_text(encoding="utf-8"))
+    with ObserverStore(a.db,day=a.day,session=a.session,feed_id=FEED,contract=a.contract,input_kind="external_unverified") as s:
+        transport=NinjaTraderSpool(s,a.spool,permission=permission,now=now)
+        q=Supervisor(s,transport,now=now)
+        for _ in range(a.steps):
+            r=q.step();print(json.dumps(dict(status=r["status"],accepted_bars=s.count,halt=s.halt,live_feed_authenticated=False,execution_authorized=False)),flush=True)
+            if r["status"] in ("complete","calendar_blocked","manual_reconciliation_required","restart_required","session_ended_without_capture"):break
+            time.sleep(.25)
+if __name__=="__main__":main()
