@@ -28,7 +28,7 @@ def liquidity(bars,ev):
 
 def zones(bars,sec,timeframes=(5,15)):
     """Aligned completed FVG candidates; default preserves historical schema."""
-    if any(type(tf) is not int or tf not in (5,15,30) for tf in timeframes):raise ValueError("Unsupported POI cadence")
+    if any(type(tf) is not int or tf not in (1,5,15,30) for tf in timeframes):raise ValueError("Unsupported POI cadence")
     out=[]
     for tf in timeframes:
         n=tf*60//sec;step=timedelta(seconds=sec)

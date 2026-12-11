@@ -14,7 +14,7 @@ from fede_2026_model_review_contract import observer_m1_review,htf_history_range
 from fede_2026_asia_pm_candidates import DATA,load,contiguous
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section265_2026-12-10.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section267_2026-12-10.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -132,6 +132,13 @@ def build():
         htf_archive_contract_authenticated=False,
         m1_ifvg_chronology_counts=dict(Counter(x["ifvg_chronology"]["completed_bar_state"] for x in m1)),
         m1_ifvg_completed_intervals_seconds=dict(Counter(str(x["ifvg_chronology"]["completed_interval_seconds"]) for x in m1)),
+        m1_objective_counts=dict(point_associations=sum(x["objective_path"]["point_count"] for x in m1),
+            unobserved_point_associations=sum(x["objective_path"]["unobserved_point_count"] for x in m1),
+            uncontacted_forward_zone_associations=sum(x["objective_path"]["uncontacted_forward_zone_count"] for x in m1),
+            records_with_unobserved_point=sum(x["objective_path"]["unobserved_point_count"]>0 for x in m1),
+            records_with_uncontacted_forward_zone=sum(x["objective_path"]["uncontacted_forward_zone_count"]>0 for x in m1)),
+        m1_management_blocker_counts=dict(Counter(k for x in m1 for k in x["management"]["management_blockers"])),
+        m1_management_plans_inferred=sum(x["management"]["risk_plan"] is not None for x in m1),
         m1_review_sha256=digest(m1),m1_source_selected=0,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,

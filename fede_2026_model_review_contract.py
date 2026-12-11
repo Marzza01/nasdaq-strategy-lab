@@ -333,6 +333,187 @@ def m1_ifvg_chronology(*,bars,cut,candidate):
         source_acceptance_time=None,source_invalidation_certified=False,intrabar_order_known=False)
 
 
+def m1_objective_path_geometry(*,bars,cut,side):
+    """Inventory local objectives and intervening zones, never select a DOL.
+
+    Distinguish directional threshold, range overlap and the historical
+    intersecting-penetration comparator. Target path is not pre-sweep approach.
+    """
+    from fede_historical_geometry import events
+    from fede_historical_context import liquidity,zones
+    if not bars or type(side) is not int or side not in (-1,1) or bars[-1].start+timedelta(minutes=1)!=cut:
+        raise ValueError("Invalid objective cutoff")
+    refs=liquidity(bars,events(bars,60))
+    current=bars[-1].close
+    def observed(i):
+        return (bars[i].start+timedelta(minutes=1)).isoformat() if i is not None else None
+    def first(start,predicate):
+        return next((i for i in range(start,len(bars)) if predicate(bars[i])),None)
+    def extreme(b):
+        return b.high if side==1 else b.low
+    points={}
+    for r in refs:
+        price=r["price"]
+        if r["side"]!=side or side*(price-current)<=0:continue
+        k=r["ref"]
+        if k not in points:
+            points[k]=dict(reference_index=k,price=price,widths=[],confirmed=r["confirmed"])
+        point=points[k];point["widths"].append(r["width"])
+        point["confirmed"]=min(point["confirmed"],r["confirmed"])
+    zone_rows=[]
+    for z in zones(bars,60,(1,5,15,30)):
+        lo,hi=z["lower"],z["upper"];f=z["formed"]
+        # A zone can be reached from either direction; its original gap
+        # direction determines the opposite boundary for fill.
+        far=lo if z["side"]==1 else hi
+        fill=first(f+1,lambda b:b.low<=far if z["side"]==1 else b.high>=far)
+        zone_rows.append(dict(timeframe_minutes=z["tf"],formation_available_at=observed(f),
+            lower=lo,upper=hi,side=z["side"],first_overlap_at=observed(z["overlap"]),
+            far_boundary_threshold_at=observed(fill),first_strict_beyond_at=observed(z["strict_beyond"]),
+            uncontacted=z["overlap"] is None and fill is None,
+            source_selected=False))
+    targets=[]
+    for p in points.values():
+        price=p["price"];start=p["confirmed"]+1
+        threshold=first(start,lambda b:side*(extreme(b)-price)>=0)
+        overlap=first(start,lambda b:b.low<=price<=b.high)
+        penetration=first(start,lambda b:side*(extreme(b)-price)>0)
+        left,right=sorted((current,price))
+        path=[z for z in zone_rows if max(left,z["lower"])<min(right,z["upper"])]
+        counts={str(tf):dict(all_intersecting=sum(z["timeframe_minutes"]==tf for z in path),
+            uncontacted=sum(z["timeframe_minutes"]==tf and z["uncontacted"] for z in path),
+            without_strict_beyond=sum(z["timeframe_minutes"]==tf and z["first_strict_beyond_at"] is None for z in path))
+            for tf in (1,5,15,30)}
+        targets.append(dict(reference_index=p["reference_index"],pivot_widths=sorted(p["widths"]),
+            reference_bar_start=bars[p["reference_index"]].start.isoformat(),
+            available_at=observed(p["confirmed"]),distance_ticks=round(side*(price-current)*4),
+            first_directional_threshold_at=observed(threshold),first_range_overlap_at=observed(overlap),
+            first_strict_penetration_at=observed(penetration),
+            threshold_unobserved=threshold is None,
+            path_zone_counts=counts,source_selected=False))
+    # Uncontacted forward zones are separate from point objectives; a zone
+    # intersecting current close is not strictly ahead.
+    forward=[z for z in zone_rows if side*((z["lower"] if side==1 else z["upper"])-current)>0]
+    return dict(point_references=targets,forward_zone_references=forward,
+        unobserved_point_count=sum(r["threshold_unobserved"] for r in targets),
+        uncontacted_forward_zone_count=sum(z["uncontacted"] for z in forward),
+        point_count=len(targets),coverage_minutes=len(bars),path_timeframes=[1,5,15,30],
+        path_origin="decision_completed_close_not_fill",source_contextual_dol=None,
+        source_intermediate=None,source_final_target=None,source_path_clear=None,
+        pre_sweep_approach_adjudicated=False,source_target_rule_confirmed=False)
+
+
+def m1_management_readiness(*,gate):
+    """Document missing prerequisites; never manufacture a risk plan or position."""
+    from fede_2026_risk_position_review import FIELDS
+    return dict(source_risk_percent_range=["0.5","0.7"],
+        source_risk_reference="IzV6U0RjU7k 20:05",
+        source_session_policy_options=["one_trade_per_day","one_trade_per_session_if_both"],
+        session_policy_selected=None,account_scope=None,account_equity=None,
+        actual_entry=None,initial_stop=None,intermediate=None,final_target=None,
+        contracts=None,risk_plan_required_fields=sorted(FIELDS),
+        risk_plan=None,position_review=None,account_budget_authenticated=False,
+        management_blockers=list(dict.fromkeys(gate["blockers"]+[
+            "account_scope_and_budget_missing","source_bracket_selection_missing",
+            "declared_equity_and_costs_missing","actual_position_evidence_missing"])),
+        source_break_even_rule_confirmed=False,source_partial_schedule_confirmed=False,
+        execution_authorized=False,trade_signal=False)
+
+
+def review_observer_m1_risk(*,output,prefix_rows,record_id,context_packet,plan):
+    """Bind supplied manual risk review to one exact observer candidate.
+
+    This does not upgrade the observer, authenticate assertions or reserve risk.
+    """
+    from fede_2026_risk_position_review import review_plan
+    from fede_2026_bound_context_review import context_identity
+    from re import fullmatch
+    if not prefix_rows or not fullmatch(r"MNQ[HMUZ][0-9]{4}",prefix_rows[0]["contract"]):
+        raise ValueError("Dated MNQ observer prefix required")
+    records=observer_m1_review(output,prefix_rows=prefix_rows)
+    match=[r for r in records if r["record_id"]==record_id]
+    if len(match)!=1:raise ValueError("Unknown observer candidate")
+    p=output["payload"];row=match[0]
+    candidates=[c for o in p["observations"] if o["cadence"]==60
+                for c in o["candidate_geometry"] if c["record_id"]==record_id]
+    c=candidates[0];ctx=context_packet["context"]
+    normal,_=context_identity(ctx)
+    if (normal["opportunity_id"]!=record_id or normal["model"]!="M1" or
+        normal["instrument"]!="MNQ" or normal["trigger_seconds"]!=60 or
+        stamp(datetime.fromisoformat(normal["as_of"]))!=stamp(datetime.fromisoformat(p["cut"])) or
+        normal["feed_id"]!=prefix_rows[0]["feed_id"] or plan["side"]!=c["identity"]["side"]):
+        raise ValueError("Risk review differs from observer candidate")
+    r=review_plan(context_packet=context_packet,plan=plan)
+    return dict(record_id=record_id,observer_payload_sha256=output["payload_sha256"],
+        declared_risk_review=r,observer_status=row["status"],
+        status="abstain_or_review",observer_source_conditions=row["source_conditions"],
+        source_selected=False,cash_risk_reserved=False,execution_authorized=False,
+        trade_signal=False,backtest_trade=False,live_order=False)
+
+
+def reconcile_observer_m1_position(*,output,prefix_rows,record_id,context_packet,plan,
+                                   position,position_binding,position_scope,post_ledger_inputs):
+    """Reconcile supplied position evidence with candidate and post-entry budget.
+
+    Only in-session snapshots; account/contract/feed assertions are not authentication.
+    No order, fill, ledger event or budget reservation is manufactured.
+    """
+    from fede_2026_risk_position_review import reconcile
+    from fede_2026_session_budget_review import review_budget
+    from fede_2026_opportunity_ledger_review import clock,ident
+    from fede_day17_19_execution_review import fill
+    pre=review_observer_m1_risk(output=output,prefix_rows=prefix_rows,record_id=record_id,
+                                context_packet=context_packet,plan=plan)
+    ctx=context_packet["context"];cut=clock(position["as_of"])
+    expected={"account_scope":ctx["account_scope"],"contract":prefix_rows[0]["contract"],
+        "feed_id":ctx["feed_id"],"record_id":record_id,
+        "observer_payload_sha256":output["payload_sha256"],"trade_id":position_binding["trade_id"]}
+    if not isinstance(position_scope,dict) or set(position_scope)!=set(expected)|{"known_at","evidence_ref"}:
+        raise ValueError("Exact position scope required")
+    if any(position_scope[k]!=v for k,v in expected.items()):
+        raise ValueError("Position scope mismatch")
+    ent,known,_,_,_=fill(position["entry_fill"],cut)
+    ent,known=clock(ent),clock(known)
+    if not known<=clock(position_scope["known_at"])<=cut:
+        raise ValueError("Position scope chronology invalid")
+    ident(position_scope["evidence_ref"])
+    receipt=clock(datetime.fromisoformat(output["payload"]["received_at"]))
+    if clock(position["order"]["requested_at"])<receipt:
+        raise ValueError("Order request precedes observer receipt")
+    if (post_ledger_inputs["day"]!=ctx["day"] or post_ledger_inputs["session"]!=ctx["session"]
+        or clock(post_ledger_inputs["as_of"])!=cut):
+        raise ValueError("Post-entry budget snapshot mismatch")
+    before=context_packet["ledger_inputs"].get("budget_plan")
+    after=post_ledger_inputs.get("budget_plan")
+    if before!=after:raise ValueError("Budget plan changed after candidate")
+    # A post-entry snapshot cannot silently discard previously visible evidence.
+    prior=context_packet["ledger_inputs"];precut=clock(ctx["as_of"])
+    for key in ("events","coverage","execution_reports"):
+        old=[x for x in (prior.get(key) or []) if clock(x["known_at"])<=precut]
+        if any(x not in (post_ledger_inputs.get(key) or []) for x in old):
+            raise ValueError("Previously visible ledger evidence missing")
+    r=reconcile(context_packet=context_packet,plan=plan,position=position,position_binding=position_binding)
+    budget=review_budget(**post_ledger_inputs)
+    reports=[x for x in budget["execution_reports"] if x["trade_id"]==r["trade_id"]]
+    if len(reports)!=1:
+        raise ValueError("Missing linked trade-level report")
+    report=reports[0]
+    if (report["opportunity_id"]!=record_id or clock(datetime.fromisoformat(report["event_at"]))!=ent
+        or clock(datetime.fromisoformat(report["known_at"]))<known):
+        raise ValueError("Execution report differs from supplied entry")
+    if budget["applicable_budget_status"]!="consumed_reported":
+        raise ValueError("Reported entry did not consume applicable budget")
+    blockers=list(dict.fromkeys(r["blockers"]+budget["blockers"]))
+    return dict(record_id=record_id,observer_payload_sha256=output["payload_sha256"],
+        position_scope={**position_scope,"known_at":clock(position_scope["known_at"]).isoformat()},
+        candidate_risk_review=pre,position_reconciliation=r,post_entry_budget=budget,
+        reported_budget_consumed=True,blockers=blockers,
+        status="supplied_position_review_only",source_selected=False,
+        account_authenticated=False,broker_protection_authenticated=False,
+        cash_risk_reserved=False,execution_authorized=False,trade_signal=False,
+        backtest_trade=False,live_order=False)
+
+
 def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
     """Read-only M1 decision projection of a verified observer output.
 
@@ -376,6 +557,8 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
                 opening_liquidity=opening,
                 opening_poi=opening_poi_geometry(bars=minute_prefix,cut=cut,side=i["side"],opening_refs=opening) if minute_prefix is not None else None,
                 htf_context=htf,ifvg_chronology=m1_ifvg_chronology(bars=minute_prefix,cut=cut,candidate=c) if minute_prefix is not None else None,
+                objective_path=m1_objective_path_geometry(bars=minute_prefix,cut=cut,side=i["side"]) if minute_prefix is not None else None,
+                management=m1_management_readiness(gate=gate),
                 source_conditions=gate["condition_states"]["M1"],blockers=gate["blockers"],
                 status=gate["status"],source_model=None,source_opportunity=None,
                 execution_authorized=False,trade_signal=False))

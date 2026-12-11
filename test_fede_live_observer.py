@@ -204,3 +204,145 @@ class M1IFVGChronologyTests(unittest.TestCase):
                     m1_ifvg_chronology(bars=prefix,cut=cut,candidate=dict(c,comparators=[]))
                 with self.assertRaises(ValueError):
                     m1_ifvg_chronology(bars=prefix,cut=cut-timedelta(minutes=1),candidate=c)
+
+
+class M1ObjectivePathTests(unittest.TestCase):
+    def test_source_target_before_decision(self):
+        from datetime import datetime
+        from fede_2026_source_schedule import NY
+        from fede_2026_asia_pm_candidates import DATA,load,contiguous
+        from fede_b2026_bracket_replay import Bar
+        from fede_2026_model_review_contract import m1_objective_path_geometry
+        origin=datetime(2026,8,17,7,30,tzinfo=NY)
+        for sym in ("NQ","MNQ"):
+            raw=contiguous(load(DATA.with_name(sym+"_1m_sample.csv")),origin,123)
+            bars=[Bar(b["timestamp"],b["open"],b["high"],b["low"],b["close"]) for b in raw]
+            cut=origin+timedelta(minutes=123)
+            result=m1_objective_path_geometry(bars=bars,cut=cut,side=-1)
+            target=next(r for r in result["point_references"] if r["reference_index"]==79)
+            self.assertEqual(target["pivot_widths"],[1,2])
+            self.assertTrue(target["threshold_unobserved"])
+            self.assertIsNone(target["first_range_overlap_at"])
+            self.assertGreater(target["distance_ticks"],0)
+            self.assertEqual(set(target["path_zone_counts"]),{"1","5","15","30"})
+            self.assertIsNone(result["source_final_target"])
+            self.assertIsNone(result["source_path_clear"])
+            with self.assertRaises(ValueError):
+                m1_objective_path_geometry(bars=bars,cut=cut-timedelta(minutes=1),side=-1)
+
+    def test_threshold_not_equivalent_to_overlap_or_clear_path(self):
+        from datetime import datetime,timezone
+        from fede_b2026_bracket_replay import Bar
+        from fede_2026_model_review_contract import m1_objective_path_geometry
+        origin=datetime(2026,10,1,13,30,tzinfo=timezone.utc)
+        prices=[(100,101,99,100),(100,102,98,100),(100,110,99,100),
+                (100,103,98,100),(100,102,99,100),(112,113,111,112),
+                (100,104,99,100)]
+        bars=[Bar(origin+timedelta(minutes=i),*p) for i,p in enumerate(prices)]
+        result=m1_objective_path_geometry(bars=bars,cut=origin+timedelta(minutes=len(bars)),side=1)
+        point=next(p for p in result["point_references"] if p["reference_index"]==2)
+        self.assertFalse(point["threshold_unobserved"])
+        self.assertIsNotNone(point["first_strict_penetration_at"])
+        self.assertIsNone(point["first_range_overlap_at"])
+        self.assertIsNone(result["source_path_clear"])
+
+
+class M1ManagementBindingTests(unittest.TestCase):
+    def test_declared_risk_cannot_promote_geometry(self):
+        from datetime import datetime
+        from fede_2026_bound_context_review import context_identity
+        from fede_2026_model_review_contract import review_observer_m1_risk
+        o=make();warm(o)
+        for i,prices in enumerate([(400,404,396,400),(410,414,408,412),(420,424,418,422),
+                                  (422,425,402,420),(420,422,398,400),(400,404,396,400)],239):
+            output=o.ingest(row(o,i,prices))
+            records=observer_m1_review(output,prefix_rows=o.rows)
+            if records:break
+        self.assertTrue(records)
+        r=records[0];oid=r["record_id"];cut=datetime.fromisoformat(r["decision_cut"])
+        c=next(c for obs in output["payload"]["observations"] for c in obs["candidate_geometry"] if c["record_id"]==oid)
+        side=c["identity"]["side"]
+        context=dict(account_scope="synthetic",instrument="MNQ",feed_id="fixture",
+            day=date(2026,10,1),session="NY_AM",as_of=cut,model="M1",opportunity_id=oid,trigger_seconds=60)
+        _,h=context_identity(context)
+        packet=dict(context=context,ledger_inputs=dict(day=context["day"],session=context["session"],as_of=cut,events=[],coverage=[]))
+        plan=dict(context_sha256=h,known_at=cut,equity_usd="10000",risk_percent="0.5",side=side,
+            entry_reference=100,initial_stop=100-side*5,contracts=4,entry_fee_per_contract="0.75",
+            exit_fee_per_contract="0.75",entry_slippage_ticks=1,exit_slippage_ticks=1,evidence_ref="synthetic")
+        kwargs=dict(output=output,prefix_rows=o.rows,record_id=oid,context_packet=packet,plan=plan)
+        result=review_observer_m1_risk(**kwargs)
+        self.assertEqual(result["declared_risk_review"]["maximum_whole_contracts"],4)
+        self.assertEqual(result["status"],"abstain_or_review")
+        self.assertFalse(result["execution_authorized"])
+        self.assertIsNone(r["management"]["account_equity"])
+        self.assertIsNone(r["management"]["initial_stop"])
+        with self.assertRaises(ValueError):
+            review_observer_m1_risk(**dict(kwargs,plan=dict(plan,side=-side)))
+        with self.assertRaises(ValueError):
+            review_observer_m1_risk(**dict(kwargs,record_id="unrelated"))
+
+        # Explicit supplied test records only: no fabricated market or broker activity.
+        from fede_2026_model_review_contract import reconcile_observer_m1_position
+        from copy import deepcopy
+        rr=result["declared_risk_review"]
+        receipt=datetime.fromisoformat(output["payload"]["received_at"])
+        entry=receipt+timedelta(seconds=2)
+        asof=entry+timedelta(seconds=60)
+        position=dict(as_of=asof,side=side,
+            order=dict(type="market",requested_at=receipt+timedelta(seconds=1),
+                limit_price=None,contracts=4,evidence_ref="synthetic"),
+            entry_fill=dict(at=entry,known_at=entry,price=100,contracts=4,
+                commission_usd="3",evidence_ref="synthetic"),exit_fills=[],
+            plan=dict(initial_stop=100-side*5,final_target=100+side*10,
+                intermediate=100+side*4,known_at=receipt,evidence_ref="synthetic"),events={})
+        binding=dict(risk_plan_sha256=rr["risk_plan_sha256"],
+            budget_snapshot_sha256=rr["budget_snapshot_sha256"],trade_id="synthetic-trade",
+            known_at=entry,evidence_ref="synthetic")
+        scope=dict(account_scope="synthetic",contract=o.rows[0]["contract"],feed_id="fixture",
+            record_id=oid,observer_payload_sha256=output["payload_sha256"],
+            trade_id=binding["trade_id"],known_at=entry,evidence_ref="synthetic")
+        report=dict(trade_id=binding["trade_id"],opportunity_id=oid,event_at=entry,
+            known_at=entry,evidence_ref="synthetic")
+        events=[dict(opportunity_id=oid,model="M1",state=state,event_at=t,known_at=t,
+                     evidence_ref="synthetic") for state,t in (
+            ("observed",cut-timedelta(seconds=1)),("available",cut),("taken",entry))]
+        post=dict(day=context["day"],session=context["session"],as_of=asof,
+            events=events,coverage=[],execution_reports=[report])
+        args=dict(kwargs,position=position,position_binding=binding,
+            position_scope=scope,post_ledger_inputs=post)
+        before=deepcopy(args)
+        x=reconcile_observer_m1_position(**args)
+        self.assertEqual(args,before)
+        self.assertTrue(x["reported_budget_consumed"])
+        self.assertEqual(x["post_entry_budget"]["matched_current_report_ids"],["synthetic-trade"])
+        self.assertEqual(x["position_reconciliation"]["position_review"]["reported_remaining_contracts"],4)
+        self.assertFalse(x["execution_authorized"])
+        self.assertFalse(x["broker_protection_authenticated"])
+        closed=deepcopy(args)
+        closed["position"]["exit_fills"]=[dict(at=entry+timedelta(seconds=30),
+            known_at=entry+timedelta(seconds=30),price=100+side*10,contracts=4,
+            commission_usd="3",evidence_ref="synthetic")]
+        y=reconcile_observer_m1_position(**closed)
+        self.assertTrue(y["reported_budget_consumed"])
+        self.assertEqual(y["position_reconciliation"]["position_review"]["reported_remaining_contracts"],0)
+        for key,value in (("contract","MNQH2027"),("account_scope","other"),("trade_id","other")):
+            bad=deepcopy(args);bad["position_scope"][key]=value
+            with self.assertRaisesRegex(ValueError,"scope mismatch"):
+                reconcile_observer_m1_position(**bad)
+        bad=deepcopy(args);bad["post_ledger_inputs"]["execution_reports"]=[]
+        with self.assertRaisesRegex(ValueError,"Missing linked"):
+            reconcile_observer_m1_position(**bad)
+        bad=deepcopy(args);bad["post_ledger_inputs"]["execution_reports"][0]["opportunity_id"]="other"
+        with self.assertRaisesRegex(ValueError,"differs from supplied entry"):
+            reconcile_observer_m1_position(**bad)
+        bad=deepcopy(args);bad["position"]["order"]["requested_at"]=receipt-timedelta(seconds=1)
+        with self.assertRaisesRegex(ValueError,"precedes observer receipt"):
+            reconcile_observer_m1_position(**bad)
+
+        bad=deepcopy(args)
+        earlier=dict(trade_id="earlier-synthetic",opportunity_id=None,
+            event_at=cut-timedelta(seconds=2),known_at=cut-timedelta(seconds=2),
+            evidence_ref="synthetic")
+        bad["context_packet"]["ledger_inputs"]["execution_reports"]=[earlier]
+        with self.assertRaisesRegex(ValueError,"Previously visible ledger evidence missing"):
+            reconcile_observer_m1_position(**bad)

@@ -62,3 +62,11 @@ Optional digest-bound history packet plus existing minute prefix integrates 24 1
 Section 264 full offline bridge: 420 bars, 28 candidates with sufficient 4H comparators, zero 4H consensus. Section 265 integrates prefix-bound first wick versus first strict close chronology into M1 review. The 17-Aug NQ/MNQ example reproduces both the 120-second separation and a separate same-bar case. 53 focused tests passed; no source trigger certification, account/demo access, or order authorization. Full bridge result to be recorded after validation.
 
 Section 265 integral validation passed: 420 bars, 28 review records (11 wick without strict close at cutoff, 10 later strict close, 7 same bar), all abstain/review. Journal head preserved. Next target/path selection research; provider and demo remain unverified.
+
+
+## Section 266 - local target and path integration
+Prefix-bound point and forward-zone inventory and per-target intervening FVG counts at 1/5/15/30m. 59 focused tests passed. 08:49 source-example low corroborated as an unreached local candidate at 09:33 in NQ/MNQ, not certified source target. No automatic DOL, target or visual clarity selection; older HTF objective inventory and management still incomplete. Full bridge result pending verification.
+
+Section 266 full bridge passed. Section 267 adds candidate-bound declared risk review and management readiness blockers; 102 tests passed. No automatic bracket, equity, position or risk plan inferred; no account or broker authentication. Full bridge pending final verification. Next candidate-bound position reconciliation and session readiness.
+
+Section 267 bridge confirmed 420 bars, 28 abstentions and zero inferred plans. Section 268 links supplied position reports and post-entry budget snapshots to the candidate, dated MNQ, account, feed and trade identity, verifies reported consumption survives closure, and rejects omitted prior evidence. 102 focused tests passed. No authentic broker records or native demo access; current scope is manual reconciliation within session. Observer bridge unchanged from section 267. Next durable evidence persistence and source readiness audit.
