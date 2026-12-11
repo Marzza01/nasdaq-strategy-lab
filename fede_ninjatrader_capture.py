@@ -31,7 +31,9 @@ def main():
     p.add_argument("--htf-history",type=Path);p.add_argument("--contract",required=True);p.add_argument("--steps",type=int)
     p.add_argument("--preflight",action="store_true",help="Read-only local startup checks; no capture or database creation")
     p.add_argument("--expanded-m1",action="store_true",help="Include private detailed M1 reviews in local stdout; requires bound history")
+    p.add_argument("--review-dir",type=Path,help="Store full expanded reviews in a separate existing local directory; stdout contains digest and filename only")
     a=p.parse_args()
+    if a.review_dir is not None and not a.expanded_m1:p.error("review directory requires expanded M1")
     if a.expanded_m1 and (a.preflight or a.htf_history is None):p.error("expanded M1 requires capture with HTF history")
     if not a.preflight and (a.steps is None or not 1<=a.steps<=10000):p.error("steps must be 1..10000")
     if a.preflight and a.steps is not None:p.error("preflight must not specify steps")
@@ -48,6 +50,8 @@ def main():
     if a.htf_history is not None and (not isinstance(history,dict) or set(history)!={"payload","payload_sha256"}
             or digest(history["payload"])!=checked["history_sha256"] or history["payload_sha256"]!=checked["history_sha256"]):
         raise ValueError("HTF history changed after preflight")
+    from fede_m1_review_output import validate_directory,publish
+    review_dir=validate_directory(a.review_dir,db=a.db,spool=a.spool,permission=a.permission,history=a.htf_history) if a.review_dir is not None else None
     expected=checked["database_snapshot"]
     if a.db.exists()!=(expected is not None):raise ValueError("Database existence changed after preflight")
     with ObserverStore(a.db,day=a.day,session=a.session,feed_id=FEED,contract=a.contract,input_kind="external_unverified") as s:
@@ -63,8 +67,9 @@ def main():
                 m1_review_candidates=len(reviews),m1_source_selected=0,history_declared_available_at_cut=history_at_cut,
                 live_feed_authenticated=False,execution_authorized=False)
             if a.expanded_m1:
-                report.update(expanded_context_available=history_at_cut,
-                    m1_reviews_sha256=digest(reviews),m1_reviews=reviews)
+                report["expanded_context_available"]=history_at_cut
+                if review_dir is not None:report.update(publish(review_dir,reviews))
+                else:report.update(m1_reviews_sha256=digest(reviews),m1_reviews=reviews)
             print(json.dumps(report,allow_nan=False),flush=True)
             if r["status"] in ("complete","calendar_blocked","manual_reconciliation_required","restart_required","session_ended_without_capture"):break
             time.sleep(.25)

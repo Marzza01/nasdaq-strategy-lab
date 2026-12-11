@@ -1,0 +1,160 @@
+{
+  "scope": "offline processing only; same historical session as section304",
+  "day": "2026-09-16",
+  "python": "3.14.10",
+  "manifest_sha256": "26fb999da62a64b8f8af3499d9be6382a3230bdfca7043ea7f8fe04a04518ffb",
+  "durable_ingest": {
+    "samples": 420,
+    "median_seconds": 0.005642,
+    "max_seconds": 0.088192,
+    "over_30s": 0,
+    "over_5s": 0
+  },
+  "total_candidate_cuts": 22,
+  "selected_sequences": [
+    242,
+    406
+  ],
+  "measurements": [
+    {
+      "cut": "2026-09-16T13:31:00+00:00",
+      "seq": 242,
+      "candidates": 4,
+      "nominal_days": 5,
+      "history_minutes": 7710,
+      "timings": {
+        "summary": {
+          "review_seconds": 3.186136,
+          "serialization_seconds": 4.9e-05,
+          "ingest_review_serialization_seconds": 3.221967,
+          "serialized_bytes": 52
+        },
+        "expanded": {
+          "review_seconds": 7.279538,
+          "serialization_seconds": 0.270857,
+          "ingest_review_serialization_seconds": 7.586176,
+          "serialized_bytes": 10332043
+        },
+        "compact": {
+          "publication_and_serialization_seconds": 0.198852,
+          "ingest_review_publication_seconds": 7.514171,
+          "serialized_bytes": 213,
+          "file_bytes": 9726744,
+          "digest_verified": true
+        }
+      },
+      "legacy_projection_sha256": "423a1154df43d229db3b21cc938e960febd50e949e4b3a923d4fab753e940909"
+    },
+    {
+      "cut": "2026-09-16T14:53:00+00:00",
+      "seq": 406,
+      "candidates": 1,
+      "nominal_days": 5,
+      "history_minutes": 7710,
+      "timings": {
+        "summary": {
+          "review_seconds": 1.458774,
+          "serialization_seconds": 0.000632,
+          "ingest_review_serialization_seconds": 1.514463,
+          "serialized_bytes": 52
+        },
+        "expanded": {
+          "review_seconds": 2.438381,
+          "serialization_seconds": 0.095758,
+          "ingest_review_serialization_seconds": 2.589196,
+          "serialized_bytes": 4315714
+        },
+        "compact": {
+          "publication_and_serialization_seconds": 0.071387,
+          "ingest_review_publication_seconds": 2.564825,
+          "serialized_bytes": 213,
+          "file_bytes": 4063552,
+          "digest_verified": true
+        }
+      },
+      "legacy_projection_sha256": "3a53718bbad1e5ea2992bcd95441e7a4781ebd8f5cf29016ff6f9116c85ba051"
+    },
+    {
+      "cut": "2026-09-16T13:31:00+00:00",
+      "seq": 242,
+      "candidates": 4,
+      "nominal_days": 20,
+      "history_minutes": 25650,
+      "timings": {
+        "summary": {
+          "review_seconds": 5.68148,
+          "serialization_seconds": 0.000345,
+          "ingest_review_serialization_seconds": 5.717607,
+          "serialized_bytes": 52
+        },
+        "expanded": {
+          "review_seconds": 13.174947,
+          "serialization_seconds": 0.397144,
+          "ingest_review_serialization_seconds": 13.607872,
+          "serialized_bytes": 16458094
+        },
+        "compact": {
+          "publication_and_serialization_seconds": 2.218393,
+          "ingest_review_publication_seconds": 15.429122,
+          "serialized_bytes": 214,
+          "file_bytes": 15528094,
+          "digest_verified": true
+        }
+      },
+      "legacy_projection_sha256": "cfbdc7641546a63f5cfb9c60e57ad3141bbc4a7993fb9cf7cf98c374c0222452"
+    },
+    {
+      "cut": "2026-09-16T14:53:00+00:00",
+      "seq": 406,
+      "candidates": 1,
+      "nominal_days": 20,
+      "history_minutes": 25650,
+      "timings": {
+        "summary": {
+          "review_seconds": 3.211403,
+          "serialization_seconds": 0.000957,
+          "ingest_review_serialization_seconds": 3.267416,
+          "serialized_bytes": 52
+        },
+        "expanded": {
+          "review_seconds": 4.650757,
+          "serialization_seconds": 0.162699,
+          "ingest_review_serialization_seconds": 4.868513,
+          "serialized_bytes": 5971537
+        },
+        "compact": {
+          "publication_and_serialization_seconds": 0.514187,
+          "ingest_review_publication_seconds": 5.220001,
+          "serialized_bytes": 213,
+          "file_bytes": 5631864,
+          "digest_verified": true
+        }
+      },
+      "legacy_projection_sha256": "2f2f507c4469d56feb0c5ac73f7849ebcc9758aa7521fedb4044d5dba7028ced"
+    }
+  ],
+  "summary_processing": {
+    "samples": 4,
+    "median_seconds": 3.244692,
+    "max_seconds": 5.717607,
+    "over_30s": 0,
+    "over_5s": 1
+  },
+  "expanded_processing": {
+    "samples": 4,
+    "median_seconds": 6.227345,
+    "max_seconds": 13.607872,
+    "over_30s": 0,
+    "over_5s": 2
+  },
+  "timing_includes_provider_io": false,
+  "timing_includes_stdout_write": false,
+  "timing_includes_poll_sleep": false,
+  "timing_includes_startup_or_recovery": false,
+  "full_throughput_certified": false,
+  "source_adjudicated": false,
+  "execution_authorized": false,
+  "live_feed_connected": false,
+  "demo_connected": false,
+  "raw_prices_published": false
+}

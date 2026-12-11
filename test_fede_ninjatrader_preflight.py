@@ -211,3 +211,24 @@ class PreflightTests(unittest.TestCase):
         with patch("fede_ninjatrader_capture.observer_m1_review",return_value=[row]):
             with self.assertRaisesRegex(ValueError,"Unexpected M1 authorization"):
                 review_step(result,prefix_rows=[],history=h,expanded=True)
+
+    def test_compact_expanded_capture(self):
+        from fede_2026_bound_context_review import digest
+        o,h=self.history_fixture();path=self.root/"history.json";path.write_text(json.dumps(h))
+        folder=self.root/"reviews";folder.mkdir()
+        argv=["capture","--db",str(self.db),"--spool",str(self.spool),"--permission",str(self.permission),
+            "--day","2026-12-10","--session","NY_AM","--contract","MNQZ2026","--htf-history",str(path),
+            "--steps","2","--expanded-m1","--review-dir",str(folder)]
+        row=dict(record_id="fixture",status="abstain_or_review",source_model=None,execution_authorized=False,trade_signal=False)
+        result=dict(status="accepted",observation=dict(payload=dict(cut=(o.start+timedelta(minutes=1)).isoformat())))
+        with patch("fede_ninjatrader_capture.datetime") as dt,patch("fede_ninjatrader_capture.ObserverStore") as store,patch("fede_ninjatrader_capture.NinjaTraderSpool"),patch("fede_ninjatrader_capture.Supervisor") as sup,patch("fede_ninjatrader_capture.observer_m1_review",return_value=[row]),patch("builtins.print") as printed,patch("fede_ninjatrader_capture.time.sleep"),patch.object(sys,"argv",argv):
+            dt.now.return_value=o.start+timedelta(seconds=2);dt.fromisoformat.side_effect=datetime.fromisoformat
+            s=store.return_value.__enter__.return_value;s.count=0;s.halt=None
+            sup.return_value.step.side_effect=[result,dict(status="recovered")]
+            main()
+            a,b=[json.loads(c.args[0]) for c in printed.call_args_list]
+            self.assertNotIn("m1_reviews",a)
+            self.assertEqual(a["m1_reviews_sha256"],digest([row]))
+            self.assertEqual(json.loads((folder/a["m1_review_file"]).read_bytes()),[row])
+            self.assertIsNone(b["m1_review_file"])
+            self.assertEqual(len(list(folder.iterdir())),1)

@@ -27,7 +27,7 @@ def select(cases):
     # First, latest and most candidates per cut. No P&L or source-based selection.
     return sorted({cases[0][0],cases[-1][0],max(cases,key=lambda x:(x[1],x[0]))[0]})
 
-def build():
+def build(*,compact=False):
     manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(manifest["rows"])!=manifest["manifest_sha256"]:raise ValueError("Manifest mismatch")
     i=next(i for i,x in enumerate(manifest["rows"]) if x["day"]=="2026-09-16" and x["session"]=="NY_AM")
@@ -74,6 +74,20 @@ def build():
                 timings[key]=dict(review_seconds=round(reviewed-start,6),serialization_seconds=round(end-reviewed,6),
                     ingest_review_serialization_seconds=round(ingest[j-1]+end-start,6),serialized_bytes=len(serial.encode("utf-8")))
                 hashes[key]=digest([{k:v for k,v in x.items() if k not in ("expanded_opening_trigger_context","period_trigger_context")} for x in reviews])
+                if expanded and compact:
+                    from fede_m1_review_output import publish
+                    with TemporaryDirectory() as folder:
+                        began=perf_counter()
+                        meta=publish(Path(folder),reviews)
+                        line=json.dumps(meta,allow_nan=False)
+                        ended=perf_counter()
+                        saved=json.loads((Path(folder)/meta["m1_review_file"]).read_bytes())
+                        if digest(saved)!=digest(reviews) or meta["m1_reviews_sha256"]!=digest(reviews):
+                            raise ValueError("Compact export changed review")
+                        timings["compact"]=dict(publication_and_serialization_seconds=round(ended-began,6),
+                            ingest_review_publication_seconds=round(ingest[j-1]+reviewed-start+ended-began,6),
+                            serialized_bytes=len(line.encode("utf-8")),file_bytes=meta["m1_review_file_bytes"],
+                            digest_verified=True)
             if hashes["summary"]!=hashes["expanded"]:raise ValueError("Projection mismatch")
             results.append(dict(cut=output["payload"]["cut"],seq=j,candidates=len(reviews),nominal_days=days,
                 history_minutes=len(history_rows),timings=timings,legacy_projection_sha256=hashes["summary"]))
@@ -88,5 +102,9 @@ def build():
         execution_authorized=False,live_feed_connected=False,demo_connected=False,raw_prices_published=False)
 
 if __name__=="__main__":
-    r=build();PUBLIC.write_text(json.dumps(r,indent=2)+chr(10),encoding="utf-8")
+    import argparse
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--compact",action="store_true");a=p.parse_args()
+    r=build(compact=a.compact)
+    destination=PUBLIC.with_name("fede_m1_capture_compact_section306_2026-12-11.json") if a.compact else PUBLIC
+    destination.write_text(json.dumps(r,indent=2)+chr(10),encoding="utf-8")
     print(json.dumps(r,indent=2))
