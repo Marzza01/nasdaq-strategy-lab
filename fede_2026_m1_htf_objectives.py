@@ -76,6 +76,19 @@ def inventory(parts,cut,anchors,*,include_all=False):
         pivot_widths=[1,2],within_session_buckets_only=True,across_session_pivots_included=False,
         source_target_selected=None,source_path_clear=None,provider_authenticated=False)
 
+def _path_counter(zones,side):
+    """Count exactly the strict directional edge comparisons, including duplicates."""
+    edge="lower" if side==1 else "upper"
+    pairs=sorted((side*z[edge],z["uncontacted_in_observed_minutes"]) for z in zones)
+    edges=[];prefix=[0]
+    for price,uncontacted in pairs:
+        edges.append(price);prefix.append(prefix[-1]+uncontacted)
+    def count(price):
+        n=bisect_left(edges,side*price)
+        return n,prefix[n]
+    return count
+
+
 def project(inventory,side,history_available_at,chronology):
     """Use decision-close direction, report geometry at earlier trigger cut separately."""
     from datetime import datetime
@@ -86,9 +99,10 @@ def project(inventory,side,history_available_at,chronology):
         raise ValueError("Invalid objective projection chronology")
     points=[p for p in inventory["points"] if p["side"]==side and p["distance_ticks"]>0]
     zones=[z for z in inventory["zones"] if z["side"]==side]
+    count_path=_path_counter(zones,side)
     out=[]
     for p in points:
-        path=[z for z in zones if (z["lower"]<p["price"] if side==1 else z["upper"]>p["price"])]
+        path_count,uncontacted_count=count_path(p["price"])
         t=dt(p["first_directional_threshold_at"]);available=dt(p["available_at"])
         states={}
         for k in ("first_wick_observed_at","first_strict_close_observed_at"):
@@ -98,7 +112,7 @@ def project(inventory,side,history_available_at,chronology):
                 history_packet_declared_available_by_trigger_close=dt(history_available_at)<=trigger,
                 threshold_observed_by_trigger_close=t is not None and t<=trigger)
         out.append(dict(**{k:v for k,v in p.items() if k!="price"},trigger_relations=states,
-            path_zone_associations=len(path),uncontacted_path_zone_associations=sum(z["uncontacted_in_observed_minutes"] for z in path)))
+            path_zone_associations=path_count,uncontacted_path_zone_associations=uncontacted_count))
     return dict(**{k:v for k,v in inventory.items() if k not in ("points","zones")},
         point_references=out,forward_zone_references=zones,point_count=len(out),
         unobserved_point_count=sum(p["threshold_unobserved"] for p in out),
@@ -141,20 +155,21 @@ def trigger_snapshot(inv,side,history_available_at,*,trigger,completed_close):
             first_overlap_at=overlap,far_boundary_threshold_at=fill,
             uncontacted_in_observed_minutes=overlap is None and fill is None,
             unobserved_intervals_after_formation=gaps(z["formation_available_at"])))
+    count_path=_path_counter(zones,side)
     points=[]
     for p in inv["points"]:
         d=side*(p["price"]-completed_close)
         if p["side"]!=side or d<=0 or dt(p["available_at"])>trigger:continue
         threshold=observed(p["first_directional_threshold_at"])
-        path=[z for z in zones if (z["lower"]<p["price"] if side==1 else z["upper"]>p["price"])]
+        path_count,uncontacted_count=count_path(p["price"])
         points.append(dict(timeframe_minutes=p["timeframe_minutes"],anchor=p["anchor"],pivot_width=p["pivot_width"],
             reference_bar_start=p["reference_bar_start"],available_at=p["available_at"],
             distance_ticks=round(d*4),session_scope=scope(p["reference_bar_start"]),
             first_directional_threshold_at=threshold,first_range_overlap_at=observed(p["first_range_overlap_at"]),
             first_strict_penetration_at=observed(p["first_strict_penetration_at"]),threshold_unobserved=threshold is None,
             unobserved_intervals_after_confirmation=gaps(p["available_at"]),
-            path_zone_associations=len(path),
-            uncontacted_path_zone_associations=sum(z["uncontacted_in_observed_minutes"] for z in path)))
+            path_zone_associations=path_count,
+            uncontacted_path_zone_associations=uncontacted_count))
     return dict(status="completed_bar_geometry_only",cut=trigger.isoformat(),
         point_references=points,forward_zone_references=zones,
         point_count=len(points),unobserved_point_count=sum(p["threshold_unobserved"] for p in points),

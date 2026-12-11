@@ -1,0 +1,82 @@
+{
+  "scope": "three HTF projections per sample, inventory creation excluded",
+  "day": "2026-09-16",
+  "measurements": [
+    {
+      "nominal_days": 5,
+      "side": -1,
+      "point_associations": [
+        373,
+        357,
+        373
+      ],
+      "zone_associations": [
+        157,
+        141,
+        157
+      ],
+      "linear_seconds": 0.054042,
+      "indexed_seconds": 0.033377,
+      "projection_sha256": "fdb45ea6fca913bec233c7aab395094210762249db18e635eb672285187e7207",
+      "exact_match": true
+    },
+    {
+      "nominal_days": 5,
+      "side": 1,
+      "point_associations": [
+        229,
+        245,
+        229
+      ],
+      "zone_associations": [
+        86,
+        104,
+        86
+      ],
+      "linear_seconds": 0.034778,
+      "indexed_seconds": 0.023955,
+      "projection_sha256": "422ba402e77e4e3373ef25b22e3f50724ae10cf52a02b2439f33f448e1888247",
+      "exact_match": true
+    },
+    {
+      "nominal_days": 20,
+      "side": -1,
+      "point_associations": [
+        992,
+        961,
+        992
+      ],
+      "zone_associations": [
+        462,
+        436,
+        462
+      ],
+      "linear_seconds": 0.342651,
+      "indexed_seconds": 0.144118,
+      "projection_sha256": "4569d53f91bf59250a26c4508472ad1ac59978021798b46d415d399109f8a729",
+      "exact_match": true
+    },
+    {
+      "nominal_days": 20,
+      "side": 1,
+      "point_associations": [
+        803,
+        847,
+        803
+      ],
+      "zone_associations": [
+        349,
+        372,
+        349
+      ],
+      "linear_seconds": 0.260946,
+      "indexed_seconds": 0.119735,
+      "projection_sha256": "77ea6194dfb0bc2fa4862b9181ac96b3b4997553d26f6defa865ddea9271d0bc",
+      "exact_match": true
+    }
+  ],
+  "source_adjudicated": false,
+  "full_capture_speedup_certified": false,
+  "execution_authorized": false,
+  "raw_prices_published": false
+}

@@ -82,3 +82,20 @@ class HTFObjectiveTests(unittest.TestCase):
         self.assertIsNone(trigger_snapshot(full,1,known,trigger=None,completed_close=None))
         with self.assertRaises(ValueError):
             trigger_snapshot(full,1,known,trigger=cut+timedelta(minutes=1),completed_close=111)
+
+    def test_path_counter_equivalence(self):
+        from fede_2026_m1_htf_objectives import _path_counter
+        import random
+        rng=random.Random(307)
+        for size in (0,1,100,2000):
+            zones=[]
+            for _ in range(size):
+                lo=rng.randrange(360,440)/4
+                zones.append(dict(lower=lo,upper=lo+rng.randrange(1,20)/4,
+                    uncontacted_in_observed_minutes=bool(rng.randrange(2))))
+            for side in (-1,1):
+                count=_path_counter(zones,side)
+                for i in range(340,480):
+                    price=i/4
+                    path=[z for z in zones if (z["lower"]<price if side==1 else z["upper"]>price)]
+                    self.assertEqual(count(price),(len(path),sum(z["uncontacted_in_observed_minutes"] for z in path)))
