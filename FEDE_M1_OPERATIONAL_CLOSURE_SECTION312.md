@@ -1,0 +1,38 @@
+# M1 operational closure — section 312
+
+User direction: respect Fede's documented methodology and tool-use rules, rather than demand exact replication of every discretionary personal decision. Research hypotheses may resolve discretion for offline evaluation; never attribute them to Fede or overwrite source certification. Keep source, implementation and validation separate. Fede M1 only. No signals, real orders, costs, or unverified demo connection.
+
+## Frozen first offline hypothesis
+
+Module: fede_m1_offline_policy.py. Version M1_HYPOTHESIS_V1. Policy SHA256 6419435d4697b4b477c687cbaaa41559d1c419d4e06235246fa4d4cd0dbeea13. Uses exact observer output/prefix/history via existing review. Only synthetic_test/offline_replay accepted. No changes to production capture, source conditions, ledger or original matrix v94.
+
+| Method | Documented basis (IzV6U0RjU7k, Aug27 2026; section309 crosswalk) | V1 engineering hypothesis, not a source rule |
+|---|---|---|
+| Opening | 09:32–10:43 opening manipulation and FVG reaction; early window illustrated | First 30 minutes of each source session; prior completed linked penetration/contact/departure |
+| Liquidity and POI | 16:21 manipulation; 19:30 two highs and POI | Select eligible pair by latest penetration, higher POI TF, stable pair digest |
+| IFVG | 14:48 inversion; 19:46 completed candle in example | Current first strict close |
+| Approach | 19:30 one opposing FVG in illustrated path | From linked penetration bar start; formation-bar membership; exactly one opposing FVG formed and inverted now |
+| HTF | 13:28–13:53 15m/1H/4H context | Session18, width1, within-session variants; all three sufficient and at least two align with candidate |
+| Target | 10:02 clear objective; 19:11–19:46 illustrated local target | Nearest local confirmed forward pivot with at least one unobserved threshold reference |
+| Multiple candidates | Discretion unresolved | Stable lexicographic record ID within one cut; not economic ranking |
+
+V1 produces retrospective scenario eligibility, not orders or backtest trades. Does not yet select stops, size contracts, enforce session/day budget across cuts, simulate entry, management or exit. A separate full policy and causal replay need to be frozen before testing held-out sessions. No current live use. Do not revise V1 after examining its outcome without a new version and recorded reason.
+
+Four new tests: synthetic selection and source separation, exclusions, live-input refusal and tie, bound exposed Aug17 archive comparator and digest tamper. 17 focused tests passed including regressions. Aug17 09:33 NY, five nominal days, two candidates: both excluded by HTF rule (15m lower highs/lows, 60m and 240m higher highs/lows), one additionally by approach uniqueness. This is a real discrepancy between hypothesis and retrospective illustration, not an error in source or evidence that V1 is faithful. Do not force an entry or optimize on this exposed case. Not a holdout or performance result.
+
+## Completion gates — eight areas
+
+100% means the corresponding stated acceptance criteria are met, not the count of commits or subjective confidence. No artificial percentages assigned. Preserve existing tool inventories and matrix source statuses.
+
+| Area | Acceptance for completion | Status after section312 |
+|---|---|---|
+| Tools and indicators | M1-relevant tools specified, tested against reference geometry, causal boundaries and documented use; unrelated historical tools tracked separately | Advanced, offline verified subset; scope audit remains |
+| Analysis/decision engine | Explicit versioned policy for every M1 decision and tie, full causal replay with reasoned exclusions, no future data | Partial: V1 candidate eligibility |
+| Capture | Native compile/export, authorized actual dated-contract receipt, continuity and latency measured | Offline bridge verified; native pending |
+| Persistence | Exact durable risk/position/decision evidence, backup/restore, interruption handling of new policy | Existing evidence verified offline; policy-specific record pending |
+| Risk/management | Source risk range/frequency enforced, explicit stop/TP/BE/partial assumptions and conservative execution model including costs | Declared risk/position review verified offline; automatic scenario lifecycle pending |
+| Methodology | Rules of use mapped to evidence; discretionary engineering choices documented, checked for contradictions and versioned; no claim of identical trader judgment | Source crosswalk and initial hypothesis; validation pending |
+| Live data | Written entitlement for actual use, permission for private processing/retention, verified feed and timing | External blocker |
+| Demo/forward evaluation | Sandbox-only route validated, frozen policy, independent historical evaluation plus prospective journal with initial 30 new sessions, no profitability promise | Pending |
+
+Next: bind explicit stop, target and risk assumptions to V1, one-per-day or per-session budget, causal historical entry/exit with ambiguity and costs, use existing bracket replay rather than old proxy as definitive Fede. Freeze and evaluate a separate version if source-inspired alternatives are needed. Audit exposed versus unexposed date boundaries before independent evaluation; do not call existing exposed archive holdout. Provider access and actual source evidence remain distinct external requirements, but do not block offline hypothesis evaluation.
