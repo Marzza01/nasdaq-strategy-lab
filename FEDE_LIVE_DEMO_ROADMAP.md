@@ -134,3 +134,5 @@ Section 302: optional HTF history preflight shares main review validator, reject
 Section 303: existing v2 rollback-journal database read-only preflight, replay and recovery-chain validation, checkpoint comparison before adapter construction. 26 focused tests passed (3 new); no actual capture, full bridge rerun or native/demo authentication. WAL/v1 require separate reconciliation; no automatic repair.
 
 Section 304: opt-in expanded M1 capture reviews; 36 focused tests passed (2 new), full offline bridge 420/420, 27 ordinary reviews + 1 recovery diagnostic, 28 abstentions, prior projection/journal hashes unchanged. Recovered bars excluded from capture reviews. No actual native feed, demo, source promotion or orders.
+
+Section 305: offline processing benchmark, 420 durable ingests and 4 paired review measurements. Expanded processing max 13.93s, output max 16.46 MB; stdout write and provider IO excluded. 15 focused tests passed (3 new). Identified compact operator output as concrete optimization; not a realtime acceptance test. No production behavior change or native/demo connection.
