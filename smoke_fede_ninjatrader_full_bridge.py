@@ -14,7 +14,7 @@ from fede_2026_model_review_contract import observer_m1_review,htf_history_range
 from fede_2026_asia_pm_candidates import DATA,load,contiguous
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section272_2026-12-10.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section274_2026-12-10.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -143,6 +143,18 @@ def build():
             unique_anchor_scopes_per_record_sum=sum(len(x["approach_path"]["scopes"]) for x in m1),
             records_with_scope_disagreement=sum(len({v["first_strict_close_now"] for s in x["approach_path"]["scopes"].values() for v in s["variants"].values()})>1 for x in m1),
             records_with_candidate_membership_disagreement=sum(len({v["candidate_included"] for s in x["approach_path"]["scopes"].values() for v in s["variants"].values()})>1 for x in m1)),
+        m1_approach_chronological_sensitivity={k:dict(
+            summed_scopes=sum(x["approach_path"]["chronological_sensitivity"][k]["scope_count"] for x in m1),
+            records_without_scopes=sum(x["approach_path"]["chronological_sensitivity"][k]["scope_count"]==0 for x in m1),
+            records_with_count_disagreement=sum(len(x["approach_path"]["chronological_sensitivity"][k]["first_strict_close_counts"])>1 for x in m1),
+            records_with_membership_disagreement=sum(len(x["approach_path"]["chronological_sensitivity"][k]["candidate_inclusion_states"])>1 for x in m1))
+            for k in m1[0]["approach_path"]["chronological_sensitivity"]},
+        m1_joint_sequence_counts={k:dict(
+            observed_triggers=sum(x["opening_sequence"]["summary"][k]["trigger_observed"] for x in m1),
+            pair_associations=sum(x["opening_sequence"]["summary"][k]["pair_count"] for x in m1),
+            **{f+"_records":sum(x["opening_sequence"]["summary"][k][f]>0 for x in m1)
+               for f in ("weak_bar_order","all_completed_before_trigger_bar","strict_distinct_bar_order","prior_completed_with_reclaim")})
+            for k in ("first_wick","first_strict_close")},
         m1_review_sha256=digest(m1),m1_source_selected=0,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,

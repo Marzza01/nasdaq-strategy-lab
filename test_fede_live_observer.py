@@ -378,8 +378,67 @@ class M1ApproachTests(unittest.TestCase):
                 self.assertTrue(links)
                 self.assertTrue(all(r["anchors"]["reference_start"]=="117" for r in links))
                 self.assertIsNone(x["source_path_clear"])
+                sensitivity=x["chronological_sensitivity"]
+                self.assertLess(sensitivity["before_wick"]["scope_count"],sensitivity["all_scopes"]["scope_count"])
+                self.assertLessEqual(sensitivity["reference_known_before_wick"]["scope_count"],sensitivity["before_wick"]["scope_count"])
+                self.assertEqual(x["scopes"]["120"]["first_wick_bar_relation"],"same_bar_start" if idx==116 else "before")
+                pen=sensitivity["opening_penetration_known_before_wick"]["scope_count"]
+                self.assertEqual(pen==0,idx==116)
+                self.assertLessEqual(sensitivity["opening_reclaim_known_before_wick"]["scope_count"],pen)
+                self.assertGreater(sensitivity["opening_penetration_known_before_strict_close"]["scope_count"],0)
+                self.assertLessEqual(sensitivity["opening_reclaim_known_before_strict_close"]["scope_count"],
+                    sensitivity["opening_penetration_known_before_strict_close"]["scope_count"])
+                for r in links:
+                    self.assertEqual(r["anchor_knowledge"]["reference_start"]["available_at"],
+                        x["scopes"][r["anchors"]["confirmation_available"]]["anchor_at"])
+                self.assertTrue(x["chronological_filter_is_comparator_not_source_rule"])
                 bad=deepcopy(opening);bad["references"].pop()
                 with self.assertRaisesRegex(ValueError,"reference identity"):
                     m1_approach_geometry(bars=bars,cut=cut,candidate=c,opening=bad)
                 with self.assertRaisesRegex(ValueError,"cutoff"):
                     m1_approach_geometry(bars=bars,cut=cut-timedelta(minutes=1),candidate=c,opening=opening)
+
+
+class M1JointSequenceTests(unittest.TestCase):
+    def test_source_case_joint_sequence(self):
+        from datetime import datetime
+        from fede_2026_source_schedule import NY
+        from fede_2026_asia_pm_candidates import DATA,load,contiguous
+        from fede_b2026_bracket_replay import Bar
+        from fede_historical_context import liquidity
+        from fede_2026_model_review_contract import m1_ifvg_chronology,m1_joint_opening_sequence
+        origin=datetime(2026,8,17,7,30,tzinfo=NY)
+        for sym in ("NQ","MNQ"):
+            raw=contiguous(load(DATA.with_name(sym+"_1m_sample.csv")),origin,123)
+            bars=[Bar(b["timestamp"],b["open"],b["high"],b["low"],b["close"]) for b in raw]
+            for n,idx in ((121,116),(123,116),(123,121)):
+                prefix=bars[:n];cut=origin+timedelta(minutes=n);ev=events(prefix,60)
+                gap=next(e for e in ev if e["kind"]=="fvg_formed" and e["reference_index"]==idx)
+                kinds=sorted(e["kind"] for e in ev if e["reference_index"]==idx and e["index"]==n-1
+                    and e["kind"] in ("ifvg_first_wick","ifvg_first_strict_close"))
+                c=dict(identity=dict(gap_index=idx,side=-1,gap_formed_at=gap["available_at"]),gap=gap,comparators=kinds)
+                opening=opening_liquidity_geometry(cut=cut,completed_bars=n,side=-1,
+                    context={"liquidity_refs":liquidity(prefix,ev)},gap_index=idx)
+                poi=opening_poi_geometry(bars=prefix,cut=cut,side=-1,opening_refs=opening)
+                chrono=m1_ifvg_chronology(bars=prefix,cut=cut,candidate=c)
+                kwargs=dict(bars=prefix,cut=cut,candidate=c,opening=opening,poi=poi,chronology=chrono)
+                result=m1_joint_opening_sequence(**kwargs)
+                pairs=[p for p in result["pairs"] if p["reference_index"]==117 and p["poi_timeframe_minutes"]==30
+                    and datetime.fromisoformat(p["poi_formation_available_at"]).astimezone(NY).hour==9]
+                self.assertTrue(pairs)
+                for p in pairs:
+                    self.assertEqual(p["penetration_vs_contact"],"same_bar")
+                    self.assertFalse(p["triggers"]["first_wick"]["strict_distinct_bar_order"])
+                    self.assertEqual(p["triggers"]["first_wick"]["all_completed_before_trigger_bar"],idx==121)
+                    self.assertEqual(p["triggers"]["first_strict_close"]["trigger_observed"],n==123)
+                    self.assertEqual(p["triggers"]["first_strict_close"]["all_completed_before_trigger_bar"],n==123)
+                self.assertIsNone(result["source_sequence_selected"])
+                self.assertFalse(result["source_sequence_certified"])
+                self.assertFalse(result["intrabar_order_known"])
+                bad=deepcopy(poi);bad["zones"].pop()
+                with self.assertRaisesRegex(ValueError,"POI identity"):
+                    m1_joint_opening_sequence(**dict(kwargs,poi=bad))
+                bad=deepcopy(chrono);bad["first_wick_observed_at"]=cut.isoformat()
+                if bad!=chrono:
+                    with self.assertRaisesRegex(ValueError,"IFVG identity"):
+                        m1_joint_opening_sequence(**dict(kwargs,chronology=bad))

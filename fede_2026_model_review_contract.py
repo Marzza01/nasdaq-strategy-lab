@@ -359,6 +359,13 @@ def m1_approach_geometry(*,bars,cut,candidate,opening):
             raise ValueError("Approach anchor outside prefix")
         return delta//step
     scopes={}
+    wick=gaps[idx]["wick"];close=gaps[idx]["close"]
+    if wick is None or not idx<wick<=last or close is not None and not wick<=close<=last:
+        raise ValueError("Invalid approach trigger chronology")
+    def relation(a,b):
+        return "unobserved" if b is None else "before" if a<b else "same_bar_start" if a==b else "after"
+    def availability(a,b):
+        return "unobserved" if b is None else "known_by_bar_start" if a<=b else "known_at_bar_close" if a==b+1 else "known_later"
     def scope(a):
         key=str(a)
         if key in scopes:return key
@@ -372,6 +379,11 @@ def m1_approach_geometry(*,bars,cut,candidate,opening):
                 without_strict_close=sum(g["close"] is None for g in included),
                 candidate_included=any(g["index"]==idx for g in included))
         scopes[key]=dict(anchor_at=(origin+a*step).isoformat(),variants=variants,
+            candidate_triplet_relation=relation(a,idx-2),
+            candidate_formation_relation=relation(a,idx),
+            first_wick_bar_relation=relation(a,wick),
+            first_strict_close_bar_relation=relation(a,close),
+            before_first_wick_bar=a<wick,
             empty_completed_bar_interval=a==len(bars))
         return key
     refs=[]
@@ -383,13 +395,116 @@ def m1_approach_geometry(*,bars,cut,candidate,opening):
         if r["reclaim_bar_start"] is not None:
             anchors["reclaim_start"]=index(r["reclaim_bar_start"])
             anchors["reclaim_available"]=anchors["reclaim_start"]+1
+        known={"reference_start":anchors["confirmation_available"],
+            "confirmation_available":anchors["confirmation_available"],
+            "penetration_start":anchors["penetration_available"],
+            "penetration_available":anchors["penetration_available"]}
+        if "reclaim_start" in anchors:
+            known.update(reclaim_start=anchors["reclaim_available"],reclaim_available=anchors["reclaim_available"])
         refs.append(dict(reference_index=r["reference_index"],pivot_width=r["pivot_width"],
-            penetration_phase=r["penetration_phase"],anchors={k:scope(v) for k,v in anchors.items()}))
+            penetration_phase=r["penetration_phase"],anchors={k:scope(v) for k,v in anchors.items()},
+            anchor_knowledge={k:dict(available_at=(origin+t*step).isoformat(),
+                versus_first_wick=availability(t,wick),versus_first_strict_close=availability(t,close))
+                for k,t in known.items()}))
+    prefix_key=scope(0);opening_key=scope(index(opening["opening"]))
+    # Separate retrospective scope membership from origins identifiable before
+    # first wick. No chosen anchor and no universal rule about wick vs close.
+    def known_scopes(trigger,required_event=None,opening_only=False):
+        rel="versus_first_"+trigger
+        when="first_"+trigger+"_bar_relation"
+        keys=set()
+        for r in refs:
+            if opening_only and r["penetration_phase"]!="at_or_after_open":continue
+            if required_event and r["anchor_knowledge"].get(required_event,{}).get(rel)!="known_by_bar_start":continue
+            for k,v in r["anchor_knowledge"].items():
+                a=r["anchors"][k]
+                if v[rel]=="known_by_bar_start" and scopes[a][when]=="before":keys.add(a)
+        return sorted(keys,key=int)
+    distinct=known_scopes("wick")
+    def sensitivity(keys):
+        vals=[v for k in keys for v in scopes[k]["variants"].values()]
+        return dict(scope_count=len(keys),variant_count=len(vals),
+            candidate_inclusion_states=sorted({v["candidate_included"] for v in vals}),
+            first_strict_close_counts=sorted({v["first_strict_close_now"] for v in vals}),
+            candidate_included_variant_count=sum(v["candidate_included"] for v in vals))
     return dict(candidate_gap_index=idx,reference_links=refs,scopes=scopes,
-        prefix_scope=scope(0),opening_scope=scope(index(opening["opening"])),
+        prefix_scope=prefix_key,opening_scope=opening_key,
+        chronological_sensitivity=dict(all_scopes=sensitivity(list(scopes)),
+            before_wick=sensitivity([k for k,s in scopes.items() if s["before_first_wick_bar"]]),
+            reference_known_before_wick=sensitivity(distinct),
+            opening_penetration_known_before_wick=sensitivity(known_scopes("wick","penetration_available",True)),
+            opening_reclaim_known_before_wick=sensitivity(known_scopes("wick","reclaim_available",True)),
+            opening_penetration_known_before_strict_close=sensitivity(known_scopes("strict_close","penetration_available",True)),
+            opening_reclaim_known_before_strict_close=sensitivity(known_scopes("strict_close","reclaim_available",True))),
+        chronological_filter_is_comparator_not_source_rule=True,
         anchor_start_not_known_until_confirmation_or_event_completion=True,
         source_anchor=None,source_gap=None,source_path_clear=None,
         source_path_not_target_path=True,intrabar_order_known=False)
+
+
+def m1_joint_opening_sequence(*,bars,cut,candidate,opening,poi,chronology):
+    """Compare linked penetration/contact/departure/IFVG on completed bars.
+
+    Weak bar order does not establish intrabar ordering or source eligibility.
+    Reclaim is a separate optional diagnostic, not a required source rule.
+    """
+    from collections import Counter
+    from fede_historical_geometry import events
+    from fede_historical_context import liquidity
+    i=candidate["identity"];side=i["side"];step=timedelta(minutes=1)
+    expected=opening_liquidity_geometry(cut=cut,completed_bars=len(bars),side=side,
+        context={"liquidity_refs":liquidity(bars,events(bars,60))},gap_index=i["gap_index"])
+    if opening!=expected:raise ValueError("Sequence liquidity identity mismatch")
+    if poi!=opening_poi_geometry(bars=bars,cut=cut,side=side,opening_refs=opening):
+        raise ValueError("Sequence POI identity mismatch")
+    if chronology!=m1_ifvg_chronology(bars=bars,cut=cut,candidate=candidate):
+        raise ValueError("Sequence IFVG identity mismatch")
+    def clock(s):return stamp(datetime.fromisoformat(s)) if s is not None else None
+    def trigger(s):
+        t=clock(s);return t-step if t is not None else None
+    triggers={"first_wick":trigger(chronology["first_wick_observed_at"]),
+        "first_strict_close":trigger(chronology["first_strict_close_observed_at"])}
+    def relation(a,b):
+        return "unobserved" if a is None or b is None else "before" if a<b else "same_bar" if a==b else "after"
+    pairs=[]
+    for r in opening["references"]:
+        if r["penetration_phase"]!="at_or_after_open":continue
+        pen=clock(r["penetration_bar_start"]);reclaim=clock(r["reclaim_bar_start"])
+        for z in poi["zones"]:
+            touch=clock(z["opening_contact_bar"])
+            if touch is None:continue
+            depart=touch if z["same_bar_close_away"] else clock(z["later_close_away_bar"])
+            invalid=clock(z["strict_close_beyond_bar"])
+            variants={}
+            for key,t in triggers.items():
+                formed=None if t is None else clock(z["formation_available_at"])<=t
+                alive=None if t is None else bool(formed and (invalid is None or invalid>t))
+                weak=bool(t is not None and depart is not None and alive and
+                    z["valid_at_opening_contact"] and pen<=touch<=depart<=t)
+                before=bool(weak and depart<t)
+                strict=bool(before and pen<touch<depart)
+                variants[key]=dict(trigger_observed=t is not None,
+                    penetration_vs_trigger=relation(pen,t),contact_vs_trigger=relation(touch,t),
+                    departure_vs_trigger=relation(depart,t),reclaim_vs_trigger=relation(reclaim,t),
+                    invalidation_vs_trigger=relation(invalid,t),poi_formed_by_trigger_bar_start=formed,
+                    poi_not_invalidated_through_trigger=alive,
+                    weak_bar_order=weak,all_completed_before_trigger_bar=before,
+                    strict_distinct_bar_order=strict,
+                    prior_completed_with_reclaim=bool(before and reclaim is not None and reclaim<t))
+            pairs.append(dict(reference_index=r["reference_index"],pivot_width=r["pivot_width"],
+                poi_timeframe_minutes=z["timeframe_minutes"],poi_formation_available_at=z["formation_available_at"],
+                penetration_bar=pen.isoformat(),contact_bar=touch.isoformat(),
+                first_departure_bar=depart.isoformat() if depart is not None else None,
+                penetration_vs_contact=relation(pen,touch),contact_vs_departure=relation(touch,depart),
+                valid_at_contact=z["valid_at_opening_contact"],triggers=variants))
+    summary={}
+    for key,t in triggers.items():
+        flags=("weak_bar_order","all_completed_before_trigger_bar","strict_distinct_bar_order","prior_completed_with_reclaim")
+        summary[key]=dict(trigger_observed=t is not None,pair_count=len(pairs),
+            **{f:sum(p["triggers"][key][f] for p in pairs) for f in flags})
+    return dict(pairs=pairs,summary=summary,source_sequence_selected=None,
+        source_reaction_certified=False,source_sequence_certified=False,intrabar_order_known=False,
+        comparator_not_source_rule=True)
 
 
 def m1_objective_path_geometry(*,bars,cut,side):
@@ -607,6 +722,8 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
                 trade_taken=None,day_suitable=None,conditions={},trigger_seconds=60,coverage=None)
             opening=opening_liquidity_geometry(cut=cut,completed_bars=obs["completed_bars"],
                 side=i["side"],context=ctx,gap_index=i["gap_index"])
+            poi=opening_poi_geometry(bars=minute_prefix,cut=cut,side=i["side"],opening_refs=opening) if minute_prefix is not None else None
+            chronology=m1_ifvg_chronology(bars=minute_prefix,cut=cut,candidate=c) if minute_prefix is not None else None
             records.append(dict(record_id=c["record_id"],observer_payload_sha256=output["payload_sha256"],
                 decision_cut=p["cut"],received_at=p["received_at"],input_kind=p["input_kind"],
                 receipt_delay_seconds=p["receipt_delay_seconds"],review_scope="M1_candidate_only",
@@ -614,8 +731,9 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
                     prior_poi_contact=ctx["prior_poi_contact"],same_bar_poi_contact=ctx["same_bar_poi_contact"],
                     target_candidate=bool(ctx["target_refs"]),comparators=list(c["comparators"])),
                 opening_liquidity=opening,
-                opening_poi=opening_poi_geometry(bars=minute_prefix,cut=cut,side=i["side"],opening_refs=opening) if minute_prefix is not None else None,
-                htf_context=htf,ifvg_chronology=m1_ifvg_chronology(bars=minute_prefix,cut=cut,candidate=c) if minute_prefix is not None else None,
+                opening_poi=poi,htf_context=htf,ifvg_chronology=chronology,
+                opening_sequence=m1_joint_opening_sequence(bars=minute_prefix,cut=cut,candidate=c,
+                    opening=opening,poi=poi,chronology=chronology) if minute_prefix is not None else None,
                 approach_path=m1_approach_geometry(bars=minute_prefix,cut=cut,candidate=c,opening=opening) if minute_prefix is not None else None,
                 objective_path=m1_objective_path_geometry(bars=minute_prefix,cut=cut,side=i["side"]) if minute_prefix is not None else None,
                 management=m1_management_readiness(gate=gate),
