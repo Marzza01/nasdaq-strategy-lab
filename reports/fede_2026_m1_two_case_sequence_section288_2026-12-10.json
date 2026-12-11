@@ -1,0 +1,2890 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "input_hashes": {
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f"
+  },
+  "prior_report_sha256": "d04a7a16004f3c6caa6b8ca94d2e929aac888fe13c4a19c36d69bec2049daccd",
+  "symbols": {
+    "NQ": {
+      "17": {
+        "observer": {
+          "prefix_minutes": 123,
+          "cut": "2026-08-17T09:33:00-04:00",
+          "candidates": [
+            {
+              "formation_bar": "09:26",
+              "first_wick_observed_at": "2026-08-17T13:31:00+00:00",
+              "first_strict_close_observed_at": "2026-08-17T13:33:00+00:00",
+              "opening_penetrated_pivot_width_refs": 5,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 25,
+                  "weak_bar_order": 0,
+                  "all_completed_before_trigger_bar": 0,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 0
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 25,
+                  "weak_bar_order": 10,
+                  "all_completed_before_trigger_bar": 10,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 4
+                }
+              },
+              "prior_completed_close_pairs": [
+                {
+                  "pivot_bar": "08:28",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:28",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                }
+              ],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 10,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 10,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 10,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 0,
+                  "first_wick_now": 0,
+                  "first_strict_close_now": 0,
+                  "either_now": 0,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                }
+              }
+            },
+            {
+              "formation_bar": "09:31",
+              "first_wick_observed_at": "2026-08-17T13:33:00+00:00",
+              "first_strict_close_observed_at": "2026-08-17T13:33:00+00:00",
+              "opening_penetrated_pivot_width_refs": 5,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 25,
+                  "weak_bar_order": 10,
+                  "all_completed_before_trigger_bar": 10,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 4
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 25,
+                  "weak_bar_order": 10,
+                  "all_completed_before_trigger_bar": 10,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 4
+                }
+              },
+              "prior_completed_close_pairs": [
+                {
+                  "pivot_bar": "08:28",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:28",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                }
+              ],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 10,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 10,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 10,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 0,
+                  "first_wick_now": 0,
+                  "first_strict_close_now": 0,
+                  "either_now": 0,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                }
+              }
+            }
+          ],
+          "source_selected": null
+        },
+        "overnight": {
+          "prefix_minutes": 933,
+          "cut": "2026-08-17T09:33:00-04:00",
+          "candidates": [
+            {
+              "formation_bar": "09:26",
+              "first_wick_observed_at": "2026-08-17T13:31:00+00:00",
+              "first_strict_close_observed_at": "2026-08-17T13:33:00+00:00",
+              "opening_penetrated_pivot_width_refs": 5,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 70,
+                  "weak_bar_order": 0,
+                  "all_completed_before_trigger_bar": 0,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 0
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 70,
+                  "weak_bar_order": 10,
+                  "all_completed_before_trigger_bar": 10,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 4
+                }
+              },
+              "prior_completed_close_pairs": [
+                {
+                  "pivot_bar": "08:28",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:28",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                }
+              ],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 98,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 98,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 98,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 0,
+                  "first_wick_now": 0,
+                  "first_strict_close_now": 0,
+                  "either_now": 0,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                }
+              }
+            },
+            {
+              "formation_bar": "09:31",
+              "first_wick_observed_at": "2026-08-17T13:33:00+00:00",
+              "first_strict_close_observed_at": "2026-08-17T13:33:00+00:00",
+              "opening_penetrated_pivot_width_refs": 5,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 5,
+                    "all_completed_before_trigger_bar": 5,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 2
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 70,
+                  "weak_bar_order": 10,
+                  "all_completed_before_trigger_bar": 10,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 4
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 70,
+                  "weak_bar_order": 10,
+                  "all_completed_before_trigger_bar": 10,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 4
+                }
+              },
+              "prior_completed_close_pairs": [
+                {
+                  "pivot_bar": "08:28",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:28",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                }
+              ],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 98,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 98,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 98,
+                  "first_wick_now": 2,
+                  "first_strict_close_now": 2,
+                  "either_now": 3,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 0,
+                  "first_wick_now": 0,
+                  "first_strict_close_now": 0,
+                  "either_now": 0,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                }
+              }
+            }
+          ],
+          "source_selected": null
+        }
+      },
+      "20": {
+        "observer": {
+          "prefix_minutes": 131,
+          "cut": "2026-08-20T09:41:00-04:00",
+          "candidates": [
+            {
+              "formation_bar": "09:36",
+              "first_wick_observed_at": "2026-08-20T13:41:00+00:00",
+              "first_strict_close_observed_at": "2026-08-20T13:41:00+00:00",
+              "opening_penetrated_pivot_width_refs": 12,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 48,
+                  "weak_bar_order": 0,
+                  "all_completed_before_trigger_bar": 0,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 0
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 48,
+                  "weak_bar_order": 0,
+                  "all_completed_before_trigger_bar": 0,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 0
+                }
+              },
+              "prior_completed_close_pairs": [],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 11,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 11,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 11,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                }
+              }
+            }
+          ],
+          "source_selected": null
+        },
+        "overnight": {
+          "prefix_minutes": 941,
+          "cut": "2026-08-20T09:41:00-04:00",
+          "candidates": [
+            {
+              "formation_bar": "09:36",
+              "first_wick_observed_at": "2026-08-20T13:41:00+00:00",
+              "first_strict_close_observed_at": "2026-08-20T13:41:00+00:00",
+              "opening_penetrated_pivot_width_refs": 14,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 12,
+                    "all_completed_before_trigger_bar": 12,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 12,
+                    "all_completed_before_trigger_bar": 12,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 2,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 12,
+                    "all_completed_before_trigger_bar": 12,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 12,
+                    "all_completed_before_trigger_bar": 12,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 2,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 12,
+                    "all_completed_before_trigger_bar": 12,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 12,
+                    "all_completed_before_trigger_bar": 12,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 112,
+                  "weak_bar_order": 36,
+                  "all_completed_before_trigger_bar": 36,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 24
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 112,
+                  "weak_bar_order": 36,
+                  "all_completed_before_trigger_bar": 36,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 24
+                }
+              },
+              "prior_completed_close_pairs": [
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:51",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:31:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:51",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:31:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:51",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:31:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:51",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:31:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:51",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:31:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:51",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:31:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:25",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:25",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:25",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:25",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:25",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:25",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                }
+              ],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 103,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 103,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 103,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                }
+              }
+            }
+          ],
+          "source_selected": null
+        }
+      }
+    },
+    "MNQ": {
+      "17": {
+        "observer": {
+          "prefix_minutes": 123,
+          "cut": "2026-08-17T09:33:00-04:00",
+          "candidates": [
+            {
+              "formation_bar": "09:26",
+              "first_wick_observed_at": "2026-08-17T13:31:00+00:00",
+              "first_strict_close_observed_at": "2026-08-17T13:33:00+00:00",
+              "opening_penetrated_pivot_width_refs": 4,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 16,
+                  "weak_bar_order": 0,
+                  "all_completed_before_trigger_bar": 0,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 0
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 16,
+                  "weak_bar_order": 8,
+                  "all_completed_before_trigger_bar": 8,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 2
+                }
+              },
+              "prior_completed_close_pairs": [
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                }
+              ],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 10,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 10,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 10,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 0,
+                  "first_wick_now": 0,
+                  "first_strict_close_now": 0,
+                  "either_now": 0,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                }
+              }
+            },
+            {
+              "formation_bar": "09:31",
+              "first_wick_observed_at": "2026-08-17T13:33:00+00:00",
+              "first_strict_close_observed_at": "2026-08-17T13:33:00+00:00",
+              "opening_penetrated_pivot_width_refs": 4,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 16,
+                  "weak_bar_order": 8,
+                  "all_completed_before_trigger_bar": 8,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 2
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 16,
+                  "weak_bar_order": 8,
+                  "all_completed_before_trigger_bar": 8,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 2
+                }
+              },
+              "prior_completed_close_pairs": [
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                }
+              ],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 10,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 10,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 10,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 0,
+                  "first_wick_now": 0,
+                  "first_strict_close_now": 0,
+                  "either_now": 0,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                }
+              }
+            }
+          ],
+          "source_selected": null
+        },
+        "overnight": {
+          "prefix_minutes": 933,
+          "cut": "2026-08-17T09:33:00-04:00",
+          "candidates": [
+            {
+              "formation_bar": "09:26",
+              "first_wick_observed_at": "2026-08-17T13:31:00+00:00",
+              "first_strict_close_observed_at": "2026-08-17T13:33:00+00:00",
+              "opening_penetrated_pivot_width_refs": 4,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 48,
+                  "weak_bar_order": 0,
+                  "all_completed_before_trigger_bar": 0,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 0
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 48,
+                  "weak_bar_order": 8,
+                  "all_completed_before_trigger_bar": 8,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 2
+                }
+              },
+              "prior_completed_close_pairs": [
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                }
+              ],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 83,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 83,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 83,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 0,
+                  "first_wick_now": 0,
+                  "first_strict_close_now": 0,
+                  "either_now": 0,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                }
+              }
+            },
+            {
+              "formation_bar": "09:31",
+              "first_wick_observed_at": "2026-08-17T13:33:00+00:00",
+              "first_strict_close_observed_at": "2026-08-17T13:33:00+00:00",
+              "opening_penetrated_pivot_width_refs": 4,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 4,
+                    "all_completed_before_trigger_bar": 4,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 1
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 48,
+                  "weak_bar_order": 8,
+                  "all_completed_before_trigger_bar": 8,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 2
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 48,
+                  "weak_bar_order": 8,
+                  "all_completed_before_trigger_bar": 8,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 2
+                }
+              },
+              "prior_completed_close_pairs": [
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:30",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:34",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-17T12:35:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:27",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-17T13:00:00+00:00",
+                  "penetration_bar": "2026-08-17T09:30:00-04:00",
+                  "contact_bar": "2026-08-17T13:30:00+00:00",
+                  "first_departure_bar": "2026-08-17T13:31:00+00:00"
+                }
+              ],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 83,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 83,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 83,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 2,
+                  "either_now": 2,
+                  "without_strict_close": 2,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 0,
+                  "first_wick_now": 0,
+                  "first_strict_close_now": 0,
+                  "either_now": 0,
+                  "without_strict_close": 0,
+                  "candidate_included": false
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                }
+              }
+            }
+          ],
+          "source_selected": null
+        }
+      },
+      "20": {
+        "observer": {
+          "prefix_minutes": 131,
+          "cut": "2026-08-20T09:41:00-04:00",
+          "candidates": [
+            {
+              "formation_bar": "09:36",
+              "first_wick_observed_at": "2026-08-20T13:41:00+00:00",
+              "first_strict_close_observed_at": "2026-08-20T13:41:00+00:00",
+              "opening_penetrated_pivot_width_refs": 11,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 0,
+                  "valid_contact_not_invalidated_by_cut": 0,
+                  "first_wick": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 0,
+                    "all_completed_before_trigger_bar": 0,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 0
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 44,
+                  "weak_bar_order": 0,
+                  "all_completed_before_trigger_bar": 0,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 0
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 44,
+                  "weak_bar_order": 0,
+                  "all_completed_before_trigger_bar": 0,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 0
+                }
+              },
+              "prior_completed_close_pairs": [],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 11,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 11,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 11,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                }
+              }
+            }
+          ],
+          "source_selected": null
+        },
+        "overnight": {
+          "prefix_minutes": 941,
+          "cut": "2026-08-20T09:41:00-04:00",
+          "candidates": [
+            {
+              "formation_bar": "09:36",
+              "first_wick_observed_at": "2026-08-20T13:41:00+00:00",
+              "first_strict_close_observed_at": "2026-08-20T13:41:00+00:00",
+              "opening_penetrated_pivot_width_refs": 13,
+              "per_tf": {
+                "5": {
+                  "valid_contact_zones": 1,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 11,
+                    "all_completed_before_trigger_bar": 11,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 11,
+                    "all_completed_before_trigger_bar": 11,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  }
+                },
+                "15": {
+                  "valid_contact_zones": 2,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 11,
+                    "all_completed_before_trigger_bar": 11,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 11,
+                    "all_completed_before_trigger_bar": 11,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  }
+                },
+                "30": {
+                  "valid_contact_zones": 2,
+                  "valid_contact_not_invalidated_by_cut": 1,
+                  "first_wick": {
+                    "weak_bar_order": 11,
+                    "all_completed_before_trigger_bar": 11,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  },
+                  "first_strict_close": {
+                    "weak_bar_order": 11,
+                    "all_completed_before_trigger_bar": 11,
+                    "strict_distinct_bar_order": 0,
+                    "prior_completed_with_reclaim": 8
+                  }
+                }
+              },
+              "joint_summary": {
+                "first_wick": {
+                  "trigger_observed": true,
+                  "pair_count": 104,
+                  "weak_bar_order": 33,
+                  "all_completed_before_trigger_bar": 33,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 24
+                },
+                "first_strict_close": {
+                  "trigger_observed": true,
+                  "pair_count": 104,
+                  "weak_bar_order": 33,
+                  "all_completed_before_trigger_bar": 33,
+                  "strict_distinct_bar_order": 0,
+                  "prior_completed_with_reclaim": 24
+                }
+              },
+              "prior_completed_close_pairs": [
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:40",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:50",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:31:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:50",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:31:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "07:50",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:31:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "08:01",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:04",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:26",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:26",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:26",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:26",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:26",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:26",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:30:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 1,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 5,
+                  "poi_formation_available_at": "2026-08-20T11:30:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 15,
+                  "poi_formation_available_at": "2026-08-20T11:45:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                },
+                {
+                  "pivot_bar": "09:31",
+                  "pivot_width": 2,
+                  "poi_timeframe_minutes": 30,
+                  "poi_formation_available_at": "2026-08-20T12:00:00+00:00",
+                  "penetration_bar": "2026-08-20T09:35:00-04:00",
+                  "contact_bar": "2026-08-20T13:35:00+00:00",
+                  "first_departure_bar": "2026-08-20T13:35:00+00:00"
+                }
+              ],
+              "full_prefix_path": {
+                "triplet_start": {
+                  "formed_count": 91,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 91,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 91,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 6,
+                  "candidate_included": true
+                }
+              },
+              "opening_path": {
+                "triplet_start": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "formation_bar": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                },
+                "available_at": {
+                  "formed_count": 1,
+                  "first_wick_now": 1,
+                  "first_strict_close_now": 1,
+                  "either_now": 1,
+                  "without_strict_close": 0,
+                  "candidate_included": true
+                }
+              }
+            }
+          ],
+          "source_selected": null
+        }
+      }
+    }
+  },
+  "scope_counts_not_independent_trades": true,
+  "correlated_instruments": true,
+  "source_poi_selected": null,
+  "source_path_selected": null,
+  "source_sequence_confirmed": false,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "raw_prices_published": false
+}
