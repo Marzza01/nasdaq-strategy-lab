@@ -1,0 +1,196 @@
+{
+  "scope": "conservative calendar guard integrated in external-unverified observer supervisor",
+  "calendar": {
+    "version": "cme_us_equity_snapshot_2026-12-10_v1",
+    "coverage_start": "2026-01-01",
+    "coverage_end": "2027-12-31",
+    "sources": [
+      "https://www.cmegroup.com/trading/equity-index/rolldates.html",
+      "https://www.cmegroup.com/trading-hours",
+      "https://www.cmegroup.com/markets/equities/sp-500-and-nasdaq-100-futures.html"
+    ],
+    "rolls": [
+      [
+        "MNQH2026",
+        "2026-03-16",
+        "2026-03-20",
+        "MNQM2026"
+      ],
+      [
+        "MNQM2026",
+        "2026-06-15",
+        "2026-06-18",
+        "MNQU2026"
+      ],
+      [
+        "MNQU2026",
+        "2026-09-14",
+        "2026-09-18",
+        "MNQZ2026"
+      ],
+      [
+        "MNQZ2026",
+        "2026-12-14",
+        "2026-12-18",
+        "MNQH2027"
+      ],
+      [
+        "MNQH2027",
+        "2027-03-15",
+        "2027-03-19",
+        "MNQM2027"
+      ],
+      [
+        "MNQM2027",
+        "2027-06-14",
+        "2027-06-18",
+        "MNQU2027"
+      ],
+      [
+        "MNQU2027",
+        "2027-09-13",
+        "2027-09-17",
+        "MNQZ2027"
+      ],
+      [
+        "MNQZ2027",
+        "2027-12-13",
+        "2027-12-17",
+        "MNQH2028"
+      ]
+    ],
+    "holiday_review_ranges": [
+      [
+        "2025-12-31",
+        "2026-01-02",
+        "New Year"
+      ],
+      [
+        "2026-01-18",
+        "2026-01-20",
+        "MLK"
+      ],
+      [
+        "2026-02-15",
+        "2026-02-17",
+        "Presidents Day"
+      ],
+      [
+        "2026-04-02",
+        "2026-04-04",
+        "Good Friday"
+      ],
+      [
+        "2026-05-24",
+        "2026-05-26",
+        "Memorial Day"
+      ],
+      [
+        "2026-06-18",
+        "2026-06-19",
+        "Juneteenth"
+      ],
+      [
+        "2026-07-03",
+        "2026-07-05",
+        "Independence Day"
+      ],
+      [
+        "2026-09-06",
+        "2026-09-08",
+        "Labor Day"
+      ],
+      [
+        "2026-11-26",
+        "2026-11-28",
+        "Thanksgiving"
+      ],
+      [
+        "2026-12-24",
+        "2026-12-26",
+        "Christmas"
+      ],
+      [
+        "2026-12-31",
+        "2027-01-03",
+        "New Year"
+      ],
+      [
+        "2027-01-17",
+        "2027-01-19",
+        "MLK"
+      ],
+      [
+        "2027-02-14",
+        "2027-02-16",
+        "Presidents Day"
+      ],
+      [
+        "2027-03-26",
+        "2027-03-28",
+        "Good Friday"
+      ],
+      [
+        "2027-05-30",
+        "2027-06-01",
+        "Memorial Day"
+      ],
+      [
+        "2027-06-17",
+        "2027-06-18",
+        "Juneteenth"
+      ],
+      [
+        "2027-07-04",
+        "2027-07-06",
+        "Independence Day"
+      ],
+      [
+        "2027-09-05",
+        "2027-09-07",
+        "Labor Day"
+      ],
+      [
+        "2027-11-24",
+        "2027-11-26",
+        "Thanksgiving"
+      ],
+      [
+        "2027-12-24",
+        "2027-12-26",
+        "Christmas"
+      ],
+      [
+        "2027-12-31",
+        "2027-12-31",
+        "New Year review"
+      ]
+    ],
+    "roll_policy": "lead month from customary roll trading date, including prior evening; no intraday mixing",
+    "holiday_policy": "exclude civil or nominal trading date overlapping published ranges; exact product hours not asserted"
+  },
+  "calendar_sha256": "f1ec4e71c6fe46eab733171521814e2d4788dcbe06e94df774ce01291a05d376",
+  "input_hashes": {
+    "fede_live_market_calendar.py": "fe12bd95b06199646a4d1c1235593a5708e38d54af9f61588322a035519cfe8c",
+    "fede_live_transport_supervisor.py": "96efb3c31a3b3b3807594c9c82ddbd0993543824cb49bfc0b32d2e5a6ee64e23",
+    "test_fede_live_market_calendar.py": "66e6af8cb25b85ea9866e115b360699efe910dee2c64a52dc6527e833601e990",
+    "fede_2026_source_schedule.py": "366782b9b4063ea832e41f1f35a97757705ef4bf8328543752cbb29168d17900"
+  },
+  "focused_tests_passed": 29,
+  "new_tests": 7,
+  "contract_per_session_fixed": true,
+  "prior_evening_roll_policy": true,
+  "weekend_guard": true,
+  "holiday_review_exclusions": true,
+  "dst_tested": true,
+  "june_2026_expiration_exception": true,
+  "calendar_snapshot_expiry": "2027-12-31",
+  "exact_mnq_holiday_hours_verified": false,
+  "volume_based_roll_verified": false,
+  "automatic_contract_switch": false,
+  "provider_entitlement_verified": false,
+  "live_feed_connected": false,
+  "demo_connected": false,
+  "execution_authorized": false,
+  "prospective_trades": 0
+}

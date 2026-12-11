@@ -7,7 +7,8 @@ All methods must honor bounded I/O in a concrete adapter. OSError denotes loss
 of transport. Only local clock supplies receipt times. Identity is declared,
 not authenticated. The caller invokes step periodically; no daemon is started.
 """
-from datetime import timedelta
+from datetime import date,timedelta
+from fede_live_market_calendar import review
 from fede_2026_opportunity_ledger_review import clock,ident
 
 class Supervisor:
@@ -38,6 +39,16 @@ class Supervisor:
         try:
             now=self._time()
             if s.poisoned:return {"status":"restart_required"}
+            c=s.observer.config
+            if c["input_kind"]=="external_unverified":
+                calendar=review(date.fromisoformat(c["day"]),c["session"],c["contract"])
+                if not calendar["calendar_permits_observation"]:
+                    self.connected=False
+                    return {"status":"calendar_blocked","calendar":calendar}
+                if now<s.observer.prefix_start:
+                    return {"status":"awaiting_session_prefix","calendar":calendar}
+                if now>=s.observer.end and s.count==0:
+                    return {"status":"session_ended_without_capture","calendar":calendar}
             if s.halt and s.halt not in ("transport:disconnected","transport:stale_data"):
                 return {"status":"manual_reconciliation_required"}
             if not s.halt:
