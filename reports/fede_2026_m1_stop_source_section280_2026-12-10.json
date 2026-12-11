@@ -1,0 +1,326 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "frame_offset_seconds": 1182,
+  "reused_manual_screen_samples": true,
+  "new_visual_inspection": false,
+  "case_date": "2026-08-17",
+  "cut_ny": "09:33",
+  "input_hashes": {
+    "fede_2026_m1_poi_target_crosscheck_2026-12-08.json": "45b814824279371123f9aa15bfdcd4b99b082bec2279af27a4c94b027f80c42a",
+    "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md": "90d74398d93b65da2962a99a784b919ad08c3830fa085d9c5305ed59ef47fa50",
+    "FEDE_DAY13_DAY22_DAY26_LIQUIDITY_HIERARCHY_CROSSCHECK_2026-12-05.md": "29872ff43033f347fbacc224babe3e9a989879f6e8e1ab6d1f7bb6dcb5f45234",
+    "Fede_Day17_Stop_Loss_Take_Profit_Source_Review_v2_2026-12-07.md": "057bb362ba48ec5cf7c8b38fffcb294c7f1e831e4c22ee2f27d6ae7d621bf116"
+  },
+  "archive_hashes": {
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f"
+  },
+  "narrated_example_gross_rr": 1.3,
+  "drawing_and_narration_equivalence_confirmed": false,
+  "leave_one_out_not_confidence_interval": true,
+  "symbols": {
+    "NQ": {
+      "calibration": {
+        "negative_slope": true,
+        "normalized_rmse": 0.004858,
+        "max_error_pixels": 2.41
+      },
+      "calibration_clocks": [
+        "09:25",
+        "09:26",
+        "09:27",
+        "09:28",
+        "09:29",
+        "09:30",
+        "09:31",
+        "09:32"
+      ],
+      "stop_offsets": {
+        "high_09:10": {
+          "offset_points": 24.161,
+          "leave_one_out_min": 23.849,
+          "leave_one_out_max": 24.311,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "high_09:26": {
+          "offset_points": 15.161,
+          "leave_one_out_min": 14.849,
+          "leave_one_out_max": 15.311,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "high_09:27": {
+          "offset_points": 11.911,
+          "leave_one_out_min": 11.599,
+          "leave_one_out_max": 12.061,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "high_09:30": {
+          "offset_points": -7.589,
+          "leave_one_out_min": -7.901,
+          "leave_one_out_max": -7.439,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "high_09:31": {
+          "offset_points": -16.089,
+          "leave_one_out_min": -16.401,
+          "leave_one_out_max": -15.939,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "high_09:32": {
+          "offset_points": 1.161,
+          "leave_one_out_min": 0.849,
+          "leave_one_out_max": 1.311,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "opening_to_cut_high": {
+          "offset_points": -16.089,
+          "leave_one_out_min": -16.401,
+          "leave_one_out_max": -15.939,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "poi_lower": {
+          "offset_points": -0.589,
+          "leave_one_out_min": -0.901,
+          "leave_one_out_max": -0.439,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "poi_upper": {
+          "offset_points": -36.089,
+          "leave_one_out_min": -36.401,
+          "leave_one_out_max": -35.939,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "ifvg_926_upper": {
+          "offset_points": 22.411,
+          "leave_one_out_min": 22.099,
+          "leave_one_out_max": 22.561,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "ifvg_926_formation_high": {
+          "offset_points": 15.161,
+          "leave_one_out_min": 14.849,
+          "leave_one_out_max": 15.311,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "ifvg_926_triplet_high": {
+          "offset_points": 15.161,
+          "leave_one_out_min": 14.849,
+          "leave_one_out_max": 15.311,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "ifvg_931_upper": {
+          "offset_points": 18.911,
+          "leave_one_out_min": 18.599,
+          "leave_one_out_max": 19.061,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "ifvg_931_formation_high": {
+          "offset_points": -16.089,
+          "leave_one_out_min": -16.401,
+          "leave_one_out_max": -15.939,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "ifvg_931_triplet_high": {
+          "offset_points": -16.089,
+          "leave_one_out_min": -16.401,
+          "leave_one_out_max": -15.939,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        }
+      },
+      "entry_vs_trigger_close": {
+        "offset_points": 19.226,
+        "leave_one_out_min": 19.177,
+        "leave_one_out_max": 19.281,
+        "strictly_above_all_fits": true,
+        "strictly_below_all_fits": false
+      },
+      "target_vs_local_low": {
+        "offset_points": -3.832,
+        "leave_one_out_min": -4.025,
+        "leave_one_out_max": -3.374,
+        "strictly_above_all_fits": false,
+        "strictly_below_all_fits": true
+      },
+      "drawn_gross_reward_risk": 1.928105,
+      "source_stop_selected": null,
+      "source_target_selected": null,
+      "exact_price_certified": false
+    },
+    "MNQ": {
+      "calibration": {
+        "negative_slope": true,
+        "normalized_rmse": 0.002145,
+        "max_error_pixels": 1.08
+      },
+      "calibration_clocks": [
+        "09:25",
+        "09:26",
+        "09:27",
+        "09:28",
+        "09:29",
+        "09:30",
+        "09:31",
+        "09:32"
+      ],
+      "stop_offsets": {
+        "high_09:10": {
+          "offset_points": 22.451,
+          "leave_one_out_min": 22.381,
+          "leave_one_out_max": 22.482,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "high_09:26": {
+          "offset_points": 14.451,
+          "leave_one_out_min": 14.381,
+          "leave_one_out_max": 14.482,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "high_09:27": {
+          "offset_points": 11.701,
+          "leave_one_out_min": 11.631,
+          "leave_one_out_max": 11.732,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "high_09:30": {
+          "offset_points": -7.799,
+          "leave_one_out_min": -7.869,
+          "leave_one_out_max": -7.768,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "high_09:31": {
+          "offset_points": -15.799,
+          "leave_one_out_min": -15.869,
+          "leave_one_out_max": -15.768,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "high_09:32": {
+          "offset_points": 1.201,
+          "leave_one_out_min": 1.131,
+          "leave_one_out_max": 1.232,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "opening_to_cut_high": {
+          "offset_points": -15.799,
+          "leave_one_out_min": -15.869,
+          "leave_one_out_max": -15.768,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "poi_lower": {
+          "offset_points": -0.299,
+          "leave_one_out_min": -0.369,
+          "leave_one_out_max": -0.268,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "poi_upper": {
+          "offset_points": -36.049,
+          "leave_one_out_min": -36.119,
+          "leave_one_out_max": -36.018,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "ifvg_926_upper": {
+          "offset_points": 22.701,
+          "leave_one_out_min": 22.631,
+          "leave_one_out_max": 22.732,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "ifvg_926_formation_high": {
+          "offset_points": 14.451,
+          "leave_one_out_min": 14.381,
+          "leave_one_out_max": 14.482,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "ifvg_926_triplet_high": {
+          "offset_points": 14.451,
+          "leave_one_out_min": 14.381,
+          "leave_one_out_max": 14.482,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "ifvg_931_upper": {
+          "offset_points": 19.451,
+          "leave_one_out_min": 19.381,
+          "leave_one_out_max": 19.482,
+          "strictly_above_all_fits": true,
+          "strictly_below_all_fits": false
+        },
+        "ifvg_931_formation_high": {
+          "offset_points": -15.799,
+          "leave_one_out_min": -15.869,
+          "leave_one_out_max": -15.768,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        },
+        "ifvg_931_triplet_high": {
+          "offset_points": -15.799,
+          "leave_one_out_min": -15.869,
+          "leave_one_out_max": -15.768,
+          "strictly_above_all_fits": false,
+          "strictly_below_all_fits": true
+        }
+      },
+      "entry_vs_trigger_close": {
+        "offset_points": 19.256,
+        "leave_one_out_min": 19.239,
+        "leave_one_out_max": 19.28,
+        "strictly_above_all_fits": true,
+        "strictly_below_all_fits": false
+      },
+      "target_vs_local_low": {
+        "offset_points": -3.822,
+        "leave_one_out_min": -3.869,
+        "leave_one_out_max": -3.721,
+        "strictly_above_all_fits": false,
+        "strictly_below_all_fits": true
+      },
+      "drawn_gross_reward_risk": 1.928105,
+      "source_stop_selected": null,
+      "source_target_selected": null,
+      "exact_price_certified": false
+    }
+  },
+  "historical_daily_definition": {
+    "internal": "daily_fvg",
+    "external": "daily_high_low",
+    "scope": "historical_2025_only",
+    "transferred_to_2026": false
+  },
+  "historical_stop_alternatives": [
+    "relevant_swing",
+    "ifvg_candle",
+    "poi_boundary"
+  ],
+  "definitive_2026_stop_selector": null,
+  "definitive_2026_dol_selector": null,
+  "source_fixed_rr": null,
+  "source_certified": false,
+  "feed_authenticated": false,
+  "raw_prices_published": false,
+  "execution_authorized": false,
+  "trade_signal": false
+}
