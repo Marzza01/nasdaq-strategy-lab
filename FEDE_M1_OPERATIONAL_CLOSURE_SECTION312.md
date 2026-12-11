@@ -51,3 +51,5 @@ Separate M1_BRACKET_PARTIAL_BE_V1 closes floor(n/2) contracts at the intermediat
 
 ## Section 317 — paired exposed cohort
 Predeclared first two complete paired eligible civil dates Sep16/17, 4 windows, same input and economics, one_each_session, fixed/BE/partial variants. 1680 bars, 96 candidates/80 cuts; all 17 evaluated cuts excluded across all modes. 52 late, 11 wick-only. Overlapping exclusions: sequence25, approach25, HTF21, target4, close4. Zero positions cannot establish strategy performance or compare management. 5 focused tests (2 new), full cohort runner passed. Next gate-level diagnosis of source vs engineering constraints, separate version if justified, no outcome-driven tuning. Exposed archive only; independent evaluation and live/demo remain pending.
+
+Section 318: source restriction audit and separately frozen eligibility V2; see FEDE_M1_POLICY_V2_SOURCE_AUDIT_SECTION318.md. V1 unchanged. 9 focused tests passed (5 new), exposed Aug17 1/2 eligible with documented higher-TF conflicts. No source label or P&L. V2 bracket/cohort integration remains next.
