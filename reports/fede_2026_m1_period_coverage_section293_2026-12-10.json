@@ -1,0 +1,420 @@
+{
+  "input_hashes": {
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f"
+  },
+  "parent_sha256": "4e53fb418061d3b4106b8a99aa0f1e4a27c93c22d4d8be01798e4c9c34e2ef4e",
+  "records": [
+    {
+      "symbol": "NQ",
+      "day": "2026-08-17",
+      "days": 5,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 5,
+      "eligible_triplets": 3,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "PWH": 1,
+        "PWL": 1,
+        "daily_fvg": 1
+      },
+      "daily_fvg_position_counts": {
+        "below": 1
+      },
+      "roll_flagged_references": 0,
+      "exclusions": []
+    },
+    {
+      "symbol": "NQ",
+      "day": "2026-08-17",
+      "days": 10,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 10,
+      "eligible_triplets": 8,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "PWH": 1,
+        "PWL": 1,
+        "daily_fvg": 3
+      },
+      "daily_fvg_position_counts": {
+        "below": 3
+      },
+      "roll_flagged_references": 0,
+      "exclusions": []
+    },
+    {
+      "symbol": "NQ",
+      "day": "2026-08-17",
+      "days": 20,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 20,
+      "eligible_triplets": 18,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "PWH": 1,
+        "PWL": 1,
+        "daily_fvg": 5
+      },
+      "daily_fvg_position_counts": {
+        "below": 5
+      },
+      "roll_flagged_references": 0,
+      "exclusions": []
+    },
+    {
+      "symbol": "NQ",
+      "day": "2026-08-20",
+      "days": 5,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 5,
+      "eligible_triplets": 3,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "daily_fvg": 1
+      },
+      "daily_fvg_position_counts": {
+        "above": 1
+      },
+      "roll_flagged_references": 0,
+      "exclusions": [
+        "previous_full_week_incomplete_or_roll_inside"
+      ]
+    },
+    {
+      "symbol": "NQ",
+      "day": "2026-08-20",
+      "days": 10,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 10,
+      "eligible_triplets": 8,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "PWH": 1,
+        "PWL": 1,
+        "daily_fvg": 3
+      },
+      "daily_fvg_position_counts": {
+        "above": 3
+      },
+      "roll_flagged_references": 0,
+      "exclusions": []
+    },
+    {
+      "symbol": "NQ",
+      "day": "2026-08-20",
+      "days": 20,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 20,
+      "eligible_triplets": 18,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "PWH": 1,
+        "PWL": 1,
+        "daily_fvg": 5
+      },
+      "daily_fvg_position_counts": {
+        "below": 1,
+        "intersects": 1,
+        "above": 3
+      },
+      "roll_flagged_references": 0,
+      "exclusions": []
+    },
+    {
+      "symbol": "NQ",
+      "day": "2026-09-16",
+      "days": 5,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 5,
+      "eligible_triplets": 1,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1
+      },
+      "daily_fvg_position_counts": {},
+      "roll_flagged_references": 0,
+      "exclusions": [
+        "previous_full_week_incomplete_or_roll_inside",
+        "daily_triplet_excluded:2026-09-14",
+        "daily_triplet_excluded:2026-09-15"
+      ]
+    },
+    {
+      "symbol": "NQ",
+      "day": "2026-09-16",
+      "days": 10,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 8,
+      "eligible_triplets": 2,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "daily_fvg": 1
+      },
+      "daily_fvg_position_counts": {
+        "intersects": 1
+      },
+      "roll_flagged_references": 1,
+      "exclusions": [
+        "previous_full_week_incomplete_or_roll_inside",
+        "daily_triplet_excluded:2026-09-07",
+        "daily_triplet_excluded:2026-09-08",
+        "daily_triplet_excluded:2026-09-09",
+        "daily_triplet_excluded:2026-09-10",
+        "daily_triplet_excluded:2026-09-14",
+        "daily_triplet_excluded:2026-09-15"
+      ]
+    },
+    {
+      "symbol": "NQ",
+      "day": "2026-09-16",
+      "days": 20,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 18,
+      "eligible_triplets": 12,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "daily_fvg": 2
+      },
+      "daily_fvg_position_counts": {
+        "below": 1,
+        "intersects": 1
+      },
+      "roll_flagged_references": 2,
+      "exclusions": [
+        "previous_full_week_incomplete_or_roll_inside",
+        "daily_triplet_excluded:2026-09-07",
+        "daily_triplet_excluded:2026-09-08",
+        "daily_triplet_excluded:2026-09-09",
+        "daily_triplet_excluded:2026-09-10",
+        "daily_triplet_excluded:2026-09-14",
+        "daily_triplet_excluded:2026-09-15"
+      ]
+    },
+    {
+      "symbol": "MNQ",
+      "day": "2026-08-17",
+      "days": 5,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 5,
+      "eligible_triplets": 3,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "PWH": 1,
+        "PWL": 1,
+        "daily_fvg": 1
+      },
+      "daily_fvg_position_counts": {
+        "below": 1
+      },
+      "roll_flagged_references": 0,
+      "exclusions": []
+    },
+    {
+      "symbol": "MNQ",
+      "day": "2026-08-17",
+      "days": 10,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 10,
+      "eligible_triplets": 8,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "PWH": 1,
+        "PWL": 1,
+        "daily_fvg": 3
+      },
+      "daily_fvg_position_counts": {
+        "below": 3
+      },
+      "roll_flagged_references": 0,
+      "exclusions": []
+    },
+    {
+      "symbol": "MNQ",
+      "day": "2026-08-17",
+      "days": 20,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 20,
+      "eligible_triplets": 18,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "PWH": 1,
+        "PWL": 1,
+        "daily_fvg": 5
+      },
+      "daily_fvg_position_counts": {
+        "below": 5
+      },
+      "roll_flagged_references": 0,
+      "exclusions": []
+    },
+    {
+      "symbol": "MNQ",
+      "day": "2026-08-20",
+      "days": 5,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 5,
+      "eligible_triplets": 3,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "daily_fvg": 1
+      },
+      "daily_fvg_position_counts": {
+        "above": 1
+      },
+      "roll_flagged_references": 0,
+      "exclusions": [
+        "previous_full_week_incomplete_or_roll_inside"
+      ]
+    },
+    {
+      "symbol": "MNQ",
+      "day": "2026-08-20",
+      "days": 10,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 10,
+      "eligible_triplets": 8,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "PWH": 1,
+        "PWL": 1,
+        "daily_fvg": 3
+      },
+      "daily_fvg_position_counts": {
+        "above": 3
+      },
+      "roll_flagged_references": 0,
+      "exclusions": []
+    },
+    {
+      "symbol": "MNQ",
+      "day": "2026-08-20",
+      "days": 20,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 20,
+      "eligible_triplets": 18,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "PWH": 1,
+        "PWL": 1,
+        "daily_fvg": 5
+      },
+      "daily_fvg_position_counts": {
+        "below": 1,
+        "intersects": 1,
+        "above": 3
+      },
+      "roll_flagged_references": 0,
+      "exclusions": []
+    },
+    {
+      "symbol": "MNQ",
+      "day": "2026-09-16",
+      "days": 5,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 5,
+      "eligible_triplets": 1,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1
+      },
+      "daily_fvg_position_counts": {},
+      "roll_flagged_references": 0,
+      "exclusions": [
+        "previous_full_week_incomplete_or_roll_inside",
+        "daily_triplet_excluded:2026-09-14",
+        "daily_triplet_excluded:2026-09-15"
+      ]
+    },
+    {
+      "symbol": "MNQ",
+      "day": "2026-09-16",
+      "days": 10,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 8,
+      "eligible_triplets": 2,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "daily_fvg": 1
+      },
+      "daily_fvg_position_counts": {
+        "intersects": 1
+      },
+      "roll_flagged_references": 1,
+      "exclusions": [
+        "previous_full_week_incomplete_or_roll_inside",
+        "daily_triplet_excluded:2026-09-07",
+        "daily_triplet_excluded:2026-09-08",
+        "daily_triplet_excluded:2026-09-09",
+        "daily_triplet_excluded:2026-09-10",
+        "daily_triplet_excluded:2026-09-14",
+        "daily_triplet_excluded:2026-09-15"
+      ]
+    },
+    {
+      "symbol": "MNQ",
+      "day": "2026-09-16",
+      "days": 20,
+      "status": "nominal_archive_geometry",
+      "completed_sessions": 18,
+      "eligible_triplets": 12,
+      "kinds": {
+        "PDH": 1,
+        "PDL": 1,
+        "PDCC": 1,
+        "daily_fvg": 2
+      },
+      "daily_fvg_position_counts": {
+        "below": 1,
+        "intersects": 1
+      },
+      "roll_flagged_references": 2,
+      "exclusions": [
+        "previous_full_week_incomplete_or_roll_inside",
+        "daily_triplet_excluded:2026-09-07",
+        "daily_triplet_excluded:2026-09-08",
+        "daily_triplet_excluded:2026-09-09",
+        "daily_triplet_excluded:2026-09-10",
+        "daily_triplet_excluded:2026-09-14",
+        "daily_triplet_excluded:2026-09-15"
+      ]
+    }
+  ],
+  "source_2025_definition_only": true,
+  "raw_prices_published": false,
+  "archive_contract_authenticated": false,
+  "source_selection_confirmed": false,
+  "execution_authorized": false
+}

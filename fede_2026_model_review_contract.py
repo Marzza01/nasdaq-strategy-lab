@@ -230,7 +230,7 @@ def htf_history_ranges(origin,days=5):
     return htf_history_plan(origin,days)["ranges"]
 
 
-def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None,include_objectives=False,include_session_prefix=False):
+def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None,include_objectives=False,include_session_prefix=False,include_period_parts=False):
     """Use existing HTF research variants on complete, causally bound bars.
 
     A supplied archive is not an authenticated provider or a source trend label.
@@ -305,6 +305,7 @@ def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None,includ
         source_trend=None,source_alignment=None,source_anchor=None,source_pivot_width=None,
         source_session_neighbor_policy=None,provider_authenticated=False,source_context_certified=False)
     if include_session_prefix:result["session_prefix"]=parts[-1] if history is not None else None
+    if include_period_parts:result["period_parts"]=parts if history is not None else None
     return result
 
 
