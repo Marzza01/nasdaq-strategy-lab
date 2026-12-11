@@ -48,3 +48,7 @@ Existing observer output now feeds a separate read-only M1 review projection, no
 ## Opening-relative liquidity chronology - section 261
 
 M1 projection now distinguishes first confirmed-pivot intersecting penetration before versus at/after the session open and its reclaim timing, gap chronology and reference identity. 2026 source mentions two highs in a worked example; no universal exact ranking or opening cutoff. Existing historical bridge 420 bars, 28 candidates, all abstain/review, 47 focused tests passed. Original observer history unchanged. Reference counts overlap across candidate cuts; no unique levels or source opportunities inferred. Next source-selected swing and opening sequence, then POI context. Data entitlement and native capture still blocked.
+
+## M1 opening POI integration - section 262
+
+Read-only M1 projection binds the exact observer prefix and reconstructs completed 5/15/30m POI zones, opening contacts, first invalidation and close-away comparators, plus liquidity-contact timing. Source example 17-Aug reproduced in NQ/MNQ: 30m FVG available 09:00, contact 09:30, later close away 09:31. Full offline bridge 420 bars, 28 candidates all abstain/review, 22 with valid-at-contact opening POI and later departure, 49 tests passed. Observer journal head unchanged. No new source certification; matrix v94. 120m warmup insufficient for full higher-timeframe context; no provider permission or demo.

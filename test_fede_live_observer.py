@@ -5,7 +5,7 @@ from fede_live_observer import Observer
 from fede_historical_geometry import events
 from fede_2026_frozen_synthetic_cohort import minute_bars
 from fede_2026_bound_context_review import digest
-from fede_2026_model_review_contract import observer_m1_review,opening_liquidity_geometry,SHARED,SPECIFIC
+from fede_2026_model_review_contract import observer_m1_review,opening_liquidity_geometry,opening_poi_geometry,bound_minute_prefix,SHARED,SPECIFIC
 
 def make(session="NY_AM"):
     return Observer(day=date(2026,10,1),session=session,feed_id="fixture",contract="MNQZ2026",input_kind="synthetic_test")
@@ -61,7 +61,7 @@ class M1ObserverReviewTests(unittest.TestCase):
         for i,prices in enumerate([(400,404,396,400),(410,414,408,412),(420,424,418,422),
                                   (422,425,402,420),(420,422,398,400),(400,404,396,400)],239):
             r=o.ingest(row(o,i,prices));prior=deepcopy(r)
-            projected=observer_m1_review(r)
+            projected=observer_m1_review(r,prefix_rows=o.rows)
             self.assertEqual(r,prior)
             self.assertEqual(len(projected),sum(len(x["candidate_geometry"]) for x in r["payload"]["observations"] if x["cadence"]==60))
             results.extend(projected)
@@ -71,6 +71,7 @@ class M1ObserverReviewTests(unittest.TestCase):
             self.assertEqual(set(x["source_conditions"].values()),{"unresolved"})
             self.assertEqual(x["status"],"abstain_or_review")
             self.assertIsNone(x["source_model"]);self.assertFalse(x["trade_signal"])
+            self.assertEqual(x["opening_poi"]["timeframes"],[5,15,30])
     def test_payload_tamper_and_promotion_rejected(self):
         o=make();r=o.ingest(row(o,0))
         r["payload"]["trade_signal"]=True
@@ -102,3 +103,34 @@ class OpeningLiquidityTests(unittest.TestCase):
             ctx={"liquidity_refs":[dict(ref=118,width=1,confirmed=119,side=1,penetration=pen,reclaim=reclaim)]}
             with self.assertRaisesRegex(ValueError,"chronology"):
                 opening_liquidity_geometry(cut=cut,completed_bars=123,side=-1,context=ctx,gap_index=120)
+
+class OpeningPOITests(unittest.TestCase):
+    def test_prefix_binding_rejects_future_and_tamper(self):
+        o=make()
+        for i in range(240):r=o.ingest(row(o,i))
+        self.assertEqual(len(bound_minute_prefix(r["payload"],o.rows,120)),120)
+        modified=deepcopy(o.rows);modified[0]["close_ticks"]+=1
+        for bad in (modified,o.rows[:-1],o.rows+[o.rows[-1]]):
+            with self.assertRaisesRegex(ValueError,"prefix identity"):
+                bound_minute_prefix(r["payload"],bad,120)
+    def test_source_example_30m_comparator(self):
+        from datetime import datetime
+        from fede_2026_asia_pm_candidates import DATA,load,contiguous
+        from fede_2026_source_schedule import NY
+        from fede_b2026_bracket_replay import Bar
+        start=datetime(2026,8,17,7,30,tzinfo=NY)
+        cut=datetime(2026,8,17,9,33,tzinfo=NY)
+        opening=datetime(2026,8,17,9,30,tzinfo=NY)
+        for symbol in ("NQ","MNQ"):
+            raw=contiguous(load(DATA.with_name(symbol+"_1m_sample.csv")),start,123)
+            self.assertIsNotNone(raw)
+            bars=[Bar(b["timestamp"],b["open"],b["high"],b["low"],b["close"]) for b in raw]
+            refs=dict(opening=opening.isoformat(),references=[dict(penetration_phase="at_or_after_open",penetration_bar_start=opening.isoformat())])
+            result=opening_poi_geometry(bars=bars,cut=cut,side=-1,opening_refs=refs)
+            z=next(z for z in result["zones"] if z["timeframe_minutes"]==30 and datetime.fromisoformat(z["formation_available_at"])==datetime(2026,8,17,9,tzinfo=NY))
+            self.assertEqual(datetime.fromisoformat(z["opening_contact_bar"]),opening)
+            self.assertEqual(datetime.fromisoformat(z["later_close_away_bar"]),opening+timedelta(minutes=1))
+            self.assertEqual(z["liquidity_contact_relations"]["same_bar"],1)
+            self.assertFalse(z["source_selected"])
+            self.assertFalse(result["intrabar_order_known"])
+            self.assertIsNone(result["source_poi_selected"])

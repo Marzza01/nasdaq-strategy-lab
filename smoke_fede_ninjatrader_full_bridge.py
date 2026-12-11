@@ -13,7 +13,7 @@ from fede_2026_bound_context_review import digest
 from fede_2026_model_review_contract import observer_m1_review
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section261_2026-12-10.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section262_2026-12-10.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -62,6 +62,7 @@ def build():
             recovered=s._recovery_history();final=s.status()
             if [r["payload"]["recovered_bars"] for r in recovered]!=[240,6]:raise ValueError("Recovery history")
             rows=[json.loads(x[0]) for x in s.db.execute("SELECT output FROM observer_events ORDER BY seq")]
+            inputs=list(s.observer.rows)
             if len(rows)!=420:raise ValueError("Missing bars")
         with ObserverStore(db,**cfg) as s:
             if s.status()!=final or s._recovery_history()!=recovered:raise ValueError("Final reopen mismatch")
@@ -71,9 +72,9 @@ def build():
                 cut=datetime.fromisoformat(e["available_at"])
                 if t.start<=cut<t.end:expected.setdefault((sec,e["available_at"]),[]).append(e)
         actual={};candidates=Counter();m1=[]
-        for r in rows:
+        for n,r in enumerate(rows,1):
             p=r["payload"]
-            m1.extend(observer_m1_review(r))
+            m1.extend(observer_m1_review(r,prefix_rows=inputs[:n]))
             if p["execution_authorized"] or p["trade_signal"] or p["live_feed_connected"]:raise ValueError("Invalid promotion")
             for x in p["observations"]:
                 k=(x["cadence"],p["cut"])
@@ -94,6 +95,8 @@ def build():
         m1_geometry_counts=dict(Counter(k for x in m1 for k,v in x["geometry"].items() if v is True)),
         m1_opening_liquidity_counts=dict(Counter(k for x in m1 for k,v in x["opening_liquidity"].items() if v is True)),
         m1_opening_reference_count=sum(len(x["opening_liquidity"]["references"]) for x in m1),
+        m1_opening_poi_counts=dict(Counter(k for x in m1 for k,v in x["opening_poi"].items() if v is True)),
+        m1_poi_zone_associations_by_minutes=dict(Counter(str(z["timeframe_minutes"]) for x in m1 for z in x["opening_poi"]["zones"])),
         m1_review_sha256=digest(m1),m1_source_selected=0,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,

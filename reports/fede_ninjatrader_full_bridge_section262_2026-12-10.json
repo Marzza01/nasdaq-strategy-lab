@@ -1,0 +1,74 @@
+{
+  "scope": "offline historical fixture through file-spool supervisor and persistent observer",
+  "day": "2026-09-16",
+  "session": "NY_AM",
+  "manifest_sha256": "26fb999da62a64b8f8af3499d9be6382a3230bdfca7043ea7f8fe04a04518ffb",
+  "tape_sha256": "210b1c74ec1c7d8662fe8ed402189fb5137589e3a24d5241e51a58314728cdeb",
+  "accepted_bars": 420,
+  "historical_warmup_bars": 240,
+  "interruption_recovered_bars": 6,
+  "ordinary_fixture_bars": 174,
+  "supervisor_states": {
+    "recovered": 2,
+    "accepted": 174,
+    "awaiting_backfill": 1,
+    "complete": 1
+  },
+  "cadence_outputs": 270,
+  "geometry_events": 730,
+  "candidate_geometry_counts": {
+    "30": 58,
+    "60": 28
+  },
+  "restart_verified": true,
+  "m1_review_candidates": 28,
+  "m1_review_abstentions": 28,
+  "m1_source_conditions_unresolved": {
+    "liquidity_selection": 28,
+    "poi_reaction": 28,
+    "ifvg_invalidation": 28,
+    "target_selection": 28,
+    "path_clarity": 28,
+    "htf_context_reviewed": 28,
+    "opening_manipulation": 28
+  },
+  "m1_geometry_counts": {
+    "prior_reclaim": 28,
+    "same_bar_reclaim": 14,
+    "target_candidate": 28,
+    "prior_poi_contact": 11
+  },
+  "m1_opening_liquidity_counts": {
+    "any_opening_penetration": 28,
+    "any_opening_penetration_reclaimed": 28,
+    "any_preopening_penetration_reclaimed_after_open": 9
+  },
+  "m1_opening_reference_count": 1341,
+  "m1_opening_poi_counts": {
+    "any_valid_opening_contact": 22,
+    "any_later_departure": 22,
+    "any_same_bar_close_away": 1
+  },
+  "m1_poi_zone_associations_by_minutes": {
+    "5": 51,
+    "15": 28,
+    "30": 3
+  },
+  "m1_review_sha256": "bf2ed5d39c58deef3924baee89358ca5e9c12967ad34a7e71bfbe6dd6a594792",
+  "m1_source_selected": 0,
+  "recovery_hashes": [
+    "6287fcc3488a5849171f5287c0737e6fc052df8b8359bcd20f8b5faf849fc1b3",
+    "2ef49eb17ec69970e6b3e06b9104e8c2ede2133aeda4d76e0005baa17364ac29"
+  ],
+  "head_sha256": "74c1acbf8f172d52fecfaf31131fb7f26ef59dc3cddfb450b2d56355bff8e3d4",
+  "actual_contract_authenticated": false,
+  "receipt_clock_simulated": true,
+  "fixture_files_generated_from_archive": true,
+  "native_exporter_compiled": false,
+  "ninjatrader_installed_or_running_verified": false,
+  "provider_entitlement_verified": false,
+  "live_feed_connected": false,
+  "demo_connected": false,
+  "execution_authorized": false,
+  "prospective_trades": 0
+}

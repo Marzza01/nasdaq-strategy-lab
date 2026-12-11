@@ -26,10 +26,11 @@ def liquidity(bars,ev):
             confirmed=i,penetration=j,reclaim=k))
     return out
 
-def zones(bars,sec):
-    """Aligned completed 5m/15m FVG candidates; first overlap and close beyond."""
+def zones(bars,sec,timeframes=(5,15)):
+    """Aligned completed FVG candidates; default preserves historical schema."""
+    if any(type(tf) is not int or tf not in (5,15,30) for tf in timeframes):raise ValueError("Unsupported POI cadence")
     out=[]
-    for tf in (5,15):
+    for tf in timeframes:
         n=tf*60//sec;step=timedelta(seconds=sec)
         if bars and (bars[0].start.minute%tf or bars[0].start.second):
             raise ValueError("Unaligned higher cadence origin")

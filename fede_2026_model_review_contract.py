@@ -132,7 +132,76 @@ def opening_liquidity_geometry(*,cut,completed_bars,side,context,gap_index):
         intrabar_order_known=False,universal_opening_cutoff_defined=False)
 
 
-def observer_m1_review(output):
+def bound_minute_prefix(payload,rows,completed_bars):
+    """Reconstruct only the exact normalized prefix committed by the observer."""
+    from fede_2026_bound_context_review import digest
+    from fede_b2026_bracket_replay import Bar
+    from fede_2026_frozen_synthetic_cohort import minute_bars
+    if len(rows)!=2*completed_bars or digest(rows)!=payload["prefix_sha256"]:
+        raise ValueError("M1 prefix identity mismatch")
+    cut=stamp(datetime.fromisoformat(payload["cut"]))
+    origin=cut-timedelta(minutes=completed_bars)
+    bars=[]
+    for i,r in enumerate(rows):
+        t=stamp(datetime.fromisoformat(r["start"]))
+        received=stamp(datetime.fromisoformat(r["received_at"]))
+        if t!=origin+timedelta(seconds=30*i) or received>stamp(datetime.fromisoformat(payload["received_at"])) or received<t+timedelta(seconds=30):
+            raise ValueError("Invalid M1 prefix chronology")
+        o,h,l,c=(r[k] for k in ("open_ticks","high_ticks","low_ticks","close_ticks"))
+        if any(type(x) is not int or x<=0 for x in (o,h,l,c)) or not l<=min(o,c)<=max(o,c)<=h:
+            raise ValueError("Invalid M1 prefix prices")
+        bars.append(Bar(t,o/4,h/4,l/4,c/4))
+    return minute_bars(bars)
+
+
+def opening_poi_geometry(*,bars,cut,side,opening_refs):
+    """Completed 5/15/30m zones, contact and departure; no source selection.
+
+    Compare first contact and renewed opening contact separately. Close away
+    from a zone is an engineering comparator, not Fede's certified reaction.
+    """
+    from fede_historical_context import zones
+    if not bars or side not in (-1,1):raise ValueError("Invalid POI prefix")
+    origin=bars[0].start
+    if any(b.start!=origin+timedelta(minutes=i) for i,b in enumerate(bars)) or origin+timedelta(minutes=len(bars))!=cut:
+        raise ValueError("POI prefix does not end at cutoff")
+    opening=stamp(datetime.fromisoformat(opening_refs["opening"]))
+    refs=opening_refs["references"]
+    penetrations=[stamp(datetime.fromisoformat(r["penetration_bar_start"])) for r in refs
+        if r["penetration_phase"]=="at_or_after_open"]
+    out=[]
+    def when(i):
+        return bars[i].start.isoformat() if i is not None else None
+    for z in zones(bars,60,(5,15,30)):
+        if z["side"]!=side:continue
+        f=z["formed"];first=z["overlap"];invalid=z["strict_beyond"]
+        touch=next((i for i in range(f+1,len(bars)) if bars[i].start>=opening
+            and bars[i].low<=z["upper"] and bars[i].high>=z["lower"]),None)
+        away=lambda i: bars[i].close>z["upper"] if side==1 else bars[i].close<z["lower"]
+        same=touch is not None and away(touch) and (invalid is None or touch<invalid)
+        depart=next((i for i in range(touch+1,len(bars)) if away(i) and (invalid is None or i<invalid)),None) if touch is not None else None
+        active=touch is not None and (invalid is None or touch<invalid)
+        relations={k:0 for k in ("penetration_before_contact","same_bar","penetration_after_contact")}
+        if active:
+            for t in penetrations:
+                k="penetration_before_contact" if t<bars[touch].start else "same_bar" if t==bars[touch].start else "penetration_after_contact"
+                relations[k]+=1
+        out.append(dict(timeframe_minutes=z["tf"],formation_available_at=(bars[f].start+timedelta(minutes=1)).isoformat(),
+            first_contact_bar=when(first),opening_contact_bar=when(touch),
+            preopening_contact=first is not None and bars[first].start<opening,
+            valid_at_opening_contact=active,strict_close_beyond_bar=when(invalid),
+            same_bar_close_away=same,later_close_away_bar=when(depart),
+            invalidated_by_cut=invalid is not None,liquidity_contact_relations=relations,
+            source_selected=False))
+    return dict(zones=out,coverage_minutes=len(bars),timeframes=[5,15,30],
+        source_poi_selected=None,source_reaction_certified=False,intrabar_order_known=False,
+        any_valid_opening_contact=any(z["valid_at_opening_contact"] for z in out),
+        any_valid_30m_opening_contact=any(z["timeframe_minutes"]==30 and z["valid_at_opening_contact"] for z in out),
+        any_later_departure=any(z["later_close_away_bar"] is not None for z in out),
+        any_same_bar_close_away=any(z["same_bar_close_away"] for z in out))
+
+
+def observer_m1_review(output,*,prefix_rows=None):
     """Read-only M1 decision projection of a verified observer output.
 
     Geometry is evidence for review, not a source assertion. Does not modify
@@ -151,6 +220,7 @@ def observer_m1_review(output):
     records=[];seen=set()
     for obs in p["observations"]:
         if obs["cadence"]!=60:continue
+        minute_prefix=bound_minute_prefix(p,prefix_rows,obs["completed_bars"]) if obs["candidate_geometry"] and prefix_rows is not None else None
         for c in obs["candidate_geometry"]:
             i=c["identity"]
             if (i["cadence"]!=60 or i["cut"]!=p["cut"] or
@@ -162,14 +232,16 @@ def observer_m1_review(output):
             ctx=c["context"]
             gate=review(decision=cut,opportunities=dict.fromkeys(MODELS),
                 trade_taken=None,day_suitable=None,conditions={},trigger_seconds=60,coverage=None)
+            opening=opening_liquidity_geometry(cut=cut,completed_bars=obs["completed_bars"],
+                side=i["side"],context=ctx,gap_index=i["gap_index"])
             records.append(dict(record_id=c["record_id"],observer_payload_sha256=output["payload_sha256"],
                 decision_cut=p["cut"],received_at=p["received_at"],input_kind=p["input_kind"],
                 receipt_delay_seconds=p["receipt_delay_seconds"],review_scope="M1_candidate_only",
                 geometry=dict(prior_reclaim=ctx["prior_reclaim"],same_bar_reclaim=ctx["same_bar_reclaim"],
                     prior_poi_contact=ctx["prior_poi_contact"],same_bar_poi_contact=ctx["same_bar_poi_contact"],
                     target_candidate=bool(ctx["target_refs"]),comparators=list(c["comparators"])),
-                opening_liquidity=opening_liquidity_geometry(cut=cut,completed_bars=obs["completed_bars"],
-                    side=i["side"],context=ctx,gap_index=i["gap_index"]),
+                opening_liquidity=opening,
+                opening_poi=opening_poi_geometry(bars=minute_prefix,cut=cut,side=i["side"],opening_refs=opening) if minute_prefix is not None else None,
                 source_conditions=gate["condition_states"]["M1"],blockers=gate["blockers"],
                 status=gate["status"],source_model=None,source_opportunity=None,
                 execution_authorized=False,trade_signal=False))

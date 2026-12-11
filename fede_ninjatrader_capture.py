@@ -23,7 +23,7 @@ def main():
         for _ in range(a.steps):
             r=q.step()
             # Only ordinary accepted observations; recovered intervals are not timely decisions.
-            reviews=observer_m1_review(r["observation"]) if r["status"]=="accepted" else []
+            reviews=observer_m1_review(r["observation"],prefix_rows=s.observer.rows) if r["status"]=="accepted" else []
             print(json.dumps(dict(status=r["status"],accepted_bars=s.count,halt=s.halt,
                 m1_review_candidates=len(reviews),m1_source_selected=0,
                 live_feed_authenticated=False,execution_authorized=False)),flush=True)
