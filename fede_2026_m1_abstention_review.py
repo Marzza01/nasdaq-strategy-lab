@@ -30,9 +30,11 @@ def review(*,output,prefix_rows,record_id,context_packet=None,plan=None,selectio
     row=matches[0];cut=datetime.fromisoformat(row["decision_cut"])
     ladders={k:v for k,v in row["objective_ladders"].items() if v is not None and datetime.fromisoformat(v["cut"])==cut}
     geometry=[];missing=[];reported=[];economics=None;budget=None;manual=None;objective=None;risk=None
-    if not row["opening_liquidity"]["any_opening_penetration"]:geometry.append("opening_penetration_not_observed")
-    if not row["opening_poi"]["any_valid_opening_contact"]:geometry.append("valid_opening_poi_contact_not_observed")
-    if not any(row["opening_sequence"]["summary"][k.removesuffix("_observed_at")]["all_completed_before_trigger_bar"] for k in ladders):
+    expanded=row.get("expanded_opening_context")
+    opening_context=expanded if expanded is not None else row
+    if not opening_context["opening_liquidity"]["any_opening_penetration"]:geometry.append("opening_penetration_not_observed")
+    if not opening_context["opening_poi"]["any_valid_opening_contact"]:geometry.append("valid_opening_poi_contact_not_observed")
+    if not any(opening_context["opening_sequence"]["summary"][k.removesuffix("_observed_at")]["all_completed_before_trigger_bar"] for k in ladders):
         geometry.append("prior_completed_joint_sequence_not_observed_at_current_trigger")
     if row["ifvg_chronology"]["first_strict_close_observed_at"] is None:geometry.append("strict_close_not_observed")
     if not any(v["level_count"] for v in ladders.values()):geometry.append("forward_point_reference_not_inventoried")
@@ -71,7 +73,8 @@ def review(*,output,prefix_rows,record_id,context_packet=None,plan=None,selectio
     return dict(record_id=record_id,observer_payload_sha256=output["payload_sha256"],cut=row["decision_cut"],
         status="abstain_or_review",observer_blockers=row["blockers"],
         source_condition_states=source,manual_condition_evidence=supplied,
-        geometry_diagnostics=geometry,missing_declarations=missing,reported_review_blockers=list(dict.fromkeys(reported)),
+        geometry_diagnostics=geometry,opening_diagnostic_scope="bound_current_session" if expanded is not None else "observer_prefix",
+        missing_declarations=missing,reported_review_blockers=list(dict.fromkeys(reported)),
         reported_budget_status=budget,declared_economics=economics,
         objective_declaration_sha256=None if objective is None else objective["objective_declaration_sha256"],
         geometry_absence_not_source_rejection=True,manual_evidence_not_independently_authenticated=True,

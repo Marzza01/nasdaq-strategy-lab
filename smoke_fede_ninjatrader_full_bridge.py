@@ -14,7 +14,7 @@ from fede_2026_model_review_contract import observer_m1_review,htf_history_range
 from fede_2026_asia_pm_candidates import DATA,load,contiguous
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section277_2026-12-10.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section289_2026-12-10.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -174,6 +174,14 @@ def build():
             ("level_count","reference_count","local_htf_coincident_levels","all_threshold_unobserved_levels")})
             for k in ("first_wick_observed_at","first_strict_close_observed_at")
             for ls in [[x["objective_ladders"][k] for x in m1 if x["objective_ladders"][k] is not None]]},
+        expanded_opening_counts=dict(
+            records=len([x for x in m1 if "expanded_opening_context" in x]),
+            prepended_minutes=sorted({x["expanded_opening_context"]["prepended_minutes"] for x in m1}),
+            **{k:dict(
+                reduced_prior_completed_records=sum(x["opening_sequence"]["summary"][k]["all_completed_before_trigger_bar"]>0 for x in m1),
+                expanded_prior_completed_records=sum(x["expanded_opening_context"]["opening_sequence"]["summary"][k]["all_completed_before_trigger_bar"]>0 for x in m1),
+                expanded_pair_associations=sum(x["expanded_opening_context"]["opening_sequence"]["summary"][k]["pair_count"] for x in m1))
+                for k in ("first_wick","first_strict_close")}),
         m1_review_sha256=digest(m1),m1_source_selected=0,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,

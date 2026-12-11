@@ -230,7 +230,7 @@ def htf_history_ranges(origin,days=5):
     return htf_history_plan(origin,days)["ranges"]
 
 
-def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None,include_objectives=False):
+def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None,include_objectives=False,include_session_prefix=False):
     """Use existing HTF research variants on complete, causally bound bars.
 
     A supplied archive is not an authenticated provider or a source trend label.
@@ -294,7 +294,7 @@ def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None,includ
     if include_objectives and history is not None:
         from fede_2026_m1_htf_objectives import inventory
         objective_inventory=inventory(parts,cut,("session18","civil00"),include_all=True)
-    return dict(scope=scope,history_sha256=history_hash,prior_complete_sessions=len(parts)-1,
+    result=dict(scope=scope,history_sha256=history_hash,prior_complete_sessions=len(parts)-1,
         objective_inventory=objective_inventory,
         history_coverage=coverage,roll_boundary_present=bool(plan and plan["roll_boundaries"]),
         archive_roll_adjustments_unknown=scope=="continuous_archive_unverified_contract",
@@ -304,6 +304,8 @@ def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None,includ
         all_4h_variants_sufficient=history is not None and all(v["state"]!="insufficient" for k,v in variants.items() if k.startswith("240m_")),
         source_trend=None,source_alignment=None,source_anchor=None,source_pivot_width=None,
         source_session_neighbor_policy=None,provider_authenticated=False,source_context_certified=False)
+    if include_session_prefix:result["session_prefix"]=parts[-1] if history is not None else None
+    return result
 
 
 def m1_ifvg_chronology(*,bars,cut,candidate):
@@ -714,8 +716,9 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
         if obs["cadence"]!=60:continue
         minute_prefix=bound_minute_prefix(p,prefix_rows,obs["completed_bars"]) if obs["candidate_geometry"] and prefix_rows is not None else None
         htf=htf_context_geometry(payload=p,minute_prefix=minute_prefix,prefix_rows=prefix_rows,history=htf_history,
-            include_objectives=True) if minute_prefix is not None else None
+            include_objectives=True,include_session_prefix=True) if minute_prefix is not None else None
         inventory=htf.pop("objective_inventory") if htf is not None else None
+        session_prefix=htf.pop("session_prefix") if htf is not None else None
         for c in obs["candidate_geometry"]:
             i=c["identity"]
             if (i["cadence"]!=60 or i["cut"]!=p["cut"] or
@@ -758,6 +761,11 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
                 source_conditions=gate["condition_states"]["M1"],blockers=gate["blockers"],
                 status=gate["status"],source_model=None,source_opportunity=None,
                 execution_authorized=False,trade_signal=False))
+            if session_prefix is not None:
+                from fede_2026_m1_session_opening_context import project as expanded_opening
+                records[-1]["expanded_opening_context"]=expanded_opening(current_session=session_prefix,
+                    minute_prefix=minute_prefix,cut=cut,candidate=c,chronology=chronology,
+                    history_sha256=htf["history_sha256"],history_available_at=htf_history["payload"]["available_at"])
     return records
 
 
