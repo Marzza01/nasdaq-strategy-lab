@@ -130,3 +130,5 @@ Section 300: 13 positive volume differences (+67 contracts) across 51 paired win
 Section 301: read-only capture --preflight and shared pre-SQLite startup checks, 17 focused tests passed (4 new). Local declarations/path/calendar/fault checks only, no history/DB content or native/provider/demo authentication. No full bridge rerun, actual capture or orders. Provider permission and source evidence blockers unchanged.
 
 Section 302: optional HTF history preflight shares main review validator, rejects malformed/foreign/future/incomplete packets before DB creation and checks digest on re-read; capture excludes history from cuts before declared availability. 21 focused tests passed (3 new). Declared availability and contract remain unverified externally; no native/live/demo or full bridge rerun. Matrix v94 unchanged.
+
+Section 303: existing v2 rollback-journal database read-only preflight, replay and recovery-chain validation, checkpoint comparison before adapter construction. 26 focused tests passed (3 new); no actual capture, full bridge rerun or native/demo authentication. WAL/v1 require separate reconciliation; no automatic repair.

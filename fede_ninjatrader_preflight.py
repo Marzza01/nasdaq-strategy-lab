@@ -33,6 +33,16 @@ def inspect(*,day,session,contract,db,spool,permission_path,permission,now,histo
     if clock(datetime.fromisoformat(permission["expires_at"]))<o.end:
         blockers.append("declared_permission_expires_before_session_end")
     if now>=o.end and not paths["db"].exists():blockers.append("session_ended_without_existing_database")
+    db_snapshot=None
+    if paths["db"].exists():
+        from fede_live_observer_store import ObserverStore
+        db_snapshot=ObserverStore.inspect_existing(paths["db"],day=day,session=session,
+            feed_id=FEED,contract=contract,input_kind="external_unverified")
+        if db_snapshot["halt"] is not None and db_snapshot["halt"] not in ("transport:disconnected","transport:stale_data"):
+            blockers.append("database_requires_manual_reconciliation")
+        if any(v is not None and clock(datetime.fromisoformat(v))>now for v in
+                (db_snapshot["last_received_at"],db_snapshot["last_recovery_at"])):
+            blockers.append("database_receipt_clock_ahead")
     history_hash=None;history_minutes=None;history_available_at=None
     if history_path is not None:
         history=strict_json(paths["history"].read_text(encoding="utf-8"))
@@ -43,7 +53,8 @@ def inspect(*,day,session,contract,db,spool,permission_path,permission,now,histo
     phase="before_prefix" if now<o.prefix_start else "session_ended" if now>=o.end else "capture_interval"
     return dict(day=day.isoformat(),session=session,contract=contract,config_sha256=o.config_sha256,
         prefix_start=o.prefix_start.isoformat(),start=o.start.isoformat(),end=o.end.isoformat(),
-        phase=phase,existing_database=paths["db"].exists(),history_file_present=history_path is not None,
+        phase=phase,existing_database=db_snapshot is not None,database_snapshot=db_snapshot,
+        database_content_validated=db_snapshot is not None,history_file_present=history_path is not None,
         history_content_validated=history_hash is not None,history_sha256=history_hash,
         history_minutes=history_minutes,history_declared_available_at=history_available_at,
         permission_declaration_checked=True,provider_entitlement_verified=False,

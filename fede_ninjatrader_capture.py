@@ -32,7 +32,11 @@ def main():
     if a.htf_history is not None and (not isinstance(history,dict) or set(history)!={"payload","payload_sha256"}
             or digest(history["payload"])!=checked["history_sha256"] or history["payload_sha256"]!=checked["history_sha256"]):
         raise ValueError("HTF history changed after preflight")
+    expected=checked["database_snapshot"]
+    if a.db.exists()!=(expected is not None):raise ValueError("Database existence changed after preflight")
     with ObserverStore(a.db,day=a.day,session=a.session,feed_id=FEED,contract=a.contract,input_kind="external_unverified") as s:
+        if expected is not None and s.resume_snapshot()!=expected:
+            raise ValueError("Database checkpoint changed after preflight")
         transport=NinjaTraderSpool(s,a.spool,permission=permission,now=now)
         q=Supervisor(s,transport,now=now)
         for _ in range(a.steps):

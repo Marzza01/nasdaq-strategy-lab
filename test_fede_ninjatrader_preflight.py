@@ -121,3 +121,61 @@ class PreflightTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"changed after preflight"):main()
             store.assert_not_called()
         self.assertFalse(self.db.exists())
+
+    def make_database(self):
+        from fede_live_observer_store import ObserverStore
+        with ObserverStore(self.db,day=self.args["day"],session="NY_AM",feed_id=FEED,
+                contract="MNQZ2026",input_kind="external_unverified") as s:
+            t=s.observer.prefix_start
+            s.ingest(dict(start=t,received_at=t+timedelta(seconds=30),feed_id=FEED,
+                contract="MNQZ2026",open_ticks=400,high_ticks=404,low_ticks=396,close_ticks=400,volume=3))
+            s.halt_transport("stale_data")
+            close=t+timedelta(seconds=60)
+            s.recover([dict(close_at=close.isoformat(),received_at=close.isoformat(),feed_id=FEED,
+                contract="MNQZ2026",open_ticks=400,high_ticks=404,low_ticks=396,close_ticks=400,
+                volume=3,seconds=30,finalized=True)],now=close,evidence_ref="synthetic_only")
+            return s.resume_snapshot(),close
+    def test_database_readonly_recovery_and_clock(self):
+        expected,close=self.make_database()
+        before=self.db.read_bytes()
+        r=inspect(**dict(self.args,now=close))
+        self.assertTrue(r["database_content_validated"])
+        self.assertEqual(r["database_snapshot"],expected)
+        self.assertEqual(expected["accepted_bars"],2)
+        self.assertEqual(expected["recovery_count"],1)
+        self.assertEqual(self.db.read_bytes(),before)
+        self.assertEqual(list(self.root.glob("capture.db*")),[self.db])
+        r=inspect(**dict(self.args,now=close-timedelta(seconds=1)))
+        self.assertIn("database_receipt_clock_ahead",r["blockers"])
+        self.assertEqual(self.db.read_bytes(),before)
+    def test_database_corruption_foreign_and_sidecar(self):
+        import sqlite3
+        _,close=self.make_database()
+        args=dict(self.args,now=close)
+        with self.assertRaisesRegex(ValueError,"configuration mismatch"):
+            inspect(**dict(args,day=date(2026,12,9)))
+        side=self.root/"capture.db-journal";side.touch()
+        with self.assertRaisesRegex(ValueError,"sidecar"):inspect(**args)
+        side.unlink()
+        from contextlib import closing
+        with closing(sqlite3.connect(self.db)) as c:
+            with c:c.execute("UPDATE observer_events SET row_hash='bad' WHERE seq=1")
+        before=self.db.read_bytes()
+        with self.assertRaisesRegex(ValueError,"journal integrity"):inspect(**args)
+        self.assertEqual(self.db.read_bytes(),before)
+    def test_database_halt_and_changed_checkpoint(self):
+        from fede_live_observer_store import ObserverStore
+        _,close=self.make_database()
+        cfg=dict(day=self.args["day"],session="NY_AM",feed_id=FEED,contract="MNQZ2026",input_kind="external_unverified")
+        argv=["capture","--db",str(self.db),"--spool",str(self.spool),"--permission",str(self.permission),
+            "--day","2026-12-10","--session","NY_AM","--contract","MNQZ2026","--steps","1"]
+        def mutate(**kw):
+            r=inspect(**kw)
+            with ObserverStore(self.db,**cfg) as s:s.halt_transport("invalid_platform_message")
+            return r
+        with patch("fede_ninjatrader_capture.datetime") as dt,patch("fede_ninjatrader_capture.NinjaTraderSpool") as spool,patch("fede_ninjatrader_preflight.inspect",side_effect=mutate),patch.object(sys,"argv",argv):
+            dt.now.return_value=close
+            with self.assertRaisesRegex(ValueError,"checkpoint changed"):main()
+            spool.assert_not_called()
+        r=inspect(**dict(self.args,now=close))
+        self.assertIn("database_requires_manual_reconciliation",r["blockers"])

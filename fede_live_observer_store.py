@@ -51,6 +51,43 @@ class ObserverStore:
         except BaseException:
             if self.db.in_transaction:self.db.rollback()
             self.db.close();raise
+    @classmethod
+    def inspect_existing(cls,path,*,day,session,feed_id,contract,input_kind):
+        """Read-only snapshot; replay existing v2 journal without initialization or migration."""
+        p=Path(path).resolve(strict=True)
+        if not p.is_file():raise ValueError("Existing observer database required")
+        with p.open("rb") as f:header=f.read(100)
+        # Only clean rollback-journal files are supported by this preflight.
+        # WAL/hot journals require explicit offline reconciliation, not immutable reads.
+        if len(header)!=100 or header[:16]!=b"SQLite format 3\x00" or header[18:20]!=b"\x01\x01":
+            raise ValueError("Expected rollback-journal SQLite database")
+        if any(Path(str(p)+suffix).exists() for suffix in ("-wal","-shm","-journal")):
+            raise ValueError("Database sidecar present; close writer and reconcile")
+        s=cls.__new__(cls)
+        s.observer=Observer(day=day,session=session,feed_id=feed_id,contract=contract,input_kind=input_kind)
+        s.poisoned=False
+        s.db=sqlite3.connect(p.as_uri()+"?mode=ro",uri=True,timeout=5,isolation_level=None)
+        try:
+            s.db.execute("PRAGMA query_only=ON")
+            s.db.execute("BEGIN")
+            if s.db.execute("PRAGMA user_version").fetchone()[0]!=2:
+                raise ValueError("Read-only inspection requires existing v2 journal")
+            if s.db.execute("PRAGMA quick_check").fetchall()!=[("ok",)]:
+                raise ValueError("SQLite quick check failed")
+            s.head,s.count,s.halt=s._restore()
+            return s.resume_snapshot()
+        finally:
+            s.db.close()
+
+    def resume_snapshot(self):
+        if self._meta()!=(self.head,self.count,self.halt):raise ValueError("Observer checkpoint changed")
+        recoveries=self._recovery_history()
+        last_recovery=recoveries[-1]["payload"]["observed_at"] if recoveries else None
+        return dict(head_sha256=self.head,accepted_bars=self.count,halt=self.halt,
+            last_received_at=self.observer.last_received.isoformat() if self.observer.last_received else None,
+            recovery_count=len(recoveries),last_recovery_at=last_recovery,
+            recovery_head_sha256=recoveries[-1]["recovery_sha256"] if recoveries else None)
+
     def close(self):self.db.close()
     def __enter__(self):return self
     def __exit__(self,*exc):self.close()
