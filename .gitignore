@@ -59,3 +59,12 @@ Fede/Bootcamp_50_Lessons/BOOTCAMP_50_LECCIONES_TRANSCRIPCIONES_2026-12-07.zip
 !Fede/Source_Library/IFVG_Playlist_2024/*.json
 !Fede/Source_Library/IFVG_Playlist_2024/*.csv
 !Fede/Source_Library/IFVG_Playlist_2024/*.md
+
+# Local M1 evidence and restored SQLite pairs (including WAL sidecars)
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.db-wal
+*.db-shm
+*.db-journal
