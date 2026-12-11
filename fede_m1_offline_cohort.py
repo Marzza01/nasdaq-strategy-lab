@@ -36,7 +36,7 @@ def summary(nets):
         flats=sum(n==0 for n in values),net_usd=float(equity),
         closed_position_drawdown_usd=float(dd),win_rate=float(sum(n>0 for n in values)/len(values)) if values else None)
 
-def replay(t,raw,budgets):
+def replay(t,raw,budgets,*,policy_version="v1"):
     o=Observer(day=t.day,session=t.session,feed_id="historical_archive_fixture",contract=SPEC["contract"],input_kind="offline_replay")
     if (o.prefix_start,o.start,o.end)!=(t.prefix_start,t.start,t.end):raise ValueError("Tape clock mismatch")
     h=history_for(o,raw,SPEC["nominal_prior_weekdays"])
@@ -57,7 +57,7 @@ def replay(t,raw,budgets):
         for mode in MODES:
             def simulate():
                 return run(output=out,prefix_rows=o.rows,htf_history=h,
-                    bars=list(t.minute[(cut-t.prefix_start)//MIN:]),management=mode,**SPEC["economics"])
+                    bars=list(t.minute[(cut-t.prefix_start)//MIN:]),management=mode,policy_version=policy_version,**SPEC["economics"])
             r=budgets[mode].step(cut,simulate)
             counts[mode][r["status"]]+=1;results[mode]=r
             if mode=="fixed":

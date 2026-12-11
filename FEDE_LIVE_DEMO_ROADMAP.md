@@ -158,3 +158,5 @@ Section 316: opt-in partial + BE research comparator with whole-contract floor h
 Section 317: exposed paired-session cohort, 4 windows Sep16/17, 1680 half-minute bars, 96 candidates, 17 evaluated cuts excluded by unchanged V1 across fixed/BE/partial. Zero positions, no win rate or performance comparison. 5 focused tests (2 new). Next diagnose selection constraints; actual provider/demo and independent evaluation unchanged.
 
 Section 318: V2 offline eligibility only, linked completed-bar reaction, unresolved opposing gap check, 15m alignment with higher TF conflicts retained. 9 focused tests (5 new). Exposed Aug17 1/2 eligible; not a source label or trade. V1 unchanged. Next distinct bracket/cohort binding; provider/demo gate unchanged.
+
+Section 319: V2 bracket/management and matched cohort integration completed, 9 focused tests (2 new), four exposed windows and zero simulated positions. No live/demo or independent result. Next investigate opening sequence and broader predeclared exposed sample; retain frozen policies.

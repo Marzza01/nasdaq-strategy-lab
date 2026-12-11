@@ -28,6 +28,11 @@ PARTIAL_SPEC=dict(version="M1_BRACKET_PARTIAL_BE_V1",be_spec_sha256=BE_SPEC_SHA2
     exit="intermediate_threshold_minus_adverse_slippage",same_bar_stop="stop_first",
     remaining_stop="entry_price_next_bar",source_rule_confirmed=False)
 PARTIAL_SPEC_SHA256=digest(PARTIAL_SPEC)
+from fede_m1_offline_policy_v2 import evaluate as evaluate_v2,POLICY_SHA256 as V2_POLICY_SHA256
+V1_MODES={"fixed":SPEC_SHA256,"auto_be":BE_SPEC_SHA256,"partial_be":PARTIAL_SPEC_SHA256}
+V2_SPECS={k:dict(version="M1_V2_"+k.upper(),eligibility_policy_sha256=V2_POLICY_SHA256,
+    inherited_v1_bracket_sha256=v,source_rule_confirmed=False) for k,v in V1_MODES.items()}
+V2_MODES={k:digest(v) for k,v in V2_SPECS.items()}
 
 def intermediate_level(ladder,final):
     return min((l for l in ladder["levels"] if 0<l["distance_ticks"]<final["distance_ticks"]
@@ -90,11 +95,13 @@ def _plan_and_replay(*,cut,side,close_ticks,stop_ticks,target_ticks,terms,bars,a
     return dict(out,status="offline_bracket_scenario",scenario=result,
         initial_risk_not_maximum_loss=True)
 
-def run(*,output,prefix_rows,htf_history,bars,equity_usd,risk_percent,commission_round_trip_usd,slippage_ticks_per_side,management="fixed"):
-    if management not in ("fixed","auto_be","partial_be"):raise ValueError("Unknown management hypothesis")
-    spec_hash={"fixed":SPEC_SHA256,"auto_be":BE_SPEC_SHA256,"partial_be":PARTIAL_SPEC_SHA256}[management]
+def run(*,output,prefix_rows,htf_history,bars,equity_usd,risk_percent,commission_round_trip_usd,slippage_ticks_per_side,management="fixed",policy_version="v1"):
+    if management not in V1_MODES:raise ValueError("Unknown management hypothesis")
+    if policy_version not in ("v1","v2"):raise ValueError("Unknown eligibility hypothesis")
+    spec_hash=(V1_MODES if policy_version=="v1" else V2_MODES)[management]
     terms=economics(equity_usd,risk_percent,commission_round_trip_usd,slippage_ticks_per_side)
-    choice=evaluate(output=output,prefix_rows=prefix_rows,htf_history=htf_history)
+    choice=(evaluate if policy_version=="v1" else evaluate_v2)(output=output,prefix_rows=prefix_rows,htf_history=htf_history)
+    if policy_version=="v2" and choice["policy_sha256"]!=V2_POLICY_SHA256:raise ValueError("V2 policy identity mismatch")
     base=dict(spec_sha256=spec_hash,eligibility=choice,**FLAGS)
     eligible=[r for r in choice["results"] if r["scenario_eligible"]]
     if not eligible:return dict(base,status="no_eligible_scenario")
