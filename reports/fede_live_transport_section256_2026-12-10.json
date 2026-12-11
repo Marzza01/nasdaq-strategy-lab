@@ -1,0 +1,36 @@
+{
+  "scope": "provider-neutral step supervisor with simulated transport; offline recovery regression",
+  "input_hashes": {
+    "fede_live_transport_supervisor.py": "2c3eab42dcb601bd72a619e45f9353d5644a6ae13dee80a56173dbe4650a478b",
+    "fede_live_observer_store.py": "28c0d3929b2e0ae4002e912455aa27d648859e8f5f1f5bcf0ef6a84a48d770b0",
+    "test_fede_live_transport_supervisor.py": "6227c96250d7b177db85ee774e84a4fa224575574b7040a064027d142ffa18d7",
+    "test_fede_live_observer_store.py": "608e3497aacc800f4eaa510d0a69362158b843f2dab566ffc08d109603747c36",
+    "smoke_fede_live_full_session.py": "a2d5ce060e87fa16dd62924410f460a5a115aa003eccee8ca3fcafafd7f664bd"
+  },
+  "focused_tests_passed": 17,
+  "new_tests": 7,
+  "declared_identity_check": true,
+  "zero_gap_resume": true,
+  "missing_interval_fetch": true,
+  "local_receipt_clock": true,
+  "advanced_recovery_window_defers": true,
+  "identity_mismatch_durable_halt": true,
+  "full_session_store_regression": {
+    "bars": 420,
+    "recovered_bars": 6,
+    "cadence_outputs": 270,
+    "geometry_events": 730,
+    "journal_head_sha256": "4d11c51b4b2bf6652ce5c8915688c60c2ba10bebe4272e8d1a719c5a8df166f8",
+    "local_recovery_seconds": 0.222,
+    "max_local_ingest_seconds": 0.082
+  },
+  "full_session_through_supervisor": false,
+  "concrete_network_adapter": false,
+  "provider_authenticated": false,
+  "clock_authenticated": false,
+  "daemon_running": false,
+  "live_feed_connected": false,
+  "demo_connected": false,
+  "execution_authorized": false,
+  "prospective_trades": 0
+}

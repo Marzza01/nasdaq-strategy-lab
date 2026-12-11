@@ -109,10 +109,20 @@ class ObserverStore:
             if p["config_sha256"]!=self.observer.config_sha256 or p["previous_halt"] not in ("transport:disconnected","transport:stale_data"):
                 raise ValueError("Recovery context mismatch")
             first,last=p["first_seq"],p["last_seq"]
-            if not last_end<first<=last<=self.count:raise ValueError("Recovery range mismatch")
+            if not last_end<first<=last+1 or not 0<=last<=self.count:raise ValueError("Recovery range mismatch")
             rows=self.db.execute("SELECT seq,input,prev,row_hash FROM observer_events WHERE seq BETWEEN ? AND ? ORDER BY seq",(first,last)).fetchall()
-            if len(rows)!=last-first+1 or rows[0][2]!=p["prior_head"] or rows[-1][3]!=p["recovered_head"]:
-                raise ValueError("Recovery chain mismatch")
+            if len(rows)!=last-first+1:raise ValueError("Recovery chain mismatch")
+            if rows:
+                if rows[0][2]!=p["prior_head"] or rows[-1][3]!=p["recovered_head"]:
+                    raise ValueError("Recovery chain mismatch")
+            else:
+                anchor=self.db.execute("SELECT row_hash FROM observer_events WHERE seq=?",(last,)).fetchone()
+                expected=anchor[0] if anchor else None
+                if p["prior_head"]!=expected or p["recovered_head"]!=expected:
+                    raise ValueError("Empty recovery anchor mismatch")
+            observed=clock(datetime.fromisoformat(p["observed_at"]))
+            if any(strict_json(x[1])["received_at"]!=observed.isoformat() for x in rows):
+                raise ValueError("Recovery receipt mismatch")
             if digest([strict_json(x[1]) for x in rows])!=p["recovered_inputs_sha256"]:
                 raise ValueError("Recovery input mismatch")
             if p["recovered_bars"]!=len(rows) or p["retroactive_signals_authorized"] is not False:
@@ -133,13 +143,17 @@ class ObserverStore:
         stop=min(t.replace(second=t.second//30*30,microsecond=0),self.observer.end)
         start=self.observer.prefix_start+timedelta(seconds=30*self.count)
         required=(stop-start)//timedelta(seconds=30)
-        if not 1<=required<=420-self.count or len(raw_bars)!=required:
+        if not 0<=required<=420-self.count or len(raw_bars)!=required:
             raise ValueError("Recovery must cover every missing completed interval")
+        if self.observer.last_received is not None and t<self.observer.last_received:
+            raise ValueError("Recovery clock precedes last receipt")
         self.db.execute("BEGIN IMMEDIATE")
         try:
             if self._meta()!=(self.head,self.count,self.halt):
                 self.poisoned=True;raise ValueError("Concurrent writer changed checkpoint; reopen")
             history=self._recovery_history()
+            if history and t<datetime.fromisoformat(history[-1]["payload"]["observed_at"]):
+                raise ValueError("Recovery clock precedes prior recovery")
             scratch=deepcopy(self.observer);scratch.halted=False
             previous=self.head;inputs=[]
             for i,raw in enumerate(raw_bars,self.count+1):
@@ -174,7 +188,7 @@ class ObserverStore:
         try:
             if self._meta()!=(self.head,self.count,self.halt):
                 self.poisoned=True;raise ValueError("Concurrent writer changed checkpoint; reopen")
-            if self.halt is None:
+            if self.halt is None or (reason=="invalid_platform_message" and self.halt in ("transport:disconnected","transport:stale_data")):
                 self.db.execute("UPDATE observer_meta SET halt=? WHERE id=1",("transport:"+reason,))
                 self.db.commit()
                 self.halt="transport:"+reason
