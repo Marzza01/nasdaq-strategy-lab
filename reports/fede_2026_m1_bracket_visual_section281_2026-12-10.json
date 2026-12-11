@@ -1,0 +1,76 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "case_date": "2026-08-17",
+  "frame_hashes": {
+    "1180": "ae55a35fed333d916b8aa13547f3ed3fea27200a525a716a46f31e6de7e3b01f",
+    "1181": "d1addca2494c190dd559a5e3ec521842f6d68337975eec2c40327dd599b6579d",
+    "1182": "8f1d4914bc83db0dd5d25de2bef84e7ea8752e8536677eb79dcf74aedd5081f4",
+    "1188": "b6de1243481c74c7175f03e9ddecb33d772ebd15de0848c21be63e47ee588624"
+  },
+  "prior_audit_sha256": "0f0980b880be2ac2208c071e5dcf97440ef55873fa2f76123b5b5de56aaeadb6",
+  "transcript_sha256": "90d74398d93b65da2962a99a784b919ad08c3830fa085d9c5305ed59ef47fa50",
+  "frames": [
+    {
+      "offset_seconds": 1180,
+      "stop_ticks": 178,
+      "target_ticks": 117,
+      "stop_points": "89/2",
+      "target_points": "117/4",
+      "displayed_ratio": "0.66",
+      "exact_gross_ratio": "117/178",
+      "target_relative_to_horizontal_low": "below_horizontal_low",
+      "stop_distance_delta_ticks": null,
+      "target_distance_delta_ticks": null
+    },
+    {
+      "offset_seconds": 1181,
+      "stop_ticks": 135,
+      "target_ticks": 160,
+      "stop_points": "135/4",
+      "target_points": "40",
+      "displayed_ratio": "1.19",
+      "exact_gross_ratio": "32/27",
+      "target_relative_to_horizontal_low": "below_horizontal_low",
+      "stop_distance_delta_ticks": -43,
+      "target_distance_delta_ticks": 43
+    },
+    {
+      "offset_seconds": 1182,
+      "stop_ticks": 101,
+      "target_ticks": 194,
+      "stop_points": "101/4",
+      "target_points": "97/2",
+      "displayed_ratio": "1.92",
+      "exact_gross_ratio": "194/101",
+      "target_relative_to_horizontal_low": "below_horizontal_low",
+      "stop_distance_delta_ticks": -34,
+      "target_distance_delta_ticks": 34
+    },
+    {
+      "offset_seconds": 1188,
+      "stop_ticks": 101,
+      "target_ticks": 137,
+      "stop_points": "101/4",
+      "target_points": "137/4",
+      "displayed_ratio": "1.36",
+      "exact_gross_ratio": "137/101",
+      "target_relative_to_horizontal_low": "above_horizontal_low",
+      "stop_distance_delta_ticks": 0,
+      "target_distance_delta_ticks": -57
+    }
+  ],
+  "narrated_ratio": "1.3",
+  "last_displayed_ratio": "1.36",
+  "last_ratio_difference_exact": "57/1010",
+  "same_drawing_observations_not_independent_trades": true,
+  "intermediate_frames_missing": true,
+  "absolute_entry_stop_target_certified": false,
+  "source_fixed_stop_ticks": null,
+  "source_fixed_ratio": null,
+  "source_target_equals_horizontal_low": null,
+  "final_frame_is_last_inspected_not_final_order": true,
+  "real_fill_verified": false,
+  "source_rule_promoted": false,
+  "execution_authorized": false,
+  "trade_signal": false
+}
