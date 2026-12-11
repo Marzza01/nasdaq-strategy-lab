@@ -5,6 +5,7 @@ from fede_live_observer import Observer
 from fede_historical_geometry import events
 from fede_2026_frozen_synthetic_cohort import minute_bars
 from fede_2026_bound_context_review import digest
+from fede_2026_model_review_contract import observer_m1_review,SHARED,SPECIFIC
 
 def make(session="NY_AM"):
     return Observer(day=date(2026,10,1),session=session,feed_id="fixture",contract="MNQZ2026",input_kind="synthetic_test")
@@ -52,3 +53,27 @@ class ObserverTests(unittest.TestCase):
         self.assertEqual(r["payload"]["phase"],"session_end")
         self.assertEqual(r["payload"]["observations"],[])
         with self.assertRaises(ValueError):o.ingest(row(o,420))
+
+
+class M1ObserverReviewTests(unittest.TestCase):
+    def test_geometry_to_source_review(self):
+        o=make();warm(o);results=[]
+        for i,prices in enumerate([(400,404,396,400),(410,414,408,412),(420,424,418,422),
+                                  (422,425,402,420),(420,422,398,400),(400,404,396,400)],239):
+            r=o.ingest(row(o,i,prices));prior=deepcopy(r)
+            projected=observer_m1_review(r)
+            self.assertEqual(r,prior)
+            self.assertEqual(len(projected),sum(len(x["candidate_geometry"]) for x in r["payload"]["observations"] if x["cadence"]==60))
+            results.extend(projected)
+        self.assertTrue(results)
+        for x in results:
+            self.assertEqual(set(x["source_conditions"]),set(SHARED+SPECIFIC["M1"]))
+            self.assertEqual(set(x["source_conditions"].values()),{"unresolved"})
+            self.assertEqual(x["status"],"abstain_or_review")
+            self.assertIsNone(x["source_model"]);self.assertFalse(x["trade_signal"])
+    def test_payload_tamper_and_promotion_rejected(self):
+        o=make();r=o.ingest(row(o,0))
+        r["payload"]["trade_signal"]=True
+        with self.assertRaisesRegex(ValueError,"integrity"):observer_m1_review(r)
+        r["payload_sha256"]=digest(r["payload"])
+        with self.assertRaisesRegex(ValueError,"authorization"):observer_m1_review(r)

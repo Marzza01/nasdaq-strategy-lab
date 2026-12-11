@@ -10,9 +10,10 @@ from fede_live_observer_store import ObserverStore
 from fede_live_transport_supervisor import Supervisor
 from fede_ninjatrader_spool import NinjaTraderSpool,FEED
 from fede_2026_bound_context_review import digest
+from fede_2026_model_review_contract import observer_m1_review
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section259_2026-12-10.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section260_2026-12-10.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -69,21 +70,29 @@ def build():
             for e in events(bars,sec):
                 cut=datetime.fromisoformat(e["available_at"])
                 if t.start<=cut<t.end:expected.setdefault((sec,e["available_at"]),[]).append(e)
-        actual={};candidates=Counter()
+        actual={};candidates=Counter();m1=[]
         for r in rows:
             p=r["payload"]
+            m1.extend(observer_m1_review(r))
             if p["execution_authorized"] or p["trade_signal"] or p["live_feed_connected"]:raise ValueError("Invalid promotion")
             for x in p["observations"]:
                 k=(x["cadence"],p["cut"])
                 if k in actual or x["new_geometry"]!=expected.get(k,[]):raise ValueError("Geometry mismatch")
                 actual[k]=x["new_geometry"];candidates[str(x["cadence"])]+=len(x["candidate_geometry"])
         if len(actual)!=270 or any(actual.get(k)!=v for k,v in expected.items()):raise ValueError("Missing events")
+        if len(m1)!=candidates["60"] or len({x["record_id"] for x in m1})!=len(m1):raise ValueError("M1 candidate reconciliation")
+        if any(x["status"]!="abstain_or_review" or x["source_model"] is not None or x["trade_signal"] for x in m1):
+            raise ValueError("Invalid M1 promotion")
     return dict(scope="offline historical fixture through file-spool supervisor and persistent observer",
         day=t.day.isoformat(),session=t.session,manifest_sha256=m["manifest_sha256"],
         tape_sha256=m["rows"][next(j for j,x in enumerate(m["rows"]) if x["day"]=="2026-09-16" and x["session"]=="NY_AM")]["30s_ohlc_sha256"],accepted_bars=420,historical_warmup_bars=240,
         interruption_recovered_bars=6,ordinary_fixture_bars=174,supervisor_states=dict(states),
         cadence_outputs=len(actual),geometry_events=sum(map(len,expected.values())),
         candidate_geometry_counts=dict(candidates),restart_verified=True,
+        m1_review_candidates=len(m1),m1_review_abstentions=sum(x["status"]=="abstain_or_review" for x in m1),
+        m1_source_conditions_unresolved=dict(Counter(k for x in m1 for k,v in x["source_conditions"].items() if v=="unresolved")),
+        m1_geometry_counts=dict(Counter(k for x in m1 for k,v in x["geometry"].items() if v is True)),
+        m1_review_sha256=digest(m1),m1_source_selected=0,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,
         native_exporter_compiled=False,ninjatrader_installed_or_running_verified=False,provider_entitlement_verified=False,

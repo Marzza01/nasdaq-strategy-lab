@@ -6,6 +6,7 @@ from fede_live_observer_store import ObserverStore
 from fede_live_transport_supervisor import Supervisor
 from fede_ninjatrader_spool import NinjaTraderSpool,FEED
 from fede_local_journal_ui import strict_json
+from fede_2026_model_review_contract import observer_m1_review
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -20,7 +21,12 @@ def main():
         transport=NinjaTraderSpool(s,a.spool,permission=permission,now=now)
         q=Supervisor(s,transport,now=now)
         for _ in range(a.steps):
-            r=q.step();print(json.dumps(dict(status=r["status"],accepted_bars=s.count,halt=s.halt,live_feed_authenticated=False,execution_authorized=False)),flush=True)
+            r=q.step()
+            # Only ordinary accepted observations; recovered intervals are not timely decisions.
+            reviews=observer_m1_review(r["observation"]) if r["status"]=="accepted" else []
+            print(json.dumps(dict(status=r["status"],accepted_bars=s.count,halt=s.halt,
+                m1_review_candidates=len(reviews),m1_source_selected=0,
+                live_feed_authenticated=False,execution_authorized=False)),flush=True)
             if r["status"] in ("complete","calendar_blocked","manual_reconciliation_required","restart_required","session_ended_without_capture"):break
             time.sleep(.25)
 if __name__=="__main__":main()

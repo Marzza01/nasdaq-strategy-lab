@@ -87,6 +87,48 @@ def review(*,decision,opportunities,trade_taken,day_suitable,conditions,trigger_
             "manual_assertions_not_independently_verified":True,"engineering_policy":True,
             "execution_authorized":False,"trade_signal":False,"backtest_trade":False,"live_order":False}
 
+def observer_m1_review(output):
+    """Read-only M1 decision projection of a verified observer output.
+
+    Geometry is evidence for review, not a source assertion. Does not modify
+    the persisted observer schema or infer eligibility from a replay.
+    """
+    from fede_2026_bound_context_review import digest
+    if set(output)!={"payload","payload_sha256"} or digest(output["payload"])!=output["payload_sha256"]:
+        raise ValueError("Observer payload integrity mismatch")
+    p=output["payload"]
+    for flag in ("execution_authorized","trade_signal","backtest_trade","live_order",
+                 "source_fidelity_certified","feed_authenticated","live_feed_connected"):
+        if p.get(flag) is not False:raise ValueError("Unexpected observer authorization")
+    cut=stamp(datetime.fromisoformat(p["cut"]))
+    received=stamp(datetime.fromisoformat(p["received_at"]))
+    if received<cut:raise ValueError("Premature observer receipt")
+    records=[];seen=set()
+    for obs in p["observations"]:
+        if obs["cadence"]!=60:continue
+        for c in obs["candidate_geometry"]:
+            i=c["identity"]
+            if (i["cadence"]!=60 or i["cut"]!=p["cut"] or
+                i["config_sha256"]!=p["config_sha256"] or digest(i)!=c["record_id"] or
+                c["record_id"] in seen or c["selected_model"] is not None or
+                c["source_opportunity"] is not None or "M1" not in c["model_review_scope"]):
+                raise ValueError("Unexpected M1 candidate identity or promotion")
+            seen.add(c["record_id"])
+            ctx=c["context"]
+            gate=review(decision=cut,opportunities=dict.fromkeys(MODELS),
+                trade_taken=None,day_suitable=None,conditions={},trigger_seconds=60,coverage=None)
+            records.append(dict(record_id=c["record_id"],observer_payload_sha256=output["payload_sha256"],
+                decision_cut=p["cut"],received_at=p["received_at"],input_kind=p["input_kind"],
+                receipt_delay_seconds=p["receipt_delay_seconds"],review_scope="M1_candidate_only",
+                geometry=dict(prior_reclaim=ctx["prior_reclaim"],same_bar_reclaim=ctx["same_bar_reclaim"],
+                    prior_poi_contact=ctx["prior_poi_contact"],same_bar_poi_contact=ctx["same_bar_poi_contact"],
+                    target_candidate=bool(ctx["target_refs"]),comparators=list(c["comparators"])),
+                source_conditions=gate["condition_states"]["M1"],blockers=gate["blockers"],
+                status=gate["status"],source_model=None,source_opportunity=None,
+                execution_authorized=False,trade_signal=False))
+    return records
+
+
 def build():
     from datetime import date
     days=json.loads(PACKETS.read_text(encoding="utf-8"))
