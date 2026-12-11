@@ -1,0 +1,85 @@
+{
+  "scope": "exposed single-window integration only",
+  "budget_spec": {
+    "version": "M1_SESSION_RESEARCH_V1",
+    "bracket_sha256": "91d8a7233fa42dea6bfd0b301e6b3a4d51ba4bcf1c69d2d276facd140c4c1af5",
+    "date_scope": "NY_civil_date",
+    "modes": [
+      "one_daily",
+      "one_each_session"
+    ],
+    "consumed": "simulated_filled_position_regardless_of_exit",
+    "equity": "fixed_declared_per_position",
+    "coverage": "only_supplied_verified_archive_windows",
+    "source_rule_confirmed": false
+  },
+  "budget_spec_sha256": "bb3e05ea52b11143f8c0c657fd584898ffb307a8ef31657a0e6086876c52e11e",
+  "manifest_sha256": "26fb999da62a64b8f8af3499d9be6382a3230bdfca7043ea7f8fe04a04518ffb",
+  "baseline_sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+  "economics": {
+    "equity_usd": "10000",
+    "risk_percent": "0.5",
+    "commission_round_trip_usd": "1.50",
+    "slippage_ticks_per_side": 1
+  },
+  "budget_mode": "one_daily",
+  "windows": [
+    {
+      "day": "2026-09-16",
+      "session": "NY_AM",
+      "status": "complete",
+      "bars": 420,
+      "history_sha256": "fb5b279c51c406d24d3db46fc8020f0bd16630caac7f0447fe3735b7efe2fdfe",
+      "history_minutes": 7710,
+      "counts": {
+        "candidate_cuts": 22,
+        "candidates": 28,
+        "no_eligible_scenario": 3,
+        "no_current_strict_close": 2,
+        "outside_v1_window": 17
+      },
+      "exclusions": {
+        "no_current_strict_close": 2,
+        "prior_completed_opening_sequence_missing": 6,
+        "unique_approach_fvg_not_established": 6,
+        "htf_majority_not_established": 2,
+        "unreached_local_target_missing": 2
+      },
+      "reviews": [
+        {
+          "cut": "2026-09-16T13:31:00+00:00",
+          "status": "no_eligible_scenario",
+          "result_sha256": "e0c8e7a35437cc6408397562cab038edbb91c93e9715206d575dbdcf9cc61e93"
+        },
+        {
+          "cut": "2026-09-16T13:43:00+00:00",
+          "status": "no_eligible_scenario",
+          "result_sha256": "7d18c76cc642bf7a5aed22fd33257535190cfed6ff4e01e682ae0eb91f92d990"
+        },
+        {
+          "cut": "2026-09-16T13:46:00+00:00",
+          "status": "no_eligible_scenario",
+          "result_sha256": "6142d9131fabd5679b36fce3b5bd2e499d402f3874604dd8f8513d61a67f218b"
+        }
+      ],
+      "simulated_positions": 0,
+      "scenario_net_usd": 0,
+      "source_fidelity_certified": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false
+    }
+  ],
+  "full_day_coverage": false,
+  "untouched_holdout": false,
+  "contract_authenticated": false,
+  "receipt_clock_simulated": true,
+  "live_feed_connected": false,
+  "demo_connected": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
