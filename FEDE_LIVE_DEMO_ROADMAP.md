@@ -142,3 +142,5 @@ Section 306: optional --review-dir preserves full canonical M1 review files, com
 Section 307: exact indexed HTF FVG path counts, 12 focused tests passed (1 new), 12 isolated archive projections equal old linear method with identical hashes. 20-day three-projection samples .343s -> .144s and .261s -> .120s; illustrative cutoffs, no full capture speedup certification. No source/provider/demo change.
 
 Section 308: integrated offline bridge with in-step expanded review and compact file export, 420/420 bars, 174 measured ordinary steps, 21 candidate steps, 27 ordinary reviews plus 1 recovery diagnostic. 21 files verified, 143.09 MB temporary data; maximum 13.42s, no >=30s steps. Prior hashes unchanged; 22 focused tests (1 new). Simulated clocks and local IO only, not realtime certification. No new source/provider/demo access.
+
+Section 311: synthetic daily FVG DOL risk/open/partial/full-close paired backup and restore verified, four evidence rows and exact canonical hashes. Daily and weekly targeted tests passed (1 new). No production code change, actual execution, source promotion or provider access. External prerequisites unchanged.

@@ -298,6 +298,12 @@ class ObjectiveBindingTests(unittest.TestCase):
             self.assertFalse(e.history()[0]["result"]["execution_authorized"])
 
     def test_weekly_dol_position_and_restore(self):
+        self.check_period_dol_position_and_restore(daily=False)
+
+    def test_daily_fvg_dol_position_and_restore(self):
+        self.check_period_dol_position_and_restore(daily=True)
+
+    def check_period_dol_position_and_restore(self,*,daily):
         from datetime import datetime
         from fede_2026_bound_context_review import digest
         from fede_2026_model_review_contract import htf_history_ranges
@@ -307,17 +313,30 @@ class ObjectiveBindingTests(unittest.TestCase):
         args=deepcopy(self.args);f=self.fixture;origin=datetime.fromisoformat(self.rows[0]["start"])
         hp=dict(config_sha256=f.output["payload"]["config_sha256"],input_kind="synthetic_test",
             feed_id=CFG["feed_id"],contract=CFG["contract"],provenance="synthetic_test",
-            available_at=origin.isoformat(),prefix_start=origin.isoformat(),nominal_prior_weekdays=10,minutes=[])
-        for start,end in htf_history_ranges(origin,10):
+            available_at=origin.isoformat(),prefix_start=origin.isoformat(),nominal_prior_weekdays=5 if daily else 10,minutes=[])
+        ranges=htf_history_ranges(origin,hp["nominal_prior_weekdays"])
+        for j,(start,end) in enumerate(ranges):
             for i in range((end-start)//timedelta(minutes=1)):
-                hp["minutes"].append([(start+timedelta(minutes=i)).isoformat(),400,500 if i==45 else 404,
-                    300 if i==90 else 396,400])
+                if daily:
+                    # Last three completed nominal days create a bullish daily gap.
+                    # Current-session data remain independent of that prior-period fixture.
+                    offset=40*max(0,min(2,j-(len(ranges)-4))) if j<len(ranges)-1 else 0
+                    prices=[400+offset,404+offset,396+offset,400+offset]
+                else:prices=[400,500 if i==45 else 404,300 if i==90 else 396,400]
+                hp["minutes"].append([(start+timedelta(minutes=i)).isoformat(),*prices])
         history=dict(payload=hp,payload_sha256=digest(hp))
         base={k:args[k] for k in ("output","prefix_rows","record_id")}
         inv=from_observer(**base,htf_history=history,include_reach=True)
         side=args["plan"]["side"]
-        ref=next(r for r in inv["references"] if r["kind"]==("PWH" if side==-1 else "PWL"))
-        self.assertEqual(ref["period_dates"],["2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25"])
+        if daily:
+            ref=next(r for r in inv["references"] if r["kind"]=="daily_fvg" and r["period_dates"]==["2026-09-28","2026-09-29","2026-09-30"])
+            self.assertEqual((ref["lower_ticks"],ref["upper_ticks"]),(404,476))
+            self.assertEqual(ref["geometry_direction"],1)
+            self.assertEqual(ref["reach"]["gap_fill_comparators"]["maximum_threshold_depth_fraction"],"1")
+            self.assertFalse(ref["reach"]["source_mitigation_confirmed"])
+        else:
+            ref=next(r for r in inv["references"] if r["kind"]==("PWH" if side==-1 else "PWL"))
+            self.assertEqual(ref["period_dates"],["2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25"])
         rr=next(r for r in observer_m1_review(**dict(output=args["output"],prefix_rows=args["prefix_rows"],htf_history=history))
             if r["record_id"]==args["record_id"])
         levels=rr["objective_ladders"][args["selection"]["trigger"]]["levels"]
@@ -335,24 +354,36 @@ class ObjectiveBindingTests(unittest.TestCase):
             q=dict(risk,objective_binding_sha256=pre["objective_declaration_sha256"],
                 **{k:p[k] for k in ("position","position_binding","position_scope","post_ledger_inputs")})
             b=e.save(kind="objective_position",expected_head=a["row_hash"],**q)
+            saved_rows=[a,b]
             closed=deepcopy(q);pos=closed["position"];t=pos["as_of"]+timedelta(seconds=1)
+            if daily:
+                partial=deepcopy(q);pp=partial["position"]
+                pp["as_of"]=t;partial["post_ledger_inputs"]["as_of"]=t
+                pp["exit_fills"]=[dict(at=t,known_at=t,price=pp["plan"]["final_target"],
+                    contracts=2,commission_usd="1.5",evidence_ref="synthetic")]
+                part=e.save(kind="objective_position",expected_head=b["row_hash"],**partial)
+                saved_rows.append(part)
+                self.assertEqual(part["result"]["position_reconciliation"]["position_review"]["reported_remaining_contracts"],2)
+                self.assertTrue(part["result"]["reported_budget_consumed"])
+                closed=deepcopy(partial);pos=closed["position"];t+=timedelta(seconds=1)
             pos["as_of"]=t;closed["post_ledger_inputs"]["as_of"]=t
-            pos["exit_fills"]=[dict(at=t,known_at=t,price=pos["plan"]["final_target"],
-                contracts=4,commission_usd="3",evidence_ref="synthetic")]
-            c=e.save(kind="objective_position",expected_head=b["row_hash"],**closed)
+            pos["exit_fills"].append(dict(at=t,known_at=t,price=pos["plan"]["final_target"],
+                contracts=2 if daily else 4,commission_usd="1.5" if daily else "3",evidence_ref="synthetic"))
+            c=e.save(kind="objective_position",expected_head=saved_rows[-1]["row_hash"],**closed)
+            saved_rows.append(c)
             self.assertTrue(c["result"]["reported_budget_consumed"])
             self.assertEqual(c["result"]["position_reconciliation"]["position_review"]["reported_remaining_contracts"],0)
-            archive=f.parent.with_name("weekly_dol.zip")
+            archive=f.parent.with_name("daily_dol.zip" if daily else "weekly_dol.zip")
             m=backup(store=e,destination=archive)
-            self.assertEqual(m["checkpoint"]["evidence_count"],3)
-        dest=f.parent.with_name("weekly_dol_restored")
+            self.assertEqual(m["checkpoint"]["evidence_count"],4 if daily else 3)
+        dest=f.parent.with_name("daily_dol_restored" if daily else "weekly_dol_restored")
         self.assertEqual(restore(archive=archive,destination=dest),m)
         with ObserverStore(dest/NAMES[0],**CFG) as o,M1EvidenceStore(dest/NAMES[1],o) as e:
             from fede_live_observer_store import canonical
             recovered=e.history()
-            self.assertEqual([x["row_hash"] for x in recovered],[x["row_hash"] for x in (a,b,c)])
+            self.assertEqual([x["row_hash"] for x in recovered],[x["row_hash"] for x in saved_rows])
             # save returns native Python results; persisted rows are normalized JSON.
-            for saved,restored in zip((a,b,c),recovered):
+            for saved,restored in zip(saved_rows,recovered):
                 self.assertEqual(digest(saved),digest(restored))
                 self.assertEqual(canonical(saved),canonical(restored))
             self.assertEqual(recovered[-1]["result"]["objective_risk_review"]["objective_declaration"]["period_contextual_dol"]["reference"],ref)
