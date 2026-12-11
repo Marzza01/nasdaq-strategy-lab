@@ -160,3 +160,30 @@ class ObjectiveBindingTests(unittest.TestCase):
             args["selection"]["intermediate_level_id"]=self.levels[0]["level_id"]
             args["selection"]["final_target_offset_ticks"]=self.levels[0]["distance_ticks"]-self.levels[-1]["distance_ticks"]
             with self.assertRaisesRegex(ValueError,"Intermediate not between"):review_objective_risk(**args)
+
+    def test_structural_stop_binding(self):
+        from fede_2026_m1_stop_geometry import from_observer
+        args=deepcopy(self.args)
+        inv=from_observer(output=args["output"],prefix_rows=args["prefix_rows"],record_id=args["record_id"])
+        r=next(r for r in inv["references"] if r["kind"]=="first_wick_observed_at_bar_extreme")
+        side=args["plan"]["side"];entry=round(args["plan"]["entry_reference"]*4)
+        buffer=max(1,20-side*(entry-r["price_ticks"]))
+        args["plan"]["initial_stop"]=(r["price_ticks"]-side*buffer)/4
+        pre=review_observer_m1_risk(**{k:v for k,v in args.items() if k!="selection"})
+        args["selection"]["risk_plan_sha256"]=pre["declared_risk_review"]["risk_plan_sha256"]
+        args["selection"]["stop_reference"]=dict(reference_id=r["reference_id"],buffer_ticks=buffer)
+        args["selection"]["final_target_offset_ticks"]=0
+        result=review_objective_risk(**args)
+        stop=result["objective_declaration"]["structural_stop"]
+        self.assertEqual(stop["price_ticks"],round(args["plan"]["initial_stop"]*4))
+        self.assertFalse(stop["source_stop_rule_confirmed"])
+        self.assertFalse(result["execution_authorized"])
+        bad=deepcopy(args);bad["selection"]["stop_reference"]["buffer_ticks"]+=1
+        with self.assertRaisesRegex(ValueError,"does not match"):review_objective_risk(**bad)
+        bad=deepcopy(args);bad["selection"]["stop_reference"]["reference_id"]="foreign"
+        with self.assertRaisesRegex(ValueError,"absent from candidate"):review_objective_risk(**bad)
+        # Exercise the existing durable workflow with both declarations bound.
+        args["selection"]["final_target_offset_ticks"]=-1
+        args["selection"]["intermediate_level_id"]=None
+        self.args=args
+        self.check_durable_objective_position_and_backup()

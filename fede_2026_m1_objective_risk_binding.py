@@ -15,7 +15,7 @@ def review_objective_risk(*,output,prefix_rows,record_id,context_packet,plan,sel
     base=review_observer_m1_risk(output=output,prefix_rows=prefix_rows,record_id=record_id,
         context_packet=context_packet,plan=plan)
     r=base["declared_risk_review"];p=r["risk_plan"];cut=utc(context_packet["context"]["as_of"])
-    if not isinstance(selection,dict) or set(selection) not in (FIELDS,FIELDS|{"final_target_offset_ticks"}):
+    if not isinstance(selection,dict) or not FIELDS<=set(selection)<=FIELDS|{"final_target_offset_ticks","stop_reference"}:
         raise ValueError("Exact objective declaration required")
     offset_declared="final_target_offset_ticks" in selection
     offset=selection.get("final_target_offset_ticks",0)
@@ -57,6 +57,13 @@ def review_objective_risk(*,output,prefix_rows,record_id,context_packet,plan,sel
     stop_distance=side*(p["entry_ticks"]-p["initial_stop_ticks"])
     declared=dict(**expected,trigger=trigger,known_at=known.isoformat(),evidence_ref=ident(selection["evidence_ref"]),
         roles=roles,ladder_sha256=digest(ladder))
+    if "stop_reference" in selection:
+        from fede_2026_m1_stop_geometry import from_observer,bind_stop
+        stop=selection["stop_reference"]
+        if not isinstance(stop,dict) or set(stop)!={"reference_id","buffer_ticks"}:
+            raise ValueError("Exact stop reference declaration required")
+        inv=from_observer(output=output,prefix_rows=prefix_rows,record_id=record_id)
+        declared["structural_stop"]=bind_stop(inv,**stop,entry_ticks=p["entry_ticks"],stop_ticks=p["initial_stop_ticks"])
     geometry=compare_declared_final(ladder,fin["level_id"])
     if offset_declared:
         declared["final_tp"]=dict(reference_level_id=fin["level_id"],reference_price_ticks=fin["price_ticks"],
