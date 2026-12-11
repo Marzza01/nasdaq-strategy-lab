@@ -52,7 +52,7 @@ class SupervisorTests(unittest.TestCase):
         self.assertFalse(any(isinstance(x,tuple) and x[0]=="fetch" for x in self.f.calls))
     def test_incomplete_recovery_remains_halted(self):
         self.at(65);self.f.bars=[self.f.bar(0)]
-        with self.assertRaisesRegex(ValueError,"every missing"):self.sup.step()
+        self.assertEqual(self.sup.step()["status"],"awaiting_backfill")
         self.assertEqual(self.s.count,0);self.assertIsNotNone(self.s.halt)
         self.f.bars.append(self.f.bar(1));self.assertEqual(self.sup.step()["status"],"recovered")
     def test_clock_moves_during_fetch(self):

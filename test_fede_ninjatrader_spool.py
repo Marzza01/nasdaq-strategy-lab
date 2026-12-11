@@ -36,7 +36,7 @@ class SpoolTests(unittest.TestCase):
     def test_incomplete_backfill(self):
         self.write(0,"historical");self.t+=timedelta(seconds=65)
         q=Supervisor(self.s,self.a,now=lambda:self.t)
-        with self.assertRaisesRegex(ValueError,"every missing"):q.step()
+        self.assertEqual(q.step()["status"],"awaiting_backfill")
         self.assertEqual(self.s.count,0);self.assertIsNotNone(self.s.halt)
     def test_historical_not_normal_receipt(self):
         self.write(0,"historical");self.t+=timedelta(seconds=30)

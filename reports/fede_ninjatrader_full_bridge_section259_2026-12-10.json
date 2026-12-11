@@ -1,0 +1,61 @@
+{
+  "scope": "offline historical fixture through file-spool supervisor and persistent observer",
+  "day": "2026-09-16",
+  "session": "NY_AM",
+  "manifest_sha256": "26fb999da62a64b8f8af3499d9be6382a3230bdfca7043ea7f8fe04a04518ffb",
+  "tape_sha256": "210b1c74ec1c7d8662fe8ed402189fb5137589e3a24d5241e51a58314728cdeb",
+  "accepted_bars": 420,
+  "historical_warmup_bars": 240,
+  "interruption_recovered_bars": 6,
+  "ordinary_fixture_bars": 174,
+  "supervisor_states": {
+    "recovered": 2,
+    "accepted": 174,
+    "awaiting_backfill": 1,
+    "complete": 1
+  },
+  "cadence_outputs": 270,
+  "geometry_events": 730,
+  "candidate_geometry_counts": {
+    "30": 58,
+    "60": 28
+  },
+  "restart_verified": true,
+  "recovery_hashes": [
+    "6287fcc3488a5849171f5287c0737e6fc052df8b8359bcd20f8b5faf849fc1b3",
+    "2ef49eb17ec69970e6b3e06b9104e8c2ede2133aeda4d76e0005baa17364ac29"
+  ],
+  "head_sha256": "74c1acbf8f172d52fecfaf31131fb7f26ef59dc3cddfb450b2d56355bff8e3d4",
+  "actual_contract_authenticated": false,
+  "receipt_clock_simulated": true,
+  "fixture_files_generated_from_archive": true,
+  "native_exporter_compiled": false,
+  "ninjatrader_installed_or_running_verified": false,
+  "provider_entitlement_verified": false,
+  "live_feed_connected": false,
+  "demo_connected": false,
+  "execution_authorized": false,
+  "prospective_trades": 0,
+  "input_hashes": {
+    "smoke_fede_ninjatrader_full_bridge.py": "7f3eb7cc95496c3919c59fdd00dea8b6f393bdc16cedf5595a674786139a81e2",
+    "fede_ninjatrader_spool.py": "1af38a6fed6753a615c498d2fb9a1b44930a5d07e52c71035932aa9d85f54399",
+    "fede_live_transport_supervisor.py": "9eacb632d5b592dc4ffcfd2978e7b5ed793bffa0ed3a7d2d8fbe85bd5c02c2e3",
+    "fede_live_observer_store.py": "28c0d3929b2e0ae4002e912455aa27d648859e8f5f1f5bcf0ef6a84a48d770b0",
+    "test_fede_ninjatrader_spool.py": "b44361c01db69fb355c24316d9197fbaa7e625a74a75a1d7e2cfd27f59f521c2",
+    "test_fede_live_transport_supervisor.py": "9cb440cf2bed73f77196073aadd1b37a01ecb227135d71030f90b8d29bbde291"
+  },
+  "focused_tests_passed": 30,
+  "new_unit_tests": 0,
+  "new_full_session_smoke": 1,
+  "local_native_check": "No matches in NinjaTrader process and standard HKLM/HKCU uninstall registry keys; not exhaustive",
+  "official_access_sources": [
+    "https://support.ninjatrader.com/s/article/How-Can-I-Get-a-Free-Trial-of-NinjaTrader?language=en_US",
+    "https://vendor-support.ninjatrader.com/s/article/How-do-I-register-for-data-feeds-for-my-account?language=en_US",
+    "https://ninjatrader.com/trading-platform/trading-simulator/sim-plus/",
+    "https://ninjatrader.com/contact-us/",
+    "https://docs.ninjatrader.com/ninjascript/mergepolicy"
+  ],
+  "provider_permission_confirmed": false,
+  "trial_activated": false,
+  "account_created": false
+}

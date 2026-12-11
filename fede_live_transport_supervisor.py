@@ -69,6 +69,11 @@ class Supervisor:
                 # If another interval closed while fetching, do not falsely clear halt.
                 if end!=requested:return {"status":"recovery_window_advanced"}
                 if not isinstance(data,list):raise ValueError("Invalid recovery batch")
+                required=(requested-start)//timedelta(seconds=30)
+                if len(data)<required:
+                    # The producer may still be loading history. Keep the durable halt.
+                    # No partial batch is committed and no receipt is fabricated.
+                    return {"status":"awaiting_backfill","required_bars":required,"available_bars":len(data)}
                 result=s.recover([self._stamp(x,observed) for x in data],now=observed,evidence_ref="transport_backfill_declared")
                 return {"status":"recovered","recovery":result}
             raw=self.transport.receive(self.timeout)

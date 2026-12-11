@@ -1,0 +1,92 @@
+"""Offline full historical session through real Python spool adapter; no NinjaTrader runtime."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from datetime import datetime,timedelta
+from collections import Counter
+import json
+from fede_historical_tapes import PUBLIC as MANIFEST,PRIVATE as TAPES
+from fede_historical_geometry import restore,events
+from fede_live_observer_store import ObserverStore
+from fede_live_transport_supervisor import Supervisor
+from fede_ninjatrader_spool import NinjaTraderSpool,FEED
+from fede_2026_bound_context_review import digest
+
+ROOT=Path(__file__).resolve().parent
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section259_2026-12-10.json"
+def build():
+    m=json.loads(MANIFEST.read_text(encoding="utf-8"))
+    if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
+    i=next(i for i,x in enumerate(m["rows"]) if x["day"]=="2026-09-16" and x["session"]=="NY_AM")
+    t=restore(json.loads(TAPES.read_text(encoding="utf-8"))[i],m["rows"][i])
+    cfg=dict(day=t.day,session=t.session,feed_id=FEED,contract="MNQZ2026",input_kind="offline_replay")
+    perm=dict(kind="declared_provider_permission",feed_id=FEED,contract=cfg["contract"],
+        expires_at=(t.end+timedelta(minutes=1)).isoformat(),evidence_ref="offline_fixture_not_real_permission",
+        local_export=True,local_storage=True,programmatic_analysis=True,no_real_orders=True)
+    now=t.prefix_start
+    def clock():return now
+    def close(i):return t.half[i].start+timedelta(seconds=30)
+    def write(i,mode):
+        b=t.half[i];key=close(i).strftime("%Y%m%dT%H%M%SZ")
+        p=folder/(cfg["contract"]+"_"+key+"."+mode+".bar")
+        p.write_text(",".join([cfg["contract"],key]+[str(round(getattr(b,k)*4)) for k in ("open","high","low","close")]+[str(t.volume_half[i])]),encoding="utf-8")
+    def sup(s):return Supervisor(s,NinjaTraderSpool(s,folder,permission=perm,now=clock),now=clock)
+    states=Counter()
+    def step(q,expected):
+        r=q.step();states[r["status"]]+=1
+        if r["status"]!=expected:raise ValueError("Unexpected supervisor state: "+r["status"])
+        return r
+    with TemporaryDirectory() as d:
+        folder=Path(d)/"spool";folder.mkdir();db=Path(d)/"observer.db"
+        with ObserverStore(db,**cfg) as s:
+            q=sup(s)
+            # Historical warmup available only retrospectively; first normal step at cut 240+5s.
+            for i in range(240):write(i,"historical")
+            now=close(239)+timedelta(seconds=5)
+            r=step(q,"recovered")
+            if r["recovery"]["payload"]["recovered_bars"]!=240:raise ValueError("Warmup count")
+            for i in range(240,330):
+                write(i,"realtime");now=close(i);step(q,"accepted")
+            previous=s.status()
+        print("BRIDGE 330/420, reopening",flush=True)
+        with ObserverStore(db,**cfg) as s:
+            if s.status()!=previous:raise ValueError("Checkpoint mismatch")
+            q=sup(s);now=close(335)+timedelta(seconds=5)
+            for i in range(330,335):write(i,"historical")
+            step(q,"awaiting_backfill")
+            if s.count!=330:raise ValueError("Partial recovery committed")
+            write(335,"historical");step(q,"recovered")
+            for i in range(336,420):
+                write(i,"realtime");now=close(i);step(q,"accepted")
+            step(q,"complete")
+            recovered=s._recovery_history();final=s.status()
+            if [r["payload"]["recovered_bars"] for r in recovered]!=[240,6]:raise ValueError("Recovery history")
+            rows=[json.loads(x[0]) for x in s.db.execute("SELECT output FROM observer_events ORDER BY seq")]
+            if len(rows)!=420:raise ValueError("Missing bars")
+        with ObserverStore(db,**cfg) as s:
+            if s.status()!=final or s._recovery_history()!=recovered:raise ValueError("Final reopen mismatch")
+        expected={}
+        for sec,bars in ((30,t.half),(60,t.minute)):
+            for e in events(bars,sec):
+                cut=datetime.fromisoformat(e["available_at"])
+                if t.start<=cut<t.end:expected.setdefault((sec,e["available_at"]),[]).append(e)
+        actual={};candidates=Counter()
+        for r in rows:
+            p=r["payload"]
+            if p["execution_authorized"] or p["trade_signal"] or p["live_feed_connected"]:raise ValueError("Invalid promotion")
+            for x in p["observations"]:
+                k=(x["cadence"],p["cut"])
+                if k in actual or x["new_geometry"]!=expected.get(k,[]):raise ValueError("Geometry mismatch")
+                actual[k]=x["new_geometry"];candidates[str(x["cadence"])]+=len(x["candidate_geometry"])
+        if len(actual)!=270 or any(actual.get(k)!=v for k,v in expected.items()):raise ValueError("Missing events")
+    return dict(scope="offline historical fixture through file-spool supervisor and persistent observer",
+        day=t.day.isoformat(),session=t.session,manifest_sha256=m["manifest_sha256"],
+        tape_sha256=m["rows"][next(j for j,x in enumerate(m["rows"]) if x["day"]=="2026-09-16" and x["session"]=="NY_AM")]["30s_ohlc_sha256"],accepted_bars=420,historical_warmup_bars=240,
+        interruption_recovered_bars=6,ordinary_fixture_bars=174,supervisor_states=dict(states),
+        cadence_outputs=len(actual),geometry_events=sum(map(len,expected.values())),
+        candidate_geometry_counts=dict(candidates),restart_verified=True,
+        recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
+        actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,
+        native_exporter_compiled=False,ninjatrader_installed_or_running_verified=False,provider_entitlement_verified=False,
+        live_feed_connected=False,demo_connected=False,execution_authorized=False,prospective_trades=0)
+if __name__=="__main__":
+    r=build();PUBLIC.write_text(json.dumps(r,indent=2)+chr(10),encoding="utf-8");print(json.dumps(r,indent=2))
