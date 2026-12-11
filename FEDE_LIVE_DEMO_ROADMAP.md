@@ -154,3 +154,5 @@ Section 314: chronological offline budget one_daily/one_each_session, tested win
 Section 315: opt-in automatic BE hypothesis bound to local intermediate level, next-bar activation, conservative stop and gap rules. 39 focused tests passed (6 new); fixed baseline unchanged by default. No historical BE result, automatic partials, source promotion or native/live/demo access.
 
 Section 316: opt-in partial + BE research comparator with whole-contract floor half, exact aggregate costs and per-leg fills; 44 focused tests passed (5 new). No historical partial evaluation, source promotion or actual live/demo. Fixed and BE-only variants retained.
+
+Section 317: exposed paired-session cohort, 4 windows Sep16/17, 1680 half-minute bars, 96 candidates, 17 evaluated cuts excluded by unchanged V1 across fixed/BE/partial. Zero positions, no win rate or performance comparison. 5 focused tests (2 new). Next diagnose selection constraints; actual provider/demo and independent evaluation unchanged.
