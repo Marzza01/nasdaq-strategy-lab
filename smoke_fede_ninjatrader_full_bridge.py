@@ -3,6 +3,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from datetime import datetime,timedelta
 from collections import Counter
+from time import perf_counter
+from fede_m1_review_output import publish
+from fede_m1_capture_processing_benchmark import stats
 import json
 from fede_historical_tapes import PUBLIC as MANIFEST,PRIVATE as TAPES
 from fede_historical_geometry import restore,events
@@ -15,7 +18,7 @@ from fede_2026_model_review_contract import observer_m1_review,htf_history_range
 from fede_2026_asia_pm_candidates import DATA,load,contiguous
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section304_2026-12-11.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section308_2026-12-11.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -33,14 +36,46 @@ def build():
         p=folder/(cfg["contract"]+"_"+key+"."+mode+".bar")
         p.write_text(",".join([cfg["contract"],key]+[str(round(getattr(b,k)*4)) for k in ("open","high","low","close")]+[str(t.volume_half[i])]),encoding="utf-8")
     def sup(s):return Supervisor(s,NinjaTraderSpool(s,folder,permission=perm,now=clock),now=clock)
-    states=Counter()
+    states=Counter();ordinary={};timings=[];exports=[]
     def step(q,expected):
+        begin=perf_counter()
         r=q.step();states[r["status"]]+=1
         if r["status"]!=expected:raise ValueError("Unexpected supervisor state: "+r["status"])
+        if expected=="accepted":
+            received=perf_counter()
+            reviewed,available=review_step(r,prefix_rows=q.store.observer.rows,history=history,expanded=True)
+            if not available:raise ValueError("Fixture history unexpectedly unavailable")
+            evaluated=perf_counter()
+            meta=publish(review_dir,reviewed)
+            # Local compact log, not a measurement of interactive terminal rendering.
+            with log.open("a",encoding="utf-8") as f:
+                f.write(json.dumps(dict(accepted_bars=q.store.count,m1_review_candidates=len(reviewed),**meta),allow_nan=False)+chr(10))
+                f.flush()
+            finished=perf_counter()
+            if q.store.count in ordinary:raise ValueError("Duplicate ordinary capture")
+            ordinary[q.store.count]=reviewed
+            timings.append(dict(seq=q.store.count,candidates=len(reviewed),transport_seconds=received-begin,
+                review_seconds=evaluated-received,publication_and_log_seconds=finished-evaluated,total_seconds=finished-begin))
+            if reviewed:exports.append(meta)
+            if q.store.count%30==0:print("CAPTURE "+str(q.store.count)+"/420",flush=True)
         return r
     with TemporaryDirectory() as d:
         folder=Path(d)/"spool";folder.mkdir();db=Path(d)/"observer.db"
+        review_dir=Path(d)/"reviews";review_dir.mkdir();log=Path(d)/"compact.jsonl"
+        raw=load(DATA);histories={}
         with ObserverStore(db,**cfg) as s:
+            for lookback in (5,10,20):
+                history_rows=[]
+                for a,b in htf_history_ranges(t.prefix_start,lookback):
+                    part=contiguous(raw,a,int((b-a)/timedelta(minutes=1)))
+                    if part is None:raise ValueError("Missing archived HTF coverage")
+                    history_rows.extend([[x["timestamp"].isoformat(),*[round(x[k]*4) for k in ("open","high","low","close")]] for x in part])
+                hp=dict(config_sha256=s.observer.config_sha256,input_kind=cfg["input_kind"],
+                    feed_id=cfg["feed_id"],contract=cfg["contract"],provenance="continuous_archive_unverified_contract",
+                    available_at=t.prefix_start.isoformat(),prefix_start=t.prefix_start.isoformat(),minutes=history_rows,
+                    nominal_prior_weekdays=lookback)
+                histories[lookback]=dict(payload=hp,payload_sha256=digest(hp))
+            history=histories[20]
             q=sup(s)
             # Historical warmup available only retrospectively; first normal step at cut 240+5s.
             for i in range(240):write(i,"historical")
@@ -68,20 +103,14 @@ def build():
             if len(rows)!=420:raise ValueError("Missing bars")
         with ObserverStore(db,**cfg) as s:
             if s.status()!=final or s._recovery_history()!=recovered:raise ValueError("Final reopen mismatch")
-        raw=load(DATA)
-        histories={}
-        for lookback in (5,10,20):
-            history_rows=[]
-            for a,b in htf_history_ranges(t.prefix_start,lookback):
-                part=contiguous(raw,a,int((b-a)/timedelta(minutes=1)))
-                if part is None:raise ValueError("Missing archived HTF coverage")
-                history_rows.extend([[x["timestamp"].isoformat(),*[round(x[k]*4) for k in ("open","high","low","close")]] for x in part])
-            hp=dict(config_sha256=rows[-1]["payload"]["config_sha256"],input_kind=cfg["input_kind"],
-                feed_id=cfg["feed_id"],contract=cfg["contract"],provenance="continuous_archive_unverified_contract",
-                available_at=t.prefix_start.isoformat(),prefix_start=t.prefix_start.isoformat(),minutes=history_rows,
-                nominal_prior_weekdays=lookback)
-            histories[lookback]=dict(payload=hp,payload_sha256=digest(hp))
-        history=histories[20]
+        if len(ordinary)!=174 or len(timings)!=174:raise ValueError("Missing ordinary capture timing")
+        for meta in exports:
+            saved=json.loads((review_dir/meta["m1_review_file"]).read_bytes())
+            if digest(saved)!=meta["m1_reviews_sha256"]:raise ValueError("Export digest mismatch")
+        if len(list(review_dir.iterdir()))!=len(exports):raise ValueError("Unexpected export file")
+        logged=[json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+        if len(logged)!=174 or [x["accepted_bars"] for x in logged]!=list(ordinary):
+            raise ValueError("Compact log mismatch")
         sensitivity={}
         first=next((n,r) for n,r in enumerate(rows,1) if any(x["cadence"]==60 and x["candidate_geometry"] for x in r["payload"]["observations"]))
         n,r=first
@@ -109,9 +138,7 @@ def build():
                 diagnostic=observer_m1_review(r,prefix_rows=inputs[:n],htf_history=history,include_trigger_context=True)
                 recovery_m1.extend(diagnostic);m1.extend(diagnostic)
             else:
-                reviewed,available=review_step(dict(status="accepted",observation=r),prefix_rows=inputs[:n],history=history,expanded=True)
-                if not available:raise ValueError("Fixture history unexpectedly unavailable")
-                json.dumps(reviewed,allow_nan=False)
+                reviewed=ordinary[n]
                 ordinary_m1.extend(reviewed);m1.extend(reviewed)
             if p["execution_authorized"] or p["trade_signal"] or p["live_feed_connected"]:raise ValueError("Invalid promotion")
             for x in p["observations"]:
@@ -128,6 +155,8 @@ def build():
         raise ValueError("Previous projection or observer journal changed")
     prior=json.loads((ROOT/"reports/fede_ninjatrader_full_bridge_section296_2026-12-11.json").read_text(encoding="utf-8"))
     if digest(m1)!=prior["m1_review_sha256"]:raise ValueError("Integrated projection changed")
+    previous=json.loads((ROOT/"reports/fede_ninjatrader_full_bridge_section304_2026-12-11.json").read_text(encoding="utf-8"))
+    if digest(ordinary_m1)!=previous["ordinary_capture_reviews_sha256"]:raise ValueError("Ordinary capture projection changed")
     trigger_counts={}
     for k in ("first_wick_observed_at","first_strict_close_observed_at"):
         pairs=[(x["expanded_opening_trigger_context"]["snapshots"][k],x["period_trigger_context"]["snapshots"][k]) for x in m1]
@@ -220,6 +249,16 @@ def build():
         recovered_bars_excluded_from_capture_review=len(recovered_seqs),ordinary_capture_reviews_sha256=digest(ordinary_m1),
         integrated_projection_matches_section296=True,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
+        capture_processing=dict(ordinary_steps=stats([x["total_seconds"] for x in timings]),
+            candidate_steps=stats([x["total_seconds"] for x in timings if x["candidates"]]),
+            max_transport_seconds=max(x["transport_seconds"] for x in timings),
+            max_review_seconds=max(x["review_seconds"] for x in timings),
+            max_publication_and_log_seconds=max(x["publication_and_log_seconds"] for x in timings),
+            exported_files=len(exports),exported_bytes=sum(x["m1_review_file_bytes"] for x in exports),
+            all_export_digests_verified=True,ordinary_projection_matches_section304=True,
+            includes_local_spool_read_and_database_commit=True,includes_compact_file_publication_and_log_flush=True,
+            includes_native_feed_io=False,includes_poll_sleep=False,includes_recovery_or_startup=False,
+            includes_terminal_rendering=False,simulated_clock=True,full_realtime_throughput_certified=False),
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,
         native_exporter_compiled=False,ninjatrader_installed_or_running_verified=False,provider_entitlement_verified=False,
         live_feed_connected=False,demo_connected=False,execution_authorized=False,prospective_trades=0)
