@@ -10,10 +10,11 @@ from fede_live_observer_store import ObserverStore
 from fede_live_transport_supervisor import Supervisor
 from fede_ninjatrader_spool import NinjaTraderSpool,FEED
 from fede_2026_bound_context_review import digest
-from fede_2026_model_review_contract import observer_m1_review
+from fede_2026_model_review_contract import observer_m1_review,htf_history_ranges
+from fede_2026_asia_pm_candidates import DATA,load,contiguous
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section262_2026-12-10.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section263_2026-12-10.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -66,6 +67,16 @@ def build():
             if len(rows)!=420:raise ValueError("Missing bars")
         with ObserverStore(db,**cfg) as s:
             if s.status()!=final or s._recovery_history()!=recovered:raise ValueError("Final reopen mismatch")
+        raw=load(DATA)
+        history_rows=[]
+        for a,b in htf_history_ranges(t.prefix_start):
+            part=contiguous(raw,a,int((b-a)/timedelta(minutes=1)))
+            if part is None:raise ValueError("Missing archived HTF coverage")
+            history_rows.extend([[x["timestamp"].isoformat(),*[round(x[k]*4) for k in ("open","high","low","close")]] for x in part])
+        hp=dict(config_sha256=rows[-1]["payload"]["config_sha256"],input_kind=cfg["input_kind"],
+            feed_id=cfg["feed_id"],contract=cfg["contract"],provenance="continuous_archive_unverified_contract",
+            available_at=t.prefix_start.isoformat(),prefix_start=t.prefix_start.isoformat(),minutes=history_rows)
+        history=dict(payload=hp,payload_sha256=digest(hp))
         expected={}
         for sec,bars in ((30,t.half),(60,t.minute)):
             for e in events(bars,sec):
@@ -74,7 +85,7 @@ def build():
         actual={};candidates=Counter();m1=[]
         for n,r in enumerate(rows,1):
             p=r["payload"]
-            m1.extend(observer_m1_review(r,prefix_rows=inputs[:n]))
+            m1.extend(observer_m1_review(r,prefix_rows=inputs[:n],htf_history=history))
             if p["execution_authorized"] or p["trade_signal"] or p["live_feed_connected"]:raise ValueError("Invalid promotion")
             for x in p["observations"]:
                 k=(x["cadence"],p["cut"])
@@ -97,6 +108,10 @@ def build():
         m1_opening_reference_count=sum(len(x["opening_liquidity"]["references"]) for x in m1),
         m1_opening_poi_counts=dict(Counter(k for x in m1 for k,v in x["opening_poi"].items() if v is True)),
         m1_poi_zone_associations_by_minutes=dict(Counter(str(z["timeframe_minutes"]) for x in m1 for z in x["opening_poi"]["zones"])),
+        htf_history_sha256=history["payload_sha256"],htf_history_minutes=len(history_rows),
+        htf_all_4h_variants_sufficient=sum(x["htf_context"]["all_4h_variants_sufficient"] for x in m1),
+        htf_states_by_variant={k:dict(Counter(x["htf_context"]["variants"][k]["state"] for x in m1)) for k in m1[0]["htf_context"]["variants"]},
+        htf_archive_contract_authenticated=False,
         m1_review_sha256=digest(m1),m1_source_selected=0,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,

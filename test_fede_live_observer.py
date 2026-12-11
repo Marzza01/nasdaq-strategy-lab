@@ -5,7 +5,7 @@ from fede_live_observer import Observer
 from fede_historical_geometry import events
 from fede_2026_frozen_synthetic_cohort import minute_bars
 from fede_2026_bound_context_review import digest
-from fede_2026_model_review_contract import observer_m1_review,opening_liquidity_geometry,opening_poi_geometry,bound_minute_prefix,SHARED,SPECIFIC
+from fede_2026_model_review_contract import observer_m1_review,opening_liquidity_geometry,opening_poi_geometry,bound_minute_prefix,htf_context_geometry,htf_history_ranges,SHARED,SPECIFIC
 
 def make(session="NY_AM"):
     return Observer(day=date(2026,10,1),session=session,feed_id="fixture",contract="MNQZ2026",input_kind="synthetic_test")
@@ -134,3 +134,28 @@ class OpeningPOITests(unittest.TestCase):
             self.assertFalse(z["source_selected"])
             self.assertFalse(result["intrabar_order_known"])
             self.assertIsNone(result["source_poi_selected"])
+
+class M1HTFTests(unittest.TestCase):
+    def test_history_binding_and_gaps(self):
+        o=make();warm(o);r=o.ingest(row(o,239))
+        p=r["payload"];bars=bound_minute_prefix(p,o.rows,120)
+        base=htf_context_geometry(payload=p,minute_prefix=bars,prefix_rows=o.rows)
+        self.assertFalse(base["all_4h_variants_sufficient"])
+        ranges=htf_history_ranges(o.prefix_start)
+        minutes=[[ (a+timedelta(minutes=i)).isoformat(),400,404,396,400]
+            for a,b in ranges for i in range(int((b-a)/timedelta(minutes=1)))]
+        h=dict(config_sha256=p["config_sha256"],input_kind=p["input_kind"],feed_id="fixture",contract="MNQZ2026",
+            provenance="synthetic_test",available_at=o.prefix_start.isoformat(),prefix_start=o.prefix_start.isoformat(),minutes=minutes)
+        def inspect(h):
+            return htf_context_geometry(payload=p,minute_prefix=bars,prefix_rows=o.rows,history=dict(payload=h,payload_sha256=digest(h)))
+        x=inspect(h)
+        self.assertEqual(x["prior_complete_sessions"],5);self.assertEqual(len(x["variants"]),24)
+        self.assertIsNone(x["source_alignment"]);self.assertFalse(x["source_context_certified"])
+        for bad in (dict(h,contract="MNQH2027"),dict(h,minutes=minutes[:-1]),dict(h,available_at=(o.start+timedelta(minutes=1)).isoformat()),dict(h,provenance="continuous_archive_unverified_contract")):
+            with self.assertRaises(ValueError):inspect(bad)
+    def test_asia_evening_nominal_session(self):
+        o=make("ASIA_PM")
+        ranges=htf_history_ranges(o.prefix_start)
+        self.assertEqual(ranges[-1][0],o.prefix_start)
+        self.assertEqual(ranges[-1][1],o.prefix_start)
+        self.assertEqual(len(ranges),6)

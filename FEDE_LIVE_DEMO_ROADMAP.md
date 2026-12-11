@@ -52,3 +52,7 @@ M1 projection now distinguishes first confirmed-pivot intersecting penetration b
 ## M1 opening POI integration - section 262
 
 Read-only M1 projection binds the exact observer prefix and reconstructs completed 5/15/30m POI zones, opening contacts, first invalidation and close-away comparators, plus liquidity-contact timing. Source example 17-Aug reproduced in NQ/MNQ: 30m FVG available 09:00, contact 09:30, later close away 09:31. Full offline bridge 420 bars, 28 candidates all abstain/review, 22 with valid-at-contact opening POI and later departure, 49 tests passed. Observer journal head unchanged. No new source certification; matrix v94. 120m warmup insufficient for full higher-timeframe context; no provider permission or demo.
+
+## M1 HTF coverage - section 263
+
+Optional digest-bound history packet plus existing minute prefix integrates 24 15m/1H/4H comparator variants. Five complete prior weekday sessions and current prehistory checked without filling gaps. 64 focused tests passed; offline bridge 420 bars, 7,710 additional minutes, 28 candidates all abstain/review. All 15m/1H variants show higher highs/lows; 4H differs by variant and two of eight remain insufficient. History from continuous archive spans customary roll, contract not authenticated, receipt simulated. Native history export, provider access, full 4H sufficiency and source alignment remain unresolved. No journal schema change, no orders; matrix v94.

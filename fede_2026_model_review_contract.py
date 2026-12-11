@@ -201,7 +201,86 @@ def opening_poi_geometry(*,bars,cut,side,opening_refs):
         any_same_bar_close_away=any(z["same_bar_close_away"] for z in out))
 
 
-def observer_m1_review(output,*,prefix_rows=None):
+def htf_history_ranges(origin,days=5):
+    """Engineering coverage target: full weekday sessions plus current prehistory."""
+    from datetime import time,timezone
+    from fede_2026_expanded_htf_context import sessions_before,session_start
+    local=origin.astimezone(NY)
+    day=local.date()+timedelta(days=1) if local.hour>=18 else local.date()
+    if day.weekday()>=5:raise ValueError("Unsupported HTF nominal trading day")
+    ranges=[(session_start(d),datetime.combine(d,time(17),NY).astimezone(timezone.utc))
+        for d in sessions_before(day,days)]
+    start=session_start(day)
+    if not start<=origin<=datetime.combine(day,time(17),NY):
+        raise ValueError("Outside regular HTF session")
+    return ranges+[(start,origin)]
+
+
+def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None):
+    """Use existing HTF research variants on complete, causally bound bars.
+
+    A supplied archive is not an authenticated provider or a source trend label.
+    The existing observer journal is unchanged.
+    """
+    from fede_2026_bound_context_review import digest
+    from fede_2026_htf_session_continuity import inspect
+    from fede_2026_expanded_htf_context import TFS
+    from math import isfinite
+    cut=stamp(datetime.fromisoformat(payload["cut"]))
+    origin=minute_prefix[0].start
+    current=[dict(timestamp=b.start,open=b.open,high=b.high,low=b.low,close=b.close) for b in minute_prefix]
+    parts=[current]; history_hash=None
+    scope="observer_prefix_only"
+    if history is not None:
+        if set(history)!={"payload","payload_sha256"} or digest(history["payload"])!=history["payload_sha256"]:
+            raise ValueError("HTF history integrity mismatch")
+        h=history["payload"]
+        if set(h)!={"config_sha256","input_kind","feed_id","contract","provenance","available_at","prefix_start","minutes"}:
+            raise ValueError("Invalid HTF history fields")
+        if (h["config_sha256"]!=payload["config_sha256"] or h["input_kind"]!=payload["input_kind"]
+            or h["feed_id"]!=prefix_rows[0]["feed_id"] or h["contract"]!=prefix_rows[0]["contract"]
+            or stamp(datetime.fromisoformat(h["prefix_start"]))!=origin):
+            raise ValueError("HTF history binding mismatch")
+        permitted={"offline_replay":"continuous_archive_unverified_contract",
+            "synthetic_test":"synthetic_test","external_unverified":"declared_same_contract_unverified"}
+        if h["provenance"]!=permitted[payload["input_kind"]]:
+            raise ValueError("HTF history provenance mismatch")
+        available=stamp(datetime.fromisoformat(h["available_at"]))
+        if not origin<=available<=cut:raise ValueError("HTF history unavailable at decision")
+        ranges=htf_history_ranges(origin)
+        rows=h["minutes"];parts=[];n=0
+        for start,end in ranges:
+            part=[]
+            for i in range(int((end-start)/timedelta(minutes=1))):
+                if n>=len(rows):raise ValueError("Missing HTF history minute")
+                r=rows[n];n+=1
+                if len(r)!=5 or stamp(datetime.fromisoformat(r[0]))!=start+timedelta(minutes=i):
+                    raise ValueError("HTF history gap or duplicate")
+                o,hi,lo,c=r[1:]
+                if any(type(v) is not int or v<=0 for v in (o,hi,lo,c)) or not lo<=min(o,c)<=max(o,c)<=hi:
+                    raise ValueError("Invalid HTF history OHLC ticks")
+                part.append(dict(timestamp=start+timedelta(minutes=i),open=o/4,high=hi/4,low=lo/4,close=c/4))
+            parts.append(part)
+        if n!=len(rows):raise ValueError("Unexpected HTF history suffix")
+        parts[-1].extend(current)
+        scope=h["provenance"];history_hash=history["payload_sha256"]
+    variants={}
+    for tf in TFS:
+        for w in (1,2):
+            for anchor in ("session18","civil00"):
+                for cross in (False,True):
+                    # An isolated observer prefix is not aligned to the session18 anchor.
+                    if history is None and anchor=="session18":continue
+                    key=f"{tf}m_w{w}_{anchor}_{'across' if cross else 'within'}"
+                    variants[key]=inspect(parts,tf,w,anchor,cut,cross)
+    return dict(scope=scope,history_sha256=history_hash,prior_complete_sessions=len(parts)-1,
+        observed_minutes=sum(map(len,parts)),variants=variants,
+        all_4h_variants_sufficient=history is not None and all(v["state"]!="insufficient" for k,v in variants.items() if k.startswith("240m_")),
+        source_trend=None,source_alignment=None,source_anchor=None,source_pivot_width=None,
+        source_session_neighbor_policy=None,provider_authenticated=False,source_context_certified=False)
+
+
+def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
     """Read-only M1 decision projection of a verified observer output.
 
     Geometry is evidence for review, not a source assertion. Does not modify
@@ -221,6 +300,7 @@ def observer_m1_review(output,*,prefix_rows=None):
     for obs in p["observations"]:
         if obs["cadence"]!=60:continue
         minute_prefix=bound_minute_prefix(p,prefix_rows,obs["completed_bars"]) if obs["candidate_geometry"] and prefix_rows is not None else None
+        htf=htf_context_geometry(payload=p,minute_prefix=minute_prefix,prefix_rows=prefix_rows,history=htf_history) if minute_prefix is not None else None
         for c in obs["candidate_geometry"]:
             i=c["identity"]
             if (i["cadence"]!=60 or i["cut"]!=p["cut"] or
@@ -242,7 +322,7 @@ def observer_m1_review(output,*,prefix_rows=None):
                     target_candidate=bool(ctx["target_refs"]),comparators=list(c["comparators"])),
                 opening_liquidity=opening,
                 opening_poi=opening_poi_geometry(bars=minute_prefix,cut=cut,side=i["side"],opening_refs=opening) if minute_prefix is not None else None,
-                source_conditions=gate["condition_states"]["M1"],blockers=gate["blockers"],
+                htf_context=htf,source_conditions=gate["condition_states"]["M1"],blockers=gate["blockers"],
                 status=gate["status"],source_model=None,source_opportunity=None,
                 execution_authorized=False,trade_signal=False))
     return records

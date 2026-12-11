@@ -12,18 +12,19 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("db","spool","permission"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--day",type=date.fromisoformat,required=True);p.add_argument("--session",choices=("NY_AM","ASIA_PM"),required=True)
-    p.add_argument("--contract",required=True);p.add_argument("--steps",type=int,required=True)
+    p.add_argument("--htf-history",type=Path);p.add_argument("--contract",required=True);p.add_argument("--steps",type=int,required=True)
     a=p.parse_args()
     if not 1<=a.steps<=10000:p.error("steps must be 1..10000")
     now=lambda:datetime.now(timezone.utc)
     permission=strict_json(a.permission.read_text(encoding="utf-8"))
+    history=strict_json(a.htf_history.read_text(encoding="utf-8")) if a.htf_history else None
     with ObserverStore(a.db,day=a.day,session=a.session,feed_id=FEED,contract=a.contract,input_kind="external_unverified") as s:
         transport=NinjaTraderSpool(s,a.spool,permission=permission,now=now)
         q=Supervisor(s,transport,now=now)
         for _ in range(a.steps):
             r=q.step()
             # Only ordinary accepted observations; recovered intervals are not timely decisions.
-            reviews=observer_m1_review(r["observation"],prefix_rows=s.observer.rows) if r["status"]=="accepted" else []
+            reviews=observer_m1_review(r["observation"],prefix_rows=s.observer.rows,htf_history=history) if r["status"]=="accepted" else []
             print(json.dumps(dict(status=r["status"],accepted_bars=s.count,halt=s.halt,
                 m1_review_candidates=len(reviews),m1_source_selected=0,
                 live_feed_authenticated=False,execution_authorized=False)),flush=True)
