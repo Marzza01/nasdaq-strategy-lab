@@ -45,3 +45,6 @@ Added one_daily/one_each_session research budget with NY civil dates and a fille
 
 ## Section 315 — optional automatic BE comparator
 Separate M1_BRACKET_BE_V1 uses nearest confirmed local intermediate pivot (including previously reached), first touch confirmed at close, entry-price stop active next bar. Explicit engineering assumptions from source 17:51-18:07, not a mandatory Fede rule. No valid intermediate => fixed bracket; costs/gaps can yield net loss. 39 focused tests (6 new) passed; no historical BE evaluation or automatic partials. Fixed baseline retained; existing cohort runner not changed. Live/demo prerequisites unchanged.
+
+## Section 316 — optional partial + BE comparator
+Separate M1_BRACKET_PARTIAL_BE_V1 closes floor(n/2) contracts at the intermediate threshold (adverse slip), keeps remaining contracts under next-bar BE; one contract uses BE only. Explicit engineering assumption, not source percentage. Stop-first ambiguity, gap and session close handling, exact per-leg quantities and aggregate cost accounting. 44 focused tests passed (5 new). No historical management evaluation or cross-session integration of variants yet. Baseline preserved. Next predeclared multi-session cohort evaluation, exposure audit and independent sample.

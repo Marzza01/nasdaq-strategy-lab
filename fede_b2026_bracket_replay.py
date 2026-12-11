@@ -101,7 +101,7 @@ def _exit_result(
     }
 
 
-def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_research", auto_be_price=None) -> dict:
+def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_research", auto_be_price=None, partial_contracts=0) -> dict:
     """Replay a fixed bracket or a separately evidenced manual BE scenario.
 
     Entry uses entry_reference_price when supplied, otherwise the first bar open,
@@ -150,7 +150,10 @@ def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_resea
     be_at, be_price = plan.break_even_trigger_at, plan.break_even_trigger_price
     if (be_at is None) != (be_price is None):
         raise ValueError("manual break-even requires both trigger timestamp and price")
+    if type(partial_contracts) is not int or not 0<=partial_contracts<plan.contracts:
+        raise ValueError("Partial requires positive remaining whole contracts")
     auto_be=auto_be_price is not None
+    if partial_contracts and not auto_be:raise ValueError("Partial requires automatic intermediate management")
     if auto_be and (be_at is not None or clock_policy!="source_2026_research"):
         raise ValueError("Automatic BE requires separate source-2026 research mode")
     be_trigger = ticks(auto_be_price) if auto_be else ticks(be_price) if be_price is not None else None
@@ -208,6 +211,7 @@ def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_resea
 
     be_active = False
     be_activated_at: datetime | None = None
+    partial=None
     for ts, o, h, l, c in normalized:
         active_stop = entry if be_active else stop
         adverse = l if side == 1 else h
@@ -229,18 +233,40 @@ def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_resea
             raw, reason, ambiguous = c, "window_close", False
         else:
             if trigger_touched:
+                if partial_contracts and partial is None:
+                    partial=dict(bar_start=ts.isoformat(),price_ticks=be_trigger-side*slip,contracts=partial_contracts)
                 be_active = True
                 be_activated_at = ts + MINUTE
             continue
 
+        # Stop-first ambiguity overrides any partial on this bar. A target
+        # reached without stop, or session close after touch, permits both exits.
+        if partial_contracts and partial is None and trigger_touched and reason in ("target","target_gap","window_close"):
+            partial=dict(bar_start=ts.isoformat(),price_ticks=be_trigger-side*slip,contracts=partial_contracts)
         result = _exit_result(
             t=t, ts=ts, raw_exit=raw, entry=entry, side=side, slip=slip,
             fee=fee, reason=reason, ambiguous=ambiguous, be_active=be_active,
             be_activated_at=be_activated_at,
             be_trigger_touched=trigger_touched,
             entry_reference=entry_reference,
-            contracts=plan.contracts,
+            contracts=plan.contracts-(partial_contracts if partial is not None else 0),
         )
+        if partial_contracts:
+            from fractions import Fraction
+            final_n=result["contracts"];final_ticks=ticks(result["exit_price"])
+            fills=[]
+            if partial is not None:
+                if partial["price_ticks"]<=0:raise ValueError("Nonpositive partial price")
+                fills.append(dict(partial,reason="intermediate_partial"))
+            fills.append(dict(bar_start=ts.isoformat(),price_ticks=final_ticks,contracts=final_n,reason=reason))
+            gross=sum(Fraction((f["price_ticks"]-entry)*side*f["contracts"],2) for f in fills)
+            fees=Fraction(str(fee))*plan.contracts
+            result.update(contracts=plan.contracts,final_exit_contracts=final_n,exit_fills=fills,
+                partial_contracts_planned=partial_contracts,partial_contracts_filled=partial_contracts if partial is not None else 0,
+                gross_after_slippage_usd=round(float(gross),2),gross_per_contract_after_slippage_usd=round(float(gross/plan.contracts),2),
+                commission_round_trip_usd=round(float(fees),2),net_usd=round(float(gross-fees),2),
+                net_usd_exact=str(gross-fees),remaining_contracts=0,
+                exit_price_is_final_leg=True,partial_hypothesis=True)
         if auto_be:
             result.update(automatic_be_hypothesis=True,automatic_be_trigger_price=auto_be_price,
                 break_even_net_zero_guaranteed=False)

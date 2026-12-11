@@ -23,6 +23,11 @@ BE_SPEC=dict(version="M1_BRACKET_BE_V1",baseline_sha256=SPEC_SHA256,
     invalid_after_open="retain_fixed_bracket",no_intermediate="retain_fixed_bracket",
     net_zero_guaranteed=False,source_rule_confirmed=False)
 BE_SPEC_SHA256=digest(BE_SPEC)
+PARTIAL_SPEC=dict(version="M1_BRACKET_PARTIAL_BE_V1",be_spec_sha256=BE_SPEC_SHA256,
+    quantity="floor_half_initial_contracts",one_contract="auto_be_only",
+    exit="intermediate_threshold_minus_adverse_slippage",same_bar_stop="stop_first",
+    remaining_stop="entry_price_next_bar",source_rule_confirmed=False)
+PARTIAL_SPEC_SHA256=digest(PARTIAL_SPEC)
 
 def intermediate_level(ladder,final):
     return min((l for l in ladder["levels"] if 0<l["distance_ticks"]<final["distance_ticks"]
@@ -40,7 +45,8 @@ def economics(equity_usd,risk_percent,commission_round_trip_usd,slippage_ticks_p
     if (fee*100).denominator!=1:raise ValueError("Commission must be whole cents")
     return eq,pct,fee,slip
 
-def _plan_and_replay(*,cut,side,close_ticks,stop_ticks,target_ticks,terms,bars,auto_be_ticks=None):
+def _plan_and_replay(*,cut,side,close_ticks,stop_ticks,target_ticks,terms,bars,auto_be_ticks=None,partial_be=False):
+    if type(partial_be) is not bool:raise ValueError("Explicit partial mode required")
     if auto_be_ticks is not None and (type(auto_be_ticks) is not int or auto_be_ticks<=0 or not 0<side*(auto_be_ticks-close_ticks)<side*(target_ticks-close_ticks)):
         raise ValueError("Invalid declared intermediate level")
     eq,pct,fee,slip=terms;budget=eq*pct/100
@@ -70,8 +76,14 @@ def _plan_and_replay(*,cut,side,close_ticks,stop_ticks,target_ticks,terms,bars,a
     if auto_be_ticks is not None:
         out["automatic_be_review"]=dict(intermediate_ticks=auto_be_ticks,
             status="enabled" if auto else "not_between_actual_entry_and_target",source_rule_confirmed=False)
+    partial_n=n//2 if partial_be and auto else 0
+    if partial_be:
+        out["partial_review"]=dict(planned_contracts=partial_n,
+            status="enabled" if partial_n else "single_contract_auto_be_only" if auto else "no_valid_intermediate",
+            source_rule_confirmed=False)
     result=replay_bracket(Bracket(cut,side,stop_ticks/4,target_ticks/4,slip,float(fee),contracts=n),
-        bars,clock_policy="source_2026_research",**({"auto_be_price":auto_be_ticks/4} if auto else {}))
+        bars,clock_policy="source_2026_research",**({"auto_be_price":auto_be_ticks/4} if auto else {}),
+        **({"partial_contracts":partial_n} if partial_n else {}))
     if result["status"]!="simulated_bracket_scenario_only" or ticks(result["entry_price"])!=entry:
         raise ValueError("Replay entry mismatch")
     # No resizing with the realized opening price; gap losses can exceed planned risk.
@@ -79,8 +91,8 @@ def _plan_and_replay(*,cut,side,close_ticks,stop_ticks,target_ticks,terms,bars,a
         initial_risk_not_maximum_loss=True)
 
 def run(*,output,prefix_rows,htf_history,bars,equity_usd,risk_percent,commission_round_trip_usd,slippage_ticks_per_side,management="fixed"):
-    if management not in ("fixed","auto_be"):raise ValueError("Unknown management hypothesis")
-    spec_hash=SPEC_SHA256 if management=="fixed" else BE_SPEC_SHA256
+    if management not in ("fixed","auto_be","partial_be"):raise ValueError("Unknown management hypothesis")
+    spec_hash={"fixed":SPEC_SHA256,"auto_be":BE_SPEC_SHA256,"partial_be":PARTIAL_SPEC_SHA256}[management]
     terms=economics(equity_usd,risk_percent,commission_round_trip_usd,slippage_ticks_per_side)
     choice=evaluate(output=output,prefix_rows=prefix_rows,htf_history=htf_history)
     base=dict(spec_sha256=spec_hash,eligibility=choice,**FLAGS)
@@ -101,10 +113,10 @@ def run(*,output,prefix_rows,htf_history,bars,equity_usd,risk_percent,commission
     # Reject an unusable structural bracket before passing it to the binding helper.
     if stop<=0 or side*(close-stop)<=0:return dict(base,status="invalid_structural_stop")
     binding=bind_stop(inv,reference_id=ref["reference_id"],buffer_ticks=SPEC["buffer_ticks"],entry_ticks=close,stop_ticks=stop)
-    mid=intermediate_level(ladder,final) if management=="auto_be" else None
+    mid=intermediate_level(ladder,final) if management!="fixed" else None
     result=_plan_and_replay(cut=cut,side=side,close_ticks=close,stop_ticks=stop,target_ticks=target,terms=terms,bars=bars,
-        auto_be_ticks=close+side*mid["distance_ticks"] if mid is not None else None)
-    if management=="auto_be":
+        auto_be_ticks=close+side*mid["distance_ticks"] if mid is not None else None,partial_be=management=="partial_be")
+    if management!="fixed":
         result["intermediate_level_id"]=mid["level_id"] if mid is not None else None
         if mid is None:result["automatic_be_review"]=dict(status="no_intermediate_level",source_rule_confirmed=False)
     if "plan" in result and result["plan"]["contracts"]>0:
