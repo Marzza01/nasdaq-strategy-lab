@@ -44,3 +44,7 @@ Full offline NY 2026-09-16 through actual Python spool/supervisor/store using ar
 ## M1 decision contract connection - section 260
 
 Existing observer output now feeds a separate read-only M1 review projection, not a new persistent schema. Ordinary accepted capture output reports M1-scope candidate count; recovered records are retrospective. Full offline bridge regression: 420 bars, exact previous journal head, 28 60s candidates, all abstain/review, seven source conditions unresolved. 45 focused tests passed. No new source assertion or automatic selection. Matrix v94 unchanged. Next close opening-manipulation/liquidity selection from original evidence, followed by POI, IFVG, targets and HTF. Authorized provider access remains externally blocked.
+
+## Opening-relative liquidity chronology - section 261
+
+M1 projection now distinguishes first confirmed-pivot intersecting penetration before versus at/after the session open and its reclaim timing, gap chronology and reference identity. 2026 source mentions two highs in a worked example; no universal exact ranking or opening cutoff. Existing historical bridge 420 bars, 28 candidates, all abstain/review, 47 focused tests passed. Original observer history unchanged. Reference counts overlap across candidate cuts; no unique levels or source opportunities inferred. Next source-selected swing and opening sequence, then POI context. Data entitlement and native capture still blocked.

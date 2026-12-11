@@ -5,7 +5,7 @@ from fede_live_observer import Observer
 from fede_historical_geometry import events
 from fede_2026_frozen_synthetic_cohort import minute_bars
 from fede_2026_bound_context_review import digest
-from fede_2026_model_review_contract import observer_m1_review,SHARED,SPECIFIC
+from fede_2026_model_review_contract import observer_m1_review,opening_liquidity_geometry,SHARED,SPECIFIC
 
 def make(session="NY_AM"):
     return Observer(day=date(2026,10,1),session=session,feed_id="fixture",contract="MNQZ2026",input_kind="synthetic_test")
@@ -77,3 +77,28 @@ class M1ObserverReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"integrity"):observer_m1_review(r)
         r["payload_sha256"]=digest(r["payload"])
         with self.assertRaisesRegex(ValueError,"authorization"):observer_m1_review(r)
+
+class OpeningLiquidityTests(unittest.TestCase):
+    def test_preopening_vs_opening_and_same_bar(self):
+        from datetime import datetime,timezone
+        cut=datetime(2026,12,10,14,33,tzinfo=timezone.utc)
+        def r(ref,w,pen,reclaim):
+            return dict(ref=ref,width=w,confirmed=ref+w,side=1,penetration=pen,reclaim=reclaim)
+        ctx={"liquidity_refs":[r(115,1,119,121),r(117,2,120,122),r(119,1,121,None)]}
+        result=opening_liquidity_geometry(cut=cut,completed_bars=123,side=-1,context=ctx,gap_index=120)
+        a,b,c=result["references"]
+        self.assertEqual((a["penetration_phase"],a["reclaim_phase"]),("before_open","at_or_after_open"))
+        self.assertEqual(b["reclaim_relation_to_cut"],"same_bar")
+        self.assertEqual(b["gap_formation_relation"],"same_bar_as_penetration")
+        self.assertEqual(c["reclaim_relation_to_cut"],"unobserved")
+        self.assertTrue(result["any_preopening_penetration_reclaimed_after_open"])
+        self.assertTrue(result["any_opening_penetration_reclaimed"])
+        self.assertIsNone(result["source_selected_reference"])
+        self.assertFalse(result["intrabar_order_known"])
+    def test_future_and_unconfirmed_references_rejected(self):
+        from datetime import datetime,timezone
+        cut=datetime(2026,12,10,14,33,tzinfo=timezone.utc)
+        for pen,reclaim in ((119,121),(120,123)):
+            ctx={"liquidity_refs":[dict(ref=118,width=1,confirmed=119,side=1,penetration=pen,reclaim=reclaim)]}
+            with self.assertRaisesRegex(ValueError,"chronology"):
+                opening_liquidity_geometry(cut=cut,completed_bars=123,side=-1,context=ctx,gap_index=120)

@@ -13,7 +13,7 @@ from fede_2026_bound_context_review import digest
 from fede_2026_model_review_contract import observer_m1_review
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section260_2026-12-10.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section261_2026-12-10.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -92,6 +92,8 @@ def build():
         m1_review_candidates=len(m1),m1_review_abstentions=sum(x["status"]=="abstain_or_review" for x in m1),
         m1_source_conditions_unresolved=dict(Counter(k for x in m1 for k,v in x["source_conditions"].items() if v=="unresolved")),
         m1_geometry_counts=dict(Counter(k for x in m1 for k,v in x["geometry"].items() if v is True)),
+        m1_opening_liquidity_counts=dict(Counter(k for x in m1 for k,v in x["opening_liquidity"].items() if v is True)),
+        m1_opening_reference_count=sum(len(x["opening_liquidity"]["references"]) for x in m1),
         m1_review_sha256=digest(m1),m1_source_selected=0,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,

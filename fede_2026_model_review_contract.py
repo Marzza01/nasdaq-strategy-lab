@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 from collections import Counter
 from hashlib import sha256
 import json
-from fede_2026_source_schedule import review_source_schedule, NY
+from fede_2026_source_schedule import review_source_schedule, NY, SOURCE_WINDOWS
 from fede_2026_scenario_precedence import review_2026_session_opportunities, OPPORTUNITY_STATES
 from fede_2026_asia_pm_adjudication import PRIVATE as PACKETS
 from fede_2026_asia_pm_prior_htf import start_for
@@ -87,6 +87,51 @@ def review(*,decision,opportunities,trade_taken,day_suitable,conditions,trigger_
             "manual_assertions_not_independently_verified":True,"engineering_policy":True,
             "execution_authorized":False,"trade_signal":False,"backtest_trade":False,"live_order":False}
 
+def opening_liquidity_geometry(*,cut,completed_bars,side,context,gap_index):
+    """Causal opening-relative comparators, never a selected source swing."""
+    if type(completed_bars) is not int or completed_bars<1 or side not in (-1,1):
+        raise ValueError("Invalid minute context")
+    schedule=review_source_schedule(cut)
+    window=schedule["source_window"]
+    if schedule["phase"]!="operating_window":raise ValueError("Outside source session")
+    local=cut.astimezone(NY)
+    opening=datetime.combine(local.date(),SOURCE_WINDOWS[window][0],tzinfo=NY)
+    origin=cut-timedelta(minutes=completed_bars)
+    last=completed_bars-1
+    def valid(i):
+        return type(i) is int and 0<=i<=last
+    if not valid(gap_index):raise ValueError("Invalid gap index")
+    def phase(i):
+        return "before_open" if origin+timedelta(minutes=i)<opening else "at_or_after_open"
+    def timing(i):
+        return (origin+timedelta(minutes=i)).isoformat()
+    rows=[];seen=set()
+    for r in context["liquidity_refs"]:
+        ref,w,confirmed,pen,reclaim=(r[k] for k in ("ref","width","confirmed","penetration","reclaim"))
+        if r["side"]!=-side or pen is None:continue
+        if (not valid(ref) or not valid(confirmed) or not valid(pen) or
+            not ref<confirmed<pen or w not in (1,2) or confirmed!=ref+w or
+            reclaim is not None and (not valid(reclaim) or reclaim<pen)):
+            raise ValueError("Invalid causal liquidity chronology")
+        key=(ref,w)
+        if key in seen:raise ValueError("Duplicate liquidity reference")
+        seen.add(key)
+        rows.append(dict(reference_index=ref,pivot_width=w,
+            reference_bar_start=timing(ref),confirmation_available_at=timing(confirmed+1),
+            penetration_bar_start=timing(pen),penetration_phase=phase(pen),
+            reclaim_bar_start=timing(reclaim) if reclaim is not None else None,
+            reclaim_phase=phase(reclaim) if reclaim is not None else None,
+            reclaim_relation_to_cut=("unobserved" if reclaim is None else "same_bar" if reclaim==last else "prior_bar"),
+            gap_formation_relation=("before_penetration" if gap_index<pen else
+                "same_bar_as_penetration" if gap_index==pen else "after_penetration")))
+    return dict(opening=opening.isoformat(),reference_comparator="first_intersecting_penetration_confirmed_pivot",
+        references=rows,source_selected_reference=None,opening_manipulation_certified=False,
+        any_opening_penetration=any(r["penetration_phase"]=="at_or_after_open" for r in rows),
+        any_opening_penetration_reclaimed=any(r["penetration_phase"]=="at_or_after_open" and r["reclaim_phase"] is not None for r in rows),
+        any_preopening_penetration_reclaimed_after_open=any(r["penetration_phase"]=="before_open" and r["reclaim_phase"]=="at_or_after_open" for r in rows),
+        intrabar_order_known=False,universal_opening_cutoff_defined=False)
+
+
 def observer_m1_review(output):
     """Read-only M1 decision projection of a verified observer output.
 
@@ -123,6 +168,8 @@ def observer_m1_review(output):
                 geometry=dict(prior_reclaim=ctx["prior_reclaim"],same_bar_reclaim=ctx["same_bar_reclaim"],
                     prior_poi_contact=ctx["prior_poi_contact"],same_bar_poi_contact=ctx["same_bar_poi_contact"],
                     target_candidate=bool(ctx["target_refs"]),comparators=list(c["comparators"])),
+                opening_liquidity=opening_liquidity_geometry(cut=cut,completed_bars=obs["completed_bars"],
+                    side=i["side"],context=ctx,gap_index=i["gap_index"]),
                 source_conditions=gate["condition_states"]["M1"],blockers=gate["blockers"],
                 status=gate["status"],source_model=None,source_opportunity=None,
                 execution_authorized=False,trade_signal=False))
