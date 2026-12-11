@@ -53,6 +53,8 @@ namespace NinjaTrader.NinjaScript.Indicators
                     lastClose = DateTime.ParseExact(LastCloseUtc, "yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal);
                     if (firstClose.Second % 30 != 0 || lastClose - firstClose != TimeSpan.FromSeconds(419 * 30))
                         throw new InvalidOperationException("One exact 420-bar capture window required");
+                    if (Calculate != Calculate.OnBarClose)
+                        throw new InvalidOperationException("Closed-bar calculation required");
                     if (BarsPeriod.BarsPeriodType != BarsPeriodType.Second || BarsPeriod.Value != 30
                         || TickSize != 0.25 || Instrument.MasterInstrument.MergePolicy.ToString() != "DoNotMerge")
                         throw new InvalidOperationException("Use dated MNQ, 30 seconds, DoNotMerge");
@@ -93,6 +95,8 @@ namespace NinjaTrader.NinjaScript.Indicators
                 || (State != State.Historical && State != State.Realtime)) return;
             try
             {
+                if (Calculate != Calculate.OnBarClose)
+                    throw new InvalidOperationException("Closed-bar calculation required");
                 // User must independently verify the platform chart timezone is UTC.
                 DateTime close = DateTime.SpecifyKind(Time[0], DateTimeKind.Utc);
                 if (close < firstClose || close > lastClose) return;

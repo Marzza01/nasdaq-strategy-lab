@@ -12,7 +12,7 @@ namespace NinjaTrader.Data {
 namespace NinjaTrader.NinjaScript {
     public class NinjaScriptPropertyAttribute : Attribute {}
     public enum State { SetDefaults, DataLoaded, Historical, Realtime }
-    public enum Calculate { OnBarClose }
+    public enum Calculate { OnBarClose, OnEachTick, OnPriceChange }
     public class Master { public string MergePolicy="DoNotMerge"; }
     public class InstrumentStub { public string FullName="MNQ 12-26"; public Master MasterInstrument=new Master(); }
     public class Indicator {
@@ -33,13 +33,14 @@ public class OfflineExporterHarness {
     static void Require(bool b,string label){if(!b)throw new Exception(label);}
     static DateTime start=new DateTime(2026,9,16,11,30,30,DateTimeKind.Utc);
     static string Stamp(DateTime t){return t.ToString("yyyyMMdd'T'HHmmss'Z'",CultureInfo.InvariantCulture);}
-    static FedeClosedBarExport Init(string folder,bool enabled,DateTime first,bool badPeriod=false){
+    static FedeClosedBarExport Init(string folder,bool enabled,DateTime first,bool badPeriod=false,bool badCalculate=false){
         Directory.CreateDirectory(folder);
         var e=new FedeClosedBarExport();e.Transition(State.SetDefaults);
         Require(!e.AuthorizedLocalExport,"not disabled by default");
         e.OutputFolder=folder;e.ChartTimeIsUtc=true;e.AuthorizedLocalExport=enabled;
         e.FirstCloseUtc=Stamp(first);e.LastCloseUtc=Stamp(first.AddSeconds(419*30));
         if(badPeriod)e.BarsPeriod.Value=60;
+        if(badCalculate)e.Calculate=Calculate.OnEachTick;
         e.Transition(State.DataLoaded);e.Transition(State.Historical);e.Time[0]=first;
         return e;
     }
@@ -68,6 +69,8 @@ public class OfflineExporterHarness {
         f=Path.Combine(root,"bad_price");e=Init(f,true,start);e.Open[0]=100.1;e.Update();Faulted(f);Empty(f);
         f=Path.Combine(root,"bad_grid");e=Init(f,true,start);e.Time[0]=start.AddSeconds(1);e.Update();Faulted(f);Empty(f);
         f=Path.Combine(root,"bad_period");e=Init(f,true,start,true);e.Update();Faulted(f);Empty(f);
+        f=Path.Combine(root,"bad_calculate");e=Init(f,true,start,false,true);e.Update();Faulted(f);Empty(f);
+        f=Path.Combine(root,"changed_calculate");e=Init(f,true,start);e.Calculate=Calculate.OnPriceChange;e.Update();Faulted(f);Empty(f);
         f=Path.Combine(root,"prior_fault");Directory.CreateDirectory(f);File.WriteAllText(Path.Combine(f,"FAULT"),"prior");
         e=Init(f,true,start);e.Update();Faulted(f);Empty(f);
         f=Path.Combine(root,"future");DateTime future=DateTime.UtcNow.Date.AddDays(1);e=Init(f,true,future);e.Update();Faulted(f);Empty(f);
