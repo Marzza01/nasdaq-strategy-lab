@@ -260,7 +260,10 @@ class ObjectiveBindingTests(unittest.TestCase):
             available_at=origin.isoformat(),prefix_start=origin.isoformat(),minutes=[])
         for start,end in htf_history_ranges(origin,5):
             for i in range(int((end-start)/timedelta(minutes=1))):
-                hp["minutes"].append([(start+timedelta(minutes=i)).isoformat(),400,404,396,400])
+                # Isolated synthetic 15m pivot high and low, both directions.
+                hi=500 if i==45 else 404
+                lo=300 if i==90 else 396
+                hp["minutes"].append([(start+timedelta(minutes=i)).isoformat(),400,hi,lo,400])
         history=dict(payload=hp,payload_sha256=digest(hp))
         base={k:args[k] for k in ("output","prefix_rows","record_id")}
         inv=from_observer(**base,htf_history=history)
@@ -275,6 +278,10 @@ class ObjectiveBindingTests(unittest.TestCase):
             final_level_id=levels[-1]["level_id"],intermediate_level_id=None,contextual_dol_level_id=None,
             stop_reference=dict(scope="bound_current_session",reference_id=r["reference_id"],buffer_ticks=buffer))
         f=self.fixture
+        from fede_2026_m1_contextual_dol import from_observer as dol_inventory
+        dol=dol_inventory(**base,htf_history=history,trigger=args["selection"]["trigger"])
+        ref=next(r for r in dol["references"] if r["kind"]=="swing" and r["direction"]==-side)
+        args["selection"]["contextual_dol_reference_id"]=ref["reference_id"]
         saved=dict(f.anchor,**{k:v for k,v in args.items() if k not in ("output","prefix_rows")},htf_history=history)
         archive=f.parent.with_name("expanded_stop.zip")
         with ObserverStore(f.parent,**CFG) as o,M1EvidenceStore(f.path,o) as e:
@@ -282,6 +289,7 @@ class ObjectiveBindingTests(unittest.TestCase):
             stop=row["result"]["objective_declaration"]["structural_stop"]
             self.assertEqual(stop["history_sha256"],history["payload_sha256"])
             self.assertEqual(stop["reference"],r)
+            self.assertEqual(row["result"]["objective_declaration"]["independent_contextual_dol"]["reference"],ref)
             m=backup(store=e,destination=archive)
         dest=f.parent.with_name("expanded_stop_restored")
         self.assertEqual(restore(archive=archive,destination=dest),m)

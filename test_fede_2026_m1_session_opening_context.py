@@ -142,3 +142,56 @@ class ExpandedOpeningTests(unittest.TestCase):
         # Re-select the same distance under the new packet to isolate the stop ID guard.
         bad["selection"]["final_level_id"]=self.row(late)["objective_ladders"]["first_strict_close_observed_at"]["levels"][-1]["level_id"]
         with self.assertRaisesRegex(ValueError,"absent from candidate"):review_objective_risk(**bad)
+
+    def test_independent_contextual_dol(self):
+        from fede_2026_m1_contextual_dol import from_observer
+        from fede_2026_m1_objective_risk_binding import review_objective_risk
+        from fede_2026_model_review_contract import review_observer_m1_risk
+        from fede_2026_bound_context_review import context_identity
+        base=dict(output=self.output,prefix_rows=self.rows,record_id=self.rid,htf_history=self.history)
+        trigger="first_strict_close_observed_at"
+        inv=from_observer(**base,trigger=trigger)
+        self.assertEqual(inv["local_direction"],-1)
+        refs=inv["references"]
+        self.assertTrue(all(r["lower_ticks"]>inv["completed_close_ticks"] if r["direction"]==1 else r["upper_ticks"]<inv["completed_close_ticks"] for r in refs))
+        self.assertEqual(len({r["reference_id"] for r in refs}),len(refs))
+        point=next(r for r in refs if r["kind"]=="swing" and r["direction"]==1)
+        zone=next(r for r in refs if r["kind"]=="fvg_zone" and r["direction"]==1)
+        self.assertLess(zone["lower_ticks"],zone["upper_ticks"])
+        self.assertFalse(inv["daily_weekly_references_included"])
+        cut=datetime.fromisoformat(self.output["payload"]["cut"])
+        ctx=dict(account_scope="synthetic",instrument="MNQ",feed_id="fixture",day=date(2026,8,20),
+            session="NY_AM",as_of=cut,model="M1",opportunity_id=self.rid,trigger_seconds=60)
+        _,h=context_identity(ctx)
+        packet=dict(context=ctx,ledger_inputs=dict(day=ctx["day"],session=ctx["session"],as_of=cut,events=[],coverage=[]))
+        entry=inv["completed_close_ticks"]/4
+        plan=dict(context_sha256=h,known_at=cut,equity_usd="10000",risk_percent="0.5",side=-1,
+            entry_reference=entry,initial_stop=entry+5,contracts=1,entry_fee_per_contract="0.75",
+            exit_fee_per_contract="0.75",entry_slippage_ticks=1,exit_slippage_ticks=1,evidence_ref="synthetic")
+        pre=review_observer_m1_risk(**{k:v for k,v in base.items() if k!="htf_history"},context_packet=packet,plan=plan)
+        ladder=self.row(self.history)["objective_ladders"][trigger]
+        selection=dict(record_id=self.rid,observer_payload_sha256=self.output["payload_sha256"],
+            risk_plan_sha256=pre["declared_risk_review"]["risk_plan_sha256"],history_sha256=self.history["payload_sha256"],
+            trigger=trigger,final_level_id=ladder["levels"][-1]["level_id"],intermediate_level_id=None,
+            contextual_dol_level_id=None,known_at=cut,evidence_ref="synthetic")
+        args=dict(base,context_packet=packet,plan=plan,selection=selection)
+        legacy=review_objective_risk(**args)
+        for r in (point,zone):
+            selection["contextual_dol_reference_id"]=r["reference_id"]
+            result=review_objective_risk(**args);d=result["objective_declaration"]["independent_contextual_dol"]
+            self.assertEqual(d["reference"],r)
+            self.assertFalse(d["context_and_local_direction_match"])
+            self.assertEqual(d["tp_relation"],"before_contextual_reference")
+            self.assertEqual(result["planned_gross_reward_risk_exact"],legacy["planned_gross_reward_risk_exact"])
+            self.assertEqual(result["objective_declaration"]["roles"]["final"],legacy["objective_declaration"]["roles"]["final"])
+            self.assertNotEqual(result["objective_declaration_sha256"],legacy["objective_declaration_sha256"])
+            self.assertFalse(result["execution_authorized"])
+        bad=deepcopy(args);bad["selection"]["contextual_dol_level_id"]=selection["final_level_id"]
+        with self.assertRaisesRegex(ValueError,"exactly one"):review_objective_risk(**bad)
+        bad=deepcopy(args);bad["selection"]["contextual_dol_reference_id"]="foreign"
+        with self.assertRaisesRegex(ValueError,"absent from bound inventory"):review_objective_risk(**bad)
+        late=deepcopy(self.history);late["payload"]["available_at"]=cut.isoformat();late["payload_sha256"]=digest(late["payload"])
+        changed=from_observer(**dict(base,htf_history=late),trigger=trigger)
+        self.assertTrue(set(r["reference_id"] for r in refs).isdisjoint(r["reference_id"] for r in changed["references"]))
+        bad=deepcopy(base);bad["htf_history"]["payload"]["minutes"].pop()
+        with self.assertRaises(ValueError):from_observer(**bad,trigger=trigger)
