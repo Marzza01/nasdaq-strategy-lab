@@ -9,12 +9,13 @@ from fede_historical_geometry import restore,events
 from fede_live_observer_store import ObserverStore
 from fede_live_transport_supervisor import Supervisor
 from fede_ninjatrader_spool import NinjaTraderSpool,FEED
+from fede_ninjatrader_capture import review_step
 from fede_2026_bound_context_review import digest
 from fede_2026_model_review_contract import observer_m1_review,htf_history_ranges,htf_context_geometry,bound_minute_prefix
 from fede_2026_asia_pm_candidates import DATA,load,contiguous
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section296_2026-12-11.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section304_2026-12-11.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -98,10 +99,20 @@ def build():
             for e in events(bars,sec):
                 cut=datetime.fromisoformat(e["available_at"])
                 if t.start<=cut<t.end:expected.setdefault((sec,e["available_at"]),[]).append(e)
-        actual={};candidates=Counter();m1=[]
+        actual={};candidates=Counter();m1=[];ordinary_m1=[];recovery_m1=[]
+        recovered_seqs={i for x in recovered for i in range(x["payload"]["first_seq"],x["payload"]["last_seq"]+1)}
         for n,r in enumerate(rows,1):
             p=r["payload"]
-            m1.extend(observer_m1_review(r,prefix_rows=inputs[:n],htf_history=history,include_trigger_context=True))
+            if n in recovered_seqs:
+                reviewed,available=review_step(dict(status="recovered"),prefix_rows=inputs[:n],history=history,expanded=True)
+                if reviewed or available:raise ValueError("Recovered interval promoted to ordinary review")
+                diagnostic=observer_m1_review(r,prefix_rows=inputs[:n],htf_history=history,include_trigger_context=True)
+                recovery_m1.extend(diagnostic);m1.extend(diagnostic)
+            else:
+                reviewed,available=review_step(dict(status="accepted",observation=r),prefix_rows=inputs[:n],history=history,expanded=True)
+                if not available:raise ValueError("Fixture history unexpectedly unavailable")
+                json.dumps(reviewed,allow_nan=False)
+                ordinary_m1.extend(reviewed);m1.extend(reviewed)
             if p["execution_authorized"] or p["trade_signal"] or p["live_feed_connected"]:raise ValueError("Invalid promotion")
             for x in p["observations"]:
                 k=(x["cadence"],p["cut"])
@@ -115,6 +126,8 @@ def build():
     legacy_digest=digest([{k:v for k,v in x.items() if k not in ("expanded_opening_trigger_context","period_trigger_context")} for x in m1])
     if legacy_digest!=baseline["m1_review_sha256"] or final["head_sha256"]!=baseline["head_sha256"]:
         raise ValueError("Previous projection or observer journal changed")
+    prior=json.loads((ROOT/"reports/fede_ninjatrader_full_bridge_section296_2026-12-11.json").read_text(encoding="utf-8"))
+    if digest(m1)!=prior["m1_review_sha256"]:raise ValueError("Integrated projection changed")
     trigger_counts={}
     for k in ("first_wick_observed_at","first_strict_close_observed_at"):
         pairs=[(x["expanded_opening_trigger_context"]["snapshots"][k],x["period_trigger_context"]["snapshots"][k]) for x in m1]
@@ -203,6 +216,9 @@ def build():
                 for k in ("first_wick","first_strict_close")}),
         m1_review_sha256=digest(m1),legacy_projection_sha256=legacy_digest,legacy_projection_matches_section289=True,
         integrated_trigger_counts=trigger_counts,m1_source_selected=0,
+        ordinary_capture_m1_reviews=len(ordinary_m1),recovery_diagnostic_m1_reviews=len(recovery_m1),
+        recovered_bars_excluded_from_capture_review=len(recovered_seqs),ordinary_capture_reviews_sha256=digest(ordinary_m1),
+        integrated_projection_matches_section296=True,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,
         native_exporter_compiled=False,ninjatrader_installed_or_running_verified=False,provider_entitlement_verified=False,

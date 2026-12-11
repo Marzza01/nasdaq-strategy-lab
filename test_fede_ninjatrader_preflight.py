@@ -179,3 +179,35 @@ class PreflightTests(unittest.TestCase):
             spool.assert_not_called()
         r=inspect(**dict(self.args,now=close))
         self.assertIn("database_requires_manual_reconciliation",r["blockers"])
+
+    def test_expanded_capture_output_and_recovery_exclusion(self):
+        from fede_2026_bound_context_review import digest
+        o,h=self.history_fixture();path=self.root/"history.json";path.write_text(json.dumps(h))
+        argv=["capture","--db",str(self.db),"--spool",str(self.spool),"--permission",str(self.permission),
+            "--day","2026-12-10","--session","NY_AM","--contract","MNQZ2026","--htf-history",str(path),
+            "--steps","3","--expanded-m1"]
+        accepted=lambda t:dict(status="accepted",observation=dict(payload=dict(cut=t.isoformat())))
+        review_row=dict(record_id="fixture",status="abstain_or_review",source_model=None,execution_authorized=False,trade_signal=False)
+        with patch("fede_ninjatrader_capture.datetime") as dt,patch("fede_ninjatrader_capture.ObserverStore") as store,patch("fede_ninjatrader_capture.NinjaTraderSpool"),patch("fede_ninjatrader_capture.Supervisor") as sup,patch("fede_ninjatrader_capture.observer_m1_review",return_value=[review_row]) as review,patch("builtins.print") as printed,patch("fede_ninjatrader_capture.time.sleep"),patch.object(sys,"argv",argv):
+            dt.now.return_value=o.start+timedelta(seconds=2)
+            dt.fromisoformat.side_effect=datetime.fromisoformat
+            s=store.return_value.__enter__.return_value;s.count=0;s.halt=None
+            sup.return_value.step.side_effect=[accepted(o.start),dict(status="recovered"),accepted(o.start+timedelta(minutes=1))]
+            main()
+            self.assertEqual(review.call_count,2)
+            self.assertFalse(review.call_args_list[0].kwargs["include_trigger_context"])
+            self.assertTrue(review.call_args_list[1].kwargs["include_trigger_context"])
+            reports=[json.loads(c.args[0]) for c in printed.call_args_list]
+            self.assertEqual([r["expanded_context_available"] for r in reports],[False,False,True])
+            self.assertEqual([r["m1_review_candidates"] for r in reports],[1,0,1])
+            for r in reports:self.assertEqual(r["m1_reviews_sha256"],digest(r["m1_reviews"]))
+            self.assertTrue(all(not r["execution_authorized"] for r in reports))
+
+    def test_review_step_rejects_authorization(self):
+        from fede_ninjatrader_capture import review_step
+        o,h=self.history_fixture()
+        result=dict(status="accepted",observation=dict(payload=dict(cut=(o.start+timedelta(minutes=1)).isoformat())))
+        row=dict(status="abstain_or_review",source_model=None,execution_authorized=True,trade_signal=False)
+        with patch("fede_ninjatrader_capture.observer_m1_review",return_value=[row]):
+            with self.assertRaisesRegex(ValueError,"Unexpected M1 authorization"):
+                review_step(result,prefix_rows=[],history=h,expanded=True)

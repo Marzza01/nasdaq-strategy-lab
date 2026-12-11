@@ -10,13 +10,29 @@ from fede_2026_model_review_contract import observer_m1_review
 from fede_2026_bound_context_review import digest
 from fede_2026_opportunity_ledger_review import clock
 
+def review_step(result,*,prefix_rows,history=None,expanded=False):
+    """Project only ordinary accepted observations, never retroactive recovery decisions."""
+    if type(expanded) is not bool:raise ValueError("Explicit boolean expanded option required")
+    if result["status"]!="accepted":return [],False
+    observation=result["observation"]
+    cut=clock(datetime.fromisoformat(observation["payload"]["cut"]))
+    available=history is not None and clock(datetime.fromisoformat(history["payload"]["available_at"]))<=cut
+    reviews=observer_m1_review(observation,prefix_rows=prefix_rows,htf_history=history if available else None,
+        include_trigger_context=expanded and available)
+    if any(r["status"]!="abstain_or_review" or r["source_model"] is not None or r["execution_authorized"] or r["trade_signal"] for r in reviews):
+        raise ValueError("Unexpected M1 authorization")
+    return reviews,available
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("db","spool","permission"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--day",type=date.fromisoformat,required=True);p.add_argument("--session",choices=("NY_AM","ASIA_PM"),required=True)
     p.add_argument("--htf-history",type=Path);p.add_argument("--contract",required=True);p.add_argument("--steps",type=int)
     p.add_argument("--preflight",action="store_true",help="Read-only local startup checks; no capture or database creation")
+    p.add_argument("--expanded-m1",action="store_true",help="Include private detailed M1 reviews in local stdout; requires bound history")
     a=p.parse_args()
+    if a.expanded_m1 and (a.preflight or a.htf_history is None):p.error("expanded M1 requires capture with HTF history")
     if not a.preflight and (a.steps is None or not 1<=a.steps<=10000):p.error("steps must be 1..10000")
     if a.preflight and a.steps is not None:p.error("preflight must not specify steps")
     now=lambda:datetime.now(timezone.utc)
@@ -42,13 +58,14 @@ def main():
         for _ in range(a.steps):
             r=q.step()
             # Only ordinary accepted observations; recovered intervals are not timely decisions.
-            reviews=[];history_at_cut=False
-            if r["status"]=="accepted":
-                history_at_cut=history is not None and clock(datetime.fromisoformat(history["payload"]["available_at"]))<=clock(datetime.fromisoformat(r["observation"]["payload"]["cut"]))
-                reviews=observer_m1_review(r["observation"],prefix_rows=s.observer.rows,htf_history=history if history_at_cut else None)
-            print(json.dumps(dict(status=r["status"],accepted_bars=s.count,halt=s.halt,
+            reviews,history_at_cut=review_step(r,prefix_rows=s.observer.rows,history=history,expanded=a.expanded_m1)
+            report=dict(status=r["status"],accepted_bars=s.count,halt=s.halt,
                 m1_review_candidates=len(reviews),m1_source_selected=0,history_declared_available_at_cut=history_at_cut,
-                live_feed_authenticated=False,execution_authorized=False)),flush=True)
+                live_feed_authenticated=False,execution_authorized=False)
+            if a.expanded_m1:
+                report.update(expanded_context_available=history_at_cut,
+                    m1_reviews_sha256=digest(reviews),m1_reviews=reviews)
+            print(json.dumps(report,allow_nan=False),flush=True)
             if r["status"] in ("complete","calendar_blocked","manual_reconciliation_required","restart_required","session_ended_without_capture"):break
             time.sleep(.25)
 if __name__=="__main__":raise SystemExit(main())

@@ -132,3 +132,5 @@ Section 301: read-only capture --preflight and shared pre-SQLite startup checks,
 Section 302: optional HTF history preflight shares main review validator, rejects malformed/foreign/future/incomplete packets before DB creation and checks digest on re-read; capture excludes history from cuts before declared availability. 21 focused tests passed (3 new). Declared availability and contract remain unverified externally; no native/live/demo or full bridge rerun. Matrix v94 unchanged.
 
 Section 303: existing v2 rollback-journal database read-only preflight, replay and recovery-chain validation, checkpoint comparison before adapter construction. 26 focused tests passed (3 new); no actual capture, full bridge rerun or native/demo authentication. WAL/v1 require separate reconciliation; no automatic repair.
+
+Section 304: opt-in expanded M1 capture reviews; 36 focused tests passed (2 new), full offline bridge 420/420, 27 ordinary reviews + 1 recovery diagnostic, 28 abstentions, prior projection/journal hashes unchanged. Recovered bars excluded from capture reviews. No actual native feed, demo, source promotion or orders.
