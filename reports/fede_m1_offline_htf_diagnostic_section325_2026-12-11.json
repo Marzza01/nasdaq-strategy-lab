@@ -1,0 +1,989 @@
+{
+  "spec": {
+    "version": "M1_HTF_DIAGNOSTIC_325",
+    "parent_sha256": "40f75dd38efd690d492ac8928a4a259a050b5517b3ee5e6d6b83db1acc52f41a",
+    "days": [
+      5,
+      10,
+      20
+    ],
+    "timeframes": [
+      15,
+      60,
+      240
+    ],
+    "anchor": "session18",
+    "pivot_width": 1,
+    "neighbor_policy": "within_session",
+    "compare_only": true,
+    "source_rule_confirmed": false
+  },
+  "spec_sha256": "d6f21b900a1253e65d1c1c7ee3949acfbd62ea0d54da3d20ed8a62ed20a64e90",
+  "prior_report_sha256": "3fa58965161695934845f5fa52aa957d00d4616225804b152b622538896f08bc",
+  "baseline_sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+  "fixed_decision_hashes_verified": 15,
+  "affected_cuts": 11,
+  "affected_candidates": 14,
+  "htf_only_candidates": 0,
+  "missing_timeframes": {
+    "240": 13
+  },
+  "missing_pivot_types": {
+    "240m_highs": 13
+  },
+  "pivot_deficit_candidates": 13,
+  "side_only_candidates": 1,
+  "lookbacks": {
+    "10": {
+      "available_cuts": 10,
+      "recovered_cuts": 10,
+      "recovered_candidates": 13
+    },
+    "20": {
+      "available_cuts": 10,
+      "recovered_cuts": 10,
+      "recovered_candidates": 13
+    }
+  },
+  "rows": [
+    {
+      "day": "2026-10-06",
+      "session": "NY_AM",
+      "cut": "2026-10-06T13:31:00+00:00",
+      "candidate_count": 1,
+      "htf_only_candidates": 0,
+      "candidate_ids": [
+        "a5de4d2bb2f54b85def3276c9455af21b29d6e2aff800a10828ef96614022c70"
+      ],
+      "variants_by_days": {
+        "5": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 522,
+            "confirmed_highs": 121,
+            "confirmed_lows": 111
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 130,
+            "confirmed_highs": 23,
+            "confirmed_lows": 25
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 28,
+            "confirmed_highs": 2,
+            "confirmed_lows": 5
+          }
+        },
+        "10": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 982,
+            "confirmed_highs": 227,
+            "confirmed_lows": 216
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 245,
+            "confirmed_highs": 50,
+            "confirmed_lows": 47
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 53,
+            "confirmed_highs": 5,
+            "confirmed_lows": 9
+          }
+        },
+        "20": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 1810,
+            "confirmed_highs": 405,
+            "confirmed_lows": 394
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 452,
+            "confirmed_highs": 88,
+            "confirmed_lows": 89
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 98,
+            "confirmed_highs": 10,
+            "confirmed_lows": 16
+          }
+        }
+      },
+      "missing_timeframes": [],
+      "missing_pivot_types": {},
+      "recovered": {
+        "10": null,
+        "20": null
+      },
+      "cause": "invalid_or_missing_candidate_side"
+    },
+    {
+      "day": "2026-10-06",
+      "session": "ASIA_PM",
+      "cut": "2026-10-07T00:00:00+00:00",
+      "candidate_count": 1,
+      "htf_only_candidates": 0,
+      "candidate_ids": [
+        "a46344878f6bca01c675540e5f986095fa2b8d828cb4f78f1ad9e0418d9410b3"
+      ],
+      "variants_by_days": {
+        "5": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 468,
+            "confirmed_highs": 110,
+            "confirmed_lows": 100
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 117,
+            "confirmed_highs": 21,
+            "confirmed_lows": 21
+          },
+          "240": {
+            "state": "insufficient",
+            "completed_buckets": 25,
+            "confirmed_highs": 1,
+            "confirmed_lows": 4
+          }
+        },
+        "10": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 928,
+            "confirmed_highs": 211,
+            "confirmed_lows": 205
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 232,
+            "confirmed_highs": 47,
+            "confirmed_lows": 46
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 50,
+            "confirmed_highs": 5,
+            "confirmed_lows": 8
+          }
+        },
+        "20": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 1848,
+            "confirmed_highs": 413,
+            "confirmed_lows": 403
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 462,
+            "confirmed_highs": 90,
+            "confirmed_lows": 91
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 100,
+            "confirmed_highs": 10,
+            "confirmed_lows": 16
+          }
+        }
+      },
+      "missing_timeframes": [
+        "240"
+      ],
+      "missing_pivot_types": {
+        "240": [
+          "highs"
+        ]
+      },
+      "recovered": {
+        "10": true,
+        "20": true
+      },
+      "cause": "pivot_deficit_present"
+    },
+    {
+      "day": "2026-10-06",
+      "session": "ASIA_PM",
+      "cut": "2026-10-07T00:15:00+00:00",
+      "candidate_count": 2,
+      "htf_only_candidates": 0,
+      "candidate_ids": [
+        "2401886c7fa70f3085d997d2fd2c9923daf8df430fbb6c911726eab5c962fcd2",
+        "49a3a2507a623e020290cd124cbfd2e779f422e2edc075b301cf7f9693b23262"
+      ],
+      "variants_by_days": {
+        "5": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 469,
+            "confirmed_highs": 110,
+            "confirmed_lows": 100
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 117,
+            "confirmed_highs": 21,
+            "confirmed_lows": 21
+          },
+          "240": {
+            "state": "insufficient",
+            "completed_buckets": 25,
+            "confirmed_highs": 1,
+            "confirmed_lows": 4
+          }
+        },
+        "10": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 929,
+            "confirmed_highs": 211,
+            "confirmed_lows": 205
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 232,
+            "confirmed_highs": 47,
+            "confirmed_lows": 46
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 50,
+            "confirmed_highs": 5,
+            "confirmed_lows": 8
+          }
+        },
+        "20": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 1849,
+            "confirmed_highs": 413,
+            "confirmed_lows": 403
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 462,
+            "confirmed_highs": 90,
+            "confirmed_lows": 91
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 100,
+            "confirmed_highs": 10,
+            "confirmed_lows": 16
+          }
+        }
+      },
+      "missing_timeframes": [
+        "240"
+      ],
+      "missing_pivot_types": {
+        "240": [
+          "highs"
+        ]
+      },
+      "recovered": {
+        "10": true,
+        "20": true
+      },
+      "cause": "pivot_deficit_present"
+    },
+    {
+      "day": "2026-10-06",
+      "session": "ASIA_PM",
+      "cut": "2026-10-07T00:27:00+00:00",
+      "candidate_count": 2,
+      "htf_only_candidates": 0,
+      "candidate_ids": [
+        "7742f67c043bc63b6f7d298156da6664c59cd0c38607b7b698388af9c2b2e7c6",
+        "8a7fc4192ffeeefcafb1bb904146ed6b289d5866650ad489ed2ffad455f8fe4c"
+      ],
+      "variants_by_days": {
+        "5": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 469,
+            "confirmed_highs": 110,
+            "confirmed_lows": 100
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 117,
+            "confirmed_highs": 21,
+            "confirmed_lows": 21
+          },
+          "240": {
+            "state": "insufficient",
+            "completed_buckets": 25,
+            "confirmed_highs": 1,
+            "confirmed_lows": 4
+          }
+        },
+        "10": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 929,
+            "confirmed_highs": 211,
+            "confirmed_lows": 205
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 232,
+            "confirmed_highs": 47,
+            "confirmed_lows": 46
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 50,
+            "confirmed_highs": 5,
+            "confirmed_lows": 8
+          }
+        },
+        "20": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 1849,
+            "confirmed_highs": 413,
+            "confirmed_lows": 403
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 462,
+            "confirmed_highs": 90,
+            "confirmed_lows": 91
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 100,
+            "confirmed_highs": 10,
+            "confirmed_lows": 16
+          }
+        }
+      },
+      "missing_timeframes": [
+        "240"
+      ],
+      "missing_pivot_types": {
+        "240": [
+          "highs"
+        ]
+      },
+      "recovered": {
+        "10": true,
+        "20": true
+      },
+      "cause": "pivot_deficit_present"
+    },
+    {
+      "day": "2026-10-07",
+      "session": "NY_AM",
+      "cut": "2026-10-07T13:38:00+00:00",
+      "candidate_count": 1,
+      "htf_only_candidates": 0,
+      "candidate_ids": [
+        "6d71251c60b45c6e01669a58dca1b256e83baa427ad106b07d5befa218304f0e"
+      ],
+      "variants_by_days": {
+        "5": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 522,
+            "confirmed_highs": 124,
+            "confirmed_lows": 111
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 130,
+            "confirmed_highs": 24,
+            "confirmed_lows": 23
+          },
+          "240": {
+            "state": "insufficient",
+            "completed_buckets": 28,
+            "confirmed_highs": 1,
+            "confirmed_lows": 4
+          }
+        },
+        "10": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 982,
+            "confirmed_highs": 225,
+            "confirmed_lows": 216
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 245,
+            "confirmed_highs": 50,
+            "confirmed_lows": 48
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 53,
+            "confirmed_highs": 5,
+            "confirmed_lows": 8
+          }
+        },
+        "20": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 1902,
+            "confirmed_highs": 427,
+            "confirmed_lows": 414
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 475,
+            "confirmed_highs": 93,
+            "confirmed_lows": 93
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 103,
+            "confirmed_highs": 10,
+            "confirmed_lows": 16
+          }
+        }
+      },
+      "missing_timeframes": [
+        "240"
+      ],
+      "missing_pivot_types": {
+        "240": [
+          "highs"
+        ]
+      },
+      "recovered": {
+        "10": true,
+        "20": true
+      },
+      "cause": "pivot_deficit_present"
+    },
+    {
+      "day": "2026-10-07",
+      "session": "NY_AM",
+      "cut": "2026-10-07T13:51:00+00:00",
+      "candidate_count": 1,
+      "htf_only_candidates": 0,
+      "candidate_ids": [
+        "b9c0a913ebf0e6e6acf075aba51fb5443096a91ad6eb44dc9c458259c8252b40"
+      ],
+      "variants_by_days": {
+        "5": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 523,
+            "confirmed_highs": 124,
+            "confirmed_lows": 111
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 130,
+            "confirmed_highs": 24,
+            "confirmed_lows": 23
+          },
+          "240": {
+            "state": "insufficient",
+            "completed_buckets": 28,
+            "confirmed_highs": 1,
+            "confirmed_lows": 4
+          }
+        },
+        "10": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 983,
+            "confirmed_highs": 225,
+            "confirmed_lows": 216
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 245,
+            "confirmed_highs": 50,
+            "confirmed_lows": 48
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 53,
+            "confirmed_highs": 5,
+            "confirmed_lows": 8
+          }
+        },
+        "20": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 1903,
+            "confirmed_highs": 427,
+            "confirmed_lows": 414
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 475,
+            "confirmed_highs": 93,
+            "confirmed_lows": 93
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 103,
+            "confirmed_highs": 10,
+            "confirmed_lows": 16
+          }
+        }
+      },
+      "missing_timeframes": [
+        "240"
+      ],
+      "missing_pivot_types": {
+        "240": [
+          "highs"
+        ]
+      },
+      "recovered": {
+        "10": true,
+        "20": true
+      },
+      "cause": "pivot_deficit_present"
+    },
+    {
+      "day": "2026-10-07",
+      "session": "NY_AM",
+      "cut": "2026-10-07T13:54:00+00:00",
+      "candidate_count": 1,
+      "htf_only_candidates": 0,
+      "candidate_ids": [
+        "8a6c98c73afe58268daff8226cc10d626c7ff6f14fdf57418e378b7b5277d316"
+      ],
+      "variants_by_days": {
+        "5": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 523,
+            "confirmed_highs": 124,
+            "confirmed_lows": 111
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 130,
+            "confirmed_highs": 24,
+            "confirmed_lows": 23
+          },
+          "240": {
+            "state": "insufficient",
+            "completed_buckets": 28,
+            "confirmed_highs": 1,
+            "confirmed_lows": 4
+          }
+        },
+        "10": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 983,
+            "confirmed_highs": 225,
+            "confirmed_lows": 216
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 245,
+            "confirmed_highs": 50,
+            "confirmed_lows": 48
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 53,
+            "confirmed_highs": 5,
+            "confirmed_lows": 8
+          }
+        },
+        "20": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 1903,
+            "confirmed_highs": 427,
+            "confirmed_lows": 414
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 475,
+            "confirmed_highs": 93,
+            "confirmed_lows": 93
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 103,
+            "confirmed_highs": 10,
+            "confirmed_lows": 16
+          }
+        }
+      },
+      "missing_timeframes": [
+        "240"
+      ],
+      "missing_pivot_types": {
+        "240": [
+          "highs"
+        ]
+      },
+      "recovered": {
+        "10": true,
+        "20": true
+      },
+      "cause": "pivot_deficit_present"
+    },
+    {
+      "day": "2026-10-07",
+      "session": "NY_AM",
+      "cut": "2026-10-07T13:59:00+00:00",
+      "candidate_count": 1,
+      "htf_only_candidates": 0,
+      "candidate_ids": [
+        "582429a1b8ef9449051758204bd2c752b26638e78151693d4ac9f80b5de229c9"
+      ],
+      "variants_by_days": {
+        "5": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 523,
+            "confirmed_highs": 124,
+            "confirmed_lows": 111
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 130,
+            "confirmed_highs": 24,
+            "confirmed_lows": 23
+          },
+          "240": {
+            "state": "insufficient",
+            "completed_buckets": 28,
+            "confirmed_highs": 1,
+            "confirmed_lows": 4
+          }
+        },
+        "10": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 983,
+            "confirmed_highs": 225,
+            "confirmed_lows": 216
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 245,
+            "confirmed_highs": 50,
+            "confirmed_lows": 48
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 53,
+            "confirmed_highs": 5,
+            "confirmed_lows": 8
+          }
+        },
+        "20": {
+          "15": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 1903,
+            "confirmed_highs": 427,
+            "confirmed_lows": 414
+          },
+          "60": {
+            "state": "lower_highs_lows",
+            "completed_buckets": 475,
+            "confirmed_highs": 93,
+            "confirmed_lows": 93
+          },
+          "240": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 103,
+            "confirmed_highs": 10,
+            "confirmed_lows": 16
+          }
+        }
+      },
+      "missing_timeframes": [
+        "240"
+      ],
+      "missing_pivot_types": {
+        "240": [
+          "highs"
+        ]
+      },
+      "recovered": {
+        "10": true,
+        "20": true
+      },
+      "cause": "pivot_deficit_present"
+    },
+    {
+      "day": "2026-10-07",
+      "session": "ASIA_PM",
+      "cut": "2026-10-08T00:00:00+00:00",
+      "candidate_count": 1,
+      "htf_only_candidates": 0,
+      "candidate_ids": [
+        "2bd54be8d6622e115e9c8ff858e83900340f83e34478f2aad2c8b8f75f3e4d24"
+      ],
+      "variants_by_days": {
+        "5": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 468,
+            "confirmed_highs": 109,
+            "confirmed_lows": 100
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 117,
+            "confirmed_highs": 21,
+            "confirmed_lows": 21
+          },
+          "240": {
+            "state": "insufficient",
+            "completed_buckets": 25,
+            "confirmed_highs": 1,
+            "confirmed_lows": 4
+          }
+        },
+        "10": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 928,
+            "confirmed_highs": 214,
+            "confirmed_lows": 204
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 232,
+            "confirmed_highs": 44,
+            "confirmed_lows": 44
+          },
+          "240": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 50,
+            "confirmed_highs": 4,
+            "confirmed_lows": 8
+          }
+        },
+        "20": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 1848,
+            "confirmed_highs": 414,
+            "confirmed_lows": 403
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 462,
+            "confirmed_highs": 89,
+            "confirmed_lows": 89
+          },
+          "240": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 100,
+            "confirmed_highs": 9,
+            "confirmed_lows": 16
+          }
+        }
+      },
+      "missing_timeframes": [
+        "240"
+      ],
+      "missing_pivot_types": {
+        "240": [
+          "highs"
+        ]
+      },
+      "recovered": {
+        "10": true,
+        "20": true
+      },
+      "cause": "pivot_deficit_present"
+    },
+    {
+      "day": "2026-10-07",
+      "session": "ASIA_PM",
+      "cut": "2026-10-08T00:05:00+00:00",
+      "candidate_count": 1,
+      "htf_only_candidates": 0,
+      "candidate_ids": [
+        "28dbbbb42745f6ef768fc658332c8fc8997f0a17505d1c1910a550db22dc8877"
+      ],
+      "variants_by_days": {
+        "5": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 468,
+            "confirmed_highs": 109,
+            "confirmed_lows": 100
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 117,
+            "confirmed_highs": 21,
+            "confirmed_lows": 21
+          },
+          "240": {
+            "state": "insufficient",
+            "completed_buckets": 25,
+            "confirmed_highs": 1,
+            "confirmed_lows": 4
+          }
+        },
+        "10": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 928,
+            "confirmed_highs": 214,
+            "confirmed_lows": 204
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 232,
+            "confirmed_highs": 44,
+            "confirmed_lows": 44
+          },
+          "240": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 50,
+            "confirmed_highs": 4,
+            "confirmed_lows": 8
+          }
+        },
+        "20": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 1848,
+            "confirmed_highs": 414,
+            "confirmed_lows": 403
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 462,
+            "confirmed_highs": 89,
+            "confirmed_lows": 89
+          },
+          "240": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 100,
+            "confirmed_highs": 9,
+            "confirmed_lows": 16
+          }
+        }
+      },
+      "missing_timeframes": [
+        "240"
+      ],
+      "missing_pivot_types": {
+        "240": [
+          "highs"
+        ]
+      },
+      "recovered": {
+        "10": true,
+        "20": true
+      },
+      "cause": "pivot_deficit_present"
+    },
+    {
+      "day": "2026-10-07",
+      "session": "ASIA_PM",
+      "cut": "2026-10-08T00:13:00+00:00",
+      "candidate_count": 2,
+      "htf_only_candidates": 0,
+      "candidate_ids": [
+        "51d96da81a6a0ec3c74fb41b4feeb5b6f59290a0cb5e42fc6ca9523a25d2f736",
+        "bd76fcd0f78582c6e1fe1cf6c67ac2dc73525f1733e3522a5776e4b013b4bf74"
+      ],
+      "variants_by_days": {
+        "5": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 468,
+            "confirmed_highs": 109,
+            "confirmed_lows": 100
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 117,
+            "confirmed_highs": 21,
+            "confirmed_lows": 21
+          },
+          "240": {
+            "state": "insufficient",
+            "completed_buckets": 25,
+            "confirmed_highs": 1,
+            "confirmed_lows": 4
+          }
+        },
+        "10": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 928,
+            "confirmed_highs": 214,
+            "confirmed_lows": 204
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 232,
+            "confirmed_highs": 44,
+            "confirmed_lows": 44
+          },
+          "240": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 50,
+            "confirmed_highs": 4,
+            "confirmed_lows": 8
+          }
+        },
+        "20": {
+          "15": {
+            "state": "higher_highs_lows",
+            "completed_buckets": 1848,
+            "confirmed_highs": 414,
+            "confirmed_lows": 403
+          },
+          "60": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 462,
+            "confirmed_highs": 89,
+            "confirmed_lows": 89
+          },
+          "240": {
+            "state": "mixed_or_equal",
+            "completed_buckets": 100,
+            "confirmed_highs": 9,
+            "confirmed_lows": 16
+          }
+        }
+      },
+      "missing_timeframes": [
+        "240"
+      ],
+      "missing_pivot_types": {
+        "240": [
+          "highs"
+        ]
+      },
+      "recovered": {
+        "10": true,
+        "20": true
+      },
+      "cause": "pivot_deficit_present"
+    }
+  ],
+  "policy_changed": false,
+  "independent_evaluation": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
