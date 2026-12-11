@@ -1,0 +1,119 @@
+{
+  "playlist_manifest_sha256": "8c6006747c9d02491f1bad33be5b66480eb36b332c864083583164471c808113",
+  "tracks_hash_checked": 27,
+  "selected_caption_passages": [
+    {
+      "video_id": "Fn3ag4ZCtv8",
+      "title": "This is WHY the 2022 ICT model always fails you! (How to Do It Better)",
+      "seconds": [
+        192,
+        240
+      ],
+      "caption_sha256": "bde008dc3533c2265f5d9596eae67158dfdc7cf534dddd61aa56a41825bdeaba",
+      "meaning": "wick_not_sufficient_in_explained_case"
+    },
+    {
+      "video_id": "b3J2WrpJVa8",
+      "title": "The 2 Most Effective Entry Methods to Start Trading (2025)",
+      "seconds": [
+        490,
+        520
+      ],
+      "caption_sha256": "223ef9ab5e165dc8ea017a3d738c8581b3a4c5f08c30108fd6d05731525993eb",
+      "meaning": "body_displacement_vs_wick"
+    },
+    {
+      "video_id": "cVXPMoafJmo",
+      "title": "The New Trading Strategy for 2024",
+      "seconds": [
+        380,
+        412
+      ],
+      "caption_sha256": "55e6b404c3e310af1b7977426503fa2e88db1b2833682e8af47fd8d4605c34dd",
+      "meaning": "single_path_gap_and_body_close"
+    },
+    {
+      "video_id": "cVXPMoafJmo",
+      "title": "The New Trading Strategy for 2024",
+      "seconds": [
+        575,
+        605
+      ],
+      "caption_sha256": "55e6b404c3e310af1b7977426503fa2e88db1b2833682e8af47fd8d4605c34dd",
+      "meaning": "two_minute_example_body_close"
+    },
+    {
+      "video_id": "1lyqcNHUeo8",
+      "title": "The Checklist That Will Make Me Rich (Step by Step)",
+      "seconds": [
+        832,
+        864
+      ],
+      "caption_sha256": "0fcf02f451be7cd2355daedc99e997bd0c51dcad73082025cfeedb9ecab2dee9",
+      "meaning": "body_close_definition"
+    },
+    {
+      "video_id": "8S2r0eqPt4g",
+      "title": "5 Examples of My Strategy - INVERSE FVG A+",
+      "seconds": [
+        445,
+        483
+      ],
+      "caption_sha256": "f3372dc6eeab011696a4ddbb53e3b55033bc22867dc7e5a344c6457f8b906aaf",
+      "meaning": "wick_invalidation_reentry_language"
+    },
+    {
+      "video_id": "8S2r0eqPt4g",
+      "title": "5 Examples of My Strategy - INVERSE FVG A+",
+      "seconds": [
+        620,
+        654
+      ],
+      "caption_sha256": "f3372dc6eeab011696a4ddbb53e3b55033bc22867dc7e5a344c6457f8b906aaf",
+      "meaning": "higher_timeframe_wick_and_bpr_language"
+    }
+  ],
+  "caption_scope": "automatic Spanish original captions; contextual reading, not independent audio verification",
+  "visual_case": {
+    "video_id": "8S2r0eqPt4g",
+    "requested_video_seconds": [
+      446,
+      478
+    ],
+    "clip_sha256": "3337663fc95cd58d9b1802daed64400df1315c6d34b4aacfea5f65c19dbb64e3",
+    "relative_frame_hashes": {
+      "8": "064d02e446afaa5851aedd4c9e6d1b19adda7d3dac580e1358f9a80fb187c590",
+      "13": "64b07e3ae04240a2cf21e327688bf4abe845e395d9e8f0aa00eb94f197ef25bc",
+      "16": "dc5561c4ff1880a87887ee8dd540f1c27a7b4247f490f0d334c54e39b7758e26",
+      "19": "c0a93ad1f3af75971afa244df5700a195c4e917bfd3d2cad5a38f4f84bb8c03f",
+      "23": "85ecf724699f94a0edabb8c6bdb13af4e10c771feb735a0eaf246be48ea50f72",
+      "28": "aeef08d273cc091706da0dd6230333f4393eb7f01c5bc3bbff64c79ffae91821"
+    },
+    "exact_source_frame_time_authenticated": false,
+    "chart_symbol": "SPX500USD",
+    "provider": "OANDA",
+    "timeframe_minutes": 3,
+    "chart_date": "2024-01-10",
+    "visible_opening_marker": "09:30",
+    "chart_zone_identity": null,
+    "observations": [
+      "relative 8 and 13: discount/equilibrium overlay, no position drawing",
+      "relative 16: long drawing anchored at chart label 10:12, entry 4767.8, stop 4763.0, target 4770.6",
+      "relative 19: entry adjusted to 4766.8, stop 4759.8, target 4770.6; left anchor moved",
+      "relative 23 and 28: chart zoom/pan, drawing retained with target beyond visible upper chart",
+      "rightmost bullish candle has a visible upper wick extending above its body; plausible bearish gap from preceding downward displacement; exact source-selected gap not outlined"
+    ],
+    "completed_candle_state_authenticated": false,
+    "source_selected_gap": null,
+    "first_accepted_trigger": null,
+    "actual_execution": null,
+    "independent_audio_review": false
+  },
+  "historical_conclusion": "body close is explicitly taught in multiple sources; wick language exists in reentry and higher timeframe context, not certified as a general exception",
+  "definitive_2026_conclusion": "no transfer of historical comparator; threshold remains unresolved",
+  "historical_wick_exception_confirmed": false,
+  "universal_2026_rule_confirmed": false,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}
