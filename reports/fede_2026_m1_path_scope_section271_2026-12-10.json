@@ -1,0 +1,353 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "source_passages": [
+    "09:32-10:43",
+    "19:11-19:46"
+  ],
+  "input_hashes": {
+    "reports/fede_2026_source_example_path_crosscheck_2026-12-08.json": "f72860bd44e291d8f6b12436bbd2cca48fc8739ad6dd87ac789da5acea278561",
+    "reports/fede_2026_m1_swing_identity_review_2026-12-09.json": "bf12af558ab62d5a8c7bf004072d5501dc972e20bf90f2fc05d9e83ab3396686",
+    "reports/fede_2026_source_case_review_matrix_2026-12-08.json": "fd0a1530a6bf735c558b341f8bd7b926054bcd1626c28b36e94f3acc4df2f9d9",
+    "reports/fede_ninjatrader_full_bridge_section267_2026-12-10.json": "8b9f45bb70fbfbb9c19e98e9adbc0a1afc66ef653cedc59b810e3940e8d482ba",
+    "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md": "90d74398d93b65da2962a99a784b919ad08c3830fa085d9c5305ed59ef47fa50"
+  },
+  "case_date": "2026-08-17",
+  "cut": "2026-08-17T09:33:00-04:00",
+  "symbols": {
+    "NQ": {
+      "gaps": [
+        {
+          "triplet_start": "2026-08-17T12:59:00+00:00",
+          "formation_bar": "2026-08-17T13:01:00+00:00",
+          "available_at": "2026-08-17T13:02:00+00:00",
+          "first_wick_at": "2026-08-17T13:33:00+00:00",
+          "first_close_at": null,
+          "wick_now": true,
+          "strict_close_now": false
+        },
+        {
+          "triplet_start": "2026-08-17T13:24:00+00:00",
+          "formation_bar": "2026-08-17T13:26:00+00:00",
+          "available_at": "2026-08-17T13:27:00+00:00",
+          "first_wick_at": "2026-08-17T13:31:00+00:00",
+          "first_close_at": "2026-08-17T13:33:00+00:00",
+          "wick_now": false,
+          "strict_close_now": true
+        },
+        {
+          "triplet_start": "2026-08-17T13:29:00+00:00",
+          "formation_bar": "2026-08-17T13:31:00+00:00",
+          "available_at": "2026-08-17T13:32:00+00:00",
+          "first_wick_at": "2026-08-17T13:33:00+00:00",
+          "first_close_at": "2026-08-17T13:33:00+00:00",
+          "wick_now": true,
+          "strict_close_now": true
+        }
+      ],
+      "scopes": {
+        "prefix": {
+          "anchor": "2026-08-17T07:30:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 2,
+              "close_now": 2,
+              "either_now": 3
+            },
+            "formation_bar": {
+              "wick_now": 2,
+              "close_now": 2,
+              "either_now": 3
+            },
+            "available_at": {
+              "wick_now": 2,
+              "close_now": 2,
+              "either_now": 3
+            }
+          }
+        },
+        "first_high_breach": {
+          "anchor": "2026-08-17T09:25:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "formation_bar": {
+              "wick_now": 1,
+              "close_now": 2,
+              "either_now": 2
+            },
+            "available_at": {
+              "wick_now": 1,
+              "close_now": 2,
+              "either_now": 2
+            }
+          }
+        },
+        "second_high_reference": {
+          "anchor": "2026-08-17T09:27:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "formation_bar": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "available_at": {
+              "wick_now": 1,
+              "close_now": 2,
+              "either_now": 2
+            }
+          }
+        },
+        "local_leg_comparator": {
+          "anchor": "2026-08-17T09:29:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "formation_bar": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "available_at": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            }
+          }
+        },
+        "opening": {
+          "anchor": "2026-08-17T09:30:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 0,
+              "close_now": 0,
+              "either_now": 0
+            },
+            "formation_bar": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "available_at": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            }
+          }
+        },
+        "after_open_first_minute": {
+          "anchor": "2026-08-17T09:31:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 0,
+              "close_now": 0,
+              "either_now": 0
+            },
+            "formation_bar": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "available_at": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            }
+          }
+        }
+      },
+      "source_anchor": null,
+      "source_gap": null,
+      "source_path_clear": null,
+      "execution_authorized": false,
+      "trade_signal": false
+    },
+    "MNQ": {
+      "gaps": [
+        {
+          "triplet_start": "2026-08-17T13:24:00+00:00",
+          "formation_bar": "2026-08-17T13:26:00+00:00",
+          "available_at": "2026-08-17T13:27:00+00:00",
+          "first_wick_at": "2026-08-17T13:31:00+00:00",
+          "first_close_at": "2026-08-17T13:33:00+00:00",
+          "wick_now": false,
+          "strict_close_now": true
+        },
+        {
+          "triplet_start": "2026-08-17T13:29:00+00:00",
+          "formation_bar": "2026-08-17T13:31:00+00:00",
+          "available_at": "2026-08-17T13:32:00+00:00",
+          "first_wick_at": "2026-08-17T13:33:00+00:00",
+          "first_close_at": "2026-08-17T13:33:00+00:00",
+          "wick_now": true,
+          "strict_close_now": true
+        }
+      ],
+      "scopes": {
+        "prefix": {
+          "anchor": "2026-08-17T07:30:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 1,
+              "close_now": 2,
+              "either_now": 2
+            },
+            "formation_bar": {
+              "wick_now": 1,
+              "close_now": 2,
+              "either_now": 2
+            },
+            "available_at": {
+              "wick_now": 1,
+              "close_now": 2,
+              "either_now": 2
+            }
+          }
+        },
+        "first_high_breach": {
+          "anchor": "2026-08-17T09:25:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "formation_bar": {
+              "wick_now": 1,
+              "close_now": 2,
+              "either_now": 2
+            },
+            "available_at": {
+              "wick_now": 1,
+              "close_now": 2,
+              "either_now": 2
+            }
+          }
+        },
+        "second_high_reference": {
+          "anchor": "2026-08-17T09:27:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "formation_bar": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "available_at": {
+              "wick_now": 1,
+              "close_now": 2,
+              "either_now": 2
+            }
+          }
+        },
+        "local_leg_comparator": {
+          "anchor": "2026-08-17T09:29:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "formation_bar": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "available_at": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            }
+          }
+        },
+        "opening": {
+          "anchor": "2026-08-17T09:30:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 0,
+              "close_now": 0,
+              "either_now": 0
+            },
+            "formation_bar": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "available_at": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            }
+          }
+        },
+        "after_open_first_minute": {
+          "anchor": "2026-08-17T09:31:00-04:00",
+          "counts": {
+            "triplet_start": {
+              "wick_now": 0,
+              "close_now": 0,
+              "either_now": 0
+            },
+            "formation_bar": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            },
+            "available_at": {
+              "wick_now": 1,
+              "close_now": 1,
+              "either_now": 1
+            }
+          }
+        }
+      },
+      "source_anchor": null,
+      "source_gap": null,
+      "source_path_clear": null,
+      "execution_authorized": false,
+      "trade_signal": false
+    }
+  },
+  "source_blockers": {
+    "liquidity_selection": "Neither high uniquely identified by source.",
+    "poi_reaction": "Exact source lower edge and qualifying reaction not certified.",
+    "ifvg_invalidation": "Selected gap and first accepted wick/body trigger unresolved.",
+    "target_selection": "Exact reference price and rule for ranking targets unresolved.",
+    "path_clarity": "Source leg origin and zone eligibility unresolved.",
+    "htf_context_reviewed": "No independently reconstructed source-selected swings or causal bias.",
+    "opening_manipulation": "Exact selected highs and manipulation definition not fixed."
+  },
+  "bridge_source_conditions_unresolved": {
+    "liquidity_selection": 28,
+    "poi_reaction": 28,
+    "ifvg_invalidation": 28,
+    "target_selection": 28,
+    "path_clarity": 28,
+    "htf_context_reviewed": 28,
+    "opening_manipulation": 28
+  },
+  "bridge_review_records": 28,
+  "bridge_abstentions": 28,
+  "anchors_are_retrospective_geometry_not_selection_assertions": true,
+  "source_path_not_target_path": true,
+  "source_feed_authenticated": false,
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "signals": 0,
+  "backtest_trades": 0
+}
