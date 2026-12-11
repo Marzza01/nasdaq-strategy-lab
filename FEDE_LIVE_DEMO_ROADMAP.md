@@ -162,3 +162,5 @@ Section 318: V2 offline eligibility only, linked completed-bar reaction, unresol
 Section 319: V2 bracket/management and matched cohort integration completed, 9 focused tests (2 new), four exposed windows and zero simulated positions. No live/demo or independent result. Next investigate opening sequence and broader predeclared exposed sample; retain frozen policies.
 
 Section 320: 8 additional exposed windows diagnosed, 2 V2 eligible, conditional Sep24 replay confirms first filled historical simulated scenario, net -$40 in each mode; prior candidate rejected on risk. Nine hashes verified, 6 focused tests (3 new). No real fill, independent validation or live/demo. Next wider fixed cohort, policy persistence, provider gates unchanged.
+
+Section 321: chronological V2 cohort extension, four full exposed windows and one shared target exit +$2 net, two budget-blocked cuts, seven focused tests. No historical BE/partial activation, independent performance or live/demo; provider authorization remains pending. V1/V2 unchanged.
