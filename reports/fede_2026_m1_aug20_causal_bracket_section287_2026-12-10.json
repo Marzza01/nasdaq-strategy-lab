@@ -1,0 +1,718 @@
+{
+  "source_id": "IzV6U0RjU7k",
+  "case_date": "2026-08-20",
+  "cut_ny": "09:41",
+  "completed_minutes": 941,
+  "frame_hashes": {
+    "980": "dc8e1e79b95e99ffccbab0412de1835c54ac914b7ff39ef249d5ca9b2ebfdb69",
+    "989": "a11be778b008021e3c047450d829216f1d8645b01103e8f7afdfe4a38ffc7bae",
+    "995": "bf8122077c5d8ff69586cf1513fdc88bf4e8ba140349c10295a58d317d87ff7f"
+  },
+  "prior_report_hashes": {
+    "fede_2026_aug20_short_m3_chronology_2026-12-10.json": "f43c21fa7cfc60baa8dbaf78327cd3abd8bdb04478d1e2af3398a6b1e171286f",
+    "fede_2026_aug20_illustration_label_section204_2026-12-10.json": "6fc60a6d2963015fecfa84e3967b34c179339f2d54d311a6e46e468f07bd6668",
+    "fede_2026_m1_bracket_visual_section281_2026-12-10.json": "c1b0fe7667d9e40bb3776e6300f5e9f430da2e21ed3faba645ee8fe1741fd69b"
+  },
+  "input_hashes": {
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "ES": "4915d35d7de73bfcc9c5be8dbecfac0aef78611e83e3a7266c690be65f105e84"
+  },
+  "symbols": {
+    "NQ": {
+      "strict_close_candidate_count": 1,
+      "formation_minutes": [
+        36
+      ],
+      "samples": {
+        "980": {
+          "calibration": {
+            "negative_slope": true,
+            "normalized_rmse": 0.002203,
+            "max_error_pixels": 0.68
+          },
+          "usable_negative_slope": true,
+          "calibration_minutes": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "stop_offsets": {
+            "high_09:31": {
+              "offset_points": 32.634,
+              "loo_min": 32.548,
+              "loo_max": 32.886,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:35": {
+              "offset_points": 6.134,
+              "loo_min": 6.048,
+              "loo_max": 6.386,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:36": {
+              "offset_points": 0.634,
+              "loo_min": 0.548,
+              "loo_max": 0.886,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:37": {
+              "offset_points": -3.616,
+              "loo_min": -3.702,
+              "loo_max": -3.364,
+              "above_all": false,
+              "below_all": true
+            },
+            "high_09:38": {
+              "offset_points": 7.384,
+              "loo_min": 7.298,
+              "loo_max": 7.636,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:39": {
+              "offset_points": -0.116,
+              "loo_min": -0.202,
+              "loo_max": 0.136,
+              "above_all": false,
+              "below_all": false
+            },
+            "high_09:40": {
+              "offset_points": 26.634,
+              "loo_min": 26.548,
+              "loo_max": 26.886,
+              "above_all": true,
+              "below_all": false
+            },
+            "opening_to_cut_high": {
+              "offset_points": -3.616,
+              "loo_min": -3.702,
+              "loo_max": -3.364,
+              "above_all": false,
+              "below_all": true
+            },
+            "gap_936_upper": {
+              "offset_points": 27.884,
+              "loo_min": 27.798,
+              "loo_max": 28.136,
+              "above_all": true,
+              "below_all": false
+            },
+            "gap_936_triplet_high": {
+              "offset_points": 0.634,
+              "loo_min": 0.548,
+              "loo_max": 0.886,
+              "above_all": true,
+              "below_all": false
+            }
+          },
+          "entry_offset": {
+            "offset_points": -0.03,
+            "loo_min": -0.495,
+            "loo_max": -0.006,
+            "above_all": false,
+            "below_all": true
+          },
+          "gap_edge_offsets": [
+            {
+              "formation_minute": 36,
+              "upper": {
+                "offset_points": -2.032,
+                "loo_min": -2.113,
+                "loo_max": -1.995,
+                "above_all": false,
+                "below_all": true
+              },
+              "lower": {
+                "offset_points": -0.226,
+                "loo_min": -0.529,
+                "loo_max": -0.197,
+                "above_all": false,
+                "below_all": true
+              }
+            }
+          ],
+          "displayed_stop_ticks": 255,
+          "displayed_target_ticks": 324,
+          "exact_displayed_reward_risk": "108/85",
+          "pixel_implied_stop_distance_points": 64.414,
+          "pixel_implied_target_distance_points": 81.663
+        },
+        "995": {
+          "calibration": {
+            "negative_slope": true,
+            "normalized_rmse": 0.011469,
+            "max_error_pixels": 3.24
+          },
+          "usable_negative_slope": true,
+          "calibration_minutes": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "stop_offsets": {
+            "high_09:31": {
+              "offset_points": 32.855,
+              "loo_min": 32.479,
+              "loo_max": 35.084,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:35": {
+              "offset_points": 6.355,
+              "loo_min": 5.979,
+              "loo_max": 8.584,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:36": {
+              "offset_points": 0.855,
+              "loo_min": 0.479,
+              "loo_max": 3.084,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:37": {
+              "offset_points": -3.395,
+              "loo_min": -3.771,
+              "loo_max": -1.166,
+              "above_all": false,
+              "below_all": true
+            },
+            "high_09:38": {
+              "offset_points": 7.605,
+              "loo_min": 7.229,
+              "loo_max": 9.834,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:39": {
+              "offset_points": 0.105,
+              "loo_min": -0.271,
+              "loo_max": 2.334,
+              "above_all": false,
+              "below_all": false
+            },
+            "high_09:40": {
+              "offset_points": 26.855,
+              "loo_min": 26.479,
+              "loo_max": 29.084,
+              "above_all": true,
+              "below_all": false
+            },
+            "opening_to_cut_high": {
+              "offset_points": -3.395,
+              "loo_min": -3.771,
+              "loo_max": -1.166,
+              "above_all": false,
+              "below_all": true
+            },
+            "gap_936_upper": {
+              "offset_points": 28.105,
+              "loo_min": 27.729,
+              "loo_max": 30.334,
+              "above_all": true,
+              "below_all": false
+            },
+            "gap_936_triplet_high": {
+              "offset_points": 0.855,
+              "loo_min": 0.479,
+              "loo_max": 3.084,
+              "above_all": true,
+              "below_all": false
+            }
+          },
+          "entry_offset": {
+            "offset_points": -0.239,
+            "loo_min": -4.331,
+            "loo_max": -0.037,
+            "above_all": false,
+            "below_all": true
+          },
+          "gap_edge_offsets": [
+            {
+              "formation_minute": 36,
+              "upper": {
+                "offset_points": -2.332,
+                "loo_min": -3.07,
+                "loo_max": -2.118,
+                "above_all": false,
+                "below_all": true
+              },
+              "lower": {
+                "offset_points": -0.432,
+                "loo_min": -3.105,
+                "loo_max": -0.225,
+                "above_all": false,
+                "below_all": true
+              }
+            }
+          ],
+          "displayed_stop_ticks": 255,
+          "displayed_target_ticks": 323,
+          "exact_displayed_reward_risk": "19/15",
+          "pixel_implied_stop_distance_points": 64.845,
+          "pixel_implied_target_distance_points": 82.71
+        }
+      },
+      "source_selected_stop": null,
+      "source_selected_gap": null,
+      "actual_entry_verified": false
+    },
+    "MNQ": {
+      "strict_close_candidate_count": 1,
+      "formation_minutes": [
+        36
+      ],
+      "samples": {
+        "980": {
+          "calibration": {
+            "negative_slope": true,
+            "normalized_rmse": 0.008316,
+            "max_error_pixels": 2.15
+          },
+          "usable_negative_slope": true,
+          "calibration_minutes": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "stop_offsets": {
+            "high_09:31": {
+              "offset_points": 32.429,
+              "loo_min": 32.113,
+              "loo_max": 33.104,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:35": {
+              "offset_points": 5.929,
+              "loo_min": 5.613,
+              "loo_max": 6.604,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:36": {
+              "offset_points": 0.179,
+              "loo_min": -0.137,
+              "loo_max": 0.854,
+              "above_all": false,
+              "below_all": false
+            },
+            "high_09:37": {
+              "offset_points": -4.071,
+              "loo_min": -4.387,
+              "loo_max": -3.396,
+              "above_all": false,
+              "below_all": true
+            },
+            "high_09:38": {
+              "offset_points": 6.179,
+              "loo_min": 5.863,
+              "loo_max": 6.854,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:39": {
+              "offset_points": -0.821,
+              "loo_min": -1.137,
+              "loo_max": -0.146,
+              "above_all": false,
+              "below_all": true
+            },
+            "high_09:40": {
+              "offset_points": 26.179,
+              "loo_min": 25.863,
+              "loo_max": 26.854,
+              "above_all": true,
+              "below_all": false
+            },
+            "opening_to_cut_high": {
+              "offset_points": -4.071,
+              "loo_min": -4.387,
+              "loo_max": -3.396,
+              "above_all": false,
+              "below_all": true
+            },
+            "gap_936_upper": {
+              "offset_points": 28.179,
+              "loo_min": 27.863,
+              "loo_max": 28.854,
+              "above_all": true,
+              "below_all": false
+            },
+            "gap_936_triplet_high": {
+              "offset_points": 0.179,
+              "loo_min": -0.137,
+              "loo_max": 0.854,
+              "above_all": false,
+              "below_all": false
+            }
+          },
+          "entry_offset": {
+            "offset_points": -0.081,
+            "loo_min": -1.326,
+            "loo_max": 0.005,
+            "above_all": false,
+            "below_all": false
+          },
+          "gap_edge_offsets": [
+            {
+              "formation_minute": 36,
+              "upper": {
+                "offset_points": -1.201,
+                "loo_min": -1.418,
+                "loo_max": -1.097,
+                "above_all": false,
+                "below_all": true
+              },
+              "lower": {
+                "offset_points": -0.288,
+                "loo_min": -1.099,
+                "loo_max": -0.214,
+                "above_all": false,
+                "below_all": true
+              }
+            }
+          ],
+          "displayed_stop_ticks": 255,
+          "displayed_target_ticks": 324,
+          "exact_displayed_reward_risk": "108/85",
+          "pixel_implied_stop_distance_points": 63.259,
+          "pixel_implied_target_distance_points": 80.199
+        },
+        "995": {
+          "calibration": {
+            "negative_slope": true,
+            "normalized_rmse": 0.012274,
+            "max_error_pixels": 3.47
+          },
+          "usable_negative_slope": true,
+          "calibration_minutes": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "stop_offsets": {
+            "high_09:31": {
+              "offset_points": 32.64,
+              "loo_min": 32.334,
+              "loo_max": 35.2,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:35": {
+              "offset_points": 6.14,
+              "loo_min": 5.834,
+              "loo_max": 8.7,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:36": {
+              "offset_points": 0.39,
+              "loo_min": 0.084,
+              "loo_max": 2.95,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:37": {
+              "offset_points": -3.86,
+              "loo_min": -4.166,
+              "loo_max": -1.3,
+              "above_all": false,
+              "below_all": true
+            },
+            "high_09:38": {
+              "offset_points": 6.39,
+              "loo_min": 6.084,
+              "loo_max": 8.95,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:39": {
+              "offset_points": -0.61,
+              "loo_min": -0.916,
+              "loo_max": 1.95,
+              "above_all": false,
+              "below_all": false
+            },
+            "high_09:40": {
+              "offset_points": 26.39,
+              "loo_min": 26.084,
+              "loo_max": 28.95,
+              "above_all": true,
+              "below_all": false
+            },
+            "opening_to_cut_high": {
+              "offset_points": -3.86,
+              "loo_min": -4.166,
+              "loo_max": -1.3,
+              "above_all": false,
+              "below_all": true
+            },
+            "gap_936_upper": {
+              "offset_points": 28.39,
+              "loo_min": 28.084,
+              "loo_max": 30.95,
+              "above_all": true,
+              "below_all": false
+            },
+            "gap_936_triplet_high": {
+              "offset_points": 0.39,
+              "loo_min": 0.084,
+              "loo_max": 2.95,
+              "above_all": true,
+              "below_all": false
+            }
+          },
+          "entry_offset": {
+            "offset_points": -0.28,
+            "loo_min": -4.981,
+            "loo_max": -0.065,
+            "above_all": false,
+            "below_all": true
+          },
+          "gap_edge_offsets": [
+            {
+              "formation_minute": 36,
+              "upper": {
+                "offset_points": -1.496,
+                "loo_min": -2.345,
+                "loo_max": -1.27,
+                "above_all": false,
+                "below_all": true
+              },
+              "lower": {
+                "offset_points": -0.487,
+                "loo_min": -3.558,
+                "loo_max": -0.267,
+                "above_all": false,
+                "below_all": true
+              }
+            }
+          ],
+          "displayed_stop_ticks": 255,
+          "displayed_target_ticks": 323,
+          "exact_displayed_reward_risk": "19/15",
+          "pixel_implied_stop_distance_points": 63.67,
+          "pixel_implied_target_distance_points": 81.212
+        }
+      },
+      "source_selected_stop": null,
+      "source_selected_gap": null,
+      "actual_entry_verified": false
+    },
+    "ES": {
+      "strict_close_candidate_count": 0,
+      "formation_minutes": [],
+      "samples": {
+        "980": {
+          "calibration": {
+            "negative_slope": true,
+            "normalized_rmse": 0.215752,
+            "max_error_pixels": 65.73
+          },
+          "usable_negative_slope": true,
+          "calibration_minutes": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "stop_offsets": {
+            "high_09:31": {
+              "offset_points": 11.116,
+              "loo_min": 10.125,
+              "loo_max": 17.328,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:35": {
+              "offset_points": 1.366,
+              "loo_min": 0.375,
+              "loo_max": 7.578,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:36": {
+              "offset_points": 1.116,
+              "loo_min": 0.125,
+              "loo_max": 7.328,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:37": {
+              "offset_points": 2.616,
+              "loo_min": 1.625,
+              "loo_max": 8.828,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:38": {
+              "offset_points": 5.366,
+              "loo_min": 4.375,
+              "loo_max": 11.578,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:39": {
+              "offset_points": 3.866,
+              "loo_min": 2.875,
+              "loo_max": 10.078,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:40": {
+              "offset_points": 5.116,
+              "loo_min": 4.125,
+              "loo_max": 11.328,
+              "above_all": true,
+              "below_all": false
+            },
+            "opening_to_cut_high": {
+              "offset_points": 1.116,
+              "loo_min": 0.125,
+              "loo_max": 7.328,
+              "above_all": true,
+              "below_all": false
+            }
+          },
+          "entry_offset": {
+            "offset_points": -3.458,
+            "loo_min": -16.432,
+            "loo_max": -1.12,
+            "above_all": false,
+            "below_all": true
+          },
+          "gap_edge_offsets": [],
+          "displayed_stop_ticks": 255,
+          "displayed_target_ticks": 324,
+          "exact_displayed_reward_risk": "108/85",
+          "pixel_implied_stop_distance_points": 12.574,
+          "pixel_implied_target_distance_points": 15.941
+        },
+        "995": {
+          "calibration": {
+            "negative_slope": true,
+            "normalized_rmse": 0.224226,
+            "max_error_pixels": 55.24
+          },
+          "usable_negative_slope": true,
+          "calibration_minutes": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "stop_offsets": {
+            "high_09:31": {
+              "offset_points": 11.287,
+              "loo_min": 10.193,
+              "loo_max": 18.719,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:35": {
+              "offset_points": 1.537,
+              "loo_min": 0.443,
+              "loo_max": 8.969,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:36": {
+              "offset_points": 1.287,
+              "loo_min": 0.193,
+              "loo_max": 8.719,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:37": {
+              "offset_points": 2.787,
+              "loo_min": 1.693,
+              "loo_max": 10.219,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:38": {
+              "offset_points": 5.537,
+              "loo_min": 4.443,
+              "loo_max": 12.969,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:39": {
+              "offset_points": 4.037,
+              "loo_min": 2.943,
+              "loo_max": 11.469,
+              "above_all": true,
+              "below_all": false
+            },
+            "high_09:40": {
+              "offset_points": 5.287,
+              "loo_min": 4.193,
+              "loo_max": 12.719,
+              "above_all": true,
+              "below_all": false
+            },
+            "opening_to_cut_high": {
+              "offset_points": 1.287,
+              "loo_min": 0.193,
+              "loo_max": 8.719,
+              "above_all": true,
+              "below_all": false
+            }
+          },
+          "entry_offset": {
+            "offset_points": -3.644,
+            "loo_min": -18.87,
+            "loo_max": -1.125,
+            "above_all": false,
+            "below_all": true
+          },
+          "gap_edge_offsets": [],
+          "displayed_stop_ticks": 255,
+          "displayed_target_ticks": 323,
+          "exact_displayed_reward_risk": "19/15",
+          "pixel_implied_stop_distance_points": 12.931,
+          "pixel_implied_target_distance_points": 16.494
+        }
+      },
+      "source_selected_stop": null,
+      "source_selected_gap": null,
+      "actual_entry_verified": false
+    }
+  },
+  "aug17_last_drawing_stop_ticks": 101,
+  "aug20_last_drawing_stop_ticks": 255,
+  "separate_market_dates_same_video": true,
+  "retrospective_illustrations_not_prospective_decisions": true,
+  "calibration_excludes_future_bars": true,
+  "manual_pixels_approximate": true,
+  "loo_not_confidence_interval": true,
+  "exact_feed_certified": false,
+  "source_fixed_stop": null,
+  "source_fixed_rr": null,
+  "source_assertions_added": 0,
+  "raw_prices_published": false,
+  "execution_authorized": false,
+  "trade_signal": false
+}
