@@ -15,7 +15,11 @@ def review_objective_risk(*,output,prefix_rows,record_id,context_packet,plan,sel
     base=review_observer_m1_risk(output=output,prefix_rows=prefix_rows,record_id=record_id,
         context_packet=context_packet,plan=plan)
     r=base["declared_risk_review"];p=r["risk_plan"];cut=utc(context_packet["context"]["as_of"])
-    if not isinstance(selection,dict) or set(selection)!=FIELDS:raise ValueError("Exact objective declaration required")
+    if not isinstance(selection,dict) or set(selection) not in (FIELDS,FIELDS|{"final_target_offset_ticks"}):
+        raise ValueError("Exact objective declaration required")
+    offset_declared="final_target_offset_ticks" in selection
+    offset=selection.get("final_target_offset_ticks",0)
+    if type(offset) is not int:raise ValueError("Integer directional target offset required")
     expected=dict(record_id=record_id,observer_payload_sha256=output["payload_sha256"],
         risk_plan_sha256=r["risk_plan_sha256"],
         history_sha256=htf_history["payload_sha256"] if htf_history is not None else None)
@@ -44,15 +48,28 @@ def review_objective_risk(*,output,prefix_rows,record_id,context_packet,plan,sel
             all_threshold_unobserved=l["all_threshold_unobserved"],
             reference_count=len(l["references"]))
     fin=roles["final"];mid=roles["intermediate"]
-    if fin["planned_entry_distance_ticks"]<=0:raise ValueError("Final not favorable to declared entry")
-    if mid is not None and not 0<mid["planned_entry_distance_ticks"]<fin["planned_entry_distance_ticks"]:
+    if fin["planned_entry_distance_ticks"]<=0:raise ValueError("Final reference not favorable to declared entry")
+    target_ticks=fin["price_ticks"]+side*offset
+    reward=side*(target_ticks-p["entry_ticks"])
+    if target_ticks<=0 or reward<=0:raise ValueError("Final TP not favorable to declared entry")
+    if mid is not None and not 0<mid["planned_entry_distance_ticks"]<reward:
         raise ValueError("Intermediate not between declared entry and final")
     stop_distance=side*(p["entry_ticks"]-p["initial_stop_ticks"])
     declared=dict(**expected,trigger=trigger,known_at=known.isoformat(),evidence_ref=ident(selection["evidence_ref"]),
         roles=roles,ladder_sha256=digest(ladder))
+    geometry=compare_declared_final(ladder,fin["level_id"])
+    if offset_declared:
+        declared["final_tp"]=dict(reference_level_id=fin["level_id"],reference_price_ticks=fin["price_ticks"],
+            directional_offset_ticks=offset,price_ticks=target_ticks,planned_entry_distance_ticks=reward,
+            relative_to_reference="before" if offset<0 else "beyond" if offset>0 else "at",
+            source_offset_rule_confirmed=False)
+        # Do not reuse the reference-relative intermediate list as TP-relative.
+        geometry["inventoried_levels_between_planned_entry_and_tp"]=[l["level_id"] for l in ladder["levels"]
+            if 0<side*(close+side*l["distance_ticks"]-p["entry_ticks"])<reward]
+        geometry["declared_tp_path_certified"]=False
     return dict(**base,objective_declaration=declared,objective_declaration_sha256=digest(declared),
-        objective_geometry=compare_declared_final(ladder,fin["level_id"]),
-        planned_gross_reward_risk_exact=str(Fraction(fin["planned_entry_distance_ticks"],stop_distance)),
+        objective_geometry=geometry,
+        planned_gross_reward_risk_exact=str(Fraction(reward,stop_distance)),
         gross_ratio_excludes_costs=True,contextual_dol_same_direction_point_only=True,
         source_target_rule_confirmed=False,source_break_even_rule_confirmed=False,
         objective_evidence_authenticated=False,break_even_authorized=False)
@@ -65,7 +82,9 @@ def reconcile_objective_position(*,output,prefix_rows,record_id,context_packet,p
     roles=pre["objective_declaration"]["roles"];mp=position["plan"]
     mid=None if mp["intermediate"] is None else ticks(mp["intermediate"])
     expected_mid=None if roles["intermediate"] is None else roles["intermediate"]["price_ticks"]
-    if ticks(mp["final_target"])!=roles["final"]["price_ticks"] or mid!=expected_mid:
+    tp=pre["objective_declaration"].get("final_tp")
+    expected_final=roles["final"]["price_ticks"] if tp is None else tp["price_ticks"]
+    if ticks(mp["final_target"])!=expected_final or mid!=expected_mid:
         raise ValueError("Position objectives differ from declaration")
     if not utc(selection["known_at"])<=utc(mp["known_at"])<=utc(position["order"]["requested_at"]):
         raise ValueError("Management plan unavailable by order request")

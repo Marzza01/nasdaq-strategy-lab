@@ -75,6 +75,13 @@ class ObjectiveBindingTests(unittest.TestCase):
 
 
     def test_durable_objective_position_and_backup(self):
+        self.check_durable_objective_position_and_backup()
+
+    def test_durable_offset_position_and_backup(self):
+        self.args["selection"].update(final_target_offset_ticks=-1,intermediate_level_id=None)
+        self.check_durable_objective_position_and_backup()
+
+    def check_durable_objective_position_and_backup(self):
         from fede_m1_evidence_store import M1EvidenceStore
         from fede_m1_evidence_backup import backup,restore,NAMES
         f=self.fixture
@@ -89,7 +96,7 @@ class ObjectiveBindingTests(unittest.TestCase):
             p=f.position({"result":pre});pos=p["position"]
             pos["entry_fill"]["price"]=self.args["plan"]["entry_reference"]
             pos["plan"].update(initial_stop=self.args["plan"]["initial_stop"],
-                final_target=roles["final"]["price_ticks"]/4,
+                final_target=pre["objective_declaration"].get("final_tp",roles["final"])["price_ticks"]/4,
                 intermediate=roles["intermediate"]["price_ticks"]/4 if roles["intermediate"] else None)
             args=dict(risk,objective_binding_sha256=pre["objective_declaration_sha256"],
                 **{k:p[k] for k in ("position","position_binding","position_scope","post_ledger_inputs")})
@@ -99,7 +106,15 @@ class ObjectiveBindingTests(unittest.TestCase):
             bad=deepcopy(args);bad["objective_binding_sha256"]="wrong"
             with self.assertRaisesRegex(ValueError,"Persisted objective binding"):
                 e.save(kind="objective_position",expected_head=b["row_hash"],**bad)
+            if "final_tp" in pre["objective_declaration"]:
+                bad=deepcopy(args);bad["position"]["plan"]["final_target"]=roles["final"]["price_ticks"]/4
+                with self.assertRaisesRegex(ValueError,"objectives differ"):
+                    e.save(kind="objective_position",expected_head=b["row_hash"],**bad)
             c=e.save(kind="objective_position",expected_head=b["row_hash"],**args)
+            if "final_tp" in pre["objective_declaration"]:
+                changed=deepcopy(args);changed["selection"]["final_target_offset_ticks"]=-2
+                with self.assertRaisesRegex(ValueError,"Persist exact objective risk"):
+                    e.save(kind="objective_position",expected_head=c["row_hash"],**changed)
             closed=deepcopy(args);pos=closed["position"]
             t=pos["as_of"]+timedelta(seconds=1)
             pos["as_of"]=t;closed["post_ledger_inputs"]["as_of"]=t
@@ -118,3 +133,30 @@ class ObjectiveBindingTests(unittest.TestCase):
             self.assertEqual(history,e.history())
             self.assertEqual(e.history()[-1]["result"]["objective_declaration_sha256"],pre["objective_declaration_sha256"])
             self.assertFalse(e.history()[-1]["result"]["execution_authorized"])
+
+    def test_declared_offset_geometry(self):
+        from fractions import Fraction
+        args=deepcopy(self.args);args["selection"]["intermediate_level_id"]=None
+        old=review_objective_risk(**args)
+        ref=old["objective_declaration"]["roles"]["final"]
+        reward=ref["planned_entry_distance_ticks"];side=args["plan"]["side"]
+        self.assertNotIn("final_tp",old["objective_declaration"])
+        for n,label in ((-1,"before"),(0,"at"),(3,"beyond")):
+            args["selection"]["final_target_offset_ticks"]=n
+            result=review_objective_risk(**args)
+            tp=result["objective_declaration"]["final_tp"]
+            self.assertEqual(tp["price_ticks"],ref["price_ticks"]+side*n)
+            self.assertEqual(tp["planned_entry_distance_ticks"],reward+n)
+            self.assertEqual(tp["relative_to_reference"],label)
+            self.assertEqual(result["objective_declaration"]["roles"]["final"],ref)
+            self.assertNotEqual(result["objective_declaration_sha256"],old["objective_declaration_sha256"])
+            self.assertEqual(Fraction(result["planned_gross_reward_risk_exact"]),Fraction(reward+n,20))
+            self.assertEqual(ref["level_id"] in result["objective_geometry"]["inventoried_levels_between_planned_entry_and_tp"],n>0)
+            self.assertFalse(result["execution_authorized"])
+        for bad in (True,1.5,None,-reward,-reward-1):
+            args["selection"]["final_target_offset_ticks"]=bad
+            with self.subTest(bad=bad),self.assertRaises(ValueError):review_objective_risk(**args)
+        if len(self.levels)>1:
+            args["selection"]["intermediate_level_id"]=self.levels[0]["level_id"]
+            args["selection"]["final_target_offset_ticks"]=self.levels[0]["distance_ticks"]-self.levels[-1]["distance_ticks"]
+            with self.assertRaisesRegex(ValueError,"Intermediate not between"):review_objective_risk(**args)
