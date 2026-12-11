@@ -1,0 +1,34 @@
+{
+  "scope": "previously exposed historical NY session, offline replay",
+  "day": "2026-09-16",
+  "session": "NY_AM",
+  "manifest_sha256": "26fb999da62a64b8f8af3499d9be6382a3230bdfca7043ea7f8fe04a04518ffb",
+  "tape_sha256": "210b1c74ec1c7d8662fe8ed402189fb5137589e3a24d5241e51a58314728cdeb",
+  "nominal_contract": "MNQZ2026",
+  "contract_authenticated": false,
+  "receipt_clock_simulated": true,
+  "accepted_bars": 420,
+  "restart_after_bars": 330,
+  "duplicate_replayed_exactly": true,
+  "phase_counts": {
+    "preparation": 239,
+    "observing": 180,
+    "session_end": 1
+  },
+  "cadence_outputs": 270,
+  "independent_full_tape_geometry_events": 730,
+  "candidate_geometry_counts": {
+    "30": 58,
+    "60": 28
+  },
+  "journal_head_sha256": "b9bd11dbc6684c8ebbc05fb14ef4643f10438816bbc1517093f4ac7c7c7841b7",
+  "restart_seconds": 2.752,
+  "max_local_ingest_seconds": 0.08,
+  "total_local_ingest_seconds": 7.803,
+  "live_latency_measured": false,
+  "live_feed_connected": false,
+  "demo_connected": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "prospective_trades": 0
+}

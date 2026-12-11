@@ -79,7 +79,7 @@ class ObserverStore:
                     if prior[0]!=canonical(a):raise ValueError("Conflicting repeated bar")
                     self.db.commit()
                     return dict(status="duplicate_exact",output=strict_json(prior[1]))
-                b=self.observer.ingest(decode(a))
+                b=strict_json(canonical(self.observer.ingest(decode(a))))
             except Exception as exc:
                 # Persist safe reason class, not vendor messages, secrets or raw invalid payload.
                 self.halt="invalid_or_conflicting_input:"+type(exc).__name__
@@ -95,6 +95,41 @@ class ObserverStore:
             if self.db.in_transaction:
                 self.db.rollback();self.poisoned=True
             raise
+    def halt_transport(self,reason):
+        """Persist transport faults. No automatic clearing or guessed backfill."""
+        if reason not in ("disconnected","stale_data","invalid_platform_message"):
+            raise ValueError("Unknown transport fault")
+        if self.poisoned:raise ValueError("Restart required")
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            if self._meta()!=(self.head,self.count,self.halt):
+                self.poisoned=True;raise ValueError("Concurrent writer changed checkpoint; reopen")
+            if self.halt is None:
+                self.db.execute("UPDATE observer_meta SET halt=? WHERE id=1",("transport:"+reason,))
+                self.db.commit()
+                self.halt="transport:"+reason
+                self.observer.halted=True
+            else:self.db.commit()
+        except BaseException:
+            if self.db.in_transaction:self.db.rollback()
+            self.poisoned=True;raise
+    def check_health(self,*,now,max_lag_seconds):
+        """Check explicit receiver clock against next expected close; no clock authentication."""
+        t=clock(now)
+        if type(max_lag_seconds) is not int or max_lag_seconds<0:raise ValueError("Explicit nonnegative lag limit required")
+        if self.halt is not None or self.poisoned:return "halted"
+        next_close=self.observer.prefix_start+timedelta(seconds=30*(self.count+1))
+        if next_close>self.observer.end:return "complete"
+        if t>next_close+timedelta(seconds=max_lag_seconds):
+            self.halt_transport("stale_data");return "halted"
+        return "awaiting_bar"
+    def ingest_platform(self,raw):
+        """Connect normalized finalized messages to the durable observer."""
+        try:
+            row=normalize_platform_bar(raw,feed_id=self.observer.config["feed_id"],contract=self.observer.config["contract"])
+        except (ValueError,TypeError,KeyError,AttributeError):
+            self.halt_transport("invalid_platform_message");raise
+        return self.ingest(row)
     def status(self):
         return dict(config=self.observer.config,accepted_bars=self.count,head_sha256=self.head,
             halt=self.halt,restart_required=self.poisoned,live_feed_authenticated=False,

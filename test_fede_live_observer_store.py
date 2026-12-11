@@ -46,3 +46,34 @@ class StoreTests(unittest.TestCase):
             for k,v in (("finalized",False),("seconds",60),("close_at","2026-10-01T12:00:00"),("contract","MNQH2027")):
                 q=dict(raw);q[k]=v
                 with self.assertRaises(ValueError):normalize_platform_bar(q,feed_id="fixture",contract="MNQZ2026")
+
+    def test_transport_fault_and_stale_boundary(self):
+        for reason in ("disconnected","stale_data","invalid_platform_message"):
+            p=self.path.with_name(reason+".db")
+            with ObserverStore(p,**CFG) as s:
+                s.ingest(row(s.observer,0))
+                next_close=s.observer.prefix_start+timedelta(seconds=60)
+                self.assertEqual(s.check_health(now=next_close+timedelta(seconds=5),max_lag_seconds=5),"awaiting_bar")
+                if reason=="stale_data":
+                    self.assertEqual(s.check_health(now=next_close+timedelta(seconds=6),max_lag_seconds=5),"halted")
+                elif reason=="invalid_platform_message":
+                    with self.assertRaises(ValueError):s.ingest_platform({})
+                else:s.halt_transport(reason)
+                self.assertEqual(s.halt,"transport:"+reason)
+            with ObserverStore(p,**CFG) as s:
+                self.assertEqual(s.count,1)
+                self.assertEqual(s.halt,"transport:"+reason)
+                with self.assertRaisesRegex(ValueError,"Durable halt"):s.ingest(row(s.observer,1))
+
+    def test_nested_output_roundtrip(self):
+        from unittest.mock import patch
+        with ObserverStore(self.path,**CFG) as s:
+            a=row(s.observer,0)
+            # Explicitly exercise nested tuples from geometry context in the store boundary.
+            real=s.observer.ingest
+            def nested(q):
+                result=real(q);result["fixture_nested"]=[(1,2)];return result
+            with patch.object(s.observer,"ingest",side_effect=nested):
+                result=s.ingest(a)["output"]
+            self.assertEqual(result["fixture_nested"],[[1,2]])
+            self.assertEqual(result,s.ingest(a)["output"])
