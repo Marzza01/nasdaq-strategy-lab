@@ -160,3 +160,5 @@ Section 317: exposed paired-session cohort, 4 windows Sep16/17, 1680 half-minute
 Section 318: V2 offline eligibility only, linked completed-bar reaction, unresolved opposing gap check, 15m alignment with higher TF conflicts retained. 9 focused tests (5 new). Exposed Aug17 1/2 eligible; not a source label or trade. V1 unchanged. Next distinct bracket/cohort binding; provider/demo gate unchanged.
 
 Section 319: V2 bracket/management and matched cohort integration completed, 9 focused tests (2 new), four exposed windows and zero simulated positions. No live/demo or independent result. Next investigate opening sequence and broader predeclared exposed sample; retain frozen policies.
+
+Section 320: 8 additional exposed windows diagnosed, 2 V2 eligible, conditional Sep24 replay confirms first filled historical simulated scenario, net -$40 in each mode; prior candidate rejected on risk. Nine hashes verified, 6 focused tests (3 new). No real fill, independent validation or live/demo. Next wider fixed cohort, policy persistence, provider gates unchanged.

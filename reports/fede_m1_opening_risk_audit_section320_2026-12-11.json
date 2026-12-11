@@ -1,0 +1,147 @@
+{
+  "scope": "conditional exposed historical replay integrity and risk audit",
+  "followup_sha256": "685b03fb99ccacfaf75d53d101f3d17dd2b54153676207c5e5f60a91535b048e",
+  "diagnostic_sha256": "9674e5b245b3ace8eac18f858298a71f835b75e6dbdad1153d3a8d4840063121",
+  "all_prior_result_hashes_match": true,
+  "economics": {
+    "equity_usd": "10000",
+    "risk_percent": "0.5",
+    "commission_round_trip_usd": "1.50",
+    "slippage_ticks_per_side": 1
+  },
+  "decisions": [
+    {
+      "cut": "2026-09-24T13:42:00+00:00",
+      "results": {
+        "fixed": {
+          "status": "no_eligible_scenario",
+          "result_sha256": "42db73970f3a5ae576d0969f5e1ce8aad3517059067f2733fc5bbb0e9f229fc7"
+        },
+        "auto_be": {
+          "status": "no_eligible_scenario",
+          "result_sha256": "ce120db29074cf411a8f600c1703a6af31eec62f6058e2d47daacba9feb99be4"
+        },
+        "partial_be": {
+          "status": "no_eligible_scenario",
+          "result_sha256": "17776b04f7491defbe57766c4a71e6f7eec803233051322048a2a7fa6fa5e39b"
+        }
+      }
+    },
+    {
+      "cut": "2026-09-24T13:49:00+00:00",
+      "results": {
+        "fixed": {
+          "status": "insufficient_risk_budget",
+          "result_sha256": "921b2d0a54a9c748da65a7cdc39c0fa1d0f83f2ce85462042e0fb1fa0bb37174",
+          "contracts": 0,
+          "budget_usd_exact": "50",
+          "risk_per_contract_usd_exact": "133/2",
+          "planned_total_risk_usd_exact": "0",
+          "plan_sha256": "bb6670298e24fd71b4618af78f1da0063b2a5b4040bd1f59492026ffe8cf01cc",
+          "stop_distance_ticks": 128,
+          "target_distance_ticks": 64
+        },
+        "auto_be": {
+          "status": "insufficient_risk_budget",
+          "result_sha256": "5bd5ad8813680a4193384882419aebd1f8dd2a75ffd533f0849ee004bf2dc0d1",
+          "contracts": 0,
+          "budget_usd_exact": "50",
+          "risk_per_contract_usd_exact": "133/2",
+          "planned_total_risk_usd_exact": "0",
+          "plan_sha256": "bb6670298e24fd71b4618af78f1da0063b2a5b4040bd1f59492026ffe8cf01cc",
+          "stop_distance_ticks": 128,
+          "target_distance_ticks": 64,
+          "automatic_be_status": "no_intermediate_level"
+        },
+        "partial_be": {
+          "status": "insufficient_risk_budget",
+          "result_sha256": "add524cedcc0a6497443956e9820df9f220d75a95299b306764068cc5ebe751e",
+          "contracts": 0,
+          "budget_usd_exact": "50",
+          "risk_per_contract_usd_exact": "133/2",
+          "planned_total_risk_usd_exact": "0",
+          "plan_sha256": "bb6670298e24fd71b4618af78f1da0063b2a5b4040bd1f59492026ffe8cf01cc",
+          "stop_distance_ticks": 128,
+          "target_distance_ticks": 64,
+          "automatic_be_status": "no_intermediate_level"
+        }
+      }
+    },
+    {
+      "cut": "2026-09-24T13:55:00+00:00",
+      "results": {
+        "fixed": {
+          "status": "offline_bracket_scenario",
+          "result_sha256": "1123490bd857477cc90c3d2e3539d4d1b986a4838eaed1716057eb2bde073fc9",
+          "contracts": 1,
+          "budget_usd_exact": "50",
+          "risk_per_contract_usd_exact": "40",
+          "planned_total_risk_usd_exact": "40",
+          "plan_sha256": "af16c4cfbf764a967170fe126dcd21574be4c7a033f4b58e27b0345680f3a2b6",
+          "stop_distance_ticks": 75,
+          "target_distance_ticks": 172,
+          "declared_risk_review_matches": true,
+          "opening_implied_risk_usd_exact": "40",
+          "exit_reason": "stop",
+          "exit_bar_end": "2026-09-24T13:56:00+00:00",
+          "gross_usd": -38.5,
+          "commission_usd": 1.5,
+          "net_usd": -40.0,
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        },
+        "auto_be": {
+          "status": "offline_bracket_scenario",
+          "result_sha256": "6f1bbf926b155e294ba877876569139abb8a06a1b9ebb1e1d475018f51ba2c0f",
+          "contracts": 1,
+          "budget_usd_exact": "50",
+          "risk_per_contract_usd_exact": "40",
+          "planned_total_risk_usd_exact": "40",
+          "plan_sha256": "af16c4cfbf764a967170fe126dcd21574be4c7a033f4b58e27b0345680f3a2b6",
+          "stop_distance_ticks": 75,
+          "target_distance_ticks": 172,
+          "declared_risk_review_matches": true,
+          "opening_implied_risk_usd_exact": "40",
+          "automatic_be_status": "enabled",
+          "exit_reason": "stop",
+          "exit_bar_end": "2026-09-24T13:56:00+00:00",
+          "gross_usd": -38.5,
+          "commission_usd": 1.5,
+          "net_usd": -40.0,
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        },
+        "partial_be": {
+          "status": "offline_bracket_scenario",
+          "result_sha256": "cafc213d9ecbc7553797dfe8edf1a88b3bc7b23bc2ffabacf8646f58a3fa5f89",
+          "contracts": 1,
+          "budget_usd_exact": "50",
+          "risk_per_contract_usd_exact": "40",
+          "planned_total_risk_usd_exact": "40",
+          "plan_sha256": "af16c4cfbf764a967170fe126dcd21574be4c7a033f4b58e27b0345680f3a2b6",
+          "stop_distance_ticks": 75,
+          "target_distance_ticks": 172,
+          "declared_risk_review_matches": true,
+          "opening_implied_risk_usd_exact": "40",
+          "automatic_be_status": "enabled",
+          "partial_status": "single_contract_auto_be_only",
+          "exit_reason": "stop",
+          "exit_bar_end": "2026-09-24T13:56:00+00:00",
+          "gross_usd": -38.5,
+          "commission_usd": 1.5,
+          "net_usd": -40.0,
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      }
+    }
+  ],
+  "independent_evaluation": false,
+  "contract_authenticated": false,
+  "receipt_clock_simulated": true,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
