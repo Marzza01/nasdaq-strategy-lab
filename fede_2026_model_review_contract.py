@@ -333,6 +333,65 @@ def m1_ifvg_chronology(*,bars,cut,candidate):
         source_acceptance_time=None,source_invalidation_certified=False,intrabar_order_known=False)
 
 
+def m1_approach_geometry(*,bars,cut,candidate,opening):
+    """Reference-bound scope hypotheses, not a source-selected visual path."""
+    from fede_historical_geometry import events
+    from fede_historical_context import liquidity
+    if not bars or bars[-1].start+timedelta(minutes=1)!=cut:
+        raise ValueError("Approach cutoff mismatch")
+    ident=candidate["identity"];idx=ident["gap_index"];side=ident["side"]
+    ev=events(bars,60);last=len(bars)-1
+    expected=opening_liquidity_geometry(cut=cut,completed_bars=len(bars),side=side,
+        context={"liquidity_refs":liquidity(bars,ev)},gap_index=idx)
+    if opening!=expected:raise ValueError("Approach reference identity mismatch")
+    gaps={e["reference_index"]:dict(index=e["reference_index"],wick=None,close=None)
+          for e in ev if e["kind"]=="fvg_formed" and e["side"]==-side}
+    for e in ev:
+        k={"ifvg_first_wick":"wick","ifvg_first_strict_close":"close"}.get(e["kind"])
+        if k and e["reference_index"] in gaps:
+            gaps[e["reference_index"]][k]=e["index"]
+    if idx not in gaps or last not in (gaps[idx]["wick"],gaps[idx]["close"]):
+        raise ValueError("Approach gap not observed at cutoff")
+    origin=bars[0].start;step=timedelta(minutes=1)
+    def index(t):
+        delta=stamp(datetime.fromisoformat(t))-origin
+        if delta%step or not timedelta(0)<=delta<=len(bars)*step:
+            raise ValueError("Approach anchor outside prefix")
+        return delta//step
+    scopes={}
+    def scope(a):
+        key=str(a)
+        if key in scopes:return key
+        variants={}
+        for field,offset in (("triplet_start",-2),("formation_bar",0),("available_at",1)):
+            included=[g for g in gaps.values() if g["index"]+offset>=a]
+            variants[field]=dict(formed_count=len(included),
+                first_wick_now=sum(g["wick"]==last for g in included),
+                first_strict_close_now=sum(g["close"]==last for g in included),
+                either_now=sum(last in (g["wick"],g["close"]) for g in included),
+                without_strict_close=sum(g["close"] is None for g in included),
+                candidate_included=any(g["index"]==idx for g in included))
+        scopes[key]=dict(anchor_at=(origin+a*step).isoformat(),variants=variants,
+            empty_completed_bar_interval=a==len(bars))
+        return key
+    refs=[]
+    for r in opening["references"]:
+        anchors={"reference_start":index(r["reference_bar_start"]),
+            "confirmation_available":index(r["confirmation_available_at"]),
+            "penetration_start":index(r["penetration_bar_start"]),
+            "penetration_available":index(r["penetration_bar_start"])+1}
+        if r["reclaim_bar_start"] is not None:
+            anchors["reclaim_start"]=index(r["reclaim_bar_start"])
+            anchors["reclaim_available"]=anchors["reclaim_start"]+1
+        refs.append(dict(reference_index=r["reference_index"],pivot_width=r["pivot_width"],
+            penetration_phase=r["penetration_phase"],anchors={k:scope(v) for k,v in anchors.items()}))
+    return dict(candidate_gap_index=idx,reference_links=refs,scopes=scopes,
+        prefix_scope=scope(0),opening_scope=scope(index(opening["opening"])),
+        anchor_start_not_known_until_confirmation_or_event_completion=True,
+        source_anchor=None,source_gap=None,source_path_clear=None,
+        source_path_not_target_path=True,intrabar_order_known=False)
+
+
 def m1_objective_path_geometry(*,bars,cut,side):
     """Inventory local objectives and intervening zones, never select a DOL.
 
@@ -557,6 +616,7 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
                 opening_liquidity=opening,
                 opening_poi=opening_poi_geometry(bars=minute_prefix,cut=cut,side=i["side"],opening_refs=opening) if minute_prefix is not None else None,
                 htf_context=htf,ifvg_chronology=m1_ifvg_chronology(bars=minute_prefix,cut=cut,candidate=c) if minute_prefix is not None else None,
+                approach_path=m1_approach_geometry(bars=minute_prefix,cut=cut,candidate=c,opening=opening) if minute_prefix is not None else None,
                 objective_path=m1_objective_path_geometry(bars=minute_prefix,cut=cut,side=i["side"]) if minute_prefix is not None else None,
                 management=m1_management_readiness(gate=gate),
                 source_conditions=gate["condition_states"]["M1"],blockers=gate["blockers"],

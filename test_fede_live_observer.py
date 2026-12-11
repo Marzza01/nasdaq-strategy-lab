@@ -346,3 +346,40 @@ class M1ManagementBindingTests(unittest.TestCase):
         bad["context_packet"]["ledger_inputs"]["execution_reports"]=[earlier]
         with self.assertRaisesRegex(ValueError,"Previously visible ledger evidence missing"):
             reconcile_observer_m1_position(**bad)
+
+
+class M1ApproachTests(unittest.TestCase):
+    def test_source_scope_and_reference_binding(self):
+        from datetime import datetime
+        from fede_2026_source_schedule import NY
+        from fede_2026_asia_pm_candidates import DATA,load,contiguous
+        from fede_b2026_bracket_replay import Bar
+        from fede_historical_context import liquidity
+        from fede_2026_model_review_contract import m1_approach_geometry
+        origin=datetime(2026,8,17,7,30,tzinfo=NY)
+        cut=origin+timedelta(minutes=123)
+        for sym in ("NQ","MNQ"):
+            raw=contiguous(load(DATA.with_name(sym+"_1m_sample.csv")),origin,123)
+            bars=[Bar(b["timestamp"],b["open"],b["high"],b["low"],b["close"]) for b in raw]
+            ev=events(bars,60)
+            for idx in (116,121):
+                c=dict(identity=dict(gap_index=idx,side=-1))
+                opening=opening_liquidity_geometry(cut=cut,completed_bars=len(bars),side=-1,
+                    context={"liquidity_refs":liquidity(bars,ev)},gap_index=idx)
+                x=m1_approach_geometry(bars=bars,cut=cut,candidate=c,opening=opening)
+                prefix=x["scopes"][x["prefix_scope"]]["variants"]["triplet_start"]
+                self.assertEqual(prefix["first_strict_close_now"],2)
+                self.assertTrue(prefix["candidate_included"])
+                at_open=x["scopes"][x["opening_scope"]]["variants"]
+                self.assertEqual(at_open["triplet_start"]["first_strict_close_now"],0)
+                self.assertEqual(at_open["formation_bar"]["first_strict_close_now"],1)
+                self.assertEqual(at_open["formation_bar"]["candidate_included"],idx==121)
+                links=[r for r in x["reference_links"] if r["reference_index"]==117]
+                self.assertTrue(links)
+                self.assertTrue(all(r["anchors"]["reference_start"]=="117" for r in links))
+                self.assertIsNone(x["source_path_clear"])
+                bad=deepcopy(opening);bad["references"].pop()
+                with self.assertRaisesRegex(ValueError,"reference identity"):
+                    m1_approach_geometry(bars=bars,cut=cut,candidate=c,opening=bad)
+                with self.assertRaisesRegex(ValueError,"cutoff"):
+                    m1_approach_geometry(bars=bars,cut=cut-timedelta(minutes=1),candidate=c,opening=opening)

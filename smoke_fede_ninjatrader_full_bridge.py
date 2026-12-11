@@ -14,7 +14,7 @@ from fede_2026_model_review_contract import observer_m1_review,htf_history_range
 from fede_2026_asia_pm_candidates import DATA,load,contiguous
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section267_2026-12-10.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section272_2026-12-10.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -139,6 +139,10 @@ def build():
             records_with_uncontacted_forward_zone=sum(x["objective_path"]["uncontacted_forward_zone_count"]>0 for x in m1)),
         m1_management_blocker_counts=dict(Counter(k for x in m1 for k in x["management"]["management_blockers"])),
         m1_management_plans_inferred=sum(x["management"]["risk_plan"] is not None for x in m1),
+        m1_approach_counts=dict(reference_links=sum(len(x["approach_path"]["reference_links"]) for x in m1),
+            unique_anchor_scopes_per_record_sum=sum(len(x["approach_path"]["scopes"]) for x in m1),
+            records_with_scope_disagreement=sum(len({v["first_strict_close_now"] for s in x["approach_path"]["scopes"].values() for v in s["variants"].values()})>1 for x in m1),
+            records_with_candidate_membership_disagreement=sum(len({v["candidate_included"] for s in x["approach_path"]["scopes"].values() for v in s["variants"].values()})>1 for x in m1)),
         m1_review_sha256=digest(m1),m1_source_selected=0,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,
