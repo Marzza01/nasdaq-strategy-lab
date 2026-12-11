@@ -164,3 +164,5 @@ Section 319: V2 bracket/management and matched cohort integration completed, 9 f
 Section 320: 8 additional exposed windows diagnosed, 2 V2 eligible, conditional Sep24 replay confirms first filled historical simulated scenario, net -$40 in each mode; prior candidate rejected on risk. Nine hashes verified, 6 focused tests (3 new). No real fill, independent validation or live/demo. Next wider fixed cohort, policy persistence, provider gates unchanged.
 
 Section 321: chronological V2 cohort extension, four full exposed windows and one shared target exit +$2 net, two budget-blocked cuts, seven focused tests. No historical BE/partial activation, independent performance or live/demo; provider authorization remains pending. V1/V2 unchanged.
+
+Section 322: offline V2 result persistence and recovered session budget, verified on prior Oct5 Asia window. Eight focused tests; 3 groups/9 mode results, exact backup and retry protection. Temporary local journal, not production or live evidence. Independent data and native/demo gates unchanged.

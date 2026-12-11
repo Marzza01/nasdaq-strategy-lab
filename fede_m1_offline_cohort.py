@@ -36,7 +36,7 @@ def summary(nets):
         flats=sum(n==0 for n in values),net_usd=float(equity),
         closed_position_drawdown_usd=float(dd),win_rate=float(sum(n>0 for n in values)/len(values)) if values else None)
 
-def replay(t,raw,budgets,*,policy_version="v1"):
+def replay(t,raw,budgets,*,policy_version="v1",decision_sink=None):
     o=Observer(day=t.day,session=t.session,feed_id="historical_archive_fixture",contract=SPEC["contract"],input_kind="offline_replay")
     if (o.prefix_start,o.start,o.end)!=(t.prefix_start,t.start,t.end):raise ValueError("Tape clock mismatch")
     h=history_for(o,raw,SPEC["nominal_prior_weekdays"])
@@ -71,6 +71,8 @@ def replay(t,raw,budgets,*,policy_version="v1"):
         if results["fixed"]["status"]!="budget_consumed":
             if any(r["eligibility"]!=results["fixed"]["eligibility"] for r in results.values()):
                 raise ValueError("Management changed eligibility")
+        if decision_sink is not None:
+            decision_sink(cut=cut,observer_payload_sha256=out["payload_sha256"],history_sha256=h["payload_sha256"],results=results)
         hashes.append(dict(cut=cut.isoformat(),results={k:digest(r) for k,r in results.items()}))
     if len(o.rows)!=420:raise ValueError("Incomplete replay")
     return dict(day=t.day.isoformat(),session=t.session,status="complete",bars=len(o.rows),

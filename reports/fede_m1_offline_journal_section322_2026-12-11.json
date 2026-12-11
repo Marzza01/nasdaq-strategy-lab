@@ -1,0 +1,40 @@
+{
+  "scope": "exposed historical offline persistence integration",
+  "prior_report_sha256": "8bd4242bee84388af262a439d1e778f209335ab55abc9ea69e58a4f1b82d6a3b",
+  "config_sha256": "d1615187f770d519e265e9fa1175e132191327ad2ae2d60773379eecb990eccd",
+  "window": "2026-10-05 ASIA_PM",
+  "decision_groups": 3,
+  "mode_results": 9,
+  "journal_head": "495442bb70d59a1237d46ab2b2746e8815a9e34be5c85369216b18544d86635e",
+  "intermediate_heads": [
+    "e2afa4d40f7f56d2b8ef0de9b70d8fde6f7531d1549b8878884b9435cbe08850",
+    "5da27487f1eaf577591a1b18b9725c3f134bb949f824e733aee27545797c6178",
+    "495442bb70d59a1237d46ab2b2746e8815a9e34be5c85369216b18544d86635e"
+  ],
+  "statuses": {
+    "fixed": {
+      "offline_bracket_scenario": 1,
+      "budget_consumed": 2
+    },
+    "auto_be": {
+      "offline_bracket_scenario": 1,
+      "budget_consumed": 2
+    },
+    "partial_be": {
+      "offline_bracket_scenario": 1,
+      "budget_consumed": 2
+    }
+  },
+  "prior_window_exact": true,
+  "backup_exact": true,
+  "reconstructed_budget_exact": true,
+  "duplicate_retries_idempotent": true,
+  "temporary_databases_deleted_on_exit": true,
+  "independent_evaluation": false,
+  "no_raw_tape_exported": true,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
