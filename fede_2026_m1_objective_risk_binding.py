@@ -15,10 +15,13 @@ def review_objective_risk(*,output,prefix_rows,record_id,context_packet,plan,sel
     base=review_observer_m1_risk(output=output,prefix_rows=prefix_rows,record_id=record_id,
         context_packet=context_packet,plan=plan)
     r=base["declared_risk_review"];p=r["risk_plan"];cut=utc(context_packet["context"]["as_of"])
-    if not isinstance(selection,dict) or not FIELDS<=set(selection)<=FIELDS|{"final_target_offset_ticks","stop_reference","contextual_dol_reference_id"}:
+    if not isinstance(selection,dict) or not FIELDS<=set(selection)<=FIELDS|{"final_target_offset_ticks","stop_reference","contextual_dol_reference_id","period_dol"}:
         raise ValueError("Exact objective declaration required")
     independent_dol="contextual_dol_reference_id" in selection
     if independent_dol and (selection["contextual_dol_level_id"] is not None or not isinstance(selection["contextual_dol_reference_id"],str)):
+        raise ValueError("Declare exactly one contextual DOL reference")
+    period_dol="period_dol" in selection
+    if period_dol and (independent_dol or selection["contextual_dol_level_id"] is not None):
         raise ValueError("Declare exactly one contextual DOL reference")
     offset_declared="final_target_offset_ticks" in selection
     offset=selection.get("final_target_offset_ticks",0)
@@ -84,6 +87,12 @@ def review_objective_risk(*,output,prefix_rows,record_id,context_packet,plan,sel
             htf_history=htf_history,trigger=trigger)
         declared["independent_contextual_dol"]=bind_dol(inv,selection["contextual_dol_reference_id"],
             final_reference_ticks=fin["price_ticks"],tp_ticks=target_ticks)
+    if period_dol:
+        from fede_2026_m1_period_liquidity import from_observer as period_inventory,bind_period
+        inv=period_inventory(output=output,prefix_rows=prefix_rows,record_id=record_id,
+            htf_history=htf_history,include_reach=True)
+        declared["period_contextual_dol"]=bind_period(inv,selection["period_dol"],local_direction=side,
+            final_reference_ticks=fin["price_ticks"],tp_ticks=target_ticks)
     geometry=compare_declared_final(ladder,fin["level_id"])
     if offset_declared:
         declared["final_tp"]=dict(reference_level_id=fin["level_id"],reference_price_ticks=fin["price_ticks"],
@@ -97,7 +106,7 @@ def review_objective_risk(*,output,prefix_rows,record_id,context_packet,plan,sel
     return dict(**base,objective_declaration=declared,objective_declaration_sha256=digest(declared),
         objective_geometry=geometry,
         planned_gross_reward_risk_exact=str(Fraction(reward,stop_distance)),
-        gross_ratio_excludes_costs=True,contextual_dol_same_direction_point_only=not independent_dol,
+        gross_ratio_excludes_costs=True,contextual_dol_same_direction_point_only=not (independent_dol or period_dol),
         source_target_rule_confirmed=False,source_break_even_rule_confirmed=False,
         objective_evidence_authenticated=False,break_even_authorized=False)
 

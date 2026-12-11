@@ -8,7 +8,7 @@ from fede_day17_19_execution_review import ticks
 
 MIN=timedelta(minutes=1)
 
-def inventory(parts,*,origin,cut,days):
+def inventory(parts,*,origin,cut,days,include_reach=False):
     plan=htf_history_plan(origin,days)
     local=origin.astimezone(NY);day=local.date()+timedelta(days=local.hour>=18)
     if not origin<cut<=datetime.combine(day,time(17),NY) or (cut-origin)%MIN:
@@ -35,6 +35,9 @@ def inventory(parts,*,origin,cut,days):
             geometry_direction=direction,position_vs_completed_close=relation,available_at=av.isoformat(),
             policy_roll_between_reference_and_decision=crosses(b,day),
             historical_2025_classification=classification,definitive_2026_classification=None)
+        if include_reach:
+            from fede_2026_m1_period_reach import observe
+            r["reach"]=observe(r,parts,cut,plan)
         refs.append(r)
     prior=sessions_before(day,1)[0]
     if prior in daily:
@@ -66,7 +69,7 @@ def inventory(parts,*,origin,cut,days):
         price_position_not_dol_direction=True,source_dol_selected=None,source_rule_confirmed=False,
         lifecycle_evaluated=False,provider_authenticated=False,execution_authorized=False)
 
-def from_observer(*,output,prefix_rows,record_id,htf_history):
+def from_observer(*,output,prefix_rows,record_id,htf_history,include_reach=False):
     if htf_history is None:raise ValueError("Period liquidity requires bound history")
     p=output["payload"]
     if digest(p)!=output["payload_sha256"]:raise ValueError("Period observer integrity mismatch")
@@ -79,13 +82,35 @@ def from_observer(*,output,prefix_rows,record_id,htf_history):
     bars=bound_minute_prefix(p,prefix_rows,o["completed_bars"])
     h=htf_context_geometry(payload=p,minute_prefix=bars,prefix_rows=prefix_rows,history=htf_history,include_period_parts=True)
     result=inventory(h["period_parts"],origin=bars[0].start,cut=stamp(datetime.fromisoformat(p["cut"])),
-        days=htf_history["payload"].get("nominal_prior_weekdays",5))
+        days=htf_history["payload"].get("nominal_prior_weekdays",5),include_reach=include_reach)
     identity=dict(record_id=record_id,observer_payload_sha256=output["payload_sha256"],
         history_sha256=h["history_sha256"],cut=result["cut"])
     known=stamp(datetime.fromisoformat(htf_history["payload"]["available_at"]))
     for r in result["references"]:
         r["geometry_available_at"]=r["available_at"]
         r["available_at"]=max(known,stamp(datetime.fromisoformat(r["available_at"]))).isoformat()
+        if include_reach:
+            r["reach"]["history_declared_available_at"]=known.isoformat()
+            r["reach"]["earlier_observations_retrospective_not_receipt_evidence"]=True
         r["reference_id"]=digest(dict(identity=identity,reference=r))
     return dict(**result,**{k:v for k,v in identity.items() if k!="cut"},
         history_available_at=known.isoformat(),same_contract_authenticated=False)
+
+def bind_period(inv,selection,*,local_direction,final_reference_ticks,tp_ticks):
+    if not isinstance(selection,dict) or set(selection)!={"reference_id","direction"}:
+        raise ValueError("Exact period DOL declaration required")
+    d=selection["direction"]
+    if type(d) is not int or d not in (-1,1):raise ValueError("Explicit period DOL direction required")
+    matches=[r for r in inv["references"] if r["reference_id"]==selection["reference_id"]]
+    if len(matches)!=1:raise ValueError("Period DOL reference absent from bound inventory")
+    r=matches[0];lo,hi=r["lower_ticks"],r["upper_ticks"]
+    def relation(px):
+        if lo<=px<=hi:return "within_contextual_reference"
+        return "before_contextual_reference" if d*(px-(lo if d==1 else hi))<0 else "beyond_contextual_reference"
+    if "reach" not in r:raise ValueError("Period DOL requires reach observations")
+    return dict(reference=r,inventory_sha256=digest(inv),history_sha256=inv["history_sha256"],
+        declared_context_direction=d,context_and_local_direction_match=d==local_direction,
+        final_reference_relation=relation(final_reference_ticks),tp_relation=relation(tp_ticks),
+        source_scope="definitive_2026_research",source_internal_external_classification=None,
+        source_dol_selected=False,source_local_target_before_dol_required=None,
+        source_reach_definition_confirmed=False,execution_authorized=False)
