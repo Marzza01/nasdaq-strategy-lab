@@ -89,3 +89,56 @@ class ExpandedOpeningTests(unittest.TestCase):
         self.assertEqual(x["record_id"],c["record_id"])
         bad=deepcopy(args);bad["current_session"][-1]["close"]+=.25
         with self.assertRaises(ValueError):project(**bad)
+
+    def test_expanded_stop_and_risk_binding(self):
+        from fede_2026_m1_stop_geometry import from_observer
+        from fede_2026_m1_objective_risk_binding import review_objective_risk
+        from fede_2026_model_review_contract import review_observer_m1_risk
+        from fede_2026_bound_context_review import context_identity
+        from fede_2026_source_schedule import NY
+        args=dict(output=self.output,prefix_rows=self.rows,record_id=self.rid)
+        short=from_observer(**args)
+        long=from_observer(**args,htf_history=self.history)
+        self.assertEqual(long["record_id"],self.rid)
+        self.assertEqual(long["prepended_minutes"],810)
+        self.assertTrue(set(r["reference_id"] for r in short["references"]).isdisjoint(r["reference_id"] for r in long["references"]))
+        zones={(r["provenance"]["timeframe_minutes"],datetime.fromisoformat(r["provenance"]["formed_at"]).astimezone(NY).strftime("%H:%M"))
+            for r in long["references"] if r["kind"]=="poi_upper" and not r["provenance"]["invalidated_by_cut"]}
+        self.assertEqual(zones,{(5,"07:30"),(15,"07:45"),(30,"08:00")})
+        self.assertEqual(len([r for r in short["references"] if r["kind"]=="poi_upper" and not r["provenance"]["invalidated_by_cut"]]),0)
+        r=next(r for r in long["references"] if r["kind"]=="poi_upper" and r["provenance"]["timeframe_minutes"]==30 and not r["provenance"]["invalidated_by_cut"])
+        cut=datetime.fromisoformat(self.output["payload"]["cut"])
+        context=dict(account_scope="synthetic",instrument="MNQ",feed_id="fixture",day=date(2026,8,20),
+            session="NY_AM",as_of=cut,model="M1",opportunity_id=self.rid,trigger_seconds=60)
+        _,h=context_identity(context)
+        packet=dict(context=context,ledger_inputs=dict(day=context["day"],session=context["session"],as_of=cut,events=[],coverage=[]))
+        entry=self.rows[-1]["close_ticks"]
+        buffer=max(1,entry-r["price_ticks"]+1)
+        plan=dict(context_sha256=h,known_at=cut,equity_usd="10000",risk_percent="0.5",side=-1,
+            entry_reference=entry/4,initial_stop=(r["price_ticks"]+buffer)/4,contracts=1,
+            entry_fee_per_contract="0.75",exit_fee_per_contract="0.75",entry_slippage_ticks=1,exit_slippage_ticks=1,evidence_ref="synthetic")
+        args.update(context_packet=packet,plan=plan)
+        pre=review_observer_m1_risk(**args)
+        ladder=self.row(self.history)["objective_ladders"]["first_strict_close_observed_at"]
+        selection=dict(record_id=self.rid,observer_payload_sha256=self.output["payload_sha256"],
+            risk_plan_sha256=pre["declared_risk_review"]["risk_plan_sha256"],history_sha256=self.history["payload_sha256"],
+            trigger="first_strict_close_observed_at",final_level_id=ladder["levels"][-1]["level_id"],
+            intermediate_level_id=None,contextual_dol_level_id=None,known_at=cut,evidence_ref="synthetic",
+            stop_reference=dict(scope="bound_current_session",reference_id=r["reference_id"],buffer_ticks=buffer))
+        args.update(selection=selection,htf_history=self.history)
+        result=review_objective_risk(**args);stop=result["objective_declaration"]["structural_stop"]
+        self.assertEqual(stop["reference"],r)
+        self.assertEqual(stop["history_sha256"],self.history["payload_sha256"])
+        self.assertEqual(stop["price_ticks"],r["price_ticks"]+buffer)
+        self.assertFalse(result["execution_authorized"])
+        bad=deepcopy(args);bad["selection"]["stop_reference"].pop("scope")
+        with self.assertRaisesRegex(ValueError,"absent from candidate"):review_objective_risk(**bad)
+        late=deepcopy(self.history);late["payload"]["available_at"]=cut.isoformat();late["payload_sha256"]=digest(late["payload"])
+        later=from_observer(output=self.output,prefix_rows=self.rows,record_id=self.rid,htf_history=late)
+        self.assertTrue(all(x["available_at"]==cut.isoformat() for x in later["references"]))
+        self.assertTrue(any(x["geometry_available_at"]!=x["available_at"] for x in later["references"]))
+        self.assertTrue(set(x["reference_id"] for x in long["references"]).isdisjoint(x["reference_id"] for x in later["references"]))
+        bad=deepcopy(args);bad["htf_history"]=late;bad["selection"]["history_sha256"]=late["payload_sha256"]
+        # Re-select the same distance under the new packet to isolate the stop ID guard.
+        bad["selection"]["final_level_id"]=self.row(late)["objective_ladders"]["first_strict_close_observed_at"]["levels"][-1]["level_id"]
+        with self.assertRaisesRegex(ValueError,"absent from candidate"):review_objective_risk(**bad)

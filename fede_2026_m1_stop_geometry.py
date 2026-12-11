@@ -56,15 +56,39 @@ def inventory(*,bars,cut,candidate):
         source_stop_selected=None,source_buffer_selected=None,source_stop_rule_confirmed=False,
         execution_authorized=False)
 
-def from_observer(*,output,prefix_rows,record_id):
+def from_observer(*,output,prefix_rows,record_id,htf_history=None):
     p=output["payload"]
     if digest(p)!=output["payload_sha256"]:raise ValueError("Stop observer integrity mismatch")
     matches=[(o,c) for o in p["observations"] if o["cadence"]==60
              for c in o["candidate_geometry"] if c["record_id"]==record_id]
     if len(matches)!=1:raise ValueError("Stop candidate unavailable")
     o,c=matches[0]
-    return inventory(bars=bound_minute_prefix(p,prefix_rows,o["completed_bars"]),
-        cut=utc(datetime.fromisoformat(p["cut"])),candidate=c)
+    cut=utc(datetime.fromisoformat(p["cut"]))
+    bars=bound_minute_prefix(p,prefix_rows,o["completed_bars"])
+    if htf_history is None:return inventory(bars=bars,cut=cut,candidate=c)
+    from fede_2026_model_review_contract import htf_context_geometry
+    from fede_2026_m1_session_opening_context import rebase
+    h=htf_context_geometry(payload=p,minute_prefix=bars,prefix_rows=prefix_rows,
+        history=htf_history,include_session_prefix=True)
+    known=utc(datetime.fromisoformat(htf_history["payload"]["available_at"]))
+    chrono=m1_ifvg_chronology(bars=bars,cut=cut,candidate=c)
+    expanded,rebased,offset,_=rebase(current_session=h["session_prefix"],minute_prefix=bars,
+        cut=cut,candidate=c,chronology=chrono)
+    # Temporary reindexed identity is only for the inventory helper. Exposed
+    # references are rebound to the original observer record and history packet.
+    rebased=dict(rebased,record_id=digest(rebased["identity"]))
+    result=inventory(bars=expanded,cut=cut,candidate=rebased)
+    result.update(record_id=record_id,scope="bound_current_session",
+        observer_payload_sha256=output["payload_sha256"],history_sha256=h["history_sha256"],
+        history_available_at=known.isoformat(),origin=expanded[0].start.isoformat(),
+        prepended_minutes=offset,reference_indices_relative_to_expanded_origin=True)
+    for r in result["references"]:
+        r.pop("reference_id")
+        r["geometry_available_at"]=r["available_at"]
+        r["available_at"]=max(known,utc(datetime.fromisoformat(r["available_at"]))).isoformat()
+        r["reference_id"]=digest(dict(record_id=record_id,cut=cut.isoformat(),side=result["side"],
+            history_sha256=h["history_sha256"],scope=result["scope"],reference=r))
+    return result
 
 def bind_stop(inv,*,reference_id,buffer_ticks,entry_ticks,stop_ticks):
     if type(buffer_ticks) is not int or buffer_ticks<0:raise ValueError("Nonnegative integer stop buffer required")

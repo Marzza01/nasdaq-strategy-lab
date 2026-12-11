@@ -60,10 +60,21 @@ def review_objective_risk(*,output,prefix_rows,record_id,context_packet,plan,sel
     if "stop_reference" in selection:
         from fede_2026_m1_stop_geometry import from_observer,bind_stop
         stop=selection["stop_reference"]
-        if not isinstance(stop,dict) or set(stop)!={"reference_id","buffer_ticks"}:
+        if not isinstance(stop,dict) or set(stop) not in ({"reference_id","buffer_ticks"},{"reference_id","buffer_ticks","scope"}):
             raise ValueError("Exact stop reference declaration required")
-        inv=from_observer(output=output,prefix_rows=prefix_rows,record_id=record_id)
-        declared["structural_stop"]=bind_stop(inv,**stop,entry_ticks=p["entry_ticks"],stop_ticks=p["initial_stop_ticks"])
+        scope=stop.get("scope","observer_prefix")
+        if scope not in ("observer_prefix","bound_current_session"):
+            raise ValueError("Unknown stop reference scope")
+        if scope=="bound_current_session" and htf_history is None:
+            raise ValueError("Expanded stop requires bound history")
+        inv=from_observer(output=output,prefix_rows=prefix_rows,record_id=record_id,
+            htf_history=htf_history if scope=="bound_current_session" else None)
+        declared["structural_stop"]=bind_stop(inv,reference_id=stop["reference_id"],buffer_ticks=stop["buffer_ticks"],
+            entry_ticks=p["entry_ticks"],stop_ticks=p["initial_stop_ticks"])
+        if "scope" in stop:
+            declared["structural_stop"]["scope"]=scope
+            if scope=="bound_current_session":
+                declared["structural_stop"]["history_sha256"]=inv["history_sha256"]
     geometry=compare_declared_final(ladder,fin["level_id"])
     if offset_declared:
         declared["final_tp"]=dict(reference_level_id=fin["level_id"],reference_price_ticks=fin["price_ticks"],

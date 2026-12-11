@@ -246,3 +246,45 @@ class ObjectiveBindingTests(unittest.TestCase):
         self.assertEqual(x["source_condition_states"]["path_clarity"],"unresolved")
         self.assertFalse(x["source_path_certified"])
         self.assertFalse(x["execution_authorized"])
+
+    def test_expanded_stop_history_persist_and_restore(self):
+        from datetime import datetime
+        from fede_2026_bound_context_review import digest
+        from fede_2026_model_review_contract import htf_history_ranges
+        from fede_2026_m1_stop_geometry import from_observer
+        from fede_m1_evidence_store import M1EvidenceStore
+        from fede_m1_evidence_backup import backup,restore,NAMES
+        args=deepcopy(self.args);origin=datetime.fromisoformat(self.rows[0]["start"])
+        hp=dict(config_sha256=self.fixture.output["payload"]["config_sha256"],input_kind="synthetic_test",
+            feed_id=CFG["feed_id"],contract=CFG["contract"],provenance="synthetic_test",
+            available_at=origin.isoformat(),prefix_start=origin.isoformat(),minutes=[])
+        for start,end in htf_history_ranges(origin,5):
+            for i in range(int((end-start)/timedelta(minutes=1))):
+                hp["minutes"].append([(start+timedelta(minutes=i)).isoformat(),400,404,396,400])
+        history=dict(payload=hp,payload_sha256=digest(hp))
+        base={k:args[k] for k in ("output","prefix_rows","record_id")}
+        inv=from_observer(**base,htf_history=history)
+        r=next(r for r in inv["references"] if r["kind"]=="first_wick_observed_at_bar_extreme")
+        side=args["plan"]["side"];entry=round(args["plan"]["entry_reference"]*4)
+        buffer=max(1,20-side*(entry-r["price_ticks"]))
+        args["plan"]["initial_stop"]=(r["price_ticks"]-side*buffer)/4
+        pre=review_observer_m1_risk(**{k:v for k,v in args.items() if k!="selection"})
+        row=next(r for r in observer_m1_review(args["output"],prefix_rows=args["prefix_rows"],htf_history=history) if r["record_id"]==args["record_id"])
+        levels=row["objective_ladders"][args["selection"]["trigger"]]["levels"]
+        args["selection"].update(history_sha256=history["payload_sha256"],risk_plan_sha256=pre["declared_risk_review"]["risk_plan_sha256"],
+            final_level_id=levels[-1]["level_id"],intermediate_level_id=None,contextual_dol_level_id=None,
+            stop_reference=dict(scope="bound_current_session",reference_id=r["reference_id"],buffer_ticks=buffer))
+        f=self.fixture
+        saved=dict(f.anchor,**{k:v for k,v in args.items() if k not in ("output","prefix_rows")},htf_history=history)
+        archive=f.parent.with_name("expanded_stop.zip")
+        with ObserverStore(f.parent,**CFG) as o,M1EvidenceStore(f.path,o) as e:
+            row=e.save(kind="objective_risk",expected_head=None,**saved)
+            stop=row["result"]["objective_declaration"]["structural_stop"]
+            self.assertEqual(stop["history_sha256"],history["payload_sha256"])
+            self.assertEqual(stop["reference"],r)
+            m=backup(store=e,destination=archive)
+        dest=f.parent.with_name("expanded_stop_restored")
+        self.assertEqual(restore(archive=archive,destination=dest),m)
+        with ObserverStore(dest/NAMES[0],**CFG) as o,M1EvidenceStore(dest/NAMES[1],o) as e:
+            self.assertEqual(e.history(),[row])
+            self.assertFalse(e.history()[0]["result"]["execution_authorized"])

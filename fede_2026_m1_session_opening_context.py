@@ -9,8 +9,8 @@ from fede_2026_model_review_contract import (stamp,opening_liquidity_geometry,op
 
 MIN=timedelta(minutes=1)
 
-def project(*,current_session,minute_prefix,cut,candidate,chronology,history_sha256,history_available_at):
-    """Rebase indices for research only; retain original candidate and gap identity."""
+def rebase(*,current_session,minute_prefix,cut,candidate,chronology):
+    """Rebase indices without changing original observer identity."""
     bars=[Bar(x["timestamp"],x["open"],x["high"],x["low"],x["close"]) for x in current_session]
     offset=len(bars)-len(minute_prefix)
     if offset<0 or not minute_prefix or bars[offset:]!=list(minute_prefix):
@@ -27,6 +27,14 @@ def project(*,current_session,minute_prefix,cut,candidate,chronology,history_sha
     rebased=dict(candidate,identity=dict(i,gap_index=idx),gap=gap)
     expanded_chrono=m1_ifvg_chronology(bars=bars,cut=cut,candidate=rebased)
     if expanded_chrono!=chronology:raise ValueError("Expanded IFVG chronology mismatch")
+    return bars,rebased,offset,ev
+
+
+def project(*,current_session,minute_prefix,cut,candidate,chronology,history_sha256,history_available_at):
+    """Rebase indices for research only; retain original candidate and gap identity."""
+    bars,rebased,offset,ev=rebase(current_session=current_session,minute_prefix=minute_prefix,
+        cut=cut,candidate=candidate,chronology=chronology)
+    i=candidate["identity"];idx=rebased["identity"]["gap_index"]
     known=stamp(datetime.fromisoformat(history_available_at))
     if not minute_prefix[0].start<=known<=cut:raise ValueError("Expanded history unavailable at decision")
     opening=opening_liquidity_geometry(cut=cut,completed_bars=len(bars),side=i["side"],
