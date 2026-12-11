@@ -94,7 +94,9 @@ class M1EvidenceStore:
         if rows!=self.observer.observer.rows or prev!=self.observer.head:
             raise ValueError("Observer prefix changed")
         rows=rows[:seq]
-        fn={"risk":review_observer_m1_risk,"position":reconcile_observer_m1_position}.get(kind)
+        from fede_2026_m1_objective_risk_binding import review_objective_risk,reconcile_objective_position
+        fn={"risk":review_observer_m1_risk,"position":reconcile_observer_m1_position,
+            "objective_risk":review_objective_risk,"objective_position":reconcile_objective_position}.get(kind)
         if fn is None:raise ValueError("Unknown evidence kind")
         result=fn(output=output,prefix_rows=rows,**q)
         if any(result.get(k) is not False for k in ("execution_authorized","trade_signal","backtest_trade","live_order")):
@@ -102,15 +104,32 @@ class M1EvidenceStore:
         return result
 
     def _validate_progress(self,kind,raw,history):
-        if kind!="position":return
+        if kind not in ("position","objective_position"):return
         a=restore(raw)
         risk={k:raw[k] for k in ("observer_seq","observer_row_hash","record_id","context_packet","plan")}
-        if not any(r["kind"]=="risk" and r["input"]==risk for r in history):
-            raise ValueError("Persist exact risk plan before position")
+        objective=kind=="objective_position"
+        prerequisite="objective_risk" if objective else "risk"
+        if objective:
+            risk["selection"]=raw["selection"]
+            if "htf_history" in raw:risk["htf_history"]=raw["htf_history"]
+        matching=[r for r in history if r["kind"]==prerequisite and r["input"]==risk]
+        if not matching:
+            raise ValueError("Persist exact objective risk plan before position" if objective else "Persist exact risk plan before position")
+        if objective and matching[0]["result"]["objective_declaration_sha256"]!=a["objective_binding_sha256"]:
+            raise ValueError("Persisted objective binding mismatch")
+        # The legacy unbound position workflow stays readable, but cannot
+        # bypass a persisted objective declaration for the same candidate/risk.
+        if not objective:
+            for r in history:
+                if r["kind"]=="objective_risk" and all(r["input"].get(k)==v for k,v in risk.items()):
+                    raise ValueError("Objective-bound position required")
         for r in history:
-            if r["kind"]!="position":continue
+            if r["kind"] not in ("position","objective_position"):continue
             b=restore(r["input"])
             if a["position_scope"]["trade_id"]!=b["position_scope"]["trade_id"]:continue
+            if r["kind"]!=kind:raise ValueError("Position evidence kind changed")
+            if objective and any(a.get(k)!=b.get(k) for k in ("selection","htf_history","objective_binding_sha256")):
+                raise ValueError("Initial objective evidence changed")
             for k in ("observer_seq","observer_row_hash","record_id","context_packet","plan","position_binding","position_scope"):
                 if a[k]!=b[k]:raise ValueError("Trade identity or initial evidence changed")
             x,y=a["position"],b["position"]

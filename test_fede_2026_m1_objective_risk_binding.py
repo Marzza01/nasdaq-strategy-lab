@@ -72,3 +72,49 @@ class ObjectiveBindingTests(unittest.TestCase):
             ("intermediate_level_id",self.args["selection"]["final_level_id"])):
             bad=deepcopy(self.args);bad["selection"][k]=v
             with self.subTest(k=k),self.assertRaises(ValueError):review_objective_risk(**bad)
+
+
+    def test_durable_objective_position_and_backup(self):
+        from fede_m1_evidence_store import M1EvidenceStore
+        from fede_m1_evidence_backup import backup,restore,NAMES
+        f=self.fixture
+        risk={**f.anchor,**{k:v for k,v in self.args.items() if k not in ("output","prefix_rows")}}
+        plain={k:v for k,v in risk.items() if k!="selection"}
+        with ObserverStore(f.parent,**CFG) as o,M1EvidenceStore(f.path,o) as e:
+            a=e.save(kind="risk",expected_head=None,**plain)
+            b=e.save(kind="objective_risk",expected_head=a["row_hash"],**risk)
+            self.assertEqual(b,e.save(kind="objective_risk",expected_head=b["row_hash"],**risk))
+            pre=b["result"];roles=pre["objective_declaration"]["roles"]
+            f.risk["plan"]=self.args["plan"]
+            p=f.position({"result":pre});pos=p["position"]
+            pos["entry_fill"]["price"]=self.args["plan"]["entry_reference"]
+            pos["plan"].update(initial_stop=self.args["plan"]["initial_stop"],
+                final_target=roles["final"]["price_ticks"]/4,
+                intermediate=roles["intermediate"]["price_ticks"]/4 if roles["intermediate"] else None)
+            args=dict(risk,objective_binding_sha256=pre["objective_declaration_sha256"],
+                **{k:p[k] for k in ("position","position_binding","position_scope","post_ledger_inputs")})
+            legacy={k:v for k,v in args.items() if k not in ("selection","objective_binding_sha256")}
+            with self.assertRaisesRegex(ValueError,"Objective-bound position required"):
+                e.save(kind="position",expected_head=b["row_hash"],**legacy)
+            bad=deepcopy(args);bad["objective_binding_sha256"]="wrong"
+            with self.assertRaisesRegex(ValueError,"Persisted objective binding"):
+                e.save(kind="objective_position",expected_head=b["row_hash"],**bad)
+            c=e.save(kind="objective_position",expected_head=b["row_hash"],**args)
+            closed=deepcopy(args);pos=closed["position"]
+            t=pos["as_of"]+timedelta(seconds=1)
+            pos["as_of"]=t;closed["post_ledger_inputs"]["as_of"]=t
+            pos["exit_fills"]=[dict(at=t,known_at=t,price=pos["plan"]["final_target"],
+                contracts=4,commission_usd="3",evidence_ref="synthetic")]
+            d=e.save(kind="objective_position",expected_head=c["row_hash"],**closed)
+            self.assertEqual(d["result"]["position_reconciliation"]["position_review"]["reported_remaining_contracts"],0)
+            self.assertTrue(d["result"]["reported_budget_consumed"])
+            history=e.history()
+            archive=f.parent.with_name("objectives.zip")
+            m=backup(store=e,destination=archive)
+            self.assertEqual(m["checkpoint"]["evidence_count"],4)
+        dest=f.parent.with_name("restored_objectives")
+        self.assertEqual(restore(archive=archive,destination=dest),m)
+        with ObserverStore(dest/NAMES[0],**CFG) as o,M1EvidenceStore(dest/NAMES[1],o) as e:
+            self.assertEqual(history,e.history())
+            self.assertEqual(e.history()[-1]["result"]["objective_declaration_sha256"],pre["objective_declaration_sha256"])
+            self.assertFalse(e.history()[-1]["result"]["execution_authorized"])
