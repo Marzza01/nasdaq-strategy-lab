@@ -230,7 +230,7 @@ def htf_history_ranges(origin,days=5):
     return htf_history_plan(origin,days)["ranges"]
 
 
-def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None):
+def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None,include_objectives=False):
     """Use existing HTF research variants on complete, causally bound bars.
 
     A supplied archive is not an authenticated provider or a source trend label.
@@ -290,7 +290,12 @@ def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None):
                     variants[key]=inspect(parts,tf,w,anchor,cut,cross)
     coverage={k:v for k,v in plan.items() if k!="ranges"} if plan else None
     four=[v["state"] for k,v in variants.items() if k.startswith("240m_")]
+    objective_inventory=None
+    if include_objectives and history is not None:
+        from fede_2026_m1_htf_objectives import inventory
+        objective_inventory=inventory(parts,cut,("session18","civil00"))
     return dict(scope=scope,history_sha256=history_hash,prior_complete_sessions=len(parts)-1,
+        objective_inventory=objective_inventory,
         history_coverage=coverage,roll_boundary_present=bool(plan and plan["roll_boundaries"]),
         archive_roll_adjustments_unknown=scope=="continuous_archive_unverified_contract",
         four_hour_sufficient_variants=sum(s!="insufficient" for s in four),
@@ -708,7 +713,9 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
     for obs in p["observations"]:
         if obs["cadence"]!=60:continue
         minute_prefix=bound_minute_prefix(p,prefix_rows,obs["completed_bars"]) if obs["candidate_geometry"] and prefix_rows is not None else None
-        htf=htf_context_geometry(payload=p,minute_prefix=minute_prefix,prefix_rows=prefix_rows,history=htf_history) if minute_prefix is not None else None
+        htf=htf_context_geometry(payload=p,minute_prefix=minute_prefix,prefix_rows=prefix_rows,history=htf_history,
+            include_objectives=True) if minute_prefix is not None else None
+        inventory=htf.pop("objective_inventory") if htf is not None else None
         for c in obs["candidate_geometry"]:
             i=c["identity"]
             if (i["cadence"]!=60 or i["cut"]!=p["cut"] or
@@ -724,6 +731,10 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
                 side=i["side"],context=ctx,gap_index=i["gap_index"])
             poi=opening_poi_geometry(bars=minute_prefix,cut=cut,side=i["side"],opening_refs=opening) if minute_prefix is not None else None
             chronology=m1_ifvg_chronology(bars=minute_prefix,cut=cut,candidate=c) if minute_prefix is not None else None
+            htf_objectives=None
+            if inventory is not None:
+                from fede_2026_m1_htf_objectives import project
+                htf_objectives=project(inventory,i["side"],htf_history["payload"]["available_at"],chronology)
             records.append(dict(record_id=c["record_id"],observer_payload_sha256=output["payload_sha256"],
                 decision_cut=p["cut"],received_at=p["received_at"],input_kind=p["input_kind"],
                 receipt_delay_seconds=p["receipt_delay_seconds"],review_scope="M1_candidate_only",
@@ -731,7 +742,7 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
                     prior_poi_contact=ctx["prior_poi_contact"],same_bar_poi_contact=ctx["same_bar_poi_contact"],
                     target_candidate=bool(ctx["target_refs"]),comparators=list(c["comparators"])),
                 opening_liquidity=opening,
-                opening_poi=poi,htf_context=htf,ifvg_chronology=chronology,
+                opening_poi=poi,htf_context=htf,htf_objectives=htf_objectives,ifvg_chronology=chronology,
                 opening_sequence=m1_joint_opening_sequence(bars=minute_prefix,cut=cut,candidate=c,
                     opening=opening,poi=poi,chronology=chronology) if minute_prefix is not None else None,
                 approach_path=m1_approach_geometry(bars=minute_prefix,cut=cut,candidate=c,opening=opening) if minute_prefix is not None else None,
