@@ -77,3 +77,57 @@ class StoreTests(unittest.TestCase):
                 result=s.ingest(a)["output"]
             self.assertEqual(result["fixture_nested"],[[1,2]])
             self.assertEqual(result,s.ingest(a)["output"])
+
+    def recovery_rows(self,s,indices,now):
+        result=[]
+        for i in indices:
+            r=row(s.observer,i)
+            raw={k:v for k,v in r.items() if k!="start"}
+            raw.update(close_at=(r["start"]+timedelta(seconds=30)).isoformat(),received_at=now.isoformat(),seconds=30,finalized=True)
+            result.append(raw)
+        return result
+
+    def test_atomic_recovery_and_restart(self):
+        with ObserverStore(self.path,**CFG) as s:
+            s.ingest(row(s.observer,0));s.halt_transport("disconnected")
+            now=s.observer.prefix_start+timedelta(seconds=125)
+            raw=self.recovery_rows(s,range(1,4),now);before=s.status()
+            with self.assertRaises(ValueError):s.recover(raw[:-1],now=now,evidence_ref="fixture")
+            bad=[dict(x) for x in raw];bad[1]["volume"]=0
+            with self.assertRaises(ValueError):s.recover(bad,now=now,evidence_ref="fixture")
+            self.assertEqual(before,s.status())
+            self.assertEqual(s.db.execute("SELECT count(*) FROM observer_events").fetchone()[0],1)
+            result=s.recover(raw,now=now,evidence_ref="fixture")
+            self.assertEqual(result["payload"]["recovered_bars"],3)
+            self.assertFalse(result["payload"]["retroactive_signals_authorized"])
+            self.assertEqual(s.count,4);self.assertIsNone(s.halt)
+        with ObserverStore(self.path,**CFG) as s:
+            self.assertEqual(s._recovery_history(),[result])
+            self.assertEqual(s.ingest(row(s.observer,4))["status"],"accepted")
+
+    def test_recovery_never_clears_conflict_or_old_receipt(self):
+        with ObserverStore(self.path,**CFG) as s:
+            s.ingest(row(s.observer,0));s.halt_transport("stale_data")
+            now=s.observer.prefix_start+timedelta(seconds=65)
+            raw=self.recovery_rows(s,[1],now)
+            raw[0]["received_at"]=(now-timedelta(seconds=1)).isoformat()
+            with self.assertRaisesRegex(ValueError,"receipt"):s.recover(raw,now=now,evidence_ref="fixture")
+            raw=self.recovery_rows(s,[1],now)
+            s.recover(raw,now=now,evidence_ref="fixture")
+            bad=row(s.observer,0);bad["volume"]=4
+            with self.assertRaises(ValueError):s.ingest(bad)
+            with self.assertRaisesRegex(ValueError,"recoverable"):s.recover([],now=now,evidence_ref="fixture")
+
+    def test_recovery_integrity_and_v1_upgrade(self):
+        with ObserverStore(self.path,**CFG) as s:
+            s.ingest(row(s.observer,0))
+            s.db.execute("DROP TABLE observer_recoveries")
+            s.db.execute("PRAGMA user_version=1")
+        with ObserverStore(self.path,**CFG) as s:
+            self.assertEqual(s.count,1)
+            self.assertEqual(s.db.execute("PRAGMA user_version").fetchone()[0],2)
+            s.halt_transport("disconnected")
+            now=s.observer.prefix_start+timedelta(seconds=65)
+            s.recover(self.recovery_rows(s,[1],now),now=now,evidence_ref="fixture")
+            s.db.execute("UPDATE observer_recoveries SET payload='{}'")
+        with self.assertRaisesRegex(ValueError,"integrity"):ObserverStore(self.path,**CFG)

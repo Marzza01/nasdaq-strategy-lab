@@ -1,0 +1,56 @@
+{
+  "scope": "previously exposed historical NY session, offline replay",
+  "day": "2026-09-16",
+  "session": "NY_AM",
+  "manifest_sha256": "26fb999da62a64b8f8af3499d9be6382a3230bdfca7043ea7f8fe04a04518ffb",
+  "tape_sha256": "210b1c74ec1c7d8662fe8ed402189fb5137589e3a24d5241e51a58314728cdeb",
+  "nominal_contract": "MNQZ2026",
+  "contract_authenticated": false,
+  "receipt_clock_simulated": true,
+  "accepted_bars": 420,
+  "restart_after_bars": 330,
+  "duplicate_replayed_exactly": true,
+  "phase_counts": {
+    "preparation": 239,
+    "observing": 180,
+    "session_end": 1
+  },
+  "cadence_outputs": 270,
+  "independent_full_tape_geometry_events": 730,
+  "candidate_geometry_counts": {
+    "30": 58,
+    "60": 28
+  },
+  "journal_head_sha256": "4d11c51b4b2bf6652ce5c8915688c60c2ba10bebe4272e8d1a719c5a8df166f8",
+  "restart_seconds": 2.704,
+  "max_local_ingest_seconds": 0.084,
+  "total_local_ingest_seconds": 7.78,
+  "live_latency_measured": false,
+  "live_feed_connected": false,
+  "demo_connected": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "prospective_trades": 0,
+  "recovery_tested": true,
+  "recovered_bars": 6,
+  "recovery_seconds": 0.227,
+  "recovery_audit": {
+    "payload": {
+      "config_sha256": "2252b6335bd5aa77456adf49eab1f59378c3267d9447cb7ede174b7cdc9b916b",
+      "previous_halt": "transport:disconnected",
+      "prior_head": "55dce7367498024998c9c65dae2f949ac47c3dec07649308fb45c92d7888503e",
+      "recovered_head": "0161a436eb9f4ca376e26c3895a78a248edd2a42b1edf58de578bc1a54031926",
+      "first_seq": 331,
+      "last_seq": 336,
+      "recovered_bars": 6,
+      "recovered_inputs_sha256": "a62a1b136ea652cff9756342bb52b9ad589f746b53433f41116c8b117235220d",
+      "observed_at": "2026-09-16T14:18:05+00:00",
+      "evidence_ref": "offline_fixture",
+      "previous_recovery_hash": null,
+      "retroactive_signals_authorized": false,
+      "provider_authenticated": false,
+      "execution_authorized": false
+    },
+    "recovery_sha256": "bf0ea723cbbc2d6cebeb82b42926a61dc34785be45bb1e8f003df5329018eaca"
+  }
+}
