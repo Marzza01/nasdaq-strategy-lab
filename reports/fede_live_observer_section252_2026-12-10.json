@@ -1,0 +1,30 @@
+{
+  "scope": "finalized 30s MNQ observer core, bounded NY/Asia session with 120-minute warmup",
+  "inputs": {
+    "fede_live_observer.py": "0474df54088c474b9eac6d0d1aeb6cd5bf01673872dbd8c6124e7dc37529bc24",
+    "test_fede_live_observer.py": "7bb1949bddacaf109c8655387207e1b92dceeb11a63b4b167822523349b8179f",
+    "fede_historical_geometry.py": "01c373792ef6b692f75f85f33fa90c4f61587c41295e239254a4c9bafbd12460",
+    "fede_historical_context.py": "b652579d7872a33f55414eb5eb136b739bc612646e806db65ed42ab692fc466f",
+    "fede_2026_source_schedule.py": "366782b9b4063ea832e41f1f35a97757705ef4bf8328543752cbb29168d17900"
+  },
+  "native_30s_required": true,
+  "derived_60s_completed_only": true,
+  "strict_contiguous_grid": true,
+  "explicit_dated_contract": true,
+  "feed_identity_checked_not_authenticated": true,
+  "receipt_time_recorded_not_authenticated": true,
+  "positive_volume_required": true,
+  "halt_on_invalid_input": true,
+  "geometry_and_context_only": true,
+  "model_review_scope_not_model_selection": true,
+  "focused_tests_passed": 18,
+  "new_tests": 5,
+  "test_runtime_seconds": 85.59,
+  "live_feed_connected": false,
+  "live_latency_measured": false,
+  "persistent_service": false,
+  "broker_demo_connected": false,
+  "prospective_trades": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}
