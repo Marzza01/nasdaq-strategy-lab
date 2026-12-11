@@ -47,6 +47,8 @@ namespace NinjaTrader.NinjaScript.Indicators
                         || !Path.IsPathRooted(OutputFolder) || !Directory.Exists(OutputFolder))
                         throw new InvalidOperationException("Existing private folder and UTC chart required");
                     root = Path.GetFullPath(OutputFolder);
+                    if (File.Exists(Path.Combine(root, "FAULT")))
+                        throw new InvalidOperationException("Unreconciled exporter fault");
                     firstClose = DateTime.ParseExact(FirstCloseUtc, "yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal);
                     lastClose = DateTime.ParseExact(LastCloseUtc, "yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal);
                     if (firstClose.Second % 30 != 0 || lastClose - firstClose != TimeSpan.FromSeconds(419 * 30))
@@ -72,6 +74,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             double n = price * 4;
             if (Double.IsNaN(n) || Double.IsInfinity(n) || n <= 0 || n != Math.Truncate(n))
                 throw new InvalidOperationException("Invalid quarter-point price");
+            if (n >= 10000000000000000d) throw new InvalidOperationException("Price exceeds spool range");
             return checked((long)n);
         }
         private void Fault(Exception ex)
@@ -92,16 +95,21 @@ namespace NinjaTrader.NinjaScript.Indicators
             {
                 // User must independently verify the platform chart timezone is UTC.
                 DateTime close = DateTime.SpecifyKind(Time[0], DateTimeKind.Utc);
-                if (close < firstClose || close > lastClose || close > DateTime.UtcNow) return;
+                if (close < firstClose || close > lastClose) return;
+                if (File.Exists(Path.Combine(root, "FAULT")) || close > DateTime.UtcNow)
+                    throw new InvalidOperationException("Fault marker or future bar");
                 if (close.Ticks % TimeSpan.TicksPerSecond != 0 || close.Second % 30 != 0)
                     throw new InvalidOperationException("Off-grid bar close");
                 double v = Volume[0];
-                if (v <= 0 || v != Math.Truncate(v)) throw new InvalidOperationException("Invalid volume");
+                if (Double.IsNaN(v) || Double.IsInfinity(v) || v <= 0 || v != Math.Truncate(v) || v >= 10000000000000000d)
+                    throw new InvalidOperationException("Invalid volume");
+                long o = Ticks(Open[0]), h = Ticks(High[0]), l = Ticks(Low[0]), c = Ticks(Close[0]);
+                if (l > Math.Min(o,c) || h < Math.Max(o,c)) throw new InvalidOperationException("Invalid OHLC");
                 string key = close.ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture);
                 string stem = Path.Combine(root,contract + "_" + key);
                 string content = String.Join(",", new string[] {contract, key,
-                    Ticks(Open[0]).ToString(CultureInfo.InvariantCulture), Ticks(High[0]).ToString(CultureInfo.InvariantCulture),
-                    Ticks(Low[0]).ToString(CultureInfo.InvariantCulture), Ticks(Close[0]).ToString(CultureInfo.InvariantCulture),
+                    o.ToString(CultureInfo.InvariantCulture), h.ToString(CultureInfo.InvariantCulture),
+                    l.ToString(CultureInfo.InvariantCulture), c.ToString(CultureInfo.InvariantCulture),
                     checked((long)v).ToString(CultureInfo.InvariantCulture) });
                 // Historical and realtime callbacks have distinct provenance. Never overwrite a conflicting bar.
                 string target = stem + (State == State.Realtime ? ".realtime.bar" : ".historical.bar");
