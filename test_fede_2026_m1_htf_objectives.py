@@ -57,3 +57,28 @@ class HTFObjectiveTests(unittest.TestCase):
         self.assertTrue(all(p["trigger_relations"]["first_strict_close_observed_at"] is None for p in result["point_references"]))
         with self.assertRaises(ValueError):project(inv,1,(cut+timedelta(minutes=1)).isoformat(),chrono)
         with self.assertRaises(ValueError):project(inv,True,b[0]["timestamp"].isoformat(),chrono)
+
+
+    def test_trigger_snapshot_matches_independent_prefix(self):
+        from fede_2026_m1_htf_objectives import trigger_snapshot
+        a,b,cut=self.fixture()
+        b[0].update(open=99,low=99,high=100,close=99)
+        b[-1].update(open=111,low=111,high=112,close=111)
+        t=b[1]["timestamp"]+timedelta(minutes=1)
+        known=b[0]["timestamp"].isoformat()
+        full=inventory([a,b],cut,("civil00",),include_all=True)
+        prefix=inventory([a,b[:2]],t,("civil00",),include_all=True)
+        for side in (1,-1):
+            x=trigger_snapshot(full,side,known,trigger=t,completed_close=99)
+            self.assertEqual(x,trigger_snapshot(prefix,side,known,trigger=t,completed_close=99))
+        early=trigger_snapshot(full,1,known,trigger=t,completed_close=99)
+        refs=[p for p in early["point_references"] if p["distance_ticks"]==44 and p["timeframe_minutes"]==15]
+        self.assertEqual(len(refs),2)
+        self.assertTrue(all(p["threshold_unobserved"] and p["session_scope"]=="prior_session" for p in refs))
+        late=trigger_snapshot(full,1,known,trigger=cut,completed_close=111)
+        self.assertFalse(any(p["reference_bar_start"]==refs[0]["reference_bar_start"] for p in late["point_references"]))
+        unavailable=trigger_snapshot(full,1,cut.isoformat(),trigger=t,completed_close=99)
+        self.assertIsNone(unavailable["point_references"])
+        self.assertIsNone(trigger_snapshot(full,1,known,trigger=None,completed_close=None))
+        with self.assertRaises(ValueError):
+            trigger_snapshot(full,1,known,trigger=cut+timedelta(minutes=1),completed_close=111)

@@ -14,7 +14,7 @@ from fede_2026_model_review_contract import observer_m1_review,htf_history_range
 from fede_2026_asia_pm_candidates import DATA,load,contiguous
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section275_2026-12-10.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section277_2026-12-10.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -162,6 +162,18 @@ def build():
             uncontacted_zone_associations=sum(x["htf_objectives"]["uncontacted_forward_zone_count"] for x in m1),
             point_associations_by_tf=dict(Counter(str(p["timeframe_minutes"]) for x in m1 for p in x["htf_objectives"]["point_references"])),
             records_with_unobserved_points=sum(x["htf_objectives"]["unobserved_point_count"]>0 for x in m1)),
+        m1_htf_trigger_counts={k:dict(
+            snapshots=sum(s is not None and s["status"]=="completed_bar_geometry_only" for s in snaps),
+            history_unavailable=sum(s is not None and s["status"]=="history_not_declared_available_at_trigger" for s in snaps),
+            **{f:sum(s[f] for s in snaps if s is not None and s["status"]=="completed_bar_geometry_only")
+               for f in ("point_count","unobserved_point_count","prior_session_point_count","current_session_point_count","uncontacted_zone_count")})
+            for k in ("first_wick_observed_at","first_strict_close_observed_at")
+            for snaps in [[x["htf_objectives"]["trigger_snapshots"][k] for x in m1]]},
+        m1_objective_ladder_counts={k:dict(
+            snapshots=len(ls),**{f:sum(s[f] for s in ls) for f in
+            ("level_count","reference_count","local_htf_coincident_levels","all_threshold_unobserved_levels")})
+            for k in ("first_wick_observed_at","first_strict_close_observed_at")
+            for ls in [[x["objective_ladders"][k] for x in m1 if x["objective_ladders"][k] is not None]]},
         m1_review_sha256=digest(m1),m1_source_selected=0,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,

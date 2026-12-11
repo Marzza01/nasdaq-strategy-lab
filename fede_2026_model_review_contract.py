@@ -293,7 +293,7 @@ def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None,includ
     objective_inventory=None
     if include_objectives and history is not None:
         from fede_2026_m1_htf_objectives import inventory
-        objective_inventory=inventory(parts,cut,("session18","civil00"))
+        objective_inventory=inventory(parts,cut,("session18","civil00"),include_all=True)
     return dict(scope=scope,history_sha256=history_hash,prior_complete_sessions=len(parts)-1,
         objective_inventory=objective_inventory,
         history_coverage=coverage,roll_boundary_present=bool(plan and plan["roll_boundaries"]),
@@ -733,9 +733,16 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
             chronology=m1_ifvg_chronology(bars=minute_prefix,cut=cut,candidate=c) if minute_prefix is not None else None
             htf_objectives=None
             if inventory is not None:
-                from fede_2026_m1_htf_objectives import project
-                htf_objectives=project(inventory,i["side"],htf_history["payload"]["available_at"],chronology)
+                from fede_2026_m1_htf_objectives import project,trigger_projections
+                available_at=htf_history["payload"]["available_at"]
+                htf_objectives=project(inventory,i["side"],available_at,chronology)
+                htf_objectives["trigger_snapshots"]=trigger_projections(inventory,i["side"],available_at,chronology,minute_prefix)
+                htf_objectives["earlier_trigger_directional_distance_not_evaluated"]=False
+            from fede_2026_m1_objective_ladder import trigger_ladders
+            ladders=trigger_ladders(record_id=c["record_id"],minute_prefix=minute_prefix,side=i["side"],
+                chronology=chronology,htf_objectives=htf_objectives) if minute_prefix is not None else None
             records.append(dict(record_id=c["record_id"],observer_payload_sha256=output["payload_sha256"],
+                objective_ladders=ladders,
                 decision_cut=p["cut"],received_at=p["received_at"],input_kind=p["input_kind"],
                 receipt_delay_seconds=p["receipt_delay_seconds"],review_scope="M1_candidate_only",
                 geometry=dict(prior_reclaim=ctx["prior_reclaim"],same_bar_reclaim=ctx["same_bar_reclaim"],

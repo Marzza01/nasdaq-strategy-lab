@@ -5,7 +5,7 @@ from fede_2026_expanded_htf_context import buckets,TFS
 from fede_2026_ifvg import detect_fvgs
 MIN=timedelta(minutes=1)
 
-def inventory(parts,cut,anchors):
+def inventory(parts,cut,anchors,*,include_all=False):
     if not parts or any(not p for p in parts) or cut.utcoffset() is None:
         raise ValueError("Invalid objective coverage")
     rows=[b for p in parts for b in p]
@@ -46,7 +46,7 @@ def inventory(parts,cut,anchors):
                         available=bars[j+width]["timestamp"]+tf*MIN
                         for side,field in ((1,"high"),(-1,"low")):
                             price=b[field]
-                            if side*(price-current)<=0 or not all(side*(price-x[field])>0 for x in neighbors):continue
+                            if (not include_all and side*(price-current)<=0) or not all(side*(price-x[field])>0 for x in neighbors):continue
                             threshold=first(available,price,price,"threshold",side)
                             points.append(dict(timeframe_minutes=tf,anchor=anchor,pivot_width=width,side=side,
                                 reference_bar_start=b["timestamp"].isoformat(),available_at=available.isoformat(),
@@ -59,10 +59,8 @@ def inventory(parts,cut,anchors):
                 for g in detect_fvgs(bars):
                     available=bars[g.created_index]["timestamp"]+tf*MIN
                     lo,hi=g.lower,g.upper
-                    if hi<=current:side=-1
-                    elif lo>=current:side=1
-                    else:continue
-                    if lo==current or hi==current:continue
+                    side=-1 if hi<current else 1 if lo>current else None
+                    if side is None and not include_all:continue
                     far=lo if g.direction==1 else hi
                     overlap=first(available,lo,hi,"overlap",side)
                     fill=first(available,far,far,"threshold",-g.direction)
@@ -72,6 +70,8 @@ def inventory(parts,cut,anchors):
                         uncontacted_in_observed_minutes=overlap is None and fill is None,
                         unobserved_intervals_after_formation=sum(s>available for s in seams)))
     return dict(points=points,zones=zones,cut=cut.isoformat(),observed_minutes=len(rows),observed_session_parts=len(parts),
+        all_reference_geometry=include_all,current_session_start=parts[-1][0]["timestamp"].isoformat(),
+        missing_interval_endpoints=[s.isoformat() for s in seams],
         unobserved_intervals=len(seams),anchors=list(anchors),timeframes=list(TFS),
         pivot_widths=[1,2],within_session_buckets_only=True,across_session_pivots_included=False,
         source_target_selected=None,source_path_clear=None,provider_authenticated=False)
@@ -84,7 +84,7 @@ def project(inventory,side,history_available_at,chronology):
     wick=dt(chronology["first_wick_observed_at"]);close=dt(chronology["first_strict_close_observed_at"])
     if type(side) is not int or side not in (-1,1) or available_history is None or available_history>cut or wick is None or wick>cut or close is not None and not wick<=close<=cut:
         raise ValueError("Invalid objective projection chronology")
-    points=[p for p in inventory["points"] if p["side"]==side]
+    points=[p for p in inventory["points"] if p["side"]==side and p["distance_ticks"]>0]
     zones=[z for z in inventory["zones"] if z["side"]==side]
     out=[]
     for p in points:
@@ -106,3 +106,71 @@ def project(inventory,side,history_available_at,chronology):
         history_packet_declared_available_at=history_available_at,
         origin="decision_completed_close_not_fill",earlier_trigger_directional_distance_not_evaluated=True,
         coverage_absence_not_proof_unreached=True,source_target_rule_confirmed=False)
+
+
+def trigger_snapshot(inv,side,history_available_at,*,trigger,completed_close):
+    """Project all confirmed references at one observed completed-bar cutoff.
+
+    First-event times later than trigger are redacted. This is a retrospective
+    reconstruction of available geometry, not a fill or actual timely receipt.
+    """
+    from datetime import datetime
+    def dt(s):return datetime.fromisoformat(s) if s is not None else None
+    if inv["all_reference_geometry"] is not True or type(side) is not int or side not in (-1,1):
+        raise ValueError("Full reference inventory required")
+    cut=dt(inv["cut"]);session=dt(inv["current_session_start"])
+    known=dt(history_available_at)
+    if trigger is None:return None
+    if not session<trigger<=cut or not known<=cut:
+        raise ValueError("Invalid trigger cutoff")
+    if known>trigger:
+        return dict(status="history_not_declared_available_at_trigger",cut=trigger.isoformat(),
+            point_references=None,forward_zone_references=None,source_selected=None)
+    if type(completed_close) not in (int,float) or not completed_close>0 or completed_close*4!=round(completed_close*4):
+        raise ValueError("Invalid completed close")
+    def observed(s):return s if s is not None and dt(s)<=trigger else None
+    def scope(s):return "prior_session" if dt(s)<session else "current_session"
+    def gaps(s):return sum(dt(s)<dt(e)<=trigger for e in inv["missing_interval_endpoints"])
+    zones=[]
+    for z in inv["zones"]:
+        if dt(z["formation_available_at"])>trigger or side*((z["lower"] if side==1 else z["upper"])-completed_close)<=0:continue
+        overlap=observed(z["first_overlap_at"]);fill=observed(z["far_boundary_threshold_at"])
+        zones.append(dict(timeframe_minutes=z["timeframe_minutes"],anchor=z["anchor"],
+            formation_available_at=z["formation_available_at"],gap_direction=z["gap_direction"],
+            lower=z["lower"],upper=z["upper"],session_scope=scope(z["formation_available_at"]),
+            first_overlap_at=overlap,far_boundary_threshold_at=fill,
+            uncontacted_in_observed_minutes=overlap is None and fill is None,
+            unobserved_intervals_after_formation=gaps(z["formation_available_at"])))
+    points=[]
+    for p in inv["points"]:
+        d=side*(p["price"]-completed_close)
+        if p["side"]!=side or d<=0 or dt(p["available_at"])>trigger:continue
+        threshold=observed(p["first_directional_threshold_at"])
+        path=[z for z in zones if (z["lower"]<p["price"] if side==1 else z["upper"]>p["price"])]
+        points.append(dict(timeframe_minutes=p["timeframe_minutes"],anchor=p["anchor"],pivot_width=p["pivot_width"],
+            reference_bar_start=p["reference_bar_start"],available_at=p["available_at"],
+            distance_ticks=round(d*4),session_scope=scope(p["reference_bar_start"]),
+            first_directional_threshold_at=threshold,first_range_overlap_at=observed(p["first_range_overlap_at"]),
+            first_strict_penetration_at=observed(p["first_strict_penetration_at"]),threshold_unobserved=threshold is None,
+            unobserved_intervals_after_confirmation=gaps(p["available_at"]),
+            path_zone_associations=len(path),
+            uncontacted_path_zone_associations=sum(z["uncontacted_in_observed_minutes"] for z in path)))
+    return dict(status="completed_bar_geometry_only",cut=trigger.isoformat(),
+        point_references=points,forward_zone_references=zones,
+        point_count=len(points),unobserved_point_count=sum(p["threshold_unobserved"] for p in points),
+        prior_session_point_count=sum(p["session_scope"]=="prior_session" for p in points),
+        current_session_point_count=sum(p["session_scope"]=="current_session" for p in points),
+        uncontacted_zone_count=sum(z["uncontacted_in_observed_minutes"] for z in zones),
+        origin="trigger_completed_close_not_fill",strictly_forward_zones_only=True,
+        coverage_absence_not_proof_unreached=True,source_selected=None,source_path_clear=None)
+
+
+def trigger_projections(inv,side,history_available_at,chronology,minute_prefix):
+    from datetime import datetime
+    closes={b.start+MIN:b.close for b in minute_prefix}
+    result={}
+    for k in ("first_wick_observed_at","first_strict_close_observed_at"):
+        t=datetime.fromisoformat(chronology[k]) if chronology[k] is not None else None
+        if t is not None and t not in closes:raise ValueError("Trigger close not in bound prefix")
+        result[k]=trigger_snapshot(inv,side,history_available_at,trigger=t,completed_close=closes.get(t))
+    return result
