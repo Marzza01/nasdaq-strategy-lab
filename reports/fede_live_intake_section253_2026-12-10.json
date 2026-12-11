@@ -1,0 +1,30 @@
+{
+  "scope": "local persisted observer intake; no network adapter",
+  "inputs": {
+    "fede_live_observer.py": "0474df54088c474b9eac6d0d1aeb6cd5bf01673872dbd8c6124e7dc37529bc24",
+    "fede_live_observer_store.py": "c6fbd70ee64c5a2cfbead5c9a039d25643986e2061d969574793eaae7118641c",
+    "test_fede_live_observer_store.py": "ec014e7465be56be6a8365cc986fbd3c050919770573eafdebbad2d98d82ecb2"
+  },
+  "platform_candidate": "NinjaTrader 14-day trial; entitlement/export/non-display permission unverified",
+  "source_urls": [
+    "https://ninjatrader.com/trading-platform/trading-simulator/",
+    "https://support.tradovate.com/s/article/Tradovate-API-Access?language=en_US",
+    "https://www.interactivebrokers.com/support/faq/content/live-data-provided-paper-trading-26561453",
+    "https://static.ninjatrader.com/support/helpGuides/nt8/how_bars_are_built.htm"
+  ],
+  "local_installation_check": "no matching directories in inspected standard Program Files and Documents; not exhaustive",
+  "exact_duplicate_idempotent": true,
+  "conflicting_duplicate_and_gap_durable_halt": true,
+  "restart_recomputes_outputs": true,
+  "concurrent_writer_checkpoint_check": true,
+  "closing_timestamp_normalization": true,
+  "focused_tests_passed": 5,
+  "new_tests": 5,
+  "synthetic_temporary_db_only": true,
+  "full_session_persistent_test": false,
+  "provider_adapter_connected": false,
+  "trial_activated": false,
+  "live_feed_authenticated": false,
+  "demo_account_connected": false,
+  "execution_authorized": false
+}
