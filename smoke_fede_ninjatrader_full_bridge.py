@@ -10,11 +10,11 @@ from fede_live_observer_store import ObserverStore
 from fede_live_transport_supervisor import Supervisor
 from fede_ninjatrader_spool import NinjaTraderSpool,FEED
 from fede_2026_bound_context_review import digest
-from fede_2026_model_review_contract import observer_m1_review,htf_history_ranges
+from fede_2026_model_review_contract import observer_m1_review,htf_history_ranges,htf_context_geometry,bound_minute_prefix
 from fede_2026_asia_pm_candidates import DATA,load,contiguous
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section263_2026-12-10.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section265_2026-12-10.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -68,15 +68,31 @@ def build():
         with ObserverStore(db,**cfg) as s:
             if s.status()!=final or s._recovery_history()!=recovered:raise ValueError("Final reopen mismatch")
         raw=load(DATA)
-        history_rows=[]
-        for a,b in htf_history_ranges(t.prefix_start):
-            part=contiguous(raw,a,int((b-a)/timedelta(minutes=1)))
-            if part is None:raise ValueError("Missing archived HTF coverage")
-            history_rows.extend([[x["timestamp"].isoformat(),*[round(x[k]*4) for k in ("open","high","low","close")]] for x in part])
-        hp=dict(config_sha256=rows[-1]["payload"]["config_sha256"],input_kind=cfg["input_kind"],
-            feed_id=cfg["feed_id"],contract=cfg["contract"],provenance="continuous_archive_unverified_contract",
-            available_at=t.prefix_start.isoformat(),prefix_start=t.prefix_start.isoformat(),minutes=history_rows)
-        history=dict(payload=hp,payload_sha256=digest(hp))
+        histories={}
+        for lookback in (5,10,20):
+            history_rows=[]
+            for a,b in htf_history_ranges(t.prefix_start,lookback):
+                part=contiguous(raw,a,int((b-a)/timedelta(minutes=1)))
+                if part is None:raise ValueError("Missing archived HTF coverage")
+                history_rows.extend([[x["timestamp"].isoformat(),*[round(x[k]*4) for k in ("open","high","low","close")]] for x in part])
+            hp=dict(config_sha256=rows[-1]["payload"]["config_sha256"],input_kind=cfg["input_kind"],
+                feed_id=cfg["feed_id"],contract=cfg["contract"],provenance="continuous_archive_unverified_contract",
+                available_at=t.prefix_start.isoformat(),prefix_start=t.prefix_start.isoformat(),minutes=history_rows,
+                nominal_prior_weekdays=lookback)
+            histories[lookback]=dict(payload=hp,payload_sha256=digest(hp))
+        history=histories[20]
+        sensitivity={}
+        first=next((n,r) for n,r in enumerate(rows,1) if any(x["cadence"]==60 and x["candidate_geometry"] for x in r["payload"]["observations"]))
+        n,r=first
+        p=r["payload"];obs=next(x for x in p["observations"] if x["cadence"]==60)
+        b=bound_minute_prefix(p,inputs[:n],obs["completed_bars"])
+        for lookback,h in histories.items():
+            x=htf_context_geometry(payload=p,minute_prefix=b,prefix_rows=inputs[:n],history=h)
+            sensitivity[str(lookback)]=dict(cut=p["cut"],history_sha256=h["payload_sha256"],
+                history_minutes=len(h["payload"]["minutes"]),history_coverage=x["history_coverage"],
+                four_hour_sufficient_variants=x["four_hour_sufficient_variants"],
+                four_hour_consensus=x["four_hour_consensus"],
+                four_hour_states={k:v["state"] for k,v in x["variants"].items() if k.startswith("240m_")})
         expected={}
         for sec,bars in ((30,t.half),(60,t.minute)):
             for e in events(bars,sec):
@@ -108,10 +124,14 @@ def build():
         m1_opening_reference_count=sum(len(x["opening_liquidity"]["references"]) for x in m1),
         m1_opening_poi_counts=dict(Counter(k for x in m1 for k,v in x["opening_poi"].items() if v is True)),
         m1_poi_zone_associations_by_minutes=dict(Counter(str(z["timeframe_minutes"]) for x in m1 for z in x["opening_poi"]["zones"])),
-        htf_history_sha256=history["payload_sha256"],htf_history_minutes=len(history_rows),
+        htf_history_sha256=history["payload_sha256"],htf_history_minutes=len(history["payload"]["minutes"]),
+        htf_lookback_sensitivity_first_candidate=sensitivity,
+        htf_4h_consensus_candidates=sum(x["htf_context"]["four_hour_consensus"] for x in m1),
         htf_all_4h_variants_sufficient=sum(x["htf_context"]["all_4h_variants_sufficient"] for x in m1),
         htf_states_by_variant={k:dict(Counter(x["htf_context"]["variants"][k]["state"] for x in m1)) for k in m1[0]["htf_context"]["variants"]},
         htf_archive_contract_authenticated=False,
+        m1_ifvg_chronology_counts=dict(Counter(x["ifvg_chronology"]["completed_bar_state"] for x in m1)),
+        m1_ifvg_completed_intervals_seconds=dict(Counter(str(x["ifvg_chronology"]["completed_interval_seconds"]) for x in m1)),
         m1_review_sha256=digest(m1),m1_source_selected=0,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,

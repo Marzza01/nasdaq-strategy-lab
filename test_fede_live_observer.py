@@ -5,7 +5,7 @@ from fede_live_observer import Observer
 from fede_historical_geometry import events
 from fede_2026_frozen_synthetic_cohort import minute_bars
 from fede_2026_bound_context_review import digest
-from fede_2026_model_review_contract import observer_m1_review,opening_liquidity_geometry,opening_poi_geometry,bound_minute_prefix,htf_context_geometry,htf_history_ranges,SHARED,SPECIFIC
+from fede_2026_model_review_contract import observer_m1_review,opening_liquidity_geometry,opening_poi_geometry,bound_minute_prefix,htf_context_geometry,htf_history_ranges,htf_history_plan,SHARED,SPECIFIC
 
 def make(session="NY_AM"):
     return Observer(day=date(2026,10,1),session=session,feed_id="fixture",contract="MNQZ2026",input_kind="synthetic_test")
@@ -159,3 +159,48 @@ class M1HTFTests(unittest.TestCase):
         self.assertEqual(ranges[-1][0],o.prefix_start)
         self.assertEqual(ranges[-1][1],o.prefix_start)
         self.assertEqual(len(ranges),6)
+
+    def test_lookback_calendar_and_roll_disclosure(self):
+        from datetime import datetime
+        from fede_2026_source_schedule import NY
+        origin=datetime(2026,9,16,7,30,tzinfo=NY)
+        plan=htf_history_plan(origin,20)
+        self.assertEqual(plan["nominal_prior_weekdays"],20)
+        self.assertEqual(plan["excluded_calendar_dates"],["2026-09-07","2026-09-08"])
+        self.assertEqual(len(plan["included_prior_dates"]),18)
+        self.assertEqual(plan["roll_boundaries"][0]["roll_date"],"2026-09-14")
+        self.assertFalse(plan["exact_holiday_hours_verified"])
+        for bad in (0,6,True,21):
+            with self.assertRaises(ValueError):htf_history_plan(origin,bad)
+
+
+class M1IFVGChronologyTests(unittest.TestCase):
+    def test_source_case_prefix_discrimination(self):
+        from datetime import datetime
+        from fede_2026_source_schedule import NY
+        from fede_2026_asia_pm_candidates import DATA,load,contiguous
+        from fede_b2026_bracket_replay import Bar
+        from fede_2026_model_review_contract import m1_ifvg_chronology
+        origin=datetime(2026,8,17,7,30,tzinfo=NY)
+        for sym in ("NQ","MNQ"):
+            raw=contiguous(load(DATA.with_name(sym+"_1m_sample.csv")),origin,123)
+            bars=[Bar(b["timestamp"],b["open"],b["high"],b["low"],b["close"]) for b in raw]
+            for n,idx,state,delay in ((121,116,"wick_observed_close_unresolved",None),
+                                      (123,116,"strict_close_after_wick",120),
+                                      (123,121,"same_completed_bar",0)):
+                prefix=bars[:n]
+                cut=origin+timedelta(minutes=n)
+                ev=events(prefix,60)
+                gap=next(e for e in ev if e["kind"]=="fvg_formed" and e["reference_index"]==idx)
+                kinds=sorted(e["kind"] for e in ev if e["reference_index"]==idx and e["index"]==n-1
+                    and e["kind"] in ("ifvg_first_wick","ifvg_first_strict_close"))
+                c=dict(identity=dict(gap_index=idx,side=-1,gap_formed_at=gap["available_at"]),gap=gap,comparators=kinds)
+                x=m1_ifvg_chronology(bars=prefix,cut=cut,candidate=c)
+                self.assertEqual(x["completed_bar_state"],state)
+                self.assertEqual(x["completed_interval_seconds"],delay)
+                self.assertIsNone(x["source_trigger_selected"])
+                self.assertFalse(x["source_invalidation_certified"])
+                with self.assertRaises(ValueError):
+                    m1_ifvg_chronology(bars=prefix,cut=cut,candidate=dict(c,comparators=[]))
+                with self.assertRaises(ValueError):
+                    m1_ifvg_chronology(bars=prefix,cut=cut-timedelta(minutes=1),candidate=c)

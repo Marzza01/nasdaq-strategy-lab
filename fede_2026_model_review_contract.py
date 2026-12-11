@@ -201,19 +201,33 @@ def opening_poi_geometry(*,bars,cut,side,opening_refs):
         any_same_bar_close_away=any(z["same_bar_close_away"] for z in out))
 
 
-def htf_history_ranges(origin,days=5):
+def htf_history_plan(origin,days=5):
     """Engineering coverage target: full weekday sessions plus current prehistory."""
     from datetime import time,timezone
     from fede_2026_expanded_htf_context import sessions_before,session_start
+    from fede_live_market_calendar import FIRST,LAST,HOLIDAYS,ROLLS,VERSION
+    if type(days) is not int or days not in (5,10,20):raise ValueError("Unsupported HTF lookback")
     local=origin.astimezone(NY)
     day=local.date()+timedelta(days=1) if local.hour>=18 else local.date()
     if day.weekday()>=5:raise ValueError("Unsupported HTF nominal trading day")
-    ranges=[(session_start(d),datetime.combine(d,time(17),NY).astimezone(timezone.utc))
-        for d in sessions_before(day,days)]
+    prior=sessions_before(day,days)
+    if prior[0]<FIRST or day>LAST:raise ValueError("HTF calendar outside snapshot")
+    excluded=[d for d in prior if any(a<=d.isoformat()<=b for a,b,_ in HOLIDAYS)]
+    included=[d for d in prior if d not in excluded]
+    ranges=[(session_start(d),datetime.combine(d,time(17),NY).astimezone(timezone.utc)) for d in included]
     start=session_start(day)
     if not start<=origin<=datetime.combine(day,time(17),NY):
         raise ValueError("Outside regular HTF session")
-    return ranges+[(start,origin)]
+    return dict(ranges=ranges+[(start,origin)],nominal_prior_weekdays=days,
+        included_prior_dates=[d.isoformat() for d in included],
+        excluded_calendar_dates=[d.isoformat() for d in excluded],
+        roll_boundaries=[dict(roll_date=r,previous=c,next=n) for c,r,e,n in ROLLS
+            if prior[0].isoformat()<=r<=day.isoformat()],
+        calendar_version=VERSION,exact_holiday_hours_verified=False)
+
+
+def htf_history_ranges(origin,days=5):
+    return htf_history_plan(origin,days)["ranges"]
 
 
 def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None):
@@ -225,17 +239,17 @@ def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None):
     from fede_2026_bound_context_review import digest
     from fede_2026_htf_session_continuity import inspect
     from fede_2026_expanded_htf_context import TFS
-    from math import isfinite
     cut=stamp(datetime.fromisoformat(payload["cut"]))
     origin=minute_prefix[0].start
     current=[dict(timestamp=b.start,open=b.open,high=b.high,low=b.low,close=b.close) for b in minute_prefix]
     parts=[current]; history_hash=None
-    scope="observer_prefix_only"
+    scope="observer_prefix_only"; plan=None
     if history is not None:
         if set(history)!={"payload","payload_sha256"} or digest(history["payload"])!=history["payload_sha256"]:
             raise ValueError("HTF history integrity mismatch")
         h=history["payload"]
-        if set(h)!={"config_sha256","input_kind","feed_id","contract","provenance","available_at","prefix_start","minutes"}:
+        required={"config_sha256","input_kind","feed_id","contract","provenance","available_at","prefix_start","minutes"}
+        if set(h) not in (required,required|{"nominal_prior_weekdays"}):
             raise ValueError("Invalid HTF history fields")
         if (h["config_sha256"]!=payload["config_sha256"] or h["input_kind"]!=payload["input_kind"]
             or h["feed_id"]!=prefix_rows[0]["feed_id"] or h["contract"]!=prefix_rows[0]["contract"]
@@ -247,7 +261,8 @@ def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None):
             raise ValueError("HTF history provenance mismatch")
         available=stamp(datetime.fromisoformat(h["available_at"]))
         if not origin<=available<=cut:raise ValueError("HTF history unavailable at decision")
-        ranges=htf_history_ranges(origin)
+        plan=htf_history_plan(origin,h.get("nominal_prior_weekdays",5))
+        ranges=plan["ranges"]
         rows=h["minutes"];parts=[];n=0
         for start,end in ranges:
             part=[]
@@ -273,11 +288,49 @@ def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None):
                     if history is None and anchor=="session18":continue
                     key=f"{tf}m_w{w}_{anchor}_{'across' if cross else 'within'}"
                     variants[key]=inspect(parts,tf,w,anchor,cut,cross)
+    coverage={k:v for k,v in plan.items() if k!="ranges"} if plan else None
+    four=[v["state"] for k,v in variants.items() if k.startswith("240m_")]
     return dict(scope=scope,history_sha256=history_hash,prior_complete_sessions=len(parts)-1,
+        history_coverage=coverage,roll_boundary_present=bool(plan and plan["roll_boundaries"]),
+        archive_roll_adjustments_unknown=scope=="continuous_archive_unverified_contract",
+        four_hour_sufficient_variants=sum(s!="insufficient" for s in four),
+        four_hour_consensus=history is not None and len(set(four))==1 and four[0]!="insufficient",
         observed_minutes=sum(map(len,parts)),variants=variants,
         all_4h_variants_sufficient=history is not None and all(v["state"]!="insufficient" for k,v in variants.items() if k.startswith("240m_")),
         source_trend=None,source_alignment=None,source_anchor=None,source_pivot_width=None,
         source_session_neighbor_policy=None,provider_authenticated=False,source_context_certified=False)
+
+
+def m1_ifvg_chronology(*,bars,cut,candidate):
+    """Compare completed-bar observations without certifying the 2026 trigger."""
+    from fede_historical_geometry import events
+    from fede_2026_ifvg import IFVG_RULE_STATUS_FOR_DEFINITIVE_2026
+    identity=candidate["identity"]
+    idx=identity["gap_index"];side=identity["side"]
+    if not bars or bars[-1].start+timedelta(minutes=1)!=cut:
+        raise ValueError("IFVG prefix cutoff mismatch")
+    ev=[e for e in events(bars,60) if e["reference_index"]==idx]
+    gap=next((e for e in ev if e["kind"]=="fvg_formed"),None)
+    if gap is None or gap!=candidate["gap"] or gap["side"]!=-side or gap["available_at"]!=identity["gap_formed_at"]:
+        raise ValueError("IFVG gap identity mismatch")
+    relevant=[e for e in ev if e["kind"] in ("ifvg_first_wick","ifvg_first_strict_close")]
+    if any(e["side"]!=side for e in relevant):
+        raise ValueError("IFVG direction mismatch")
+    current=sorted(e["kind"] for e in relevant if e["index"]==len(bars)-1)
+    if not current or current!=candidate["comparators"]:
+        raise ValueError("IFVG comparator mismatch")
+    bykind={e["kind"]:stamp(datetime.fromisoformat(e["available_at"])) for e in relevant}
+    wick=bykind.get("ifvg_first_wick");close=bykind.get("ifvg_first_strict_close")
+    formed=stamp(datetime.fromisoformat(gap["available_at"]))
+    if wick is None or not formed<wick<=cut or close is not None and not wick<=close<=cut:
+        raise ValueError("Invalid IFVG chronology")
+    state="wick_observed_close_unresolved" if close is None else "same_completed_bar" if wick==close else "strict_close_after_wick"
+    return dict(formation_available_at=formed.isoformat(),first_wick_observed_at=wick.isoformat(),
+        first_strict_close_observed_at=close.isoformat() if close else None,
+        completed_bar_state=state,elapsed_wick_to_cut_seconds=int((cut-wick).total_seconds()),
+        completed_interval_seconds=int((close-wick).total_seconds()) if close else None,
+        source_rule_status=IFVG_RULE_STATUS_FOR_DEFINITIVE_2026,source_trigger_selected=None,
+        source_acceptance_time=None,source_invalidation_certified=False,intrabar_order_known=False)
 
 
 def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
@@ -322,7 +375,8 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
                     target_candidate=bool(ctx["target_refs"]),comparators=list(c["comparators"])),
                 opening_liquidity=opening,
                 opening_poi=opening_poi_geometry(bars=minute_prefix,cut=cut,side=i["side"],opening_refs=opening) if minute_prefix is not None else None,
-                htf_context=htf,source_conditions=gate["condition_states"]["M1"],blockers=gate["blockers"],
+                htf_context=htf,ifvg_chronology=m1_ifvg_chronology(bars=minute_prefix,cut=cut,candidate=c) if minute_prefix is not None else None,
+                source_conditions=gate["condition_states"]["M1"],blockers=gate["blockers"],
                 status=gate["status"],source_model=None,source_opportunity=None,
                 execution_authorized=False,trade_signal=False))
     return records

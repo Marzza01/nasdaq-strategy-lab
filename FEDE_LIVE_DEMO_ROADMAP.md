@@ -56,3 +56,9 @@ Read-only M1 projection binds the exact observer prefix and reconstructs complet
 ## M1 HTF coverage - section 263
 
 Optional digest-bound history packet plus existing minute prefix integrates 24 15m/1H/4H comparator variants. Five complete prior weekday sessions and current prehistory checked without filling gaps. 64 focused tests passed; offline bridge 420 bars, 7,710 additional minutes, 28 candidates all abstain/review. All 15m/1H variants show higher highs/lows; 4H differs by variant and two of eight remain insufficient. History from continuous archive spans customary roll, contract not authenticated, receipt simulated. Native history export, provider access, full 4H sufficiency and source alignment remain unresolved. No journal schema change, no orders; matrix v94.
+
+
+## HTF coverage and IFVG chronology - sections 264-265
+Section 264 full offline bridge: 420 bars, 28 candidates with sufficient 4H comparators, zero 4H consensus. Section 265 integrates prefix-bound first wick versus first strict close chronology into M1 review. The 17-Aug NQ/MNQ example reproduces both the 120-second separation and a separate same-bar case. 53 focused tests passed; no source trigger certification, account/demo access, or order authorization. Full bridge result to be recorded after validation.
+
+Section 265 integral validation passed: 420 bars, 28 review records (11 wick without strict close at cutoff, 10 later strict close, 7 same bar), all abstain/review. Journal head preserved. Next target/path selection research; provider and demo remain unverified.
