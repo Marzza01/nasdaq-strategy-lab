@@ -146,3 +146,5 @@ Section 308: integrated offline bridge with in-step expanded review and compact 
 Section 311: synthetic daily FVG DOL risk/open/partial/full-close paired backup and restore verified, four evidence rows and exact canonical hashes. Daily and weekly targeted tests passed (1 new). No production code change, actual execution, source promotion or provider access. External prerequisites unchanged.
 
 Section 312: user-directed offline M1 policy V1 now separates discretionary engineering from source certification. 17 focused tests (4 new); two exposed Aug17 candidates excluded, no backtest trades. Acceptance criteria for eight areas in FEDE_M1_OPERATIONAL_CLOSURE_SECTION312.md. Next bind stop/risk and budget to causal replay; actual provider/demo gates unchanged.
+
+Section 313: fixed-bracket offline baseline bound to V1 eligibility with structural stop, target, exact declared risk sizing and conservative replay. 34 focused tests (5 new); positive wiring uses mocked eligibility and synthetic future, Aug17 remains excluded. No BE/partial or cross-cut budget yet, no actual provider/demo or source promotion.
