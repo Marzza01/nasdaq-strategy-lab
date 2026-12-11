@@ -230,6 +230,44 @@ def htf_history_ranges(origin,days=5):
     return htf_history_plan(origin,days)["ranges"]
 
 
+def validate_htf_history(history,*,config_sha256,input_kind,feed_id,contract,origin,cut):
+    """Validate history independently of an observer receipt; declarations only."""
+    from fede_2026_bound_context_review import digest
+    if not isinstance(history,dict) or set(history)!={"payload","payload_sha256"} or digest(history["payload"])!=history["payload_sha256"]:
+        raise ValueError("HTF history integrity mismatch")
+    h=history["payload"]
+    required={"config_sha256","input_kind","feed_id","contract","provenance","available_at","prefix_start","minutes"}
+    if not isinstance(h,dict) or set(h) not in (required,required|{"nominal_prior_weekdays"}):
+        raise ValueError("Invalid HTF history fields")
+    if (h["config_sha256"]!=config_sha256 or h["input_kind"]!=input_kind
+        or h["feed_id"]!=feed_id or h["contract"]!=contract
+        or stamp(datetime.fromisoformat(h["prefix_start"]))!=origin):
+        raise ValueError("HTF history binding mismatch")
+    permitted={"offline_replay":"continuous_archive_unverified_contract",
+        "synthetic_test":"synthetic_test","external_unverified":"declared_same_contract_unverified"}
+    if h["provenance"]!=permitted[input_kind]:
+        raise ValueError("HTF history provenance mismatch")
+    available=stamp(datetime.fromisoformat(h["available_at"]))
+    if not origin<=available<=cut:raise ValueError("HTF history unavailable at decision")
+    plan=htf_history_plan(origin,h.get("nominal_prior_weekdays",5))
+    rows=h["minutes"];parts=[];n=0
+    if not isinstance(rows,(list,tuple)):raise ValueError("Invalid HTF history minutes")
+    for start,end in plan["ranges"]:
+        part=[]
+        for i in range(int((end-start)/timedelta(minutes=1))):
+            if n>=len(rows):raise ValueError("Missing HTF history minute")
+            r=rows[n];n+=1
+            if not isinstance(r,(list,tuple)) or len(r)!=5 or stamp(datetime.fromisoformat(r[0]))!=start+timedelta(minutes=i):
+                raise ValueError("HTF history gap or duplicate")
+            o,hi,lo,c=r[1:]
+            if any(type(v) is not int or v<=0 for v in (o,hi,lo,c)) or not lo<=min(o,c)<=max(o,c)<=hi:
+                raise ValueError("Invalid HTF history OHLC ticks")
+            part.append(dict(timestamp=start+timedelta(minutes=i),open=o/4,high=hi/4,low=lo/4,close=c/4))
+        parts.append(part)
+    if n!=len(rows):raise ValueError("Unexpected HTF history suffix")
+    return parts,plan
+
+
 def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None,include_objectives=False,include_session_prefix=False,include_period_parts=False):
     """Use existing HTF research variants on complete, causally bound bars.
 
@@ -245,40 +283,10 @@ def htf_context_geometry(*,payload,minute_prefix,prefix_rows,history=None,includ
     parts=[current]; history_hash=None
     scope="observer_prefix_only"; plan=None
     if history is not None:
-        if set(history)!={"payload","payload_sha256"} or digest(history["payload"])!=history["payload_sha256"]:
-            raise ValueError("HTF history integrity mismatch")
-        h=history["payload"]
-        required={"config_sha256","input_kind","feed_id","contract","provenance","available_at","prefix_start","minutes"}
-        if set(h) not in (required,required|{"nominal_prior_weekdays"}):
-            raise ValueError("Invalid HTF history fields")
-        if (h["config_sha256"]!=payload["config_sha256"] or h["input_kind"]!=payload["input_kind"]
-            or h["feed_id"]!=prefix_rows[0]["feed_id"] or h["contract"]!=prefix_rows[0]["contract"]
-            or stamp(datetime.fromisoformat(h["prefix_start"]))!=origin):
-            raise ValueError("HTF history binding mismatch")
-        permitted={"offline_replay":"continuous_archive_unverified_contract",
-            "synthetic_test":"synthetic_test","external_unverified":"declared_same_contract_unverified"}
-        if h["provenance"]!=permitted[payload["input_kind"]]:
-            raise ValueError("HTF history provenance mismatch")
-        available=stamp(datetime.fromisoformat(h["available_at"]))
-        if not origin<=available<=cut:raise ValueError("HTF history unavailable at decision")
-        plan=htf_history_plan(origin,h.get("nominal_prior_weekdays",5))
-        ranges=plan["ranges"]
-        rows=h["minutes"];parts=[];n=0
-        for start,end in ranges:
-            part=[]
-            for i in range(int((end-start)/timedelta(minutes=1))):
-                if n>=len(rows):raise ValueError("Missing HTF history minute")
-                r=rows[n];n+=1
-                if len(r)!=5 or stamp(datetime.fromisoformat(r[0]))!=start+timedelta(minutes=i):
-                    raise ValueError("HTF history gap or duplicate")
-                o,hi,lo,c=r[1:]
-                if any(type(v) is not int or v<=0 for v in (o,hi,lo,c)) or not lo<=min(o,c)<=max(o,c)<=hi:
-                    raise ValueError("Invalid HTF history OHLC ticks")
-                part.append(dict(timestamp=start+timedelta(minutes=i),open=o/4,high=hi/4,low=lo/4,close=c/4))
-            parts.append(part)
-        if n!=len(rows):raise ValueError("Unexpected HTF history suffix")
+        parts,plan=validate_htf_history(history,config_sha256=payload["config_sha256"],input_kind=payload["input_kind"],
+            feed_id=prefix_rows[0]["feed_id"],contract=prefix_rows[0]["contract"],origin=origin,cut=cut)
         parts[-1].extend(current)
-        scope=h["provenance"];history_hash=history["payload_sha256"]
+        scope=history["payload"]["provenance"];history_hash=history["payload_sha256"]
     variants={}
     for tf in TFS:
         for w in (1,2):

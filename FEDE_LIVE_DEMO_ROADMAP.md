@@ -128,3 +128,5 @@ Section 299: 51 paired post-roll NY AM archive windows, 10,710 minutes each, ide
 Section 300: 13 positive volume differences (+67 contracts) across 51 paired windows, Nov9 original ticks match 10s-derived OHLCV 210/210 vs baseline 209/210 (+7). Other nine discrepant dates lack ticks. 14 focused tests passed (3 new). No data correction, independent provider validation, new source evidence or live/demo authorization.
 
 Section 301: read-only capture --preflight and shared pre-SQLite startup checks, 17 focused tests passed (4 new). Local declarations/path/calendar/fault checks only, no history/DB content or native/provider/demo authentication. No full bridge rerun, actual capture or orders. Provider permission and source evidence blockers unchanged.
+
+Section 302: optional HTF history preflight shares main review validator, rejects malformed/foreign/future/incomplete packets before DB creation and checks digest on re-read; capture excludes history from cuts before declared availability. 21 focused tests passed (3 new). Declared availability and contract remain unverified externally; no native/live/demo or full bridge rerun. Matrix v94 unchanged.

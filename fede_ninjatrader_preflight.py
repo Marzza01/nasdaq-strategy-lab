@@ -3,7 +3,9 @@ from datetime import datetime
 from pathlib import Path
 from fede_live_observer import Observer
 from fede_live_market_calendar import review
-from fede_ninjatrader_spool import FEED,validate_permission,TransportIntegrityError
+from fede_ninjatrader_spool import FEED,validate_permission
+from fede_2026_model_review_contract import validate_htf_history
+from fede_local_journal_ui import strict_json
 from fede_2026_opportunity_ledger_review import clock
 
 ROOT=Path(__file__).resolve().parent
@@ -31,11 +33,20 @@ def inspect(*,day,session,contract,db,spool,permission_path,permission,now,histo
     if clock(datetime.fromisoformat(permission["expires_at"]))<o.end:
         blockers.append("declared_permission_expires_before_session_end")
     if now>=o.end and not paths["db"].exists():blockers.append("session_ended_without_existing_database")
+    history_hash=None;history_minutes=None;history_available_at=None
+    if history_path is not None:
+        history=strict_json(paths["history"].read_text(encoding="utf-8"))
+        parts,plan=validate_htf_history(history,config_sha256=o.config_sha256,input_kind="external_unverified",
+            feed_id=FEED,contract=contract,origin=o.prefix_start,cut=min(now,o.end))
+        history_hash=history["payload_sha256"];history_minutes=sum(map(len,parts))
+        history_available_at=history["payload"]["available_at"]
     phase="before_prefix" if now<o.prefix_start else "session_ended" if now>=o.end else "capture_interval"
     return dict(day=day.isoformat(),session=session,contract=contract,config_sha256=o.config_sha256,
         prefix_start=o.prefix_start.isoformat(),start=o.start.isoformat(),end=o.end.isoformat(),
         phase=phase,existing_database=paths["db"].exists(),history_file_present=history_path is not None,
-        history_content_validated=False,permission_declaration_checked=True,provider_entitlement_verified=False,
+        history_content_validated=history_hash is not None,history_sha256=history_hash,
+        history_minutes=history_minutes,history_declared_available_at=history_available_at,
+        permission_declaration_checked=True,provider_entitlement_verified=False,
         private_storage_and_cloud_sync_verified=False,native_exporter_verified=False,live_feed_authenticated=False,
         demo_account_verified=False,execution_authorized=False,blockers=blockers,
         local_startup_checks_passed=not blockers)

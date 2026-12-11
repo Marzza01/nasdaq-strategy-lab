@@ -7,6 +7,8 @@ from fede_live_transport_supervisor import Supervisor
 from fede_ninjatrader_spool import NinjaTraderSpool,FEED
 from fede_local_journal_ui import strict_json
 from fede_2026_model_review_contract import observer_m1_review
+from fede_2026_bound_context_review import digest
+from fede_2026_opportunity_ledger_review import clock
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -27,15 +29,21 @@ def main():
         return 0 if checked["local_startup_checks_passed"] else 2
     if not checked["local_startup_checks_passed"]:raise ValueError("Local startup blocked: "+",".join(checked["blockers"]))
     history=strict_json(a.htf_history.read_text(encoding="utf-8")) if a.htf_history else None
+    if a.htf_history is not None and (not isinstance(history,dict) or set(history)!={"payload","payload_sha256"}
+            or digest(history["payload"])!=checked["history_sha256"] or history["payload_sha256"]!=checked["history_sha256"]):
+        raise ValueError("HTF history changed after preflight")
     with ObserverStore(a.db,day=a.day,session=a.session,feed_id=FEED,contract=a.contract,input_kind="external_unverified") as s:
         transport=NinjaTraderSpool(s,a.spool,permission=permission,now=now)
         q=Supervisor(s,transport,now=now)
         for _ in range(a.steps):
             r=q.step()
             # Only ordinary accepted observations; recovered intervals are not timely decisions.
-            reviews=observer_m1_review(r["observation"],prefix_rows=s.observer.rows,htf_history=history) if r["status"]=="accepted" else []
+            reviews=[];history_at_cut=False
+            if r["status"]=="accepted":
+                history_at_cut=history is not None and clock(datetime.fromisoformat(history["payload"]["available_at"]))<=clock(datetime.fromisoformat(r["observation"]["payload"]["cut"]))
+                reviews=observer_m1_review(r["observation"],prefix_rows=s.observer.rows,htf_history=history if history_at_cut else None)
             print(json.dumps(dict(status=r["status"],accepted_bars=s.count,halt=s.halt,
-                m1_review_candidates=len(reviews),m1_source_selected=0,
+                m1_review_candidates=len(reviews),m1_source_selected=0,history_declared_available_at_cut=history_at_cut,
                 live_feed_authenticated=False,execution_authorized=False)),flush=True)
             if r["status"] in ("complete","calendar_blocked","manual_reconciliation_required","restart_required","session_ended_without_capture"):break
             time.sleep(.25)
