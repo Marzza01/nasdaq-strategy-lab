@@ -69,3 +69,29 @@ class PeriodTriggerTests(unittest.TestCase):
         bad=deepcopy(args);bad["htf_history"]["payload"]["minutes"].pop()
         with self.assertRaises(ValueError):from_observer(**bad)
         self.assertIsNone(from_observer(**dict(self.at["09:31"],htf_history=self.history))["snapshots"][C])
+
+    def test_integrated_projection_preserves_legacy(self):
+        from fede_2026_model_review_contract import observer_m1_review
+        from fede_2026_m1_trigger_session_context import from_observer as opening
+        args=dict(self.at["09:33"],htf_history=self.history)
+        inputs={k:v for k,v in args.items() if k!="record_id"}
+        legacy=observer_m1_review(**inputs)
+        integrated=observer_m1_review(**inputs,include_trigger_context=True)
+        self.assertEqual(legacy,[{k:v for k,v in r.items() if k not in ("expanded_opening_trigger_context","period_trigger_context")} for r in integrated])
+        for r in integrated:
+            q=dict(args,record_id=r["record_id"])
+            self.assertEqual(r["expanded_opening_trigger_context"],opening(**q))
+            self.assertEqual(r["period_trigger_context"],from_observer(**q))
+            self.assertFalse(r["execution_authorized"])
+            self.assertEqual(r["status"],"abstain_or_review")
+            self.assertNotIn("period_parts",r["htf_context"])
+        late=deepcopy(self.history);late["payload"]["available_at"]=args["output"]["payload"]["cut"]
+        late["payload_sha256"]=digest(late["payload"])
+        r=next(x for x in observer_m1_review(**dict(inputs,htf_history=late),include_trigger_context=True) if x["record_id"]==args["record_id"])
+        self.assertIsNone(r["expanded_opening_trigger_context"]["snapshots"][W]["geometry"])
+        self.assertIsNone(r["period_trigger_context"]["snapshots"][W]["inventory"])
+        self.assertTrue(all(v=="unresolved" for v in r["source_conditions"].values()))
+        for bad in (dict(inputs,htf_history=None,include_trigger_context=True),
+                    dict(inputs,prefix_rows=None,include_trigger_context=True),
+                    dict(inputs,include_trigger_context=1)):
+            with self.assertRaises(ValueError):observer_m1_review(**bad)

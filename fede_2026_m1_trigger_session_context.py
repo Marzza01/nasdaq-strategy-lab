@@ -5,6 +5,7 @@ from fede_historical_geometry import events
 from fede_2026_model_review_contract import (stamp,bound_minute_prefix,htf_context_geometry,m1_ifvg_chronology)
 from fede_2026_m1_session_opening_context import MIN,rebase,project
 from fede_2026_m1_objective_ladder import TRIGGERS
+from fede_2026_source_schedule import review_source_schedule
 
 def reconstruct(*,current_session,minute_prefix,cut,candidate,chronology,history_sha256,history_available_at):
     # Verify the complete supplied geometry first; all snapshots below recompute
@@ -20,6 +21,13 @@ def reconstruct(*,current_session,minute_prefix,cut,candidate,chronology,history
         t=stamp(datetime.fromisoformat(observed))
         if known>t:
             snaps[trigger]=dict(status="history_not_declared_available_at_trigger",cut=t.isoformat(),
+                geometry=None,snapshot_sha256=None)
+            continue
+        schedule=review_source_schedule(t)
+        decision_schedule=review_source_schedule(cut)
+        if (schedule["phase"]!="operating_window" or schedule["source_window"]!=decision_schedule["source_window"]
+                or schedule["ny_calendar_date"]!=decision_schedule["ny_calendar_date"]):
+            snaps[trigger]=dict(status="outside_current_source_window",cut=t.isoformat(),
                 geometry=None,snapshot_sha256=None)
             continue
         if t not in cache:

@@ -77,3 +77,26 @@ class TriggerSessionTests(unittest.TestCase):
         bad=deepcopy(args);bad["htf_history"]["payload"]["minutes"].pop()
         with self.assertRaises(ValueError):from_observer(**bad)
         with self.assertRaises(ValueError):from_observer(**dict(args,htf_history=None))
+
+    def test_preopening_wick_kept_without_opening_projection(self):
+        origin=datetime(2026,9,15,18,tzinfo=NY)
+        raw=contiguous(load(DATA),origin,1020)
+        bars=[Bar(b["timestamp"],b["open"],b["high"],b["low"],b["close"]) for b in raw[810:]]
+        ev=events(bars,60)
+        wick={e["reference_index"]:e for e in ev if e["kind"]=="ifvg_first_wick"}
+        close=next(e for e in ev if e["kind"]=="ifvg_first_strict_close" and e["reference_index"] in wick
+            and wick[e["reference_index"]]["index"]<119<=e["index"]<209)
+        idx=close["reference_index"];n=close["index"]+1;bars=bars[:n];raw=raw[:810+n]
+        cut=bars[-1].start+timedelta(minutes=1)
+        gap=next(e for e in ev if e["kind"]=="fvg_formed" and e["reference_index"]==idx)
+        ident=dict(gap_index=idx,side=close["side"],gap_formed_at=gap["available_at"],cut=cut.isoformat())
+        c=dict(identity=ident,record_id=digest(ident),gap=gap,comparators=["ifvg_first_strict_close"])
+        chrono=m1_ifvg_chronology(bars=bars,cut=cut,candidate=c)
+        result=reconstruct(current_session=raw,minute_prefix=bars,cut=cut,candidate=c,chronology=chrono,
+            history_sha256="fixture",history_available_at=bars[0].start.isoformat())
+        w,cl=(result["snapshots"][k] for k in (W,C))
+        self.assertEqual(w["status"],"outside_current_source_window")
+        self.assertEqual(w["cut"],chrono[W])
+        self.assertIsNone(w["geometry"])
+        self.assertEqual(cl["status"],"completed_prefix_geometry_only")
+        self.assertFalse(result["execution_authorized"])

@@ -696,13 +696,16 @@ def reconcile_observer_m1_position(*,output,prefix_rows,record_id,context_packet
         backtest_trade=False,live_order=False)
 
 
-def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
+def observer_m1_review(output,*,prefix_rows=None,htf_history=None,include_trigger_context=False):
     """Read-only M1 decision projection of a verified observer output.
 
     Geometry is evidence for review, not a source assertion. Does not modify
     the persisted observer schema or infer eligibility from a replay.
     """
     from fede_2026_bound_context_review import digest
+    if type(include_trigger_context) is not bool:raise ValueError("Boolean trigger context option required")
+    if include_trigger_context and (prefix_rows is None or htf_history is None):
+        raise ValueError("Trigger context requires bound prefix and history")
     if set(output)!={"payload","payload_sha256"} or digest(output["payload"])!=output["payload_sha256"]:
         raise ValueError("Observer payload integrity mismatch")
     p=output["payload"]
@@ -717,9 +720,10 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
         if obs["cadence"]!=60:continue
         minute_prefix=bound_minute_prefix(p,prefix_rows,obs["completed_bars"]) if obs["candidate_geometry"] and prefix_rows is not None else None
         htf=htf_context_geometry(payload=p,minute_prefix=minute_prefix,prefix_rows=prefix_rows,history=htf_history,
-            include_objectives=True,include_session_prefix=True) if minute_prefix is not None else None
+            include_objectives=True,include_session_prefix=True,include_period_parts=include_trigger_context) if minute_prefix is not None else None
         inventory=htf.pop("objective_inventory") if htf is not None else None
         session_prefix=htf.pop("session_prefix") if htf is not None else None
+        period_parts=htf.pop("period_parts",None) if htf is not None else None
         for c in obs["candidate_geometry"]:
             i=c["identity"]
             if (i["cadence"]!=60 or i["cut"]!=p["cut"] or
@@ -767,6 +771,18 @@ def observer_m1_review(output,*,prefix_rows=None,htf_history=None):
                 records[-1]["expanded_opening_context"]=expanded_opening(current_session=session_prefix,
                     minute_prefix=minute_prefix,cut=cut,candidate=c,chronology=chronology,
                     history_sha256=htf["history_sha256"],history_available_at=htf_history["payload"]["available_at"])
+                if include_trigger_context:
+                    from fede_2026_m1_trigger_session_context import reconstruct as opening_triggers
+                    from fede_2026_m1_period_trigger_context import reconstruct as period_triggers
+                    common=dict(cut=cut,history_sha256=htf["history_sha256"],
+                        history_available_at=htf_history["payload"]["available_at"])
+                    opening_snapshots=opening_triggers(current_session=session_prefix,minute_prefix=minute_prefix,
+                        candidate=c,chronology=chronology,**common)
+                    records[-1]["expanded_opening_trigger_context"]=dict(**opening_snapshots,
+                        observer_payload_sha256=output["payload_sha256"])
+                    records[-1]["period_trigger_context"]=period_triggers(parts=period_parts,origin=minute_prefix[0].start,
+                        chronology=chronology,record_id=c["record_id"],observer_payload_sha256=output["payload_sha256"],
+                        days=htf_history["payload"].get("nominal_prior_weekdays",5),**common)
     return records
 
 

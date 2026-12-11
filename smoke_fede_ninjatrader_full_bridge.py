@@ -14,7 +14,7 @@ from fede_2026_model_review_contract import observer_m1_review,htf_history_range
 from fede_2026_asia_pm_candidates import DATA,load,contiguous
 
 ROOT=Path(__file__).resolve().parent
-PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section289_2026-12-10.json"
+PUBLIC=ROOT/"reports/fede_ninjatrader_full_bridge_section296_2026-12-11.json"
 def build():
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
     if digest(m["rows"])!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
@@ -101,7 +101,7 @@ def build():
         actual={};candidates=Counter();m1=[]
         for n,r in enumerate(rows,1):
             p=r["payload"]
-            m1.extend(observer_m1_review(r,prefix_rows=inputs[:n],htf_history=history))
+            m1.extend(observer_m1_review(r,prefix_rows=inputs[:n],htf_history=history,include_trigger_context=True))
             if p["execution_authorized"] or p["trade_signal"] or p["live_feed_connected"]:raise ValueError("Invalid promotion")
             for x in p["observations"]:
                 k=(x["cadence"],p["cut"])
@@ -111,6 +111,25 @@ def build():
         if len(m1)!=candidates["60"] or len({x["record_id"] for x in m1})!=len(m1):raise ValueError("M1 candidate reconciliation")
         if any(x["status"]!="abstain_or_review" or x["source_model"] is not None or x["trade_signal"] for x in m1):
             raise ValueError("Invalid M1 promotion")
+    baseline=json.loads((ROOT/"reports/fede_ninjatrader_full_bridge_section289_2026-12-10.json").read_text(encoding="utf-8"))
+    legacy_digest=digest([{k:v for k,v in x.items() if k not in ("expanded_opening_trigger_context","period_trigger_context")} for x in m1])
+    if legacy_digest!=baseline["m1_review_sha256"] or final["head_sha256"]!=baseline["head_sha256"]:
+        raise ValueError("Previous projection or observer journal changed")
+    trigger_counts={}
+    for k in ("first_wick_observed_at","first_strict_close_observed_at"):
+        pairs=[(x["expanded_opening_trigger_context"]["snapshots"][k],x["period_trigger_context"]["snapshots"][k]) for x in m1]
+        if any((a is None)!=(b is None) or a is not None and (a["cut"]!=b["cut"] or
+                (a["status"]!=b["status"] and not (a["status"]=="outside_current_source_window" and
+                    b["status"]=="completed_prefix_geometry_only"))) for a,b in pairs):
+            raise ValueError("Trigger context divergence")
+        eligible=[(a,b) for a,b in pairs if a is not None and a["status"]=="completed_prefix_geometry_only"]
+        periods=[b for a,b in pairs if b is not None and b["status"]=="completed_prefix_geometry_only"]
+        trigger_counts[k]=dict(opening_snapshots=len(eligible),period_snapshots=len(periods),
+            outside_current_source_window=sum(a is not None and a["status"]=="outside_current_source_window" for a,b in pairs),
+            earlier_than_current=sum(not b["current_declaration_cut"] for b in periods),
+            prior_completed_sequence_records=sum(a["geometry"]["opening_sequence"]["summary"][k.removesuffix("_observed_at")]["all_completed_before_trigger_bar"]>0 for a,b in eligible),
+            period_reference_associations=dict(Counter(r["kind"] for b in periods for r in b["inventory"]["references"])),
+            period_overlap_associations=sum(r["reach"]["first_range_overlap_at"] is not None for b in periods for r in b["inventory"]["references"]))
     return dict(scope="offline historical fixture through file-spool supervisor and persistent observer",
         day=t.day.isoformat(),session=t.session,manifest_sha256=m["manifest_sha256"],
         tape_sha256=m["rows"][next(j for j,x in enumerate(m["rows"]) if x["day"]=="2026-09-16" and x["session"]=="NY_AM")]["30s_ohlc_sha256"],accepted_bars=420,historical_warmup_bars=240,
@@ -182,7 +201,8 @@ def build():
                 expanded_prior_completed_records=sum(x["expanded_opening_context"]["opening_sequence"]["summary"][k]["all_completed_before_trigger_bar"]>0 for x in m1),
                 expanded_pair_associations=sum(x["expanded_opening_context"]["opening_sequence"]["summary"][k]["pair_count"] for x in m1))
                 for k in ("first_wick","first_strict_close")}),
-        m1_review_sha256=digest(m1),m1_source_selected=0,
+        m1_review_sha256=digest(m1),legacy_projection_sha256=legacy_digest,legacy_projection_matches_section289=True,
+        integrated_trigger_counts=trigger_counts,m1_source_selected=0,
         recovery_hashes=[r["recovery_sha256"] for r in recovered],head_sha256=final["head_sha256"],
         actual_contract_authenticated=False,receipt_clock_simulated=True,fixture_files_generated_from_archive=True,
         native_exporter_compiled=False,ninjatrader_installed_or_running_verified=False,provider_entitlement_verified=False,
