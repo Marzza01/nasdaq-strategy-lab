@@ -17,6 +17,17 @@ SPEC=dict(version="M1_BRACKET_BASELINE_V1",eligibility_policy_sha256=POLICY_SHA2
     target="V1_selected_local_level_no_offset",management="fixed_bracket_no_be_no_partials",
     exit="existing_conservative_minute_replay",source_rule_confirmed=False)
 SPEC_SHA256=digest(SPEC)
+BE_SPEC=dict(version="M1_BRACKET_BE_V1",baseline_sha256=SPEC_SHA256,
+    intermediate="nearest_confirmed_local_pivot_strictly_between_decision_close_and_final_including_previously_reached",
+    activation="first_observed_touch_surviving_bar_then_next_bar",stop="actual_entry_price",
+    invalid_after_open="retain_fixed_bracket",no_intermediate="retain_fixed_bracket",
+    net_zero_guaranteed=False,source_rule_confirmed=False)
+BE_SPEC_SHA256=digest(BE_SPEC)
+
+def intermediate_level(ladder,final):
+    return min((l for l in ladder["levels"] if 0<l["distance_ticks"]<final["distance_ticks"]
+        and any(r["scope"]=="observer_prefix" for r in l["references"])),
+        key=lambda l:(l["distance_ticks"],l["level_id"]),default=None)
 FLAGS=dict(source_fidelity_certified=False,execution_authorized=False,trade_signal=False,
     backtest_trade=False,live_order=False)
 
@@ -29,7 +40,9 @@ def economics(equity_usd,risk_percent,commission_round_trip_usd,slippage_ticks_p
     if (fee*100).denominator!=1:raise ValueError("Commission must be whole cents")
     return eq,pct,fee,slip
 
-def _plan_and_replay(*,cut,side,close_ticks,stop_ticks,target_ticks,terms,bars):
+def _plan_and_replay(*,cut,side,close_ticks,stop_ticks,target_ticks,terms,bars,auto_be_ticks=None):
+    if auto_be_ticks is not None and (type(auto_be_ticks) is not int or auto_be_ticks<=0 or not 0<side*(auto_be_ticks-close_ticks)<side*(target_ticks-close_ticks)):
+        raise ValueError("Invalid declared intermediate level")
     eq,pct,fee,slip=terms;budget=eq*pct/100
     if type(side) is not int or side not in (-1,1) or any(type(x) is not int or x<=0 for x in (close_ticks,stop_ticks,target_ticks)):
         raise ValueError("Invalid tick geometry")
@@ -53,18 +66,24 @@ def _plan_and_replay(*,cut,side,close_ticks,stop_ticks,target_ticks,terms,bars):
     out["opening_implied_risk_usd_exact"]=str(opening_risk)
     if opening_risk>budget:return dict(out,status="opening_risk_exceeds_budget")
     # Replay validates contiguous bars through the source-window end.
+    auto=auto_be_ticks is not None and side*(auto_be_ticks-entry)>0
+    if auto_be_ticks is not None:
+        out["automatic_be_review"]=dict(intermediate_ticks=auto_be_ticks,
+            status="enabled" if auto else "not_between_actual_entry_and_target",source_rule_confirmed=False)
     result=replay_bracket(Bracket(cut,side,stop_ticks/4,target_ticks/4,slip,float(fee),contracts=n),
-        bars,clock_policy="source_2026_research")
+        bars,clock_policy="source_2026_research",**({"auto_be_price":auto_be_ticks/4} if auto else {}))
     if result["status"]!="simulated_bracket_scenario_only" or ticks(result["entry_price"])!=entry:
         raise ValueError("Replay entry mismatch")
     # No resizing with the realized opening price; gap losses can exceed planned risk.
     return dict(out,status="offline_bracket_scenario",scenario=result,
         initial_risk_not_maximum_loss=True)
 
-def run(*,output,prefix_rows,htf_history,bars,equity_usd,risk_percent,commission_round_trip_usd,slippage_ticks_per_side):
+def run(*,output,prefix_rows,htf_history,bars,equity_usd,risk_percent,commission_round_trip_usd,slippage_ticks_per_side,management="fixed"):
+    if management not in ("fixed","auto_be"):raise ValueError("Unknown management hypothesis")
+    spec_hash=SPEC_SHA256 if management=="fixed" else BE_SPEC_SHA256
     terms=economics(equity_usd,risk_percent,commission_round_trip_usd,slippage_ticks_per_side)
     choice=evaluate(output=output,prefix_rows=prefix_rows,htf_history=htf_history)
-    base=dict(spec_sha256=SPEC_SHA256,eligibility=choice,**FLAGS)
+    base=dict(spec_sha256=spec_hash,eligibility=choice,**FLAGS)
     eligible=[r for r in choice["results"] if r["scenario_eligible"]]
     if not eligible:return dict(base,status="no_eligible_scenario")
     if len(eligible)!=1:raise ValueError("Expected one candidate")
@@ -82,7 +101,12 @@ def run(*,output,prefix_rows,htf_history,bars,equity_usd,risk_percent,commission
     # Reject an unusable structural bracket before passing it to the binding helper.
     if stop<=0 or side*(close-stop)<=0:return dict(base,status="invalid_structural_stop")
     binding=bind_stop(inv,reference_id=ref["reference_id"],buffer_ticks=SPEC["buffer_ticks"],entry_ticks=close,stop_ticks=stop)
-    result=_plan_and_replay(cut=cut,side=side,close_ticks=close,stop_ticks=stop,target_ticks=target,terms=terms,bars=bars)
+    mid=intermediate_level(ladder,final) if management=="auto_be" else None
+    result=_plan_and_replay(cut=cut,side=side,close_ticks=close,stop_ticks=stop,target_ticks=target,terms=terms,bars=bars,
+        auto_be_ticks=close+side*mid["distance_ticks"] if mid is not None else None)
+    if management=="auto_be":
+        result["intermediate_level_id"]=mid["level_id"] if mid is not None else None
+        if mid is None:result["automatic_be_review"]=dict(status="no_intermediate_level",source_rule_confirmed=False)
     if "plan" in result and result["plan"]["contracts"]>0:
         eq,pct,fee,slip=terms
         schedule=review_source_schedule(cut)
@@ -97,7 +121,7 @@ def run(*,output,prefix_rows,htf_history,bars,equity_usd,risk_percent,commission
         plan=dict(context_sha256=h,known_at=cut,equity_usd=equity_usd,risk_percent=risk_percent,side=side,
             entry_reference=close/4,initial_stop=stop/4,contracts=result["plan"]["contracts"],
             entry_fee_per_contract=half_fee,exit_fee_per_contract=half_fee,
-            entry_slippage_ticks=slip,exit_slippage_ticks=slip,evidence_ref="offline_hypothesis:"+SPEC_SHA256)
+            entry_slippage_ticks=slip,exit_slippage_ticks=slip,evidence_ref="offline_hypothesis:"+spec_hash)
         review=review_observer_m1_risk(output=output,prefix_rows=prefix_rows,record_id=r["record_id"],
             context_packet=packet,plan=plan)["declared_risk_review"]
         if not review["planned_risk_within_cap"] or review["planned_total_risk_usd_exact"]!=result["plan"]["planned_total_risk_usd_exact"]:

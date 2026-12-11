@@ -150,3 +150,5 @@ Section 312: user-directed offline M1 policy V1 now separates discretionary engi
 Section 313: fixed-bracket offline baseline bound to V1 eligibility with structural stop, target, exact declared risk sizing and conservative replay. 34 focused tests (5 new); positive wiring uses mocked eligibility and synthetic future, Aug17 remains excluded. No BE/partial or cross-cut budget yet, no actual provider/demo or source promotion.
 
 Section 314: chronological offline budget one_daily/one_each_session, tested wins/losses and no-fill. 12 focused tests (3 new). Exposed Sep16 NY AM session 420 bars/28 candidates/22 cuts, zero V1 simulated positions; 17 late cuts, 2 no strict close, 3 reviewed/excluded. Fixed equity, five nominal days, actual dated contract/clock unverified, no full-day or independent performance claim.
+
+Section 315: opt-in automatic BE hypothesis bound to local intermediate level, next-bar activation, conservative stop and gap rules. 39 focused tests passed (6 new); fixed baseline unchanged by default. No historical BE result, automatic partials, source promotion or native/live/demo access.

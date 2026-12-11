@@ -101,7 +101,7 @@ def _exit_result(
     }
 
 
-def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_research") -> dict:
+def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_research", auto_be_price=None) -> dict:
     """Replay a fixed bracket or a separately evidenced manual BE scenario.
 
     Entry uses entry_reference_price when supplied, otherwise the first bar open,
@@ -150,7 +150,10 @@ def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_resea
     be_at, be_price = plan.break_even_trigger_at, plan.break_even_trigger_price
     if (be_at is None) != (be_price is None):
         raise ValueError("manual break-even requires both trigger timestamp and price")
-    be_trigger = ticks(be_price) if be_price is not None else None
+    auto_be=auto_be_price is not None
+    if auto_be and (be_at is not None or clock_policy!="source_2026_research"):
+        raise ValueError("Automatic BE requires separate source-2026 research mode")
+    be_trigger = ticks(auto_be_price) if auto_be else ticks(be_price) if be_price is not None else None
     if be_at is not None:
         if be_at.tzinfo is None or be_at.second or be_at.microsecond:
             raise ValueError("break-even trigger must be timezone-aware and minute aligned")
@@ -210,7 +213,7 @@ def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_resea
         adverse = l if side == 1 else h
         favorable = h if side == 1 else l
         trigger_touched = (
-            be_trigger is not None and ts == be_at
+            be_trigger is not None and not be_active and (auto_be or ts == be_at)
             and (favorable - be_trigger) * side >= 0
         )
         if (o - active_stop) * side <= 0:
@@ -238,6 +241,9 @@ def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_resea
             entry_reference=entry_reference,
             contracts=plan.contracts,
         )
+        if auto_be:
+            result.update(automatic_be_hypothesis=True,automatic_be_trigger_price=auto_be_price,
+                break_even_net_zero_guaranteed=False)
         if clock_policy == "source_2026_research":
             result.update(clock_policy=clock_policy,source_window=window,
                 execution_authorized=False,source_fidelity_certified=False,backtest_trade=False)
