@@ -81,11 +81,19 @@ def from_observer(*,output,prefix_rows,record_id,htf_history,include_reach=False
         raise ValueError("Period candidate identity mismatch")
     bars=bound_minute_prefix(p,prefix_rows,o["completed_bars"])
     h=htf_context_geometry(payload=p,minute_prefix=bars,prefix_rows=prefix_rows,history=htf_history,include_period_parts=True)
-    result=inventory(h["period_parts"],origin=bars[0].start,cut=stamp(datetime.fromisoformat(p["cut"])),
-        days=htf_history["payload"].get("nominal_prior_weekdays",5),include_reach=include_reach)
-    identity=dict(record_id=record_id,observer_payload_sha256=output["payload_sha256"],
-        history_sha256=h["history_sha256"],cut=result["cut"])
-    known=stamp(datetime.fromisoformat(htf_history["payload"]["available_at"]))
+    return bound_inventory(h["period_parts"],origin=bars[0].start,cut=stamp(datetime.fromisoformat(p["cut"])),
+        days=htf_history["payload"].get("nominal_prior_weekdays",5),include_reach=include_reach,
+        record_id=record_id,observer_payload_sha256=output["payload_sha256"],history_sha256=h["history_sha256"],
+        history_available_at=htf_history["payload"]["available_at"])
+
+
+def bound_inventory(parts,*,origin,cut,days,include_reach,record_id,observer_payload_sha256,history_sha256,history_available_at):
+    """Internal helper for already validated parts; no receipt authentication."""
+    known=stamp(datetime.fromisoformat(history_available_at))
+    if not origin<=known<=cut:raise ValueError("Period history unavailable at cutoff")
+    result=inventory(parts,origin=origin,cut=cut,days=days,include_reach=include_reach)
+    identity=dict(record_id=record_id,observer_payload_sha256=observer_payload_sha256,
+        history_sha256=history_sha256,cut=result["cut"])
     for r in result["references"]:
         r["geometry_available_at"]=r["available_at"]
         r["available_at"]=max(known,stamp(datetime.fromisoformat(r["available_at"]))).isoformat()

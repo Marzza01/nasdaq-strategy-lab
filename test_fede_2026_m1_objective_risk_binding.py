@@ -296,3 +296,64 @@ class ObjectiveBindingTests(unittest.TestCase):
         with ObserverStore(dest/NAMES[0],**CFG) as o,M1EvidenceStore(dest/NAMES[1],o) as e:
             self.assertEqual(e.history(),[row])
             self.assertFalse(e.history()[0]["result"]["execution_authorized"])
+
+    def test_weekly_dol_position_and_restore(self):
+        from datetime import datetime
+        from fede_2026_bound_context_review import digest
+        from fede_2026_model_review_contract import htf_history_ranges
+        from fede_2026_m1_period_liquidity import from_observer
+        from fede_m1_evidence_store import M1EvidenceStore
+        from fede_m1_evidence_backup import backup,restore,NAMES
+        args=deepcopy(self.args);f=self.fixture;origin=datetime.fromisoformat(self.rows[0]["start"])
+        hp=dict(config_sha256=f.output["payload"]["config_sha256"],input_kind="synthetic_test",
+            feed_id=CFG["feed_id"],contract=CFG["contract"],provenance="synthetic_test",
+            available_at=origin.isoformat(),prefix_start=origin.isoformat(),nominal_prior_weekdays=10,minutes=[])
+        for start,end in htf_history_ranges(origin,10):
+            for i in range((end-start)//timedelta(minutes=1)):
+                hp["minutes"].append([(start+timedelta(minutes=i)).isoformat(),400,500 if i==45 else 404,
+                    300 if i==90 else 396,400])
+        history=dict(payload=hp,payload_sha256=digest(hp))
+        base={k:args[k] for k in ("output","prefix_rows","record_id")}
+        inv=from_observer(**base,htf_history=history,include_reach=True)
+        side=args["plan"]["side"]
+        ref=next(r for r in inv["references"] if r["kind"]==("PWH" if side==-1 else "PWL"))
+        self.assertEqual(ref["period_dates"],["2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25"])
+        rr=next(r for r in observer_m1_review(**dict(output=args["output"],prefix_rows=args["prefix_rows"],htf_history=history))
+            if r["record_id"]==args["record_id"])
+        levels=rr["objective_ladders"][args["selection"]["trigger"]]["levels"]
+        args["selection"].update(history_sha256=history["payload_sha256"],final_level_id=levels[-1]["level_id"],
+            intermediate_level_id=None,contextual_dol_level_id=None,period_dol=dict(reference_id=ref["reference_id"],direction=-side))
+        risk=dict(f.anchor,**{k:v for k,v in args.items() if k not in ("output","prefix_rows")},htf_history=history)
+        with ObserverStore(f.parent,**CFG) as o,M1EvidenceStore(f.path,o) as e:
+            a=e.save(kind="objective_risk",expected_head=None,**risk)
+            pre=a["result"];roles=pre["objective_declaration"]["roles"]
+            self.assertEqual(pre["objective_declaration"]["period_contextual_dol"]["reference"],ref)
+            f.risk["plan"]=args["plan"];p=f.position(a);pos=p["position"]
+            pos["entry_fill"]["price"]=args["plan"]["entry_reference"]
+            pos["plan"].update(initial_stop=args["plan"]["initial_stop"],
+                final_target=roles["final"]["price_ticks"]/4,intermediate=None)
+            q=dict(risk,objective_binding_sha256=pre["objective_declaration_sha256"],
+                **{k:p[k] for k in ("position","position_binding","position_scope","post_ledger_inputs")})
+            b=e.save(kind="objective_position",expected_head=a["row_hash"],**q)
+            closed=deepcopy(q);pos=closed["position"];t=pos["as_of"]+timedelta(seconds=1)
+            pos["as_of"]=t;closed["post_ledger_inputs"]["as_of"]=t
+            pos["exit_fills"]=[dict(at=t,known_at=t,price=pos["plan"]["final_target"],
+                contracts=4,commission_usd="3",evidence_ref="synthetic")]
+            c=e.save(kind="objective_position",expected_head=b["row_hash"],**closed)
+            self.assertTrue(c["result"]["reported_budget_consumed"])
+            self.assertEqual(c["result"]["position_reconciliation"]["position_review"]["reported_remaining_contracts"],0)
+            archive=f.parent.with_name("weekly_dol.zip")
+            m=backup(store=e,destination=archive)
+            self.assertEqual(m["checkpoint"]["evidence_count"],3)
+        dest=f.parent.with_name("weekly_dol_restored")
+        self.assertEqual(restore(archive=archive,destination=dest),m)
+        with ObserverStore(dest/NAMES[0],**CFG) as o,M1EvidenceStore(dest/NAMES[1],o) as e:
+            from fede_live_observer_store import canonical
+            recovered=e.history()
+            self.assertEqual([x["row_hash"] for x in recovered],[x["row_hash"] for x in (a,b,c)])
+            # save returns native Python results; persisted rows are normalized JSON.
+            for saved,restored in zip((a,b,c),recovered):
+                self.assertEqual(digest(saved),digest(restored))
+                self.assertEqual(canonical(saved),canonical(restored))
+            self.assertEqual(recovered[-1]["result"]["objective_risk_review"]["objective_declaration"]["period_contextual_dol"]["reference"],ref)
+            self.assertFalse(recovered[-1]["result"]["execution_authorized"])
