@@ -126,3 +126,5 @@ Section 296: integrated optional opening/period trigger context, default project
 Section 299: 51 paired post-roll NY AM archive windows, 10,710 minutes each, identical OHLC and 808 wick/779 strict-close IFVG comparators. Volume differs in 13 minutes across 10 windows. Seven focused tests passed (3 new). Existing exposed archives, not authenticated independent feeds or source decisions; live/demo blockers unchanged.
 
 Section 300: 13 positive volume differences (+67 contracts) across 51 paired windows, Nov9 original ticks match 10s-derived OHLCV 210/210 vs baseline 209/210 (+7). Other nine discrepant dates lack ticks. 14 focused tests passed (3 new). No data correction, independent provider validation, new source evidence or live/demo authorization.
+
+Section 301: read-only capture --preflight and shared pre-SQLite startup checks, 17 focused tests passed (4 new). Local declarations/path/calendar/fault checks only, no history/DB content or native/provider/demo authentication. No full bridge rerun, actual capture or orders. Provider permission and source evidence blockers unchanged.
