@@ -33,7 +33,7 @@ def main():
     subs.add_parser("mt5-audit")
     q=subs.add_parser("estimate")
     q.add_argument("--symbol",required=True);q.add_argument("--start",required=True);q.add_argument("--end",required=True)
-    q.add_argument("--schema",choices=["trades","tbbo"],default="trades")
+    q.add_argument("--schema",choices=["trades","tbbo","ohlcv-1s","ohlcv-1m"],default="trades")
     a=p.parse_args()
     if a.command=="status":
         r={"mt5_package":bool(importlib.util.find_spec("MetaTrader5")),"databento_package":bool(importlib.util.find_spec("databento")),"databento_key_configured":bool(os.environ.get("DATABENTO_API_KEY"))}
