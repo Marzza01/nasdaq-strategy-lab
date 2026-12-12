@@ -1,0 +1,590 @@
+{
+  "section": 387,
+  "source_video_id": "IzV6U0RjU7k",
+  "scope": "archived_ASR_and_prior_visual_manifests",
+  "fresh_audio_review": false,
+  "fresh_frame_review": false,
+  "inputs": {
+    "FEDE_DEFINITIVE_2026_DESCRIPT_TRANSCRIPT_2026-12-05.md": "90d74398d93b65da2962a99a784b919ad08c3830fa085d9c5305ed59ef47fa50",
+    "reports/fede_definitive_2026_model_framework_poi_review_2026-12-04.json": "6129fa2dda129b538494d9e3a35fc5d3757eec2c817b37129786b819b4e042ee",
+    "reports/fede_definitive_2026_m1_ifvg_sequence_2026-12-08/manifest.json": "1fd23d4a3553a272ef4a3ec804f5e72417fdb57609e23bfed28f774caaf60092",
+    "Fede/Research_Package_v14/Docs Modelo de Fede/Fede_Methodology_Status_Matrix_v94_2026-12-10.md": "85175c07dea6227f3be9ebe0ee7cd10f27c1556eeaf414493f55927d53bbeeee",
+    "reports/fede_m1_offline_economic_batch_section386_2026-12-12.json": "be7d79a05bd22eb80c2ef5b9fe064be4d5f9d4b934d6a7c91af63aeeaf6a4342"
+  },
+  "anchors": {
+    "09:48": {
+      "line": 81,
+      "paragraph_sha256": "855c1dedd965d059baaaa89355e744ef55c4fae2c975339f91be401e4da4da63"
+    },
+    "10:02": {
+      "line": 83,
+      "paragraph_sha256": "71afa0387b1e9b45506271af477ac6776415edf325e580a242b24bd645d65e6d"
+    },
+    "10:28": {
+      "line": 85,
+      "paragraph_sha256": "47cdc58147784436c2c13119418ad61e28f3e4dd6a76ce4f0c61346b58b3d6c0"
+    },
+    "10:43": {
+      "line": 87,
+      "paragraph_sha256": "8b599f4ac4c6928f9ca9a46bab12d98ab03dc3a6229881e71f4e58b814d3fd39"
+    },
+    "13:12": {
+      "line": 105,
+      "paragraph_sha256": "cc38f5b9a92699e35a57b45a438da3c13366b0dc245071db640a84dc32ce0be7"
+    },
+    "13:28": {
+      "line": 107,
+      "paragraph_sha256": "45a38769f103e970f66d5637f039ac8fbbb51ca2670357542b5a1fe1c3bb1886"
+    },
+    "16:02": {
+      "line": 123,
+      "paragraph_sha256": "8d5105c610b0001ad45e4c802c5e774c869871e6f62a41d17bee23c472dbb046"
+    },
+    "16:21": {
+      "line": 125,
+      "paragraph_sha256": "d5cb77a22ea29d467e04bad204bfb67355683d51f66d6defbe81d533bf957d69"
+    },
+    "17:35": {
+      "line": 133,
+      "paragraph_sha256": "29200727b1a69fee16af198a5e3ad5c72257dff20a0e9adfdd8c14ca45477324"
+    },
+    "17:51": {
+      "line": 135,
+      "paragraph_sha256": "dbbaa24c0561d8ffd672a9c4527a1a7da4ccd281db8692fd81ead768d16389c9"
+    },
+    "18:07": {
+      "line": 137,
+      "paragraph_sha256": "7a12976aec9b90272796884d5edb54d304d0da10b913bda79e213eadd21f10b6"
+    },
+    "18:40": {
+      "line": 141,
+      "paragraph_sha256": "1070daa03f1d55b081617b237b7bdab2c7e09d4e1f649be3299ba32735927e99"
+    },
+    "19:11": {
+      "line": 145,
+      "paragraph_sha256": "1c265b458d31eba53256ceb0c98a0b5c8c1c3b279265b94bcb9423d400c74987"
+    },
+    "19:30": {
+      "line": 147,
+      "paragraph_sha256": "3325abb76d3e64d727e08582dcfb7bcd5bc08997ecfd8dbf8e457b909a67b82a"
+    },
+    "19:46": {
+      "line": 149,
+      "paragraph_sha256": "213730553afea65d2da5eb47e197238a7481a2de2beffab796c81827675ac6c6"
+    },
+    "20:05": {
+      "line": 151,
+      "paragraph_sha256": "03e04dd6f164f4dcf1eb6ecccdf208231cacfd9c2450aa340e48675ace311c3e"
+    },
+    "20:30": {
+      "line": 153,
+      "paragraph_sha256": "a63b7fbd50bde701d86a536513253a83e8f7be5c0813912a662434d889bc1519"
+    }
+  },
+  "policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+  "mode_specs": {
+    "fixed": "7f47f5b77478d91e7139307138daf9d1820eb67f92ec628fac0f26ece56eca7e",
+    "auto_be": "afb3ab21a8045b9365f88fcf617e95c5062c06890a229ac1b430bd33f5c266dd",
+    "partial_be": "4dc942ee0c7169ac885200a16d8f6db1a27549fd6d80c36b7c232dd657dd140f"
+  },
+  "reviewed_rules": [
+    {
+      "id": "opening",
+      "group": "policy",
+      "parameters": {
+        "opening_window_minutes": 30
+      },
+      "assessment": "example_only",
+      "anchors": [
+        "10:28",
+        "10:43"
+      ],
+      "boundary": "Early timing probable, not a fixed 30-minute veto.",
+      "acceptance_gate": "Adjudicate early and later M1 source examples.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "trigger",
+      "group": "policy",
+      "parameters": {
+        "trigger": "first_strict_close_observed_at"
+      },
+      "assessment": "example_only",
+      "anchors": [
+        "09:48",
+        "10:02",
+        "19:46"
+      ],
+      "boundary": "IFVG and candle-close entry narrated; exact gap boundary, body/wick and first eligible candle unresolved.",
+      "acceptance_gate": "Mark original gap and first wick/body close against entry.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "sequence",
+      "group": "policy",
+      "parameters": {
+        "sequence": "weak_bar_order",
+        "same_bar_order": "possible_not_proven"
+      },
+      "assessment": "example_only",
+      "anchors": [
+        "10:02",
+        "16:21",
+        "19:30"
+      ],
+      "boundary": "Manipulation, POI reaction and IFVG supported conceptually; weak same-bar order is not chronology proof.",
+      "acceptance_gate": "Adjudicate linked liquidity, contact, departure and trigger without inventing intrabar order.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "path",
+      "group": "policy",
+      "parameters": {
+        "path_anchor": "penetration_start",
+        "path_variant": "formation_bar",
+        "path_requirement": "candidate_included_no_remaining_opposing_strict_close_gaps"
+      },
+      "assessment": "example_only",
+      "anchors": [
+        "17:35",
+        "19:30"
+      ],
+      "boundary": "Unique FVG in worked examples; anchor, membership and no remaining uninverted gap engineered.",
+      "acceptance_gate": "Mark path endpoints and each gap from source.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "htf",
+      "group": "policy",
+      "parameters": {
+        "htf_anchor": "session18",
+        "htf_width": 1,
+        "htf_scope": "within",
+        "htf_alignment": "15m_directional_alignment_all_three_sufficient_higher_conflicts_reported"
+      },
+      "assessment": "engineering_constraint",
+      "anchors": [
+        "13:28",
+        "19:11"
+      ],
+      "boundary": "Top-down context and trend preference; mandatory 15m alignment and pivot formula not specified.",
+      "acceptance_gate": "Adjudicate trend and timeframe conflicts before setting a veto.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "target",
+      "group": "policy",
+      "parameters": {
+        "target": "nearest_unreached_local_confirmed_pivot"
+      },
+      "assessment": "example_only",
+      "anchors": [
+        "10:02",
+        "18:07"
+      ],
+      "boundary": "Clear target supported; nearest unreached local pivot not a source ranking.",
+      "acceptance_gate": "Compare source DOL/TP with available contextual levels.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "tie",
+      "group": "policy",
+      "parameters": {
+        "pair_tie_break": "latest_penetration_then_higher_poi_tf_then_stable_id",
+        "same_cut_tie_break": "lexicographic_record_id"
+      },
+      "assessment": "engineering_constraint",
+      "anchors": [
+        "13:12",
+        "16:02"
+      ],
+      "boundary": "Source permits multiple scenarios on a day; no lexicographic or pair ranking.",
+      "acceptance_gate": "Adjudicate simultaneous candidates or label deterministic ordering as engineering.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "stop",
+      "group": "bracket",
+      "parameters": {
+        "stop": "current_strict_close_bar_adverse_extreme",
+        "buffer_ticks": 1
+      },
+      "assessment": "example_only",
+      "anchors": [
+        "18:07"
+      ],
+      "boundary": "Stop above maximum illustrated; strict-close extreme and one-tick buffer not certified.",
+      "acceptance_gate": "Locate exact stop anchor and buffer from original chart.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "entry",
+      "group": "bracket",
+      "parameters": {
+        "entry": "next_bar_open_with_adverse_slippage_only_if_receipt_at_cut"
+      },
+      "assessment": "engineering_constraint",
+      "anchors": [
+        "19:46"
+      ],
+      "boundary": "Close narrated; next-bar open, receipt deadline and slippage experimental.",
+      "acceptance_gate": "Compare chart entry, narrated close and execution convention.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "sizing",
+      "group": "bracket",
+      "parameters": {
+        "quantity": "floor_at_decision_close_never_resize_using_future_open",
+        "reject_open": "invalid_bracket_or_initial_risk_over_budget"
+      },
+      "assessment": "engineering_constraint",
+      "anchors": [
+        "20:05"
+      ],
+      "boundary": "Risk band does not establish floor sizing at close or opening rejection.",
+      "acceptance_gate": "Verify sizing and order conventions separately.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "target_execution",
+      "group": "bracket",
+      "parameters": {
+        "target": "V1_selected_local_level_no_offset"
+      },
+      "assessment": "engineering_constraint",
+      "anchors": [
+        "10:02"
+      ],
+      "boundary": "Exact pivot and zero offset not stated.",
+      "acceptance_gate": "Confirm target and offset on source chart.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "fixed",
+      "group": "bracket",
+      "parameters": {
+        "management": "fixed_bracket_no_be_no_partials"
+      },
+      "assessment": "engineering_constraint",
+      "anchors": [
+        "17:51"
+      ],
+      "boundary": "Fixed bracket is a comparison mode, not universal source management.",
+      "acceptance_gate": "Document optional versus required management.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "exit",
+      "group": "bracket",
+      "parameters": {
+        "exit": "existing_conservative_minute_replay"
+      },
+      "assessment": "engineering_constraint",
+      "anchors": [],
+      "boundary": "Conservative minute replay is not actual execution.",
+      "acceptance_gate": "Verify native execution data and intrabar limitations.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "be",
+      "group": "be",
+      "parameters": {
+        "intermediate": "nearest_confirmed_local_pivot_strictly_between_decision_close_and_final_including_previously_reached",
+        "activation": "first_observed_touch_surviving_bar_then_next_bar",
+        "stop": "actual_entry_price",
+        "invalid_after_open": "retain_fixed_bracket",
+        "no_intermediate": "retain_fixed_bracket",
+        "net_zero_guaranteed": false
+      },
+      "assessment": "example_only",
+      "anchors": [
+        "17:51",
+        "18:07"
+      ],
+      "boundary": "Often moves stop to protective zone at first intermediate high/low; nearest pivot, next-bar activation and actual entry engineered.",
+      "acceptance_gate": "Adjudicate intermediate reference and modified stop across examples.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "partial",
+      "group": "partial",
+      "parameters": {
+        "quantity": "floor_half_initial_contracts",
+        "one_contract": "auto_be_only",
+        "exit": "intermediate_threshold_minus_adverse_slippage",
+        "same_bar_stop": "stop_first",
+        "remaining_stop": "entry_price_next_bar"
+      },
+      "assessment": "engineering_constraint",
+      "anchors": [],
+      "boundary": "Half floor, single-contract fallback and same-bar stop priority not established here.",
+      "acceptance_gate": "Find original partial-fill instructions and verify timing.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "risk",
+      "group": "cohort",
+      "parameters": {
+        "economics": {
+          "equity_usd": "10000",
+          "risk_percent": "0.5",
+          "commission_round_trip_usd": "1.50",
+          "slippage_ticks_per_side": 1
+        }
+      },
+      "assessment": "concept_supported",
+      "anchors": [
+        "20:05"
+      ],
+      "boundary": "0.5%-0.7% narrated; fixed 0.5%, 10000 equity and fees/slip experimental.",
+      "acceptance_gate": "Separate risk band from authorized cost evidence.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "frequency",
+      "group": "cohort",
+      "parameters": {
+        "budget_mode": "one_each_session"
+      },
+      "assessment": "concept_supported",
+      "anchors": [
+        "18:40",
+        "20:05",
+        "20:30"
+      ],
+      "boundary": "One daily or one each session if both traded; leave after TP/SL. Current mode conditional.",
+      "acceptance_gate": "Verify actual ledger consumption and day/session scope.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "history",
+      "group": "cohort",
+      "parameters": {
+        "nominal_prior_weekdays": 5,
+        "contract": "MNQZ2026",
+        "equity": "fixed_not_compounded",
+        "untouched_holdout": false
+      },
+      "assessment": "engineering_constraint",
+      "anchors": [
+        "13:28"
+      ],
+      "boundary": "Lookback, contract label, fixed equity and exposed archive not source rules.",
+      "acceptance_gate": "Authenticate data and freeze policy before independent holdout.",
+      "source_rule_certified": false
+    }
+  ],
+  "rule_counts": {
+    "example_only": 7,
+    "engineering_constraint": 9,
+    "concept_supported": 2
+  },
+  "mapped_parameters": 39,
+  "matrix_version": 94,
+  "matrix_rows": [
+    {
+      "component": "Horario NY AM y Asia PM",
+      "status": "SOURCE_CLOCK_VERIFIED",
+      "next_gate": "INTEGRATION",
+      "next_action": "Conciliar presupuesto y ejecuciones con evidencia independiente; no promover reservas ni decisiones retrospectivas."
+    },
+    {
+      "component": "Geometr?a FVG / IFVG",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Cotejar segundo contexto HTF 8S2r0eqPt4g 620-654s y anclar FVG exacto de reentrada; resolver seleccion y umbral por modelo 2026."
+    },
+    {
+      "component": "Liquidez externa/interna y sweeps",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Adjudicar referencia, sweep/reclaim y orden disponible al corte."
+    },
+    {
+      "component": "Swings, BOS/MSS/CHoCH",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Resolver swing protegido, BOS/MSS y desplazamiento por ejemplo."
+    },
+    {
+      "component": "HTF y Daily Bias",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Adjudicar ancla, sesgo y DOL sin imponer f?rmula universal."
+    },
+    {
+      "component": "SMT NQ/ES",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Determinar pares, expiraci?n y uso por modelo."
+    },
+    {
+      "component": "CISD",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Confirmar ancla y necesidad en 2026."
+    },
+    {
+      "component": "POI FVG, ciclo de vida y reacci?n",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Adjudicar zona, reacci?n y tiempo nativo."
+    },
+    {
+      "component": "OB, Breaker, Reject Block",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Resolver OB/Breaker/Reject y su invalidaci?n visual."
+    },
+    {
+      "component": "VPR/BPR",
+      "status": "BLOCKED_SOURCE",
+      "next_gate": "SOURCE",
+      "next_action": "Resolver t?rmino y formaci?n hist?rica; no bloquear ruta 2026 por dependencia no demostrada."
+    },
+    {
+      "component": "Recorrido y FVG ?nico",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Adjudicar tramo y gap ?nico."
+    },
+    {
+      "component": "Objetivo final/intermedio",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Seleccionar DOL/TP contextual con evidencia."
+    },
+    {
+      "component": "M1 manipulaci?n",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Adjudicar manipulaci?n, liquidez e IFVG."
+    },
+    {
+      "component": "M2 continuaci?n",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Adjudicar continuidad y elegibilidad previa M1."
+    },
+    {
+      "component": "M3 retroceso",
+      "status": "PARTIAL",
+      "next_gate": "DATA",
+      "next_action": "Obtener datos autorizados 30s equivalentes al ejemplo original y reconciliar."
+    },
+    {
+      "component": "Precedencia y abstenci?n",
+      "status": "MANUAL_REVIEW_IMPLEMENTED",
+      "next_gate": "SOURCE",
+      "next_action": "Adjudicar historial completo y fallback sin inferir no-entry."
+    },
+    {
+      "component": "SL y TP",
+      "status": "MANUAL_REVIEW_IMPLEMENTED",
+      "next_gate": "SOURCE",
+      "next_action": "Confirmar buffer, objetivo y calidad; no elegir por rendimiento."
+    },
+    {
+      "component": "Sizing y costes MNQ",
+      "status": "MANUAL_REVIEW_IMPLEMENTED",
+      "next_gate": "DATA",
+      "next_action": "Conciliar costes/margen y registros autorizados; no requiere cuenta real para c?lculo local."
+    },
+    {
+      "component": "Market/limit y parciales",
+      "status": "MANUAL_REVIEW_IMPLEMENTED",
+      "next_gate": "INTEGRATION",
+      "next_action": "Completar interfaz y respaldo del diario complementario; confirmar politica fuente de entrada y gestion aparte."
+    },
+    {
+      "component": "BE y modificaci?n de stop",
+      "status": "MANUAL_REVIEW_IMPLEMENTED",
+      "next_gate": "SOURCE",
+      "next_action": "Confirmar BE, parciales y reentrada por fuente."
+    },
+    {
+      "component": "Datos subminuto",
+      "status": "PARTIAL",
+      "next_gate": "DATA",
+      "next_action": "Conseguir feed original y validar 30s sin fabricar barras."
+    },
+    {
+      "component": "Riesgo de sesi?n y guardrails",
+      "status": "PARTIAL",
+      "next_gate": "INTEGRATION",
+      "next_action": "Puente de fills parciales conserva consumo declarado de una operacion; falta evidencia independiente de ejecucion y cobertura por cuenta."
+    },
+    {
+      "component": "Motor B-2026",
+      "status": "BLOCKED_INTEGRATION",
+      "next_gate": "DEPENDENCY",
+      "next_action": "Dependencia externa: acceso nativo y permiso de uso; no activar prueba aun. Priorizar cierre M1 mientras se resuelve acceso."
+    },
+    {
+      "component": "Validaci?n de rendimiento",
+      "status": "BLOCKED_INTEGRATION",
+      "next_gate": "DEPENDENCY",
+      "next_action": "Congelar reglas/costes y usar muestra independiente tras resolver fuente."
+    },
+    {
+      "component": "Variantes hist?ricas 2024/2025",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Resolver excepciones y no transferir autom?ticamente a 2026."
+    },
+    {
+      "component": "Equilibrium, quarter theory, Midnight Open",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Confirmar configuraci?n de cada herramienta e indicador propietario."
+    },
+    {
+      "component": "Noticias, disciplina, journal y plan",
+      "status": "PARTIAL",
+      "next_gate": "SOURCE",
+      "next_action": "Confirmar significado original de RRR, reloj y rutina; no inferir equivalencia del software propietario. Incorporar interfaz y respaldo del complemento antes de considerar paridad local completa."
+    },
+    {
+      "component": "Software hist?rico y copia de cuentas",
+      "status": "DOCUMENTED_ONLY",
+      "next_gate": "SOURCE",
+      "next_action": "Identificar herramientas/presets exactos; no contratar servicios."
+    }
+  ],
+  "matrix_status_counts": {
+    "SOURCE_CLOCK_VERIFIED": 1,
+    "PARTIAL": 18,
+    "BLOCKED_SOURCE": 1,
+    "MANUAL_REVIEW_IMPLEMENTED": 5,
+    "BLOCKED_INTEGRATION": 2,
+    "DOCUMENTED_ONLY": 1
+  },
+  "matrix_status_changes": 0,
+  "clock_note": "Framework 08:00-09:30 ambiguous; ASR describes night; prior confirmed Asia PM 20:00-21:30 schedule retained, no fresh visual verification.",
+  "ifvg_boundary": {
+    "reviewed_samples": 26,
+    "invalidation_rule_status": "unresolved_body_vs_wick",
+    "exact_gap_boundaries_verified": false,
+    "first_eligible_candle_verified": false
+  },
+  "poi_boundary": {
+    "explicit_poi": "FVG is the explicit POI example in this video; speaker uses Spanish phrase 'punto de inter\u00e9s'.",
+    "entry_trigger": "IFVG after price invalidates an FVG rather than respecting it.",
+    "target": "Unfilled FVG/POI areas.",
+    "unique_path_example": "One unique FVG on the path to the target in Model 2.",
+    "ranked_hierarchy": "not_provided",
+    "missing_rankings": [
+      "FVG vs Order Block",
+      "FVG vs Breaker",
+      "multiple FVG selection beyond the one-unique-path example"
+    ],
+    "version_boundary": "The video does not authorize importing older OB/Breaker/CISD/SMT/BOS/CHoCH filters as mandatory 2026 confluences."
+  },
+  "official_economics_sha256": "102970ed2423af18e728d2939e10e5423b2cb27d17c116533616e629e21bdc3c",
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "official_results_changed": false
+}
