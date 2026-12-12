@@ -137,7 +137,11 @@ def build():
 def load_request(path):
     with Path(path).open("rb") as f:raw=f.read(4*1024*1024+1)
     if len(raw)>4*1024*1024:raise ValueError("Request too large")
-    q=strict_json(raw.decode("utf-8-sig"))
+    return decode_request(strict_json(raw.decode("utf-8-sig")))
+
+def decode_request(raw):
+    from copy import deepcopy
+    q=deepcopy(raw)
     if not isinstance(q,dict) or set(q)!={"bars","cut","side","selection","context"}:raise ValueError("Exact request required")
     q["cut"]=datetime.fromisoformat(q["cut"])
     for b in q["bars"]:b["timestamp"]=datetime.fromisoformat(b["timestamp"])
