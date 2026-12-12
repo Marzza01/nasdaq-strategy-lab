@@ -70,6 +70,100 @@ class IntegratedJournalUI(ReviewJournalUI):
         self.m1_choice=tk.StringVar(root)
         self.m1_box=ttk.Combobox(page,textvariable=self.m1_choice,state="readonly");self.m1_box.pack(fill="x")
         self.m1_output=self.text_panel(page,readonly=True)
+        self.october_path=None
+        page=ttk.Frame(self.tabs,padding=10);self.tabs.add(page,text="Expedientes octubre")
+        ttk.Label(page,text="Perfil independiente. Datos y expedientes privados; sin resultados combinados con agosto.").pack(anchor="w")
+        actions=ttk.Frame(page);actions.pack(fill="x",pady=6)
+        for label,fn in (("Abrir",self.open_october),("Crear",self.create_october),("Guardar JSON",self.save_october),("Actualizar",self.refresh_october),("Ver",self.show_october),("Exportar",self.export_october)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+        self.october_choice=tk.StringVar(root)
+        self.october_box=ttk.Combobox(page,textvariable=self.october_choice,state="readonly");self.october_box.pack(fill="x")
+        self.october_output=self.text_panel(page,readonly=True)
+        actions=ttk.Frame(page);actions.pack(fill="x",pady=6)
+        for label,fn in (("Respaldar privado",self.backup_october),("Verificar respaldo",self.verify_october),("Restaurar a archivo nuevo",self.restore_october)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+
+    def load_october_path(self,path,create=False):
+        from fede_october_dossier413 import OctoberStore
+        p=Path(path).resolve()
+        if create:
+            write_new(p,b"")
+            try:
+                with OctoberStore(p,create=True) as store:rows=store.history()
+            except BaseException:p.unlink(missing_ok=True);raise
+        else:
+            with OctoberStore(p) as store:rows=store.history()
+        self.october_path=p
+        return self.show_october_rows(rows)
+
+    def show_october_rows(self,rows):
+        values=[r["row_hash"] for r in rows]
+        self.october_box.configure(values=values);self.october_choice.set(values[-1] if values else "")
+        self.put(self.october_output,pretty(dict(database=str(self.october_path),head=values[-1] if values else None,
+            revisions=[dict(dossier_id=r["dossier_id"],revision=r["revision"],row_hash=r["row_hash"]) for r in rows])))
+        return rows
+
+    def open_october(self):
+        p=filedialog.askopenfilename(parent=self.root,filetypes=[("SQLite","*.db *.sqlite3"),("Todos","*")])
+        if p:return self.load_october_path(p)
+
+    def create_october(self):
+        p=filedialog.asksaveasfilename(parent=self.root,defaultextension=".sqlite3")
+        if p:return self.load_october_path(p,create=True)
+
+    def require_october(self):
+        if self.october_path is None:raise ValueError("Abra o cree una base de octubre")
+        return self.october_path
+
+    def refresh_october(self):
+        from fede_october_dossier413 import OctoberStore
+        with OctoberStore(self.require_october()) as store:rows=store.history()
+        return self.show_october_rows(rows)
+
+    def save_october_path(self,path):
+        from fede_october_dossier413 import OctoberStore,read_json
+        with OctoberStore(self.require_october()) as store:
+            r=store.save(read_json(path));rows=store.history()
+        self.show_october_rows(rows);self.october_choice.set(r["row_hash"])
+        self.put(self.october_output,pretty(r["result"]));return r
+
+    def save_october(self):
+        p=filedialog.askopenfilename(parent=self.root,filetypes=[("JSON","*.json")])
+        if p:return self.save_october_path(p)
+
+    def show_october(self):
+        from fede_october_dossier413 import OctoberStore
+        with OctoberStore(self.require_october()) as store:rows=store.history()
+        r=next((r for r in rows if r["row_hash"]==self.october_choice.get()),None)
+        if r is None:raise ValueError("Seleccione una revision")
+        self.put(self.october_output,pretty(r["result"]));return r
+
+    def export_october(self):
+        from fede_october_dossier413 import OctoberStore
+        p=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json")
+        if p:
+            with OctoberStore(self.require_october()) as store:return store.export(self.october_choice.get(),p)
+
+    def backup_october(self):
+        from fede_october_dossier413 import backup
+        p=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json")
+        if p:
+            r=backup(self.require_october(),p);self.put(self.october_output,pretty(dict(revisions=len(r["rows"]),archive_sha256=r["archive_sha256"],encrypted=False)));return r
+
+    def verify_october(self):
+        from fede_october_dossier413 import verify_archive
+        p=filedialog.askopenfilename(parent=self.root,filetypes=[("JSON","*.json")])
+        if p:
+            r=verify_archive(p);self.put(self.october_output,pretty(dict(revisions=len(r["rows"]),archive_sha256=r["archive_sha256"],encrypted=False)));return r
+
+    def restore_october(self):
+        from fede_october_dossier413 import restore
+        p=filedialog.askopenfilename(parent=self.root,filetypes=[("JSON","*.json")])
+        if p:
+            dest=filedialog.asksaveasfilename(parent=self.root,defaultextension=".sqlite3")
+            if dest:
+                r=restore(p,dest);self.load_october_path(dest);return r
+
 
 
 

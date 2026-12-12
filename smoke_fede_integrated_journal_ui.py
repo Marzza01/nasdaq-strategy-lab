@@ -21,7 +21,7 @@ def main():
             root=tk.Tk();root.withdraw()
             try:
                 ui=IntegratedJournalUI(root,j,ChartAssets(assets),o,companion_path=comp,legacy_path=old,assets_path=assets)
-                root.update_idletasks();assert len(ui.tabs.tabs())==10
+                root.update_idletasks();assert len(ui.tabs.tabs())==11
                 ui.refresh_partial();assert not comp.exists()
                 ui.load_partial(f);assert ui.save_partial()["revision"]==1
                 record["events"].append(event(5,"exit",104,1));record["as_of"]+=timedelta(seconds=1)
@@ -95,6 +95,23 @@ def main():
 
 
                 finally:ef.doCleanups()
+                from test_fede_october_bound_management412 import packet as october_packet
+                from fede_october_dossier413 import OctoberStore
+                august_before=j.list_records()
+                octdb=p/"october.sqlite3";assert ui.load_october_path(octdb,create=True)==[]
+                req=p/"october-request.json";req.write_text(canonical(dict(dossier_id="october-1",expected_head=None,request=october_packet())),encoding="utf-8")
+                october=ui.save_october_path(req);assert ui.show_october()==october
+                archive=p/"october-backup.json"
+                with patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(archive)):om=ui.backup_october()
+                with patch("fede_integrated_journal_ui.filedialog.askopenfilename",return_value=str(archive)):assert ui.verify_october()==om
+                restored=p/"october-restored.sqlite3"
+                with patch("fede_integrated_journal_ui.filedialog.askopenfilename",return_value=str(archive)),patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(restored)):assert ui.restore_october()==om
+                assert ui.show_october()==october
+                exported=p/"october-export.json"
+                with patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(exported)):assert ui.export_october()==october
+                assert loads(exported.read_text(encoding="utf-8"))==october
+                with OctoberStore(octdb) as store:assert store.history()==[october]
+                assert j.list_records()==august_before
                 print("Integrated native Tk smoke PASS",tk.TkVersion,flush=True)
             finally:root.destroy()
 if __name__=="__main__":main()
