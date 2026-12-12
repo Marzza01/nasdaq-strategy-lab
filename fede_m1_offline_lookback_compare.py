@@ -62,7 +62,7 @@ def check_history_bindings(windows,snap):
     if len(expected)!=snap["count"] or any(expected.get(r["cut"])!=r["history_sha256"] for r in snap["rows"]):
         raise ValueError("History binding mismatch")
 
-def compare_decisions(before,after,cuts):
+def compare_decisions(before,after,cuts,*,include_result_hashes=False):
     """Match candidate IDs only within the same observer payload and cutoff."""
     left={r["cut"]:r for r in before if r["cut"] in cuts}
     right={r["cut"]:r for r in after if r["cut"] in cuts}
@@ -87,6 +87,9 @@ def compare_decisions(before,after,cuts):
             transitions["eligible" if u["scenario_eligible"] else "excluded", "eligible" if v["scenario_eligible"] else "excluded"]+=1
             details.append(dict(cut=cut,record_id=rid,before_eligible=u["scenario_eligible"],after_eligible=v["scenario_eligible"],
                 removed_exclusions=gone,added_exclusions=new,before_htf=u["htf_states"],after_htf=v["htf_states"]))
+            if include_result_hashes:
+                details[-1].update(before_result_sha256=digest(u),after_result_sha256=digest(v),
+                    before_exclusions=u["exclusions"],after_exclusions=v["exclusions"])
     return dict(matched_candidates=len(details),transitions={"_to_".join(k):v for k,v in transitions.items()},
         removed_exclusions=dict(removed),added_exclusions=dict(added),unpaired_budget_cuts=blocked,records=details)
 
@@ -138,7 +141,8 @@ def build(*,spec=SPEC,include_transitions=False):
         live_feed_connected=False,demo_connected=False,**FLAGS)
     if include_transitions:
         cuts={r["cut"] for a,b in pairs for r in a["review_hashes"]}
-        result["candidate_comparison"]=compare_decisions(decision_rows["5"],decision_rows["10"],cuts)
+        result["candidate_comparison"]=compare_decisions(decision_rows["5"],decision_rows["10"],cuts,
+            include_result_hashes=spec.get("include_candidate_result_hashes",False))
     return result
 
 if __name__=="__main__":
