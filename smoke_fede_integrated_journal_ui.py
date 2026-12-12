@@ -21,7 +21,7 @@ def main():
             root=tk.Tk();root.withdraw()
             try:
                 ui=IntegratedJournalUI(root,j,ChartAssets(assets),o,companion_path=comp,legacy_path=old,assets_path=assets)
-                root.update_idletasks();assert len(ui.tabs.tabs())==12
+                root.update_idletasks();assert len(ui.tabs.tabs())==13
                 ui.refresh_partial();assert not comp.exists()
                 ui.load_partial(f);assert ui.save_partial()["revision"]==1
                 record["events"].append(event(5,"exit",104,1));record["as_of"]+=timedelta(seconds=1)
@@ -124,6 +124,24 @@ def main():
                 m2restore=p/"m2-restored.sqlite3"
                 with patch("fede_m2_dossier_panel.filedialog.askopenfilename",return_value=str(m2archive)),patch("fede_m2_dossier_panel.filedialog.asksaveasfilename",return_value=str(m2restore)):assert panel.restore()==am2
                 assert panel.show()==m2
+                with OctoberStore(octdb) as store:assert store.history()==[october]
+                assert j.list_records()==august_before
+                from test_fede_m3_dossier420 import request as m3_request
+                from fede_m3_dossier420 import M3Store
+                panel=ui.m3_panel;db3=p/"m3.sqlite3";assert panel.load_path(db3,create=True)==[]
+                rq3=p/"m3-request.json";rq3.write_text(canonical(dict(dossier_id="m3-1",expected_head=None,request=m3_request())),encoding="utf-8")
+                m3=panel.save_path(rq3);assert panel.show()==m3
+                ck3=panel.source_list();assert len(ck3["conditions"])==7 and not ck3["data"]["trigger_present"]
+                assert "native_30s_prefix_unavailable" in ck3["geometry_blockers"]
+                exp3=p/"m3-list.json"
+                with patch("fede_m2_dossier_panel.filedialog.asksaveasfilename",return_value=str(exp3)):assert panel.export_list()==ck3
+                m3archive=p/"m3-archive.json"
+                with patch("fede_m2_dossier_panel.filedialog.asksaveasfilename",return_value=str(m3archive)):am3=panel.backup()
+                with patch("fede_m2_dossier_panel.filedialog.askopenfilename",return_value=str(m3archive)):assert panel.verify()==am3
+                m3restore=p/"m3-restored.sqlite3"
+                with patch("fede_m2_dossier_panel.filedialog.askopenfilename",return_value=str(m3archive)),patch("fede_m2_dossier_panel.filedialog.asksaveasfilename",return_value=str(m3restore)):assert panel.restore()==am3
+                assert panel.show()==m3
+                with M2Store(db2) as store:assert store.history()==[m2]
                 with OctoberStore(octdb) as store:assert store.history()==[october]
                 assert j.list_records()==august_before
                 print("Integrated native Tk smoke PASS",tk.TkVersion,flush=True)

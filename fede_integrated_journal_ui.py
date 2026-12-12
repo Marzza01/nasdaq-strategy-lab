@@ -83,8 +83,9 @@ class IntegratedJournalUI(ReviewJournalUI):
         for label,fn in (("Respaldar privado",self.backup_october),("Verificar respaldo",self.verify_october),("Restaurar a archivo nuevo",self.restore_october)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
 
-        from fede_m2_dossier_panel import M2Panel
+        from fede_m2_dossier_panel import M2Panel,M3Panel
         self.m2_panel=M2Panel(self)
+        self.m3_panel=M3Panel(self)
 
     def load_october_path(self,path,create=False):
         from fede_october_dossier413 import OctoberStore
