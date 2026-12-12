@@ -1,0 +1,193 @@
+{
+  "version": "M1_CUMULATIVE_TRANSITIONS_342",
+  "source_reports": [
+    {
+      "section": 326,
+      "report_sha256": "1dc31d1ab53b5b5886ae9eed9c6aa38fa7a0e4849d091c149cc409a42619066e",
+      "matched_windows": 2,
+      "candidate_transitions_available": false
+    },
+    {
+      "section": 327,
+      "report_sha256": "3378326d6f5c7d799c8e6f8ca6c93e2d86cca791104b1d1d381b17c8ce7a8520",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 329,
+      "report_sha256": "ce7ab23185bdcb7fb0bec5b4c504ccb725a854738482225c8c1a7efc8d870064",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 330,
+      "report_sha256": "b1b7d5687e58f5bf5d66f84c664295fbc594934d64673ca7938942d72509a886",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 332,
+      "report_sha256": "5f25a9a287c58b58106e145916665ada32af845dde2715811e1f19de5b15e4c1",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 333,
+      "report_sha256": "35cfe16a7fb4fc337bd3173fa32393911ed72bce332afec4b4f52ec07b89f69e",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 334,
+      "report_sha256": "33eba0d93f094102a2cf3dcb644cf41693a77a4ce8932c7b9724d0f32183a4a2",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 335,
+      "report_sha256": "12f92148fe85db2c2302c175ff1f6fe3aa9c5be37cf894b854b394261ce78ecd",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 336,
+      "report_sha256": "bae5da8c2a66a869f296b711134e4b55a1ae65e88d4285cde694e2ed3fe3e577",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 337,
+      "report_sha256": "55687653bc452be1c68692c2ae434d5d939c45a85fbc0d73e70159fc09e11ec2",
+      "matched_windows": 1,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 338,
+      "report_sha256": "619c625cd38583b8b4cdaf0f9aa3d37bdcbdaca036fe1e47f9d48b86c6cf67e7",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 339,
+      "report_sha256": "a507a0fa8ee916421ddf9eaa02e2c2a80cf3a51661207a41b3dd263f71e2b3ff",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 340,
+      "report_sha256": "a3559762bb5bac08d5648f917636edff9927d1bdf81feb2f354040c826fb4801",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 341,
+      "report_sha256": "3647422677d5afe5164f5566cd51f196141aa5d3adfa59f57cf445ba6dd4923f",
+      "matched_windows": 1,
+      "candidate_transitions_available": true
+    },
+    {
+      "section": 342,
+      "report_sha256": "59f02e594e6f34762225deb926096d4f08d37dd0a94eef05ad8f8bf84cdf89ca",
+      "matched_windows": 2,
+      "candidate_transitions_available": true
+    }
+  ],
+  "matched_windows": 28,
+  "windows_with_candidate_transitions": 26,
+  "windows_without_candidate_transitions": [
+    {
+      "section": 326,
+      "windows": [
+        [
+          "2026-10-08",
+          "NY_AM"
+        ],
+        [
+          "2026-10-08",
+          "ASIA_PM"
+        ]
+      ]
+    }
+  ],
+  "decision_cuts": 118,
+  "matched_candidate_observations": 150,
+  "transitions": {
+    "excluded_to_excluded": 143,
+    "eligible_to_eligible": 7
+  },
+  "removed_exclusions": {
+    "htf_context_insufficient": 21
+  },
+  "added_exclusions": {
+    "15m_direction_not_aligned": 18
+  },
+  "paired_htf_changes": {
+    "htf_removed_with_direction_added": 18,
+    "htf_removed_without_direction_added": 3
+  },
+  "unpaired_budget_cuts": [
+    {
+      "section": 327,
+      "cut": "2026-10-13T00:06:00+00:00",
+      "before": "budget_consumed",
+      "after": "budget_consumed"
+    },
+    {
+      "section": 327,
+      "cut": "2026-10-13T00:15:00+00:00",
+      "before": "budget_consumed",
+      "after": "budget_consumed"
+    },
+    {
+      "section": 327,
+      "cut": "2026-10-13T00:18:00+00:00",
+      "before": "budget_consumed",
+      "after": "budget_consumed"
+    },
+    {
+      "section": 327,
+      "cut": "2026-10-13T00:24:00+00:00",
+      "before": "budget_consumed",
+      "after": "budget_consumed"
+    },
+    {
+      "section": 327,
+      "cut": "2026-10-13T00:25:00+00:00",
+      "before": "budget_consumed",
+      "after": "budget_consumed"
+    },
+    {
+      "section": 330,
+      "cut": "2026-10-15T00:22:00+00:00",
+      "before": "budget_consumed",
+      "after": "budget_consumed"
+    },
+    {
+      "section": 330,
+      "cut": "2026-10-15T00:25:00+00:00",
+      "before": "budget_consumed",
+      "after": "budget_consumed"
+    },
+    {
+      "section": 332,
+      "cut": "2026-10-16T00:22:00+00:00",
+      "before": "budget_consumed",
+      "after": "budget_consumed"
+    },
+    {
+      "section": 334,
+      "cut": "2026-09-21T00:18:00+00:00",
+      "before": "budget_consumed",
+      "after": "budget_consumed"
+    },
+    {
+      "section": 334,
+      "cut": "2026-09-21T00:22:00+00:00",
+      "before": "budget_consumed",
+      "after": "budget_consumed"
+    }
+  ],
+  "independent_evaluation": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false
+}
