@@ -1,0 +1,217 @@
+{
+  "section": 415,
+  "source_video_id": "f95Gt3-iIvo",
+  "source_report_sha256": "5208c71a471510faef24ff96b9875442f09d859855359ceb0f9e976fc8a140a0",
+  "coverage_report_sha256": "f13f02657ec926ccd31bf4cfe7de6f2674f52290c478ee1b84cbe1f97cbc4a4c",
+  "market_file_sha256": "85fe0e8944059f6110cd3b8bcacb7784abbbf683c61f6818697584a61d342f86",
+  "chart_date": "2026-10-09",
+  "frame_15s_sha256": "3f2397cbe3cd50c79544a2a4620545e749608fee610eab3a039bd2f6d4e1faa4",
+  "frame_30s_sha256": "cfe8e911ffedbd6670ff0749759579bd9200e7d9cf829579cb5fd39ca87c7ed0",
+  "video_relative_offsets": [
+    13,
+    25
+  ],
+  "visual_readings_approximate": true,
+  "visual_close_samples_are_not_independent_holdout": true,
+  "source_candle_completion_authenticated": false,
+  "later_management_clip_retrieved": false,
+  "later_clip_failure": "HTTP 403; existing archived frames only",
+  "comparison": {
+    "cut_ny": "10:15:30",
+    "visual_calibration": {
+      "slope_px_per_tick": -1.932315,
+      "label_max_error_px": 0.205,
+      "close_samples": [
+        {
+          "bar": "10:11:00",
+          "absolute_pixel_error": 0.022
+        },
+        {
+          "bar": "10:11:30",
+          "absolute_pixel_error": 2.893
+        },
+        {
+          "bar": "10:12:00",
+          "absolute_pixel_error": 0.205
+        },
+        {
+          "bar": "10:12:30",
+          "absolute_pixel_error": 1.869
+        },
+        {
+          "bar": "10:13:00",
+          "absolute_pixel_error": 0.319
+        },
+        {
+          "bar": "10:13:30",
+          "absolute_pixel_error": 0.649
+        },
+        {
+          "bar": "10:14:00",
+          "absolute_pixel_error": 0.321
+        },
+        {
+          "bar": "10:14:30",
+          "absolute_pixel_error": 0.356
+        },
+        {
+          "bar": "10:15:00",
+          "absolute_pixel_error": 0.93
+        }
+      ],
+      "max_close_error_px": 2.893,
+      "estimated_zone_offsets_ticks": [
+        -49.575,
+        16.667
+      ],
+      "source_15s_fibonacci_offsets_ticks": [
+        -51,
+        17
+      ],
+      "projected_15s_zone_edge_errors_px": [
+        0.644,
+        2.753
+      ]
+    },
+    "bearish_gap_count": 23,
+    "closest_gaps": [
+      {
+        "formation_bar": "10:11:30",
+        "available_at": "10:12:00",
+        "triplet_start": "10:10:30",
+        "width_ticks": 44,
+        "edge_offsets_ticks": [
+          -27,
+          17
+        ],
+        "edge_error_px": [
+          0.644,
+          43.622
+        ],
+        "max_edge_error_px": 43.622,
+        "first_wick_available": "10:12:30",
+        "first_midpoint_close_available": "10:12:30",
+        "first_far_close_available": "10:13:00",
+        "source_selected": null
+      },
+      {
+        "formation_bar": "10:04:00",
+        "available_at": "10:04:30",
+        "triplet_start": "10:03:00",
+        "width_ticks": 28,
+        "edge_offsets_ticks": [
+          -23,
+          5
+        ],
+        "edge_error_px": [
+          22.544,
+          51.351
+        ],
+        "max_edge_error_px": 51.351,
+        "first_wick_available": "10:05:00",
+        "first_midpoint_close_available": "10:05:00",
+        "first_far_close_available": "10:05:00",
+        "source_selected": null
+      },
+      {
+        "formation_bar": "09:54:30",
+        "available_at": "09:55:00",
+        "triplet_start": "09:53:30",
+        "width_ticks": 37,
+        "edge_offsets_ticks": [
+          -21,
+          16
+        ],
+        "edge_error_px": [
+          1.288,
+          55.216
+        ],
+        "max_edge_error_px": 55.216,
+        "first_wick_available": "09:56:30",
+        "first_midpoint_close_available": "09:56:00",
+        "first_far_close_available": "09:57:00",
+        "source_selected": null
+      },
+      {
+        "formation_bar": "09:46:30",
+        "available_at": "09:47:00",
+        "triplet_start": "09:45:30",
+        "width_ticks": 10,
+        "edge_offsets_ticks": [
+          -18,
+          -8
+        ],
+        "edge_error_px": [
+          47.664,
+          61.013
+        ],
+        "max_edge_error_px": 61.013,
+        "first_wick_available": "09:47:30",
+        "first_midpoint_close_available": "09:47:30",
+        "first_far_close_available": "09:47:30",
+        "source_selected": null
+      },
+      {
+        "formation_bar": "09:48:30",
+        "available_at": "09:49:00",
+        "triplet_start": "09:47:30",
+        "width_ticks": 7,
+        "edge_offsets_ticks": [
+          -5,
+          2
+        ],
+        "edge_error_px": [
+          28.341,
+          86.133
+        ],
+        "max_edge_error_px": 86.133,
+        "first_wick_available": "09:49:30",
+        "first_midpoint_close_available": "09:49:30",
+        "first_far_close_available": "09:49:30",
+        "source_selected": null
+      }
+    ],
+    "matching_both_edges": {
+      "3": 0,
+      "6": 0,
+      "12": 0
+    },
+    "local_30s_candidate": {
+      "formation_bar": "10:11:30",
+      "available_at": "10:12:00",
+      "triplet_start": "10:10:30",
+      "width_ticks": 44,
+      "edge_offsets_ticks": [
+        -27,
+        17
+      ],
+      "edge_error_px": [
+        0.644,
+        43.622
+      ],
+      "max_edge_error_px": 43.622,
+      "first_wick_available": "10:12:30",
+      "first_midpoint_close_available": "10:12:30",
+      "first_far_close_available": "10:13:00",
+      "source_selected": null
+    },
+    "source_30s_confirmation_selected": null,
+    "paper_position": {
+      "contracts_visible": 6,
+      "displayed_target_distance_ticks": 173,
+      "displayed_stop_distance_ticks": 123,
+      "actual_execution_authenticated": false
+    },
+    "raw_prices_published": false
+  },
+  "native_15s_available": false,
+  "source_exact_stop_amendments": null,
+  "source_exact_additions": null,
+  "source_model_certified": false,
+  "provider_authenticated": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false,
+  "official_results_changed": false
+}
