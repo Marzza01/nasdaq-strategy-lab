@@ -39,7 +39,7 @@ def catalog():
         refs[key]=dict(path="reports/"+name,sha256=h)
     return refs
 
-def from_store(store,row_hash):
+def from_store(store,row_hash,*,version=2):
     """History() validates the chain and replays saved inputs before projection."""
     matches=[r for r in store.history() if r["kind"]=="integrated_review" and r["row_hash"]==row_hash]
     if len(matches)!=1:raise ValueError("Saved integrated review not found")
@@ -66,9 +66,24 @@ def from_store(store,row_hash):
             objective_risk_declared=s["objective_risk"] is not None),
         status="manual_review_required",retrospective_evidence_only=True,source_model_certified=False,
         provider_authenticated=False,execution_authorized=False,trade_signal=False,backtest_trade=False,live_order=False)
+    if version==1:return dict(out,checklist_sha256=digest(out))
+    if version!=2:raise ValueError("Unknown checklist version")
+    from fede_m1_source_framework407 import load_verified,REPORT_SHA
+    framework=load_verified()
+    legacy_hash=digest(out)
+    out["format"]="fede_m1_source_checklist/v2"
+    out["legacy_checklist_sha256"]=legacy_hash
+    out["source_framework_sha256"]=REPORT_SHA
+    out["source_framework_timing"]=framework["timing"]
+    out["source_framework_fallback"]=framework["fallback"]
+    for row in rows:
+        role=framework["condition_roles"][row["condition"]]
+        row["source_concept_role"]=role["role"]
+        row["source_concept_boundary"]=role["boundary"]
+        row["source_framework_seconds"]=role["caption_seconds"]
     return dict(out,checklist_sha256=digest(out))
 
-def export(store,row_hash,path):
-    result=from_store(store,row_hash)
+def export(store,row_hash,path,*,version=2):
+    result=from_store(store,row_hash,version=version)
     write_new(Path(path),canonical(result).encode("utf-8"))
     return result

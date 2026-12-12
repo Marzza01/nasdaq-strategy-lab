@@ -51,7 +51,7 @@ def main():
     sub.add_parser("list")
     a=sub.add_parser("export");a.add_argument("--row-hash",required=True);a.add_argument("--output",required=True)
     a=sub.add_parser("revise-conditions");a.add_argument("--request",required=True)
-    a=sub.add_parser("checklist");a.add_argument("--row-hash",required=True);a.add_argument("--output",required=True)
+    a=sub.add_parser("checklist");a.add_argument("--row-hash",required=True);a.add_argument("--output",required=True);a.add_argument("--version",type=int,choices=(1,2),default=2)
     a=p.parse_args();config=read_packet(a.config)
     with open_pair(a.observer,a.evidence,config,create=a.action=="save") as e:
         if a.action=="save":
@@ -63,7 +63,7 @@ def main():
             r=save(e,read_packet(a.request));result=dict(seq=r["seq"],row_hash=r["row_hash"],parent_row_hash=r["input"]["revision_parent_hash"])
         elif a.action=="checklist":
             from fede_m1_source_checklist import export
-            r=export(e,a.row_hash,a.output);result=dict(row_hash=a.row_hash,checklist_sha256=r["checklist_sha256"])
+            r=export(e,a.row_hash,a.output,version=a.version);result=dict(row_hash=a.row_hash,checklist_sha256=r["checklist_sha256"])
         else:
             r=export_review(e,a.row_hash,a.output);result=dict(row_hash=r["row_hash"],exported=True)
     print(canonical(result))
