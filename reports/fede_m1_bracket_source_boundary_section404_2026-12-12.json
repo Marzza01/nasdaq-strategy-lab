@@ -1,0 +1,999 @@
+{
+  "section": 404,
+  "source_video_id": "IzV6U0RjU7k",
+  "parent_sha256": "5d4ec4cf69d0badae5794b778b4dbabf3ed082520d37730f366223b1397e11ff",
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "input_reports": {
+    "aug17": [
+      "fede_2026_m1_stop_source_section280_2026-12-10.json",
+      "46bec2ec73ece583e58d25d3263d465a73fd6206a208361977cb55b89644bf5b"
+    ],
+    "aug20": [
+      "fede_2026_m1_aug20_causal_bracket_section287_2026-12-10.json",
+      "32698c3fef376815fe52cb62abf3a4c79581d3663907696dc8c11300004ad02f"
+    ]
+  },
+  "anchor_comparisons": {
+    "invalidation_bar_high": {
+      "observations": [
+        {
+          "symbol": "NQ",
+          "day": 17,
+          "reference": "high_09:32",
+          "offset_points": 1.161,
+          "loo_ticks": [
+            3.396,
+            5.244
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "2": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "4": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "8": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ]
+          }
+        },
+        {
+          "symbol": "NQ",
+          "day": 20,
+          "reference": "high_09:40",
+          "offset_points": 26.855,
+          "loo_ticks": [
+            105.916,
+            116.336
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "2": [
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118
+            ],
+            "4": [
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ],
+            "8": [
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124
+            ]
+          }
+        },
+        {
+          "symbol": "MNQ",
+          "day": 17,
+          "reference": "high_09:32",
+          "offset_points": 1.201,
+          "loo_ticks": [
+            4.524,
+            4.928
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [
+              4,
+              5
+            ],
+            "2": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "4": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "8": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        },
+        {
+          "symbol": "MNQ",
+          "day": 20,
+          "reference": "high_09:40",
+          "offset_points": 26.39,
+          "loo_ticks": [
+            104.336,
+            115.8
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116
+            ],
+            "2": [
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117
+            ],
+            "4": [
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119
+            ],
+            "8": [
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123
+            ]
+          }
+        }
+      ],
+      "common_buffer_ticks": {
+        "1": [],
+        "2": [],
+        "4": [],
+        "8": []
+      },
+      "frozen_one_tick_compatible_all_at_4tick_allowance": false
+    },
+    "opening_to_cut_high": {
+      "observations": [
+        {
+          "symbol": "NQ",
+          "day": 17,
+          "reference": "opening_to_cut_high",
+          "offset_points": -16.089,
+          "loo_ticks": [
+            -65.604,
+            -63.756
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [],
+            "2": [],
+            "4": [],
+            "8": []
+          }
+        },
+        {
+          "symbol": "NQ",
+          "day": 20,
+          "reference": "opening_to_cut_high",
+          "offset_points": -3.395,
+          "loo_ticks": [
+            -15.084,
+            -4.664
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [],
+            "2": [],
+            "4": [],
+            "8": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "symbol": "MNQ",
+          "day": 17,
+          "reference": "opening_to_cut_high",
+          "offset_points": -15.799,
+          "loo_ticks": [
+            -63.476,
+            -63.072
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [],
+            "2": [],
+            "4": [],
+            "8": []
+          }
+        },
+        {
+          "symbol": "MNQ",
+          "day": 20,
+          "reference": "opening_to_cut_high",
+          "offset_points": -3.86,
+          "loo_ticks": [
+            -16.664,
+            -5.2
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [],
+            "2": [],
+            "4": [],
+            "8": [
+              0,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "common_buffer_ticks": {
+        "1": [],
+        "2": [],
+        "4": [],
+        "8": []
+      },
+      "frozen_one_tick_compatible_all_at_4tick_allowance": false
+    },
+    "conditional_ifvg_triplet_high": {
+      "observations": [
+        {
+          "symbol": "NQ",
+          "day": 17,
+          "reference": "ifvg_931_triplet_high",
+          "offset_points": -16.089,
+          "loo_ticks": [
+            -65.604,
+            -63.756
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [],
+            "2": [],
+            "4": [],
+            "8": []
+          }
+        },
+        {
+          "symbol": "NQ",
+          "day": 20,
+          "reference": "gap_936_triplet_high",
+          "offset_points": 0.855,
+          "loo_ticks": [
+            1.916,
+            12.336
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "2": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "4": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "8": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          }
+        },
+        {
+          "symbol": "MNQ",
+          "day": 17,
+          "reference": "ifvg_931_triplet_high",
+          "offset_points": -15.799,
+          "loo_ticks": [
+            -63.476,
+            -63.072
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [],
+            "2": [],
+            "4": [],
+            "8": []
+          }
+        },
+        {
+          "symbol": "MNQ",
+          "day": 20,
+          "reference": "gap_936_triplet_high",
+          "offset_points": 0.39,
+          "loo_ticks": [
+            0.336,
+            11.8
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "2": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "4": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "8": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          }
+        }
+      ],
+      "common_buffer_ticks": {
+        "1": [],
+        "2": [],
+        "4": [],
+        "8": []
+      },
+      "frozen_one_tick_compatible_all_at_4tick_allowance": false
+    },
+    "conditional_ifvg_upper": {
+      "observations": [
+        {
+          "symbol": "NQ",
+          "day": 17,
+          "reference": "ifvg_931_upper",
+          "offset_points": 18.911,
+          "loo_ticks": [
+            74.396,
+            76.244
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [
+              74,
+              75,
+              76,
+              77
+            ],
+            "2": [
+              73,
+              74,
+              75,
+              76,
+              77,
+              78
+            ],
+            "4": [
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80
+            ],
+            "8": [
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84
+            ]
+          }
+        },
+        {
+          "symbol": "NQ",
+          "day": 20,
+          "reference": "gap_936_upper",
+          "offset_points": 28.105,
+          "loo_ticks": [
+            110.916,
+            121.336
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122
+            ],
+            "2": [
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123
+            ],
+            "4": [
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125
+            ],
+            "8": [
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129
+            ]
+          }
+        },
+        {
+          "symbol": "MNQ",
+          "day": 17,
+          "reference": "ifvg_931_upper",
+          "offset_points": 19.451,
+          "loo_ticks": [
+            77.524,
+            77.928
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [
+              77,
+              78
+            ],
+            "2": [
+              76,
+              77,
+              78,
+              79
+            ],
+            "4": [
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81
+            ],
+            "8": [
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85
+            ]
+          }
+        },
+        {
+          "symbol": "MNQ",
+          "day": 20,
+          "reference": "gap_936_upper",
+          "offset_points": 28.39,
+          "loo_ticks": [
+            112.336,
+            123.8
+          ],
+          "compatible_nonnegative_buffers": {
+            "1": [
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124
+            ],
+            "2": [
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125
+            ],
+            "4": [
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127
+            ],
+            "8": [
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131
+            ]
+          }
+        }
+      ],
+      "common_buffer_ticks": {
+        "1": [],
+        "2": [],
+        "4": [],
+        "8": []
+      },
+      "frozen_one_tick_compatible_all_at_4tick_allowance": false
+    }
+  },
+  "drawings": [
+    {
+      "day": 17,
+      "stop_ticks": 101,
+      "target_ticks": 194,
+      "ratio_exact": "194/101",
+      "scope": "earlier_drawing"
+    },
+    {
+      "day": 17,
+      "stop_ticks": 101,
+      "target_ticks": 137,
+      "ratio_exact": "137/101",
+      "scope": "later_drawing"
+    },
+    {
+      "day": 20,
+      "stop_ticks": 255,
+      "target_ticks": 324,
+      "ratio_exact": "108/85",
+      "scope": "frame_980"
+    },
+    {
+      "day": 20,
+      "stop_ticks": 255,
+      "target_ticks": 323,
+      "ratio_exact": "19/15",
+      "scope": "frame_995"
+    }
+  ],
+  "management": {
+    "risk_percent_range": [
+      "0.5",
+      "0.7"
+    ],
+    "frequency_modes": [
+      "one_per_day",
+      "one_per_session_if_both_sessions_traded"
+    ],
+    "end_after_tp_or_sl": true,
+    "be_reference_concept": "first_intermediate_high_or_low_distinct_from_final_target",
+    "be_scope": "general_practice_explained_during_M2_example",
+    "be_mandatory": false,
+    "source_exact_be_price": null,
+    "source_be_cost_offset": null,
+    "source_be_activation_delay": null,
+    "source_partial_quantity": null,
+    "source_reentry_after_be": null,
+    "source_m1_stop_buffer": null,
+    "source_fixed_rr": null,
+    "source_minimum_rr": null,
+    "source_automatic_position_sizing": null
+  },
+  "frozen_engineering": {
+    "stop": "current_strict_close_bar_adverse_extreme",
+    "buffer_ticks": 1,
+    "be_activation": "first_observed_touch_surviving_bar_then_next_bar",
+    "be_stop": "actual_entry_price",
+    "partial_quantity": "floor_half_initial_contracts",
+    "v2_modes": {
+      "fixed": "7f47f5b77478d91e7139307138daf9d1820eb67f92ec628fac0f26ece56eca7e",
+      "auto_be": "afb3ab21a8045b9365f88fcf617e95c5062c06890a229ac1b430bd33f5c266dd",
+      "partial_be": "4dc942ee0c7169ac885200a16d8f6db1a27549fd6d80c36b7c232dd657dd140f"
+    }
+  },
+  "scope": "reused calibrated visual reports; two retrospective examples and correlated feeds; no fresh frame measurement",
+  "tolerance_ticks": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "loo_is_not_confidence_interval": true,
+  "source_anchor_selected": null,
+  "source_buffer_selected": null,
+  "source_rule_certified": false,
+  "execution_authorized": false,
+  "official_results_changed": false
+}
