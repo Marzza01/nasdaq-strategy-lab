@@ -1,0 +1,257 @@
+{
+  "section": 390,
+  "parent_sha256": "d57faebeecedcaa5a86f3516cc980c954839a85064379f9695c9790eba9bfbe7",
+  "framework_sha256": "b2cd1bd624773c546ba194c1d99bef415de137054561291dae5fa43665e1fa61",
+  "source_video_id": "IzV6U0RjU7k",
+  "video_sha256": "b16fefc9f525226a69a704919d6a0597c549a195d334bcba02d2abe866ca02f3",
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "frame_count": 12,
+  "frames": [
+    {
+      "video_second": 596,
+      "sha256": "52cc009ea3d6ede6dc4d64b2d9d0334b0d9e72e26c0188e646ea506a6e07d509",
+      "path": "reports/_source_video_temp/section390/concept_596.jpg"
+    },
+    {
+      "video_second": 602,
+      "sha256": "fef4c5d4761f02fff423851077d0b13b212e761a69136c1292af42bc57e9363d",
+      "path": "reports/_source_video_temp/section390/concept_602.jpg"
+    },
+    {
+      "video_second": 610,
+      "sha256": "c330283a2011788a3484bdeefc017a33d16854f2e2cfcc090c429bb5e371edac",
+      "path": "reports/_source_video_temp/section390/concept_610.jpg"
+    },
+    {
+      "video_second": 620,
+      "sha256": "800808ac64ae41aeaf5b22257e3d9905b0e7bba05338e11536bcfbb14dabd978",
+      "path": "reports/_source_video_temp/section390/concept_620.jpg"
+    },
+    {
+      "video_second": 628,
+      "sha256": "fa80752e1230836450d0b240dbc142009904e12734915f104ac08bfe1718edbc",
+      "path": "reports/_source_video_temp/section390/concept_628.jpg"
+    },
+    {
+      "video_second": 637,
+      "sha256": "c7dc7520fd9239d37f41666e7da9585259062844d940257cee69dfb22c5001af",
+      "path": "reports/_source_video_temp/section390/concept_637.jpg"
+    },
+    {
+      "video_second": 978,
+      "sha256": "097c45ba5308a9a2a474b40850768f285da0e7508bf5034ec937a351463a24e9",
+      "path": "reports/_source_video_temp/section390/example_978.jpg"
+    },
+    {
+      "video_second": 983,
+      "sha256": "245d42c6500855429b12b2850e54521e990a93800325fcee91fa2e2fb6021e26",
+      "path": "reports/_source_video_temp/section390/example_983.jpg"
+    },
+    {
+      "video_second": 988,
+      "sha256": "3e9804102331b59c4097f182e79f7a19c2d63c014167d789ccf61e4112ac4176",
+      "path": "reports/_source_video_temp/section390/example_988.jpg"
+    },
+    {
+      "video_second": 993,
+      "sha256": "be880386c93338c39cfd4323bf87d808a7f8984a6a1f125288aa0193acdaecc4",
+      "path": "reports/_source_video_temp/section390/example_993.jpg"
+    },
+    {
+      "video_second": 998,
+      "sha256": "5fe847238998809d8ae5ce76f99d0583d76b4053463e4f47b401ccf801d4908d",
+      "path": "reports/_source_video_temp/section390/example_998.jpg"
+    },
+    {
+      "video_second": 1169,
+      "sha256": "6b497221f1e351a2506c081196ffa19f5d2356bd1fcc21d430a98a6b31283be4",
+      "path": "reports/_source_video_temp/section390/example_1169.jpg"
+    }
+  ],
+  "observations": [
+    {
+      "id": "concept",
+      "kind": "schematic",
+      "market_date": null,
+      "frame_seconds": [
+        596,
+        602,
+        610,
+        620,
+        628,
+        637
+      ],
+      "caption_seconds": [
+        588,
+        645
+      ],
+      "observation": "Three schematic variants; text developed at 602 and 610 names liquidity take, IFVG, clear objective. 620 shows 09:30 and conceptual opening decline/reversal. At 628/637 lower rectangle is drawn/adjusted near prior schematic lows. Not a historical candle sequence or priced trade.",
+      "source_concept": "Opening manipulation, relevant POI reaction (FVG example), IFVG and objective; early 09:30-10:00 probable, not a hard cutoff.",
+      "source_liquidity_id": null,
+      "source_poi_id": null,
+      "source_entry_time": null,
+      "source_trade_label": null
+    },
+    {
+      "id": "aug20_short",
+      "kind": "worked_example",
+      "market_date": "2026-08-20",
+      "frame_seconds": [
+        978,
+        983,
+        988,
+        993,
+        998
+      ],
+      "caption_seconds": [
+        975,
+        1000
+      ],
+      "observation": "1m chart, short drawing already present. At 983/993 selected IFVG rectangle carries chart anchors 09:33 and 10:02; at 998 opening marker 09:30 visible. Price rises through earlier visible high area then declines. IFVG rectangle is a drawing, not entry time, and is distinct from the higher-context POI unless source establishes identity.",
+      "source_concept": "Narration identifies variable one, manipulation of a high at opening, IFVG for short and objective. Distinct from Aug20 M3 long example; no exact pivot, parent POI or gap triplet authenticated.",
+      "source_liquidity_id": null,
+      "source_poi_id": null,
+      "source_entry_time": null,
+      "source_trade_label": null
+    },
+    {
+      "id": "aug17_short",
+      "kind": "worked_example",
+      "market_date": "2026-08-17",
+      "frame_seconds": [
+        1169
+      ],
+      "caption_seconds": [
+        1155,
+        1188
+      ],
+      "observation": "30m context chart visible at 1169; follow-on section388 frames 1175-1188 show upper zone, 1m short drawing and adjustable objective. Separate day from Aug20.",
+      "source_concept": "Narration describes bearish trend, relevant POI, two highs manipulated and unique FVG invalidation before candle-close entry. No universal two-high requirement or exact selected reference established.",
+      "source_liquidity_id": null,
+      "source_poi_id": null,
+      "source_entry_time": null,
+      "source_trade_label": null
+    }
+  ],
+  "distinct_market_dates": 2,
+  "schematic_count": 1,
+  "review_groups": [
+    {
+      "id": "opening_liquidity",
+      "assessment": "concept_supported",
+      "source_scope": "Opening manipulation of relevant high/low; examples one and two highs.",
+      "acceptance_gate": "Which prior swing/session reference, confirmation width and sweep versus break threshold?",
+      "source_rule_certified": false
+    },
+    {
+      "id": "poi_type",
+      "assessment": "concept_supported",
+      "source_scope": "FVG explicit example of relevant POI reaction.",
+      "acceptance_gate": "Exact parent timeframe, FVG identity, touch and departure; no mandatory older indicator import.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "sequence",
+      "assessment": "engineering_unresolved",
+      "source_scope": "Narrated linked manipulation/reaction/IFVG; sample drawings insufficient for event chronology.",
+      "acceptance_gate": "Bound source reference and ordered completed events, preserving uncertain same-bar order.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "candidate_ranking",
+      "assessment": "engineering_unresolved",
+      "source_scope": "No ranked rule for multiple eligible pivots/POIs.",
+      "acceptance_gate": "Original source adjudication of competing references, not P&L or arbitrary hash ranking.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "target",
+      "assessment": "example_only",
+      "source_scope": "Clear objective; short drawing and subsequent movement shown.",
+      "acceptance_gate": "Exact source level, target priority and offset; do not assume nearest pivot.",
+      "source_rule_certified": false
+    }
+  ],
+  "review_counts": {
+    "concept_supported": 2,
+    "engineering_unresolved": 2,
+    "example_only": 1
+  },
+  "frozen_v2_review_groups": [
+    {
+      "id": "sequence",
+      "group": "policy",
+      "parameters": {
+        "sequence": "weak_bar_order",
+        "same_bar_order": "possible_not_proven"
+      },
+      "assessment": "example_only",
+      "anchors": [
+        "10:02",
+        "16:21",
+        "19:30"
+      ],
+      "boundary": "Manipulation, POI reaction and IFVG supported conceptually; weak same-bar order is not chronology proof.",
+      "acceptance_gate": "Adjudicate linked liquidity, contact, departure and trigger without inventing intrabar order.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "path",
+      "group": "policy",
+      "parameters": {
+        "path_anchor": "penetration_start",
+        "path_variant": "formation_bar",
+        "path_requirement": "candidate_included_no_remaining_opposing_strict_close_gaps"
+      },
+      "assessment": "example_only",
+      "anchors": [
+        "17:35",
+        "19:30"
+      ],
+      "boundary": "Unique FVG in worked examples; anchor, membership and no remaining uninverted gap engineered.",
+      "acceptance_gate": "Mark path endpoints and each gap from source.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "target",
+      "group": "policy",
+      "parameters": {
+        "target": "nearest_unreached_local_confirmed_pivot"
+      },
+      "assessment": "example_only",
+      "anchors": [
+        "10:02",
+        "18:07"
+      ],
+      "boundary": "Clear target supported; nearest unreached local pivot not a source ranking.",
+      "acceptance_gate": "Compare source DOL/TP with available contextual levels.",
+      "source_rule_certified": false
+    },
+    {
+      "id": "tie",
+      "group": "policy",
+      "parameters": {
+        "pair_tie_break": "latest_penetration_then_higher_poi_tf_then_stable_id",
+        "same_cut_tie_break": "lexicographic_record_id"
+      },
+      "assessment": "engineering_constraint",
+      "anchors": [
+        "13:12",
+        "16:02"
+      ],
+      "boundary": "Source permits multiple scenarios on a day; no lexicographic or pair ranking.",
+      "acceptance_gate": "Adjudicate simultaneous candidates or label deterministic ordering as engineering.",
+      "source_rule_certified": false
+    }
+  ],
+  "extraction_recipe": "ffmpeg -ss SOURCE_OFFSET -i VIDEO -frames:v 1 -vf scale=1600:-2 -q:v 3",
+  "independent_audio_review": false,
+  "chart_timezone_verified": false,
+  "source_poi_ranking_confirmed": false,
+  "source_fidelity_certified": false,
+  "policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+  "matrix_version": 94,
+  "official_results_changed": false,
+  "execution_authorized": false,
+  "backtest_trade": false
+}
