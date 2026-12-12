@@ -1,0 +1,699 @@
+{
+  "section": 391,
+  "parent_sha256": "4ab72ccc6153b4de172e7eb63e1dcab4b1326de3893feb8cb66eac1e33da0389",
+  "prior_reports": {
+    "drawing": {
+      "name": "fede_2026_target_drawing_reconciliation_2026-12-09.json",
+      "sha256": "2f69962b768d095bc8a3eb95511e3fc0ad7eb93773c8a88974022a55ceb7f08c"
+    },
+    "alternatives": {
+      "name": "fede_2026_objective_alternatives_2026-12-10.json",
+      "sha256": "5c5608ad25f158ca771a201f3c46227c52a16867324bd2965f67fc41900301ea"
+    },
+    "crosscheck": {
+      "name": "fede_2026_m1_poi_target_crosscheck_2026-12-08.json",
+      "sha256": "d9d1b3ef8b2c078054f0e5ef06384c140126d5d13620881e5e65aaaa3285029e"
+    },
+    "approach": {
+      "name": "fede_2026_m1_path_scope_section271_2026-12-10.json",
+      "sha256": "f9b610fb908de04006e2494919c0ec420d0e161ae9dcbdddf100006a3d77c890"
+    }
+  },
+  "source_video_id": "IzV6U0RjU7k",
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "source_caption_review_spans": [
+    [
+      1015,
+      1070
+    ],
+    [
+      1070,
+      1120
+    ],
+    [
+      1155,
+      1210
+    ]
+  ],
+  "fresh_visual_review": false,
+  "independent_audio_review": false,
+  "source_role_distinction": [
+    "contextual DOL point or zone",
+    "intermediate reference",
+    "illustrated final line",
+    "position-tool target"
+  ],
+  "drawing_states": [
+    {
+      "frame": 1176,
+      "native_chart_seconds": 60,
+      "side": -1,
+      "line_y": 959,
+      "tool_target_y": 983,
+      "tool_target_relation": "beyond_line",
+      "stop_distance_points_displayed": null,
+      "reward_distance_points_displayed": null,
+      "rrr_displayed": null,
+      "rrr_calculated": null,
+      "actual_order": null,
+      "actual_fill": null
+    },
+    {
+      "frame": 1182,
+      "native_chart_seconds": 60,
+      "side": -1,
+      "line_y": 933,
+      "tool_target_y": 956,
+      "tool_target_relation": "beyond_line",
+      "stop_distance_points_displayed": 25.25,
+      "reward_distance_points_displayed": 48.5,
+      "rrr_displayed": 1.92,
+      "rrr_calculated": 1.920792,
+      "actual_order": null,
+      "actual_fill": null
+    },
+    {
+      "frame": 1188,
+      "native_chart_seconds": 60,
+      "side": -1,
+      "line_y": 1062,
+      "tool_target_y": 956,
+      "tool_target_relation": "before_line",
+      "stop_distance_points_displayed": 25.25,
+      "reward_distance_points_displayed": 34.25,
+      "rrr_displayed": 1.36,
+      "rrr_calculated": 1.356436,
+      "actual_order": null,
+      "actual_fill": null
+    }
+  ],
+  "local_target_contrasts": [
+    {
+      "symbol": "NQ",
+      "scope": "session18",
+      "origin": "2026-08-16T18:00:00-04:00",
+      "cut": "2026-08-17T09:31:00-04:00",
+      "completed_minutes": 931,
+      "illustrated_reference": "2026-08-17T08:49:00-04:00",
+      "reference_available_at": "2026-08-17T12:51:00+00:00",
+      "pivot_widths": [
+        1,
+        2
+      ],
+      "candidate_distances_ticks": [
+        192,
+        201,
+        228,
+        244,
+        272,
+        293
+      ],
+      "nearest_ticks": 192,
+      "illustrated_ticks": 293,
+      "illustrated_distance_rank": 6,
+      "nearer_unreached_levels": 5,
+      "illustrated_equals_nearest": false,
+      "difference_ticks": 101,
+      "path_zone_counts": {
+        "1": {
+          "all_intersecting": 99,
+          "uncontacted": 0,
+          "without_strict_beyond": 4
+        },
+        "5": {
+          "all_intersecting": 23,
+          "uncontacted": 0,
+          "without_strict_beyond": 1
+        },
+        "15": {
+          "all_intersecting": 10,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "30": {
+          "all_intersecting": 3,
+          "uncontacted": 0,
+          "without_strict_beyond": 1
+        }
+      },
+      "local_only": true,
+      "source_selected_final": null,
+      "source_selected_intermediate": null,
+      "source_path_clear": null,
+      "actual_fill": null
+    },
+    {
+      "symbol": "NQ",
+      "scope": "0730",
+      "origin": "2026-08-17T07:30:00-04:00",
+      "cut": "2026-08-17T09:31:00-04:00",
+      "completed_minutes": 121,
+      "illustrated_reference": "2026-08-17T08:49:00-04:00",
+      "reference_available_at": "2026-08-17T12:51:00+00:00",
+      "pivot_widths": [
+        1,
+        2
+      ],
+      "candidate_distances_ticks": [
+        192,
+        201,
+        228,
+        244,
+        272,
+        293
+      ],
+      "nearest_ticks": 192,
+      "illustrated_ticks": 293,
+      "illustrated_distance_rank": 6,
+      "nearer_unreached_levels": 5,
+      "illustrated_equals_nearest": false,
+      "difference_ticks": 101,
+      "path_zone_counts": {
+        "1": {
+          "all_intersecting": 11,
+          "uncontacted": 0,
+          "without_strict_beyond": 4
+        },
+        "5": {
+          "all_intersecting": 4,
+          "uncontacted": 0,
+          "without_strict_beyond": 1
+        },
+        "15": {
+          "all_intersecting": 1,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "30": {
+          "all_intersecting": 1,
+          "uncontacted": 0,
+          "without_strict_beyond": 1
+        }
+      },
+      "local_only": true,
+      "source_selected_final": null,
+      "source_selected_intermediate": null,
+      "source_path_clear": null,
+      "actual_fill": null
+    },
+    {
+      "symbol": "NQ",
+      "scope": "session18",
+      "origin": "2026-08-16T18:00:00-04:00",
+      "cut": "2026-08-17T09:33:00-04:00",
+      "completed_minutes": 933,
+      "illustrated_reference": "2026-08-17T08:49:00-04:00",
+      "reference_available_at": "2026-08-17T12:51:00+00:00",
+      "pivot_widths": [
+        1,
+        2
+      ],
+      "candidate_distances_ticks": [
+        37,
+        53,
+        81,
+        102
+      ],
+      "nearest_ticks": 37,
+      "illustrated_ticks": 102,
+      "illustrated_distance_rank": 4,
+      "nearer_unreached_levels": 3,
+      "illustrated_equals_nearest": false,
+      "difference_ticks": 65,
+      "path_zone_counts": {
+        "1": {
+          "all_intersecting": 40,
+          "uncontacted": 0,
+          "without_strict_beyond": 2
+        },
+        "5": {
+          "all_intersecting": 9,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "15": {
+          "all_intersecting": 6,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "30": {
+          "all_intersecting": 0,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        }
+      },
+      "local_only": true,
+      "source_selected_final": null,
+      "source_selected_intermediate": null,
+      "source_path_clear": null,
+      "actual_fill": null
+    },
+    {
+      "symbol": "NQ",
+      "scope": "0730",
+      "origin": "2026-08-17T07:30:00-04:00",
+      "cut": "2026-08-17T09:33:00-04:00",
+      "completed_minutes": 123,
+      "illustrated_reference": "2026-08-17T08:49:00-04:00",
+      "reference_available_at": "2026-08-17T12:51:00+00:00",
+      "pivot_widths": [
+        1,
+        2
+      ],
+      "candidate_distances_ticks": [
+        37,
+        53,
+        81,
+        102
+      ],
+      "nearest_ticks": 37,
+      "illustrated_ticks": 102,
+      "illustrated_distance_rank": 4,
+      "nearer_unreached_levels": 3,
+      "illustrated_equals_nearest": false,
+      "difference_ticks": 65,
+      "path_zone_counts": {
+        "1": {
+          "all_intersecting": 5,
+          "uncontacted": 0,
+          "without_strict_beyond": 2
+        },
+        "5": {
+          "all_intersecting": 0,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "15": {
+          "all_intersecting": 0,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "30": {
+          "all_intersecting": 0,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        }
+      },
+      "local_only": true,
+      "source_selected_final": null,
+      "source_selected_intermediate": null,
+      "source_path_clear": null,
+      "actual_fill": null
+    },
+    {
+      "symbol": "MNQ",
+      "scope": "session18",
+      "origin": "2026-08-16T18:00:00-04:00",
+      "cut": "2026-08-17T09:31:00-04:00",
+      "completed_minutes": 931,
+      "illustrated_reference": "2026-08-17T08:49:00-04:00",
+      "reference_available_at": "2026-08-17T12:51:00+00:00",
+      "pivot_widths": [
+        1,
+        2
+      ],
+      "candidate_distances_ticks": [
+        191,
+        199,
+        230,
+        244,
+        272,
+        292
+      ],
+      "nearest_ticks": 191,
+      "illustrated_ticks": 292,
+      "illustrated_distance_rank": 6,
+      "nearer_unreached_levels": 5,
+      "illustrated_equals_nearest": false,
+      "difference_ticks": 101,
+      "path_zone_counts": {
+        "1": {
+          "all_intersecting": 77,
+          "uncontacted": 0,
+          "without_strict_beyond": 4
+        },
+        "5": {
+          "all_intersecting": 20,
+          "uncontacted": 0,
+          "without_strict_beyond": 1
+        },
+        "15": {
+          "all_intersecting": 9,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "30": {
+          "all_intersecting": 3,
+          "uncontacted": 0,
+          "without_strict_beyond": 1
+        }
+      },
+      "local_only": true,
+      "source_selected_final": null,
+      "source_selected_intermediate": null,
+      "source_path_clear": null,
+      "actual_fill": null
+    },
+    {
+      "symbol": "MNQ",
+      "scope": "0730",
+      "origin": "2026-08-17T07:30:00-04:00",
+      "cut": "2026-08-17T09:31:00-04:00",
+      "completed_minutes": 121,
+      "illustrated_reference": "2026-08-17T08:49:00-04:00",
+      "reference_available_at": "2026-08-17T12:51:00+00:00",
+      "pivot_widths": [
+        1,
+        2
+      ],
+      "candidate_distances_ticks": [
+        191,
+        199,
+        230,
+        244,
+        272,
+        292
+      ],
+      "nearest_ticks": 191,
+      "illustrated_ticks": 292,
+      "illustrated_distance_rank": 6,
+      "nearer_unreached_levels": 5,
+      "illustrated_equals_nearest": false,
+      "difference_ticks": 101,
+      "path_zone_counts": {
+        "1": {
+          "all_intersecting": 11,
+          "uncontacted": 0,
+          "without_strict_beyond": 4
+        },
+        "5": {
+          "all_intersecting": 3,
+          "uncontacted": 0,
+          "without_strict_beyond": 1
+        },
+        "15": {
+          "all_intersecting": 1,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "30": {
+          "all_intersecting": 1,
+          "uncontacted": 0,
+          "without_strict_beyond": 1
+        }
+      },
+      "local_only": true,
+      "source_selected_final": null,
+      "source_selected_intermediate": null,
+      "source_path_clear": null,
+      "actual_fill": null
+    },
+    {
+      "symbol": "MNQ",
+      "scope": "session18",
+      "origin": "2026-08-16T18:00:00-04:00",
+      "cut": "2026-08-17T09:33:00-04:00",
+      "completed_minutes": 933,
+      "illustrated_reference": "2026-08-17T08:49:00-04:00",
+      "reference_available_at": "2026-08-17T12:51:00+00:00",
+      "pivot_widths": [
+        1,
+        2
+      ],
+      "candidate_distances_ticks": [
+        40,
+        54,
+        82,
+        102
+      ],
+      "nearest_ticks": 40,
+      "illustrated_ticks": 102,
+      "illustrated_distance_rank": 4,
+      "nearer_unreached_levels": 3,
+      "illustrated_equals_nearest": false,
+      "difference_ticks": 62,
+      "path_zone_counts": {
+        "1": {
+          "all_intersecting": 27,
+          "uncontacted": 0,
+          "without_strict_beyond": 2
+        },
+        "5": {
+          "all_intersecting": 7,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "15": {
+          "all_intersecting": 5,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "30": {
+          "all_intersecting": 0,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        }
+      },
+      "local_only": true,
+      "source_selected_final": null,
+      "source_selected_intermediate": null,
+      "source_path_clear": null,
+      "actual_fill": null
+    },
+    {
+      "symbol": "MNQ",
+      "scope": "0730",
+      "origin": "2026-08-17T07:30:00-04:00",
+      "cut": "2026-08-17T09:33:00-04:00",
+      "completed_minutes": 123,
+      "illustrated_reference": "2026-08-17T08:49:00-04:00",
+      "reference_available_at": "2026-08-17T12:51:00+00:00",
+      "pivot_widths": [
+        1,
+        2
+      ],
+      "candidate_distances_ticks": [
+        40,
+        54,
+        82,
+        102
+      ],
+      "nearest_ticks": 40,
+      "illustrated_ticks": 102,
+      "illustrated_distance_rank": 4,
+      "nearer_unreached_levels": 3,
+      "illustrated_equals_nearest": false,
+      "difference_ticks": 62,
+      "path_zone_counts": {
+        "1": {
+          "all_intersecting": 4,
+          "uncontacted": 0,
+          "without_strict_beyond": 2
+        },
+        "5": {
+          "all_intersecting": 0,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "15": {
+          "all_intersecting": 0,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        },
+        "30": {
+          "all_intersecting": 0,
+          "uncontacted": 0,
+          "without_strict_beyond": 0
+        }
+      },
+      "local_only": true,
+      "source_selected_final": null,
+      "source_selected_intermediate": null,
+      "source_path_clear": null,
+      "actual_fill": null
+    }
+  ],
+  "scope_comparisons": [
+    {
+      "symbol": "NQ",
+      "cut": "2026-08-17T09:31:00-04:00",
+      "distance_ladder_equal": true,
+      "session18_intersecting_zones": 135,
+      "short_prefix_intersecting_zones": 17,
+      "session18_without_strict_beyond": 6,
+      "short_prefix_without_strict_beyond": 6
+    },
+    {
+      "symbol": "NQ",
+      "cut": "2026-08-17T09:33:00-04:00",
+      "distance_ladder_equal": true,
+      "session18_intersecting_zones": 55,
+      "short_prefix_intersecting_zones": 5,
+      "session18_without_strict_beyond": 2,
+      "short_prefix_without_strict_beyond": 2
+    },
+    {
+      "symbol": "MNQ",
+      "cut": "2026-08-17T09:31:00-04:00",
+      "distance_ladder_equal": true,
+      "session18_intersecting_zones": 109,
+      "short_prefix_intersecting_zones": 16,
+      "session18_without_strict_beyond": 6,
+      "short_prefix_without_strict_beyond": 6
+    },
+    {
+      "symbol": "MNQ",
+      "cut": "2026-08-17T09:33:00-04:00",
+      "distance_ladder_equal": true,
+      "session18_intersecting_zones": 39,
+      "short_prefix_intersecting_zones": 4,
+      "session18_without_strict_beyond": 2,
+      "short_prefix_without_strict_beyond": 2
+    }
+  ],
+  "approach_scope_counts": [
+    {
+      "symbol": "NQ",
+      "scope": "prefix",
+      "anchor": "2026-08-17T07:30:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 2,
+        "formation_bar": 2,
+        "available_at": 2
+      },
+      "source_anchor": null
+    },
+    {
+      "symbol": "NQ",
+      "scope": "first_high_breach",
+      "anchor": "2026-08-17T09:25:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 1,
+        "formation_bar": 2,
+        "available_at": 2
+      },
+      "source_anchor": null
+    },
+    {
+      "symbol": "NQ",
+      "scope": "second_high_reference",
+      "anchor": "2026-08-17T09:27:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 1,
+        "formation_bar": 1,
+        "available_at": 2
+      },
+      "source_anchor": null
+    },
+    {
+      "symbol": "NQ",
+      "scope": "local_leg_comparator",
+      "anchor": "2026-08-17T09:29:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 1,
+        "formation_bar": 1,
+        "available_at": 1
+      },
+      "source_anchor": null
+    },
+    {
+      "symbol": "NQ",
+      "scope": "opening",
+      "anchor": "2026-08-17T09:30:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 0,
+        "formation_bar": 1,
+        "available_at": 1
+      },
+      "source_anchor": null
+    },
+    {
+      "symbol": "NQ",
+      "scope": "after_open_first_minute",
+      "anchor": "2026-08-17T09:31:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 0,
+        "formation_bar": 1,
+        "available_at": 1
+      },
+      "source_anchor": null
+    },
+    {
+      "symbol": "MNQ",
+      "scope": "prefix",
+      "anchor": "2026-08-17T07:30:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 2,
+        "formation_bar": 2,
+        "available_at": 2
+      },
+      "source_anchor": null
+    },
+    {
+      "symbol": "MNQ",
+      "scope": "first_high_breach",
+      "anchor": "2026-08-17T09:25:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 1,
+        "formation_bar": 2,
+        "available_at": 2
+      },
+      "source_anchor": null
+    },
+    {
+      "symbol": "MNQ",
+      "scope": "second_high_reference",
+      "anchor": "2026-08-17T09:27:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 1,
+        "formation_bar": 1,
+        "available_at": 2
+      },
+      "source_anchor": null
+    },
+    {
+      "symbol": "MNQ",
+      "scope": "local_leg_comparator",
+      "anchor": "2026-08-17T09:29:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 1,
+        "formation_bar": 1,
+        "available_at": 1
+      },
+      "source_anchor": null
+    },
+    {
+      "symbol": "MNQ",
+      "scope": "opening",
+      "anchor": "2026-08-17T09:30:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 0,
+        "formation_bar": 1,
+        "available_at": 1
+      },
+      "source_anchor": null
+    },
+    {
+      "symbol": "MNQ",
+      "scope": "after_open_first_minute",
+      "anchor": "2026-08-17T09:31:00-04:00",
+      "strict_close_now_by_membership": {
+        "triplet_start": 0,
+        "formation_bar": 1,
+        "available_at": 1
+      },
+      "source_anchor": null
+    }
+  ],
+  "approach_and_target_path_are_distinct": true,
+  "scope": "two completed prefixes, two cutoffs, two local feeds; not full policy evaluation",
+  "source_feed_authenticated": false,
+  "source_target_ranking_confirmed": false,
+  "source_path_anchor_confirmed": false,
+  "source_fidelity_certified": false,
+  "policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+  "matrix_version": 94,
+  "official_results_changed": false,
+  "execution_authorized": false,
+  "backtest_trade": false
+}
