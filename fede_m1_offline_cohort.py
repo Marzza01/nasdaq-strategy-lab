@@ -36,10 +36,11 @@ def summary(nets):
         flats=sum(n==0 for n in values),net_usd=float(equity),
         closed_position_drawdown_usd=float(dd),win_rate=float(sum(n>0 for n in values)/len(values)) if values else None)
 
-def replay(t,raw,budgets,*,policy_version="v1",decision_sink=None):
+def replay(t,raw,budgets,*,policy_version="v1",decision_sink=None,nominal_prior_weekdays=5):
+    if type(nominal_prior_weekdays) is not int or nominal_prior_weekdays not in (5,10,20):raise ValueError("Unsupported cohort history")
     o=Observer(day=t.day,session=t.session,feed_id="historical_archive_fixture",contract=SPEC["contract"],input_kind="offline_replay")
     if (o.prefix_start,o.start,o.end)!=(t.prefix_start,t.start,t.end):raise ValueError("Tape clock mismatch")
-    h=history_for(o,raw,SPEC["nominal_prior_weekdays"])
+    h=history_for(o,raw,nominal_prior_weekdays)
     if h is None:return dict(day=t.day.isoformat(),session=t.session,status="missing_history",**FLAGS)
     common=Counter();counts={k:Counter() for k in MODES};reasons=Counter();fills={k:[] for k in MODES};hashes=[]
     for b,v in zip(t.half,t.volume_half):
