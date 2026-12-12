@@ -14,9 +14,15 @@ def preflight(m,coverage,spec):
     if coverage["manifest_sha256"]!=m["manifest_sha256"]:raise ValueError("Manifest mismatch")
     if (spec["economics"],spec["budget_mode"])!=(coverage["economics"],coverage["budget_mode"]):raise ValueError("Economics mismatch")
     if len(coverage["windows"])!=len(m["rows"]) or {key(w) for w in coverage["windows"]}!={key(w) for w in m["rows"]}:raise ValueError("Registry coverage mismatch")
-    old={key(w) for w in coverage["windows"] if w["evidence"]}
+    by_key={key(w):w for w in coverage["windows"]}
     selected=select(m["rows"],spec=spec)
-    if any(key(w) in old for _,w in selected):raise ValueError("Previously evaluated window")
+    scope=spec.get("prior_evidence_scope","unstudied")
+    if scope not in ("unstudied","diagnostic_only"):raise ValueError("Unsupported prior evidence scope")
+    for _,w in selected:
+        evidence=by_key[key(w)]["evidence"]
+        if scope=="unstudied" and evidence:raise ValueError("Previously evaluated window")
+        if scope=="diagnostic_only" and (set(evidence)!={"diagnostic_5"} or evidence["diagnostic_5"]["status"]!="complete"):
+            raise ValueError("Expected completed diagnostic without prior replay")
     return selected
 
 def build(*,spec=SPEC,prior_path=PRIOR,prior_spec=PARENT,reports=REPORTS):
