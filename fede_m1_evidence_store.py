@@ -95,12 +95,15 @@ class M1EvidenceStore:
             raise ValueError("Observer prefix changed")
         rows=rows[:seq]
         from fede_2026_m1_objective_risk_binding import review_objective_risk,reconcile_objective_position
-        fn={"risk":review_observer_m1_risk,"position":reconcile_observer_m1_position,
+        from fede_m1_integrated_review import review as integrated_review
+        link=q.pop("integrated_review_row_hash",None) if kind=="objective_position" else None
+        fn={"integrated_review":integrated_review,"risk":review_observer_m1_risk,"position":reconcile_observer_m1_position,
             "objective_risk":review_objective_risk,"objective_position":reconcile_objective_position}.get(kind)
         if fn is None:raise ValueError("Unknown evidence kind")
         result=fn(output=output,prefix_rows=rows,**q)
         if any(result.get(k) is not False for k in ("execution_authorized","trade_signal","backtest_trade","live_order")):
             raise ValueError("Unexpected authorization")
+        if link is not None:result=dict(result,integrated_review_row_hash=link)
         return result
 
     def _validate_progress(self,kind,raw,history):
@@ -117,6 +120,18 @@ class M1EvidenceStore:
             raise ValueError("Persist exact objective risk plan before position" if objective else "Persist exact risk plan before position")
         if objective and matching[0]["result"]["objective_declaration_sha256"]!=a["objective_binding_sha256"]:
             raise ValueError("Persisted objective binding mismatch")
+        link=raw.get("integrated_review_row_hash")
+        if "integrated_review_row_hash" in raw:
+            if not objective or not isinstance(link,str):raise ValueError("Explicit integrated review link required")
+            candidates=[r for r in history if r["kind"]=="integrated_review" and r["row_hash"]==link]
+            if len(candidates)!=1:raise ValueError("Integrated review anchor absent")
+            linked=candidates[0]
+            if any(linked["input"].get(k)!=v for k,v in risk.items()) or linked["input"].get("htf_history")!=risk.get("htf_history"):
+                raise ValueError("Integrated review initial declaration mismatch")
+            declared=linked["result"]["sections"]["objective_risk"]
+            if declared is None or declared["objective_declaration_sha256"]!=a["objective_binding_sha256"]:
+                raise ValueError("Integrated review objective binding mismatch")
+
         # The legacy unbound position workflow stays readable, but cannot
         # bypass a persisted objective declaration for the same candidate/risk.
         if not objective:
@@ -128,7 +143,7 @@ class M1EvidenceStore:
             b=restore(r["input"])
             if a["position_scope"]["trade_id"]!=b["position_scope"]["trade_id"]:continue
             if r["kind"]!=kind:raise ValueError("Position evidence kind changed")
-            if objective and any(a.get(k)!=b.get(k) for k in ("selection","htf_history","objective_binding_sha256")):
+            if objective and any(a.get(k)!=b.get(k) for k in ("selection","htf_history","objective_binding_sha256","integrated_review_row_hash")):
                 raise ValueError("Initial objective evidence changed")
             for k in ("observer_seq","observer_row_hash","record_id","context_packet","plan","position_binding","position_scope"):
                 if a[k]!=b[k]:raise ValueError("Trade identity or initial evidence changed")

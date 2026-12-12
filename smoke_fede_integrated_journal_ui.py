@@ -21,7 +21,7 @@ def main():
             root=tk.Tk();root.withdraw()
             try:
                 ui=IntegratedJournalUI(root,j,ChartAssets(assets),o,companion_path=comp,legacy_path=old,assets_path=assets)
-                root.update_idletasks();assert len(ui.tabs.tabs())==9
+                root.update_idletasks();assert len(ui.tabs.tabs())==10
                 ui.refresh_partial();assert not comp.exists()
                 ui.load_partial(f);assert ui.save_partial()["revision"]==1
                 record["events"].append(event(5,"exit",104,1));record["as_of"]+=timedelta(seconds=1)
@@ -62,6 +62,21 @@ def main():
                 with patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(output)):ui.export_lifecycle()
                 from json import loads
                 assert loads(output.read_text(encoding="utf-8"))==r
+                from test_fede_m1_evidence_store import EvidenceTests
+                from test_fede_live_observer_store import CFG
+                from fede_m1_evidence_store import encode as tagged
+                ef=EvidenceTests()
+                try:
+                    ef.setUp()
+                    manifest=p/"m1-pair.json";config=dict(CFG,day=CFG["day"].isoformat())
+                    manifest.write_text(canonical(dict(observer=str(ef.parent),evidence=str(ef.path),config=config)),encoding="utf-8")
+                    assert ui.load_m1_pair(manifest)==[]
+                    request=p/"m1-request.json";request.write_text(canonical(tagged(dict(**ef.anchor,expected_head=None,review_inputs=dict(record_id=ef.risk["record_id"])))),encoding="utf-8")
+                    saved=ui.save_m1_path(request);assert ui.refresh_m1()[0]["row_hash"]==saved["row_hash"]
+                    dest=p/"m1-result.json"
+                    with patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(dest)):assert ui.export_m1_selected()==saved
+                    assert loads(dest.read_text(encoding="utf-8"))==saved
+                finally:ef.doCleanups()
                 print("Integrated native Tk smoke PASS",tk.TkVersion,flush=True)
             finally:root.destroy()
 if __name__=="__main__":main()

@@ -61,7 +61,61 @@ class IntegratedJournalUI(ReviewJournalUI):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
         self.lifecycle_summary=ttk.Label(page,text="Sin conciliacion valida");self.lifecycle_summary.pack(anchor="w")
         self.lifecycle_output=self.text_panel(page,readonly=True)
+        self.m1_pair=None
+        page=ttk.Frame(self.tabs,padding=10);self.tabs.add(page,text="Expedientes M1")
+        ttk.Label(page,text="Expedientes de revision local, vinculados al observador. No autoriza operaciones.").pack(anchor="w")
+        actions=ttk.Frame(page);actions.pack(fill="x",pady=6)
+        for label,fn in (("Abrir par JSON",self.open_m1_pair),("Guardar expediente JSON",self.save_m1_request),("Actualizar",self.refresh_m1),("Exportar seleccionado",self.export_m1_selected)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+        self.m1_choice=tk.StringVar(root)
+        self.m1_box=ttk.Combobox(page,textvariable=self.m1_choice,state="readonly");self.m1_box.pack(fill="x")
+        self.m1_output=self.text_panel(page,readonly=True)
 
+
+
+    def load_m1_pair(self,path):
+        from fede_m1_review_workflow import read_packet,open_pair,list_reviews
+        self.m1_pair=None;self.m1_choice.set("");self.m1_box.configure(values=());self.put(self.m1_output,"")
+        p=Path(path).resolve();q=read_packet(p)
+        if set(q)!={"observer","evidence","config"}:raise ValueError("Manifiesto de par M1 invalido")
+        observer=(p.parent/q["observer"]).resolve();evidence=(p.parent/q["evidence"]).resolve()
+        with open_pair(observer,evidence,q["config"],create=True) as e:rows=list_reviews(e)
+        self.m1_pair=(observer,evidence,q["config"])
+        return self.show_m1_rows(rows)
+
+    def show_m1_rows(self,rows):
+        ids=[r["row_hash"] for r in rows];self.m1_box.configure(values=ids)
+        self.m1_choice.set(ids[-1] if ids else "")
+        self.put(self.m1_output,pretty(rows));return rows
+
+    def open_m1_pair(self):
+        path=filedialog.askopenfilename(parent=self.root,filetypes=[("JSON","*.json")])
+        if path:return self.load_m1_pair(path)
+
+    def refresh_m1(self):
+        from fede_m1_review_workflow import open_pair,list_reviews
+        if self.m1_pair is None:raise ValueError("Abra un par M1 primero")
+        with open_pair(*self.m1_pair) as e:rows=list_reviews(e)
+        return self.show_m1_rows(rows)
+
+    def save_m1_path(self,path):
+        from fede_m1_review_workflow import read_packet,open_pair,save_review,list_reviews
+        if self.m1_pair is None:raise ValueError("Abra un par M1 primero")
+        with open_pair(*self.m1_pair) as e:
+            r=save_review(e,read_packet(path));rows=list_reviews(e)
+        self.show_m1_rows(rows);self.m1_choice.set(r["row_hash"])
+        self.put(self.m1_output,pretty(r["result"]));return r
+
+    def save_m1_request(self):
+        path=filedialog.askopenfilename(parent=self.root,filetypes=[("JSON","*.json")])
+        if path:return self.save_m1_path(path)
+
+    def export_m1_selected(self):
+        from fede_m1_review_workflow import open_pair,export_review
+        if self.m1_pair is None or not self.m1_choice.get():raise ValueError("Seleccione un expediente guardado")
+        path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
+        if path:
+            with open_pair(*self.m1_pair) as e:return export_review(e,self.m1_choice.get(),path)
 
     def load_lifecycle(self,path):
         self.lifecycle_result=None;self.lifecycle_packet=None
