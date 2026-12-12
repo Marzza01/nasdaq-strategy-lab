@@ -65,7 +65,7 @@ class IntegratedJournalUI(ReviewJournalUI):
         page=ttk.Frame(self.tabs,padding=10);self.tabs.add(page,text="Expedientes M1")
         ttk.Label(page,text="Expedientes de revision local, vinculados al observador. No autoriza operaciones.").pack(anchor="w")
         actions=ttk.Frame(page);actions.pack(fill="x",pady=6)
-        for label,fn in (("Abrir par JSON",self.open_m1_pair),("Guardar expediente JSON",self.save_m1_request),("Actualizar",self.refresh_m1),("Exportar seleccionado",self.export_m1_selected)):
+        for label,fn in (("Abrir par JSON",self.open_m1_pair),("Guardar expediente JSON",self.save_m1_request),("Actualizar",self.refresh_m1),("Exportar seleccionado",self.export_m1_selected),("Lista fuente",self.show_m1_checklist),("Exportar lista",self.export_m1_checklist)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
         self.m1_choice=tk.StringVar(root)
         self.m1_box=ttk.Combobox(page,textvariable=self.m1_choice,state="readonly");self.m1_box.pack(fill="x")
@@ -116,6 +116,21 @@ class IntegratedJournalUI(ReviewJournalUI):
         path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
         if path:
             with open_pair(*self.m1_pair) as e:return export_review(e,self.m1_choice.get(),path)
+
+    def show_m1_checklist(self):
+        from fede_m1_review_workflow import open_pair
+        from fede_m1_source_checklist import from_store
+        if self.m1_pair is None or not self.m1_choice.get():raise ValueError("Seleccione un expediente guardado")
+        with open_pair(*self.m1_pair) as e:r=from_store(e,self.m1_choice.get())
+        self.put(self.m1_output,pretty(r));return r
+
+    def export_m1_checklist(self):
+        from fede_m1_review_workflow import open_pair
+        from fede_m1_source_checklist import export
+        if self.m1_pair is None or not self.m1_choice.get():raise ValueError("Seleccione un expediente guardado")
+        path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
+        if path:
+            with open_pair(*self.m1_pair) as e:return export(e,self.m1_choice.get(),path)
 
     def load_lifecycle(self,path):
         self.lifecycle_result=None;self.lifecycle_packet=None

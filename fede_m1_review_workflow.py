@@ -50,12 +50,16 @@ def main():
     a=sub.add_parser("save");a.add_argument("--request",required=True)
     sub.add_parser("list")
     a=sub.add_parser("export");a.add_argument("--row-hash",required=True);a.add_argument("--output",required=True)
+    a=sub.add_parser("checklist");a.add_argument("--row-hash",required=True);a.add_argument("--output",required=True)
     a=p.parse_args();config=read_packet(a.config)
     with open_pair(a.observer,a.evidence,config,create=a.action=="save") as e:
         if a.action=="save":
             r=save_review(e,read_packet(a.request))
             result=dict(seq=r["seq"],row_hash=r["row_hash"],review_sha256=r["result"]["review_sha256"])
         elif a.action=="list":result=list_reviews(e)
+        elif a.action=="checklist":
+            from fede_m1_source_checklist import export
+            r=export(e,a.row_hash,a.output);result=dict(row_hash=a.row_hash,checklist_sha256=r["checklist_sha256"])
         else:
             r=export_review(e,a.row_hash,a.output);result=dict(row_hash=r["row_hash"],exported=True)
     print(canonical(result))

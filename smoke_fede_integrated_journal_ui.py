@@ -76,6 +76,11 @@ def main():
                     dest=p/"m1-result.json"
                     with patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(dest)):assert ui.export_m1_selected()==saved
                     assert loads(dest.read_text(encoding="utf-8"))==saved
+                    q=ui.show_m1_checklist();assert len(q["conditions"])==7 and not q["execution_authorized"]
+                    checklist=p/"m1-checklist.json"
+                    with patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(checklist)):assert ui.export_m1_checklist()==q
+                    assert loads(checklist.read_text(encoding="utf-8"))==q
+
                 finally:ef.doCleanups()
                 print("Integrated native Tk smoke PASS",tk.TkVersion,flush=True)
             finally:root.destroy()
