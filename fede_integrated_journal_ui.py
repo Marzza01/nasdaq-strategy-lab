@@ -1,0 +1,112 @@
+"""Existing journal UI plus partial fills, revision history and joint backup."""
+import argparse
+from pathlib import Path
+import tkinter as tk
+from tkinter import ttk,filedialog
+from fede_local_journal_review_ui import ReviewJournalUI,ChartAssets,DEFAULT_ROOT,JOURNAL_DB,OPP_DB
+from fede_local_journal_store import JournalStore,canonical
+from fede_local_opportunity_store import OpportunityStore
+from fede_local_journal_ui import pretty,strict_json
+from fede_partial_journal_store import PartialJournal,decode,verified
+from fede_joint_journal_backup import backup,verify,restore
+
+MAX_INPUT=2*1024*1024
+def read_record(path):
+    with Path(path).open("rb") as f:b=f.read(MAX_INPUT+1)
+    if len(b)>MAX_INPUT:raise ValueError("Partial input too large")
+    return decode(strict_json(b.decode("utf-8-sig")))
+
+class IntegratedJournalUI(ReviewJournalUI):
+    def __init__(self,root,store,assets,opportunities,*,companion_path,legacy_path,assets_path):
+        super().__init__(root,store,assets,opportunities)
+        self.companion_path=Path(companion_path);self.legacy_path=Path(legacy_path);self.assets_path=Path(assets_path)
+        self.partial_record=None;self.partial_rows={}
+        page=ttk.Frame(self.tabs,padding=10);self.tabs.add(page,text="Fills parciales")
+        ttk.Label(page,text="Registros aportados; P&L separado del diario principal. Revisiones y evidencia conservadas.").pack(anchor="w")
+        actions=ttk.Frame(page);actions.pack(fill="x")
+        for label,fn in (("Actualizar",self.refresh_partial),("Importar JSON",self.import_partial),("Guardar revision",self.save_partial),("Historial",self.show_history)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+        f=ttk.Frame(page);f.pack(fill="x",pady=4);f.columnconfigure(1,weight=1)
+        self.partial_choice=tk.StringVar(root);self.partial_revision=tk.StringVar(root,value="0");self.partial_reason=tk.StringVar(root)
+        for i,(label,var) in enumerate((("Operacion",self.partial_choice),("Revision esperada",self.partial_revision),("Motivo de revision",self.partial_reason))):
+            ttk.Label(f,text=label).grid(row=i,column=0,sticky="w")
+            w=ttk.Combobox(f,textvariable=var,state="readonly") if i==0 else ttk.Entry(f,textvariable=var)
+            w.grid(row=i,column=1,sticky="ew",pady=2)
+            if i==0:self.partial_box=w;w.bind("<<ComboboxSelected>>",lambda e:self.attempt(self.show_history))
+        self.partial_summary=ttk.Label(page,text="Sin consulta.");self.partial_summary.pack(anchor="w")
+        self.partial_text=self.text_panel(page,readonly=True)
+        actions=ttk.Frame(page);actions.pack(fill="x")
+        for label,fn in (("Respaldo conjunto",self.backup_joint),("Verificar respaldo",self.verify_joint),("Restaurar a carpeta nueva",self.restore_joint)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+    def companion(self):
+        return PartialJournal(self.companion_path,self.legacy_path)
+    def refresh_partial(self):
+        self.partial_rows={};self.partial_box.configure(values=[]);self.partial_choice.set("")
+        self.partial_summary.configure(text="Sin consulta valida.")
+        self.put(self.partial_text,"")
+        if not self.companion_path.is_file():
+            self.partial_summary.configure(text="Sin diario parcial; importe un registro para crearlo.");return
+        with self.companion() as j:r=j.inventory()
+        for x in r["partial_latest"]:
+            tid=x["input"]["trade_id"]
+            self.partial_rows[tid]=x
+        self.partial_box.configure(values=list(self.partial_rows))
+        self.partial_summary.configure(text=f'Parciales: {len(self.partial_rows)} | Alertas: {len(r["warnings"])} | Sin P&L combinado')
+        self.put(self.partial_text,pretty(r["warnings"]))
+        return r
+    def load_partial(self,path):
+        self.partial_record=None
+        record=read_record(path);_,review=verified(record)
+        tid=record["trade_id"];n=0
+        if self.companion_path.is_file():
+            with self.companion() as j:n=len(j.history(tid))
+        self.partial_record=record
+        self.partial_revision.set(str(n));self.partial_reason.set("")
+        self.put(self.partial_text,pretty(review))
+        return review
+    def import_partial(self):
+        path=filedialog.askopenfilename(parent=self.root,filetypes=[("JSON","*.json")])
+        if path:self.load_partial(path)
+    def save_partial(self):
+        if self.partial_record is None:raise ValueError("Importe un registro primero")
+        with self.companion() as j:
+            row=j.save(record=self.partial_record,expected_revision=int(self.partial_revision.get()),revision_reason=self.partial_reason.get() or None)
+        self.partial_record=None;self.refresh_partial()
+        self.partial_choice.set(row["input"]["trade_id"]);self.show_history()
+        return row
+    def show_history(self):
+        tid=self.partial_choice.get()
+        if not tid or not self.companion_path.is_file():raise ValueError("Seleccione una operacion guardada")
+        with self.companion() as j:rows=j.history(tid)
+        self.put(self.partial_text,pretty(rows))
+        return rows
+    def backup_joint(self):
+        path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".zip",filetypes=[("ZIP","*.zip")])
+        if path:
+            r=backup(legacy=self.legacy_path,companion=self.companion_path,assets=self.assets_path,destination=path)
+            self.put(self.partial_text,pretty(r));return r
+    def verify_joint(self):
+        path=filedialog.askopenfilename(parent=self.root,filetypes=[("ZIP","*.zip")])
+        if path:
+            r=verify(archive=path);self.put(self.partial_text,pretty(r));return r
+    def restore_joint(self):
+        path=filedialog.askopenfilename(parent=self.root,filetypes=[("ZIP","*.zip")])
+        if not path:return
+        parent=filedialog.askdirectory(parent=self.root)
+        if not parent:return
+        from tkinter import simpledialog
+        name=simpledialog.askstring("Carpeta nueva","Nombre de carpeta (no existente)",parent=self.root)
+        if not name:return
+        if Path(name).name!=name or name in (".",".."):raise ValueError("Nombre de carpeta invalido")
+        r=restore(archive=path,destination=Path(parent)/name)
+        self.put(self.partial_text,pretty(r));return r
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--journal",type=Path,default=JOURNAL_DB);p.add_argument("--opportunities",type=Path,default=OPP_DB)
+    p.add_argument("--assets",type=Path,default=DEFAULT_ROOT);p.add_argument("--partial",type=Path,required=True)
+    a=p.parse_args()
+    if not a.journal.is_file() or not a.opportunities.is_file():p.error("Existing journal and opportunities required")
+    with JournalStore(a.journal) as j,OpportunityStore(a.opportunities) as o:
+        root=tk.Tk();IntegratedJournalUI(root,j,ChartAssets(a.assets),o,companion_path=a.partial,legacy_path=a.journal,assets_path=a.assets);root.mainloop()
+if __name__=="__main__":main()
