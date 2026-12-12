@@ -1,0 +1,65 @@
+{
+  "section": 411,
+  "video_id": "f95Gt3-iIvo",
+  "caption_sha256": "01e1286eca07f7b53c737837e0cd682ca62b06795ad68cca7bde55eb86c14a2c",
+  "parent_sha256": "5208c71a471510faef24ff96b9875442f09d859855359ceb0f9e976fc8a140a0",
+  "spans": [
+    [
+      271,
+      295
+    ],
+    [
+      301,
+      325
+    ],
+    [
+      998,
+      1044
+    ],
+    [
+      1045,
+      1070
+    ],
+    [
+      1070,
+      1150
+    ],
+    [
+      1240,
+      1305
+    ],
+    [
+      1300,
+      1368
+    ]
+  ],
+  "observations": {
+    "scale_in": "15s entry, optional 30s confirmation, later support FVG and structural break; quantities 2 or 2-3 illustrative.",
+    "stop": "New reaction low, break/close beyond structure, protected low and newly formed FVG discussed; exact buffer and selector absent.",
+    "breakeven": "Explicit rejection of automatic break-even during averaging/adding; distinct from August intermediate-reference management.",
+    "variable_risk": "250 USD base and 500 USD top described; initial 250 usual, separate example 350 second trade with 600 daily loss budget.",
+    "quality_context": [
+      "clear DOL",
+      "clear trend",
+      "manipulation",
+      "IFVG",
+      "protected low",
+      "unobstructed target path"
+    ]
+  },
+  "example_amounts_usd": {
+    "base": 250,
+    "top": 500,
+    "second_trade": 350,
+    "daily_loss": 600
+  },
+  "source_exact_size_rule": null,
+  "source_max_additions": null,
+  "source_protected_low_selector": null,
+  "source_universal_daily_limit": null,
+  "source_reentry_rule": null,
+  "source_exact_stop_buffer": null,
+  "independent_audio_review": false,
+  "source_profile_certified": false,
+  "execution_authorized": false
+}
