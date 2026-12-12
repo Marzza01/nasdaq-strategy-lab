@@ -10,13 +10,18 @@ from fede_local_journal_backup import write_new
 FORMAT="fede_august_m2_dossiers/v1"
 
 def replay(q):
-    if not isinstance(q,dict) or set(q)!={"instrument","feed_id","review"}:raise ValueError("Explicit instrument and feed required")
+    if not isinstance(q,dict) or set(q) not in ({"instrument","feed_id","review"},{"instrument","feed_id","review","economic_plan"}):raise ValueError("Explicit instrument and feed required")
     if q["instrument"] not in ("NQ","MNQ") or not isinstance(q["feed_id"],str) or not q["feed_id"].strip():raise ValueError("Invalid instrument or feed")
-    return dict(instrument=q["instrument"],feed_id=q["feed_id"],sequence=review(**decode_request(q["review"])),provider_authenticated=False)
+    result=dict(instrument=q["instrument"],feed_id=q["feed_id"],sequence=review(**decode_request(q["review"])),provider_authenticated=False)
+    if "economic_plan" in q:
+        from fede_m2_economic418 import compare
+        result["economic"]=compare(q,result["sequence"],q["economic_plan"])
+    return result
 
 def revise(old,new):
     # A dossier is a fixed decision-time snapshot; new cutoffs/geometry use another ID.
     if any(old[k]!=new[k] for k in ("instrument","feed_id")):raise ValueError("Dossier identity changed")
+    if "economic_plan" in old and old["economic_plan"]!=new.get("economic_plan"):raise ValueError("Economic plan changed")
     a,b=old["review"],new["review"]
     if any(a[k]!=b[k] for k in ("bars","cut","side","selection")):raise ValueError("Decision snapshot changed")
 
