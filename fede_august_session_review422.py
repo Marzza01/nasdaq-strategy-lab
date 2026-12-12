@@ -114,9 +114,12 @@ def decode_ledger(q):
                 if k in item:item[k]=datetime.fromisoformat(item[k])
     return q
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--request",required=True);p.add_argument("--output",required=True);a=p.parse_args()
-    q=read_json(a.request)
+def run_request(q,*,base_dir=None):
+    # CLI retains original cwd resolution; UI resolves relative paths beside manifest.
+    def local(v):
+        if not isinstance(v,str) or not v.strip():raise ValueError("Explicit local file path required")
+        p=Path(v)
+        return p if base_dir is None or p.is_absolute() else Path(base_dir)/p
     if set(q)!={"ledger","dossiers"} or set(q["dossiers"])!=set(MODELS):raise ValueError("Exact session request required")
     with ExitStack() as stack:
         stores={};selected={}
@@ -124,11 +127,18 @@ def main():
             if s is None:stores[m]=None;selected[m]=None;continue
             if m=="M1":
                 if set(s)!={"observer","evidence","config","row_hash"}:raise ValueError("Exact M1 pair required")
-                stores[m]=stack.enter_context(open_pair(s["observer"],s["evidence"],read_packet(s["config"])))
+                stores[m]=stack.enter_context(open_pair(local(s["observer"]),local(s["evidence"]),read_packet(local(s["config"]))))
             else:
                 if set(s)!={"database","row_hash"}:raise ValueError("Exact dossier reference required")
-                stores[m]=stack.enter_context((M2Store if m=="M2" else M3Store)(s["database"]))
+                stores[m]=stack.enter_context((M2Store if m=="M2" else M3Store)(local(s["database"])))
             selected[m]=s["row_hash"]
         r=review(ledger_inputs=decode_ledger(q["ledger"]),stores=stores,selection=selected)
+    # Normalize tuple/list representations to the exported JSON contract.
+    from fede_local_journal_ui import strict_json
+    return strict_json(canonical(r))
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--request",required=True);p.add_argument("--output",required=True);a=p.parse_args()
+    r=run_request(read_json(a.request))
     write_new(a.output,canonical(r).encode("utf-8"));print(r["review_sha256"])
 if __name__=="__main__":main()

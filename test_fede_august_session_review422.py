@@ -79,3 +79,20 @@ class SessionTests(unittest.TestCase):
             self.assertFalse(r["cases"]["M1"]["economic_present"])
             self.assertFalse(r["comparison_ready"])
             self.assertEqual(len(e.history()),1)
+
+    def test_manifest_paths_and_wrong_revision(self):
+        from fede_august_session_review422 import run_request
+        import json
+        with TemporaryDirectory() as d:
+            p=Path(d);q=packet()
+            with M3Store(p/"m3.db",create=True) as s:
+                a=s.save(dict(dossier_id="a",expected_head=None,request=q))
+            manifest=dict(ledger=json.loads(json.dumps(context(q),default=lambda x:x.isoformat())),
+                dossiers=dict(M1=None,M2=None,M3=dict(database="m3.db",row_hash=a["row_hash"])))
+            r=run_request(manifest,base_dir=p)
+            self.assertEqual(r["cases"]["M3"]["row_hash"],a["row_hash"])
+            from fede_local_journal_store import canonical
+            self.assertEqual(json.loads(canonical(r)),r)
+            self.assertFalse(r["execution_authorized"])
+            manifest["dossiers"]["M3"]["row_hash"]="foreign"
+            with self.assertRaisesRegex(ValueError,"Unknown"):run_request(manifest,base_dir=p)

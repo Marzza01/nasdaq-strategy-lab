@@ -1,0 +1,69 @@
+"""Native read-only logical August session review panel."""
+from pathlib import Path
+import tkinter as tk
+from tkinter import ttk,filedialog
+from fede_august_session_review422 import run_request
+from fede_october_dossier413 import read_json
+from fede_local_journal_store import canonical
+from fede_local_journal_backup import write_new
+
+class AugustSessionPanel:
+    def __init__(self,ui):
+        self.ui=ui;self.path=None;self.result=None
+        page=ttk.Frame(ui.tabs,padding=10);ui.tabs.add(page,text="Revision conjunta")
+        ttk.Label(page,text="Agosto M1 / M2 / M3: presupuesto y expedientes del mismo corte. Sin ejecucion.").pack(anchor="w")
+        self.status=tk.StringVar(ui.root,value="Importe una solicitud JSON local.")
+        ttk.Label(page,textvariable=self.status,wraplength=850).pack(anchor="w",pady=4)
+        a=ttk.Frame(page);a.pack(fill="x",pady=6)
+        for label,fn in (("Importar solicitud",self.load),("Revalidar",self.refresh),("Resumen",self.summary),("Detalle",self.detail),("Exportar verificado",self.export)):
+            ttk.Button(a,text=label,command=lambda f=fn:ui.attempt(f)).pack(side="left",padx=3)
+        self.output=ui.text_panel(page,readonly=True)
+    def invalidate(self,message):
+        self.result=None;self.status.set(message);self.ui.put(self.output,"")
+    def require(self):
+        if self.result is None:raise ValueError("No hay revision conjunta vigente")
+        return self.result
+    def display(self,value):
+        import json
+        self.ui.put(self.output,json.dumps(value,indent=2,ensure_ascii=False));return value
+    def load_path(self,path):
+        self.path=None;self.invalidate("Solicitud sin validar.")
+        p=Path(path).resolve()
+        self.path=p
+        try:
+            r=run_request(read_json(p),base_dir=p.parent)
+        except BaseException:
+            self.invalidate("Revision no valida; exportacion deshabilitada.");raise
+        self.result=r
+        self.status.set("Corte "+r["cut"]+" | "+r["session"]+" | "+str(len(r["blockers"]))+" bloqueos | Sin seleccion automatica")
+        self.summary();return r
+    def load(self):
+        p=filedialog.askopenfilename(parent=self.ui.root,filetypes=[("JSON","*.json")])
+        if p:return self.load_path(p)
+    def refresh(self):
+        if self.path is None:raise ValueError("Importe una solicitud")
+        return self.load_path(self.path)
+    def summary(self):
+        r=self.require();b=r["budget_review"]
+        models={}
+        for m,c in r["cases"].items():
+            models[m]=dict(state=b["ledger"]["model_states"][m],dossier=None if c is None else c["row_hash"],
+                conditions=None if c is None else c["conditions"],
+                manual_blockers=None if c is None else c["manual_blockers"],
+                geometry_blockers=None if c is None else c["geometry_blockers"],
+                economic_blockers=None if c is None else c["economic_blockers"])
+        return self.display(dict(cut=r["cut"],session=r["session"],budget_mode=b["budget_mode"],
+            budget_status=b["applicable_budget_status"],models=models,blockers=r["blockers"],
+            comparison_ready=r["comparison_ready"],selected_model=None,execution_authorized=False,
+            atomic_cross_store_snapshot=False,review_sha256=r["review_sha256"]))
+    def detail(self):return self.display(self.require())
+    def export_path(self,dest):
+        old=self.require()
+        current=self.refresh()
+        if old!=current:
+            raise ValueError("La revision cambio; revise el nuevo resumen antes de exportar")
+        write_new(dest,canonical(current).encode("utf-8"));return current
+    def export(self):
+        self.require()
+        p=filedialog.asksaveasfilename(parent=self.ui.root,defaultextension=".json")
+        if p:return self.export_path(p)

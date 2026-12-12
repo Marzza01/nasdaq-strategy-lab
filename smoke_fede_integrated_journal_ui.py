@@ -1,3 +1,4 @@
+import json
 """Native Tk smoke with synthetic records and actual backup/restore."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -21,7 +22,7 @@ def main():
             root=tk.Tk();root.withdraw()
             try:
                 ui=IntegratedJournalUI(root,j,ChartAssets(assets),o,companion_path=comp,legacy_path=old,assets_path=assets)
-                root.update_idletasks();assert len(ui.tabs.tabs())==13
+                root.update_idletasks();assert len(ui.tabs.tabs())==14
                 ui.refresh_partial();assert not comp.exists()
                 ui.load_partial(f);assert ui.save_partial()["revision"]==1
                 record["events"].append(event(5,"exit",104,1));record["as_of"]+=timedelta(seconds=1)
@@ -141,6 +142,26 @@ def main():
                 m3restore=p/"m3-restored.sqlite3"
                 with patch("fede_m2_dossier_panel.filedialog.askopenfilename",return_value=str(m3archive)),patch("fede_m2_dossier_panel.filedialog.asksaveasfilename",return_value=str(m3restore)):assert panel.restore()==am3
                 assert panel.show()==m3
+                with M2Store(db2) as store:assert store.history()==[m2]
+                with OctoberStore(octdb) as store:assert store.history()==[october]
+                assert j.list_records()==august_before
+                from test_fede_august_session_review422 import context as session_context
+                sp=ui.august_session_panel
+                manifest=p/"session.json"
+                qsession=dict(ledger=session_context(m3["request"]),
+                    dossiers=dict(M1=None,M2=None,M3=dict(database=db3.name,row_hash=m3["row_hash"])))
+                manifest.write_text(json.dumps(qsession,default=lambda x:x.isoformat()),encoding="utf-8")
+                sr=sp.load_path(manifest)
+                assert "M3:geometry_blockers:native_30s_prefix_unavailable" in sr["blockers"]
+                assert sp.summary()["selected_model"] is None and sp.detail()==sr
+                session_out=p/"session-export.json"
+                assert sp.export_path(session_out)==sr and loads(session_out.read_text(encoding="utf-8"))==sr
+                qsession["dossiers"]["M3"]["row_hash"]="foreign"
+                manifest.write_text(json.dumps(qsession,default=lambda x:x.isoformat()),encoding="utf-8")
+                try:sp.export_path(p/"invalid-export.json");raise AssertionError("Foreign row accepted")
+                except ValueError:pass
+                assert sp.result is None and not (p/"invalid-export.json").exists()
+                with M3Store(db3) as store:assert store.history()==[m3]
                 with M2Store(db2) as store:assert store.history()==[m2]
                 with OctoberStore(octdb) as store:assert store.history()==[october]
                 assert j.list_records()==august_before
