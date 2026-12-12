@@ -1,0 +1,981 @@
+{
+  "spec": {
+    "version": "M1_REGISTERED_GAP_LOOKBACK_335",
+    "selection": "earliest_two_previously_unstudied_calendar_eligible_windows_before_coverage_frontier",
+    "contract": "MNQZ2026",
+    "budget_mode": "one_each_session",
+    "modes": {
+      "fixed": "7f47f5b77478d91e7139307138daf9d1820eb67f92ec628fac0f26ece56eca7e",
+      "auto_be": "afb3ab21a8045b9365f88fcf617e95c5062c06890a229ac1b430bd33f5c266dd",
+      "partial_be": "4dc942ee0c7169ac885200a16d8f6db1a27549fd6d80c36b7c232dd657dd140f"
+    },
+    "economics": {
+      "equity_usd": "10000",
+      "risk_percent": "0.5",
+      "commission_round_trip_usd": "1.50",
+      "slippage_ticks_per_side": 1
+    },
+    "equity": "fixed_not_compounded",
+    "untouched_holdout": false,
+    "source_rule_confirmed": false,
+    "parent_sha256": "6ab719950516d7e474fdc17f99cdabd0545a01c4f83339bb9e741c21fdf842eb",
+    "bracket_specs": {
+      "fixed": {
+        "version": "M1_V2_FIXED",
+        "eligibility_policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+        "inherited_v1_bracket_sha256": "91d8a7233fa42dea6bfd0b301e6b3a4d51ba4bcf1c69d2d276facd140c4c1af5",
+        "source_rule_confirmed": false
+      },
+      "auto_be": {
+        "version": "M1_V2_AUTO_BE",
+        "eligibility_policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+        "inherited_v1_bracket_sha256": "e321ec715c8ace80ee7670a6352445226df8b1e9f4be8821103f708a32e35517",
+        "source_rule_confirmed": false
+      },
+      "partial_be": {
+        "version": "M1_V2_PARTIAL_BE",
+        "eligibility_policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+        "inherited_v1_bracket_sha256": "14016078da1af5c053c68fc5def6543cfb20812a5440f8199cdaaa4eacc8ea5d",
+        "source_rule_confirmed": false
+      }
+    },
+    "window_limit": 2,
+    "lookbacks": [
+      5,
+      10
+    ],
+    "diagnostic_sha256": "d6f21b900a1253e65d1c1c7ee3949acfbd62ea0d54da3d20ed8a62ed20a64e90",
+    "sequence_audit_sha256": "343cdceb3165b8a7ef5bcec4cd6fa529381de0497682ba250d91307f1b03d3b2",
+    "window_keys": [
+      [
+        "2026-09-25",
+        "NY_AM"
+      ],
+      [
+        "2026-09-27",
+        "ASIA_PM"
+      ]
+    ]
+  },
+  "spec_sha256": "d33690349ee8bf52e107aa55b7f94a0a393ebfea311d4fbee62c2613d919513e",
+  "manifest_sha256": "26fb999da62a64b8f8af3499d9be6382a3230bdfca7043ea7f8fe04a04518ffb",
+  "baseline_sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+  "diagnostic_report_sha256": "0b84b7c7838cdd9e1550794aecd2f14d74bf781215c0490b3b2f57e92365b167",
+  "selected_windows": 2,
+  "matched_complete_windows": 2,
+  "windows": {
+    "5": [
+      {
+        "day": "2026-09-25",
+        "session": "NY_AM",
+        "status": "complete",
+        "bars": 420,
+        "history_sha256": "94312a9109ef2e0e770502f742473d3e6b507d831b8fd6d7364f7794bcb9f432",
+        "history_minutes": 7710,
+        "common": {
+          "candidate_cuts": 33,
+          "candidates": 39,
+          "no_current_strict_close": 4,
+          "outside_v1_window": 20
+        },
+        "fixed_exclusions": {
+          "no_current_strict_close": 2,
+          "htf_context_insufficient": 2,
+          "unreached_local_target_missing": 2,
+          "opposing_approach_gap_unresolved": 6,
+          "15m_direction_not_aligned": 3
+        },
+        "counts": {
+          "fixed": {
+            "insufficient_risk_budget": 1,
+            "no_eligible_scenario": 8
+          },
+          "auto_be": {
+            "insufficient_risk_budget": 1,
+            "no_eligible_scenario": 8
+          },
+          "partial_be": {
+            "insufficient_risk_budget": 1,
+            "no_eligible_scenario": 8
+          }
+        },
+        "fills": {
+          "fixed": [],
+          "auto_be": [],
+          "partial_be": []
+        },
+        "review_hashes": [
+          {
+            "cut": "2026-09-25T13:34:00+00:00",
+            "results": {
+              "fixed": "7f2762b51a9fe0b35a4465dc46f75f4322e490bd410b508cf9eefdd741adc05d",
+              "auto_be": "5d8c602267245965302a5f27bf6b636343d243398f2877c442af0f2ca142511e",
+              "partial_be": "9fdc8c322635a4a10aba9a0db9abcbfc20f9451042ca1aa68a73200c9895fc35"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:35:00+00:00",
+            "results": {
+              "fixed": "92188948c5bf06b3e813b12da04280209fd7b06e23c1ed6b392c0aa5d51f9773",
+              "auto_be": "888c57e19278ba764c31f45da5dc1206e78295e98e1e64e5f3ee09fccd79d7ed",
+              "partial_be": "d50a95a371bd683fb4d3e91513cd88ba5c6e9049d879c409b2216a9577bb966c"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:36:00+00:00",
+            "results": {
+              "fixed": "ef51b4c43454c7a59d57d131c73b7b0a57d969370296f044cde14d16bd8b656e",
+              "auto_be": "7db20b1edd378f079905c557de01083b5bf63dc427208cbc72b6eb8d7058675c",
+              "partial_be": "ca571622f63b874b4ad7aa4b568eec5f4548967feb70d5e626167ecac29c0848"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:41:00+00:00",
+            "results": {
+              "fixed": "d16316ac67e1d59a4dd596416881b309609ee3dffc89c3f35b068ec532d6aab1",
+              "auto_be": "357c1027dfedb768a9e90b70099c0c9dc9e277003a525b84a90b8450e7c229e7",
+              "partial_be": "6bb1cc113d67647b12d17330262e0bbee4326b539a15f9fd20f110b082a6d072"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:42:00+00:00",
+            "results": {
+              "fixed": "fb074d574705ac4e45178a4e4397a90c902340bbe61d0009b51a9d918b2f29f6",
+              "auto_be": "dd59a0ec4848e659f7ef82cd8104ce7bc002367367238066e9ae522d73d95470",
+              "partial_be": "97dfe2cc65919c9cb965f3695f365eaa34c20dba09c13e450f7e9c3844cc1bf9"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:44:00+00:00",
+            "results": {
+              "fixed": "4c538eb9bf70070a058e41dded5126416d1cd9f85459b1ded5702423727734b4",
+              "auto_be": "c4464b5634646ce08bebfc9c546793a6e2f5884dd2eed5b634fc35288af9dc18",
+              "partial_be": "3308de4031d8e52d8282e73b0a55c0d5d35bf2eb9e93be62d5cc9c7148592cde"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:53:00+00:00",
+            "results": {
+              "fixed": "b82a3fb8aad5b9de892f5821c6bf7168e54261bc8ce37981a4bd86705f554726",
+              "auto_be": "f9dc06e06c989306e898a30c08462cfb23d29dea55827752fbd42ac0d327370c",
+              "partial_be": "5e90115214ff1b72b2b2c00a8a3b76f4b41b837c0350b22dbfe20541a6bdb659"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:54:00+00:00",
+            "results": {
+              "fixed": "bbdee58fd9dd01f9c1133882997ef09cc9f5b6aed2d77cdba0ac44d540e77a0f",
+              "auto_be": "d676d18a2804894c745a588e509d6c254fe37471672183c1b2dea2953a3c096c",
+              "partial_be": "c07c8bfcd6e6fd4d4a237ccb4be7feaa036adf646b6acb94966dd9414b8f05d7"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:58:00+00:00",
+            "results": {
+              "fixed": "9fe2ee089a3910d58f5a431357c5cc9b60e5b5473d4dc8cee9040c3966c90116",
+              "auto_be": "79b93d614103a1f142b46fd382b834b372297944d01dbf7b5b7e6ba0060e15ef",
+              "partial_be": "88007dca2123239cc82fcd7638de7ec43598b61b80d06df2ac323bc2861ab5ee"
+            }
+          }
+        ],
+        "source_fidelity_certified": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      {
+        "day": "2026-09-27",
+        "session": "ASIA_PM",
+        "status": "complete",
+        "bars": 420,
+        "history_sha256": "d571fa18e982fdf0e846f0f7975592219364cca5e233965bab661f12d964d3c3",
+        "history_minutes": 6900,
+        "common": {
+          "candidate_cuts": 27,
+          "candidates": 29,
+          "no_current_strict_close": 1,
+          "outside_v1_window": 24
+        },
+        "fixed_exclusions": {
+          "opening_sequence_missing": 2,
+          "15m_direction_not_aligned": 2
+        },
+        "counts": {
+          "fixed": {
+            "no_eligible_scenario": 2
+          },
+          "auto_be": {
+            "no_eligible_scenario": 2
+          },
+          "partial_be": {
+            "no_eligible_scenario": 2
+          }
+        },
+        "fills": {
+          "fixed": [],
+          "auto_be": [],
+          "partial_be": []
+        },
+        "review_hashes": [
+          {
+            "cut": "2026-09-28T00:18:00+00:00",
+            "results": {
+              "fixed": "b12bb481d2c42aed88e4c58cc5ff194e41cc6214891af5825f12cd6b0a22e40a",
+              "auto_be": "4bad16f85adca355e72505b77edbc21cc72097ba157fa04f73f1f7a17a15bcb7",
+              "partial_be": "ef48326fb7c52433346094f2897deb14a4cf740dc68b613703c6525fb9bf626a"
+            }
+          },
+          {
+            "cut": "2026-09-28T00:25:00+00:00",
+            "results": {
+              "fixed": "b872308f00a335b7a3a62625fa31e403c278e2c45037fa66b2026b89891980ca",
+              "auto_be": "7d7808e39f0f3189cd702e5fe28670ee09b26eff913f6097a4d23197822e5c9f",
+              "partial_be": "beb373c7069137dc19fcd95bc1422309551b5221b4c9552dd759009b0512772e"
+            }
+          }
+        ],
+        "source_fidelity_certified": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      }
+    ],
+    "10": [
+      {
+        "day": "2026-09-25",
+        "session": "NY_AM",
+        "status": "complete",
+        "bars": 420,
+        "history_sha256": "d50cc6584852bd9b1d593a0ca88d19e1cce813fe39eb1cae7719b1533009dd04",
+        "history_minutes": 14610,
+        "common": {
+          "candidate_cuts": 33,
+          "candidates": 39,
+          "no_current_strict_close": 4,
+          "outside_v1_window": 20
+        },
+        "fixed_exclusions": {
+          "no_current_strict_close": 2,
+          "htf_context_insufficient": 2,
+          "unreached_local_target_missing": 2,
+          "opposing_approach_gap_unresolved": 6,
+          "15m_direction_not_aligned": 3
+        },
+        "counts": {
+          "fixed": {
+            "insufficient_risk_budget": 1,
+            "no_eligible_scenario": 8
+          },
+          "auto_be": {
+            "insufficient_risk_budget": 1,
+            "no_eligible_scenario": 8
+          },
+          "partial_be": {
+            "insufficient_risk_budget": 1,
+            "no_eligible_scenario": 8
+          }
+        },
+        "fills": {
+          "fixed": [],
+          "auto_be": [],
+          "partial_be": []
+        },
+        "review_hashes": [
+          {
+            "cut": "2026-09-25T13:34:00+00:00",
+            "results": {
+              "fixed": "c7ef20a019642972fbf546280ce96e233003061e468dc53729e6ef05a5d21794",
+              "auto_be": "4e86c72ad57da5a1c8df2d2f02c055bd2dcfee2493f4b26305c194b0d9a91ab5",
+              "partial_be": "b5c3f4faee5486f0d08f26a7e1ed67a9fc8bbc6db713c7e46f856c9d27d601c1"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:35:00+00:00",
+            "results": {
+              "fixed": "92188948c5bf06b3e813b12da04280209fd7b06e23c1ed6b392c0aa5d51f9773",
+              "auto_be": "888c57e19278ba764c31f45da5dc1206e78295e98e1e64e5f3ee09fccd79d7ed",
+              "partial_be": "d50a95a371bd683fb4d3e91513cd88ba5c6e9049d879c409b2216a9577bb966c"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:36:00+00:00",
+            "results": {
+              "fixed": "ef51b4c43454c7a59d57d131c73b7b0a57d969370296f044cde14d16bd8b656e",
+              "auto_be": "7db20b1edd378f079905c557de01083b5bf63dc427208cbc72b6eb8d7058675c",
+              "partial_be": "ca571622f63b874b4ad7aa4b568eec5f4548967feb70d5e626167ecac29c0848"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:41:00+00:00",
+            "results": {
+              "fixed": "d16316ac67e1d59a4dd596416881b309609ee3dffc89c3f35b068ec532d6aab1",
+              "auto_be": "357c1027dfedb768a9e90b70099c0c9dc9e277003a525b84a90b8450e7c229e7",
+              "partial_be": "6bb1cc113d67647b12d17330262e0bbee4326b539a15f9fd20f110b082a6d072"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:42:00+00:00",
+            "results": {
+              "fixed": "fb074d574705ac4e45178a4e4397a90c902340bbe61d0009b51a9d918b2f29f6",
+              "auto_be": "dd59a0ec4848e659f7ef82cd8104ce7bc002367367238066e9ae522d73d95470",
+              "partial_be": "97dfe2cc65919c9cb965f3695f365eaa34c20dba09c13e450f7e9c3844cc1bf9"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:44:00+00:00",
+            "results": {
+              "fixed": "4c538eb9bf70070a058e41dded5126416d1cd9f85459b1ded5702423727734b4",
+              "auto_be": "c4464b5634646ce08bebfc9c546793a6e2f5884dd2eed5b634fc35288af9dc18",
+              "partial_be": "3308de4031d8e52d8282e73b0a55c0d5d35bf2eb9e93be62d5cc9c7148592cde"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:53:00+00:00",
+            "results": {
+              "fixed": "b82a3fb8aad5b9de892f5821c6bf7168e54261bc8ce37981a4bd86705f554726",
+              "auto_be": "f9dc06e06c989306e898a30c08462cfb23d29dea55827752fbd42ac0d327370c",
+              "partial_be": "5e90115214ff1b72b2b2c00a8a3b76f4b41b837c0350b22dbfe20541a6bdb659"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:54:00+00:00",
+            "results": {
+              "fixed": "bbdee58fd9dd01f9c1133882997ef09cc9f5b6aed2d77cdba0ac44d540e77a0f",
+              "auto_be": "d676d18a2804894c745a588e509d6c254fe37471672183c1b2dea2953a3c096c",
+              "partial_be": "c07c8bfcd6e6fd4d4a237ccb4be7feaa036adf646b6acb94966dd9414b8f05d7"
+            }
+          },
+          {
+            "cut": "2026-09-25T13:58:00+00:00",
+            "results": {
+              "fixed": "9fe2ee089a3910d58f5a431357c5cc9b60e5b5473d4dc8cee9040c3966c90116",
+              "auto_be": "79b93d614103a1f142b46fd382b834b372297944d01dbf7b5b7e6ba0060e15ef",
+              "partial_be": "88007dca2123239cc82fcd7638de7ec43598b61b80d06df2ac323bc2861ab5ee"
+            }
+          }
+        ],
+        "source_fidelity_certified": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      {
+        "day": "2026-09-27",
+        "session": "ASIA_PM",
+        "status": "complete",
+        "bars": 420,
+        "history_sha256": "550754e8598c6cf44eb48247ce1496bec193a42397eb66a53e6ae2761e36836e",
+        "history_minutes": 13800,
+        "common": {
+          "candidate_cuts": 27,
+          "candidates": 29,
+          "no_current_strict_close": 1,
+          "outside_v1_window": 24
+        },
+        "fixed_exclusions": {
+          "opening_sequence_missing": 2,
+          "15m_direction_not_aligned": 2
+        },
+        "counts": {
+          "fixed": {
+            "no_eligible_scenario": 2
+          },
+          "auto_be": {
+            "no_eligible_scenario": 2
+          },
+          "partial_be": {
+            "no_eligible_scenario": 2
+          }
+        },
+        "fills": {
+          "fixed": [],
+          "auto_be": [],
+          "partial_be": []
+        },
+        "review_hashes": [
+          {
+            "cut": "2026-09-28T00:18:00+00:00",
+            "results": {
+              "fixed": "b12bb481d2c42aed88e4c58cc5ff194e41cc6214891af5825f12cd6b0a22e40a",
+              "auto_be": "4bad16f85adca355e72505b77edbc21cc72097ba157fa04f73f1f7a17a15bcb7",
+              "partial_be": "ef48326fb7c52433346094f2897deb14a4cf740dc68b613703c6525fb9bf626a"
+            }
+          },
+          {
+            "cut": "2026-09-28T00:25:00+00:00",
+            "results": {
+              "fixed": "b872308f00a335b7a3a62625fa31e403c278e2c45037fa66b2026b89891980ca",
+              "auto_be": "7d7808e39f0f3189cd702e5fe28670ee09b26eff913f6097a4d23197822e5c9f",
+              "partial_be": "beb373c7069137dc19fcd95bc1422309551b5221b4c9552dd759009b0512772e"
+            }
+          }
+        ],
+        "source_fidelity_certified": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      }
+    ]
+  },
+  "journals": {
+    "5": {
+      "declared_lookback_days": 5,
+      "groups": 11,
+      "mode_results": 33,
+      "head": "c3125c98ec36d118c21ff9fa9f4338391e0a170213a851bb066ef76aa1bac015",
+      "backup_exact": true,
+      "history_hashes_exact": true
+    },
+    "10": {
+      "declared_lookback_days": 10,
+      "groups": 11,
+      "mode_results": 33,
+      "head": "539dbe53d9e894a5dd39b169724b9a40a97390cc29cf86906f81177bd581a17d",
+      "backup_exact": true,
+      "history_hashes_exact": true
+    }
+  },
+  "all_window_metrics": {
+    "5": {
+      "complete_windows": 2,
+      "missing_windows": 0,
+      "processed_bars": 840,
+      "common": {
+        "candidate_cuts": 60,
+        "candidates": 68,
+        "no_current_strict_close": 5,
+        "outside_v1_window": 44
+      },
+      "overlapping_candidate_exclusions": {
+        "no_current_strict_close": 2,
+        "htf_context_insufficient": 2,
+        "unreached_local_target_missing": 2,
+        "opposing_approach_gap_unresolved": 6,
+        "15m_direction_not_aligned": 5,
+        "opening_sequence_missing": 2
+      },
+      "statuses": {
+        "fixed": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        },
+        "auto_be": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        },
+        "partial_be": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        }
+      },
+      "summaries": {
+        "fixed": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "auto_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "partial_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        }
+      }
+    },
+    "10": {
+      "complete_windows": 2,
+      "missing_windows": 0,
+      "processed_bars": 840,
+      "common": {
+        "candidate_cuts": 60,
+        "candidates": 68,
+        "no_current_strict_close": 5,
+        "outside_v1_window": 44
+      },
+      "overlapping_candidate_exclusions": {
+        "no_current_strict_close": 2,
+        "htf_context_insufficient": 2,
+        "unreached_local_target_missing": 2,
+        "opposing_approach_gap_unresolved": 6,
+        "15m_direction_not_aligned": 5,
+        "opening_sequence_missing": 2
+      },
+      "statuses": {
+        "fixed": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        },
+        "auto_be": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        },
+        "partial_be": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        }
+      },
+      "summaries": {
+        "fixed": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "auto_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "partial_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        }
+      }
+    }
+  },
+  "matched_metrics": {
+    "5": {
+      "complete_windows": 2,
+      "missing_windows": 0,
+      "processed_bars": 840,
+      "common": {
+        "candidate_cuts": 60,
+        "candidates": 68,
+        "no_current_strict_close": 5,
+        "outside_v1_window": 44
+      },
+      "overlapping_candidate_exclusions": {
+        "no_current_strict_close": 2,
+        "htf_context_insufficient": 2,
+        "unreached_local_target_missing": 2,
+        "opposing_approach_gap_unresolved": 6,
+        "15m_direction_not_aligned": 5,
+        "opening_sequence_missing": 2
+      },
+      "statuses": {
+        "fixed": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        },
+        "auto_be": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        },
+        "partial_be": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        }
+      },
+      "summaries": {
+        "fixed": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "auto_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "partial_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        }
+      }
+    },
+    "10": {
+      "complete_windows": 2,
+      "missing_windows": 0,
+      "processed_bars": 840,
+      "common": {
+        "candidate_cuts": 60,
+        "candidates": 68,
+        "no_current_strict_close": 5,
+        "outside_v1_window": 44
+      },
+      "overlapping_candidate_exclusions": {
+        "no_current_strict_close": 2,
+        "htf_context_insufficient": 2,
+        "unreached_local_target_missing": 2,
+        "opposing_approach_gap_unresolved": 6,
+        "15m_direction_not_aligned": 5,
+        "opening_sequence_missing": 2
+      },
+      "statuses": {
+        "fixed": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        },
+        "auto_be": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        },
+        "partial_be": {
+          "insufficient_risk_budget": 1,
+          "no_eligible_scenario": 10
+        }
+      },
+      "summaries": {
+        "fixed": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "auto_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "partial_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        }
+      }
+    }
+  },
+  "independent_evaluation": false,
+  "contract_authenticated": false,
+  "receipt_clock_simulated": true,
+  "live_feed_connected": false,
+  "demo_connected": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false,
+  "candidate_comparison": {
+    "matched_candidates": 14,
+    "transitions": {
+      "eligible_to_eligible": 1,
+      "excluded_to_excluded": 13
+    },
+    "removed_exclusions": {},
+    "added_exclusions": {},
+    "unpaired_budget_cuts": [],
+    "records": [
+      {
+        "cut": "2026-09-25T13:34:00+00:00",
+        "record_id": "9b4df33b3fb9e65be2a350e6255a540f68ae248884619b458e01888dafd28089",
+        "before_eligible": true,
+        "after_eligible": true,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-25T13:35:00+00:00",
+        "record_id": "e3a508ac8df04b093abaaf5af12a5b70a2aa2c510afd99bd831aaab5e84cb0b5",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-25T13:35:00+00:00",
+        "record_id": "fd7cf26e9e0b7d54f49a6a442154cf2c89a4ffabfa08400001d2105acd410e08",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-25T13:36:00+00:00",
+        "record_id": "4f4078b34db7737d21d4d56cc9969fbe3e344219e5154ca6c6f926f57f283d86",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-25T13:41:00+00:00",
+        "record_id": "05571bcb81b4141447ac38e0d239f567e434847bc05657eedfb3a2f3f46369dd",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-25T13:42:00+00:00",
+        "record_id": "61fc29ba010286fe88638acf84312801d83cce27754639cb4eb9c5a476c4d0f5",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-25T13:44:00+00:00",
+        "record_id": "367ebb415a40af2387014cb2f7310229cdf742cc22a6fd29d5a430050c85fc33",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-25T13:53:00+00:00",
+        "record_id": "6d8423f6d3ebaff25a7f6525d5907b4aaa15e6766c88e03168c7775dcd7a6d40",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-25T13:54:00+00:00",
+        "record_id": "14f3b1aa6f4bb119c5a72df0a3cb85fa414515ac7b50f7e75ce52eee7b31f17a",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-25T13:58:00+00:00",
+        "record_id": "5264844ab0abd21df2fa05fbc9f39d497737f69e21d562ce18f772878699fbde",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-25T13:58:00+00:00",
+        "record_id": "941d39e0f7424e73243907045bcd7c00ec8d7fbaa934314434922e7629839673",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-25T13:58:00+00:00",
+        "record_id": "ee9b6e0c28c216e2d2311e68829d2a638df5d8a8db22997a78997efc862c9216",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "higher_highs_lows",
+          "mixed_or_equal"
+        ]
+      },
+      {
+        "cut": "2026-09-28T00:18:00+00:00",
+        "record_id": "28f669e327a5d51c7ab797ff0341fa3e0b319e88cda7f711cbd154a65feaf05a",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "mixed_or_equal",
+          "mixed_or_equal",
+          "lower_highs_lows"
+        ],
+        "after_htf": [
+          "mixed_or_equal",
+          "mixed_or_equal",
+          "lower_highs_lows"
+        ]
+      },
+      {
+        "cut": "2026-09-28T00:25:00+00:00",
+        "record_id": "420a82b1ee1df7a49ce21bed11f4c64a9ca3677383ac1df714e6d75dc6fab078",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [],
+        "added_exclusions": [],
+        "before_htf": [
+          "mixed_or_equal",
+          "mixed_or_equal",
+          "lower_highs_lows"
+        ],
+        "after_htf": [
+          "mixed_or_equal",
+          "mixed_or_equal",
+          "lower_highs_lows"
+        ]
+      }
+    ]
+  },
+  "prior_report_sha256": "33eba0d93f094102a2cf3dcb644cf41693a77a4ce8932c7b9724d0f32183a4a2",
+  "prior_registry_sha256": "4d78b0acec52aa1cd27ed0e7d85c4658e1257ebe8d66a637a99ae28f03a3934e",
+  "selected_gap_keys": [
+    [
+      "2026-09-25",
+      "NY_AM"
+    ],
+    [
+      "2026-09-27",
+      "ASIA_PM"
+    ]
+  ],
+  "prior_earlier_unstudied": 5
+}
