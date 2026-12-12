@@ -73,6 +73,32 @@ def register(rows,entries):
         calendar_eligible_unstudied_windows=sum(w["calendar_eligible"] for w in missing),
         configurations=configs,windows=ordered)
 
+def upgrade_proof(r,entries):
+    """Verify exact original five-day window records before registering ten days only."""
+    previous={}
+    for label,kind,days,windows in entries:
+        if kind=="v2" and days==5:
+            for w in windows:
+                if key(w) in previous:raise ValueError("Duplicate original five-day window")
+                previous[key(w)]=(label,w)
+    already={key(w) for _,kind,days,windows in entries if kind=="v2" and days==10 for w in windows}
+    proof=[];seen=set()
+    for a,b in zip(r["windows"]["5"],r["windows"]["10"],strict=True):
+        k=key(a)
+        if k in seen or k in already or k not in previous or key(b)!=k:
+            raise ValueError("Invalid HTF upgrade window")
+        seen.add(k)
+        label,old=previous[k]
+        if a["status"]!=b["status"] or a["status"]!="complete" or old!=a:
+            raise ValueError("Original five-day replay mismatch: "+str(k))
+        if a["bars"]!=b["bars"] or a["common"]!=b["common"] or [x["cut"] for x in a["review_hashes"]]!=[x["cut"] for x in b["review_hashes"]]:
+            raise ValueError("Upgrade geometry mismatch")
+        if a["history_sha256"]==b["history_sha256"] or a["history_minutes"]>=b["history_minutes"]:
+            raise ValueError("Upgrade history mismatch")
+        proof.append(dict(day=k[0],session=k[1],original_report=label,original_window_sha256=digest(old),decision_cuts=len(a["review_hashes"]),exact_window=True))
+    if len(proof)!=r["matched_complete_windows"] or not proof:raise ValueError("Upgrade coverage mismatch")
+    return proof
+
 def build(*,reports=REPORTS):
     m=json.loads(MANIFEST.read_text(encoding="utf-8"));cov=COVERAGE.read_bytes();baseline=sha256(DATA.read_bytes()).hexdigest()
     if digest(m["rows"])!=m["manifest_sha256"] or sha256(cov).hexdigest()!=m["coverage_sha256"] or baseline!=json.loads(cov)["baseline_sha256"]:
@@ -95,7 +121,11 @@ def build(*,reports=REPORTS):
                 raise ValueError("Conditional replay binding mismatch")
         if any(r.get(k) is not False for k in FLAGS):raise ValueError("Unexpected authorization")
         label=p.name;sources.append(dict(report=label,sha256=digest(r)))
-        if kind=="matched":
+        if kind=="matched_upgrade":
+            if r["spec"].get("prior_evidence_scope")!="v2_five_only" or r["spec"]["lookbacks"]!=[5,10] or r["original_five_day_proof"]!=upgrade_proof(r,entries):
+                raise ValueError("HTF upgrade proof mismatch")
+            entries.append((label,"v2",10,r["windows"]["10"]))
+        elif kind=="matched":
             for days in (5,10):entries.append((label,"v2",days,r["windows"][str(days)]))
         else:entries.append((label,kind,5,r["windows"]))
     result=register(m["rows"],entries)

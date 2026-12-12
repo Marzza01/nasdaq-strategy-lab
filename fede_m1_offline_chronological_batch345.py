@@ -29,7 +29,7 @@ def audit_reports(reports):
     original=json.loads(ORIGINAL.read_text(encoding="utf-8"))
     if recovery!=reconcile_recovery(original,recovery["reproduced_report"]):raise ValueError("Recovery binding mismatch")
     if prior_recovery_audit(recovery)!=json.loads(RECOVERY_AUDIT.read_text(encoding="utf-8")):raise ValueError("Prior recovery audit mismatch")
-    rows=[(n,json.loads((ROOT/f"reports/{stem}_section{n}_2026-12-11.json").read_text(encoding="utf-8"))) for n,stem,kind in reports if kind=="matched"]
+    rows=[(n,json.loads((ROOT/f"reports/{stem}_section{n}_2026-12-11.json").read_text(encoding="utf-8"))) for n,stem,kind in reports if kind in ("matched","matched_upgrade")]
     originals=[r for n,r in rows if n==326]
     if originals!=[original]:raise ValueError("Original report binding mismatch")
     a=cumulative([(n,recovery["reproduced_report"] if n==326 else r) for n,r in rows])

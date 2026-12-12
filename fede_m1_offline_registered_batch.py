@@ -17,12 +17,14 @@ def preflight(m,coverage,spec):
     by_key={key(w):w for w in coverage["windows"]}
     selected=select(m["rows"],spec=spec)
     scope=spec.get("prior_evidence_scope","unstudied")
-    if scope not in ("unstudied","diagnostic_only"):raise ValueError("Unsupported prior evidence scope")
+    if scope not in ("unstudied","diagnostic_only","v2_five_only"):raise ValueError("Unsupported prior evidence scope")
     for _,w in selected:
         evidence=by_key[key(w)]["evidence"]
         if scope=="unstudied" and evidence:raise ValueError("Previously evaluated window")
         if scope=="diagnostic_only" and (set(evidence)!={"diagnostic_5"} or evidence["diagnostic_5"]["status"]!="complete"):
             raise ValueError("Expected completed diagnostic without prior replay")
+        if scope=="v2_five_only" and (evidence.get("v2_5",{}).get("status")!="complete" or "v2_10" in evidence):
+            raise ValueError("Expected completed five-day V2 without ten-day replay")
     return selected
 
 def build(*,spec=SPEC,prior_path=PRIOR,prior_spec=PARENT,reports=REPORTS):
