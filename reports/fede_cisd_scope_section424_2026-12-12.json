@@ -1,0 +1,207 @@
+{
+  "section": 424,
+  "documentary": {
+    "source_tracks": {
+      "day34": "3ced6c0631b3bc6f7a0ffad16049c63a0b35159a1f7428494edb9c0e4baa58c7",
+      "live2025": "cb0e281a28ace7c26cda1cc933c32ab5c4984859cc76811bf89a4d8300a59750",
+      "checklist2025": "0fcf02f451be7cd2355daedc99e997bd0c51dcad73082025cfeedb9ecab2dee9",
+      "august": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+      "oct28": "01e1286eca07f7b53c737837e0cd682ca62b06795ad68cca7bde55eb86c14a2c",
+      "oct16": "abbf89cc6d61e5be65ca82e1a00d94bfb936990b446bd866b1d6e21d40c0c2e4",
+      "oct7": "8e7f0f6647dbfefac7a458edfefd3b282d50f33d186c7c16caf8a566f2984608",
+      "nov29": "64516db33e80dd4b00b83d838aba7ad679cd68405609f245295db24d1fbcb5cc"
+    },
+    "anchors": [
+      {
+        "track": "day34",
+        "seconds": [
+          58,
+          115
+        ]
+      },
+      {
+        "track": "day34",
+        "seconds": [
+          205,
+          245
+        ]
+      },
+      {
+        "track": "live2025",
+        "seconds": [
+          1260,
+          1290
+        ]
+      },
+      {
+        "track": "checklist2025",
+        "seconds": [
+          0,
+          180
+        ]
+      },
+      {
+        "track": "oct28",
+        "seconds": [
+          543,
+          568
+        ]
+      },
+      {
+        "track": "oct28",
+        "seconds": [
+          569,
+          600
+        ]
+      },
+      {
+        "track": "oct28",
+        "seconds": [
+          1045,
+          1075
+        ]
+      }
+    ],
+    "historical": {
+      "ob_open_documented": true,
+      "last_opposing_close_documented": true,
+      "series_displacement_documented": true,
+      "canonical_anchor": null
+    },
+    "july2025": {
+      "previous_stacked_checklist_included_cisd": true,
+      "mandatory_current_rule_not_established": true
+    },
+    "august2026": {
+      "explicit_mandatory_cisd_confirmed": false
+    },
+    "october28": {
+      "cisd_mentioned": true,
+      "span": [
+        543,
+        568
+      ],
+      "role": "contextual potential scale-in confirmation",
+      "close_above_point_or_break_high_discussed": true,
+      "waits_for_close_and_inspects_30s": true,
+      "subsequent_addition_and_stop_discussed": true,
+      "actual_fill_verified": false,
+      "exact_cisd_reference": null,
+      "strict_close_vs_wick_universal_rule": null,
+      "mandatory_initial_entry": false,
+      "mandatory_addition": false
+    },
+    "scans": {
+      "august": {
+        "cues": 1441,
+        "matching_cue_count": 0,
+        "matching_seconds": []
+      },
+      "oct7": {
+        "cues": 1153,
+        "matching_cue_count": 0,
+        "matching_seconds": []
+      },
+      "oct16": {
+        "cues": 1129,
+        "matching_cue_count": 0,
+        "matching_seconds": []
+      },
+      "oct28": {
+        "cues": 1773,
+        "matching_cue_count": 3,
+        "matching_seconds": [
+          555,
+          557
+        ]
+      },
+      "nov29": {
+        "cues": 913,
+        "matching_cue_count": 0,
+        "matching_seconds": []
+      }
+    },
+    "negative_search_is_not_proof_of_absence": true,
+    "source_audio_or_chart_for_october_cisd_verified": false,
+    "august_rule_changed": false,
+    "source_cisd_certified": false
+  },
+  "market_comparison": {
+    "format": "fede_cisd_reference_comparison/v1",
+    "prefix_sha256": "3d6df133f0c81612ab7cb11119decb3af9a06290e504052126958bbd3491bef8",
+    "cut": "2026-10-09T14:15:30+00:00",
+    "cadence_seconds": 30,
+    "provenance": "derived_complete_10s",
+    "side": 1,
+    "freeze": "2026-10-09T14:11:30+00:00",
+    "comparators": {
+      "first_opposite_open": {
+        "offset_from_last_open_ticks": 106,
+        "available_at": "2026-10-09T14:11:30+00:00",
+        "observations": {
+          "wick": null,
+          "strict_close": null,
+          "directional_close": null,
+          "equal_close": null
+        }
+      },
+      "last_opposite_open": {
+        "offset_from_last_open_ticks": 0,
+        "available_at": "2026-10-09T14:11:30+00:00",
+        "observations": {
+          "wick": "2026-10-09T14:13:00+00:00",
+          "strict_close": "2026-10-09T14:13:00+00:00",
+          "directional_close": "2026-10-09T14:13:00+00:00",
+          "equal_close": null
+        }
+      },
+      "last_opposite_close": {
+        "offset_from_last_open_ticks": -127,
+        "available_at": "2026-10-09T14:11:30+00:00",
+        "observations": {
+          "wick": "2026-10-09T14:12:00+00:00",
+          "strict_close": "2026-10-09T14:12:00+00:00",
+          "directional_close": "2026-10-09T14:12:00+00:00",
+          "equal_close": null
+        }
+      },
+      "selected_high_low": {
+        "offset_from_last_open_ticks": 8,
+        "available_at": "2026-10-09T14:11:30+00:00",
+        "observations": {
+          "wick": "2026-10-09T14:13:00+00:00",
+          "strict_close": "2026-10-09T14:13:00+00:00",
+          "directional_close": "2026-10-09T14:13:00+00:00",
+          "equal_close": null
+        }
+      },
+      "next_completed_open": {
+        "offset_from_last_open_ticks": -126,
+        "available_at": "2026-10-09T14:12:00+00:00",
+        "observations": {
+          "wick": "2026-10-09T14:12:00+00:00",
+          "strict_close": "2026-10-09T14:12:00+00:00",
+          "directional_close": "2026-10-09T14:12:00+00:00",
+          "equal_close": null
+        }
+      }
+    },
+    "explicit_anchor_selection": true,
+    "selected_high_low_is_not_certified_pivot": true,
+    "source_anchor_selected": null,
+    "source_cisd_confirmed": false,
+    "source_addition_confirmed": false,
+    "provider_authenticated": false,
+    "execution_authorized": false,
+    "trade_signal": false,
+    "backtest_trade": false,
+    "live_order": false,
+    "review_sha256": "3f7a5610a693f29caa3a2d2481851fc3ce1a472bec703c68420fa0d0d81a1059"
+  },
+  "market_date": "2026-10-09",
+  "market_example_is_not_source_cisd_passage": true,
+  "raw_prices_published": false,
+  "source_model_certified": false,
+  "official_results_changed": false,
+  "execution_authorized": false
+}
