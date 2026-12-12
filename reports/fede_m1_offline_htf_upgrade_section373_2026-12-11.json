@@ -1,0 +1,607 @@
+{
+  "spec": {
+    "version": "M1_REGISTERED_HTF_UPGRADE_373",
+    "selection": "final_complete_five_day_only_window",
+    "contract": "MNQZ2026",
+    "budget_mode": "one_each_session",
+    "modes": {
+      "fixed": "7f47f5b77478d91e7139307138daf9d1820eb67f92ec628fac0f26ece56eca7e",
+      "auto_be": "afb3ab21a8045b9365f88fcf617e95c5062c06890a229ac1b430bd33f5c266dd",
+      "partial_be": "4dc942ee0c7169ac885200a16d8f6db1a27549fd6d80c36b7c232dd657dd140f"
+    },
+    "economics": {
+      "equity_usd": "10000",
+      "risk_percent": "0.5",
+      "commission_round_trip_usd": "1.50",
+      "slippage_ticks_per_side": 1
+    },
+    "equity": "fixed_not_compounded",
+    "untouched_holdout": false,
+    "source_rule_confirmed": false,
+    "parent_sha256": "851296bc31af6b4c461394f797fcfc938438ab4fce1ab745faa49b7101d7fa5c",
+    "bracket_specs": {
+      "fixed": {
+        "version": "M1_V2_FIXED",
+        "eligibility_policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+        "inherited_v1_bracket_sha256": "91d8a7233fa42dea6bfd0b301e6b3a4d51ba4bcf1c69d2d276facd140c4c1af5",
+        "source_rule_confirmed": false
+      },
+      "auto_be": {
+        "version": "M1_V2_AUTO_BE",
+        "eligibility_policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+        "inherited_v1_bracket_sha256": "e321ec715c8ace80ee7670a6352445226df8b1e9f4be8821103f708a32e35517",
+        "source_rule_confirmed": false
+      },
+      "partial_be": {
+        "version": "M1_V2_PARTIAL_BE",
+        "eligibility_policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+        "inherited_v1_bracket_sha256": "14016078da1af5c053c68fc5def6543cfb20812a5440f8199cdaaa4eacc8ea5d",
+        "source_rule_confirmed": false
+      }
+    },
+    "window_limit": 1,
+    "lookbacks": [
+      5,
+      10
+    ],
+    "diagnostic_sha256": "d6f21b900a1253e65d1c1c7ee3949acfbd62ea0d54da3d20ed8a62ed20a64e90",
+    "sequence_audit_sha256": "343cdceb3165b8a7ef5bcec4cd6fa529381de0497682ba250d91307f1b03d3b2",
+    "window_keys": [
+      [
+        "2026-10-07",
+        "ASIA_PM"
+      ]
+    ],
+    "prior_evidence_scope": "v2_five_only",
+    "include_candidate_result_hashes": true
+  },
+  "spec_sha256": "303ad95de57c7a1a4c24938a118d5e21902ee4edf6e5f5e3f860eb3cf789c777",
+  "manifest_sha256": "26fb999da62a64b8f8af3499d9be6382a3230bdfca7043ea7f8fe04a04518ffb",
+  "baseline_sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+  "diagnostic_report_sha256": "0b84b7c7838cdd9e1550794aecd2f14d74bf781215c0490b3b2f57e92365b167",
+  "selected_windows": 1,
+  "matched_complete_windows": 1,
+  "windows": {
+    "5": [
+      {
+        "day": "2026-10-07",
+        "session": "ASIA_PM",
+        "status": "complete",
+        "bars": 420,
+        "history_sha256": "84ed628796680f6e5ee871e3c8deb3b70592d8ca2df61dde3303142ae320eba3",
+        "history_minutes": 6900,
+        "common": {
+          "candidate_cuts": 14,
+          "candidates": 17,
+          "no_current_strict_close": 2,
+          "outside_v1_window": 9
+        },
+        "fixed_exclusions": {
+          "opening_sequence_missing": 4,
+          "htf_context_insufficient": 4
+        },
+        "counts": {
+          "fixed": {
+            "no_eligible_scenario": 3
+          },
+          "auto_be": {
+            "no_eligible_scenario": 3
+          },
+          "partial_be": {
+            "no_eligible_scenario": 3
+          }
+        },
+        "fills": {
+          "fixed": [],
+          "auto_be": [],
+          "partial_be": []
+        },
+        "review_hashes": [
+          {
+            "cut": "2026-10-08T00:00:00+00:00",
+            "results": {
+              "fixed": "f128834342309287aea4f018c394d5ad52c55841e8bfbb03fb421198ecbe2773",
+              "auto_be": "544d97df91fb4668f4d1c73cf89ab6d1f8243176d4357bb77e7d34bd196b8846",
+              "partial_be": "61a3353e0a33e96c63f5dade8b7046b04b0c21909ab17882a39df9b59a68eb28"
+            }
+          },
+          {
+            "cut": "2026-10-08T00:05:00+00:00",
+            "results": {
+              "fixed": "af1110d6428749f86b8d7ef64bc965761247ea5d6edf90841afd17cfaeacbce4",
+              "auto_be": "26733cfb82c73ed2c039b017892466fdd2da72520a7770e12742a779ffacf3cf",
+              "partial_be": "98bc958cd06a3f411caa874e13736c34c2ab1e61b4da515d96d5033d4873ce31"
+            }
+          },
+          {
+            "cut": "2026-10-08T00:13:00+00:00",
+            "results": {
+              "fixed": "f89ab0c7c1d2ed3fd589a6735881222b54e971aa1bcac88c7983a15eb1fe4f0f",
+              "auto_be": "8a0920d779079d513d731f46df1b95c02b873aac291739116d25d82ef6f0f164",
+              "partial_be": "3a6392509bb35568448849a52f2acac376620afdff8d6821800275fd6a3a5be8"
+            }
+          }
+        ],
+        "source_fidelity_certified": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      }
+    ],
+    "10": [
+      {
+        "day": "2026-10-07",
+        "session": "ASIA_PM",
+        "status": "complete",
+        "bars": 420,
+        "history_sha256": "f746f072c949564e831518632861b3c970dd2080746ed14a18f22ea3dd654e32",
+        "history_minutes": 13800,
+        "common": {
+          "candidate_cuts": 14,
+          "candidates": 17,
+          "no_current_strict_close": 2,
+          "outside_v1_window": 9
+        },
+        "fixed_exclusions": {
+          "opening_sequence_missing": 4,
+          "15m_direction_not_aligned": 2
+        },
+        "counts": {
+          "fixed": {
+            "no_eligible_scenario": 3
+          },
+          "auto_be": {
+            "no_eligible_scenario": 3
+          },
+          "partial_be": {
+            "no_eligible_scenario": 3
+          }
+        },
+        "fills": {
+          "fixed": [],
+          "auto_be": [],
+          "partial_be": []
+        },
+        "review_hashes": [
+          {
+            "cut": "2026-10-08T00:00:00+00:00",
+            "results": {
+              "fixed": "d653d2d72584d0042ee448ed3d4f36025220eb69047758b944022106e8c412ca",
+              "auto_be": "77c786dbf7c2583c1f9a392b3aacf060dff441dc51ae43ddba053f8881e7e6e6",
+              "partial_be": "64affd810c1ea6a48e05f2da406fd184ef4f18072a8057ee68b5309c1645507d"
+            }
+          },
+          {
+            "cut": "2026-10-08T00:05:00+00:00",
+            "results": {
+              "fixed": "723e058db32df72777ea5cd4c79c58b756ac9ac60c58cb085c7d59140d3c1bf2",
+              "auto_be": "d3b692eb1ae9eee9eb50f17b7c08da4ca1f682d854756be00a0ff255aad86c79",
+              "partial_be": "a276c9f879286ff14d82a40704bc016ac483cca1fe030a378f7c9e73f12c3dae"
+            }
+          },
+          {
+            "cut": "2026-10-08T00:13:00+00:00",
+            "results": {
+              "fixed": "33833964cb87bdef45317a95120657b5654316e4d9a291412242f050b08165e1",
+              "auto_be": "09e8dba84c0b78bce9c6083dad4803e82242b4c8e6da7797f0fbffb6ec0e57ac",
+              "partial_be": "aebcb8d99d2ea623b6feaa99508cba60d0aeb39361d3d458761992ae2461583c"
+            }
+          }
+        ],
+        "source_fidelity_certified": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      }
+    ]
+  },
+  "journals": {
+    "5": {
+      "declared_lookback_days": 5,
+      "groups": 3,
+      "mode_results": 9,
+      "head": "f2604af0af8357d5d0575b1725d642789516d62e61f2ef9a5136e8b7950d153a",
+      "backup_exact": true,
+      "history_hashes_exact": true
+    },
+    "10": {
+      "declared_lookback_days": 10,
+      "groups": 3,
+      "mode_results": 9,
+      "head": "1b6c046ff0302c0a7737d237a7134a4214afd1f2b79aa3c8eb2f7f8909b4cd3a",
+      "backup_exact": true,
+      "history_hashes_exact": true
+    }
+  },
+  "all_window_metrics": {
+    "5": {
+      "complete_windows": 1,
+      "missing_windows": 0,
+      "processed_bars": 420,
+      "common": {
+        "candidate_cuts": 14,
+        "candidates": 17,
+        "no_current_strict_close": 2,
+        "outside_v1_window": 9
+      },
+      "overlapping_candidate_exclusions": {
+        "opening_sequence_missing": 4,
+        "htf_context_insufficient": 4
+      },
+      "statuses": {
+        "fixed": {
+          "no_eligible_scenario": 3
+        },
+        "auto_be": {
+          "no_eligible_scenario": 3
+        },
+        "partial_be": {
+          "no_eligible_scenario": 3
+        }
+      },
+      "summaries": {
+        "fixed": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "auto_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "partial_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        }
+      }
+    },
+    "10": {
+      "complete_windows": 1,
+      "missing_windows": 0,
+      "processed_bars": 420,
+      "common": {
+        "candidate_cuts": 14,
+        "candidates": 17,
+        "no_current_strict_close": 2,
+        "outside_v1_window": 9
+      },
+      "overlapping_candidate_exclusions": {
+        "opening_sequence_missing": 4,
+        "15m_direction_not_aligned": 2
+      },
+      "statuses": {
+        "fixed": {
+          "no_eligible_scenario": 3
+        },
+        "auto_be": {
+          "no_eligible_scenario": 3
+        },
+        "partial_be": {
+          "no_eligible_scenario": 3
+        }
+      },
+      "summaries": {
+        "fixed": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "auto_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "partial_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        }
+      }
+    }
+  },
+  "matched_metrics": {
+    "5": {
+      "complete_windows": 1,
+      "missing_windows": 0,
+      "processed_bars": 420,
+      "common": {
+        "candidate_cuts": 14,
+        "candidates": 17,
+        "no_current_strict_close": 2,
+        "outside_v1_window": 9
+      },
+      "overlapping_candidate_exclusions": {
+        "opening_sequence_missing": 4,
+        "htf_context_insufficient": 4
+      },
+      "statuses": {
+        "fixed": {
+          "no_eligible_scenario": 3
+        },
+        "auto_be": {
+          "no_eligible_scenario": 3
+        },
+        "partial_be": {
+          "no_eligible_scenario": 3
+        }
+      },
+      "summaries": {
+        "fixed": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "auto_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "partial_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        }
+      }
+    },
+    "10": {
+      "complete_windows": 1,
+      "missing_windows": 0,
+      "processed_bars": 420,
+      "common": {
+        "candidate_cuts": 14,
+        "candidates": 17,
+        "no_current_strict_close": 2,
+        "outside_v1_window": 9
+      },
+      "overlapping_candidate_exclusions": {
+        "opening_sequence_missing": 4,
+        "15m_direction_not_aligned": 2
+      },
+      "statuses": {
+        "fixed": {
+          "no_eligible_scenario": 3
+        },
+        "auto_be": {
+          "no_eligible_scenario": 3
+        },
+        "partial_be": {
+          "no_eligible_scenario": 3
+        }
+      },
+      "summaries": {
+        "fixed": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "auto_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        },
+        "partial_be": {
+          "positions": 0,
+          "wins": 0,
+          "losses": 0,
+          "flats": 0,
+          "net_usd": 0.0,
+          "closed_position_drawdown_usd": 0.0,
+          "win_rate": null
+        }
+      }
+    }
+  },
+  "independent_evaluation": false,
+  "contract_authenticated": false,
+  "receipt_clock_simulated": true,
+  "live_feed_connected": false,
+  "demo_connected": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false,
+  "candidate_comparison": {
+    "matched_candidates": 4,
+    "transitions": {
+      "excluded_to_excluded": 4
+    },
+    "removed_exclusions": {
+      "htf_context_insufficient": 4
+    },
+    "added_exclusions": {
+      "15m_direction_not_aligned": 2
+    },
+    "unpaired_budget_cuts": [],
+    "records": [
+      {
+        "cut": "2026-10-08T00:00:00+00:00",
+        "record_id": "2bd54be8d6622e115e9c8ff858e83900340f83e34478f2aad2c8b8f75f3e4d24",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [
+          "htf_context_insufficient"
+        ],
+        "added_exclusions": [
+          "15m_direction_not_aligned"
+        ],
+        "before_htf": [
+          "higher_highs_lows",
+          "mixed_or_equal",
+          "insufficient"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "mixed_or_equal",
+          "mixed_or_equal"
+        ],
+        "before_result_sha256": "7ce984c92dacfec1b500d8289763a5942291f7a8df1dcab3b7b5a2a7d279f517",
+        "after_result_sha256": "1d1f912eab60c28ce965adc1d5084d8437c9cd97e7118a430dc4f1d1531b1919",
+        "before_exclusions": [
+          "opening_sequence_missing",
+          "htf_context_insufficient"
+        ],
+        "after_exclusions": [
+          "opening_sequence_missing",
+          "15m_direction_not_aligned"
+        ]
+      },
+      {
+        "cut": "2026-10-08T00:05:00+00:00",
+        "record_id": "28dbbbb42745f6ef768fc658332c8fc8997f0a17505d1c1910a550db22dc8877",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [
+          "htf_context_insufficient"
+        ],
+        "added_exclusions": [
+          "15m_direction_not_aligned"
+        ],
+        "before_htf": [
+          "higher_highs_lows",
+          "mixed_or_equal",
+          "insufficient"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "mixed_or_equal",
+          "mixed_or_equal"
+        ],
+        "before_result_sha256": "fa2c19acb69ded7857300e059df39e34fda35c11b21c483a9fe3500d6db2a0b5",
+        "after_result_sha256": "5b2c69537ee7b7c4bae6dc20e1905952739fd32625c09bb184ed0e8c49a9143b",
+        "before_exclusions": [
+          "opening_sequence_missing",
+          "htf_context_insufficient"
+        ],
+        "after_exclusions": [
+          "opening_sequence_missing",
+          "15m_direction_not_aligned"
+        ]
+      },
+      {
+        "cut": "2026-10-08T00:13:00+00:00",
+        "record_id": "51d96da81a6a0ec3c74fb41b4feeb5b6f59290a0cb5e42fc6ca9523a25d2f736",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [
+          "htf_context_insufficient"
+        ],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "mixed_or_equal",
+          "insufficient"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "mixed_or_equal",
+          "mixed_or_equal"
+        ],
+        "before_result_sha256": "b7f324eb704eaaeed3ab23230d8514ef8b253a23979c7b19fd9f9b6ce917d20a",
+        "after_result_sha256": "5ebbe1d2d54d174a0df31d4a806cfc4c7fda507281828e0fd7f8ea7c646ed5a5",
+        "before_exclusions": [
+          "opening_sequence_missing",
+          "htf_context_insufficient"
+        ],
+        "after_exclusions": [
+          "opening_sequence_missing"
+        ]
+      },
+      {
+        "cut": "2026-10-08T00:13:00+00:00",
+        "record_id": "bd76fcd0f78582c6e1fe1cf6c67ac2dc73525f1733e3522a5776e4b013b4bf74",
+        "before_eligible": false,
+        "after_eligible": false,
+        "removed_exclusions": [
+          "htf_context_insufficient"
+        ],
+        "added_exclusions": [],
+        "before_htf": [
+          "higher_highs_lows",
+          "mixed_or_equal",
+          "insufficient"
+        ],
+        "after_htf": [
+          "higher_highs_lows",
+          "mixed_or_equal",
+          "mixed_or_equal"
+        ],
+        "before_result_sha256": "b512cc183d959d7947e810abceb7de50e571dbcedd941f0f7368103efdb28727",
+        "after_result_sha256": "c2975d76da2736de22587ff1db53f6cc66639e7309600a38213149f8240fd482",
+        "before_exclusions": [
+          "opening_sequence_missing",
+          "htf_context_insufficient"
+        ],
+        "after_exclusions": [
+          "opening_sequence_missing"
+        ]
+      }
+    ]
+  },
+  "prior_report_sha256": "8e670a17c59a42d6c3b33734cc1c308458d9a7bddcb35c891097ae6885bf8ef9",
+  "prior_registry_sha256": "d048c6cbe3d56d4cc1ea2d10c2cb8b21da3daba1d7d30715424eef35be972f58",
+  "selected_chronological_keys": [
+    [
+      "2026-10-07",
+      "ASIA_PM"
+    ]
+  ],
+  "original_five_day_proof": [
+    {
+      "day": "2026-10-07",
+      "session": "ASIA_PM",
+      "original_report": "fede_m1_offline_cohort_journal_section324_2026-12-11.json",
+      "original_window_sha256": "1f1748838645abcc2c2b46cc45213a43d374de18f08a6b7ff08990762e35ea41",
+      "decision_cuts": 3,
+      "exact_window": true
+    }
+  ]
+}
