@@ -1,0 +1,291 @@
+{
+  "spec": {
+    "version": "M1_RISK_AUDIT_377",
+    "parent_sha256": "2ef1c0d7e68a21b243daf5ae4cf34e0cef0f6792528ad4dd5a06276cbed22670",
+    "scope": "all_Asia_PM_Nov24_decisions_both_lookbacks_all_modes",
+    "source_rule_confirmed": false
+  },
+  "spec_sha256": "4921a6d18f704f49c0c2278832a8661f15e9905f3cbdebd203066a518f36e993",
+  "prior_report_sha256": "554055494fe982a5bf5b0a7381dd13c385ac4a00463ab9a89b5a26fd0289065b",
+  "baseline_sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+  "all_original_result_hashes_match": true,
+  "verified_mode_results": 36,
+  "distinct_audited_risk_cuts": 1,
+  "candidate_hashes_verified": 14,
+  "transition": [
+    {
+      "lookback_days": 5,
+      "candidate": {
+        "record_id": "1c03495bc945cfe2ac72427ad258c42cf58ae1ce4a45d2274b7f8e307d4d07eb",
+        "observer_payload_sha256": "edbf2c027af04947e6fc85c2ca5b41400a44b90ee433abe52d7001de2ef15451",
+        "cut": "2026-11-25T01:17:00+00:00",
+        "policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+        "scenario_eligible": false,
+        "exclusions": [
+          "htf_context_insufficient"
+        ],
+        "htf_states": [
+          "lower_highs_lows",
+          "mixed_or_equal",
+          "insufficient"
+        ],
+        "higher_tf_conflicts": [],
+        "approach_status": "passes",
+        "opening_pair_sha256": "057ba47b292808e88e40220fbe7ef5113b6c73793eca944dafed2d7a2d0b223d",
+        "same_bar_order_not_proven": false,
+        "final_level_id": "aca95590faa054291abfa357f4e3bc8a976037ff44ba12811de686af915e7749",
+        "source_conditions": {
+          "liquidity_selection": "unresolved",
+          "poi_reaction": "unresolved",
+          "ifvg_invalidation": "unresolved",
+          "target_selection": "unresolved",
+          "path_clarity": "unresolved",
+          "htf_context_reviewed": "unresolved",
+          "opening_manipulation": "unresolved"
+        },
+        "source_model": null,
+        "source_rule_confirmed": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false
+      },
+      "official_status": "no_eligible_scenario"
+    },
+    {
+      "lookback_days": 10,
+      "candidate": {
+        "record_id": "1c03495bc945cfe2ac72427ad258c42cf58ae1ce4a45d2274b7f8e307d4d07eb",
+        "observer_payload_sha256": "edbf2c027af04947e6fc85c2ca5b41400a44b90ee433abe52d7001de2ef15451",
+        "cut": "2026-11-25T01:17:00+00:00",
+        "policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+        "scenario_eligible": true,
+        "exclusions": [],
+        "htf_states": [
+          "lower_highs_lows",
+          "mixed_or_equal",
+          "lower_highs_lows"
+        ],
+        "higher_tf_conflicts": [],
+        "approach_status": "passes",
+        "opening_pair_sha256": "057ba47b292808e88e40220fbe7ef5113b6c73793eca944dafed2d7a2d0b223d",
+        "same_bar_order_not_proven": false,
+        "final_level_id": "aca95590faa054291abfa357f4e3bc8a976037ff44ba12811de686af915e7749",
+        "source_conditions": {
+          "liquidity_selection": "unresolved",
+          "poi_reaction": "unresolved",
+          "ifvg_invalidation": "unresolved",
+          "target_selection": "unresolved",
+          "path_clarity": "unresolved",
+          "htf_context_reviewed": "unresolved",
+          "opening_manipulation": "unresolved"
+        },
+        "source_model": null,
+        "source_rule_confirmed": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false
+      },
+      "official_status": "insufficient_risk_budget"
+    }
+  ],
+  "coverage_sha256": "fdf9bd7ce5647c85762ca6e3fd5591509dbf2059de8b3fb38334586ee5eed6e5",
+  "audit_sha256": "21c767984071ae12a3d6a7b9e362dddc0fb181176e68b56ca1e2ca224a763ecf",
+  "future_execution_bars_supplied": false,
+  "records": [
+    {
+      "lookback_days": 10,
+      "cut": "2026-11-25T01:17:00+00:00",
+      "status": "insufficient_risk_budget",
+      "modes": {
+        "fixed": {
+          "status": "insufficient_risk_budget",
+          "result_sha256": "36443340654c7700a47daaa8fb955dbb3a586cc463c87dd3fe6e5031766254e7",
+          "contracts": 0,
+          "budget_usd_exact": "50",
+          "risk_per_contract_usd_exact": "67",
+          "planned_total_risk_usd_exact": "0",
+          "plan_sha256": "86946d250e015a5dadbd45a879a8c5bcaca5b154a2ed6f669e1a2530802d182c",
+          "stop_distance_ticks": 129,
+          "target_distance_ticks": 369,
+          "direction": "short",
+          "risk_cap_usd": 50.0,
+          "unit_risk_usd": 67.0,
+          "planned_risk_usd": 0.0,
+          "minimum_contract_budget_shortfall_usd": 17.0,
+          "structural_reward_risk_ratio": 2.86046511627907,
+          "arithmetic_exact": true,
+          "opening_path_not_needed": true,
+          "plan": {
+            "decision_close_ticks": 104783,
+            "stop_ticks": 104912,
+            "target_ticks": 104414,
+            "side": -1,
+            "contracts": 0,
+            "equity_usd_exact": "10000",
+            "risk_percent_exact": "1/2",
+            "commission_round_trip_usd_exact": "3/2",
+            "slippage_ticks_per_side": 1,
+            "budget_usd_exact": "50",
+            "planned_risk_per_contract_usd_exact": "67",
+            "planned_total_risk_usd_exact": "0",
+            "minimum_source_rr": null
+          },
+          "structural_stop_risk_usd_exact": "129/2",
+          "round_trip_slippage_usd_exact": "1",
+          "round_trip_fee_usd_exact": "3/2",
+          "shortfall_usd_exact": "17",
+          "structural_rr_exact": "123/43",
+          "structural_stop": {
+            "reference": {
+              "kind": "first_strict_close_observed_at_bar_extreme",
+              "price_ticks": 104911,
+              "available_at": "2026-11-25T01:17:00+00:00",
+              "provenance": {
+                "bar_index": 136
+              },
+              "geometry_available_at": "2026-11-25T01:17:00+00:00",
+              "reference_id": "62c21f125f5c925a41037ae0932e2d297f2fd390086ab1bc85fb73e0ef2e9b5c"
+            },
+            "buffer_ticks": 1,
+            "price_ticks": 104912,
+            "risk_distance_ticks": 129,
+            "inventory_sha256": "f763c14de4deaeb96ac3b7870ed06f6c6c90510a21302517e44d58237023d460",
+            "source_stop_rule_confirmed": false,
+            "source_buffer_rule_confirmed": false
+          },
+          "target_level_id": "aca95590faa054291abfa357f4e3bc8a976037ff44ba12811de686af915e7749",
+          "opening_evaluated": false,
+          "execution_simulated": false
+        },
+        "auto_be": {
+          "status": "insufficient_risk_budget",
+          "result_sha256": "4be98a6fa97fdb577a553dcf7251761ae8d80ca02554a12c9702a58798c40b39",
+          "contracts": 0,
+          "budget_usd_exact": "50",
+          "risk_per_contract_usd_exact": "67",
+          "planned_total_risk_usd_exact": "0",
+          "plan_sha256": "86946d250e015a5dadbd45a879a8c5bcaca5b154a2ed6f669e1a2530802d182c",
+          "stop_distance_ticks": 129,
+          "target_distance_ticks": 369,
+          "direction": "short",
+          "risk_cap_usd": 50.0,
+          "unit_risk_usd": 67.0,
+          "planned_risk_usd": 0.0,
+          "minimum_contract_budget_shortfall_usd": 17.0,
+          "structural_reward_risk_ratio": 2.86046511627907,
+          "arithmetic_exact": true,
+          "opening_path_not_needed": true,
+          "plan": {
+            "decision_close_ticks": 104783,
+            "stop_ticks": 104912,
+            "target_ticks": 104414,
+            "side": -1,
+            "contracts": 0,
+            "equity_usd_exact": "10000",
+            "risk_percent_exact": "1/2",
+            "commission_round_trip_usd_exact": "3/2",
+            "slippage_ticks_per_side": 1,
+            "budget_usd_exact": "50",
+            "planned_risk_per_contract_usd_exact": "67",
+            "planned_total_risk_usd_exact": "0",
+            "minimum_source_rr": null
+          },
+          "structural_stop_risk_usd_exact": "129/2",
+          "round_trip_slippage_usd_exact": "1",
+          "round_trip_fee_usd_exact": "3/2",
+          "shortfall_usd_exact": "17",
+          "structural_rr_exact": "123/43",
+          "structural_stop": {
+            "reference": {
+              "kind": "first_strict_close_observed_at_bar_extreme",
+              "price_ticks": 104911,
+              "available_at": "2026-11-25T01:17:00+00:00",
+              "provenance": {
+                "bar_index": 136
+              },
+              "geometry_available_at": "2026-11-25T01:17:00+00:00",
+              "reference_id": "62c21f125f5c925a41037ae0932e2d297f2fd390086ab1bc85fb73e0ef2e9b5c"
+            },
+            "buffer_ticks": 1,
+            "price_ticks": 104912,
+            "risk_distance_ticks": 129,
+            "inventory_sha256": "f763c14de4deaeb96ac3b7870ed06f6c6c90510a21302517e44d58237023d460",
+            "source_stop_rule_confirmed": false,
+            "source_buffer_rule_confirmed": false
+          },
+          "target_level_id": "aca95590faa054291abfa357f4e3bc8a976037ff44ba12811de686af915e7749",
+          "opening_evaluated": false,
+          "execution_simulated": false
+        },
+        "partial_be": {
+          "status": "insufficient_risk_budget",
+          "result_sha256": "c3accf0b4bb3072b4fb22d9cde2ea3ebec2c6404d5a9af27a65086da7de71b32",
+          "contracts": 0,
+          "budget_usd_exact": "50",
+          "risk_per_contract_usd_exact": "67",
+          "planned_total_risk_usd_exact": "0",
+          "plan_sha256": "86946d250e015a5dadbd45a879a8c5bcaca5b154a2ed6f669e1a2530802d182c",
+          "stop_distance_ticks": 129,
+          "target_distance_ticks": 369,
+          "direction": "short",
+          "risk_cap_usd": 50.0,
+          "unit_risk_usd": 67.0,
+          "planned_risk_usd": 0.0,
+          "minimum_contract_budget_shortfall_usd": 17.0,
+          "structural_reward_risk_ratio": 2.86046511627907,
+          "arithmetic_exact": true,
+          "opening_path_not_needed": true,
+          "plan": {
+            "decision_close_ticks": 104783,
+            "stop_ticks": 104912,
+            "target_ticks": 104414,
+            "side": -1,
+            "contracts": 0,
+            "equity_usd_exact": "10000",
+            "risk_percent_exact": "1/2",
+            "commission_round_trip_usd_exact": "3/2",
+            "slippage_ticks_per_side": 1,
+            "budget_usd_exact": "50",
+            "planned_risk_per_contract_usd_exact": "67",
+            "planned_total_risk_usd_exact": "0",
+            "minimum_source_rr": null
+          },
+          "structural_stop_risk_usd_exact": "129/2",
+          "round_trip_slippage_usd_exact": "1",
+          "round_trip_fee_usd_exact": "3/2",
+          "shortfall_usd_exact": "17",
+          "structural_rr_exact": "123/43",
+          "structural_stop": {
+            "reference": {
+              "kind": "first_strict_close_observed_at_bar_extreme",
+              "price_ticks": 104911,
+              "available_at": "2026-11-25T01:17:00+00:00",
+              "provenance": {
+                "bar_index": 136
+              },
+              "geometry_available_at": "2026-11-25T01:17:00+00:00",
+              "reference_id": "62c21f125f5c925a41037ae0932e2d297f2fd390086ab1bc85fb73e0ef2e9b5c"
+            },
+            "buffer_ticks": 1,
+            "price_ticks": 104912,
+            "risk_distance_ticks": 129,
+            "inventory_sha256": "f763c14de4deaeb96ac3b7870ed06f6c6c90510a21302517e44d58237023d460",
+            "source_stop_rule_confirmed": false,
+            "source_buffer_rule_confirmed": false
+          },
+          "target_level_id": "aca95590faa054291abfa357f4e3bc8a976037ff44ba12811de686af915e7749",
+          "opening_evaluated": false,
+          "execution_simulated": false
+        }
+      }
+    }
+  ],
+  "policy_changed": false,
+  "independent_evaluation": false,
+  "contract_authenticated": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
