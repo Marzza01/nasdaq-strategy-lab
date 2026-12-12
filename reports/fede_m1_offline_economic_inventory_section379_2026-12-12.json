@@ -1,0 +1,897 @@
+{
+  "spec": {
+    "version": "M1_ECONOMIC_INVENTORY_379",
+    "scope": "all_registered_V2_economic_decisions",
+    "lookbacks": [
+      5,
+      10
+    ],
+    "prior_audits": [
+      320,
+      331,
+      377,
+      378
+    ],
+    "diagnostic_blocked_cases_separate": true,
+    "source_rule_confirmed": false
+  },
+  "spec_sha256": "fe79c1edf57e198b83ca440ce7bec389303b44ca91d77f7ff7f9c9a916092817",
+  "coverage_sha256": "fdf9bd7ce5647c85762ca6e3fd5591509dbf2059de8b3fb38334586ee5eed6e5",
+  "audit_sha256": "21c767984071ae12a3d6a7b9e362dddc0fb181176e68b56ca1e2ca224a763ecf",
+  "status_counts": {
+    "5": {
+      "no_eligible_scenario": 388,
+      "offline_bracket_scenario": 7,
+      "budget_consumed": 17,
+      "insufficient_risk_budget": 10
+    },
+    "10": {
+      "no_eligible_scenario": 387,
+      "offline_bracket_scenario": 7,
+      "budget_consumed": 17,
+      "insufficient_risk_budget": 11
+    }
+  },
+  "windows": [
+    {
+      "lookback_days": 5,
+      "day": "2026-09-20",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_gap_batch_section334_2026-12-11.json",
+      "official_report_sha256": "33eba0d93f094102a2cf3dcb644cf41693a77a4ce8932c7b9724d0f32183a4a2",
+      "history_sha256": "d185dfe2d73e3df48d1c3713d18ef83e2a1fde5af6d814328216d9884adce26d",
+      "decision_cuts": 3,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      },
+      "fills": [
+        {
+          "cut": "2026-09-21T00:13:00+00:00",
+          "net_usd": -40.0,
+          "reason": "stop",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-09-20",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_gap_batch_section334_2026-12-11.json",
+      "official_report_sha256": "33eba0d93f094102a2cf3dcb644cf41693a77a4ce8932c7b9724d0f32183a4a2",
+      "history_sha256": "2db89439803220bd7e02dc1b6ad39e8dc686aa3a46b5e3d70c313b434bcae88f",
+      "decision_cuts": 3,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      },
+      "fills": [
+        {
+          "cut": "2026-09-21T00:13:00+00:00",
+          "net_usd": -40.0,
+          "reason": "stop",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-09-24",
+      "session": "NY_AM",
+      "official_report": "fede_m1_opening_followup_section320_2026-12-11.json",
+      "official_report_sha256": "685b03fb99ccacfaf75d53d101f3d17dd2b54153676207c5e5f60a91535b048e",
+      "history_sha256": "9017af4bf2f81e4d669e6514083195a17c97a2b9751cb5170a499ee09f7cd860",
+      "decision_cuts": 3,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [
+        {
+          "cut": "2026-09-24T13:55:00+00:00",
+          "net_usd": -40.0,
+          "reason": "stop",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [
+        {
+          "cut": "2026-09-24T13:49:00+00:00",
+          "status": "insufficient_risk_budget",
+          "level": "compact",
+          "section": 320,
+          "audit_report": "fede_m1_opening_risk_audit_section320_2026-12-11.json",
+          "result_hashes": {
+            "fixed": "921b2d0a54a9c748da65a7cdc39c0fa1d0f83f2ce85462042e0fb1fa0bb37174",
+            "auto_be": "5bd5ad8813680a4193384882419aebd1f8dd2a75ffd533f0849ee004bf2dc0d1",
+            "partial_be": "add524cedcc0a6497443956e9820df9f220d75a95299b306764068cc5ebe751e"
+          }
+        },
+        {
+          "cut": "2026-09-24T13:55:00+00:00",
+          "status": "offline_bracket_scenario",
+          "level": "compact",
+          "section": 320,
+          "audit_report": "fede_m1_opening_risk_audit_section320_2026-12-11.json",
+          "result_hashes": {
+            "fixed": "1123490bd857477cc90c3d2e3539d4d1b986a4838eaed1716057eb2bde073fc9",
+            "auto_be": "6f1bbf926b155e294ba877876569139abb8a06a1b9ebb1e1d475018f51ba2c0f",
+            "partial_be": "cafc213d9ecbc7553797dfe8edf1a88b3bc7b23bc2ffabacf8646f58a3fa5f89"
+          }
+        }
+      ],
+      "pending_detailed": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-09-24",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_htf_upgrade_section369_2026-12-11.json",
+      "official_report_sha256": "42c980be91ede3d0a8a88830eca4da00b43394b005f5436026d2f8ec63c09961",
+      "history_sha256": "a3934ba26e13de3c0d0cbdfd24dfb740c25177a4723f2f035403137c9e0bb6c5",
+      "decision_cuts": 3,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [
+        {
+          "cut": "2026-09-24T13:55:00+00:00",
+          "net_usd": -40.0,
+          "reason": "stop",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-09-25",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_gap_batch_section335_2026-12-11.json",
+      "official_report_sha256": "12f92148fe85db2c2302c175ff1f6fe3aa9c5be37cf894b854b394261ce78ecd",
+      "history_sha256": "94312a9109ef2e0e770502f742473d3e6b507d831b8fd6d7364f7794bcb9f432",
+      "decision_cuts": 9,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-09-25",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_gap_batch_section335_2026-12-11.json",
+      "official_report_sha256": "12f92148fe85db2c2302c175ff1f6fe3aa9c5be37cf894b854b394261ce78ecd",
+      "history_sha256": "d50cc6584852bd9b1d593a0ca88d19e1cce813fe39eb1cae7719b1533009dd04",
+      "decision_cuts": 9,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-10-05",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_cohort_extension_section321_2026-12-11.json",
+      "official_report_sha256": "8bd4242bee84388af262a439d1e778f209335ab55abc9ea69e58a4f1b82d6a3b",
+      "history_sha256": "2998040013c6bdf781ef8ba6b015c666a4bd28453caf6cb8651ff7d47592da78",
+      "decision_cuts": 3,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      },
+      "fills": [
+        {
+          "cut": "2026-10-06T00:08:00+00:00",
+          "net_usd": 2.0,
+          "reason": "target",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-10-05",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_htf_upgrade_section371_2026-12-11.json",
+      "official_report_sha256": "14f3fa18d60ce7ee27dbab50a55fff43423af37fa2be3cff0afb792a57ea371f",
+      "history_sha256": "475b7bbadc55a596837ab6e7b61b7931b61ef150f557862ce1cc7aa6b4477103",
+      "decision_cuts": 3,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      },
+      "fills": [
+        {
+          "cut": "2026-10-06T00:08:00+00:00",
+          "net_usd": 2.0,
+          "reason": "target",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-10-05",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_cohort_extension_section321_2026-12-11.json",
+      "official_report_sha256": "8bd4242bee84388af262a439d1e778f209335ab55abc9ea69e58a4f1b82d6a3b",
+      "history_sha256": "d737117da6fe9ada0f3e60f8cfc1854f434c2ede9120fa7bc742b1e63e8d021d",
+      "decision_cuts": 2,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-10-05",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_htf_upgrade_section370_2026-12-11.json",
+      "official_report_sha256": "cb9a94b06735e7c20ccc979544222d9b80d4a3bb5e6953fe7b54a8e908bc729c",
+      "history_sha256": "874d91c4e0e67245e993ad3ba94e8301461a38613bb3cbffe8fbb39e0c362852",
+      "decision_cuts": 2,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-10-06",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_cohort_journal_section324_2026-12-11.json",
+      "official_report_sha256": "3fa58965161695934845f5fa52aa957d00d4616225804b152b622538896f08bc",
+      "history_sha256": "0379462c84bef1a3e07bfea3713a609d47fe69815f581b1fe7dbba6008146f52",
+      "decision_cuts": 5,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-10-06",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_htf_upgrade_section371_2026-12-11.json",
+      "official_report_sha256": "14f3fa18d60ce7ee27dbab50a55fff43423af37fa2be3cff0afb792a57ea371f",
+      "history_sha256": "2e0afe1ecc99e859f7bff6b7db65666c09d4ab23fd27b2b777209ff8295afc92",
+      "decision_cuts": 5,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_lookback_section327_2026-12-11.json",
+      "official_report_sha256": "3378326d6f5c7d799c8e6f8ca6c93e2d86cca791104b1d1d381b17c8ce7a8520",
+      "history_sha256": "107131728bd9bdbf5ade236389b3c04cc4cae9fcd674ebd1712cab689e8b8b39",
+      "decision_cuts": 8,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      },
+      "fills": [
+        {
+          "cut": "2026-10-13T00:05:00+00:00",
+          "net_usd": 25.0,
+          "reason": "target",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_lookback_section327_2026-12-11.json",
+      "official_report_sha256": "3378326d6f5c7d799c8e6f8ca6c93e2d86cca791104b1d1d381b17c8ce7a8520",
+      "history_sha256": "6023437a33d242ad7a359103a335e6716a503b8cad61f49c2938bb5874252762",
+      "decision_cuts": 8,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      },
+      "fills": [
+        {
+          "cut": "2026-10-13T00:05:00+00:00",
+          "net_usd": 25.0,
+          "reason": "target",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-10-14",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_lookback_section330_2026-12-11.json",
+      "official_report_sha256": "b1b7d5687e58f5bf5d66f84c664295fbc594934d64673ca7938942d72509a886",
+      "history_sha256": "48dc114a8a024ff269ac2a63deb8277411f2ebff3a919ff4bf27bae78ffe701a",
+      "decision_cuts": 6,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [
+        {
+          "cut": "2026-10-15T00:12:00+00:00",
+          "net_usd": -47.5,
+          "reason": "stop",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [
+        {
+          "cut": "2026-10-15T00:11:00+00:00",
+          "status": "insufficient_risk_budget",
+          "level": "detailed",
+          "section": 331,
+          "audit_report": "fede_m1_offline_risk_section331_2026-12-11.json",
+          "result_hashes": {
+            "fixed": "ae740f3289bd439b9f7c87b949f8393e1b6fb64f04b5869903c3319f1840947e",
+            "auto_be": "ace8d4e37b7900db3bd46bdcefc7c845bb954f40011667e8191e990a5109ffde",
+            "partial_be": "0561c9c7e7987e50b5a41292bd702f0e4fb0c533680e439dfd5d9d5af23e6c60"
+          }
+        },
+        {
+          "cut": "2026-10-15T00:12:00+00:00",
+          "status": "offline_bracket_scenario",
+          "level": "detailed",
+          "section": 331,
+          "audit_report": "fede_m1_offline_risk_section331_2026-12-11.json",
+          "result_hashes": {
+            "fixed": "73ba927302b08bf716cb4b4811c73185be8829c335bb8172b8274f433e91f2c4",
+            "auto_be": "e6184fa5c598a438a36609154ed75c27f40437791ffbe6c43ec1051141dfba74",
+            "partial_be": "1d88b409384bcf1bf8177c2d8b0ef893db08f97a795e66cb722bfac23b1f08f8"
+          }
+        }
+      ],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-10-14",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_lookback_section330_2026-12-11.json",
+      "official_report_sha256": "b1b7d5687e58f5bf5d66f84c664295fbc594934d64673ca7938942d72509a886",
+      "history_sha256": "4584f3595af9dcea51fa91def81a1ad156967a52c2cd558d01b346eb08f93c94",
+      "decision_cuts": 6,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [
+        {
+          "cut": "2026-10-15T00:12:00+00:00",
+          "net_usd": -47.5,
+          "reason": "stop",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [
+        {
+          "cut": "2026-10-15T00:11:00+00:00",
+          "status": "insufficient_risk_budget",
+          "level": "detailed",
+          "section": 331,
+          "audit_report": "fede_m1_offline_risk_section331_2026-12-11.json",
+          "result_hashes": {
+            "fixed": "1bda0fdad7747abe42ecff0b11a2d17eaaf43243d75a8e8580518577490fa698",
+            "auto_be": "7cd755dc5c1cefd871350154f9abddaa43a02df59bc3c666f0680809aca3dbbf",
+            "partial_be": "be8afdf1f707c863c941b87bc01afe32bcc2f7bcfc7e85b7cfd51f23ec8f30f8"
+          }
+        },
+        {
+          "cut": "2026-10-15T00:12:00+00:00",
+          "status": "offline_bracket_scenario",
+          "level": "detailed",
+          "section": 331,
+          "audit_report": "fede_m1_offline_risk_section331_2026-12-11.json",
+          "result_hashes": {
+            "fixed": "da3955a38dfe874a5309818960d1eb7f72c64e68eaa2dc78d3a8d955ed4a41e2",
+            "auto_be": "9e4937779088d9553d96b3eff137dc6ceac55545ced1496a443affd2370788f3",
+            "partial_be": "9563ec3c6cd62b1f0bd0ab99eee973ff5c4cb1ec481e9e6df699a74ccd29e85e"
+          }
+        }
+      ],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-10-15",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_registered_batch_section332_2026-12-11.json",
+      "official_report_sha256": "5f25a9a287c58b58106e145916665ada32af845dde2715811e1f19de5b15e4c1",
+      "history_sha256": "d133cbcb13695252fb8a9f3e37ac3d36f505baa1a06b0ffcfa3439fa7cb5688a",
+      "decision_cuts": 6,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      },
+      "fills": [
+        {
+          "cut": "2026-10-16T00:18:00+00:00",
+          "net_usd": -37.5,
+          "reason": "stop",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-10-15",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_registered_batch_section332_2026-12-11.json",
+      "official_report_sha256": "5f25a9a287c58b58106e145916665ada32af845dde2715811e1f19de5b15e4c1",
+      "history_sha256": "bfd535c83ad22e2b6eec164467f345a70db43ac26a63e1ebfe0f1c6deafb9ad2",
+      "decision_cuts": 6,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      },
+      "fills": [
+        {
+          "cut": "2026-10-16T00:18:00+00:00",
+          "net_usd": -37.5,
+          "reason": "stop",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-10-16",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_chronological_batch_section342_2026-12-11.json",
+      "official_report_sha256": "59f02e594e6f34762225deb926096d4f08d37dd0a94eef05ad8f8bf84cdf89ca",
+      "history_sha256": "d098b1dd5e311527b22cfc14e611a19e71379f23475e25b4c54d6e239f25ece2",
+      "decision_cuts": 4,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-10-16",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_chronological_batch_section342_2026-12-11.json",
+      "official_report_sha256": "59f02e594e6f34762225deb926096d4f08d37dd0a94eef05ad8f8bf84cdf89ca",
+      "history_sha256": "be27e0fbd03661de74b26c04c740dcd62bd73a55cec48139679cd12808fa41e6",
+      "decision_cuts": 4,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-10-19",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_chronological_batch_section343_2026-12-11.json",
+      "official_report_sha256": "fccfbc31fe46cfd8655ff44ea7502e15440016b2e6749fee44d735d51072d83f",
+      "history_sha256": "58d7dd3d06dc3477d33324371398e70ea987e5dc1d33a091a3baa1d39db4ef8a",
+      "decision_cuts": 2,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-10-19",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_chronological_batch_section343_2026-12-11.json",
+      "official_report_sha256": "fccfbc31fe46cfd8655ff44ea7502e15440016b2e6749fee44d735d51072d83f",
+      "history_sha256": "aef1cc516f56d1e5dbbc248a657c8a3571303a9afc5d39d5c6b36567df155e63",
+      "decision_cuts": 2,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-10-22",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_chronological_batch_section346_2026-12-11.json",
+      "official_report_sha256": "9244d946755e2fbf1e5c44e5a0c3accd6fab118df66c67bcd906432d63ac7e3a",
+      "history_sha256": "9af1274c428fd1c67808f44b816d64fafaff9c72420c12e81998129bdca57241",
+      "decision_cuts": 7,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-10-22",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_chronological_batch_section346_2026-12-11.json",
+      "official_report_sha256": "9244d946755e2fbf1e5c44e5a0c3accd6fab118df66c67bcd906432d63ac7e3a",
+      "history_sha256": "a28b18e4f23d01961f35e25b5d62345071e749eccb1bcd64e35e59b20e91a80e",
+      "decision_cuts": 7,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-11-17",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_chronological_batch_section361_2026-12-11.json",
+      "official_report_sha256": "77f56c1384810231f1d2cde13f350fa711b3808b2b49e6e25ef046039b321629",
+      "history_sha256": "f2247e97dd38b7de1a00f7fb860db5205aa59958681f6cab9cce995d44ac3735",
+      "decision_cuts": 2,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-11-17",
+      "session": "NY_AM",
+      "official_report": "fede_m1_offline_chronological_batch_section361_2026-12-11.json",
+      "official_report_sha256": "77f56c1384810231f1d2cde13f350fa711b3808b2b49e6e25ef046039b321629",
+      "history_sha256": "febf280a02344ab80905c9993e06115293358e818ed291005eb2c3483b3bee4a",
+      "decision_cuts": 2,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-11-18",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_chronological_batch_section362_2026-12-11.json",
+      "official_report_sha256": "9af3d12bbbca411869fe8695036180ed277879b6c151ab11d4f04925e3804952",
+      "history_sha256": "f35aff51e33c6572ae9666c19a02816b67988f1d380dab09f784816efbbec4b5",
+      "decision_cuts": 7,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      },
+      "fills": [
+        {
+          "cut": "2026-11-19T01:11:00+00:00",
+          "net_usd": -37.0,
+          "reason": "stop",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [
+        {
+          "cut": "2026-11-19T01:11:00+00:00",
+          "status": "offline_bracket_scenario",
+          "level": "detailed",
+          "section": 378,
+          "audit_report": "fede_m1_offline_risk_section378_2026-12-12.json",
+          "result_hashes": {
+            "fixed": "d2731d1c551da69a696cb5c36673e7749fa0e931d316311a6ae34cf5acbfdebc",
+            "auto_be": "61f7ac27836a6eaf5ca444796447516c1177f5ad9a15afb0c78204325212d207",
+            "partial_be": "6c55930e24bc1555b1049437222bca9411fe9dba8646359dc3fd359d110d9493"
+          }
+        }
+      ],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-11-18",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_chronological_batch_section362_2026-12-11.json",
+      "official_report_sha256": "9af3d12bbbca411869fe8695036180ed277879b6c151ab11d4f04925e3804952",
+      "history_sha256": "eb842dcc5ca7b07ee8cb12000b68c0be125b8a5f75a846e4e2d6b98118357c68",
+      "decision_cuts": 7,
+      "expected": {
+        "offline_bracket_scenario": 1,
+        "insufficient_risk_budget": 0
+      },
+      "fills": [
+        {
+          "cut": "2026-11-19T01:11:00+00:00",
+          "net_usd": -37.0,
+          "reason": "stop",
+          "break_even_activated": false,
+          "partial_contracts_filled": 0
+        }
+      ],
+      "audited": [
+        {
+          "cut": "2026-11-19T01:11:00+00:00",
+          "status": "offline_bracket_scenario",
+          "level": "detailed",
+          "section": 378,
+          "audit_report": "fede_m1_offline_risk_section378_2026-12-12.json",
+          "result_hashes": {
+            "fixed": "ea1c5b0714fd2b7e0560f21e57256959e8968f256156b9f3eefb8d57020e85df",
+            "auto_be": "7913d9532a688aab93e2d20473621c4f4eec322a0f8754796011de61f34951a7",
+            "partial_be": "48dd2c64a83033a9b26bf90b1dce5bf4da67749169e1691368d05df6dffb5b38"
+          }
+        }
+      ],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 0
+      }
+    },
+    {
+      "lookback_days": 5,
+      "day": "2026-11-22",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_chronological_batch_section363_2026-12-11.json",
+      "official_report_sha256": "6bc64cb1c7b84d79a6e585956d540aa79de753b6864dd6257c3c743e25e75e55",
+      "history_sha256": "6769a8ea88db61a9c57e1651a396b4e351486dbb2a5e82584f4cc3046d43808c",
+      "decision_cuts": 3,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-11-22",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_chronological_batch_section363_2026-12-11.json",
+      "official_report_sha256": "6bc64cb1c7b84d79a6e585956d540aa79de753b6864dd6257c3c743e25e75e55",
+      "history_sha256": "03c99a31085b13f910c4dd257410ce9bc5e57d614de78b2193830d20b7543b78",
+      "decision_cuts": 3,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      }
+    },
+    {
+      "lookback_days": 10,
+      "day": "2026-11-24",
+      "session": "ASIA_PM",
+      "official_report": "fede_m1_offline_chronological_batch_section365_2026-12-11.json",
+      "official_report_sha256": "554055494fe982a5bf5b0a7381dd13c385ac4a00463ab9a89b5a26fd0289065b",
+      "history_sha256": "3df3f232365508df3bf5d2936ac5c7a62732731f0e3e218d19c5076b062203d5",
+      "decision_cuts": 6,
+      "expected": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 1
+      },
+      "fills": [],
+      "audited": [
+        {
+          "cut": "2026-11-25T01:17:00+00:00",
+          "status": "insufficient_risk_budget",
+          "level": "detailed",
+          "section": 377,
+          "audit_report": "fede_m1_offline_risk_section377_2026-12-12.json",
+          "result_hashes": {
+            "fixed": "36443340654c7700a47daaa8fb955dbb3a586cc463c87dd3fe6e5031766254e7",
+            "auto_be": "4be98a6fa97fdb577a553dcf7251761ae8d80ca02554a12c9702a58798c40b39",
+            "partial_be": "c3accf0b4bb3072b4fb22d9cde2ea3ebec2c6404d5a9af27a65086da7de71b32"
+          }
+        }
+      ],
+      "pending_detailed": {
+        "offline_bracket_scenario": 0,
+        "insufficient_risk_budget": 0
+      }
+    }
+  ],
+  "audit_reports": [
+    {
+      "section": 320,
+      "report": "fede_m1_opening_risk_audit_section320_2026-12-11.json",
+      "sha256": "869bb7800e249cbcb78864dbe302dfd94f29707a07fe63acfc57c933d9ad03fa",
+      "economic_cases": 2
+    },
+    {
+      "section": 331,
+      "report": "fede_m1_offline_risk_section331_2026-12-11.json",
+      "sha256": "ed41419019047f0e25e9f96c204fbec0203f0a6e5b92260f7e65eb322869ffa4",
+      "economic_cases": 4
+    },
+    {
+      "section": 377,
+      "report": "fede_m1_offline_risk_section377_2026-12-12.json",
+      "sha256": "d2c11af608c4b858bd2c499eba284d15709636ff90b057127f6e5a7ec284a22d",
+      "economic_cases": 1
+    },
+    {
+      "section": 378,
+      "report": "fede_m1_offline_risk_section378_2026-12-12.json",
+      "sha256": "b11b02fcbe1afb4bcacdfbdb2d8d3285a0c4c71c322349cf7ac29c5e60eaf14f",
+      "economic_cases": 2
+    }
+  ],
+  "summary": {
+    "economic_cases": 35,
+    "detailed_cases": 7,
+    "compact_only_cases": 2,
+    "unreviewed_cases": 26,
+    "pending_detailed": {
+      "offline_bracket_scenario": 10,
+      "insufficient_risk_budget": 18
+    },
+    "unique_economic_windows": 16,
+    "mode_results_required": 105
+  },
+  "official_results_changed": false,
+  "independent_evaluation": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
