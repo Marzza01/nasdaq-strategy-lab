@@ -115,7 +115,7 @@ def compare(*,output,liquidity_id,poi_id):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--csv",type=Path,required=True);p.add_argument("--start",required=True);p.add_argument("--cut",required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--liquidity-id");p.add_argument("--poi-id")
+    p.add_argument("--csv",type=Path,required=True);p.add_argument("--start",required=True);p.add_argument("--cut",required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--liquidity-id");p.add_argument("--poi-id");p.add_argument("--block-pivot-id");p.add_argument("--overlap-first-id");p.add_argument("--overlap-second-id")
     a=p.parse_args();start=clock(datetime.fromisoformat(a.start));cut=clock(datetime.fromisoformat(a.cut))
     n=(cut-start)//MIN
     if not 0<n<=MAX_MINUTES:p.error("Invalid prefix length")
@@ -124,7 +124,15 @@ def main():
     except KeyError:raise ValueError("Missing minute in requested prefix") from None
     out=inventory(bars=bars,cut=cut)
     if (a.liquidity_id is None)!=(a.poi_id is None):p.error("Both selection IDs required")
-    result=out if a.liquidity_id is None else compare(output=out,liquidity_id=a.liquidity_id,poi_id=a.poi_id)
+    if (a.overlap_first_id is None)!=(a.overlap_second_id is None):p.error("Both overlap IDs required")
+    if sum(x is not None for x in (a.liquidity_id,a.block_pivot_id,a.overlap_first_id))>1:p.error("Choose one comparison mode")
+    if a.block_pivot_id is not None:
+        from fede_block_geometry_tool import block
+        result=block(output=out,bars=bars,pivot_id=a.block_pivot_id)
+    elif a.overlap_first_id is not None:
+        from fede_block_geometry_tool import overlap
+        result=overlap(output=out,bars=bars,first_id=a.overlap_first_id,second_id=a.overlap_second_id)
+    else:result=out if a.liquidity_id is None else compare(output=out,liquidity_id=a.liquidity_id,poi_id=a.poi_id)
     write_new(a.output,canonical(result).encode("utf-8"))
     print("Saved",len(out["payload"]["liquidity"]),"pivot references and",len(out["payload"]["poi"]),"FVG zones")
 if __name__=="__main__":main()
