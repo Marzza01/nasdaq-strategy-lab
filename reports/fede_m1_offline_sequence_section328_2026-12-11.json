@@ -1,0 +1,297 @@
+{
+  "spec": {
+    "version": "M1_OPENING_SEQUENCE_AUDIT_328",
+    "parent_sha256": "4cf42ee20e6043baea7b1e14707ac281aabd092f5a94471b4dfa6d7cb6a737b6",
+    "nominal_prior_weekdays": 5,
+    "scope": "all_fixed_decisions_in_section327",
+    "source_rule_confirmed": false
+  },
+  "spec_sha256": "343cdceb3165b8a7ef5bcec4cd6fa529381de0497682ba250d91307f1b03d3b2",
+  "prior_report_sha256": "3378326d6f5c7d799c8e6f8ca6c93e2d86cca791104b1d1d381b17c8ce7a8520",
+  "baseline_sha256": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+  "fixed_decision_hashes_verified": 12,
+  "budget_blocked_cuts": 5,
+  "reviewed_candidates": 12,
+  "sequence_excluded_candidates": 9,
+  "sequence_only_candidates": 0,
+  "failure_categories": {
+    "no_opening_penetration_or_poi_contact": 8,
+    "pairs_present_none_weak": 1
+  },
+  "overlapping_pair_failures": {
+    "poi_not_alive_at_trigger": 24,
+    "poi_invalid_at_contact": 24,
+    "contact_precedes_penetration": 24,
+    "departure_unobserved": 24
+  },
+  "failed_pair_count": 24,
+  "exclusions_unchanged_between_lookbacks": true,
+  "records": [
+    {
+      "day": "2026-10-09",
+      "session": "NY_AM",
+      "cut": "2026-10-09T13:31:00+00:00",
+      "record_id": "8bf6014ba80102464ab8d53a2b81b8f058a6bbad605a52898923361aa0b0163c",
+      "sequence_excluded": true,
+      "sequence_only": false,
+      "exclusions": [
+        "opening_sequence_missing",
+        "htf_context_insufficient",
+        "unreached_local_target_missing"
+      ],
+      "diagnostic": {
+        "category": "no_opening_penetration_or_poi_contact",
+        "opening_penetrations": 0,
+        "contacted_pois": 0,
+        "pair_count": 0,
+        "weak_pairs": 0,
+        "pair_failures": {}
+      }
+    },
+    {
+      "day": "2026-10-09",
+      "session": "NY_AM",
+      "cut": "2026-10-09T13:31:00+00:00",
+      "record_id": "0ae6fdc776dbe3b3f8421c0b81057daa2929698dde5933e231b5a2d164183aad",
+      "sequence_excluded": true,
+      "sequence_only": false,
+      "exclusions": [
+        "opening_sequence_missing",
+        "htf_context_insufficient",
+        "unreached_local_target_missing"
+      ],
+      "diagnostic": {
+        "category": "no_opening_penetration_or_poi_contact",
+        "opening_penetrations": 0,
+        "contacted_pois": 0,
+        "pair_count": 0,
+        "weak_pairs": 0,
+        "pair_failures": {}
+      }
+    },
+    {
+      "day": "2026-10-09",
+      "session": "NY_AM",
+      "cut": "2026-10-09T13:31:00+00:00",
+      "record_id": "f2a3d3fdef4cbcac96483d66a48a371b2457fa4d394caa8a10b45eeade18bb89",
+      "sequence_excluded": true,
+      "sequence_only": false,
+      "exclusions": [
+        "opening_sequence_missing",
+        "htf_context_insufficient",
+        "unreached_local_target_missing"
+      ],
+      "diagnostic": {
+        "category": "no_opening_penetration_or_poi_contact",
+        "opening_penetrations": 0,
+        "contacted_pois": 0,
+        "pair_count": 0,
+        "weak_pairs": 0,
+        "pair_failures": {}
+      }
+    },
+    {
+      "day": "2026-10-09",
+      "session": "NY_AM",
+      "cut": "2026-10-09T13:40:00+00:00",
+      "record_id": "4dfc90ef3845e94a1209d2a0aad90357e2ac50c646ee3db80a6223d2ea567acd",
+      "sequence_excluded": false,
+      "sequence_only": false,
+      "exclusions": [
+        "opposing_approach_gap_unresolved",
+        "htf_context_insufficient"
+      ],
+      "diagnostic": {
+        "category": "weak_sequence_present",
+        "opening_penetrations": 16,
+        "contacted_pois": 14,
+        "pair_count": 224,
+        "weak_pairs": 32,
+        "pair_failures": {
+          "poi_not_alive_at_trigger": 176,
+          "poi_invalid_at_contact": 128,
+          "contact_precedes_penetration": 112,
+          "departure_unobserved": 160
+        }
+      }
+    },
+    {
+      "day": "2026-10-09",
+      "session": "NY_AM",
+      "cut": "2026-10-09T13:55:00+00:00",
+      "record_id": "a46183fca1284971da08448af86495d7d61e71b8d160451b3b190f48e4cd9d52",
+      "sequence_excluded": true,
+      "sequence_only": false,
+      "exclusions": [
+        "opening_sequence_missing",
+        "htf_context_insufficient"
+      ],
+      "diagnostic": {
+        "category": "pairs_present_none_weak",
+        "opening_penetrations": 2,
+        "contacted_pois": 12,
+        "pair_count": 24,
+        "weak_pairs": 0,
+        "pair_failures": {
+          "poi_not_alive_at_trigger": 24,
+          "poi_invalid_at_contact": 24,
+          "contact_precedes_penetration": 24,
+          "departure_unobserved": 24
+        }
+      }
+    },
+    {
+      "day": "2026-10-09",
+      "session": "NY_AM",
+      "cut": "2026-10-09T13:57:00+00:00",
+      "record_id": "292f10fc6d18b185c7df0779beb9af60ab8a9d87400a63af1b6ad9d2af5f2bbe",
+      "sequence_excluded": false,
+      "sequence_only": false,
+      "exclusions": [
+        "htf_context_insufficient"
+      ],
+      "diagnostic": {
+        "category": "weak_sequence_present",
+        "opening_penetrations": 29,
+        "contacted_pois": 24,
+        "pair_count": 696,
+        "weak_pairs": 25,
+        "pair_failures": {
+          "poi_not_alive_at_trigger": 667,
+          "poi_invalid_at_contact": 377,
+          "contact_precedes_penetration": 359,
+          "departure_unobserved": 551
+        }
+      }
+    },
+    {
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "cut": "2026-10-13T00:01:00+00:00",
+      "record_id": "a25e433f76043484a970dbcc5561562f9fcc4000e07e9c2d766ce3e84eb05229",
+      "sequence_excluded": true,
+      "sequence_only": false,
+      "exclusions": [
+        "opening_sequence_missing",
+        "15m_direction_not_aligned"
+      ],
+      "diagnostic": {
+        "category": "no_opening_penetration_or_poi_contact",
+        "opening_penetrations": 0,
+        "contacted_pois": 0,
+        "pair_count": 0,
+        "weak_pairs": 0,
+        "pair_failures": {}
+      }
+    },
+    {
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "cut": "2026-10-13T00:01:00+00:00",
+      "record_id": "1449cbc03bcdda82006c20a7ccfecb7746d456c7e5c1e275f15ad210a18d3ed0",
+      "sequence_excluded": true,
+      "sequence_only": false,
+      "exclusions": [
+        "opening_sequence_missing",
+        "15m_direction_not_aligned"
+      ],
+      "diagnostic": {
+        "category": "no_opening_penetration_or_poi_contact",
+        "opening_penetrations": 0,
+        "contacted_pois": 0,
+        "pair_count": 0,
+        "weak_pairs": 0,
+        "pair_failures": {}
+      }
+    },
+    {
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "cut": "2026-10-13T00:02:00+00:00",
+      "record_id": "68874337809ceab4e8a552996f982815f97f4e59c3f73ef798d09be1fce51ede",
+      "sequence_excluded": true,
+      "sequence_only": false,
+      "exclusions": [
+        "opening_sequence_missing",
+        "15m_direction_not_aligned"
+      ],
+      "diagnostic": {
+        "category": "no_opening_penetration_or_poi_contact",
+        "opening_penetrations": 0,
+        "contacted_pois": 0,
+        "pair_count": 0,
+        "weak_pairs": 0,
+        "pair_failures": {}
+      }
+    },
+    {
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "cut": "2026-10-13T00:02:00+00:00",
+      "record_id": "3787f9e69c96a8743722b7b70d9310f3ce3b49eeb7d6d0c8ec326b54447fd7a9",
+      "sequence_excluded": true,
+      "sequence_only": false,
+      "exclusions": [
+        "opening_sequence_missing",
+        "15m_direction_not_aligned"
+      ],
+      "diagnostic": {
+        "category": "no_opening_penetration_or_poi_contact",
+        "opening_penetrations": 0,
+        "contacted_pois": 0,
+        "pair_count": 0,
+        "weak_pairs": 0,
+        "pair_failures": {}
+      }
+    },
+    {
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "cut": "2026-10-13T00:02:00+00:00",
+      "record_id": "78a9ea91bde872e6188bffaa6d4cc9e29790379ce257f4a40e656bd62f8eba91",
+      "sequence_excluded": true,
+      "sequence_only": false,
+      "exclusions": [
+        "opening_sequence_missing",
+        "15m_direction_not_aligned"
+      ],
+      "diagnostic": {
+        "category": "no_opening_penetration_or_poi_contact",
+        "opening_penetrations": 0,
+        "contacted_pois": 0,
+        "pair_count": 0,
+        "weak_pairs": 0,
+        "pair_failures": {}
+      }
+    },
+    {
+      "day": "2026-10-12",
+      "session": "ASIA_PM",
+      "cut": "2026-10-13T00:05:00+00:00",
+      "record_id": "6e14bd850a1431291653a5be6eb27b44c8fca4a1548f577aa3692dd717c24604",
+      "sequence_excluded": false,
+      "sequence_only": false,
+      "exclusions": [],
+      "diagnostic": {
+        "category": "weak_sequence_present",
+        "opening_penetrations": 7,
+        "contacted_pois": 4,
+        "pair_count": 28,
+        "weak_pairs": 7,
+        "pair_failures": {
+          "poi_not_alive_at_trigger": 21,
+          "poi_invalid_at_contact": 14,
+          "contact_precedes_penetration": 7,
+          "departure_unobserved": 14
+        }
+      }
+    }
+  ],
+  "policy_changed": false,
+  "independent_evaluation": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
