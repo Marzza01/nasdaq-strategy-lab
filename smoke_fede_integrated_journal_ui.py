@@ -21,7 +21,7 @@ def main():
             root=tk.Tk();root.withdraw()
             try:
                 ui=IntegratedJournalUI(root,j,ChartAssets(assets),o,companion_path=comp,legacy_path=old,assets_path=assets)
-                root.update_idletasks();assert len(ui.tabs.tabs())==8
+                root.update_idletasks();assert len(ui.tabs.tabs())==9
                 ui.refresh_partial();assert not comp.exists()
                 ui.load_partial(f);assert ui.save_partial()["revision"]==1
                 record["events"].append(event(5,"exit",104,1));record["as_of"]+=timedelta(seconds=1)
@@ -53,6 +53,15 @@ def main():
                 with patch.object(ui,"confirm_discard",return_value=True),patch.object(editor,"confirm_discard",return_value=False):
                     ui.close();assert root.winfo_exists()
                 editor.root.destroy();assert ui.open_opportunities() is not editor
+                from test_fede_partial_journal_lifecycle import case
+                from fede_partial_journal_store import PartialJournal
+                with PartialJournal(comp,old) as cj:packet,_=case(j,cj,"ASIA_PM",-1)
+                f=p/"lifecycle.json";f.write_text(canonical(encode(packet)),encoding="utf-8")
+                r=ui.load_lifecycle(f);assert r["review"]["ledger_execution_linked"]
+                output=p/"lifecycle-result.json"
+                with patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(output)):ui.export_lifecycle()
+                from json import loads
+                assert loads(output.read_text(encoding="utf-8"))==r
                 print("Integrated native Tk smoke PASS",tk.TkVersion,flush=True)
             finally:root.destroy()
 if __name__=="__main__":main()

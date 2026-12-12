@@ -11,6 +11,8 @@ from fede_local_opportunity_store import OpportunityStore
 from fede_local_journal_ui import pretty,strict_json
 from fede_partial_journal_store import PartialJournal,decode,verified
 from fede_joint_journal_backup import backup,verify,restore
+from fede_partial_journal_lifecycle import read_packet,reconcile_saved
+from fede_local_journal_backup import write_new
 
 MAX_INPUT=2*1024*1024
 def read_record(path):
@@ -51,6 +53,38 @@ class IntegratedJournalUI(ReviewJournalUI):
         for label,fn in (("Abrir editor",self.open_opportunities),("Respaldar",self.backup_opportunities),("Verificar",self.verify_opportunities),("Restaurar",self.restore_opportunities)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
         self.opportunity_output=self.text_panel(page,readonly=True)
+        self.lifecycle_result=None;self.lifecycle_packet=None
+        page=ttk.Frame(self.tabs,padding=10);self.tabs.add(page,text="Riesgo y sesion")
+        ttk.Label(page,text="Conciliacion retrospectiva con plan, fills guardados y ledger aportado. No autoriza ordenes.").pack(anchor="w")
+        actions=ttk.Frame(page);actions.pack(fill="x",pady=6)
+        for label,fn in (("Importar conciliacion JSON",self.import_lifecycle),("Exportar revision",self.export_lifecycle)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+        self.lifecycle_summary=ttk.Label(page,text="Sin conciliacion valida");self.lifecycle_summary.pack(anchor="w")
+        self.lifecycle_output=self.text_panel(page,readonly=True)
+
+
+    def load_lifecycle(self,path):
+        self.lifecycle_result=None;self.lifecycle_packet=None
+        self.lifecycle_summary.configure(text="Sin conciliacion valida")
+        self.put(self.lifecycle_output,"")
+        if not self.companion_path.is_file():raise ValueError("Diario parcial inexistente")
+        packet=read_packet(path)
+        with self.companion() as j:r=reconcile_saved(journal=j,packet=packet)
+        self.lifecycle_result=r;self.lifecycle_packet=packet
+        self.lifecycle_summary.configure(text="Revision "+str(r["revision"])+" | Conciliacion de evidencia aportada")
+        self.put(self.lifecycle_output,pretty(r));return r
+
+    def import_lifecycle(self):
+        path=filedialog.askopenfilename(parent=self.root,filetypes=[("JSON","*.json")])
+        if path:self.load_lifecycle(path)
+
+    def export_lifecycle(self):
+        if self.lifecycle_result is None:raise ValueError("Realice una conciliacion primero")
+        path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
+        if not path:return
+        with self.companion() as j:r=reconcile_saved(journal=j,packet=self.lifecycle_packet)
+        if r!=self.lifecycle_result:raise ValueError("Evidencia cambiada; vuelva a conciliar")
+        return write_new(path,canonical(r).encode("utf-8"))
 
     def open_opportunities(self):
         if self.opportunity_window is not None and self.opportunity_window.winfo_exists():
