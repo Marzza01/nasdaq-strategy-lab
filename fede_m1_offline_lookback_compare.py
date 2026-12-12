@@ -20,6 +20,25 @@ SPEC.pop("nominal_prior_weekdays")
 
 def select(rows,*,spec=SPEC):
     seen=set();eligible=[]
+    explicit=spec.get("window_keys")
+    if explicit is not None:
+        if not isinstance(explicit,list) or len(explicit)!=spec["window_limit"] or any(not isinstance(k,list) or len(k)!=2 or any(not isinstance(v,str) for v in k) for k in explicit):
+            raise ValueError("Invalid frozen window keys")
+        keys=[tuple(k) for k in explicit]
+        if len(set(keys))!=len(keys):raise ValueError("Duplicate frozen window key")
+        wanted=set(keys)
+        for i,r in enumerate(rows):
+            key=(r["day"],r["session"])
+            if key in seen:raise ValueError("Duplicate archive window")
+            seen.add(key)
+            if key in wanted:
+                if not calendar(date.fromisoformat(r["day"]),r["session"],spec["contract"])["calendar_permits_observation"]:
+                    raise ValueError("Calendar-ineligible frozen window")
+                eligible.append((i,r))
+        eligible.sort(key=lambda x:x[1]["start"])
+        if [(r["day"],r["session"]) for _,r in eligible]!=keys:
+            raise ValueError("Frozen window missing or not chronological")
+        return eligible
     for i,r in enumerate(rows):
         key=(r["day"],r["session"])
         if key in seen:raise ValueError("Duplicate archive window")
