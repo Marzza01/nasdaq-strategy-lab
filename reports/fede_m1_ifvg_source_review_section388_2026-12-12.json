@@ -1,0 +1,154 @@
+{
+  "section": 388,
+  "parent_sha256": "cd4a2f2d27632d979fe1b0af5c97726a4222a7329be68e0641943e10f8ae1ca5",
+  "source_video_id": "IzV6U0RjU7k",
+  "source_video_sha256": "b16fefc9f525226a69a704919d6a0597c549a195d334bcba02d2abe866ca02f3",
+  "source_caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "fresh_audio_review": false,
+  "original_auto_caption_spans": [
+    [
+      872,
+      898
+    ],
+    [
+      1170,
+      1190
+    ]
+  ],
+  "historical_reports": {
+    "fede_ifvg_version_scope_section206_2026-12-10.json": "ab434455237dc33b51c6d56dfdf54b8aeba60cab313f2cef48a8766f7af804c0",
+    "fede_ifvg_cross_source_exception_section251_2026-12-10.json": "58e3a5155f1f5ebd888df2e2dce410688beba8c0f13d0f31f528e11469043846"
+  },
+  "discrimination_packet_sha256": "aa104b4cdf8510be508da92e674ade1dffccbf5eec3a83aafdb6e128f3d8a2b7",
+  "new_frame_extraction": "imageio_ffmpeg ffmpeg -ss OFFSET -i SOURCE -frames:v 1 -vf scale=2560:-2 -q:v 3",
+  "frames": [
+    {
+      "video_second": 1173,
+      "sha256": "726f855e0c8dbbb4c29b9fd968fa0b0a520862200c9d4fc42e192b1fd490bc83",
+      "path": "reports/fede_definitive_2026_m1_ifvg_sequence_2026-12-08/m1_exact_1173.jpg",
+      "observation": "30m context and opening marker 09:30; no unique 1m trigger.",
+      "new_extraction": false
+    },
+    {
+      "video_second": 1175,
+      "sha256": "2351f8894aab8d0f1804d17af90e582031f81edcbaa0ff5ccb4dafdf1a804bc7",
+      "path": "reports/_source_video_temp/section388/frame_1175.jpg",
+      "timeframe": "30m",
+      "observation": "Rectangle with selection handles over the opening area; not an identified 1m inversion.",
+      "new_extraction": true
+    },
+    {
+      "video_second": 1177,
+      "sha256": "049790bfa44780be89605b5996a51b08e1aa577eddd25a13d7bd4951c4ec829f",
+      "path": "reports/_source_video_temp/section388/frame_1177.jpg",
+      "timeframe": "1m",
+      "observation": "Short-position overlay already present, with opening marker 09:30 and a later visible bullish candle. Cursor label 08:51 is not entry.",
+      "new_extraction": true
+    },
+    {
+      "video_second": 1179,
+      "sha256": "1e9cafe156d410e2713f6b67ab839898f7fc0a893ba481aac9296de4e8c3e137",
+      "path": "reports/fede_definitive_2026_m1_ifvg_sequence_2026-12-08/m1_exact_1179.jpg",
+      "observation": "1m chart and short-position overlay; cursor at 09:27 is not entry.",
+      "new_extraction": false
+    },
+    {
+      "video_second": 1182,
+      "sha256": "dcfd78c5c2fa9a23aa7b8bc4f14d060f083d22a25b7570bdc423abf4715ae6be",
+      "path": "reports/fede_definitive_2026_m1_ifvg_sequence_2026-12-08/m1_exact_1182.jpg",
+      "observation": "Selected overlay: stop 25.25, target 48.50, ratio 1.92, open tool P&L zero; cursor label 09:32 distinct from left drawing anchor.",
+      "new_extraction": false
+    },
+    {
+      "video_second": 1184,
+      "sha256": "96cc933fa6ce8cda9f35bfc981f1895857ccc25106de5a39264f57a6bb07ef19",
+      "path": "reports/_source_video_temp/section388/frame_1184.jpg",
+      "timeframe": "1m",
+      "observation": "Selected short drawing has explicit blue left-anchor label Aug17 09:33 and right anchor 10:04; stop 25.25, target 34.25, tool closed P&L 34.25, ratio 1.36.",
+      "new_extraction": true
+    },
+    {
+      "video_second": 1186,
+      "sha256": "e82b3f9b04f18220ecd12e6dfb209c44a7f266feb3d0ff4bc01f0a7501d5a079",
+      "path": "reports/_source_video_temp/section388/frame_1186.jpg",
+      "timeframe": "1m",
+      "observation": "Zoomed view; cursor near opening candles and bottom label 09:29. No uniquely outlined inversion gap or authenticated decision clock.",
+      "new_extraction": true
+    },
+    {
+      "video_second": 1188,
+      "sha256": "7506758f734e34cd3874a346201cb9add4abf76c6ea51408c0ce78bab54f3eaa",
+      "path": "reports/fede_definitive_2026_m1_ifvg_sequence_2026-12-08/m1_exact_1188.jpg",
+      "observation": "Selected overlay: stop 25.25, target 34.25, ratio 1.36, closed tool P&L 34.25; chart zoom differs.",
+      "new_extraction": false
+    }
+  ],
+  "new_frame_count": 4,
+  "reopened_frame_count": 4,
+  "drawing_anchor_chart_time": "2026-08-17T09:33:00-04:00",
+  "drawing_anchor_is_accepted_entry": false,
+  "chart_timezone_independently_verified": false,
+  "overlay_states": [
+    {
+      "video_second": 1182,
+      "stop_points": 25.25,
+      "target_points": 48.5,
+      "ratio": 1.92
+    },
+    {
+      "video_second": 1184,
+      "stop_points": 25.25,
+      "target_points": 34.25,
+      "ratio": 1.36
+    }
+  ],
+  "local_comparisons": [
+    {
+      "formation_bar": "2026-08-17T09:26:00-04:00",
+      "wick_observed": "2026-08-17T09:31:00-04:00",
+      "strict_close": "2026-08-17T09:33:00-04:00",
+      "discrimination_seconds": 120,
+      "anchor_minus_wick_seconds": 120,
+      "anchor_minus_close_seconds": 0,
+      "same_observation_time": false,
+      "anchor_matches_wick": false,
+      "anchor_matches_close": true,
+      "earlier_wick_rejected_by_source": null,
+      "source_gap_selected": null,
+      "source_acceptance_time": null,
+      "source_decision_time_assertion": null
+    },
+    {
+      "formation_bar": "2026-08-17T09:31:00-04:00",
+      "wick_observed": "2026-08-17T09:33:00-04:00",
+      "strict_close": "2026-08-17T09:33:00-04:00",
+      "discrimination_seconds": 0,
+      "anchor_minus_wick_seconds": 0,
+      "anchor_minus_close_seconds": 0,
+      "same_observation_time": true,
+      "anchor_matches_wick": true,
+      "anchor_matches_close": true,
+      "earlier_wick_rejected_by_source": null,
+      "source_gap_selected": null,
+      "source_acceptance_time": null,
+      "source_decision_time_assertion": null
+    }
+  ],
+  "conclusion": "09:33 drawing anchor agrees with both local strict-close times and with one local wick time. The other wick is two minutes earlier; source rejection not established. No gap identity or first eligible candle proven.",
+  "remaining_evidence": [
+    "exact original gap boundary and source-selected identity",
+    "source feed and chart timezone authentication",
+    "explicit first accepted or rejected trigger with prior opportunity chronology",
+    "historical wick/MSS referent and HTF/BPR exception context"
+  ],
+  "policy_sha256": "9ef5535253680727ccdf8bfa5e665d26b8a5626fb33af0b81f0b9f3b1de0eb84",
+  "matrix_version": 94,
+  "source_gap_selected": null,
+  "source_rule_confirmed": false,
+  "historical_wick_exception_confirmed": false,
+  "source_fidelity_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "official_results_changed": false
+}
