@@ -1,0 +1,329 @@
+{
+  "section": 419,
+  "source_video_id": "IzV6U0RjU7k",
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "source_reports": {
+    "poi": "b4097c59b25121e847460acfef137bb5593467de7f768b56c6eef4fc6c73572c",
+    "destination": "74906f9e0099b3504364139004d1530c4bb3370b509e0535e51fc7bced938b61",
+    "visual": "cd1248ec290b44bc96dc1debc7edf5206c3673b8c9505f31460cb402f3847da7",
+    "intake": "daac01340567eb66b3ef27a7d9ac7400739fd97e9db3fa7575baac5fa3bc3f60"
+  },
+  "source_spans": [
+    [
+      710,
+      785
+    ],
+    [
+      830,
+      875
+    ],
+    [
+      895,
+      940
+    ]
+  ],
+  "cases": {
+    "NQ": {
+      "format": "fede_august_m3_sequence/v1",
+      "source_reports": {
+        "poi": "b4097c59b25121e847460acfef137bb5593467de7f768b56c6eef4fc6c73572c",
+        "destination": "74906f9e0099b3504364139004d1530c4bb3370b509e0535e51fc7bced938b61",
+        "visual": "cd1248ec290b44bc96dc1debc7edf5206c3673b8c9505f31460cb402f3847da7",
+        "intake": "daac01340567eb66b3ef27a7d9ac7400739fd97e9db3fa7575baac5fa3bc3f60"
+      },
+      "prefix_sha256": "7356aae05dbe595a5a01bc2846e9b73390c50f0b2670a1f6a110b18af358a642",
+      "cut": "2026-08-20T13:55:00+00:00",
+      "side": 1,
+      "liquidity": {
+        "1": {
+          "reference_id": "c351e137f9d234ab73a3ae8e4fd4399785537763a0d1934e0b7feaf399771582",
+          "available_at": "2026-08-20T13:22:00+00:00",
+          "first_penetration": "2026-08-20T13:53:00+00:00",
+          "first_close_state": "outside_close",
+          "later_recovery": "2026-08-20T13:54:00+00:00",
+          "source_classification": null
+        },
+        "5": {
+          "reference_id": "f929101f18c2a1a59847423d366641ea49e75d20dd95704af7b7e5858dc6d789",
+          "available_at": "2026-08-20T13:30:00+00:00",
+          "first_penetration": "2026-08-20T13:55:00+00:00",
+          "first_close_state": "strict_inside_close",
+          "later_recovery": null,
+          "source_classification": null
+        }
+      },
+      "reaction": {
+        "id": "5:2026-08-20T12:55:00+00:00:1",
+        "tf": 5,
+        "direction": 1,
+        "formed_at": "2026-08-20T12:55:00+00:00",
+        "ahead": false,
+        "relation_to_point": null,
+        "destination_approach": {
+          "first_overlap": "2026-08-20T13:54:00+00:00",
+          "first_near_threshold": "2026-08-20T12:56:00+00:00",
+          "first_far_threshold": "2026-08-20T12:56:00+00:00",
+          "first_close_beyond_far": "2026-08-20T12:56:00+00:00"
+        },
+        "native_return_geometry": {
+          "first_overlap": "2026-08-20T13:54:00+00:00",
+          "first_near_threshold": "2026-08-20T13:54:00+00:00",
+          "first_far_threshold": null,
+          "first_close_beyond_far": null
+        },
+        "unreached_ahead": false
+      },
+      "destination": {
+        "id": "3:2026-08-20T13:51:00+00:00:-1",
+        "tf": 3,
+        "direction": -1,
+        "formed_at": "2026-08-20T13:51:00+00:00",
+        "ahead": true,
+        "relation_to_point": null,
+        "destination_approach": {
+          "first_overlap": null,
+          "first_near_threshold": null,
+          "first_far_threshold": null,
+          "first_close_beyond_far": null
+        },
+        "native_return_geometry": {
+          "first_overlap": null,
+          "first_near_threshold": null,
+          "first_far_threshold": null,
+          "first_close_beyond_far": null
+        },
+        "unreached_ahead": true
+      },
+      "trigger": null,
+      "unreached_destination_count": 3,
+      "manual_review": {
+        "ny_calendar_date": "2026-08-20",
+        "source_window": "ny_am_0930_1100",
+        "status": "abstain_or_review",
+        "candidate_for_review": null,
+        "blockers": [
+          "session_trade_status_unresolved",
+          "day_conditions_unresolved",
+          "trigger_data_not_reconciled",
+          "opportunity_review_unresolved"
+        ],
+        "opportunities": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "condition_states": {
+          "M1": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "opening_manipulation": "unresolved"
+          },
+          "M2": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "expansion": "unresolved",
+            "pullback": "unresolved",
+            "continuation": "unresolved"
+          },
+          "M3": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "retracement": "unresolved"
+          }
+        },
+        "trigger_seconds": 30,
+        "coverage_state": null,
+        "source_precedence": "session_trade_status_unresolved",
+        "manual_assertions_not_independently_verified": true,
+        "engineering_policy": true,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "geometry_review": {
+        "blockers": [
+          "native_30s_prefix_unavailable",
+          "m3_not_selected_for_manual_review"
+        ],
+        "comparison_ready": false,
+        "engineering_only": true
+      },
+      "source_reaction_selected": null,
+      "source_destination_selected": null,
+      "source_tp_selected": null,
+      "source_model_certified": false,
+      "provider_authenticated": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "a4459c426434efcf8092f6b0d39a5dae879cd70f77c8c6053c82cbd04f7dda34"
+    },
+    "MNQ": {
+      "format": "fede_august_m3_sequence/v1",
+      "source_reports": {
+        "poi": "b4097c59b25121e847460acfef137bb5593467de7f768b56c6eef4fc6c73572c",
+        "destination": "74906f9e0099b3504364139004d1530c4bb3370b509e0535e51fc7bced938b61",
+        "visual": "cd1248ec290b44bc96dc1debc7edf5206c3673b8c9505f31460cb402f3847da7",
+        "intake": "daac01340567eb66b3ef27a7d9ac7400739fd97e9db3fa7575baac5fa3bc3f60"
+      },
+      "prefix_sha256": "1e44fa4cb0da1d307f00e1f8d6cd24fdc96f0dc44710764d7648f38d257b7eef",
+      "cut": "2026-08-20T13:55:00+00:00",
+      "side": 1,
+      "liquidity": {
+        "1": {
+          "reference_id": "c351e137f9d234ab73a3ae8e4fd4399785537763a0d1934e0b7feaf399771582",
+          "available_at": "2026-08-20T13:22:00+00:00",
+          "first_penetration": "2026-08-20T13:53:00+00:00",
+          "first_close_state": "outside_close",
+          "later_recovery": "2026-08-20T13:54:00+00:00",
+          "source_classification": null
+        },
+        "5": {
+          "reference_id": "f929101f18c2a1a59847423d366641ea49e75d20dd95704af7b7e5858dc6d789",
+          "available_at": "2026-08-20T13:30:00+00:00",
+          "first_penetration": "2026-08-20T13:55:00+00:00",
+          "first_close_state": "strict_inside_close",
+          "later_recovery": null,
+          "source_classification": null
+        }
+      },
+      "reaction": {
+        "id": "5:2026-08-20T12:55:00+00:00:1",
+        "tf": 5,
+        "direction": 1,
+        "formed_at": "2026-08-20T12:55:00+00:00",
+        "ahead": false,
+        "relation_to_point": null,
+        "destination_approach": {
+          "first_overlap": "2026-08-20T13:54:00+00:00",
+          "first_near_threshold": "2026-08-20T12:56:00+00:00",
+          "first_far_threshold": "2026-08-20T12:56:00+00:00",
+          "first_close_beyond_far": "2026-08-20T12:56:00+00:00"
+        },
+        "native_return_geometry": {
+          "first_overlap": "2026-08-20T13:54:00+00:00",
+          "first_near_threshold": "2026-08-20T13:54:00+00:00",
+          "first_far_threshold": null,
+          "first_close_beyond_far": null
+        },
+        "unreached_ahead": false
+      },
+      "destination": {
+        "id": "3:2026-08-20T13:51:00+00:00:-1",
+        "tf": 3,
+        "direction": -1,
+        "formed_at": "2026-08-20T13:51:00+00:00",
+        "ahead": true,
+        "relation_to_point": null,
+        "destination_approach": {
+          "first_overlap": null,
+          "first_near_threshold": null,
+          "first_far_threshold": null,
+          "first_close_beyond_far": null
+        },
+        "native_return_geometry": {
+          "first_overlap": null,
+          "first_near_threshold": null,
+          "first_far_threshold": null,
+          "first_close_beyond_far": null
+        },
+        "unreached_ahead": true
+      },
+      "trigger": null,
+      "unreached_destination_count": 3,
+      "manual_review": {
+        "ny_calendar_date": "2026-08-20",
+        "source_window": "ny_am_0930_1100",
+        "status": "abstain_or_review",
+        "candidate_for_review": null,
+        "blockers": [
+          "session_trade_status_unresolved",
+          "day_conditions_unresolved",
+          "trigger_data_not_reconciled",
+          "opportunity_review_unresolved"
+        ],
+        "opportunities": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "condition_states": {
+          "M1": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "opening_manipulation": "unresolved"
+          },
+          "M2": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "expansion": "unresolved",
+            "pullback": "unresolved",
+            "continuation": "unresolved"
+          },
+          "M3": {
+            "liquidity_selection": "unresolved",
+            "poi_reaction": "unresolved",
+            "ifvg_invalidation": "unresolved",
+            "target_selection": "unresolved",
+            "path_clarity": "unresolved",
+            "htf_context_reviewed": "unresolved",
+            "retracement": "unresolved"
+          }
+        },
+        "trigger_seconds": 30,
+        "coverage_state": null,
+        "source_precedence": "session_trade_status_unresolved",
+        "manual_assertions_not_independently_verified": true,
+        "engineering_policy": true,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "geometry_review": {
+        "blockers": [
+          "native_30s_prefix_unavailable",
+          "m3_not_selected_for_manual_review"
+        ],
+        "comparison_ready": false,
+        "engineering_only": true
+      },
+      "source_reaction_selected": null,
+      "source_destination_selected": null,
+      "source_tp_selected": null,
+      "source_model_certified": false,
+      "provider_authenticated": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "fd38ce5c311081a575a2c658d7820b8066c4fc31e13f52550e5b93c794216529"
+    }
+  },
+  "raw_prices_published": false,
+  "source_assertions_added": 0,
+  "official_results_changed": false,
+  "execution_authorized": false
+}
