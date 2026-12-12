@@ -1,0 +1,136 @@
+{
+  "section": 414,
+  "source_files": {
+    "cme.mnq.bars.10s.2026-10.parquet": "85fe0e8944059f6110cd3b8bcacb7784abbbf683c61f6818697584a61d342f86",
+    "cme.mnq.bars.10s.2026-11.parquet": "27982d03da7384a5ba210edffe3640c29c836ea2cdd331d1bae88ce614d8a2a2",
+    "MNQ_1m_sample.csv": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "cme.mnq.tick.MNQZ6.2026-11-09.parquet": "0d2c7066dcd0b174b1ca93f866e820c1ea8df6b9b3f37f399e0f5b58197986c9"
+  },
+  "october_example": {
+    "date": "2026-10-09",
+    "ny_window": "09:15-10:30",
+    "research_window_not_source_execution": true,
+    "coverage_10s": {
+      "expected": 450,
+      "present": 450,
+      "missing": 0,
+      "complete": true
+    },
+    "coverage_30s": {
+      "expected": 150,
+      "present": 150,
+      "missing": 0,
+      "complete": true
+    },
+    "minute_reconciliation": {
+      "left": 75,
+      "right": 75,
+      "matched": 75,
+      "left_only": 0,
+      "right_only": 0,
+      "mismatches": {
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "volume": 0
+      }
+    },
+    "native_15s_available": false,
+    "derive_15s_from_10s_permitted": false
+  },
+  "november_sample": {
+    "date": "2026-11-09",
+    "ny_window": "09:15-10:30",
+    "not_source_example": true,
+    "observed_trade_rows": 683843,
+    "coverage_15s": {
+      "expected": 300,
+      "present": 300,
+      "missing": 0,
+      "complete": true
+    },
+    "ticks_10s_vs_published": {
+      "left": 450,
+      "right": 450,
+      "matched": 450,
+      "left_only": 0,
+      "right_only": 0,
+      "mismatches": {
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "volume": 0,
+        "trade_count": 0
+      }
+    },
+    "derived_30s_vs_direct_ticks": {
+      "left": 150,
+      "right": 150,
+      "matched": 150,
+      "left_only": 0,
+      "right_only": 0,
+      "mismatches": {
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "volume": 0,
+        "trade_count": 0
+      }
+    },
+    "derived_60s_vs_direct_ticks": {
+      "left": 75,
+      "right": 75,
+      "matched": 75,
+      "left_only": 0,
+      "right_only": 0,
+      "mismatches": {
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "volume": 0,
+        "trade_count": 0
+      }
+    },
+    "derived_30s_vs_published": {
+      "left": 150,
+      "right": 150,
+      "matched": 150,
+      "left_only": 0,
+      "right_only": 0,
+      "mismatches": {
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "volume": 0,
+        "trade_count": 0
+      }
+    },
+    "derived_60s_vs_published": {
+      "left": 75,
+      "right": 75,
+      "matched": 75,
+      "left_only": 0,
+      "right_only": 0,
+      "mismatches": {
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "volume": 0,
+        "trade_count": 0
+      }
+    }
+  },
+  "timestamp_basis": "vendor UTC feed receive time; no trade-free intervals invented",
+  "raw_prices_published": false,
+  "provider_authenticated": false,
+  "exchange_completeness_certified": false,
+  "source_example_adjudicated": false,
+  "execution_authorized": false,
+  "official_results_changed": false
+}
