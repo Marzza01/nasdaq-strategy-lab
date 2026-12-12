@@ -21,7 +21,7 @@ def main():
             root=tk.Tk();root.withdraw()
             try:
                 ui=IntegratedJournalUI(root,j,ChartAssets(assets),o,companion_path=comp,legacy_path=old,assets_path=assets)
-                root.update_idletasks();assert len(ui.tabs.tabs())==7
+                root.update_idletasks();assert len(ui.tabs.tabs())==8
                 ui.refresh_partial();assert not comp.exists()
                 ui.load_partial(f);assert ui.save_partial()["revision"]==1
                 record["events"].append(event(5,"exit",104,1));record["as_of"]+=timedelta(seconds=1)
@@ -34,6 +34,25 @@ def main():
                 with patch("fede_integrated_journal_ui.filedialog.askopenfilename",return_value=str(archive)),patch("fede_integrated_journal_ui.filedialog.askdirectory",return_value=str(p)),patch("tkinter.simpledialog.askstring",return_value="restored"):assert ui.restore_joint()==m
                 assert inspect(old,comp)==inspect(p/"restored/journal.sqlite3",p/"restored/partial.sqlite3")
                 assert j.list_records()==[a]
+                from test_fede_day33_opportunity_review import fixture as opp,ev
+                from test_fede_local_chart_assets import png
+                oq=opp();scope=oq["origin"]["value"]
+                ref=ChartAssets(assets).add_bytes(scope=scope,data=png())
+                oq["fields"]["ideal_chart_refs"]=ev([ref])
+                saved=o.save(record=oq,expected_revision=0)
+                editor=ui.open_opportunities();assert ui.open_opportunities() is editor
+                assert editor.editor.open(scope,oq["opportunity_id"],oq["as_of"])==saved["input"]
+                opp_archive=p/"opportunities.zip"
+                with patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(opp_archive)):om=ui.backup_opportunities()
+                assert len(om["assets"])==1
+                with patch("fede_integrated_journal_ui.filedialog.askopenfilename",return_value=str(opp_archive)):assert ui.verify_opportunities()==om
+                with patch("fede_integrated_journal_ui.filedialog.askopenfilename",return_value=str(opp_archive)),patch("fede_integrated_journal_ui.filedialog.askdirectory",return_value=str(p)),patch("tkinter.simpledialog.askstring",return_value="opp-restored"):assert ui.restore_opportunities()==om
+                with OpportunityStore(p/"opp-restored/database.sqlite3") as restored:
+                    assert restored.history(origin=scope,opportunity_id=oq["opportunity_id"])==[saved]
+                assert ChartAssets(p/"opp-restored/assets").read(scope=scope,reference=ref)==ChartAssets(assets).read(scope=scope,reference=ref)
+                with patch.object(ui,"confirm_discard",return_value=True),patch.object(editor,"confirm_discard",return_value=False):
+                    ui.close();assert root.winfo_exists()
+                editor.root.destroy();assert ui.open_opportunities() is not editor
                 print("Integrated native Tk smoke PASS",tk.TkVersion,flush=True)
             finally:root.destroy()
 if __name__=="__main__":main()

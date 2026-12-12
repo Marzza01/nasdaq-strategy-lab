@@ -2,9 +2,11 @@
 import argparse
 from pathlib import Path
 import tkinter as tk
-from tkinter import ttk,filedialog
+from tkinter import ttk,filedialog,messagebox,simpledialog
 from fede_local_journal_review_ui import ReviewJournalUI,ChartAssets,DEFAULT_ROOT,JOURNAL_DB,OPP_DB
 from fede_local_journal_store import JournalStore,canonical
+from fede_local_chart_journal_ui import ChartOpportunityUI
+from fede_local_journal_bundle import backup as backup_bundle,verify as verify_bundle,restore as restore_bundle
 from fede_local_opportunity_store import OpportunityStore
 from fede_local_journal_ui import pretty,strict_json
 from fede_partial_journal_store import PartialJournal,decode,verified
@@ -38,6 +40,61 @@ class IntegratedJournalUI(ReviewJournalUI):
         actions=ttk.Frame(page);actions.pack(fill="x")
         for label,fn in (("Respaldo conjunto",self.backup_joint),("Verificar respaldo",self.verify_joint),("Restaurar a carpeta nueva",self.restore_joint)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+        self.opportunity_assets=assets
+        self.opportunity_window=None
+        self.opportunity_editor=None
+        self.opportunity_path=Path(opportunities.conn.execute("PRAGMA database_list").fetchone()[2])
+        page=ttk.Frame(self.tabs,padding=10);self.tabs.add(page,text="Oportunidades")
+        ttk.Label(page,text="Journal de oportunidades: registros por origen, graficos y revisiones. Sin P&L combinado.").pack(anchor="w")
+        ttk.Label(page,text="Los respaldos contienen registros guardados; los borradores no se incluyen.").pack(anchor="w")
+        actions=ttk.Frame(page);actions.pack(fill="x",pady=6)
+        for label,fn in (("Abrir editor",self.open_opportunities),("Respaldar",self.backup_opportunities),("Verificar",self.verify_opportunities),("Restaurar",self.restore_opportunities)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+        self.opportunity_output=self.text_panel(page,readonly=True)
+
+    def open_opportunities(self):
+        if self.opportunity_window is not None and self.opportunity_window.winfo_exists():
+            self.opportunity_window.lift()
+            return self.opportunity_editor
+        window=tk.Toplevel(self.root)
+        try:
+            editor=ChartOpportunityUI(window,self.opportunities,self.opportunity_assets)
+        except BaseException:
+            window.destroy()
+            raise
+        self.opportunity_window=window;self.opportunity_editor=editor
+        return editor
+
+    def backup_opportunities(self):
+        path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".zip",filetypes=[("ZIP","*.zip")])
+        if path:
+            r=backup_bundle(kind="opportunities",source=self.opportunity_path,assets=self.assets_path,destination=path)
+            self.put(self.opportunity_output,pretty(r));return r
+
+    def verify_opportunities(self):
+        path=filedialog.askopenfilename(parent=self.root,filetypes=[("ZIP","*.zip")])
+        if path:
+            r=verify_bundle(kind="opportunities",archive=path)
+            self.put(self.opportunity_output,pretty(r));return r
+
+    def restore_opportunities(self):
+        path=filedialog.askopenfilename(parent=self.root,filetypes=[("ZIP","*.zip")])
+        if not path:return
+        parent=filedialog.askdirectory(parent=self.root)
+        if not parent:return
+        name=simpledialog.askstring("Carpeta nueva","Nombre de carpeta (no existente)",parent=self.root)
+        if not name:return
+        if Path(name).name!=name or name in (".","..") or ":" in name:raise ValueError("Nombre de carpeta invalido")
+        r=restore_bundle(kind="opportunities",archive=path,destination=Path(parent)/name)
+        self.put(self.opportunity_output,pretty(r));return r
+
+    def close(self):
+        if not self.confirm_discard():return
+        if self.partial_record is not None and not messagebox.askyesno("Fill sin guardar","Descartar el fill importado?",parent=self.root):return
+        if self.opportunity_window is not None and self.opportunity_window.winfo_exists():
+            if not self.opportunity_editor.confirm_discard():return
+        self.root.destroy()
+
     def companion(self):
         return PartialJournal(self.companion_path,self.legacy_path)
     def refresh_partial(self):
