@@ -65,7 +65,7 @@ class IntegratedJournalUI(ReviewJournalUI):
         page=ttk.Frame(self.tabs,padding=10);self.tabs.add(page,text="Expedientes M1")
         ttk.Label(page,text="Expedientes de revision local, vinculados al observador. No autoriza operaciones.").pack(anchor="w")
         actions=ttk.Frame(page);actions.pack(fill="x",pady=6)
-        for label,fn in (("Abrir par JSON",self.open_m1_pair),("Guardar expediente JSON",self.save_m1_request),("Actualizar",self.refresh_m1),("Exportar seleccionado",self.export_m1_selected),("Lista fuente",self.show_m1_checklist),("Exportar lista",self.export_m1_checklist)):
+        for label,fn in (("Abrir par JSON",self.open_m1_pair),("Guardar expediente JSON",self.save_m1_request),("Actualizar",self.refresh_m1),("Exportar seleccionado",self.export_m1_selected),("Lista fuente",self.show_m1_checklist),("Exportar lista",self.export_m1_checklist),("Revisar condiciones",self.revise_m1_conditions)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
         self.m1_choice=tk.StringVar(root)
         self.m1_box=ttk.Combobox(page,textvariable=self.m1_choice,state="readonly");self.m1_box.pack(fill="x")
@@ -116,6 +116,19 @@ class IntegratedJournalUI(ReviewJournalUI):
         path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
         if path:
             with open_pair(*self.m1_pair) as e:return export_review(e,self.m1_choice.get(),path)
+
+    def revise_m1_path(self,path):
+        from fede_m1_review_workflow import open_pair,read_packet,list_reviews
+        from fede_m1_condition_revision import save
+        if self.m1_pair is None or not self.m1_choice.get():raise ValueError("Seleccione un expediente guardado")
+        request=read_packet(path)
+        if request.get("parent_row_hash")!=self.m1_choice.get():raise ValueError("La revision no corresponde al expediente seleccionado")
+        with open_pair(*self.m1_pair) as e:r=save(e,request);rows=list_reviews(e)
+        self.show_m1_rows(rows);self.m1_choice.set(r["row_hash"]);self.show_m1_checklist();return r
+
+    def revise_m1_conditions(self):
+        path=filedialog.askopenfilename(parent=self.root,filetypes=[("JSON","*.json")])
+        if path:return self.revise_m1_path(path)
 
     def show_m1_checklist(self):
         from fede_m1_review_workflow import open_pair

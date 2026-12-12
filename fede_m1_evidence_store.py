@@ -97,6 +97,7 @@ class M1EvidenceStore:
         from fede_2026_m1_objective_risk_binding import review_objective_risk,reconcile_objective_position
         from fede_m1_integrated_review import review as integrated_review
         link=q.pop("integrated_review_row_hash",None) if kind=="objective_position" else None
+        if kind=="integrated_review":q.pop("revision_parent_hash",None)
         fn={"integrated_review":integrated_review,"risk":review_observer_m1_risk,"position":reconcile_observer_m1_position,
             "objective_risk":review_objective_risk,"objective_position":reconcile_objective_position}.get(kind)
         if fn is None:raise ValueError("Unknown evidence kind")
@@ -107,6 +108,9 @@ class M1EvidenceStore:
         return result
 
     def _validate_progress(self,kind,raw,history):
+        if kind=="integrated_review" and "revision_parent_hash" in raw:
+            from fede_m1_condition_revision import validate
+            validate(raw,history)
         if kind not in ("position","objective_position"):return
         a=restore(raw)
         risk={k:raw[k] for k in ("observer_seq","observer_row_hash","record_id","context_packet","plan")}

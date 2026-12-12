@@ -80,6 +80,19 @@ def main():
                     checklist=p/"m1-checklist.json"
                     with patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(checklist)):assert ui.export_m1_checklist()==q
                     assert loads(checklist.read_text(encoding="utf-8"))==q
+                    # New revision route requires a previously declared context.
+                    request.write_text(canonical(tagged(dict(**ef.anchor,expected_head=saved["row_hash"],review_inputs={k:v for k,v in ef.risk.items() if k not in ef.anchor}))),encoding="utf-8")
+                    base=ui.save_m1_path(request)
+                    revision=p/"m1-condition-revision.json"
+                    revision.write_text(canonical(tagged(dict(parent_row_hash=base["row_hash"],expected_head=base["row_hash"],
+                        changes=dict(path_clarity=dict(value="confirmed",available_at=ef.risk["context_packet"]["context"]["as_of"],evidence_ref="synthetic reviewer"))))),encoding="utf-8")
+                    amended=ui.revise_m1_path(revision)
+                    assert amended["input"]["revision_parent_hash"]==base["row_hash"]
+                    assert ui.m1_choice.get()==amended["row_hash"]
+                    ck=ui.show_m1_checklist()
+                    assert next(x for x in ck["conditions"] if x["condition"]=="path_clarity")["reviewer_evidence"]["value"]=="confirmed"
+                    assert not ck["execution_authorized"]
+
 
                 finally:ef.doCleanups()
                 print("Integrated native Tk smoke PASS",tk.TkVersion,flush=True)
