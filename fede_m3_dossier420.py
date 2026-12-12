@@ -10,14 +10,19 @@ from fede_local_journal_backup import write_new
 FORMAT="fede_august_m3_dossiers/v1"
 
 def replay(q):
-    if not isinstance(q,dict) or set(q)!={"instrument","feed_id","review"}:raise ValueError("Explicit instrument and feed required")
+    if not isinstance(q,dict) or set(q) not in ({"instrument","feed_id","review"},{"instrument","feed_id","review","economic_plan"}):raise ValueError("Explicit instrument and feed required")
     if q["instrument"] not in ("NQ","MNQ") or not isinstance(q["feed_id"],str) or not q["feed_id"].strip():raise ValueError("Invalid instrument or feed")
     r=decode_request(q["review"])
     if r["tape"] is not None and r["tape"]["feed_id"]!=q["feed_id"]:raise ValueError("Declared 30s feed differs from dossier feed")
-    return dict(instrument=q["instrument"],feed_id=q["feed_id"],sequence=review(**r),provider_authenticated=False)
+    result=dict(instrument=q["instrument"],feed_id=q["feed_id"],sequence=review(**r),provider_authenticated=False)
+    if "economic_plan" in q:
+        from fede_m3_economic421 import compare
+        result["economic"]=compare(q,result["sequence"],q["economic_plan"])
+    return result
 
 def revise(old,new):
     if any(old[k]!=new[k] for k in ("instrument","feed_id")):raise ValueError("Dossier identity changed")
+    if "economic_plan" in old and old["economic_plan"]!=new.get("economic_plan"):raise ValueError("Economic plan changed")
     a,b=old["review"],new["review"]
     if any(a[k]!=b[k] for k in ("bars","cut","side","selection","tape")):raise ValueError("Decision snapshot changed; use new dossier")
 
@@ -58,6 +63,9 @@ def checklist(store,row_hash):
        liquidity=r["liquidity"],reaction=r["reaction"],destination=r["destination"],
        source_trigger_selected=None,source_tp_selected=None,retrospective_review=True,source_model_certified=False,
        provider_authenticated=False,execution_authorized=False,trade_signal=False,backtest_trade=False,live_order=False)
+    if "economic" in row["result"]:
+        result["economic_review_sha256"]=row["result"]["economic"]["economic_sha256"]
+        result["economic_blockers"]=row["result"]["economic"]["blockers"]
     return dict(result,checklist_sha256=digest(result))
 
 def main():
