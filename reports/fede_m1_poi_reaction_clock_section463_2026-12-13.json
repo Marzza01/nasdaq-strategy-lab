@@ -1,0 +1,2477 @@
+{
+  "section": 463,
+  "parent_sha256": "67e464b17dd1b112bfb6801b34f9917e91d06455d538f623b2a27ed58f34957b",
+  "source_video_id": "IzV6U0RjU7k",
+  "source_spans": [
+    [
+      620,
+      640
+    ],
+    [
+      1145,
+      1191
+    ]
+  ],
+  "source_reaction_definition": null,
+  "source_mitigation_rule": null,
+  "source_native_invalidation_rule": null,
+  "results": {
+    "NQ": {
+      "17": {
+        "prefix_sha256": "274e6c887faf48b976f0b04f9b859c7f4cc3acf939c51d5bd92141be26541e61",
+        "gap_id": "97e6cc7f52ee23d43d246c4c44a2cc3fb3b3a51a8d1c5bf26be2d5bb398cbdc7",
+        "gap_available": "2026-08-17T13:32:00+00:00",
+        "inversion": "2026-08-17T13:33:00+00:00",
+        "visited_zones": 14,
+        "minute_close_intact_zones": 2,
+        "native_close_intact_zones": 4,
+        "intact_minute_reaction_comparisons": {
+          "same_completed_minute": 2
+        },
+        "minute_intact_reaction_zones": [
+          {
+            "tf": 5,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:32:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "same_completed_minute",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ]
+          },
+          {
+            "tf": 30,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:32:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "same_completed_minute",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "00458f0588637f02247b776f9974dd885a65979c2224a3187a8310b7767462c3",
+            "tf": 5,
+            "formation": "2026-08-16T23:15:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "679941f7dea252d9e5d173f9985d63fa92af80f523bda044b0cace7b6b96d4e6",
+            "tf": 5,
+            "formation": "2026-08-17T00:20:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "2b9c3fc751f5bbff2df812f65964e1ed59671b43f819faf6dc5ca992db6c35e4",
+            "tf": 5,
+            "formation": "2026-08-17T01:15:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:28:00+00:00",
+                "reaction_close": "2026-08-17T13:30:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "dd2fe3744f876d656331d790d0938077abb12eba6b133bf1c1051074d34bfe00",
+            "tf": 5,
+            "formation": "2026-08-17T01:35:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:26:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "cd5b0218c1648f58399a77604fb5248c13930e43bbcc94508ee4e1c36f985cd8",
+            "tf": 5,
+            "formation": "2026-08-17T04:30:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "d488970e86aad5b9f850315db348829b8fc09993127b8118658b85903ebed2e7",
+            "tf": 5,
+            "formation": "2026-08-17T04:35:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "5516210b9c3e0bf23dd9cff7923a48a222ad6698cb0ae7731b4c5ddc9a7b2016",
+            "tf": 5,
+            "formation": "2026-08-17T04:55:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "282211f14bb60fc96d2c8978789dfc06863edf797a64a2c274abdbb552d0117e",
+            "tf": 5,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:32:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "same_completed_minute",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": false
+          },
+          {
+            "id": "3525954d7b2d52118e590f43a0dd0a7c84109be4255dcb83d6b23ce77dc90bbd",
+            "tf": 5,
+            "formation": "2026-08-17T12:40:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:29:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "1360f1a84138bff9051e99b1f05f2f5fb2b42657d13a880a2b4317b7a8479fa6",
+            "tf": 5,
+            "formation": "2026-08-17T13:20:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "d105b3833c5793ea25d549f3847e7d1d5f717a0d70b485863a61c574d2ed7e40",
+            "tf": 15,
+            "formation": "2026-08-17T00:30:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "6e51b1c05701d6eae9ea964026110d2d1e5ab68b064b55d80df320920cb7fee2",
+            "tf": 15,
+            "formation": "2026-08-17T01:45:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "0f7ba4d8db5681a26c78a106fe837ad12f7f1ece611cc81056064532ce053304",
+            "tf": 15,
+            "formation": "2026-08-17T12:45:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:29:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "047185a6e80f7707993ece9a6a61b2fe16d739312aa6a00e0d4c20aca820ce19",
+            "tf": 30,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:32:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "same_completed_minute",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": false
+          }
+        ]
+      },
+      "20": {
+        "prefix_sha256": "dab213860d8169ee2c305ed971a85511c770208e19d5bd3dbd4081b32aab768b",
+        "gap_id": "1fb17d0c361cba91ae47a294f9b5fc69c26f9ffa1cdc73b5c5e295fd441a5a62",
+        "gap_available": "2026-08-20T13:37:00+00:00",
+        "inversion": "2026-08-20T13:41:00+00:00",
+        "visited_zones": 9,
+        "minute_close_intact_zones": 4,
+        "native_close_intact_zones": 6,
+        "intact_minute_reaction_comparisons": {
+          "before": 4
+        },
+        "minute_intact_reaction_zones": [
+          {
+            "tf": 5,
+            "formation": "2026-08-20T11:25:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ]
+          },
+          {
+            "tf": 15,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ]
+          },
+          {
+            "tf": 30,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ]
+          },
+          {
+            "tf": 60,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": "2026-08-20T13:31:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "0421e84fa3bd1e73f4f2c8381dba6eae6a05e300cb878eb108e4eda013b357c9",
+            "tf": 5,
+            "formation": "2026-08-20T11:25:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "f1119f58d43acf4cae19b1c3e51db58c52ceb8db810482a959ec4778514ef6c5",
+            "tf": 5,
+            "formation": "2026-08-20T11:50:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:32:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "same_completed_minute",
+                  "first_wick_beyond_at": "same_completed_minute",
+                  "first_minute_close_beyond_at": "same_completed_minute",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-20T13:41:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "4a3d430d748165e0e4d2667c7318fbb2f842ba3100e5c3dd0f4f996f66008797",
+            "tf": 5,
+            "formation": "2026-08-20T12:05:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "47a309a078e8e774a0e4871f30fed352dec90174d63850cb442f824ac97416fd",
+            "tf": 15,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "a5cd656f5e681c15b54777130eac15971c67f26b23251f7ed4f10ffc30155c0e",
+            "tf": 15,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": "2026-08-20T13:31:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-20T13:41:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "91797e63643999cbe3b27505d1df48a593bf26bc328cc955b2bc55680d1d905e",
+            "tf": 15,
+            "formation": "2026-08-20T12:15:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "0fb20aff04d47e97419c4d27db7551a4f34a9f759f6532e63d95823575fa4175",
+            "tf": 30,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": false
+          },
+          {
+            "id": "2d1894843617f4b43d3d2ba238419e28b1fa4ebfe6f59aff6dcdd87873095ec0",
+            "tf": 30,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": "2026-08-20T13:31:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-20T13:41:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "8122d699c6491b64c273a8b6003d3dd922ae2423adcfd7af84a403ab49f6aa44",
+            "tf": 60,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": "2026-08-20T13:31:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": false
+          }
+        ]
+      }
+    },
+    "MNQ": {
+      "17": {
+        "prefix_sha256": "fa990ceca89faac8e0bcb12f96b5315e253f9973f6b755631b3ca3179c2387d3",
+        "gap_id": "7ae6fb3e5817d0f7adab6bc5e5318e9cd02d2852f91c54908c67728f4816f888",
+        "gap_available": "2026-08-17T13:32:00+00:00",
+        "inversion": "2026-08-17T13:33:00+00:00",
+        "visited_zones": 12,
+        "minute_close_intact_zones": 2,
+        "native_close_intact_zones": 4,
+        "intact_minute_reaction_comparisons": {
+          "same_completed_minute": 2
+        },
+        "minute_intact_reaction_zones": [
+          {
+            "tf": 5,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:32:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "same_completed_minute",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ]
+          },
+          {
+            "tf": 30,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:32:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "same_completed_minute",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "5a2e74f8967cbeb95bba65cd61c86ea5349be46ec30aa66a1a106bb0571cac6d",
+            "tf": 5,
+            "formation": "2026-08-16T23:15:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "9cea705cd261556ce0ebc3151114813032f883b50b11798dadb86006e45e888f",
+            "tf": 5,
+            "formation": "2026-08-17T00:20:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "5b9fa3cb4e6d9ce062bdebc2289cc0eb5606c3cdf8c06430de66925a79d101ba",
+            "tf": 5,
+            "formation": "2026-08-17T01:15:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:28:00+00:00",
+                "reaction_close": "2026-08-17T13:29:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "d93b5f4d4ba073be0f6c3449cc97ba017d76def8ee721aee931abc31fd2632ac",
+            "tf": 5,
+            "formation": "2026-08-17T01:35:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:26:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "20930fe25f7e33e1c319256411fcd2f5d58935eca4f23bcd887681ec182e0fed",
+            "tf": 5,
+            "formation": "2026-08-17T04:30:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "67769bf930185bc7802bf08f749b816d8a21a81625b96abd91beeaeaff1408b0",
+            "tf": 5,
+            "formation": "2026-08-17T04:55:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "0763350b4a5466ec6efbdb1094682a453979d5257efcc710fba579733efba4be",
+            "tf": 5,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:32:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "same_completed_minute",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": false
+          },
+          {
+            "id": "90ddb462ea0c301d3333e9c78c531e099b930c94cc385bc80ae84c3bd8447158",
+            "tf": 5,
+            "formation": "2026-08-17T12:40:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:28:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "3d62dcb34d3eed0b5b7c2179d03cbf8516255fb635e65815c1d4772f0c2b09e3",
+            "tf": 15,
+            "formation": "2026-08-17T00:30:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "2142deeaf9e3841797d89c1e054e3d030f6a2f65332d08bb884e7b17bf73ea85",
+            "tf": 15,
+            "formation": "2026-08-17T01:45:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "dfa10cb8785d8a32f553e319464de5de2adf1cf9ca4fd570bea439bc616dba10",
+            "tf": 15,
+            "formation": "2026-08-17T12:45:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:28:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-17T13:33:00+00:00",
+                "reaction_close": "2026-08-17T13:33:00+00:00",
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "after",
+                "reaction_vs_inversion": "same_completed_minute",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "6a74a690ac00665a5789a75ea5397fb4cc6950a9e775e1e6c486d5fe5785f8a8",
+            "tf": 30,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-17T13:31:00+00:00",
+                "reaction_close": "2026-08-17T13:32:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "same_completed_minute",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": false
+          }
+        ]
+      },
+      "20": {
+        "prefix_sha256": "fb83e4f7dfbfad00cc5465d6a69ebbe3508f0070cbcd470412c3630e5fa8bb85",
+        "gap_id": "b4d029f5b602def93b5664f98801f537bf262f680aec8ccd0a8c6dc39e3e73d0",
+        "gap_available": "2026-08-20T13:37:00+00:00",
+        "inversion": "2026-08-20T13:41:00+00:00",
+        "visited_zones": 9,
+        "minute_close_intact_zones": 4,
+        "native_close_intact_zones": 6,
+        "intact_minute_reaction_comparisons": {
+          "before": 4
+        },
+        "minute_intact_reaction_zones": [
+          {
+            "tf": 5,
+            "formation": "2026-08-20T11:25:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ]
+          },
+          {
+            "tf": 15,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ]
+          },
+          {
+            "tf": 30,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ]
+          },
+          {
+            "tf": 60,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": "2026-08-20T13:31:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "0aa934243d65c6b361ce6f82ec109c20434883c30a9a7cb1b2fe0c6325fe3457",
+            "tf": 5,
+            "formation": "2026-08-20T11:25:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "59265776e0791201e116d261ea045ad78359e4f155815022430c548683858c1e",
+            "tf": 5,
+            "formation": "2026-08-20T11:50:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:32:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "same_completed_minute",
+                  "first_wick_beyond_at": "same_completed_minute",
+                  "first_minute_close_beyond_at": "same_completed_minute",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-20T13:41:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "758c36103c76132f5b864f753c6513607b3a6debfb0b302c847ac1ba624f85e2",
+            "tf": 5,
+            "formation": "2026-08-20T12:05:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "24a43d0077909696a83b8211a6887d4dfe5a934d3d501a168dc1fba3c194c5b7",
+            "tf": 15,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "fa0b9e618e4c28be0e3aa64603227367d7057677b122a7c257514e202eebecb9",
+            "tf": 15,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": "2026-08-20T13:31:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-20T13:41:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "272fe5bc336163c911c2e44cf2846e08e666d12a4236f0fbacb4d0eb78bd0620",
+            "tf": 15,
+            "formation": "2026-08-20T12:15:00+00:00",
+            "old_first_contact_candidate": false,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "before"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": true,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "69ab61ca9ac6e93c2234f84a76cccc1613e9c77303eedee5c602790ed0f151cd",
+            "tf": 30,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:36:00+00:00",
+                "reaction_close": "2026-08-20T13:36:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": false
+          },
+          {
+            "id": "822d8ecd9085bd0a4c1663183f260d05ad24c8fd7fea64e9903911f13816c462",
+            "tf": 30,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": "2026-08-20T13:31:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              },
+              {
+                "contact": "2026-08-20T13:41:00+00:00",
+                "reaction_close": null,
+                "contact_vs_gap_available": "after",
+                "reaction_vs_gap_available": "unobserved",
+                "reaction_vs_inversion": "unobserved",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": null,
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "before",
+                  "first_wick_beyond_at": "before",
+                  "first_minute_close_beyond_at": "before",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": false,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": true,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": true
+          },
+          {
+            "id": "844c7728bdad3e5650f13f87ca770dcc4ed71a7301253ad3872fc4114b52d741",
+            "tf": 60,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "old_first_contact_candidate": true,
+            "episodes": [
+              {
+                "contact": "2026-08-20T13:31:00+00:00",
+                "reaction_close": "2026-08-20T13:31:00+00:00",
+                "contact_vs_gap_available": "before",
+                "reaction_vs_gap_available": "before",
+                "reaction_vs_inversion": "before",
+                "lifecycle_at_contact": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_reaction": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "lifecycle_at_inversion": {
+                  "first_far_threshold_at": "not_observed_by_cut",
+                  "first_wick_beyond_at": "not_observed_by_cut",
+                  "first_minute_close_beyond_at": "not_observed_by_cut",
+                  "first_native_close_beyond_at": "not_observed_by_cut"
+                },
+                "contact_and_reaction_same_minute": true,
+                "source_reaction_certified": false
+              }
+            ],
+            "minute_close_beyond_by_cut": false,
+            "native_close_beyond_by_cut": false,
+            "far_threshold_by_cut": false
+          }
+        ]
+      }
+    }
+  },
+  "correlated_feeds_not_independent": true,
+  "old_policy_unchanged": true,
+  "source_model_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
