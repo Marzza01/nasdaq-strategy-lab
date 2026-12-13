@@ -23,7 +23,8 @@ def clock(t):
     if t.second or t.microsecond:raise ValueError("Minute boundary required")
     return t
 
-def inventory(*,bars,cut,timeframes=TFS,widths=WIDTHS):
+def normalize_prefix(bars,cut):
+    """Validate completed minute history without building reference inventories."""
     cut=clock(cut)
     if not 0<len(bars)<=MAX_MINUTES:raise ValueError("Bounded nonempty prefix required")
     origin=clock(bars[0]["timestamp"])
@@ -34,6 +35,10 @@ def inventory(*,bars,cut,timeframes=TFS,widths=WIDTHS):
         if t!=origin+i*MIN:raise ValueError("Noncontiguous minute prefix")
         if not all(isfinite(x) and x>0 for x in v.values()) or not v["low"]<=min(v["open"],v["close"])<=max(v["open"],v["close"])<=v["high"]:raise ValueError("Invalid OHLC")
         data.append(dict(timestamp=t,**v))
+    return origin,cut,data
+
+def inventory(*,bars,cut,timeframes=TFS,widths=WIDTHS):
+    origin,cut,data=normalize_prefix(bars,cut)
     if not timeframes or any(type(x) is not int or x not in SUPPORTED_TFS for x in timeframes) or len(set(timeframes))!=len(timeframes):raise ValueError("Invalid timeframes")
     if not widths or any(type(x) is not int or x not in WIDTHS for x in widths) or len(set(widths))!=len(widths):raise ValueError("Invalid widths")
     def at(i):return (origin+i*MIN).isoformat() if i is not None else None

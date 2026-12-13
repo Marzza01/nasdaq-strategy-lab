@@ -1,6 +1,6 @@
 """Version-separated historical PDCC, HTF geometry and paired-market SMT review."""
 from datetime import datetime,date
-from fede_structure_liquidity_poi_tool import inventory,clock,MIN
+from fede_structure_liquidity_poi_tool import inventory,normalize_prefix,clock,MIN
 from fede_block_geometry_tool import checked
 from fede_2026_bound_context_review import digest
 from fede_daily_bias_2025 import classify_fede_2025_daily_bias
@@ -34,14 +34,50 @@ def daily_review(daily,cut):
     return dict(status=result["status"],declared_pair=daily,historical_pdcc=result,session_adjacency_authenticated=False,
                 daily_anchor_authenticated=False,source_2026_formula=None)
 
+def paired_prefix(nq,es,origin,cut):
+    out=[]
+    for rows in (nq,es):
+        if rows is None:raise ValueError("Both paired prefixes required")
+        start,_,data=normalize_prefix(rows,cut)
+        if start!=origin:raise ValueError("SMT prefix origin mismatch")
+        out.append(data)
+    return out
+
+def selected_pair_review(nq,es,origin,cut,selection):
+    """Use the existing Day26 lifecycle with explicit evidence on this exact prefix.
+    A declared pair is not an automatically selected or authenticated SMT.
+    """
+    from fede_2026_asia_pm_candidates import aggregate
+    from fede_day26_smt_lifecycle_review import review as lifecycle
+    from fede_day09_13_28_structural_review import TFS
+    keys={"tf","side","references","pair_selection","objective","protected","comparison_objective"}
+    if not isinstance(selection,dict) or set(selection)!=keys:raise ValueError("Exact selected SMT request required")
+    tf=selection["tf"]
+    if type(tf) is not int or tf not in TFS:raise ValueError("Unsupported selected SMT timeframe")
+    n,e=paired_prefix(nq,es,origin,cut)
+    if len(n)%tf:raise ValueError("Selected SMT needs a completed native cutoff")
+    def evidence(r):
+        if r is None:return None
+        if not isinstance(r,dict) or not isinstance(r.get("available_at"),str):
+            raise ValueError("Explicit ISO evidence clock required")
+        return dict(r,available_at=datetime.fromisoformat(r["available_at"]))
+    refs=selection["references"]
+    if not isinstance(refs,dict) or set(refs)!={"NQ","ES"}:raise ValueError("Exact NQ/ES references required")
+    if selection["pair_selection"] is None or any(v is None for v in refs.values()):raise ValueError("Selected pair and both references required")
+    result=lifecycle(decision=cut,tf=tf,markets=("NQ","ES"),
+        bars={"NQ":aggregate(n,tf),"ES":aggregate(e,tf)},
+        references={k:evidence(v) for k,v in refs.items()},side=selection["side"],
+        **{k:evidence(selection[k]) for k in ("pair_selection","objective","protected","comparison_objective")})
+    body=dict(format="fede_selected_smt_context/v1",selection=selection,
+        nq_sha256=digest(encode(n)),es_sha256=digest(encode(e)),origin=origin.isoformat(),cut=cut.isoformat(),
+        aggregation_anchor="explicit_prefix_origin",historical_lifecycle=result,
+        provider_authenticated=False,source_bias=None,source_pair_selected=None,source_protected_selected=None,
+        source_expiry=None,source_model_certified=False,execution_authorized=False)
+    return dict(body,review_sha256=digest(body))
+
 def paired_smt(nq,es,origin,cut):
     if nq is None or es is None:return dict(status="paired_market_data_unavailable",configurations=[],source_smt_confirmed=False)
-    def normalize(rows):
-        # Reuse strict OHLC and completed-prefix validation, no filling missing minutes.
-        inventory(bars=rows,cut=cut,timeframes=(1,),widths=(1,))
-        if clock(rows[0]["timestamp"])!=origin:raise ValueError("SMT prefix origin mismatch")
-        return [dict(timestamp=clock(b["timestamp"]),**{k:float(b[k]) for k in ("open","high","low","close")}) for b in rows]
-    n,e=normalize(nq),normalize(es)
+    n,e=paired_prefix(nq,es,origin,cut)
     configs=[]
     for tf in (1,5,15):
         count=len(n)//tf*tf
@@ -58,7 +94,7 @@ def paired_smt(nq,es,origin,cut):
         nq_sha256=digest(encode(n)),es_sha256=digest(encode(e)),source_smt_confirmed=False,
         source_expiry=None,source_direction_mapping=None,provider_authenticated=False)
 
-def review(*,output,bars,direction,daily=None,nq=None,es=None):
+def review(*,output,bars,direction,daily=None,nq=None,es=None,selected_smt=None):
     if direction not in ("bullish","bearish"):raise ValueError("Explicit comparison direction required")
     p,origin,data=checked(output,bars);cut=clock(datetime.fromisoformat(p["cut"]))
     rows=[]
@@ -69,6 +105,10 @@ def review(*,output,bars,direction,daily=None,nq=None,es=None):
     payload=dict(format="fede_bias_htf_smt/v1",inventory_sha256=output["payload_sha256"],cut=p["cut"],direction=direction,
         htf=rows,daily=daily_review(daily,cut),smt=paired_smt(nq,es,origin,cut),
         source_bias=None,source_hierarchy=None,source_model_eligibility=None,execution_authorized=False,htf_scope="bounded_local_prefix_not_full_history")
+    if selected_smt is not None:
+        payload["selected_smt"]=selected_pair_review(nq,es,origin,cut,selected_smt)
+        for k in ("nq_sha256","es_sha256"):
+            if payload["smt"][k]!=payload["selected_smt"][k]:raise ValueError("Selected pair prefix mismatch")
     return dict(payload=payload,payload_sha256=digest(payload))
 
 
@@ -107,7 +147,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--csv",type=Path,required=True);p.add_argument("--start",required=True);p.add_argument("--cut",required=True)
     p.add_argument("--direction",choices=("bullish","bearish"),required=True);p.add_argument("--daily-json",type=Path)
-    p.add_argument("--nq-csv",type=Path);p.add_argument("--es-csv",type=Path);p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--selected-smt-json",type=Path);p.add_argument("--nq-csv",type=Path);p.add_argument("--es-csv",type=Path);p.add_argument("--output",type=Path,required=True)
     a=p.parse_args();start=clock(datetime.fromisoformat(a.start));cut=clock(datetime.fromisoformat(a.cut));n=(cut-start)//MIN
     if not 0<n<=MAX_MINUTES:p.error("Invalid prefix length")
     if (a.nq_csv is None)!=(a.es_csv is None):p.error("Both paired CSVs required")
@@ -121,7 +161,14 @@ def main():
         with a.daily_json.open("rb") as f:b=f.read(65537)
         if len(b)>65536:raise ValueError("Daily JSON too large")
         daily=strict_json(b.decode("utf-8-sig"))
+    selected_smt=None
+    if a.selected_smt_json is not None:
+        if a.nq_csv is None:p.error("Selected SMT requires both paired CSVs")
+        with a.selected_smt_json.open("rb") as f:raw=f.read(65537)
+        if len(raw)>65536:raise ValueError("Selected SMT JSON too large")
+        selected_smt=strict_json(raw.decode("utf-8-sig"))
+        if not isinstance(selected_smt,dict):raise ValueError("Explicit selected SMT object required")
     bars=read(a.csv)
-    result=review(output=inventory(bars=bars,cut=cut),bars=bars,direction=a.direction,daily=daily,nq=read(a.nq_csv),es=read(a.es_csv))
+    result=review(output=inventory(bars=bars,cut=cut),bars=bars,direction=a.direction,daily=daily,nq=read(a.nq_csv),es=read(a.es_csv),selected_smt=selected_smt)
     write_new(a.output,canonical(result).encode("utf-8"))
 if __name__=="__main__":main()

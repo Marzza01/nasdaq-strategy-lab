@@ -71,3 +71,60 @@ class BiasToolTests(unittest.TestCase):
             subprocess.run(args,check=True,capture_output=True)
             self.assertEqual(json.loads(output.read_text(encoding="utf-8")),review(output=base(b),bars=b,direction="bullish"))
             self.assertNotEqual(subprocess.run(args,capture_output=True).returncode,0)
+
+class SelectedSMTTests(unittest.TestCase):
+    def test_bound_lifecycle_and_guards(self):
+        from fede_day26_smt_lifecycle_review import review as historical
+        from test_fede_day26_smt_lifecycle_review import fixture
+        from fede_local_journal_store import encode
+        for side in (1,-1):
+            q=fixture(tf=1,side=side)
+            n,e=q["bars"]["MNQ"],q["bars"]["MES"]
+            q["bars"]={"NQ":n,"ES":e};q["markets"]=("NQ","ES")
+            q["references"]={"NQ":q["references"]["MNQ"],"ES":q["references"]["MES"]}
+            expected=historical(**q)
+            selection=encode({k:v for k,v in q.items() if k not in ("bars","decision","markets")})
+            inv=inventory(bars=n,cut=q["decision"])
+            r=review(output=inv,bars=n,direction="bearish" if side==1 else "bullish",
+                nq=n,es=e,selected_smt=selection)["payload"]
+            self.assertEqual(r["selected_smt"]["historical_lifecycle"],expected)
+            self.assertEqual(r["smt"]["nq_sha256"],r["selected_smt"]["nq_sha256"])
+            self.assertEqual(r["smt"]["es_sha256"],r["selected_smt"]["es_sha256"])
+            self.assertIsNone(r["source_bias"])
+            self.assertIsNone(r["selected_smt"]["source_expiry"])
+            self.assertFalse(r["selected_smt"]["execution_authorized"])
+            self.assertNotIn("selected_smt",review(output=inv,bars=n,direction="bullish",nq=n,es=e)["payload"])
+            with self.assertRaises(ValueError):review(output=inv,bars=n,direction="bullish",selected_smt=selection)
+            bad=deepcopy(selection);bad["tf"]=3
+            with self.assertRaisesRegex(ValueError,"completed native cutoff"):review(output=inv,bars=n,direction="bullish",nq=n,es=e,selected_smt=bad)
+            bad=deepcopy(selection);bad["references"]["NQ"]["price"]+=1
+            with self.assertRaisesRegex(ValueError,"extreme"):review(output=inv,bars=n,direction="bullish",nq=n,es=e,selected_smt=bad)
+    def test_selected_cli(self):
+        import csv,json,subprocess,sys,tempfile
+        from pathlib import Path
+        from test_fede_day26_smt_lifecycle_review import fixture
+        from fede_local_journal_store import encode
+        q=fixture(tf=1)
+        n,e=q["bars"]["MNQ"],q["bars"]["MES"]
+        q["references"]={"NQ":q["references"]["MNQ"],"ES":q["references"]["MES"]}
+        selection=encode({k:v for k,v in q.items() if k not in ("bars","decision","markets")})
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp);np=p/"nq.csv";ep=p/"es.csv";sp=p/"pair.json";out=p/"review.json"
+            for path,rows in ((np,n),(ep,e)):
+                with path.open("w",encoding="utf-8",newline="") as f:
+                    w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+            sp.write_text(json.dumps(selection),encoding="utf-8")
+            cmd=[sys.executable,"fede_bias_htf_smt_tool.py","--csv",str(np),"--nq-csv",str(np),"--es-csv",str(ep),
+                "--start",n[0]["timestamp"].isoformat(),"--cut",q["decision"].isoformat(),"--direction","bearish",
+                "--selected-smt-json",str(sp),"--output",str(out)]
+            subprocess.run(cmd,check=True,capture_output=True)
+            expected=review(output=inventory(bars=n,cut=q["decision"]),bars=n,direction="bearish",nq=n,es=e,selected_smt=selection)
+            self.assertEqual(json.loads(out.read_text(encoding="utf-8")),expected)
+            self.assertNotEqual(subprocess.run(cmd,capture_output=True).returncode,0)
+    def test_validation_does_not_build_inventory(self):
+        from unittest.mock import patch
+        from fede_bias_htf_smt_tool import paired_smt
+        n=make()
+        with patch("fede_bias_htf_smt_tool.inventory",side_effect=AssertionError("unnecessary scan")):
+            r=paired_smt(n,n,ORIGIN,ORIGIN+len(n)*MIN)
+        self.assertEqual(len(r["configurations"]),9)
