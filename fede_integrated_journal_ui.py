@@ -88,6 +88,8 @@ class IntegratedJournalUI(ReviewJournalUI):
         self.m3_panel=M3Panel(self)
         from fede_august_session_panel423 import AugustSessionPanel
         self.august_session_panel=AugustSessionPanel(self)
+        from fede_october_full_panel460 import FullOctoberPanel
+        self.full_october_panel=FullOctoberPanel(self)
 
     def load_october_path(self,path,create=False):
         from fede_october_dossier413 import OctoberStore

@@ -22,7 +22,7 @@ def main():
             root=tk.Tk();root.withdraw()
             try:
                 ui=IntegratedJournalUI(root,j,ChartAssets(assets),o,companion_path=comp,legacy_path=old,assets_path=assets)
-                root.update_idletasks();assert len(ui.tabs.tabs())==14
+                root.update_idletasks();assert len(ui.tabs.tabs())==15
                 ui.refresh_partial();assert not comp.exists()
                 ui.load_partial(f);assert ui.save_partial()["revision"]==1
                 record["events"].append(event(5,"exit",104,1));record["as_of"]+=timedelta(seconds=1)
@@ -164,6 +164,32 @@ def main():
                 with M3Store(db3) as store:assert store.history()==[m3]
                 with M2Store(db2) as store:assert store.history()==[m2]
                 with OctoberStore(octdb) as store:assert store.history()==[october]
+                assert j.list_records()==august_before
+                from fede_october_full_context459 import fixture as full_fixture,FullContextStore
+                from fede_october_full_panel460 import MODULES
+                panel=ui.full_october_panel;db=p/"full-october.sqlite3"
+                assert panel.load_path(db,create=True)==[]
+                rq=p/"full-october-request.json";rq.write_text(canonical(dict(dossier_id="full",expected_head=None,request=full_fixture())),encoding="utf-8")
+                full=panel.save_path(rq)
+                for mode in MODULES:
+                    panel.mode.set(mode);assert panel.show()==full
+                dest=p/"full-export.json";assert panel.export_path(dest)==full
+                assert loads(dest.read_text(encoding="utf-8"))==full
+                archive=p/"full-backup.json"
+                with patch("fede_october_full_panel460.filedialog.asksaveasfilename",return_value=str(archive)):fm=panel.backup()
+                with patch("fede_october_full_panel460.filedialog.askopenfilename",return_value=str(archive)):assert panel.verify()==fm
+                dest=p/"full-restored.sqlite3"
+                with patch("fede_october_full_panel460.filedialog.askopenfilename",return_value=str(archive)),patch("fede_october_full_panel460.filedialog.asksaveasfilename",return_value=str(dest)):assert panel.restore()==fm
+                assert panel.show()==full
+                try:panel.load_path(octdb);raise AssertionError("Legacy DB accepted")
+                except ValueError:pass
+                assert panel.path is None and panel.selected_hash is None
+                panel.load_path(dest);panel.choice.set("foreign")
+                try:panel.export_path(p/"foreign-export.json");raise AssertionError("Foreign export accepted")
+                except ValueError:pass
+                assert not (p/"foreign-export.json").exists()
+                with FullContextStore(db) as st:assert st.history()==[full]
+                with OctoberStore(octdb) as st:assert st.history()==[october]
                 assert j.list_records()==august_before
                 print("Integrated native Tk smoke PASS",tk.TkVersion,flush=True)
             finally:root.destroy()
