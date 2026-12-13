@@ -4,6 +4,7 @@ from fede_structure_liquidity_poi_tool import inventory,clock,MIN
 from fede_2026_asia_pm_candidates import aggregate
 from fede_2026_bound_context_review import digest
 from fede_bpr_geometry_review import review_pair
+from fede_reference_geometry import scan_reference
 
 def checked(output,bars):
     p=output["payload"]
@@ -23,18 +24,9 @@ def selected(rows,rid):
 
 def lifecycle(data,origin,start,tf,side,lo,hi):
     def at(n):return (origin+n*MIN).isoformat() if n is not None else None
-    touch=wick=minute=native=later=None
-    for i in range(start,len(data)):
-        b=data[i];overlap=b["low"]<=hi and b["high"]>=lo
-        breach=b["low"]<lo if side==1 else b["high"]>hi
-        close=b["close"]<lo if side==1 else b["close"]>hi
-        if touch is None and overlap:touch=i+1
-        if wick is None and breach:wick=i+1
-        if minute is None and close:minute=i+1
-        if native is not None and i>=native and overlap and later is None:later=i+1
-        if native is None and (i+1)%tf==0 and close:native=i+1
-    return dict(first_overlap_at=at(touch),first_wick_beyond_at=at(wick),first_minute_close_beyond_at=at(minute),
-                first_native_close_beyond_at=at(native),first_overlap_after_native_close_at=at(later),
+    scan=scan_reference(data,start=start,lower=lo,upper=hi,direction=-side,native_tf=tf)
+    return dict(first_overlap_at=at(scan["overlap"]),first_wick_beyond_at=at(scan["wick"]),first_minute_close_beyond_at=at(scan["close"]),
+                first_native_close_beyond_at=at(scan["native_close"]),first_overlap_after_native_close_at=at(scan["post_native_overlap"]),
                 same_native_close_bar_not_retest=True,source_mitigation_confirmed=False)
 
 def block(*,output,bars,pivot_id):

@@ -1,0 +1,38 @@
+{
+  "artifact_sha256": {
+    "fede_2026_m3_destination_poi_review.py": "8a9d94d0c44d7c15f6ea7d4f7418acd2deebea5b3894b43d53266b7213347f11",
+    "fede_block_geometry_tool.py": "0b1b8a9334a2745795ae0a1b9203713a4341cc2fa97f2a289ee2b0ddf7b7253d",
+    "fede_reference_geometry.py": "a1cced7df097df1482aaec1347928238bbf2d6c66450f43800a52a44b296e04d",
+    "fede_structure_liquidity_poi_tool.py": "eaacad6802068aaba4a46c6c8c57c409a2a68df3ced4fd30ced069cc35ea9829",
+    "test_fede_reference_geometry.py": "dcdfec047364ab7a842c03937882c9bafd6ffc44066d8b942f7a5a814e71576f"
+  },
+  "benchmark": {
+    "iterations": 3,
+    "minutes": 955,
+    "new_median_seconds": 0.2607595,
+    "old_median_seconds": 0.2530415
+  },
+  "components": [
+    "F03",
+    "F04",
+    "F08",
+    "F09"
+  ],
+  "differential_combinations": 1920,
+  "execution_authorized": false,
+  "extended_group_completed": false,
+  "focused_tests_passed": 26,
+  "focused_tests_seconds": 36.615,
+  "initial_broad_group_completed": false,
+  "live_orders": 0,
+  "representative_inventory_equal": true,
+  "section": 514,
+  "shared_consumers": [
+    "fede_structure_liquidity_poi_tool.py",
+    "fede_block_geometry_tool.py",
+    "fede_2026_m3_destination_poi_review.py"
+  ],
+  "source_model_certified": false,
+  "sweep_policies_unchanged": true,
+  "trade_signals": 0
+}

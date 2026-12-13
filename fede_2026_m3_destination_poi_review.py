@@ -5,6 +5,7 @@ import json
 from fede_2026_asia_pm_candidates import ROOT,DATA,load,contiguous,aggregate,MIN
 from fede_2026_source_schedule import NY
 from fede_2026_ifvg import detect_fvgs
+from fede_reference_geometry import scan_reference
 from fede_day09_13_28_structural_review import completed
 from fede_day28_pre_sweep_review import clock,price,evidence
 
@@ -12,15 +13,14 @@ PUBLIC=ROOT/"reports/fede_2026_m3_destination_poi_review_2026-12-09.json"
 TFS=(1,2,3,5,15,30,60)
 
 def observe(rows,lo,hi,side,start,end):
-    near,far=(lo,hi) if side==1 else (hi,lo)
     xs=[b for b in rows if start<=b["timestamp"] and b["timestamp"]+MIN<=end]
-    field="high" if side==1 else "low"
-    def first(fn):
-        return next(((b["timestamp"]+MIN).isoformat() for b in xs if fn(b)),None)
-    return {"first_overlap":first(lambda b:b["low"]<=hi and b["high"]>=lo),
-      "first_near_threshold":first(lambda b:side*(b[field]-near)>=0),
-      "first_far_threshold":first(lambda b:side*(b[field]-far)>=0),
-      "first_close_beyond_far":first(lambda b:side*(b["close"]-far)>0)}
+    scan=scan_reference(xs,start=0,lower=lo,upper=hi,direction=side)
+    def at(k):
+        n=scan[k]
+        return (xs[n-1]["timestamp"]+MIN).isoformat() if n is not None else None
+    return {"first_overlap":at("overlap"),"first_near_threshold":at("near"),
+      "first_far_threshold":at("far"),"first_close_beyond_far":at("close")}
+
 
 def inventory(*,bars,decision,direction,tfs=TFS,point=None):
     cut=clock(decision)
