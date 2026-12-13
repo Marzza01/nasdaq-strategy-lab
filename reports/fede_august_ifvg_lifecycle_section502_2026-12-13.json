@@ -1,0 +1,410 @@
+{
+  "backtest_trades": 0,
+  "execution_authorized": false,
+  "limitations": [
+    "NQ/MNQ are correlated archives, not independent cases. Only selected August 19 M2 gap and bounded cutoffs.",
+    "A far-threshold crossing without overlap is not an observed touch; OHLC cannot establish intrabar sequence.",
+    "Retest, opposite-side close and renewed strict close are descriptive, not source-certified expiry or reuse rules.",
+    "No source labels, executions, data purchase or changes to existing review outputs."
+  ],
+  "live_orders": 0,
+  "parent_sha256": "b620355975fe2167f3b3b174ccb2fab2d8c40b8e56bfaa0aae771450f4650e15",
+  "rows": [
+    {
+      "completed_minutes": 166,
+      "instrument": "NQ",
+      "lifecycle": {
+        "available_at": "2026-08-19T13:45:00+00:00",
+        "cut": "2026-08-19T13:46:00+00:00",
+        "execution_authorized": false,
+        "first_far_edge_contact": null,
+        "first_far_strict_wick": null,
+        "first_far_threshold_reached": null,
+        "first_inversion_close": null,
+        "first_overlap": null,
+        "first_reinversion_close": null,
+        "first_reverse_close": null,
+        "formation": "2026-08-19T13:44:00+00:00",
+        "gap_geometry_sha256": "bcc21f80446e862a351881bbb3cd2014a52a38619c0773373e4b1c170da818ba",
+        "intrabar_order_resolved": false,
+        "post_inversion_bars": [],
+        "post_inversion_count": 0,
+        "side": -1,
+        "source_expiry": null,
+        "source_reentry_valid": null,
+        "state": "unobserved",
+        "width_ticks": 19
+      }
+    },
+    {
+      "completed_minutes": 167,
+      "instrument": "NQ",
+      "lifecycle": {
+        "available_at": "2026-08-19T13:45:00+00:00",
+        "cut": "2026-08-19T13:47:00+00:00",
+        "execution_authorized": false,
+        "first_far_edge_contact": null,
+        "first_far_strict_wick": null,
+        "first_far_threshold_reached": null,
+        "first_inversion_close": "2026-08-19T13:47:00+00:00",
+        "first_overlap": null,
+        "first_reinversion_close": null,
+        "first_reverse_close": null,
+        "formation": "2026-08-19T13:44:00+00:00",
+        "gap_geometry_sha256": "bcc21f80446e862a351881bbb3cd2014a52a38619c0773373e4b1c170da818ba",
+        "intrabar_order_resolved": false,
+        "post_inversion_bars": [],
+        "post_inversion_count": 0,
+        "side": -1,
+        "source_expiry": null,
+        "source_reentry_valid": null,
+        "state": "first_close_at_cut",
+        "width_ticks": 19
+      }
+    },
+    {
+      "completed_minutes": 168,
+      "instrument": "NQ",
+      "lifecycle": {
+        "available_at": "2026-08-19T13:45:00+00:00",
+        "cut": "2026-08-19T13:48:00+00:00",
+        "execution_authorized": false,
+        "first_far_edge_contact": "2026-08-19T13:48:00+00:00",
+        "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+        "first_far_threshold_reached": "2026-08-19T13:48:00+00:00",
+        "first_inversion_close": "2026-08-19T13:47:00+00:00",
+        "first_overlap": "2026-08-19T13:48:00+00:00",
+        "first_reinversion_close": null,
+        "first_reverse_close": null,
+        "formation": "2026-08-19T13:44:00+00:00",
+        "gap_geometry_sha256": "bcc21f80446e862a351881bbb3cd2014a52a38619c0773373e4b1c170da818ba",
+        "intrabar_order_resolved": false,
+        "post_inversion_bars": [
+          {
+            "available_at": "2026-08-19T13:48:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": true,
+            "far_threshold_reached": true,
+            "far_threshold_without_overlap": false,
+            "full_range_return": true,
+            "overlap": true,
+            "strict_wick_beyond_far": true
+          }
+        ],
+        "post_inversion_count": 1,
+        "side": -1,
+        "source_expiry": null,
+        "source_reentry_valid": null,
+        "state": "historical",
+        "width_ticks": 19
+      }
+    },
+    {
+      "completed_minutes": 169,
+      "instrument": "NQ",
+      "lifecycle": {
+        "available_at": "2026-08-19T13:45:00+00:00",
+        "cut": "2026-08-19T13:49:00+00:00",
+        "execution_authorized": false,
+        "first_far_edge_contact": "2026-08-19T13:48:00+00:00",
+        "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+        "first_far_threshold_reached": "2026-08-19T13:48:00+00:00",
+        "first_inversion_close": "2026-08-19T13:47:00+00:00",
+        "first_overlap": "2026-08-19T13:48:00+00:00",
+        "first_reinversion_close": null,
+        "first_reverse_close": null,
+        "formation": "2026-08-19T13:44:00+00:00",
+        "gap_geometry_sha256": "bcc21f80446e862a351881bbb3cd2014a52a38619c0773373e4b1c170da818ba",
+        "intrabar_order_resolved": false,
+        "post_inversion_bars": [
+          {
+            "available_at": "2026-08-19T13:48:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": true,
+            "far_threshold_reached": true,
+            "far_threshold_without_overlap": false,
+            "full_range_return": true,
+            "overlap": true,
+            "strict_wick_beyond_far": true
+          },
+          {
+            "available_at": "2026-08-19T13:49:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": false,
+            "far_threshold_reached": false,
+            "far_threshold_without_overlap": false,
+            "full_range_return": false,
+            "overlap": false,
+            "strict_wick_beyond_far": false
+          }
+        ],
+        "post_inversion_count": 2,
+        "side": -1,
+        "source_expiry": null,
+        "source_reentry_valid": null,
+        "state": "historical",
+        "width_ticks": 19
+      }
+    },
+    {
+      "completed_minutes": 170,
+      "instrument": "NQ",
+      "lifecycle": {
+        "available_at": "2026-08-19T13:45:00+00:00",
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "first_far_edge_contact": "2026-08-19T13:48:00+00:00",
+        "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+        "first_far_threshold_reached": "2026-08-19T13:48:00+00:00",
+        "first_inversion_close": "2026-08-19T13:47:00+00:00",
+        "first_overlap": "2026-08-19T13:48:00+00:00",
+        "first_reinversion_close": null,
+        "first_reverse_close": null,
+        "formation": "2026-08-19T13:44:00+00:00",
+        "gap_geometry_sha256": "bcc21f80446e862a351881bbb3cd2014a52a38619c0773373e4b1c170da818ba",
+        "intrabar_order_resolved": false,
+        "post_inversion_bars": [
+          {
+            "available_at": "2026-08-19T13:48:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": true,
+            "far_threshold_reached": true,
+            "far_threshold_without_overlap": false,
+            "full_range_return": true,
+            "overlap": true,
+            "strict_wick_beyond_far": true
+          },
+          {
+            "available_at": "2026-08-19T13:49:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": false,
+            "far_threshold_reached": false,
+            "far_threshold_without_overlap": false,
+            "full_range_return": false,
+            "overlap": false,
+            "strict_wick_beyond_far": false
+          },
+          {
+            "available_at": "2026-08-19T13:50:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": false,
+            "far_threshold_reached": false,
+            "far_threshold_without_overlap": false,
+            "full_range_return": false,
+            "overlap": false,
+            "strict_wick_beyond_far": false
+          }
+        ],
+        "post_inversion_count": 3,
+        "side": -1,
+        "source_expiry": null,
+        "source_reentry_valid": null,
+        "state": "historical",
+        "width_ticks": 19
+      }
+    },
+    {
+      "completed_minutes": 166,
+      "instrument": "MNQ",
+      "lifecycle": {
+        "available_at": "2026-08-19T13:45:00+00:00",
+        "cut": "2026-08-19T13:46:00+00:00",
+        "execution_authorized": false,
+        "first_far_edge_contact": null,
+        "first_far_strict_wick": null,
+        "first_far_threshold_reached": null,
+        "first_inversion_close": null,
+        "first_overlap": null,
+        "first_reinversion_close": null,
+        "first_reverse_close": null,
+        "formation": "2026-08-19T13:44:00+00:00",
+        "gap_geometry_sha256": "d40d2b39274c9d75bf642f7b7b5c70f883a42618972dda75df206baa5cfe1d62",
+        "intrabar_order_resolved": false,
+        "post_inversion_bars": [],
+        "post_inversion_count": 0,
+        "side": -1,
+        "source_expiry": null,
+        "source_reentry_valid": null,
+        "state": "unobserved",
+        "width_ticks": 15
+      }
+    },
+    {
+      "completed_minutes": 167,
+      "instrument": "MNQ",
+      "lifecycle": {
+        "available_at": "2026-08-19T13:45:00+00:00",
+        "cut": "2026-08-19T13:47:00+00:00",
+        "execution_authorized": false,
+        "first_far_edge_contact": null,
+        "first_far_strict_wick": null,
+        "first_far_threshold_reached": null,
+        "first_inversion_close": "2026-08-19T13:47:00+00:00",
+        "first_overlap": null,
+        "first_reinversion_close": null,
+        "first_reverse_close": null,
+        "formation": "2026-08-19T13:44:00+00:00",
+        "gap_geometry_sha256": "d40d2b39274c9d75bf642f7b7b5c70f883a42618972dda75df206baa5cfe1d62",
+        "intrabar_order_resolved": false,
+        "post_inversion_bars": [],
+        "post_inversion_count": 0,
+        "side": -1,
+        "source_expiry": null,
+        "source_reentry_valid": null,
+        "state": "first_close_at_cut",
+        "width_ticks": 15
+      }
+    },
+    {
+      "completed_minutes": 168,
+      "instrument": "MNQ",
+      "lifecycle": {
+        "available_at": "2026-08-19T13:45:00+00:00",
+        "cut": "2026-08-19T13:48:00+00:00",
+        "execution_authorized": false,
+        "first_far_edge_contact": "2026-08-19T13:48:00+00:00",
+        "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+        "first_far_threshold_reached": "2026-08-19T13:48:00+00:00",
+        "first_inversion_close": "2026-08-19T13:47:00+00:00",
+        "first_overlap": "2026-08-19T13:48:00+00:00",
+        "first_reinversion_close": null,
+        "first_reverse_close": null,
+        "formation": "2026-08-19T13:44:00+00:00",
+        "gap_geometry_sha256": "d40d2b39274c9d75bf642f7b7b5c70f883a42618972dda75df206baa5cfe1d62",
+        "intrabar_order_resolved": false,
+        "post_inversion_bars": [
+          {
+            "available_at": "2026-08-19T13:48:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": true,
+            "far_threshold_reached": true,
+            "far_threshold_without_overlap": false,
+            "full_range_return": true,
+            "overlap": true,
+            "strict_wick_beyond_far": true
+          }
+        ],
+        "post_inversion_count": 1,
+        "side": -1,
+        "source_expiry": null,
+        "source_reentry_valid": null,
+        "state": "historical",
+        "width_ticks": 15
+      }
+    },
+    {
+      "completed_minutes": 169,
+      "instrument": "MNQ",
+      "lifecycle": {
+        "available_at": "2026-08-19T13:45:00+00:00",
+        "cut": "2026-08-19T13:49:00+00:00",
+        "execution_authorized": false,
+        "first_far_edge_contact": "2026-08-19T13:48:00+00:00",
+        "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+        "first_far_threshold_reached": "2026-08-19T13:48:00+00:00",
+        "first_inversion_close": "2026-08-19T13:47:00+00:00",
+        "first_overlap": "2026-08-19T13:48:00+00:00",
+        "first_reinversion_close": null,
+        "first_reverse_close": null,
+        "formation": "2026-08-19T13:44:00+00:00",
+        "gap_geometry_sha256": "d40d2b39274c9d75bf642f7b7b5c70f883a42618972dda75df206baa5cfe1d62",
+        "intrabar_order_resolved": false,
+        "post_inversion_bars": [
+          {
+            "available_at": "2026-08-19T13:48:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": true,
+            "far_threshold_reached": true,
+            "far_threshold_without_overlap": false,
+            "full_range_return": true,
+            "overlap": true,
+            "strict_wick_beyond_far": true
+          },
+          {
+            "available_at": "2026-08-19T13:49:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": false,
+            "far_threshold_reached": false,
+            "far_threshold_without_overlap": false,
+            "full_range_return": false,
+            "overlap": false,
+            "strict_wick_beyond_far": false
+          }
+        ],
+        "post_inversion_count": 2,
+        "side": -1,
+        "source_expiry": null,
+        "source_reentry_valid": null,
+        "state": "historical",
+        "width_ticks": 15
+      }
+    },
+    {
+      "completed_minutes": 170,
+      "instrument": "MNQ",
+      "lifecycle": {
+        "available_at": "2026-08-19T13:45:00+00:00",
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "first_far_edge_contact": "2026-08-19T13:48:00+00:00",
+        "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+        "first_far_threshold_reached": "2026-08-19T13:48:00+00:00",
+        "first_inversion_close": "2026-08-19T13:47:00+00:00",
+        "first_overlap": "2026-08-19T13:48:00+00:00",
+        "first_reinversion_close": null,
+        "first_reverse_close": null,
+        "formation": "2026-08-19T13:44:00+00:00",
+        "gap_geometry_sha256": "d40d2b39274c9d75bf642f7b7b5c70f883a42618972dda75df206baa5cfe1d62",
+        "intrabar_order_resolved": false,
+        "post_inversion_bars": [
+          {
+            "available_at": "2026-08-19T13:48:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": true,
+            "far_threshold_reached": true,
+            "far_threshold_without_overlap": false,
+            "full_range_return": true,
+            "overlap": true,
+            "strict_wick_beyond_far": true
+          },
+          {
+            "available_at": "2026-08-19T13:49:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": false,
+            "far_threshold_reached": false,
+            "far_threshold_without_overlap": false,
+            "full_range_return": false,
+            "overlap": false,
+            "strict_wick_beyond_far": false
+          },
+          {
+            "available_at": "2026-08-19T13:50:00+00:00",
+            "close_state": "signal_side",
+            "far_edge_contact": false,
+            "far_threshold_reached": false,
+            "far_threshold_without_overlap": false,
+            "full_range_return": false,
+            "overlap": false,
+            "strict_wick_beyond_far": false
+          }
+        ],
+        "post_inversion_count": 3,
+        "side": -1,
+        "source_expiry": null,
+        "source_reentry_valid": null,
+        "state": "historical",
+        "width_ticks": 15
+      }
+    }
+  ],
+  "section": 502,
+  "source_model_certified": false,
+  "summary": {
+    "distinct_exposed_cases": 1,
+    "full_return_after_inversion": 2,
+    "reinversion_observed": 0,
+    "reverse_close_observed": 0,
+    "rows": 10
+  },
+  "trade_signals": 0
+}

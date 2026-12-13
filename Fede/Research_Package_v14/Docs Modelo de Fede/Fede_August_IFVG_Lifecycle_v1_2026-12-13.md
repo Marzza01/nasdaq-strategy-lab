@@ -1,0 +1,7 @@
+# August IFVG lifecycle - section 502
+
+Section502: new causal selected-IFVG lifecycle comparator for August minute prefixes. Exact quarter-tick grid, contiguous completed bars, explicit formation and direction. Distinguishes first inversion close, later overlap, far threshold, actual range containing far edge, full-zone range span, strict opposite wick, reverse close and subsequent reinversion; gap-through without overlap not called contact. Reconciled all 10 section501 cutoff records across correlated NQ/MNQ, one exposed Aug19 M2 case. Both archives show complete zone-range return and strict far-edge wick at 09:48 ET (after first inversion close 09:47), with close still on inversion side; no reverse close or reinversion through 09:50. Seven tests passed (3 new,4 regression), symmetric synthetic cases including equality and gap-through. This is a geometric diagnostic, not proof of ordered intrabar retest, source expiry or permission to reuse a trigger. No new source adjudication, no native data acquisition or execution. G1/G2 open, V1/V2 intact, Fabio paused.
+
+## Usage and next gate
+
+Call lifecycle(bars,cut,formation,side) in fede_august_ifvg_lifecycle502.py with the explicit contiguous minute prefix. The comparator has no expiry selector; do not treat far-edge contact or renewed inversion as a trade. Next: link explicit opportunity states and evidence coverage to the decision-time review, without inferring missed, rejected, taken or absent from zone geometry. Keep native M3 data dependency open.
