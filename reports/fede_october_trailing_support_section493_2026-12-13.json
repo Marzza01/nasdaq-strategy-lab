@@ -1,0 +1,457 @@
+{
+  "backtest_trades": 0,
+  "fvg_candidates": [
+    {
+      "formed_et": "2026-10-02T09:36:00-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:37:00-04:00",
+        "first_far_edge": "2026-10-02T09:37:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "native_cadence_lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:37:00-04:00",
+        "first_far_edge": "2026-10-02T09:37:00-04:00"
+      },
+      "seconds": 60,
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": true,
+      "width_ticks": 16
+    },
+    {
+      "formed_et": "2026-10-02T09:33:30-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": null,
+        "first_far_edge": null
+      },
+      "low_0939_relation": "above",
+      "low_0941_relation": "above",
+      "native_cadence_lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:34:00-04:00",
+        "first_far_edge": null
+      },
+      "seconds": 30,
+      "source_selected": null,
+      "stop_relation": "above",
+      "visual_edges_within_1point": false,
+      "visual_overlap": true,
+      "width_ticks": 17
+    },
+    {
+      "formed_et": "2026-10-02T09:35:00-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:36:00-04:00",
+        "first_far_edge": "2026-10-02T09:37:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "native_cadence_lifecycle": {
+        "first_close_below": "2026-10-02T09:39:30-04:00",
+        "first_contact": "2026-10-02T09:36:00-04:00",
+        "first_far_edge": "2026-10-02T09:36:30-04:00"
+      },
+      "seconds": 30,
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": true,
+      "width_ticks": 90
+    },
+    {
+      "formed_et": "2026-10-02T09:37:30-04:00",
+      "lifecycle": {
+        "first_close_below": "2026-10-02T09:41:00-04:00",
+        "first_contact": "2026-10-02T09:39:00-04:00",
+        "first_far_edge": "2026-10-02T09:39:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "native_cadence_lifecycle": {
+        "first_close_below": "2026-10-02T09:39:30-04:00",
+        "first_contact": "2026-10-02T09:39:00-04:00",
+        "first_far_edge": "2026-10-02T09:39:00-04:00"
+      },
+      "seconds": 30,
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": false,
+      "width_ticks": 7
+    },
+    {
+      "formed_et": "2026-10-02T09:32:50-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": null,
+        "first_far_edge": null
+      },
+      "low_0939_relation": "above",
+      "low_0941_relation": "above",
+      "native_cadence_lifecycle": {
+        "first_close_below": null,
+        "first_contact": null,
+        "first_far_edge": null
+      },
+      "seconds": 10,
+      "source_selected": null,
+      "stop_relation": "above",
+      "visual_edges_within_1point": false,
+      "visual_overlap": false,
+      "width_ticks": 15
+    },
+    {
+      "formed_et": "2026-10-02T09:33:10-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:35:00-04:00",
+        "first_far_edge": null
+      },
+      "low_0939_relation": "inside_or_boundary",
+      "low_0941_relation": "above",
+      "native_cadence_lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:33:20-04:00",
+        "first_far_edge": "2026-10-02T09:33:20-04:00"
+      },
+      "seconds": 10,
+      "source_selected": null,
+      "stop_relation": "above",
+      "visual_edges_within_1point": false,
+      "visual_overlap": true,
+      "width_ticks": 20
+    },
+    {
+      "formed_et": "2026-10-02T09:34:30-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:36:00-04:00",
+        "first_far_edge": "2026-10-02T09:37:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "native_cadence_lifecycle": {
+        "first_close_below": "2026-10-02T09:39:20-04:00",
+        "first_contact": "2026-10-02T09:35:40-04:00",
+        "first_far_edge": "2026-10-02T09:36:20-04:00"
+      },
+      "seconds": 10,
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": true,
+      "width_ticks": 21
+    },
+    {
+      "formed_et": "2026-10-02T09:34:40-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:36:00-04:00",
+        "first_far_edge": "2026-10-02T09:36:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "native_cadence_lifecycle": {
+        "first_close_below": "2026-10-02T09:35:40-04:00",
+        "first_contact": "2026-10-02T09:35:40-04:00",
+        "first_far_edge": "2026-10-02T09:35:40-04:00"
+      },
+      "seconds": 10,
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": false,
+      "width_ticks": 50
+    },
+    {
+      "formed_et": "2026-10-02T09:35:10-04:00",
+      "lifecycle": {
+        "first_close_below": "2026-10-02T09:37:00-04:00",
+        "first_contact": "2026-10-02T09:38:00-04:00",
+        "first_far_edge": "2026-10-02T09:37:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "native_cadence_lifecycle": {
+        "first_close_below": "2026-10-02T09:35:20-04:00",
+        "first_contact": "2026-10-02T09:35:20-04:00",
+        "first_far_edge": "2026-10-02T09:35:20-04:00"
+      },
+      "seconds": 10,
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": false,
+      "width_ticks": 3
+    },
+    {
+      "formed_et": "2026-10-02T09:37:10-04:00",
+      "lifecycle": {
+        "first_close_below": "2026-10-02T09:41:00-04:00",
+        "first_contact": "2026-10-02T09:39:00-04:00",
+        "first_far_edge": "2026-10-02T09:39:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "native_cadence_lifecycle": {
+        "first_close_below": "2026-10-02T09:38:50-04:00",
+        "first_contact": "2026-10-02T09:38:40-04:00",
+        "first_far_edge": "2026-10-02T09:38:40-04:00"
+      },
+      "seconds": 10,
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": false,
+      "width_ticks": 4
+    },
+    {
+      "formed_et": "2026-10-02T09:39:50-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:41:00-04:00",
+        "first_far_edge": "2026-10-02T09:42:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "native_cadence_lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:40:10-04:00",
+        "first_far_edge": "2026-10-02T09:41:40-04:00"
+      },
+      "seconds": 10,
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": true,
+      "width_ticks": 31
+    },
+    {
+      "formed_et": "2026-10-02T09:40:00-04:00",
+      "lifecycle": {
+        "first_close_below": "2026-10-02T09:41:00-04:00",
+        "first_contact": "2026-10-02T09:41:00-04:00",
+        "first_far_edge": "2026-10-02T09:41:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "native_cadence_lifecycle": {
+        "first_close_below": "2026-10-02T09:40:10-04:00",
+        "first_contact": "2026-10-02T09:40:10-04:00",
+        "first_far_edge": "2026-10-02T09:40:10-04:00"
+      },
+      "seconds": 10,
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": false,
+      "width_ticks": 7
+    },
+    {
+      "formed_et": "2026-10-02T09:42:10-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": null,
+        "first_far_edge": null
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "native_cadence_lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:42:40-04:00",
+        "first_far_edge": null
+      },
+      "seconds": 10,
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": true,
+      "width_ticks": 65
+    }
+  ],
+  "fvg_summary": [
+    {
+      "close_below": 0,
+      "contains_0941_low": 0,
+      "count": 1,
+      "edges_within_1point": 0,
+      "far_edge_reached": 1,
+      "overlaps_visual": 1,
+      "seconds": 60
+    },
+    {
+      "close_below": 2,
+      "contains_0941_low": 0,
+      "count": 3,
+      "edges_within_1point": 0,
+      "far_edge_reached": 2,
+      "overlaps_visual": 2,
+      "seconds": 30
+    },
+    {
+      "close_below": 5,
+      "contains_0941_low": 0,
+      "count": 9,
+      "edges_within_1point": 0,
+      "far_edge_reached": 7,
+      "overlaps_visual": 4,
+      "seconds": 10
+    }
+  ],
+  "historical_ob_review_sha256": "3fba1e35ebf6308d41aa9814b15acd73e2b35a5c1f8f69beb6a3d7566a7e7d49",
+  "limitations": [
+    "Screen coordinates manually approximated; one point tolerance is a comparison, not exact zone recovery.",
+    "Only bullish FVGs formed in the bounded 09:28-09:43 window; not full-session POI inventory. No native 15s derived.",
+    "OB body/full candle boundaries from historical lesson tested on three explicit opposing candles; no BOS-qualified OB detector.",
+    "Minute lifecycle of subminute zones excludes straddling partial minute; native cadence lifecycle reported separately.",
+    "No source clock, exact contract, original audio or causal structure selector certified. No trades or orders."
+  ],
+  "live_orders": 0,
+  "local_window": {
+    "cutoff_et": "2026-10-02T09:43:00-04:00",
+    "minute_parity": {
+      "left": 15,
+      "left_only": 0,
+      "matched": 15,
+      "mismatches": {
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "right": 15,
+      "right_only": 0
+    },
+    "start_et": "2026-10-02T09:28:00-04:00"
+  },
+  "ob_boundary_comparisons": [
+    {
+      "available_et": "2026-10-02T09:34:00-04:00",
+      "boundary_variant": "body",
+      "candle_start_et": "2026-10-02T09:33:00-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:35:00-04:00",
+        "first_far_edge": "2026-10-02T09:35:00-04:00"
+      },
+      "low_0939_relation": "inside_or_boundary",
+      "low_0941_relation": "inside_or_boundary",
+      "source_selected": null,
+      "stop_relation": "inside_or_boundary",
+      "visual_edges_within_1point": false,
+      "visual_overlap": true,
+      "width_ticks": 9
+    },
+    {
+      "available_et": "2026-10-02T09:34:00-04:00",
+      "boundary_variant": "full_candle",
+      "candle_start_et": "2026-10-02T09:33:00-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:35:00-04:00",
+        "first_far_edge": null
+      },
+      "low_0939_relation": "inside_or_boundary",
+      "low_0941_relation": "inside_or_boundary",
+      "source_selected": null,
+      "stop_relation": "inside_or_boundary",
+      "visual_edges_within_1point": false,
+      "visual_overlap": true,
+      "width_ticks": 84
+    },
+    {
+      "available_et": "2026-10-02T09:39:00-04:00",
+      "boundary_variant": "body",
+      "candle_start_et": "2026-10-02T09:38:00-04:00",
+      "lifecycle": {
+        "first_close_below": "2026-10-02T09:41:00-04:00",
+        "first_contact": "2026-10-02T09:40:00-04:00",
+        "first_far_edge": "2026-10-02T09:40:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": false,
+      "width_ticks": 86
+    },
+    {
+      "available_et": "2026-10-02T09:39:00-04:00",
+      "boundary_variant": "full_candle",
+      "candle_start_et": "2026-10-02T09:38:00-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:40:00-04:00",
+        "first_far_edge": "2026-10-02T09:40:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": false,
+      "width_ticks": 114
+    },
+    {
+      "available_et": "2026-10-02T09:41:00-04:00",
+      "boundary_variant": "body",
+      "candle_start_et": "2026-10-02T09:40:00-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:42:00-04:00",
+        "first_far_edge": "2026-10-02T09:42:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": false,
+      "width_ticks": 36
+    },
+    {
+      "available_et": "2026-10-02T09:41:00-04:00",
+      "boundary_variant": "full_candle",
+      "candle_start_et": "2026-10-02T09:40:00-04:00",
+      "lifecycle": {
+        "first_close_below": null,
+        "first_contact": "2026-10-02T09:42:00-04:00",
+        "first_far_edge": "2026-10-02T09:42:00-04:00"
+      },
+      "low_0939_relation": "below",
+      "low_0941_relation": "below",
+      "source_selected": null,
+      "stop_relation": "below",
+      "visual_edges_within_1point": false,
+      "visual_overlap": true,
+      "width_ticks": 64
+    }
+  ],
+  "parent_sha256": "14fd11e1aba074538657441dc59c472815fca7ab054fa0db75046349621ced79",
+  "section": 493,
+  "source_order_block": null,
+  "source_protected_low": null,
+  "source_support_fvg": null,
+  "source_trailing_rule": null,
+  "trade_signals": 0,
+  "visual_estimate": {
+    "approximate_height_ticks": 99.0,
+    "edge_tolerance_points": 1,
+    "frame_offset": 22,
+    "frame_sha256": "d72387963f154ac59d6ae065df0bc152e6e4d73d2376fcfa02ef6d5698b71ccd",
+    "rectangle_bottom_y": 588,
+    "rectangle_top_y": 497,
+    "source_boundary_confirmed": false,
+    "stop_y": 554,
+    "target_y": 76
+  },
+  "visual_report_sha256": "497d3b734398fc0507506e8164aa39a8999845320faf88a4d9c9d4ded2b5b5d5"
+}

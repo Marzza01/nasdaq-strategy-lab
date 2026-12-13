@@ -1,0 +1,7 @@
+# October trailing support geometry - section 493
+
+Section493: Oct2 replay support-zone geometry, bounded 09:28-09:43 ET, 15 minute bars with exact OHLCV parity. Bullish FVGs at 1m/30s/10s: 1/3/9, far edge reached 1/2/7, close below 0/2/5; overlapping timeframe records not independent. None contains the 09:41 low. The 1m gap is available 09:36, width 16 ticks, contact/far edge 09:37, no strict close below through cutoff. Manual pixel estimate of frame22 support rectangle height approximately 99 ticks from stop/target line calibration; no tested gap or OB boundary matches both edges within one point. Explicit opposing 09:33/09:38/09:40 candle body/full-range comparisons (6 records), not BOS-qualified OB detector. Both 09:33 variants contain 09:39/09:41 lows; full candle width 84 ticks, lower threshold untouched. Initial contact at 09:35 can be part of displacement, not proof of later retest. No native 15s reconstruction, exact source POI, protected low or trailing rule selected. 14/14 focused tests (3 new,11 regression); original strategy logic unchanged. G1/G2 open, V1/V2 intact, Fabio paused.
+
+## Disposition
+
+Keep the original chart rectangle and the six OB boundary candidates separate. A visual overlap is not source identification. No automated OB detector enabled. Do not continue widening the candidate grid solely to obtain a matching rectangle. Record the unresolved exact zone and structural anchor as source dependencies; next prioritize the existing October management engine's supplied-event contract and source evidence boundaries.
