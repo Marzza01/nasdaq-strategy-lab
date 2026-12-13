@@ -1,0 +1,151 @@
+{
+  "backtest_trades": 0,
+  "limitations": [
+    "Reopened exact archived ASR tracks; no independent audio or fresh visual adjudication.",
+    "June rebalance and July live examples are historical. October 28 management passage is version-scoped, not the definitive August M1/M2/M3 entry policy.",
+    "No case-level decisions, no performance evaluation, no source rule promotion."
+  ],
+  "live_orders": 0,
+  "parent_sha256": "556234d7aa1e3119eef58900ac46619d498f06ebfbb9ec44545129e350598454",
+  "passages": [
+    {
+      "caption_terms_verified": 3,
+      "exact_chart_reference_confirmed": false,
+      "independent_audio_review": false,
+      "role": "rebalance_context",
+      "source": "june_2025",
+      "source_observation": "In this example the absence of a protected low motivates seeking unbalanced lows or untested zones; no automatic entry.",
+      "span_seconds": [
+        1350,
+        1395
+      ]
+    },
+    {
+      "caption_terms_verified": 5,
+      "exact_chart_reference_confirmed": false,
+      "independent_audio_review": false,
+      "role": "rebalance_protected_high",
+      "source": "june_2025",
+      "source_observation": "Separate historical short example: prior-week-high sweep, new leg, one gap and IFVG; first nearby rebalance point is a 5m FVG.",
+      "span_seconds": [
+        1710,
+        1765
+      ]
+    },
+    {
+      "caption_terms_verified": 4,
+      "exact_chart_reference_confirmed": false,
+      "independent_audio_review": false,
+      "role": "protected_low_context",
+      "source": "live_2025",
+      "source_observation": "Contrast between an unprotected low that can be swept again and a liquidity take aligned with structure.",
+      "span_seconds": [
+        920,
+        973
+      ]
+    },
+    {
+      "caption_terms_verified": 3,
+      "exact_chart_reference_confirmed": false,
+      "independent_audio_review": false,
+      "role": "trailing_reaction_context",
+      "source": "october_2026",
+      "source_observation": "Discussion of anchoring a stop to a new reaction low and observing a breaking candle in a long management example.",
+      "span_seconds": [
+        998,
+        1044
+      ]
+    },
+    {
+      "caption_terms_verified": 3,
+      "exact_chart_reference_confirmed": false,
+      "independent_audio_review": false,
+      "role": "trailing_close_example",
+      "source": "october_2026",
+      "source_observation": "Explicit wait for a structure break and close above an area before example addition or possible stop adjustment; alternatives are discussed.",
+      "span_seconds": [
+        1045,
+        1070
+      ]
+    },
+    {
+      "caption_terms_verified": 4,
+      "exact_chart_reference_confirmed": false,
+      "independent_audio_review": false,
+      "role": "break_even_context",
+      "source": "october_2026",
+      "source_observation": "Averaging changes the entry; automatic break-even may remove a position while its narrative remains valid. New FVG and low discussed for optional stop change.",
+      "span_seconds": [
+        1080,
+        1135
+      ]
+    },
+    {
+      "caption_terms_verified": 4,
+      "exact_chart_reference_confirmed": false,
+      "independent_audio_review": false,
+      "role": "variable_risk_context",
+      "source": "october_2026",
+      "source_observation": "Protected low appears with trend, manipulation, IFVG, clear DOL and unobstructed target path as quality context for variable risk.",
+      "span_seconds": [
+        1300,
+        1355
+      ]
+    },
+    {
+      "caption_terms_verified": 5,
+      "exact_chart_reference_confirmed": false,
+      "independent_audio_review": false,
+      "role": "trailing_structure_requirement",
+      "source": "october_2026",
+      "source_observation": "In this later long management example Fede explicitly requires a break of the referenced structure before trailing, after discussing respected FVG/OB. Then the new protected low is discussed.",
+      "span_seconds": [
+        1560,
+        1620
+      ]
+    }
+  ],
+  "queue_sha256": "1daf4655a56c6144fce49398731237457fd5399f99c960ca7ae24503fad935bc",
+  "section": 490,
+  "source_distinctions": {
+    "break_even": "October averaging context differs from historical discretionary break-even; no automatic rule imported.",
+    "initial_protected_swing": "Historical June rebalance and July live examples corroborate sweep/structure context, not an exact swing selector.",
+    "risk": "October protected low is one quality factor, not sufficient to calculate size.",
+    "smt_expiry": "No new exact expiry or protected swing invalidation condition established.",
+    "subsequent_protected_low": "October 28 example explicitly requires structure break before trailing; not a universal initial entry condition."
+  },
+  "source_protected_swing_selector": null,
+  "source_stop_buffer": null,
+  "source_trailing_selector": null,
+  "sources": {
+    "june_2025": {
+      "caption_sha256": "223ef9ab5e165dc8ea017a3d738c8581b3a4c5f08c30108fd6d05731525993eb",
+      "track": "Spanish automatic captions",
+      "video_id": "b3J2WrpJVa8"
+    },
+    "live_2025": {
+      "caption_sha256": "cb0e281a28ace7c26cda1cc933c32ab5c4984859cc76811bf89a4d8300a59750",
+      "track": "Spanish automatic captions",
+      "video_id": "QurhLU2tpns"
+    },
+    "october_2026": {
+      "caption_sha256": "01e1286eca07f7b53c737837e0cd682ca62b06795ad68cca7bde55eb86c14a2c",
+      "track": "Spanish automatic captions",
+      "video_id": "f95Gt3-iIvo"
+    }
+  },
+  "summary": {
+    "case_adjudications": 0,
+    "later_profile_passages": 5,
+    "new_universal_rules": 0,
+    "passages": 8,
+    "sources": 3
+  },
+  "trade_signals": 0,
+  "unresolved": [
+    "Exact structure point, pivot selection and stop buffer",
+    "Independent chart/audio verification of October 1560-1620 passage",
+    "Generalization to other direction/models/dates",
+    "Native feed and case-level source identity"
+  ]
+}
