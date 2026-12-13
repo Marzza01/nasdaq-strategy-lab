@@ -1,0 +1,335 @@
+{
+  "backtest_trades": 0,
+  "comparisons": [
+    {
+      "dimensions": [
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 15
+            },
+            "NQ": {
+              "inside": true,
+              "ticks": 19
+            }
+          },
+          "metric": "gap_width_ticks",
+          "pixel_difference": 12,
+          "tick_interval_approx": [
+            10.997,
+            22.615
+          ],
+          "tick_interval_exact": [
+            "3200/291",
+            "6400/283"
+          ]
+        },
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 10
+            },
+            "NQ": {
+              "inside": false,
+              "ticks": 2
+            }
+          },
+          "metric": "first_wick_below_edge_ticks",
+          "pixel_difference": 7,
+          "tick_interval_approx": [
+            4.124,
+            15.548
+          ],
+          "tick_interval_exact": [
+            "400/97",
+            "4400/283"
+          ]
+        },
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 34
+            },
+            "NQ": {
+              "inside": true,
+              "ticks": 33
+            }
+          },
+          "metric": "first_close_above_edge_ticks",
+          "pixel_difference": 25,
+          "tick_interval_approx": [
+            28.866,
+            40.989
+          ],
+          "tick_interval_exact": [
+            "2800/97",
+            "11600/283"
+          ]
+        },
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 2
+            },
+            "NQ": {
+              "inside": true,
+              "ticks": 1
+            }
+          },
+          "metric": "next_close_below_edge_ticks",
+          "pixel_difference": 3,
+          "tick_interval_approx": [
+            -1.413,
+            9.894
+          ],
+          "tick_interval_exact": [
+            "-400/283",
+            "2800/283"
+          ]
+        }
+      ],
+      "scale_px_per_tick": [
+        "283/400",
+        "291/400"
+      ],
+      "tolerance_each_px": 2
+    },
+    {
+      "dimensions": [
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 15
+            },
+            "NQ": {
+              "inside": true,
+              "ticks": 19
+            }
+          },
+          "metric": "gap_width_ticks",
+          "pixel_difference": 12,
+          "tick_interval_approx": [
+            8.191,
+            25.623
+          ],
+          "tick_interval_exact": [
+            "2400/293",
+            "7200/281"
+          ]
+        },
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 10
+            },
+            "NQ": {
+              "inside": true,
+              "ticks": 2
+            }
+          },
+          "metric": "first_wick_below_edge_ticks",
+          "pixel_difference": 7,
+          "tick_interval_approx": [
+            1.365,
+            18.505
+          ],
+          "tick_interval_exact": [
+            "400/293",
+            "5200/281"
+          ]
+        },
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 34
+            },
+            "NQ": {
+              "inside": true,
+              "ticks": 33
+            }
+          },
+          "metric": "first_close_above_edge_ticks",
+          "pixel_difference": 25,
+          "tick_interval_approx": [
+            25.939,
+            44.128
+          ],
+          "tick_interval_exact": [
+            "7600/293",
+            "12400/281"
+          ]
+        },
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 2
+            },
+            "NQ": {
+              "inside": true,
+              "ticks": 1
+            }
+          },
+          "metric": "next_close_below_edge_ticks",
+          "pixel_difference": 3,
+          "tick_interval_approx": [
+            -4.27,
+            12.811
+          ],
+          "tick_interval_exact": [
+            "-1200/281",
+            "3600/281"
+          ]
+        }
+      ],
+      "scale_px_per_tick": [
+        "281/400",
+        "293/400"
+      ],
+      "tolerance_each_px": 3
+    },
+    {
+      "dimensions": [
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 15
+            },
+            "NQ": {
+              "inside": true,
+              "ticks": 19
+            }
+          },
+          "metric": "gap_width_ticks",
+          "pixel_difference": 12,
+          "tick_interval_approx": [
+            5.424,
+            28.674
+          ],
+          "tick_interval_exact": [
+            "320/59",
+            "8000/279"
+          ]
+        },
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 10
+            },
+            "NQ": {
+              "inside": true,
+              "ticks": 2
+            }
+          },
+          "metric": "first_wick_below_edge_ticks",
+          "pixel_difference": 7,
+          "tick_interval_approx": [
+            -1.434,
+            21.505
+          ],
+          "tick_interval_exact": [
+            "-400/279",
+            "2000/93"
+          ]
+        },
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 34
+            },
+            "NQ": {
+              "inside": true,
+              "ticks": 33
+            }
+          },
+          "metric": "first_close_above_edge_ticks",
+          "pixel_difference": 25,
+          "tick_interval_approx": [
+            23.051,
+            47.312
+          ],
+          "tick_interval_exact": [
+            "1360/59",
+            "4400/93"
+          ]
+        },
+        {
+          "archive_comparisons": {
+            "MNQ": {
+              "inside": true,
+              "ticks": 2
+            },
+            "NQ": {
+              "inside": true,
+              "ticks": 1
+            }
+          },
+          "metric": "next_close_below_edge_ticks",
+          "pixel_difference": 3,
+          "tick_interval_approx": [
+            -7.168,
+            15.771
+          ],
+          "tick_interval_exact": [
+            "-2000/279",
+            "4400/279"
+          ]
+        }
+      ],
+      "scale_px_per_tick": [
+        "279/400",
+        "59/80"
+      ],
+      "tolerance_each_px": 4
+    }
+  ],
+  "displayed_ticks": {
+    "stop_ticks": 156,
+    "target_ticks": 400
+  },
+  "execution_authorized": false,
+  "limitations": [
+    "Approximate manual screen readings; assumed linear and unchanged scale, no authenticated price axis.",
+    "Two label distances share an entry anchor; interval intersection is a conservative compatibility check, not independent statistical evidence.",
+    "NQ and MNQ archives are correlated and not the authenticated chart feed. Compatibility does not identify either.",
+    "Pixel uncertainty is an analyst-selected sensitivity, not a source buffer. Drawing is not an execution or a confirmed acceptance rule."
+  ],
+  "live_orders": 0,
+  "parent_sha256": "4e42e5fd7c19b3da1c130b176f09066a41098b2bff9b9027e405b8ea95dca1e2",
+  "reinspected_frame_hashes": {
+    "1069": "21b66405e677afeda2e31515070c3163e56f5250880e31b7c9539d1b910fab2e",
+    "1070": "7d3033847f9cd4daab3fd76c4d0f9f4ac4529a7e9022f2b9f893927794b54bb4",
+    "1071.5": "3e81294b0b9eaa979bc50ac08988d2d6795f9b049e4b5273e721db03e07a467e",
+    "1072": "4a2a3b95b2aa705a540a22c959f6ec6b299a80d9312cae30c19ad442dfe8790d"
+  },
+  "sample_order": {
+    "drawing_visible_before_next_candle": true,
+    "drawn_entry_at_first_wick_level_approx": true,
+    "source_first_accepted_trigger": null,
+    "source_first_rejected_trigger": null
+  },
+  "screen_px": {
+    "entry": 551,
+    "first_close": 519,
+    "first_low": 551,
+    "lower": 544,
+    "next_close": 547,
+    "stop": 440,
+    "target": 838,
+    "upper": 532
+  },
+  "section": 510,
+  "source_feed_authenticated": false,
+  "source_model_certified": false,
+  "trade_signals": 0
+}
