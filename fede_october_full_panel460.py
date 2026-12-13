@@ -5,9 +5,10 @@ from tkinter import ttk,filedialog
 from fede_october_full_context459 import FullContextStore,FORMAT
 from fede_october_dossier413 import backup,restore,verify_archive,read_json
 from fede_local_journal_backup import write_new
+from fede_october_diagnostic_views496 import MODES as DIAGNOSTIC_MODES, derive, section as diagnostic_section, export as diagnostic_export
 
 OPTS=dict(store_type=FullContextStore,format_id=FORMAT)
-MODULES=("Resumen","Gestion estructural","Economia","Vigencia","BOS / MSS / CISD","Segunda oportunidad","Detalle")
+MODULES=("Resumen","Gestion estructural","Economia","Vigencia","BOS / MSS / CISD","Segunda oportunidad","Detalle")+DIAGNOSTIC_MODES
 def section(r,mode):
     a=r["consolidated"]
     if mode=="Resumen":
@@ -43,7 +44,7 @@ class FullOctoberPanel:
         ttk.Button(b,text="Ver revision",command=lambda:ui.attempt(self.show)).pack(side="left",padx=4)
         self.output=ui.text_panel(page,readonly=True)
         a=ttk.Frame(page);a.pack(fill="x",pady=4)
-        for label,fn in (("Exportar revision privada",self.export),("Respaldar",self.backup),("Verificar",self.verify),("Restaurar a archivo nuevo",self.restore)):
+        for label,fn in (("Exportar revision privada",self.export),("Exportar diagnosticos",self.export_diagnostics),("Respaldar",self.backup),("Verificar",self.verify),("Restaurar a archivo nuevo",self.restore)):
             ttk.Button(a,text=label,command=lambda f=fn:ui.attempt(f)).pack(side="left",padx=2)
     def display(self,x):
         import json
@@ -91,7 +92,7 @@ class FullOctoberPanel:
         self.invalidate("Revision sin validar.")
         with FullContextStore(self.require()) as s:r=next((r for r in s.history() if r["row_hash"]==self.choice.get()),None)
         if r is None:raise ValueError("Seleccione una revision integral")
-        value=section(r["result"],self.mode.get())
+        value=diagnostic_section(derive(r),self.mode.get()) if self.mode.get() in DIAGNOSTIC_MODES else section(r["result"],self.mode.get())
         self.status.set(r["dossier_id"]+" | Revision "+str(r["revision"])+" | Sin ejecucion")
         self.display(value if value is not None else dict(estado="Contexto no aportado",execution_authorized=False))
         self.selected_hash=r["row_hash"];return r
@@ -101,6 +102,15 @@ class FullOctoberPanel:
         r=self.show()
         if old!=r["row_hash"]:raise ValueError("La seleccion cambio")
         with FullContextStore(self.require()) as s:return s.export(old,p)
+    def export_diagnostics_path(self,p):
+        old=self.selected_hash
+        if old is None or old!=self.choice.get():raise ValueError("Revise la seleccion antes de exportar")
+        r=self.show()
+        if old!=r["row_hash"]:raise ValueError("La seleccion cambio")
+        return diagnostic_export(r,p)
+    def export_diagnostics(self):
+        p=filedialog.asksaveasfilename(parent=self.ui.root,defaultextension=".json")
+        if p:return self.export_diagnostics_path(p)
     def export(self):
         p=filedialog.asksaveasfilename(parent=self.ui.root,defaultextension=".json")
         if p:return self.export_path(p)

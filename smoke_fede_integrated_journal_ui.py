@@ -211,6 +211,11 @@ def main():
                 full=panel.save_path(rq)
                 for mode in MODULES:
                     panel.mode.set(mode);assert panel.show()==full
+                from fede_october_diagnostic_views496 import verify as verify_diagnostics
+                diag=p/"full-diagnostics.json"
+                diagnostic=panel.export_diagnostics_path(diag)
+                assert verify_diagnostics(full,loads(diag.read_text(encoding="utf-8")))
+                assert diagnostic["parent_row_hash"]==full["row_hash"]
                 dest=p/"full-export.json";assert panel.export_path(dest)==full
                 assert loads(dest.read_text(encoding="utf-8"))==full
                 archive=p/"full-backup.json"

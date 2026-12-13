@@ -1,0 +1,7 @@
+# October derived diagnostic views - section 496
+
+Section496: integrate section494 lot accounting and section495 reference audit as two opt-in derived views in existing October integral panel (now nine views). Separate diagnostic JSON export binds parent row/review hashes and recomputes original full-context review before deriving; validates lot/bound/reference hashes; rejects tampering and overwrites. Existing FullContextStore schema, saved results, export, backup and restore unchanged. Diagnostics are recomputed, not persisted as new database rows. Synthetic full-context fixture has no management actions requiring a confirmation; section495 regression covers flagged action scenarios. 14/14 focused tests (4 new,10 regression) and full integrated native Tk 9.0 smoke passed, including new views, diagnostic export and independent parent verification. No source model certified, no execution, no new data acquisition. G1/G2 open, V1/V2 intact, Fabio paused.
+
+## Usage
+
+Open an existing October integral dossier and select Riesgo por lotes or Referencias de gestion. Exportar diagnosticos writes a separate private JSON file; verify(row,result) checks replay against the original dossier row. Normal export and backup still preserve only original stored review results. Exports are not encrypted. No automatic gate or order action. Next: exercise flagged reference scenarios directly in the panel and consolidate remaining methodology gates rather than expand the same comparators.
