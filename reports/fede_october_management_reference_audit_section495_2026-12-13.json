@@ -1,0 +1,296 @@
+{
+  "backtest_trades": 0,
+  "limitations": [
+    "Synthetic declared 15s tape only; no exchange authentication or fills.",
+    "Reference reuse, geometry refresh and same-structural-selection linkage are diagnostic engineering comparisons, not mandatory source rules.",
+    "IFVG confirmation expiry remains unresolved; historical observation is not proof of current validity.",
+    "Only complete bars by action time; partial bar ordering unresolved. Existing section411/412/494 outputs preserved."
+  ],
+  "live_orders": 0,
+  "parent_sha256": "6f63b853f1250aec99486a6fc4779a3e88ed14a8ca85d129c8ac3454b115b524",
+  "scenarios": [
+    {
+      "name": "baseline",
+      "review": {
+        "accounting": {
+          "legacy_peak_usd_exact": "81/2",
+          "legacy_within_trade_budget": true,
+          "lot_peak_usd_exact": "81/2",
+          "lot_within_trade_budget": true
+        },
+        "actions": [
+          {
+            "action_at": "2026-10-09T13:33:02+00:00",
+            "confirmation_id": "181",
+            "confirmation_known_at": "2026-10-09T13:33:01+00:00",
+            "confirmation_observed_at": "2026-10-09T13:33:00+00:00",
+            "confirmation_reference_id": "32fa5e5935cdba3849a3430559fbb46807fbc70ab18adad1069515918f08d907",
+            "diagnostic_flags": [],
+            "earlier_reference_uses": [],
+            "event_id": "182",
+            "kind": "entry",
+            "reference_status": "historical_confirmation_only",
+            "stop_link": null
+          }
+        ],
+        "backtest_trade": false,
+        "bound_review_sha256": "02139183453f6009cd2904fb417c0e2677b678fe2a83abc750da53bd99f328f8",
+        "diagnostic_only": true,
+        "execution_authorized": false,
+        "flagged_actions": 0,
+        "format": "fede_october_management_reference_audit/v1",
+        "input_sha256": "23f00f704337f94b492c3ff5d0a0702eba67b2c01a8c538754a50ed56acc6092",
+        "live_order": false,
+        "lot_review_sha256": "b1e591fa6af034cd88687e944c92d659fc2239ef8a34313392cd0bf7cd28b37e",
+        "review_sha256": "5aea612adceba1bfd8d1d183ffe17f3fdec98d31c5d7fd98c7dda00c238328aa",
+        "source_confirmation_expiry_certified": false,
+        "source_selector_certified": false,
+        "trade_signal": false
+      }
+    },
+    {
+      "name": "matching_stop",
+      "review": {
+        "accounting": {
+          "legacy_peak_usd_exact": "81/2",
+          "legacy_within_trade_budget": true,
+          "lot_peak_usd_exact": "81/2",
+          "lot_within_trade_budget": true
+        },
+        "actions": [
+          {
+            "action_at": "2026-10-09T13:33:02+00:00",
+            "confirmation_id": "181",
+            "confirmation_known_at": "2026-10-09T13:33:01+00:00",
+            "confirmation_observed_at": "2026-10-09T13:33:00+00:00",
+            "confirmation_reference_id": "32fa5e5935cdba3849a3430559fbb46807fbc70ab18adad1069515918f08d907",
+            "diagnostic_flags": [],
+            "earlier_reference_uses": [],
+            "event_id": "182",
+            "kind": "entry",
+            "reference_status": "historical_confirmation_only",
+            "stop_link": null
+          },
+          {
+            "action_at": "2026-10-09T13:33:47+00:00",
+            "confirmation_id": "226",
+            "confirmation_known_at": "2026-10-09T13:33:46+00:00",
+            "confirmation_observed_at": "2026-10-09T13:33:30+00:00",
+            "confirmation_reference_id": "e73aa6d25b92065886534dc0489328e5c2990e402acb5c147d4e432d6cd3cbc1",
+            "diagnostic_flags": [],
+            "earlier_reference_uses": [],
+            "event_id": "227",
+            "kind": "stop",
+            "reference_status": "geometry_reproduced_at_action",
+            "stop_link": {
+              "same_reference_id": true,
+              "same_structural_selection": true,
+              "stop_reference_observed_after_confirmation_event": false,
+              "stop_reference_observed_at": "2026-10-09T13:33:30+00:00"
+            }
+          }
+        ],
+        "backtest_trade": false,
+        "bound_review_sha256": "25101a17f98767a0784959c6073fc68df2ec5243e4537f6c43792568e3342642",
+        "diagnostic_only": true,
+        "execution_authorized": false,
+        "flagged_actions": 0,
+        "format": "fede_october_management_reference_audit/v1",
+        "input_sha256": "d8898f6d67d70ecf5ac221ee02f65da7d0a212bac3756b0cf6670401f2a69e2b",
+        "live_order": false,
+        "lot_review_sha256": "459b664d43f9e680abff22dbdcd881a66e3061406f72f8a37e6729369adfc949",
+        "review_sha256": "e2ccf9446135ee0183804a0b6c05416549a935af9d5cbe705ee80a9cd48941cd",
+        "source_confirmation_expiry_certified": false,
+        "source_selector_certified": false,
+        "trade_signal": false
+      }
+    },
+    {
+      "name": "unrelated_stop_confirmation",
+      "review": {
+        "accounting": {
+          "legacy_peak_usd_exact": "81/2",
+          "legacy_within_trade_budget": true,
+          "lot_peak_usd_exact": "81/2",
+          "lot_within_trade_budget": true
+        },
+        "actions": [
+          {
+            "action_at": "2026-10-09T13:33:02+00:00",
+            "confirmation_id": "181",
+            "confirmation_known_at": "2026-10-09T13:33:01+00:00",
+            "confirmation_observed_at": "2026-10-09T13:33:00+00:00",
+            "confirmation_reference_id": "32fa5e5935cdba3849a3430559fbb46807fbc70ab18adad1069515918f08d907",
+            "diagnostic_flags": [],
+            "earlier_reference_uses": [],
+            "event_id": "182",
+            "kind": "entry",
+            "reference_status": "historical_confirmation_only",
+            "stop_link": null
+          },
+          {
+            "action_at": "2026-10-09T13:33:47+00:00",
+            "confirmation_id": "181",
+            "confirmation_known_at": "2026-10-09T13:33:01+00:00",
+            "confirmation_observed_at": "2026-10-09T13:33:00+00:00",
+            "confirmation_reference_id": "32fa5e5935cdba3849a3430559fbb46807fbc70ab18adad1069515918f08d907",
+            "diagnostic_flags": [
+              "confirmation_not_bound_to_same_structural_selection",
+              "stop_reference_observed_after_confirmation"
+            ],
+            "earlier_reference_uses": [
+              {
+                "confirmation_id": "181",
+                "event_id": "182",
+                "kind": "entry"
+              }
+            ],
+            "event_id": "227",
+            "kind": "stop",
+            "reference_status": "historical_confirmation_only",
+            "stop_link": {
+              "same_reference_id": false,
+              "same_structural_selection": false,
+              "stop_reference_observed_after_confirmation_event": true,
+              "stop_reference_observed_at": "2026-10-09T13:33:30+00:00"
+            }
+          }
+        ],
+        "backtest_trade": false,
+        "bound_review_sha256": "b404c5eda03847dcfc20c2b95e697cfc9003bc69c9f46de85cd572531195b369",
+        "diagnostic_only": true,
+        "execution_authorized": false,
+        "flagged_actions": 1,
+        "format": "fede_october_management_reference_audit/v1",
+        "input_sha256": "0216901a596daaed8cf746419201f36f28c7125f9ad53c014034b1e909ff3f1f",
+        "live_order": false,
+        "lot_review_sha256": "334718f86fcdbef88915ec6d517d715e2a86de1470167b18c9a87e34772d0fc5",
+        "review_sha256": "a8c91f0f602d35bb82c161217078f02fca60ca40b291e22a8f052ebfa92cdd52",
+        "source_confirmation_expiry_certified": false,
+        "source_selector_certified": false,
+        "trade_signal": false
+      }
+    },
+    {
+      "name": "aliased_addition",
+      "review": {
+        "accounting": {
+          "legacy_peak_usd_exact": "121/2",
+          "legacy_within_trade_budget": true,
+          "lot_peak_usd_exact": "121/2",
+          "lot_within_trade_budget": true
+        },
+        "actions": [
+          {
+            "action_at": "2026-10-09T13:33:02+00:00",
+            "confirmation_id": "181",
+            "confirmation_known_at": "2026-10-09T13:33:01+00:00",
+            "confirmation_observed_at": "2026-10-09T13:33:00+00:00",
+            "confirmation_reference_id": "32fa5e5935cdba3849a3430559fbb46807fbc70ab18adad1069515918f08d907",
+            "diagnostic_flags": [],
+            "earlier_reference_uses": [],
+            "event_id": "182",
+            "kind": "entry",
+            "reference_status": "historical_confirmation_only",
+            "stop_link": null
+          },
+          {
+            "action_at": "2026-10-09T13:33:04+00:00",
+            "confirmation_id": "183",
+            "confirmation_known_at": "2026-10-09T13:33:03+00:00",
+            "confirmation_observed_at": "2026-10-09T13:33:00+00:00",
+            "confirmation_reference_id": "32fa5e5935cdba3849a3430559fbb46807fbc70ab18adad1069515918f08d907",
+            "diagnostic_flags": [
+              "reference_reused_for_addition"
+            ],
+            "earlier_reference_uses": [
+              {
+                "confirmation_id": "181",
+                "event_id": "182",
+                "kind": "entry"
+              }
+            ],
+            "event_id": "184",
+            "kind": "entry",
+            "reference_status": "historical_confirmation_only",
+            "stop_link": null
+          }
+        ],
+        "backtest_trade": false,
+        "bound_review_sha256": "c0e97d457b9a5e349a9a36507344a0ff166a12ebfe490ea5e571a872c233a5af",
+        "diagnostic_only": true,
+        "execution_authorized": false,
+        "flagged_actions": 1,
+        "format": "fede_october_management_reference_audit/v1",
+        "input_sha256": "1ae3941f4c1681981713bdae81fff34d49c16720fe6fc4eb17c2e5639204fb15",
+        "live_order": false,
+        "lot_review_sha256": "f33f567e12df4eb5823760bd07e358acf515618f424ed5aa7b335f36a66a6a1f",
+        "review_sha256": "6f3f3a8a5e75bdd5c3e71f6452844afdf6f0c30ba072119a2be74a9bc0a9984f",
+        "source_confirmation_expiry_certified": false,
+        "source_selector_certified": false,
+        "trade_signal": false
+      }
+    },
+    {
+      "name": "crossed_protected_reference",
+      "review": {
+        "accounting": {
+          "legacy_peak_usd_exact": "53",
+          "legacy_within_trade_budget": true,
+          "lot_peak_usd_exact": "53",
+          "lot_within_trade_budget": true
+        },
+        "actions": [
+          {
+            "action_at": "2026-10-09T13:33:02+00:00",
+            "confirmation_id": "181",
+            "confirmation_known_at": "2026-10-09T13:33:01+00:00",
+            "confirmation_observed_at": "2026-10-09T13:33:00+00:00",
+            "confirmation_reference_id": "32fa5e5935cdba3849a3430559fbb46807fbc70ab18adad1069515918f08d907",
+            "diagnostic_flags": [],
+            "earlier_reference_uses": [],
+            "event_id": "182",
+            "kind": "entry",
+            "reference_status": "historical_confirmation_only",
+            "stop_link": null
+          },
+          {
+            "action_at": "2026-10-09T13:34:16+00:00",
+            "confirmation_id": "226",
+            "confirmation_known_at": "2026-10-09T13:33:46+00:00",
+            "confirmation_observed_at": "2026-10-09T13:33:30+00:00",
+            "confirmation_reference_id": "e73aa6d25b92065886534dc0489328e5c2990e402acb5c147d4e432d6cd3cbc1",
+            "diagnostic_flags": [
+              "geometry_not_reproduced_at_action"
+            ],
+            "earlier_reference_uses": [],
+            "event_id": "256",
+            "kind": "entry",
+            "reference_status": "geometry_not_reproduced_at_action",
+            "stop_link": null
+          }
+        ],
+        "backtest_trade": false,
+        "bound_review_sha256": "dfceebc8fb910710bd009a8b3c780360da6a1e38906985f9979744a061efdfce",
+        "diagnostic_only": true,
+        "execution_authorized": false,
+        "flagged_actions": 1,
+        "format": "fede_october_management_reference_audit/v1",
+        "input_sha256": "b855863a2b2abc45addb965fea4feb8a595f6c6c0c20acbe1b455c81b9947ab7",
+        "live_order": false,
+        "lot_review_sha256": "36e8e5086ed0702f7b02d5ac2035496d19b6e123fb28cec2353b934863dd718b",
+        "review_sha256": "f5dac06eb6c86539b7e0dae00a7a57ecfb257dcf958d2968bff242d6faf05602",
+        "source_confirmation_expiry_certified": false,
+        "source_selector_certified": false,
+        "trade_signal": false
+      }
+    }
+  ],
+  "section": 495,
+  "summary": {
+    "flagged_actions": 3,
+    "flagged_scenarios": 3,
+    "scenarios": 5
+  },
+  "trade_signals": 0
+}

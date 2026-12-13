@@ -1,0 +1,7 @@
+# October management reference audit - section 495
+
+Section495: optional supplied-event reference audit combines unchanged section412 geometry bindings with section494 lot reconciliation and verifies legacy accounting hash parity. Five synthetic scenarios: baseline and matching protected-stop confirmation have no flags; unrelated IFVG confirmation used for stop, exact confirmation geometry reused under a different event ID for addition, and protected reference crossed before later addition are flagged (three actions, four flags). Reports geometry refresh at action on completed bars, reference identity reuse, and whether the stop uses the same structural selection and observed prefix as its cited confirmation. IFVG remains historical confirmation only; expiry unconfirmed. Exact-reference reuse detection is not semantic deduplication across all equivalent selectors. Diagnostics do not reject historical packets or establish mandatory source rules. 18/18 focused tests (5 new,13 regression). No new data, no live integration or source selection. G1/G2 open, V1/V2 intact, Fabio paused.
+
+## Usage and next action
+
+Call audit(q) in fede_october_management_reference_audit495.py with an existing section412 bound request. Preserve both accounting conventions and inspect diagnostic flags without treating a clean audit as source authorization. Next prioritize integration into the opt-in local October review workflow and explicit display of unresolved reference validity; do not migrate or overwrite old review results.
