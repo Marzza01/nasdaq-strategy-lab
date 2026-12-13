@@ -1,0 +1,7 @@
+# Protected Low risk geometry - section 488
+
+Section488: own-clock historical Protected Low risk geometry tied to section487 target identities and section485 episode evidence. Nine distinct low prices (July four, October five), 27 stop/target pairs and 81 arithmetic variants with 0/1/4-tick offsets. All four July references lack a subsequent strict breach by decision; four of five October references already breached, leaving the final episode low coincident with a confirmed 1m pivot. The last July and final October episode reclaim shares the decision clock, with zero post-reclaim minutes; absence of observed breach is not persistence evidence. Exact rational gross reward/risk uses completed decision close, not fill. Zero offset means reference distance only; 1/4 ticks are engineering sensitivities, not source buffer. The 2025 source describes stop below last low, discretionary BE at first swing high and personal sizing, not mandatory BE or a universal risk rule. No source selection, no postdecision replay or costs assumed, no trades. Six focused tests passed (3 new,3 regression). V1/V2 unchanged; G1/G2 open; Fabio paused.
+
+## Disposition
+
+Do not optimize stop selection by arithmetic reward/risk or infer that a previously breached reference is necessarily invalid under all source variants. Preserve explicit endpoint, buffer, intermediate, final and discretionary break-even fields. Next: consolidate the six-case evidence and identify specific source dependencies rather than extending the same candidate inventory indefinitely.

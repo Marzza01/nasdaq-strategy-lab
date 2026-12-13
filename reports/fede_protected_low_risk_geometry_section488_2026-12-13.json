@@ -1,0 +1,1083 @@
+{
+  "backtest_trades": 0,
+  "cases": [
+    {
+      "comparisons": [
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 607,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "65/607",
+              "risk_distance_ticks": 607
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 607,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "65/608",
+              "risk_distance_ticks": 608
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 607,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "5/47",
+              "risk_distance_ticks": 611
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 1,
+          "target_id": 1,
+          "target_roles": [
+            "nearest_unreached_local",
+            "nearest_unreached_any"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 607,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "714/607",
+              "risk_distance_ticks": 607
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 607,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "357/304",
+              "risk_distance_ticks": 608
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 607,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "714/611",
+              "risk_distance_ticks": 611
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 1,
+          "target_id": 20,
+          "target_roles": [
+            "prev_day_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 607,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "4528/607",
+              "risk_distance_ticks": 607
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 607,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "283/38",
+              "risk_distance_ticks": 608
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 607,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "4528/611",
+              "risk_distance_ticks": 611
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 1,
+          "target_id": 180,
+          "target_roles": [
+            "prev_week_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 312,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "5/24",
+              "risk_distance_ticks": 312
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 312,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "65/313",
+              "risk_distance_ticks": 313
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 312,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "65/316",
+              "risk_distance_ticks": 316
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 2,
+          "target_id": 1,
+          "target_roles": [
+            "nearest_unreached_local",
+            "nearest_unreached_any"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 312,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "119/52",
+              "risk_distance_ticks": 312
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 312,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "714/313",
+              "risk_distance_ticks": 313
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 312,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "357/158",
+              "risk_distance_ticks": 316
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 2,
+          "target_id": 20,
+          "target_roles": [
+            "prev_day_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 312,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "566/39",
+              "risk_distance_ticks": 312
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 312,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "4528/313",
+              "risk_distance_ticks": 313
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 312,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "1132/79",
+              "risk_distance_ticks": 316
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 2,
+          "target_id": 180,
+          "target_roles": [
+            "prev_week_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 222,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "65/222",
+              "risk_distance_ticks": 222
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 222,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "65/223",
+              "risk_distance_ticks": 223
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 222,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "65/226",
+              "risk_distance_ticks": 226
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 3,
+          "target_id": 1,
+          "target_roles": [
+            "nearest_unreached_local",
+            "nearest_unreached_any"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 222,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "119/37",
+              "risk_distance_ticks": 222
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 222,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "714/223",
+              "risk_distance_ticks": 223
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 222,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "357/113",
+              "risk_distance_ticks": 226
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 3,
+          "target_id": 20,
+          "target_roles": [
+            "prev_day_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 222,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "2264/111",
+              "risk_distance_ticks": 222
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 222,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "4528/223",
+              "risk_distance_ticks": 223
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 222,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "2264/113",
+              "risk_distance_ticks": 226
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 3,
+          "target_id": 180,
+          "target_roles": [
+            "prev_week_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 105,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "13/21",
+              "risk_distance_ticks": 105
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 105,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "65/106",
+              "risk_distance_ticks": 106
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 105,
+              "reward_distance_ticks": 65,
+              "reward_to_risk_exact": "65/109",
+              "risk_distance_ticks": 109
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 4,
+          "target_id": 1,
+          "target_roles": [
+            "nearest_unreached_local",
+            "nearest_unreached_any"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 105,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "34/5",
+              "risk_distance_ticks": 105
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 105,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "357/53",
+              "risk_distance_ticks": 106
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 105,
+              "reward_distance_ticks": 714,
+              "reward_to_risk_exact": "714/109",
+              "risk_distance_ticks": 109
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 4,
+          "target_id": 20,
+          "target_roles": [
+            "prev_day_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 105,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "4528/105",
+              "risk_distance_ticks": 105
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 105,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "2264/53",
+              "risk_distance_ticks": 106
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 105,
+              "reward_distance_ticks": 4528,
+              "reward_to_risk_exact": "4528/109",
+              "risk_distance_ticks": 109
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 4,
+          "target_id": 180,
+          "target_roles": [
+            "prev_week_high"
+          ]
+        }
+      ],
+      "cutoff_et": "2026-07-31T10:24:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "source_break_even": null,
+      "source_final": null,
+      "source_intermediate": null,
+      "source_stop": null,
+      "stop_references": [
+        {
+          "id": 1,
+          "reference_distance_ticks": 607,
+          "refs": [
+            {
+              "available_et": [
+                "2026-07-31T10:17:00-04:00"
+              ],
+              "episode": 1,
+              "kind": "sweep_episode",
+              "later_strict_close": null,
+              "later_strict_wick": null,
+              "observed_unbreached": true,
+              "post_reclaim_minutes": 3,
+              "reclaim_et": "2026-07-31T10:21:00-04:00"
+            }
+          ],
+          "source_selected": null
+        },
+        {
+          "id": 2,
+          "reference_distance_ticks": 312,
+          "refs": [
+            {
+              "available_et": [
+                "2026-07-31T10:22:00-04:00"
+              ],
+              "kind": "last_confirmed_local_low",
+              "later_strict_close": null,
+              "later_strict_wick": null,
+              "observed_unbreached": true,
+              "pivot_et": "2026-07-31T10:20:00-04:00",
+              "timeframe": 1
+            }
+          ],
+          "source_selected": null
+        },
+        {
+          "id": 3,
+          "reference_distance_ticks": 222,
+          "refs": [
+            {
+              "available_et": [
+                "2026-07-31T10:22:00-04:00"
+              ],
+              "episode": 2,
+              "kind": "sweep_episode",
+              "later_strict_close": null,
+              "later_strict_wick": null,
+              "observed_unbreached": true,
+              "post_reclaim_minutes": 1,
+              "reclaim_et": "2026-07-31T10:23:00-04:00"
+            }
+          ],
+          "source_selected": null
+        },
+        {
+          "id": 4,
+          "reference_distance_ticks": 105,
+          "refs": [
+            {
+              "available_et": [
+                "2026-07-31T10:24:00-04:00"
+              ],
+              "episode": 3,
+              "kind": "sweep_episode",
+              "later_strict_close": null,
+              "later_strict_wick": null,
+              "observed_unbreached": true,
+              "post_reclaim_minutes": 0,
+              "reclaim_et": "2026-07-31T10:24:00-04:00"
+            }
+          ],
+          "source_selected": null
+        }
+      ]
+    },
+    {
+      "comparisons": [
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 151,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "85/151",
+              "risk_distance_ticks": 151
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 151,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "85/152",
+              "risk_distance_ticks": 152
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 151,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "17/31",
+              "risk_distance_ticks": 155
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 1,
+          "target_id": 1,
+          "target_roles": [
+            "nearest_unreached_local",
+            "nearest_unreached_any"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 151,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/151",
+              "risk_distance_ticks": 151
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 151,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/152",
+              "risk_distance_ticks": 152
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 151,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/155",
+              "risk_distance_ticks": 155
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 1,
+          "target_id": 160,
+          "target_roles": [
+            "prev_day_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 151,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/151",
+              "risk_distance_ticks": 151
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 151,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/152",
+              "risk_distance_ticks": 152
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 151,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/155",
+              "risk_distance_ticks": 155
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 1,
+          "target_id": 161,
+          "target_roles": [
+            "prev_week_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 69,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "85/69",
+              "risk_distance_ticks": 69
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 69,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "17/14",
+              "risk_distance_ticks": 70
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 69,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "85/73",
+              "risk_distance_ticks": 73
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 2,
+          "target_id": 1,
+          "target_roles": [
+            "nearest_unreached_local",
+            "nearest_unreached_any"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 69,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/69",
+              "risk_distance_ticks": 69
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 69,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/70",
+              "risk_distance_ticks": 70
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 69,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/73",
+              "risk_distance_ticks": 73
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 2,
+          "target_id": 160,
+          "target_roles": [
+            "prev_day_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 69,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/69",
+              "risk_distance_ticks": 69
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 69,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/70",
+              "risk_distance_ticks": 70
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 69,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/73",
+              "risk_distance_ticks": 73
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 2,
+          "target_id": 161,
+          "target_roles": [
+            "prev_week_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 30,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "17/6",
+              "risk_distance_ticks": 30
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 30,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "85/31",
+              "risk_distance_ticks": 31
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 30,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "5/2",
+              "risk_distance_ticks": 34
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 3,
+          "target_id": 1,
+          "target_roles": [
+            "nearest_unreached_local",
+            "nearest_unreached_any"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 30,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/30",
+              "risk_distance_ticks": 30
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 30,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/31",
+              "risk_distance_ticks": 31
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 30,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/34",
+              "risk_distance_ticks": 34
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 3,
+          "target_id": 160,
+          "target_roles": [
+            "prev_day_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 30,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/30",
+              "risk_distance_ticks": 30
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 30,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/31",
+              "risk_distance_ticks": 31
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 30,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/34",
+              "risk_distance_ticks": 34
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 3,
+          "target_id": 161,
+          "target_roles": [
+            "prev_week_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 29,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "85/29",
+              "risk_distance_ticks": 29
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 29,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "17/6",
+              "risk_distance_ticks": 30
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 29,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "85/33",
+              "risk_distance_ticks": 33
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 4,
+          "target_id": 1,
+          "target_roles": [
+            "nearest_unreached_local",
+            "nearest_unreached_any"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 29,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "43",
+              "risk_distance_ticks": 29
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 29,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/30",
+              "risk_distance_ticks": 30
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 29,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/33",
+              "risk_distance_ticks": 33
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 4,
+          "target_id": 160,
+          "target_roles": [
+            "prev_day_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 29,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/29",
+              "risk_distance_ticks": 29
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 29,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/30",
+              "risk_distance_ticks": 30
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 29,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/33",
+              "risk_distance_ticks": 33
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 4,
+          "target_id": 161,
+          "target_roles": [
+            "prev_week_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 21,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "85/21",
+              "risk_distance_ticks": 21
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 21,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "85/22",
+              "risk_distance_ticks": 22
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 21,
+              "reward_distance_ticks": 85,
+              "reward_to_risk_exact": "17/5",
+              "risk_distance_ticks": 25
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 5,
+          "target_id": 1,
+          "target_roles": [
+            "nearest_unreached_local",
+            "nearest_unreached_any"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 21,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/21",
+              "risk_distance_ticks": 21
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 21,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/22",
+              "risk_distance_ticks": 22
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 21,
+              "reward_distance_ticks": 1247,
+              "reward_to_risk_exact": "1247/25",
+              "risk_distance_ticks": 25
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 5,
+          "target_id": 160,
+          "target_roles": [
+            "prev_day_high"
+          ]
+        },
+        {
+          "geometry": [
+            {
+              "buffer_ticks": 0,
+              "reference_distance_ticks": 21,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/21",
+              "risk_distance_ticks": 21
+            },
+            {
+              "buffer_ticks": 1,
+              "reference_distance_ticks": 21,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/22",
+              "risk_distance_ticks": 22
+            },
+            {
+              "buffer_ticks": 4,
+              "reference_distance_ticks": 21,
+              "reward_distance_ticks": 4091,
+              "reward_to_risk_exact": "4091/25",
+              "risk_distance_ticks": 25
+            }
+          ],
+          "source_plan": null,
+          "stop_id": 5,
+          "target_id": 161,
+          "target_roles": [
+            "prev_week_high"
+          ]
+        }
+      ],
+      "cutoff_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "source_break_even": null,
+      "source_final": null,
+      "source_intermediate": null,
+      "source_stop": null,
+      "stop_references": [
+        {
+          "id": 1,
+          "reference_distance_ticks": 151,
+          "refs": [
+            {
+              "available_et": [
+                "2026-10-14T08:45:00-04:00"
+              ],
+              "episode": 5,
+              "kind": "sweep_episode",
+              "later_strict_close": null,
+              "later_strict_wick": null,
+              "observed_unbreached": true,
+              "post_reclaim_minutes": 0,
+              "reclaim_et": "2026-10-14T08:47:00-04:00"
+            },
+            {
+              "available_et": [
+                "2026-10-14T08:46:00-04:00"
+              ],
+              "kind": "last_confirmed_local_low",
+              "later_strict_close": null,
+              "later_strict_wick": null,
+              "observed_unbreached": true,
+              "pivot_et": "2026-10-14T08:44:00-04:00",
+              "timeframe": 1
+            }
+          ],
+          "source_selected": null
+        },
+        {
+          "id": 2,
+          "reference_distance_ticks": 69,
+          "refs": [
+            {
+              "available_et": [
+                "2026-10-14T08:39:00-04:00"
+              ],
+              "episode": 3,
+              "kind": "sweep_episode",
+              "later_strict_close": "2026-10-14T08:42:00-04:00",
+              "later_strict_wick": "2026-10-14T08:42:00-04:00",
+              "observed_unbreached": false,
+              "post_reclaim_minutes": 7,
+              "reclaim_et": "2026-10-14T08:40:00-04:00"
+            }
+          ],
+          "source_selected": null
+        },
+        {
+          "id": 3,
+          "reference_distance_ticks": 30,
+          "refs": [
+            {
+              "available_et": [
+                "2026-10-14T08:36:00-04:00"
+              ],
+              "episode": 1,
+              "kind": "sweep_episode",
+              "later_strict_close": "2026-10-14T08:39:00-04:00",
+              "later_strict_wick": "2026-10-14T08:38:00-04:00",
+              "observed_unbreached": false,
+              "post_reclaim_minutes": 11,
+              "reclaim_et": "2026-10-14T08:36:00-04:00"
+            }
+          ],
+          "source_selected": null
+        },
+        {
+          "id": 4,
+          "reference_distance_ticks": 29,
+          "refs": [
+            {
+              "available_et": [
+                "2026-10-14T08:37:00-04:00"
+              ],
+              "episode": 2,
+              "kind": "sweep_episode",
+              "later_strict_close": "2026-10-14T08:39:00-04:00",
+              "later_strict_wick": "2026-10-14T08:38:00-04:00",
+              "observed_unbreached": false,
+              "post_reclaim_minutes": 10,
+              "reclaim_et": "2026-10-14T08:37:00-04:00"
+            }
+          ],
+          "source_selected": null
+        },
+        {
+          "id": 5,
+          "reference_distance_ticks": 21,
+          "refs": [
+            {
+              "available_et": [
+                "2026-10-14T08:41:00-04:00"
+              ],
+              "episode": 4,
+              "kind": "sweep_episode",
+              "later_strict_close": "2026-10-14T08:42:00-04:00",
+              "later_strict_wick": "2026-10-14T08:42:00-04:00",
+              "observed_unbreached": false,
+              "post_reclaim_minutes": 6,
+              "reclaim_et": "2026-10-14T08:41:00-04:00"
+            }
+          ],
+          "source_selected": null
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "FEDE_2025_FOUR_STEP_CHECKLIST_PRIMARY_REVIEW_2026-12-04.md": "27469f38a19460513e61bb9ef65afbcd2337502b57c8f21f980418b4a5680597",
+    "fede_b2026_priority_chronology_audit_2026-11-30.csv": "cb8ad7fd1a05b32de46a298652cd865fd04c881fb813f1e6ecb78d18b29bf5e1",
+    "fede_b2026_priority_event_time_context_2026-11-30.csv": "32476559b6dde9e933cd65519efdc5f35de59de4a5a3c722323c7ceedbab0e2f",
+    "fede_protected_low_objective_ladder_section487_2026-12-13.json": "41668a5a47c0b595e6b8777379b6dcf04b90ccdccedbe993432750d242bd88a2",
+    "fede_protected_low_own_clock_section485_2026-12-13.json": "574612fde73b5d7963404f0df85a4a627d42f3ec493c2883b2c246e8e24d3f51",
+    "fede_protected_swing_sequence_section481_2026-12-13.json": "d54cff13d90fe9114c14332c1c2881da3820ce026698fffbcdaf86faaf869a8b"
+  },
+  "limitations": [
+    "Decision close is an arithmetic anchor, not a fill. Zero buffer means distance to reference, not a valid below-low stop.",
+    "One and four tick buffers are engineering sensitivities, not source recommendations. Gross ratios exclude execution costs and slippage.",
+    "Episode and last confirmed local lows are geometric alternatives; absence of later breach is only through cutoff.",
+    "No post-decision replay, sizing, order, source-selected target or automatic break-even."
+  ],
+  "live_orders": 0,
+  "section": 488,
+  "source_scope": {
+    "definitive_2026_rule_inferred": false,
+    "historical_2025": "stop below last low; discretionary break-even at first swing high; personal sizing is not universal"
+  },
+  "summary": {
+    "cases": 2,
+    "distinct_stop_prices": 9,
+    "source_plans": 0,
+    "stop_target_comparisons": 27
+  },
+  "trade_signals": 0
+}
