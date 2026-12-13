@@ -20,11 +20,20 @@ FIELDS={"known_at","evidence_ref","destination_id","trigger","entry_reference","
 
 def compare(request,sequence,plan):
     if request["instrument"]!="MNQ":raise ValueError("Only MNQ economic comparison supported")
-    if not isinstance(plan,dict) or set(plan)!=FIELDS:raise ValueError("Exact M3 economic declaration required")
+    v2=request.get("review_version")==2
+    required=FIELDS|{"stop_cadence_seconds"} if v2 else FIELDS
+    if not isinstance(plan,dict) or set(plan)!=required:raise ValueError("Exact M3 economic declaration required")
     q=decode_request(request["review"])
-    if review(**q)!=sequence:raise ValueError("Sequence replay mismatch")
+    if v2:
+        from fede_m3_halfminute434 import review as review_half
+        from fede_m3_sequence419 import half_clock
+        if q["tape"] is None or request["feed_id"]!=q["tape"]["feed_id"]:raise ValueError("Feed mismatch")
+        actual=review_half(**q)
+    else:actual=review(**q)
+    if actual!=sequence:raise ValueError("Sequence replay mismatch")
     if source_digest(json.loads(SOURCE.read_text(encoding="utf-8")))!=SOURCE_SHA:raise ValueError("Management source identity mismatch")
-    cut=clock(q["cut"]);known=clock(datetime.fromisoformat(plan["known_at"]))
+    stamp=half_clock if v2 else clock
+    cut=stamp(q["cut"]);known=stamp(datetime.fromisoformat(plan["known_at"]))
     if known!=cut:raise ValueError("Plan must share snapshot cutoff")
     ident(plan["evidence_ref"]);side=q["side"]
     if plan["destination_id"]!=sequence["destination"]["id"]:raise ValueError("Destination identity mismatch")
@@ -33,9 +42,15 @@ def compare(request,sequence,plan):
     if mode not in ("wick","close","context_only"):raise ValueError("Explicit comparator or context-only scenario required")
     if mode!="context_only" and (trigger is None or trigger[mode]!=cut.isoformat()):
         raise ValueError("Selected 30s comparator not observed at cutoff")
-    _,zones=inventory(bars=q["bars"],decision=cut,direction=side)
+    basecut=clock(datetime.fromisoformat(sequence["completed_minute_cut"])) if v2 else cut
+    _,zones=inventory(bars=q["bars"],decision=basecut,direction=side)
     z=next(x for x in zones if x["id"]==plan["destination_id"])
-    if {k:v for k,v in z.items() if k not in ("lower","upper")}!=sequence["destination"]:raise ValueError("Destination replay mismatch")
+    if v2:
+        # Native zone boundaries from completed minutes; reach from replayed 30s sequence.
+        d=sequence["destination"]
+        if any(z[k]!=d[k] for k in ("id","tf","direction","formed_at")):raise ValueError("Destination replay mismatch")
+        z=dict(z,unreached_ahead=d["unreached_ahead"])
+    elif {k:v for k,v in z.items() if k not in ("lower","upper")}!=sequence["destination"]:raise ValueError("Destination replay mismatch")
     lo,hi=ticks(z["lower"]),ticks(z["upper"])
     near,far=(lo,hi) if side==1 else (hi,lo)
     entry,target=ticks(plan["entry_reference"]),ticks(plan["take_profit"])
@@ -43,11 +58,17 @@ def compare(request,sequence,plan):
     relation=("before_near_edge" if side*(target-near)<0 else "near_edge" if target==near else
               "beyond_far_edge" if side*(target-far)>0 else "far_edge" if target==far else "inside_zone")
     formed=clock(datetime.fromisoformat(z["formed_at"]))
-    target_reach=next(((clock(b["timestamp"])+MIN).isoformat() for b in q["bars"]
-        if clock(b["timestamp"])>=formed and side*(ticks(b["high" if side==1 else "low"])-target)>=0),None)
-    anchor=clock(datetime.fromisoformat(plan["stop_bar"]))
-    rows=[b for b in q["bars"] if clock(b["timestamp"])==anchor]
-    if len(rows)!=1 or anchor+MIN>cut:raise ValueError("Stop reference unavailable")
+    from datetime import timedelta
+    reach_rows=q["tape"]["bars"] if v2 else q["bars"]
+    reach_step=timedelta(seconds=30) if v2 else MIN
+    target_reach=next(((stamp(b["timestamp"])+reach_step).isoformat() for b in reach_rows
+        if stamp(b["timestamp"])>=formed and side*(ticks(b["high" if side==1 else "low"])-target)>=0),None)
+    cadence=plan["stop_cadence_seconds"] if v2 else 60
+    if type(cadence) is not int or cadence not in (30,60):raise ValueError("Explicit stop cadence required")
+    anchor=stamp(datetime.fromisoformat(plan["stop_bar"]))
+    stop_rows=q["tape"]["bars"] if cadence==30 else q["bars"]
+    rows=[b for b in stop_rows if stamp(b["timestamp"])==anchor]
+    if len(rows)!=1 or anchor+timedelta(seconds=cadence)>cut:raise ValueError("Stop reference unavailable")
     extreme=ticks(rows[0]["low" if side==1 else "high"])
     buffer=count(plan["stop_buffer_ticks"],"stop buffer")
     stop=extreme-side*buffer;dist=side*(entry-stop)
@@ -81,4 +102,12 @@ def compare(request,sequence,plan):
         blockers=list(dict.fromkeys(blockers)),comparison_ready=not blockers,
         source_stop_selector_certified=False,source_tp_rule_certified=False,source_be_rule_certified=False,
         equity_authenticated=False,provider_authenticated=False,execution_authorized=False,trade_signal=False,backtest_trade=False,live_order=False)
+    if v2:
+        out["format"]="fede_august_m3_economic/v2"
+        out["stop_reference"]["cadence_seconds"]=cadence
+        out["completed_minute_cut"]=basecut.isoformat()
+        out["target_observation_cadence_seconds"]=30
+        out["trigger_prefix_sha256"]=trigger["prefix_sha256"]
+        out["trailing_half_independently_reconciled"]=False
+        out["stop_cadence_is_reviewer_choice"]=True
     return dict(out,economic_sha256=digest(out))

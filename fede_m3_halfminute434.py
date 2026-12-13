@@ -89,9 +89,13 @@ def review(*,bars,cut,side,selection,context,tape):
     return dict(out,review_sha256=digest(out))
 
 def replay(q):
-    if set(q)!={"instrument","feed_id","review","review_version"} or type(q["review_version"]) is not int or q["review_version"]!=2:
-        raise ValueError("Exact v2 dossier request required; economic plan not supported at half-minute yet")
+    if set(q) not in ({"instrument","feed_id","review","review_version"},{"instrument","feed_id","review","review_version","economic_plan"}) or type(q["review_version"]) is not int or q["review_version"]!=2:
+        raise ValueError("Exact v2 dossier request required")
     if q["instrument"] not in ("NQ","MNQ") or not isinstance(q["feed_id"],str) or not q["feed_id"].strip():raise ValueError("Invalid instrument or feed")
     r=decode_request(q["review"])
     if r["tape"] is None or r["tape"]["feed_id"]!=q["feed_id"]:raise ValueError("Declared 30s feed differs from dossier feed")
-    return dict(instrument=q["instrument"],feed_id=q["feed_id"],sequence=review(**r),provider_authenticated=False)
+    result=dict(instrument=q["instrument"],feed_id=q["feed_id"],sequence=review(**r),provider_authenticated=False)
+    if "economic_plan" in q:
+        from fede_m3_economic421 import compare
+        result["economic"]=compare(q,result["sequence"],q["economic_plan"])
+    return result
