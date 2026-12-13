@@ -1,0 +1,419 @@
+{
+  "backtest_trades": 0,
+  "execution_authorized": false,
+  "input_hashes": {
+    "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d"
+  },
+  "limitations": [
+    "Minute and derived native 5m clocks, not original feed receipts or 30s trigger.",
+    "First directional close is a comparator, not universal reaction eligibility. Same bar sequence is unresolved.",
+    "Alternative contacts are limited to the original 115-minute inventory; no source POI rank.",
+    "No new audiovisual inspection, source selection or independent validation case."
+  ],
+  "live_orders": 0,
+  "results": {
+    "MNQ": {
+      "aligned_first_contacts_at_or_after_breach": [
+        {
+          "cut": "2026-08-20T13:55:00+00:00",
+          "formed_at": "2026-08-20T12:51:00+00:00",
+          "minute": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 11
+          },
+          "native": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 11
+          },
+          "same_bar_order_resolved": false,
+          "source_reaction_certified": false,
+          "tf": 1,
+          "width_ticks": 30,
+          "zone_id": "1:2026-08-20T12:51:00+00:00:1"
+        },
+        {
+          "cut": "2026-08-20T13:55:00+00:00",
+          "formed_at": "2026-08-20T12:52:00+00:00",
+          "minute": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 11
+          },
+          "native": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": null,
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 11
+          },
+          "same_bar_order_resolved": false,
+          "source_reaction_certified": false,
+          "tf": 2,
+          "width_ticks": 43,
+          "zone_id": "2:2026-08-20T12:52:00+00:00:1"
+        },
+        {
+          "cut": "2026-08-20T13:55:00+00:00",
+          "formed_at": "2026-08-20T12:54:00+00:00",
+          "minute": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": "2026-08-20T13:54:00+00:00",
+            "first_far_wick": "2026-08-20T13:54:00+00:00",
+            "max_contact_penetration_ticks": 40
+          },
+          "native": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": null,
+            "first_far_threshold": "2026-08-20T13:54:00+00:00",
+            "first_far_wick": "2026-08-20T13:54:00+00:00",
+            "max_contact_penetration_ticks": 40
+          },
+          "same_bar_order_resolved": false,
+          "source_reaction_certified": false,
+          "tf": 2,
+          "width_ticks": 20,
+          "zone_id": "2:2026-08-20T12:54:00+00:00:1"
+        },
+        {
+          "cut": "2026-08-20T13:55:00+00:00",
+          "formed_at": "2026-08-20T12:54:00+00:00",
+          "minute": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 20
+          },
+          "native": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": null,
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 20
+          },
+          "same_bar_order_resolved": false,
+          "source_reaction_certified": false,
+          "tf": 3,
+          "width_ticks": 52,
+          "zone_id": "3:2026-08-20T12:54:00+00:00:1"
+        },
+        {
+          "cut": "2026-08-20T13:55:00+00:00",
+          "formed_at": "2026-08-20T12:55:00+00:00",
+          "minute": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 11
+          },
+          "native": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:55:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_directional_close_strictly_after_contact": null,
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 11
+          },
+          "same_bar_order_resolved": false,
+          "source_reaction_certified": false,
+          "tf": 5,
+          "width_ticks": 78,
+          "zone_id": "5:2026-08-20T12:55:00+00:00:1"
+        }
+      ],
+      "reference_breach_available": "2026-08-20T13:53:00+00:00",
+      "reference_recovery_available": "2026-08-20T13:54:00+00:00",
+      "selected": {
+        "cut": "2026-08-20T13:55:00+00:00",
+        "formed_at": "2026-08-20T12:55:00+00:00",
+        "minute": {
+          "first_close_beyond_far": null,
+          "first_contact": "2026-08-20T13:54:00+00:00",
+          "first_contact_close_state": "directional_outside",
+          "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+          "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+          "first_far_threshold": null,
+          "first_far_wick": null,
+          "max_contact_penetration_ticks": 11
+        },
+        "native": {
+          "first_close_beyond_far": null,
+          "first_contact": "2026-08-20T13:55:00+00:00",
+          "first_contact_close_state": "directional_outside",
+          "first_directional_close_at_or_after_contact": "2026-08-20T13:55:00+00:00",
+          "first_directional_close_strictly_after_contact": null,
+          "first_far_threshold": null,
+          "first_far_wick": null,
+          "max_contact_penetration_ticks": 11
+        },
+        "same_bar_order_resolved": false,
+        "source_reaction_certified": false,
+        "tf": 5,
+        "width_ticks": 78,
+        "zone_id": "5:2026-08-20T12:55:00+00:00:1"
+      },
+      "source_poi_selected": null,
+      "source_trigger": null
+    },
+    "NQ": {
+      "aligned_first_contacts_at_or_after_breach": [
+        {
+          "cut": "2026-08-20T13:55:00+00:00",
+          "formed_at": "2026-08-20T12:51:00+00:00",
+          "minute": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 13
+          },
+          "native": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 13
+          },
+          "same_bar_order_resolved": false,
+          "source_reaction_certified": false,
+          "tf": 1,
+          "width_ticks": 31,
+          "zone_id": "1:2026-08-20T12:51:00+00:00:1"
+        },
+        {
+          "cut": "2026-08-20T13:55:00+00:00",
+          "formed_at": "2026-08-20T12:52:00+00:00",
+          "minute": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": "2026-08-20T13:54:00+00:00",
+            "first_far_wick": "2026-08-20T13:54:00+00:00",
+            "max_contact_penetration_ticks": 23
+          },
+          "native": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": "2026-08-20T13:54:00+00:00",
+            "first_far_wick": "2026-08-20T13:54:00+00:00",
+            "max_contact_penetration_ticks": 23
+          },
+          "same_bar_order_resolved": false,
+          "source_reaction_certified": false,
+          "tf": 1,
+          "width_ticks": 2,
+          "zone_id": "1:2026-08-20T12:52:00+00:00:1"
+        },
+        {
+          "cut": "2026-08-20T13:55:00+00:00",
+          "formed_at": "2026-08-20T12:52:00+00:00",
+          "minute": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 13
+          },
+          "native": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": null,
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 13
+          },
+          "same_bar_order_resolved": false,
+          "source_reaction_certified": false,
+          "tf": 2,
+          "width_ticks": 44,
+          "zone_id": "2:2026-08-20T12:52:00+00:00:1"
+        },
+        {
+          "cut": "2026-08-20T13:55:00+00:00",
+          "formed_at": "2026-08-20T12:54:00+00:00",
+          "minute": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": "2026-08-20T13:54:00+00:00",
+            "first_far_wick": "2026-08-20T13:54:00+00:00",
+            "max_contact_penetration_ticks": 42
+          },
+          "native": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": null,
+            "first_far_threshold": "2026-08-20T13:54:00+00:00",
+            "first_far_wick": "2026-08-20T13:54:00+00:00",
+            "max_contact_penetration_ticks": 42
+          },
+          "same_bar_order_resolved": false,
+          "source_reaction_certified": false,
+          "tf": 2,
+          "width_ticks": 21,
+          "zone_id": "2:2026-08-20T12:54:00+00:00:1"
+        },
+        {
+          "cut": "2026-08-20T13:55:00+00:00",
+          "formed_at": "2026-08-20T12:54:00+00:00",
+          "minute": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 23
+          },
+          "native": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": null,
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 23
+          },
+          "same_bar_order_resolved": false,
+          "source_reaction_certified": false,
+          "tf": 3,
+          "width_ticks": 54,
+          "zone_id": "3:2026-08-20T12:54:00+00:00:1"
+        },
+        {
+          "cut": "2026-08-20T13:55:00+00:00",
+          "formed_at": "2026-08-20T12:55:00+00:00",
+          "minute": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:54:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+            "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 13
+          },
+          "native": {
+            "first_close_beyond_far": null,
+            "first_contact": "2026-08-20T13:55:00+00:00",
+            "first_contact_close_state": "directional_outside",
+            "first_directional_close_at_or_after_contact": "2026-08-20T13:55:00+00:00",
+            "first_directional_close_strictly_after_contact": null,
+            "first_far_threshold": null,
+            "first_far_wick": null,
+            "max_contact_penetration_ticks": 13
+          },
+          "same_bar_order_resolved": false,
+          "source_reaction_certified": false,
+          "tf": 5,
+          "width_ticks": 78,
+          "zone_id": "5:2026-08-20T12:55:00+00:00:1"
+        }
+      ],
+      "reference_breach_available": "2026-08-20T13:53:00+00:00",
+      "reference_recovery_available": "2026-08-20T13:54:00+00:00",
+      "selected": {
+        "cut": "2026-08-20T13:55:00+00:00",
+        "formed_at": "2026-08-20T12:55:00+00:00",
+        "minute": {
+          "first_close_beyond_far": null,
+          "first_contact": "2026-08-20T13:54:00+00:00",
+          "first_contact_close_state": "directional_outside",
+          "first_directional_close_at_or_after_contact": "2026-08-20T13:54:00+00:00",
+          "first_directional_close_strictly_after_contact": "2026-08-20T13:55:00+00:00",
+          "first_far_threshold": null,
+          "first_far_wick": null,
+          "max_contact_penetration_ticks": 13
+        },
+        "native": {
+          "first_close_beyond_far": null,
+          "first_contact": "2026-08-20T13:55:00+00:00",
+          "first_contact_close_state": "directional_outside",
+          "first_directional_close_at_or_after_contact": "2026-08-20T13:55:00+00:00",
+          "first_directional_close_strictly_after_contact": null,
+          "first_far_threshold": null,
+          "first_far_wick": null,
+          "max_contact_penetration_ticks": 13
+        },
+        "same_bar_order_resolved": false,
+        "source_reaction_certified": false,
+        "tf": 5,
+        "width_ticks": 78,
+        "zone_id": "5:2026-08-20T12:55:00+00:00:1"
+      },
+      "source_poi_selected": null,
+      "source_trigger": null
+    }
+  },
+  "section": 512,
+  "source_model_certified": false,
+  "source_report_digests": {
+    "destination": "74906f9e0099b3504364139004d1530c4bb3370b509e0535e51fc7bced938b61",
+    "intake": "daac01340567eb66b3ef27a7d9ac7400739fd97e9db3fa7575baac5fa3bc3f60",
+    "poi": "b4097c59b25121e847460acfef137bb5593467de7f768b56c6eef4fc6c73572c",
+    "visual": "cd1248ec290b44bc96dc1debc7edf5206c3673b8c9505f31460cb402f3847da7"
+  },
+  "trade_signals": 0
+}
