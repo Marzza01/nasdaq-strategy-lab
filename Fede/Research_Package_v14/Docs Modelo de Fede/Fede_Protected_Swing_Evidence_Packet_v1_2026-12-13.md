@@ -76,3 +76,8 @@ Day26's bearish Protected High and the 2025 checklist's bullish Protected Low re
 - MNQ minute data remains the existing exposed sample; no new data acquisition or independent holdout.
 
 **Disposition:** useful source context and a much more actionable manual review packet, but G1 remains open. Do not promote width 1/2, Day47 hierarchy, or either historical Protected High/Low example into a definitive 2026 detector.
+
+
+## Source crosswalk update
+
+See Fede_Protected_Swing_Source_Crosswalk_v1_2026-12-13.md and report reports/fede_protected_swing_source_crosswalk_section476_2026-12-13.json. Day47 is SMT/liquidity hierarchy, while the July 2025 checklist is the separate Protected Low example; neither completes the 2026 selector.
