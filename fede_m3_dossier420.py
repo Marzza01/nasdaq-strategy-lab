@@ -10,6 +10,9 @@ from fede_local_journal_backup import write_new
 FORMAT="fede_august_m3_dossiers/v1"
 
 def replay(q):
+    if isinstance(q,dict) and "review_version" in q:
+        from fede_m3_halfminute434 import replay as replay_v2
+        return replay_v2(q)
     if not isinstance(q,dict) or set(q) not in ({"instrument","feed_id","review"},{"instrument","feed_id","review","economic_plan"}):raise ValueError("Explicit instrument and feed required")
     if q["instrument"] not in ("NQ","MNQ") or not isinstance(q["feed_id"],str) or not q["feed_id"].strip():raise ValueError("Invalid instrument or feed")
     r=decode_request(q["review"])
@@ -21,6 +24,7 @@ def replay(q):
     return result
 
 def revise(old,new):
+    if old.get("review_version")!=new.get("review_version"):raise ValueError("Review version changed")
     if any(old[k]!=new[k] for k in ("instrument","feed_id")):raise ValueError("Dossier identity changed")
     if "economic_plan" in old and old["economic_plan"]!=new.get("economic_plan"):raise ValueError("Economic plan changed")
     a,b=old["review"],new["review"]
@@ -63,6 +67,10 @@ def checklist(store,row_hash):
        liquidity=r["liquidity"],reaction=r["reaction"],destination=r["destination"],
        source_trigger_selected=None,source_tp_selected=None,retrospective_review=True,source_model_certified=False,
        provider_authenticated=False,execution_authorized=False,trade_signal=False,backtest_trade=False,live_order=False)
+    if r["format"]=="fede_august_m3_sequence/v2":
+        result["data"].update(reconciled_complete_minutes=t["reconciled_complete_minutes"],
+            trailing_half_independently_reconciled=t["trailing_half_independently_reconciled"])
+        result["completed_minute_cut"]=r["completed_minute_cut"]
     if "economic" in row["result"]:
         result["economic_review_sha256"]=row["result"]["economic"]["economic_sha256"]
         result["economic_blockers"]=row["result"]["economic"]["blockers"]
