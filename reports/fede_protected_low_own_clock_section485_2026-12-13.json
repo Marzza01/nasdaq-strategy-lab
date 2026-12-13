@@ -1,0 +1,240 @@
+{
+  "cases": [
+    {
+      "aligned_contacts": 38,
+      "clean_pois": [
+        {
+          "contact_et": "2026-07-31T10:11:00-04:00",
+          "first_exit_et": "2026-07-31T10:12:00-04:00",
+          "formed_et": "2026-07-30T13:00:00-04:00",
+          "interval_low_bar_touches_zone": true,
+          "later_close_above_zone": true,
+          "later_recontact": false,
+          "timeframe": 5
+        }
+      ],
+      "cutoff_et": "2026-07-31T10:24:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "formed_et": "2026-07-31T10:10:00-04:00",
+      "ifvg_timeframe": 2,
+      "initial_endpoint": {
+        "extreme_available_et": [
+          "2026-07-31T10:17:00-04:00"
+        ],
+        "extreme_tie_count": 1,
+        "first_later_equal_touch": null,
+        "first_later_strict_close": null,
+        "first_later_strict_wick": null,
+        "interval_extreme_unbreached_through_decision": true,
+        "penetration_bar_is_interval_extreme": false,
+        "post_reclaim_minutes": 3,
+        "sweep_minutes": 15
+      },
+      "path_geometry": [
+        {
+          "geometric": 96,
+          "not_inverted": 1,
+          "status": "geometric_only",
+          "timeframe": 1
+        },
+        {
+          "geometric": 50,
+          "not_inverted": 1,
+          "status": "geometric_only",
+          "timeframe": 2
+        },
+        {
+          "geometric": 40,
+          "not_inverted": 2,
+          "status": "geometric_only",
+          "timeframe": 3
+        },
+        {
+          "geometric": 27,
+          "not_inverted": 3,
+          "status": "geometric_only",
+          "timeframe": 5
+        }
+      ],
+      "prior_daily_close_geometry": "bullish_close_above_prior_high",
+      "same_reference_episodes": [
+        {
+          "later_equal_touch": null,
+          "later_strict_close": null,
+          "later_strict_wick": null,
+          "low_available_et": [
+            "2026-07-31T10:17:00-04:00"
+          ],
+          "minutes": 15,
+          "penetration_et": "2026-07-31T10:07:00-04:00",
+          "reclaim_et": "2026-07-31T10:21:00-04:00",
+          "source_selected": false
+        },
+        {
+          "later_equal_touch": null,
+          "later_strict_close": null,
+          "later_strict_wick": null,
+          "low_available_et": [
+            "2026-07-31T10:22:00-04:00"
+          ],
+          "lower_than_preceding_episode": false,
+          "minutes": 2,
+          "penetration_et": "2026-07-31T10:22:00-04:00",
+          "reclaim_et": "2026-07-31T10:23:00-04:00",
+          "source_selected": false
+        },
+        {
+          "later_equal_touch": null,
+          "later_strict_close": null,
+          "later_strict_wick": null,
+          "low_available_et": [
+            "2026-07-31T10:24:00-04:00"
+          ],
+          "lower_than_preceding_episode": false,
+          "minutes": 1,
+          "penetration_et": "2026-07-31T10:24:00-04:00",
+          "reclaim_et": "2026-07-31T10:24:00-04:00",
+          "source_selected": false
+        }
+      ],
+      "source_protected_low": null,
+      "source_stop": null,
+      "source_target": null,
+      "target_proxy_name": "prev_day_high"
+    },
+    {
+      "aligned_contacts": 0,
+      "clean_pois": [],
+      "cutoff_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "formed_et": "2026-10-14T08:43:00-04:00",
+      "ifvg_timeframe": 1,
+      "initial_endpoint": {
+        "extreme_available_et": [
+          "2026-10-14T08:36:00-04:00"
+        ],
+        "extreme_tie_count": 1,
+        "first_later_equal_touch": null,
+        "first_later_strict_close": "2026-10-14T08:39:00-04:00",
+        "first_later_strict_wick": "2026-10-14T08:38:00-04:00",
+        "interval_extreme_unbreached_through_decision": false,
+        "penetration_bar_is_interval_extreme": true,
+        "post_reclaim_minutes": 11,
+        "sweep_minutes": 1
+      },
+      "path_geometry": [
+        {
+          "geometric": 518,
+          "not_inverted": 7,
+          "status": "geometric_only",
+          "timeframe": 1
+        },
+        {
+          "geometric": 248,
+          "not_inverted": 9,
+          "status": "geometric_only",
+          "timeframe": 2
+        },
+        {
+          "geometric": 168,
+          "not_inverted": 6,
+          "status": "geometric_only",
+          "timeframe": 3
+        },
+        {
+          "geometric": 108,
+          "not_inverted": 6,
+          "status": "geometric_only",
+          "timeframe": 5
+        }
+      ],
+      "prior_daily_close_geometry": "bearish_close_below_prior_low",
+      "same_reference_episodes": [
+        {
+          "later_equal_touch": null,
+          "later_strict_close": "2026-10-14T08:39:00-04:00",
+          "later_strict_wick": "2026-10-14T08:38:00-04:00",
+          "low_available_et": [
+            "2026-10-14T08:36:00-04:00"
+          ],
+          "minutes": 1,
+          "penetration_et": "2026-10-14T08:36:00-04:00",
+          "reclaim_et": "2026-10-14T08:36:00-04:00",
+          "source_selected": false
+        },
+        {
+          "later_equal_touch": null,
+          "later_strict_close": "2026-10-14T08:39:00-04:00",
+          "later_strict_wick": "2026-10-14T08:38:00-04:00",
+          "low_available_et": [
+            "2026-10-14T08:37:00-04:00"
+          ],
+          "lower_than_preceding_episode": false,
+          "minutes": 1,
+          "penetration_et": "2026-10-14T08:37:00-04:00",
+          "reclaim_et": "2026-10-14T08:37:00-04:00",
+          "source_selected": false
+        },
+        {
+          "later_equal_touch": null,
+          "later_strict_close": "2026-10-14T08:42:00-04:00",
+          "later_strict_wick": "2026-10-14T08:42:00-04:00",
+          "low_available_et": [
+            "2026-10-14T08:39:00-04:00"
+          ],
+          "lower_than_preceding_episode": true,
+          "minutes": 3,
+          "penetration_et": "2026-10-14T08:38:00-04:00",
+          "reclaim_et": "2026-10-14T08:40:00-04:00",
+          "source_selected": false
+        },
+        {
+          "later_equal_touch": null,
+          "later_strict_close": "2026-10-14T08:42:00-04:00",
+          "later_strict_wick": "2026-10-14T08:42:00-04:00",
+          "low_available_et": [
+            "2026-10-14T08:41:00-04:00"
+          ],
+          "lower_than_preceding_episode": false,
+          "minutes": 1,
+          "penetration_et": "2026-10-14T08:41:00-04:00",
+          "reclaim_et": "2026-10-14T08:41:00-04:00",
+          "source_selected": false
+        },
+        {
+          "later_equal_touch": null,
+          "later_strict_close": null,
+          "later_strict_wick": null,
+          "low_available_et": [
+            "2026-10-14T08:45:00-04:00"
+          ],
+          "lower_than_preceding_episode": true,
+          "minutes": 6,
+          "penetration_et": "2026-10-14T08:42:00-04:00",
+          "reclaim_et": "2026-10-14T08:47:00-04:00",
+          "source_selected": false
+        }
+      ],
+      "source_protected_low": null,
+      "source_stop": null,
+      "source_target": null,
+      "target_proxy_name": "prev_day_high"
+    }
+  ],
+  "limitations": [
+    "All features recomputed with each variant own decision prefix. Reference episodes use strict low penetration and strict close above same prior period level; not source-certified sweep selection.",
+    "Path counts include all formed geometric FVG intersections in observed history; non-inverted is not equivalent to unmitigated or visually clear.",
+    "Clean POI and minimum-bar contact are technical comparators; no exact source stop, bias, target, or protected swing selected.",
+    "No postdecision data, native feed, or trade authorization."
+  ],
+  "live_orders": 0,
+  "parent_sha256": "eb3da319039764022e07df5477a0c4860ac72dbedf4638fdbfdd3a1864aea948",
+  "section": 485,
+  "source_selected": 0,
+  "summary": {
+    "cases": 2,
+    "low_bar_poi_matches": 1,
+    "recurrent_episodes": 6
+  },
+  "trade_signals": 0
+}

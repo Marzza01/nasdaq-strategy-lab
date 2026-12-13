@@ -1,0 +1,7 @@
+# Protected Low own-clock review - section 485
+
+Section485: own-clock review of July31 2m IFVG at 10:24 ET and Oct14 1m IFVG at 08:47 ET. All market features recomputed at each cutoff. Eight same-reference penetration/reclaim episodes (3 July,5 October), six recurrent after original. July initial interval minimum available 10:17 remained untouched; its bar overlaps the existing bullish 5m POI, with later closes above that zone. Two subsequent episodes have higher lows. October original and intermediate lows later breached; final episode penetration 08:42, low available 08:45, reclaim coincides with 08:47 IFVG; no aligned 5m+ POI contact found. For July provisional previous-day-high proxy, geometric/not-first-inverted FVG counts by 1/2/3/5m: 96/1,50/1,40/2,27/3; October: 518/7,248/9,168/6,108/6. These are open-price-path intersections, not source-approved clean paths; non-inverted does not establish unmitigated. No source swing, objective, stop or trade selected. Six focused tests passed (3 new,3 regression). Same-reference episode rule is technical, not source-certified. G1/G2 open; V1/V2 unchanged; Fabio paused.
+
+## Next review
+
+Distinguish actual eligible path zones from historical geometric overlaps. Reconcile the 2025 one-unique-FVG source condition without importing it as a definitive 2026 veto. Preserve recurrent episode identities and leave source selection fields empty.
