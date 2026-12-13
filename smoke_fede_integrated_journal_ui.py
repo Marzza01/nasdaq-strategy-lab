@@ -81,6 +81,23 @@ def main():
                     checklist=p/"m1-checklist.json"
                     with patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(checklist)):assert ui.export_m1_checklist()==q
                     assert loads(checklist.read_text(encoding="utf-8"))==q
+                    from test_fede_m1_selection433 import request as selection_request
+                    sel=p/"m1-poi-selection.json";sel.write_text(canonical(selection_request(saved)),encoding="utf-8")
+                    local=ui.load_m1_poi(sel)
+                    assert local["saved_row_hash"]==saved["row_hash"] and not local["execution_authorized"]
+                    dest=p/"m1-poi-local.json"
+                    assert ui.export_m1_poi_path(dest)==local and loads(dest.read_text(encoding="utf-8"))==local
+                    ui.m1_choice.set("foreign")
+                    try:ui.export_m1_poi_path(p/"foreign.json");raise AssertionError("Stale export accepted")
+                    except ValueError:pass
+                    assert not (p/"foreign.json").exists()
+                    ui.m1_choice.set(saved["row_hash"])
+                    assert ui.load_m1_poi(sel)==local
+                    bad=selection_request(saved);bad["row_hash"]="foreign"
+                    badpath=p/"bad-poi.json";badpath.write_text(canonical(bad),encoding="utf-8")
+                    try:ui.load_m1_poi(badpath);raise AssertionError("Foreign selection accepted")
+                    except ValueError:pass
+                    assert ui.m1_poi_state is None
                     # New revision route requires a previously declared context.
                     request.write_text(canonical(tagged(dict(**ef.anchor,expected_head=saved["row_hash"],review_inputs={k:v for k,v in ef.risk.items() if k not in ef.anchor}))),encoding="utf-8")
                     base=ui.save_m1_path(request)
@@ -93,6 +110,27 @@ def main():
                     ck=ui.show_m1_checklist()
                     assert next(x for x in ck["conditions"] if x["condition"]=="path_clarity")["reviewer_evidence"]["value"]=="confirmed"
                     assert not ck["execution_authorized"]
+                    # Explicit synthetic history bound to a new saved review.
+                    from fede_live_observer_store import ObserverStore
+                    from fede_m1_evidence_store import M1EvidenceStore
+                    from fede_2026_model_review_contract import htf_history_ranges
+                    from fede_2026_bound_context_review import digest
+                    with ObserverStore(ef.parent,**CFG) as obs:
+                        origin=obs.observer.prefix_start
+                        minutes=[[(a+timedelta(minutes=i)).isoformat(),400,404,396,400] for a,b in htf_history_ranges(origin,5) for i in range((b-a)//timedelta(minutes=1))]
+                        h=dict(config_sha256=obs.observer.config_sha256,input_kind="synthetic_test",feed_id=CFG["feed_id"],contract=CFG["contract"],provenance="synthetic_test",available_at=origin.isoformat(),prefix_start=origin.isoformat(),minutes=minutes)
+                    history=dict(payload=h,payload_sha256=digest(h))
+                    request.write_text(canonical(tagged(dict(**ef.anchor,expected_head=amended["row_hash"],review_inputs=dict(record_id=ef.risk["record_id"],htf_history=history)))),encoding="utf-8")
+                    hs=ui.save_m1_path(request)
+                    sel.write_text(canonical(dict(selection=selection_request(hs),expanded_liquidity_id=None,expanded_poi_id=None)),encoding="utf-8")
+                    with ObserverStore(ef.parent,**CFG) as obs,M1EvidenceStore(ef.path,obs) as st:before=st.history()
+                    expanded=ui.load_m1_poi(sel,True)
+                    assert expanded["history_sha256"]==history["payload_sha256"] and expanded["expanded_episodes"] is None
+                    dest=p/"m1-poi-expanded.json"
+                    assert ui.export_m1_poi_path(dest)==expanded and loads(dest.read_text(encoding="utf-8"))==expanded
+                    with ObserverStore(ef.parent,**CFG) as obs,M1EvidenceStore(ef.path,obs) as st:assert st.history()==before
+                    print("M1 POI local and expanded native UI PASS",flush=True)
+
 
 
                 finally:ef.doCleanups()

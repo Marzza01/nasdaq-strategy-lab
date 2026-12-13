@@ -67,9 +67,15 @@ class IntegratedJournalUI(ReviewJournalUI):
         actions=ttk.Frame(page);actions.pack(fill="x",pady=6)
         for label,fn in (("Abrir par JSON",self.open_m1_pair),("Guardar expediente JSON",self.save_m1_request),("Actualizar",self.refresh_m1),("Exportar seleccionado",self.export_m1_selected),("Lista fuente",self.show_m1_checklist),("Exportar lista",self.export_m1_checklist),("Revisar condiciones",self.revise_m1_conditions)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+        self.m1_poi_state=None
+        actions=ttk.Frame(page);actions.pack(fill="x",pady=4)
+        for label,fn in (("Revisar POI local",lambda:self.import_m1_poi(False)),("Revisar POI historico",lambda:self.import_m1_poi(True)),("Exportar revision POI",self.export_m1_poi)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+        ttk.Label(page,text="Seleccione el expediente y aporte la seleccion JSON. Exportaciones privadas, no cifradas.",wraplength=850).pack(anchor="w")
         self.m1_choice=tk.StringVar(root)
         self.m1_box=ttk.Combobox(page,textvariable=self.m1_choice,state="readonly");self.m1_box.pack(fill="x")
         self.m1_output=self.text_panel(page,readonly=True)
+        self.m1_choice.trace_add("write",lambda *args:self.invalidate_m1_poi())
         self.october_path=None
         page=ttk.Frame(self.tabs,padding=10);self.tabs.add(page,text="Expedientes octubre")
         ttk.Label(page,text="Perfil independiente. Datos y expedientes privados; sin resultados combinados con agosto.").pack(anchor="w")
@@ -176,6 +182,7 @@ class IntegratedJournalUI(ReviewJournalUI):
 
 
     def load_m1_pair(self,path):
+        self.invalidate_m1_poi()
         from fede_m1_review_workflow import read_packet,open_pair,list_reviews
         self.m1_pair=None;self.m1_choice.set("");self.m1_box.configure(values=());self.put(self.m1_output,"")
         p=Path(path).resolve();q=read_packet(p)
@@ -186,6 +193,7 @@ class IntegratedJournalUI(ReviewJournalUI):
         return self.show_m1_rows(rows)
 
     def show_m1_rows(self,rows):
+        self.invalidate_m1_poi()
         ids=[r["row_hash"] for r in rows];self.m1_box.configure(values=ids)
         self.m1_choice.set(ids[-1] if ids else "")
         self.put(self.m1_output,pretty(rows));return rows
@@ -233,6 +241,7 @@ class IntegratedJournalUI(ReviewJournalUI):
         if path:return self.revise_m1_path(path)
 
     def show_m1_checklist(self):
+        self.invalidate_m1_poi()
         from fede_m1_review_workflow import open_pair
         from fede_m1_source_checklist import from_store
         if self.m1_pair is None or not self.m1_choice.get():raise ValueError("Seleccione un expediente guardado")
@@ -246,6 +255,48 @@ class IntegratedJournalUI(ReviewJournalUI):
         path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
         if path:
             with open_pair(*self.m1_pair) as e:return export(e,self.m1_choice.get(),path)
+
+    def invalidate_m1_poi(self):
+        self.m1_poi_state=None
+
+    def load_m1_poi(self,path,expanded=False):
+        from fede_m1_review_workflow import read_packet,open_pair
+        from fede_m1_selected_poi464 import from_store as local
+        from fede_m1_expanded_poi465 import from_store as historical
+        self.invalidate_m1_poi()
+        self.put(self.m1_output,"")
+        if self.m1_pair is None or not self.m1_choice.get():raise ValueError("Seleccione un expediente guardado")
+        q=read_packet(path)
+        selected=q.get("selection") if expanded and isinstance(q,dict) else q
+        if not isinstance(selected,dict) or selected.get("row_hash")!=self.m1_choice.get():
+            raise ValueError("La seleccion POI no corresponde al expediente")
+        with open_pair(*self.m1_pair) as e:r=(historical if expanded else local)(e,q)
+        self.put(self.m1_output,pretty(r))
+        self.m1_poi_state=(self.m1_pair,self.m1_choice.get(),expanded,q,r)
+        return r
+
+    def import_m1_poi(self,expanded):
+        path=filedialog.askopenfilename(parent=self.root,filetypes=[("JSON","*.json")])
+        if path:return self.load_m1_poi(path,expanded)
+
+    def export_m1_poi_path(self,path):
+        from fede_m1_review_workflow import open_pair
+        from fede_m1_selected_poi464 import from_store as local
+        from fede_m1_expanded_poi465 import from_store as historical
+        if self.m1_poi_state is None:raise ValueError("Revise un POI primero")
+        pair,anchor,expanded,q,previous=self.m1_poi_state
+        self.invalidate_m1_poi()
+        if pair!=self.m1_pair or anchor!=self.m1_choice.get():raise ValueError("La seleccion cambio")
+        with open_pair(*pair) as e:r=(historical if expanded else local)(e,q)
+        if r!=previous:raise ValueError("Evidencia cambiada; revise de nuevo")
+        write_new(path,canonical(r).encode("utf-8"))
+        self.m1_poi_state=(pair,anchor,expanded,q,r)
+        return r
+
+    def export_m1_poi(self):
+        if self.m1_poi_state is None:raise ValueError("Revise un POI primero")
+        path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
+        if path:return self.export_m1_poi_path(path)
 
     def load_lifecycle(self,path):
         self.lifecycle_result=None;self.lifecycle_packet=None
