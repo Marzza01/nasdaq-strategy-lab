@@ -1,0 +1,148 @@
+{
+  "section": 443,
+  "documentary": {
+    "anchors": [
+      {
+        "video_id": "XBi6gnThEB0",
+        "caption_sha256": "8326559de62bbed430f562f71c63b4e0973b2f3d9574a08384fe4130ffb054e8",
+        "span": [
+          400,
+          465
+        ]
+      },
+      {
+        "video_id": "wlsa-_ef7vI",
+        "caption_sha256": "52d99a7d3b79bcfe2060cf645bfd2494e5dc73e9ff5582f90daf0746664cf165",
+        "span": [
+          115,
+          178
+        ]
+      },
+      {
+        "video_id": "gDNUxyVEpdY",
+        "caption_sha256": "f935e4cb78d16771153c5623d07407b541c404f863afb1df8eab097b74fd03d8",
+        "span": [
+          795,
+          850
+        ]
+      },
+      {
+        "video_id": "r9pRDYLd-rY",
+        "caption_sha256": "659754664472d3b84976764a10d6c563608a44874357e4b160348dfe93da8582",
+        "span": [
+          1150,
+          1190
+        ]
+      }
+    ],
+    "range_description": "lateral price action with liquidity on both sides",
+    "sequence": [
+      "accumulation",
+      "manipulation",
+      "distribution"
+    ],
+    "avoid_accumulation_context": true,
+    "historical_turtle_soup_relationship": "external and internal liquidity",
+    "historical_example_confluences": [
+      "higher timeframe trend",
+      "equilibrium",
+      "IFVG"
+    ],
+    "exact_range_selector": null,
+    "exact_sweep_acceptance": null,
+    "exact_distribution_threshold": null,
+    "required_ifvg_in_every_amd": null,
+    "current_2026_rule_certified": false,
+    "q_and_a_15m_po3_speaker_attribution_unresolved": true,
+    "source_model_certified": false,
+    "execution_authorized": false,
+    "trade_signal": false,
+    "backtest_trade": false,
+    "live_order": false
+  },
+  "archive_sha256": "27982d03da7384a5ba210edffe3640c29c836ea2cdd331d1bae88ce614d8a2a2",
+  "quarter_review_sha256": "03ec5cd1d2fe02fd897a7718b783158e4d380780742e62d4e2c315d4f5085cb2",
+  "example": "Q1 explicit engineering range; both side hypotheses; not source trade",
+  "observations": [
+    {
+      "format": "fede_historical_amd_context/v1",
+      "cut": "2026-11-10T15:15:00+00:00",
+      "side_hypothesis": -1,
+      "range": {
+        "start": "2026-11-10T11:00:00+00:00",
+        "end": "2026-11-10T12:30:00+00:00",
+        "count": 90,
+        "width_ticks": 301,
+        "net_change_ticks": -148,
+        "selection": "explicit reviewer range; not inferred accumulation"
+      },
+      "prefix_sha256": "c607fb8c447736ff62b41dd5b041d6926b1224c8aee99dac0b7f7f4fde2cde63",
+      "observations": {
+        "first_strict_sweep": "2026-11-10T14:59:00+00:00",
+        "first_equal_touch": null,
+        "first_exterior_close": "2026-11-10T14:59:00+00:00",
+        "first_strict_reclaim": null,
+        "opposite_wick_after_reclaim": null,
+        "opposite_close_after_reclaim": null,
+        "opposite_wick_before_or_at_sweep": "2026-11-10T12:31:00+00:00",
+        "same_completed_minute_sweep_reclaim": false,
+        "distribution_geometry_not_phase_certification": true
+      },
+      "selected_ifvg": null,
+      "phase_selected": null,
+      "source_range_certified": false,
+      "intrabar_order_resolved": false,
+      "source_model_certified": false,
+      "provider_authenticated": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "dd8fb1ce1e0c0c152cf753805c774c56d613ccc5da1c4457d718fa559e362e8a"
+    },
+    {
+      "format": "fede_historical_amd_context/v1",
+      "cut": "2026-11-10T15:15:00+00:00",
+      "side_hypothesis": 1,
+      "range": {
+        "start": "2026-11-10T11:00:00+00:00",
+        "end": "2026-11-10T12:30:00+00:00",
+        "count": 90,
+        "width_ticks": 301,
+        "net_change_ticks": -148,
+        "selection": "explicit reviewer range; not inferred accumulation"
+      },
+      "prefix_sha256": "c607fb8c447736ff62b41dd5b041d6926b1224c8aee99dac0b7f7f4fde2cde63",
+      "observations": {
+        "first_strict_sweep": "2026-11-10T12:31:00+00:00",
+        "first_equal_touch": "2026-11-10T13:26:00+00:00",
+        "first_exterior_close": "2026-11-10T12:31:00+00:00",
+        "first_strict_reclaim": "2026-11-10T12:36:00+00:00",
+        "opposite_wick_after_reclaim": "2026-11-10T14:59:00+00:00",
+        "opposite_close_after_reclaim": "2026-11-10T14:59:00+00:00",
+        "opposite_wick_before_or_at_sweep": null,
+        "same_completed_minute_sweep_reclaim": false,
+        "distribution_geometry_not_phase_certification": true
+      },
+      "selected_ifvg": null,
+      "phase_selected": null,
+      "source_range_certified": false,
+      "intrabar_order_resolved": false,
+      "source_model_certified": false,
+      "provider_authenticated": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "27be222b16d335619a907a5651d0e878f1076b75e76f292939a31ab704d67312"
+    }
+  ],
+  "minutes": 255,
+  "prior_archive_exposed": true,
+  "raw_prices_published": false,
+  "source_model_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
