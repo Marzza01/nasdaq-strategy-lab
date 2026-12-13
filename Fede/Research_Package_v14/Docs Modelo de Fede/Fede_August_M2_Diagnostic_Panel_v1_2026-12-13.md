@@ -1,0 +1,7 @@
+# August M2 diagnostic panel - section 504
+
+Section504: integrated derived M2 IFVG lifecycle and opportunity geometry into existing August Revision conjunta panel, with separate display and verified JSON export. Reuses exact selected M2 dossier prefix/formation, reconciles original inversion clock, binds association only to matching declared opportunity ID/model, and checks parent session/ledger hashes and current dossier revision on replay. Association is retrospective at reviewed cutoff, not evidence of historical knowledge; no labels invented. Missing dossier/identity remains unresolved. Four new tests and seven existing session regression tests passed; targeted native Tk 9.0 smoke passed (actual panel, minimal host), export replay and byte-preservation checked, superseded revision rejected. Existing schemas and results unchanged. Independent store reads, not atomic cross-store snapshot. M1 observer contract and M3 native 30s binding remain separate; no full integrated smoke or manual usability assessment this section. G1/G2 open; V1/V2 intact, Fabio paused.
+
+## Usage
+
+Open a verified session manifest in Revision conjunta, select IFVG M2, then Exportar IFVG M2 for a separate unencrypted diagnostic JSON. The original export is unchanged. Revalidate if the parent changes. Next: bind M1 using its actual observer receipt-clock and evidence contract; preserve native M3 dependency. Do not infer source authorization from geometry.
