@@ -1,0 +1,1404 @@
+{
+  "backtest_trades": 0,
+  "cases": [
+    {
+      "direction": "short",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "fields": {
+        "exclude_other_mentor_failed_bos_rule": {
+          "evidence": {
+            "other_mentor_failed_bos_distinct": true
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Historical attribution supported; case-specific exclusion and definitive 2026 scope not adjudicated.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "external_liquidity_swing": {
+          "evidence": {
+            "origin_records": 0,
+            "reconstructed": false,
+            "reference_name": "prev_week_high"
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Verify prior-week calendar/coverage and level where needed; identify source-selected external swing rather than range boundary.",
+          "sections": [
+            475,
+            480
+          ],
+          "source_decision": null,
+          "status": "coverage_gap"
+        },
+        "htf_direction_evidence": {
+          "evidence": {
+            "geometry": null,
+            "prewindow_context": "complete"
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Select source-defined HTF trend/Daily Bias at original cutoff; distinguish historical geometry from 2026 rule.",
+          "sections": [
+            477
+          ],
+          "source_decision": null,
+          "status": "context_only"
+        },
+        "liquidity_objective_and_smt_expiry": {
+          "evidence": null,
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Select intended objective before deciding SMT expiry; separate expiry from protected-swing invalidation.",
+          "sections": [
+            476,
+            481
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "nq_es_smt_at_external_swing": {
+          "evidence": {
+            "exact": 13,
+            "newly_pairable": 1,
+            "one_sided_close": 7,
+            "one_sided_wick": 7,
+            "records": 20,
+            "swept_origin_matches": 0,
+            "swept_origin_pairable": 0,
+            "unpaired": 6
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Confirm original NQ/ES instruments, same-swing identity, timeframe and whether divergence is at selected external liquidity.",
+          "sections": [
+            478,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "protected_high_low_and_stop_reference": {
+          "evidence": null,
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Select protected endpoint, exact stop reference, buffer and invalidation. No symmetric rule inferred.",
+          "sections": [
+            475,
+            481
+          ],
+          "source_decision": null,
+          "status": "context_only"
+        },
+        "reviewer_rationale": {
+          "evidence": null,
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Record reviewer rationale only after resolving selected source evidence; retain blank manual queue.",
+          "sections": [
+            477,
+            480,
+            481
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "smt_aligned_with_htf_direction": {
+          "evidence": {
+            "one_sided_close": 7,
+            "one_sided_wick": 7
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Requires both a source-selected HTF direction and external SMT; no alignment assigned.",
+          "sections": [
+            476,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "source_audio_timestamp": {
+          "evidence": {
+            "auto_captions": true,
+            "independent_audio_verified": false
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Independently verify relevant audio span and terminology; captions alone are not audio certification.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "source_frame_reference": {
+          "evidence": {
+            "local_case_charts": 0,
+            "source_frames_indexed": true
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Independent visual adjudication linking original source examples to the case; local charts are not original source frames.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "structure_break_and_poi_fvg_reaction": {
+          "evidence": {
+            "clean_exit": 0,
+            "close_after_clean_exit": 0,
+            "contacts": 71,
+            "new_close": 0,
+            "preexisting_aligned_intact": 0
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Select relevant POI and causal structure; no clean comparator or missing comparator proves source pass/fail.",
+          "sections": [
+            481
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        }
+      },
+      "historical_variant": null,
+      "original_decision_et": "2026-06-03T09:55:00-04:00",
+      "priority": "B",
+      "priority_basis": "missing comparator or coverage; keep unresolved",
+      "review_status": "pending",
+      "trading_date": "2026-06-03"
+    },
+    {
+      "direction": "long",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "fields": {
+        "exclude_other_mentor_failed_bos_rule": {
+          "evidence": {
+            "other_mentor_failed_bos_distinct": true
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Historical attribution supported; case-specific exclusion and definitive 2026 scope not adjudicated.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "external_liquidity_swing": {
+          "evidence": {
+            "origin_records": 0,
+            "reconstructed": true,
+            "reference_name": "prev_week_low"
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Verify prior-week calendar/coverage and level where needed; identify source-selected external swing rather than range boundary.",
+          "sections": [
+            475,
+            480
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "htf_direction_evidence": {
+          "evidence": {
+            "geometry": "bullish_close_above_prior_high",
+            "prewindow_context": "complete"
+          },
+          "historical_anchors": [
+            "low",
+            "smt"
+          ],
+          "missing": "Select source-defined HTF trend/Daily Bias at original cutoff; distinguish historical geometry from 2026 rule.",
+          "sections": [
+            477,
+            484
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "liquidity_objective_and_smt_expiry": {
+          "evidence": null,
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Select intended objective before deciding SMT expiry; separate expiry from protected-swing invalidation.",
+          "sections": [
+            476,
+            481
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "nq_es_smt_at_external_swing": {
+          "evidence": {
+            "exact": 16,
+            "newly_pairable": 1,
+            "one_sided_close": 0,
+            "one_sided_wick": 3,
+            "records": 21,
+            "swept_origin_matches": 0,
+            "swept_origin_pairable": 0,
+            "unpaired": 4
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Confirm original NQ/ES instruments, same-swing identity, timeframe and whether divergence is at selected external liquidity.",
+          "sections": [
+            478,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "protected_high_low_and_stop_reference": {
+          "evidence": {
+            "extreme_available_et": [
+              "2026-07-31T10:17:00-04:00"
+            ],
+            "extreme_tie_count": 1,
+            "first_later_equal_touch": null,
+            "first_later_strict_close": null,
+            "first_later_strict_wick": null,
+            "interval_extreme_unbreached_through_decision": true,
+            "penetration_bar_is_interval_extreme": false,
+            "post_reclaim_minutes": 9,
+            "sweep_minutes": 15
+          },
+          "historical_anchors": [
+            "low"
+          ],
+          "missing": "Select protected endpoint, exact stop reference, buffer and invalidation. No symmetric rule inferred.",
+          "sections": [
+            484
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "reviewer_rationale": {
+          "evidence": null,
+          "historical_anchors": [
+            "low",
+            "smt"
+          ],
+          "missing": "Record reviewer rationale only after resolving selected source evidence; retain blank manual queue.",
+          "sections": [
+            477,
+            480,
+            481
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "smt_aligned_with_htf_direction": {
+          "evidence": {
+            "one_sided_close": 0,
+            "one_sided_wick": 3
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Requires both a source-selected HTF direction and external SMT; no alignment assigned.",
+          "sections": [
+            476,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "source_audio_timestamp": {
+          "evidence": {
+            "auto_captions": true,
+            "independent_audio_verified": false
+          },
+          "historical_anchors": [
+            "low",
+            "smt"
+          ],
+          "missing": "Independently verify relevant audio span and terminology; captions alone are not audio certification.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "source_frame_reference": {
+          "evidence": {
+            "local_case_charts": 0,
+            "source_frames_indexed": true
+          },
+          "historical_anchors": [
+            "low",
+            "smt"
+          ],
+          "missing": "Independent visual adjudication linking original source examples to the case; local charts are not original source frames.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "structure_break_and_poi_fvg_reaction": {
+          "evidence": {
+            "clean_exit": 1,
+            "close_after_clean_exit": 0,
+            "contacts": 66,
+            "new_close": 0,
+            "preexisting_aligned_intact": 5
+          },
+          "historical_anchors": [
+            "low"
+          ],
+          "missing": "Select relevant POI and causal structure; no clean comparator or missing comparator proves source pass/fail.",
+          "sections": [
+            481
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        }
+      },
+      "historical_variant": {
+        "clean_poi_count": 1,
+        "cutoff_et": "2026-07-31T10:24:00-04:00",
+        "distinct_from_original": true,
+        "episode_count": 3,
+        "ifvg_timeframe": 2,
+        "scope": "historical checklist comparator only; not merged into original case fields",
+        "sections": [
+          484,
+          485,
+          486,
+          487,
+          488
+        ],
+        "stop_reference_count": 4,
+        "unreached_objectives": 7
+      },
+      "original_decision_et": "2026-07-31T10:30:00-04:00",
+      "priority": "A",
+      "priority_basis": "detailed geometry supports focused source comparison",
+      "review_status": "pending",
+      "trading_date": "2026-07-31"
+    },
+    {
+      "direction": "short",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "fields": {
+        "exclude_other_mentor_failed_bos_rule": {
+          "evidence": {
+            "other_mentor_failed_bos_distinct": true
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Historical attribution supported; case-specific exclusion and definitive 2026 scope not adjudicated.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "external_liquidity_swing": {
+          "evidence": {
+            "origin_records": 0,
+            "reconstructed": true,
+            "reference_name": "prev_day_high"
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Verify prior-week calendar/coverage and level where needed; identify source-selected external swing rather than range boundary.",
+          "sections": [
+            475,
+            480
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "htf_direction_evidence": {
+          "evidence": {
+            "geometry": null,
+            "prewindow_context": "complete"
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Select source-defined HTF trend/Daily Bias at original cutoff; distinguish historical geometry from 2026 rule.",
+          "sections": [
+            477
+          ],
+          "source_decision": null,
+          "status": "context_only"
+        },
+        "liquidity_objective_and_smt_expiry": {
+          "evidence": null,
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Select intended objective before deciding SMT expiry; separate expiry from protected-swing invalidation.",
+          "sections": [
+            476,
+            481
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "nq_es_smt_at_external_swing": {
+          "evidence": {
+            "exact": 13,
+            "newly_pairable": 0,
+            "one_sided_close": 0,
+            "one_sided_wick": 0,
+            "records": 20,
+            "swept_origin_matches": 0,
+            "swept_origin_pairable": 0,
+            "unpaired": 7
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Confirm original NQ/ES instruments, same-swing identity, timeframe and whether divergence is at selected external liquidity.",
+          "sections": [
+            478,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "protected_high_low_and_stop_reference": {
+          "evidence": null,
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Select protected endpoint, exact stop reference, buffer and invalidation. No symmetric rule inferred.",
+          "sections": [
+            475,
+            481
+          ],
+          "source_decision": null,
+          "status": "context_only"
+        },
+        "reviewer_rationale": {
+          "evidence": null,
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Record reviewer rationale only after resolving selected source evidence; retain blank manual queue.",
+          "sections": [
+            477,
+            480,
+            481
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "smt_aligned_with_htf_direction": {
+          "evidence": {
+            "one_sided_close": 0,
+            "one_sided_wick": 0
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Requires both a source-selected HTF direction and external SMT; no alignment assigned.",
+          "sections": [
+            476,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "source_audio_timestamp": {
+          "evidence": {
+            "auto_captions": true,
+            "independent_audio_verified": false
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Independently verify relevant audio span and terminology; captions alone are not audio certification.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "source_frame_reference": {
+          "evidence": {
+            "local_case_charts": 0,
+            "source_frames_indexed": true
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Independent visual adjudication linking original source examples to the case; local charts are not original source frames.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "structure_break_and_poi_fvg_reaction": {
+          "evidence": {
+            "clean_exit": 0,
+            "close_after_clean_exit": 0,
+            "contacts": 70,
+            "new_close": 0,
+            "preexisting_aligned_intact": 6
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Select relevant POI and causal structure; no clean comparator or missing comparator proves source pass/fail.",
+          "sections": [
+            481
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        }
+      },
+      "historical_variant": null,
+      "original_decision_et": "2026-08-07T10:00:00-04:00",
+      "priority": "B",
+      "priority_basis": "missing comparator or coverage; keep unresolved",
+      "review_status": "pending",
+      "trading_date": "2026-08-07"
+    },
+    {
+      "direction": "short",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "fields": {
+        "exclude_other_mentor_failed_bos_rule": {
+          "evidence": {
+            "other_mentor_failed_bos_distinct": true
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Historical attribution supported; case-specific exclusion and definitive 2026 scope not adjudicated.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "external_liquidity_swing": {
+          "evidence": {
+            "origin_records": 2,
+            "reconstructed": true,
+            "reference_name": "prev_day_high"
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Verify prior-week calendar/coverage and level where needed; identify source-selected external swing rather than range boundary.",
+          "sections": [
+            475,
+            480
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "htf_direction_evidence": {
+          "evidence": {
+            "geometry": {
+              "decision": {
+                "15": {
+                  "close_vs_prior_range": "above",
+                  "high_relation": "higher",
+                  "last_completed_et": "2026-09-25T10:00:00-04:00",
+                  "low_relation": "higher",
+                  "state": "both_higher"
+                },
+                "240": {
+                  "close_vs_prior_range": "inside_or_boundary",
+                  "high_relation": "higher",
+                  "last_completed_et": "2026-09-25T10:00:00-04:00",
+                  "low_relation": "lower",
+                  "state": "mixed_or_equal"
+                },
+                "60": {
+                  "close_vs_prior_range": "inside_or_boundary",
+                  "high_relation": "lower",
+                  "last_completed_et": "2026-09-25T10:00:00-04:00",
+                  "low_relation": "lower",
+                  "state": "both_lower"
+                }
+              },
+              "freeze": {
+                "15": {
+                  "close_vs_prior_range": "inside_or_boundary",
+                  "high_relation": "lower",
+                  "last_completed_et": "2026-09-25T01:30:00-04:00",
+                  "low_relation": "higher",
+                  "state": "mixed_or_equal"
+                },
+                "240": {
+                  "close_vs_prior_range": "inside_or_boundary",
+                  "high_relation": "lower",
+                  "last_completed_et": "2026-09-24T22:00:00-04:00",
+                  "low_relation": "higher",
+                  "state": "mixed_or_equal"
+                },
+                "60": {
+                  "close_vs_prior_range": "inside_or_boundary",
+                  "high_relation": "lower",
+                  "last_completed_et": "2026-09-25T01:00:00-04:00",
+                  "low_relation": "lower",
+                  "state": "both_lower"
+                }
+              }
+            },
+            "prewindow_context": "complete"
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Select source-defined HTF trend/Daily Bias at original cutoff; distinguish historical geometry from 2026 rule.",
+          "sections": [
+            477,
+            483
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "liquidity_objective_and_smt_expiry": {
+          "evidence": {
+            "persistent_wick_records": 1,
+            "points": 5
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Select intended objective before deciding SMT expiry; separate expiry from protected-swing invalidation.",
+          "sections": [
+            483
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "nq_es_smt_at_external_swing": {
+          "evidence": {
+            "exact": 16,
+            "newly_pairable": 4,
+            "one_sided_close": 0,
+            "one_sided_wick": 1,
+            "records": 24,
+            "swept_origin_matches": 2,
+            "swept_origin_pairable": 2,
+            "unpaired": 4
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Confirm original NQ/ES instruments, same-swing identity, timeframe and whether divergence is at selected external liquidity.",
+          "sections": [
+            478,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "protected_high_low_and_stop_reference": {
+          "evidence": {
+            "extreme_available_et": [
+              "2026-09-25T07:36:00-04:00"
+            ],
+            "extreme_tie_count": 1,
+            "first_later_equal_touch": null,
+            "first_later_strict_close": null,
+            "first_later_strict_wick": null,
+            "interval_extreme_unbreached_through_decision": true,
+            "penetration_bar_is_interval_extreme": false,
+            "post_reclaim_minutes": 35,
+            "sweep_minutes": 479
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Select protected endpoint, exact stop reference, buffer and invalidation. No symmetric rule inferred.",
+          "sections": [
+            482
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "reviewer_rationale": {
+          "evidence": null,
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Record reviewer rationale only after resolving selected source evidence; retain blank manual queue.",
+          "sections": [
+            477,
+            480,
+            481
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "smt_aligned_with_htf_direction": {
+          "evidence": {
+            "one_sided_close": 0,
+            "one_sided_wick": 1
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Requires both a source-selected HTF direction and external SMT; no alignment assigned.",
+          "sections": [
+            476,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "source_audio_timestamp": {
+          "evidence": {
+            "auto_captions": true,
+            "independent_audio_verified": false
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Independently verify relevant audio span and terminology; captions alone are not audio certification.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "source_frame_reference": {
+          "evidence": {
+            "local_case_charts": 2,
+            "source_frames_indexed": true
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Independent visual adjudication linking original source examples to the case; local charts are not original source frames.",
+          "sections": [
+            476,
+            482
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "structure_break_and_poi_fvg_reaction": {
+          "evidence": {
+            "clean_exit": 1,
+            "close_after_clean_exit": 1,
+            "contacts": 117,
+            "new_close": 1,
+            "preexisting_aligned_intact": 9
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Select relevant POI and causal structure; no clean comparator or missing comparator proves source pass/fail.",
+          "sections": [
+            481
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        }
+      },
+      "historical_variant": null,
+      "original_decision_et": "2026-09-25T10:05:00-04:00",
+      "priority": "A",
+      "priority_basis": "detailed geometry supports focused source comparison",
+      "review_status": "pending",
+      "trading_date": "2026-09-25"
+    },
+    {
+      "direction": "short",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "fields": {
+        "exclude_other_mentor_failed_bos_rule": {
+          "evidence": {
+            "other_mentor_failed_bos_distinct": true
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Historical attribution supported; case-specific exclusion and definitive 2026 scope not adjudicated.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "external_liquidity_swing": {
+          "evidence": {
+            "origin_records": 0,
+            "reconstructed": true,
+            "reference_name": "prev_week_high"
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Verify prior-week calendar/coverage and level where needed; identify source-selected external swing rather than range boundary.",
+          "sections": [
+            475,
+            480
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "htf_direction_evidence": {
+          "evidence": {
+            "geometry": {
+              "decision": {
+                "15": {
+                  "close_vs_prior_range": "inside_or_boundary",
+                  "high_relation": "lower",
+                  "last_completed_et": "2026-10-07T10:15:00-04:00",
+                  "low_relation": "higher",
+                  "state": "mixed_or_equal"
+                },
+                "240": {
+                  "close_vs_prior_range": "below",
+                  "high_relation": "lower",
+                  "last_completed_et": "2026-10-07T10:00:00-04:00",
+                  "low_relation": "lower",
+                  "state": "both_lower"
+                },
+                "60": {
+                  "close_vs_prior_range": "inside_or_boundary",
+                  "high_relation": "lower",
+                  "last_completed_et": "2026-10-07T10:00:00-04:00",
+                  "low_relation": "lower",
+                  "state": "both_lower"
+                }
+              },
+              "freeze": {
+                "15": {
+                  "close_vs_prior_range": "inside_or_boundary",
+                  "high_relation": "lower",
+                  "last_completed_et": "2026-10-07T10:15:00-04:00",
+                  "low_relation": "higher",
+                  "state": "mixed_or_equal"
+                },
+                "240": {
+                  "close_vs_prior_range": "below",
+                  "high_relation": "lower",
+                  "last_completed_et": "2026-10-07T10:00:00-04:00",
+                  "low_relation": "lower",
+                  "state": "both_lower"
+                },
+                "60": {
+                  "close_vs_prior_range": "inside_or_boundary",
+                  "high_relation": "lower",
+                  "last_completed_et": "2026-10-07T10:00:00-04:00",
+                  "low_relation": "lower",
+                  "state": "both_lower"
+                }
+              }
+            },
+            "prewindow_context": "complete"
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Select source-defined HTF trend/Daily Bias at original cutoff; distinguish historical geometry from 2026 rule.",
+          "sections": [
+            477,
+            483
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "liquidity_objective_and_smt_expiry": {
+          "evidence": {
+            "persistent_wick_records": 0,
+            "points": 5
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Select intended objective before deciding SMT expiry; separate expiry from protected-swing invalidation.",
+          "sections": [
+            483
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "nq_es_smt_at_external_swing": {
+          "evidence": {
+            "exact": 8,
+            "newly_pairable": 2,
+            "one_sided_close": 0,
+            "one_sided_wick": 0,
+            "records": 21,
+            "swept_origin_matches": 0,
+            "swept_origin_pairable": 0,
+            "unpaired": 11
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Confirm original NQ/ES instruments, same-swing identity, timeframe and whether divergence is at selected external liquidity.",
+          "sections": [
+            478,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "protected_high_low_and_stop_reference": {
+          "evidence": {
+            "extreme_available_et": [
+              "2026-10-07T10:26:00-04:00"
+            ],
+            "extreme_tie_count": 1,
+            "first_later_equal_touch": null,
+            "first_later_strict_close": null,
+            "first_later_strict_wick": null,
+            "interval_extreme_unbreached_through_decision": true,
+            "penetration_bar_is_interval_extreme": true,
+            "post_reclaim_minutes": 2,
+            "sweep_minutes": 1
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Select protected endpoint, exact stop reference, buffer and invalidation. No symmetric rule inferred.",
+          "sections": [
+            482
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "reviewer_rationale": {
+          "evidence": null,
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Record reviewer rationale only after resolving selected source evidence; retain blank manual queue.",
+          "sections": [
+            477,
+            480,
+            481
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "smt_aligned_with_htf_direction": {
+          "evidence": {
+            "one_sided_close": 0,
+            "one_sided_wick": 0
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Requires both a source-selected HTF direction and external SMT; no alignment assigned.",
+          "sections": [
+            476,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "source_audio_timestamp": {
+          "evidence": {
+            "auto_captions": true,
+            "independent_audio_verified": false
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Independently verify relevant audio span and terminology; captions alone are not audio certification.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "source_frame_reference": {
+          "evidence": {
+            "local_case_charts": 2,
+            "source_frames_indexed": true
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Independent visual adjudication linking original source examples to the case; local charts are not original source frames.",
+          "sections": [
+            476,
+            482
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "structure_break_and_poi_fvg_reaction": {
+          "evidence": {
+            "clean_exit": 1,
+            "close_after_clean_exit": 1,
+            "contacts": 12,
+            "new_close": 1,
+            "preexisting_aligned_intact": 1
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Select relevant POI and causal structure; no clean comparator or missing comparator proves source pass/fail.",
+          "sections": [
+            481
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        }
+      },
+      "historical_variant": null,
+      "original_decision_et": "2026-10-07T10:28:00-04:00",
+      "priority": "A",
+      "priority_basis": "detailed geometry supports focused source comparison",
+      "review_status": "pending",
+      "trading_date": "2026-10-07"
+    },
+    {
+      "direction": "long",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "fields": {
+        "exclude_other_mentor_failed_bos_rule": {
+          "evidence": {
+            "other_mentor_failed_bos_distinct": true
+          },
+          "historical_anchors": [
+            "high"
+          ],
+          "missing": "Historical attribution supported; case-specific exclusion and definitive 2026 scope not adjudicated.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "external_liquidity_swing": {
+          "evidence": {
+            "origin_records": 1,
+            "reconstructed": true,
+            "reference_name": "prev_day_low"
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Verify prior-week calendar/coverage and level where needed; identify source-selected external swing rather than range boundary.",
+          "sections": [
+            475,
+            480
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "htf_direction_evidence": {
+          "evidence": {
+            "geometry": "bearish_close_below_prior_low",
+            "prewindow_context": "complete"
+          },
+          "historical_anchors": [
+            "low",
+            "smt"
+          ],
+          "missing": "Select source-defined HTF trend/Daily Bias at original cutoff; distinguish historical geometry from 2026 rule.",
+          "sections": [
+            477,
+            484
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "liquidity_objective_and_smt_expiry": {
+          "evidence": null,
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Select intended objective before deciding SMT expiry; separate expiry from protected-swing invalidation.",
+          "sections": [
+            476,
+            481
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "nq_es_smt_at_external_swing": {
+          "evidence": {
+            "exact": 11,
+            "newly_pairable": 2,
+            "one_sided_close": 0,
+            "one_sided_wick": 1,
+            "records": 21,
+            "swept_origin_matches": 1,
+            "swept_origin_pairable": 0,
+            "unpaired": 8
+          },
+          "historical_anchors": [
+            "smt"
+          ],
+          "missing": "Confirm original NQ/ES instruments, same-swing identity, timeframe and whether divergence is at selected external liquidity.",
+          "sections": [
+            478,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "protected_high_low_and_stop_reference": {
+          "evidence": {
+            "extreme_available_et": [
+              "2026-10-14T08:36:00-04:00"
+            ],
+            "extreme_tie_count": 1,
+            "first_later_equal_touch": null,
+            "first_later_strict_close": "2026-10-14T08:39:00-04:00",
+            "first_later_strict_wick": "2026-10-14T08:38:00-04:00",
+            "interval_extreme_unbreached_through_decision": false,
+            "penetration_bar_is_interval_extreme": true,
+            "post_reclaim_minutes": 11,
+            "sweep_minutes": 1
+          },
+          "historical_anchors": [
+            "low"
+          ],
+          "missing": "Select protected endpoint, exact stop reference, buffer and invalidation. No symmetric rule inferred.",
+          "sections": [
+            484
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        },
+        "reviewer_rationale": {
+          "evidence": null,
+          "historical_anchors": [
+            "low",
+            "smt"
+          ],
+          "missing": "Record reviewer rationale only after resolving selected source evidence; retain blank manual queue.",
+          "sections": [
+            477,
+            480,
+            481
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "smt_aligned_with_htf_direction": {
+          "evidence": {
+            "one_sided_close": 0,
+            "one_sided_wick": 1
+          },
+          "historical_anchors": [
+            "high",
+            "smt"
+          ],
+          "missing": "Requires both a source-selected HTF direction and external SMT; no alignment assigned.",
+          "sections": [
+            476,
+            479,
+            480
+          ],
+          "source_decision": null,
+          "status": "dependency_open"
+        },
+        "source_audio_timestamp": {
+          "evidence": {
+            "auto_captions": true,
+            "independent_audio_verified": false
+          },
+          "historical_anchors": [
+            "low",
+            "smt"
+          ],
+          "missing": "Independently verify relevant audio span and terminology; captions alone are not audio certification.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "source_frame_reference": {
+          "evidence": {
+            "local_case_charts": 0,
+            "source_frames_indexed": true
+          },
+          "historical_anchors": [
+            "low",
+            "smt"
+          ],
+          "missing": "Independent visual adjudication linking original source examples to the case; local charts are not original source frames.",
+          "sections": [
+            476
+          ],
+          "source_decision": null,
+          "status": "historical_source_only"
+        },
+        "structure_break_and_poi_fvg_reaction": {
+          "evidence": {
+            "clean_exit": 0,
+            "close_after_clean_exit": 0,
+            "contacts": 0,
+            "new_close": 0,
+            "preexisting_aligned_intact": 0
+          },
+          "historical_anchors": [
+            "low"
+          ],
+          "missing": "Select relevant POI and causal structure; no clean comparator or missing comparator proves source pass/fail.",
+          "sections": [
+            481
+          ],
+          "source_decision": null,
+          "status": "technical_evidence"
+        }
+      },
+      "historical_variant": {
+        "clean_poi_count": 0,
+        "cutoff_et": "2026-10-14T08:47:00-04:00",
+        "distinct_from_original": false,
+        "episode_count": 5,
+        "ifvg_timeframe": 1,
+        "scope": "historical checklist comparator only; not merged into original case fields",
+        "sections": [
+          484,
+          485,
+          486,
+          487,
+          488
+        ],
+        "stop_reference_count": 5,
+        "unreached_objectives": 13
+      },
+      "original_decision_et": "2026-10-14T08:47:00-04:00",
+      "priority": "B",
+      "priority_basis": "missing comparator or coverage; keep unresolved",
+      "review_status": "pending",
+      "trading_date": "2026-10-14"
+    }
+  ],
+  "inputs": {
+    "fede_protected_low_checklist_section484_2026-12-13.json": "eb3da319039764022e07df5477a0c4860ac72dbedf4638fdbfdd3a1864aea948",
+    "fede_protected_low_objective_ladder_section487_2026-12-13.json": "41668a5a47c0b595e6b8777379b6dcf04b90ccdccedbe993432750d242bd88a2",
+    "fede_protected_low_own_clock_section485_2026-12-13.json": "574612fde73b5d7963404f0df85a4a627d42f3ec493c2883b2c246e8e24d3f51",
+    "fede_protected_low_path_lifecycle_section486_2026-12-13.json": "d31bba31fe8198088e5dd169c9631d97d001896eabba4c38e37018fd82d85cec",
+    "fede_protected_low_risk_geometry_section488_2026-12-13.json": "fd0b30762824fa45c2bb09789d11284e226da4e396ee14de8723ddd4601cc8f3",
+    "fede_protected_swing_data_readiness_section477_2026-12-13.json": "058a2f24ade651d3326755e1af05c9fbff9c1eb33c4a7fdc114414187162c60b",
+    "fede_protected_swing_endpoint_section482_2026-12-13.json": "9f6579d5847841aba7e0099dac590ff2ad6458622cdcdbcd7de7bc8fdd6380b9",
+    "fede_protected_swing_objective_context_section483_2026-12-13.json": "f9620dbdf833273d30098d2a7d85dbec7f18c59c003753d3e37643754f0a4eec",
+    "fede_protected_swing_packet_section475_2026-12-13.json": "6f35af6c5c6f069cd2c38058d0e034e19e6e1e9fa7f005db1c4d354ed6ad5cf0",
+    "fede_protected_swing_pair_geometry_section478_2026-12-13.json": "035faff247f55705f6ffe221a8b19b617a886df3ba3895d82ae8dd750333a143",
+    "fede_protected_swing_pair_lifecycle_section479_2026-12-13.json": "6f45f5cec158363f978d1acf36bcccb74361f20c7af4f4e6e149ca6b69b42cf3",
+    "fede_protected_swing_range_context_section480_2026-12-13.json": "a6b7b7f8f3530578545674a06458131a82d8dde56e8093a54b7f3eb8581aa100",
+    "fede_protected_swing_sequence_section481_2026-12-13.json": "d54cff13d90fe9114c14332c1c2881da3820ce026698fffbcdaf86faaf869a8b",
+    "fede_protected_swing_source_crosswalk_section476_2026-12-13.json": "c3e05ddb013b8745c7206e934b11c7a37d3131483631b3a99ae3524fb389d8d5"
+  },
+  "limitations": [
+    "Read-only closure index over sections 475-488; no new source viewing or audio verification.",
+    "Evidence statuses and priorities organize manual review, not a model gate or trade recommendation.",
+    "Alternative July 2m cutoff not substituted for original 5m case. All 66 original manual fields remain blank.",
+    "No source selector certified, no native data authenticated, no G1/G2 closure."
+  ],
+  "live_orders": 0,
+  "queue_sha256": "1daf4655a56c6144fce49398731237457fd5399f99c960ca7ae24503fad935bc",
+  "section": 489,
+  "source_index": {
+    "high": {
+      "role": "historical bearish example; SMT expiry separate",
+      "spans": [
+        "15:30-16:41",
+        "17:12-18:05"
+      ],
+      "video_id": "l568b_-taTY"
+    },
+    "low": {
+      "role": "historical bullish checklist; negative no-sweep example",
+      "spans": [
+        "15:00-16:00",
+        "21:30-22:10"
+      ],
+      "video_id": "1lyqcNHUeo8"
+    },
+    "smt": {
+      "role": "historical HTF/external liquidity and abstention",
+      "spans": [
+        "20:19-21:46"
+      ],
+      "video_id": "IBQs-wdBQ6g"
+    }
+  },
+  "summary": {
+    "cases": 6,
+    "distinct_earlier_cutoffs": 1,
+    "field_statuses": {
+      "context_only": 4,
+      "coverage_gap": 1,
+      "dependency_open": 16,
+      "historical_source_only": 18,
+      "technical_evidence": 27
+    },
+    "historical_alternatives": 2,
+    "original_fields": 66,
+    "priority_A": 3,
+    "priority_B": 3,
+    "source_adjudications": 0
+  },
+  "trade_signals": 0
+}
