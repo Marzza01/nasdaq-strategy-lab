@@ -1,0 +1,910 @@
+{
+  "section": 429,
+  "source_video_id": "IzV6U0RjU7k",
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "frame_sha256": {
+    "section388/frame_1184.jpg": "96cc933fa6ce8cda9f35bfc981f1895857ccc25106de5a39264f57a6bb07ef19",
+    "section390/example_993.jpg": "be880386c93338c39cfd4323bf87d808a7f8984a6a1f125288aa0193acdaecc4"
+  },
+  "parent_visual_sha256": "33ce2ee5fec2759c3aeef68ccf5d8ac6e1f519a8582971e964bde8176eb12cac",
+  "parent_path_sha256": "5d4ec4cf69d0badae5794b778b4dbabf3ed082520d37730f366223b1397e11ff",
+  "source_framework_sha256": "c0638001d8cf7ed2dad52a1af83c8ed559e915c12eef931a0506de54aa5cd122",
+  "results": {
+    "NQ": {
+      "17": {
+        "day": 17,
+        "cut": "2026-08-17T13:33:00+00:00",
+        "prefix_sha256": "274e6c887faf48b976f0b04f9b859c7f4cc3acf939c51d5bd92141be26541e61",
+        "minutes": 933,
+        "highs_narrated": 2,
+        "opening_high_price_groups": 4,
+        "opening_high_reference_groups": [
+          {
+            "first_penetration": "2026-08-17T13:31:00+00:00",
+            "state": "outside_close",
+            "references": [
+              {
+                "id": "0453f39d2b403e8f4e2246d133c03763fb2ff418d7e2fc00651e74dce401bf1b",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-17T12:28:00+00:00",
+                "available": "2026-08-17T12:30:00+00:00"
+              }
+            ],
+            "reclaim_at": "2026-08-17T13:32:00+00:00"
+          },
+          {
+            "first_penetration": "2026-08-17T13:31:00+00:00",
+            "state": "outside_close",
+            "references": [
+              {
+                "id": "c65b1d7af0b92cb5186f3a69cb350a27e0c98b4d066092d750d7609b00b72b5a",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-17T12:30:00+00:00",
+                "available": "2026-08-17T12:32:00+00:00"
+              }
+            ],
+            "reclaim_at": "2026-08-17T13:32:00+00:00"
+          },
+          {
+            "first_penetration": "2026-08-17T13:31:00+00:00",
+            "state": "outside_close",
+            "references": [
+              {
+                "id": "994fb95476eacce5d7b78595101293a51f8c11d92b7e369993ff5d966141cb79",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-17T12:34:00+00:00",
+                "available": "2026-08-17T12:36:00+00:00"
+              }
+            ],
+            "reclaim_at": "2026-08-17T13:33:00+00:00"
+          },
+          {
+            "first_penetration": "2026-08-17T13:31:00+00:00",
+            "state": "outside_close",
+            "references": [
+              {
+                "id": "8e50566c21f29887ac1e480c3434e796f4cfd87c3ae669d14f3f80cd742db518",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-17T13:27:00+00:00",
+                "available": "2026-08-17T13:29:00+00:00"
+              },
+              {
+                "id": "816a82f04739ac7fb3630b25c97ca2726cfc88d3b0b1f2883c138b20da3038f7",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-17T13:27:00+00:00",
+                "available": "2026-08-17T13:30:00+00:00"
+              }
+            ],
+            "reclaim_at": "2026-08-17T13:33:00+00:00"
+          }
+        ],
+        "prior_high_groups": 4,
+        "parent_poi_candidates": [
+          {
+            "id": "282211f14bb60fc96d2c8978789dfc06863edf797a64a2c274abdbb552d0117e",
+            "tf": 5,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "available": "2026-08-17T12:35:00+00:00",
+            "contact": "2026-08-17T13:31:00+00:00",
+            "wick": null,
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": true,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "047185a6e80f7707993ece9a6a61b2fe16d739312aa6a00e0d4c20aca820ce19",
+            "tf": 30,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "available": "2026-08-17T13:00:00+00:00",
+            "contact": "2026-08-17T13:31:00+00:00",
+            "wick": null,
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": true,
+            "contact_before_trigger": true
+          }
+        ],
+        "strict_close_intact_parent_count": 2,
+        "wick_intact_parent_count": 2,
+        "current_strict_close_gap_count": 2,
+        "current_strict_close_gap_formations": [
+          "2026-08-17T13:26:00+00:00",
+          "2026-08-17T13:31:00+00:00"
+        ],
+        "conditional_gap": {
+          "id": "97e6cc7f52ee23d43d246c4c44a2cc3fb3b3a51a8d1c5bf26be2d5bb398cbdc7",
+          "formation": "2026-08-17T13:31:00+00:00",
+          "available": "2026-08-17T13:32:00+00:00",
+          "first_wick": "2026-08-17T13:33:00+00:00",
+          "first_close": "2026-08-17T13:33:00+00:00"
+        },
+        "visually_supported_parent_comparator": {
+          "id": "047185a6e80f7707993ece9a6a61b2fe16d739312aa6a00e0d4c20aca820ce19",
+          "tf": 30,
+          "formation": "2026-08-17T12:30:00+00:00",
+          "available": "2026-08-17T13:00:00+00:00",
+          "contact": "2026-08-17T13:31:00+00:00",
+          "wick": null,
+          "close": null,
+          "strict_close_intact": true,
+          "wick_intact": true,
+          "contact_before_trigger": true
+        },
+        "illustrated_target_comparator": {
+          "bar": "2026-08-17T12:49:00+00:00",
+          "refs": [
+            "13b3bb738c6bbf05ac2809cb5a04cff87e50c403e1819d47f9a8dc07af2c251f",
+            "2a86d4501e260c9ef27150ce43c7ccc8973e6e9a6d0cd9daa00a22691e22307e"
+          ],
+          "distance_ticks": 102,
+          "strict_breach_unobserved": true,
+          "exact_touch_unobserved": true
+        },
+        "conditional_sequence": {
+          "penetration_before_or_same_contact": 4,
+          "contact_before_gap_available": true,
+          "gap_available_before_close": true,
+          "close_below_poi": true,
+          "intrabar_order_certified": false
+        },
+        "source_conditions": {
+          "opening_manipulation": "geometry_observed_not_source_selection",
+          "liquidity_selection": "unresolved_exact_reference",
+          "poi_reaction": "conditional_visual_match",
+          "ifvg_invalidation": "conditional_gap_reproduced",
+          "path_clarity": "conditional_path_not_universal",
+          "target_selection": "conditional_reference",
+          "htf_context_reviewed": "unresolved_source_hierarchy"
+        },
+        "source_original_30s_available": false,
+        "source_feed_authenticated": false,
+        "source_model_certified": false,
+        "source_trade_reproduced": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false,
+        "case_sha256": "0ccde1301a8cd3d8b53591323b9e79d534ecf7e94b310a6821976f6810e83402"
+      },
+      "20": {
+        "day": 20,
+        "cut": "2026-08-20T13:41:00+00:00",
+        "prefix_sha256": "dab213860d8169ee2c305ed971a85511c770208e19d5bd3dbd4081b32aab768b",
+        "minutes": 941,
+        "highs_narrated": 1,
+        "opening_high_price_groups": 6,
+        "opening_high_reference_groups": [
+          {
+            "first_penetration": "2026-08-20T13:38:00+00:00",
+            "state": "strict_inside_close",
+            "references": [
+              {
+                "id": "c424531341064d91ad1e6675b5087ff8663e11e20495d88e63d74af8654754d1",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T11:23:00+00:00",
+                "available": "2026-08-20T11:25:00+00:00"
+              },
+              {
+                "id": "b0e7567063be36eb5aeec4559e912ed6591e3ca19c85d924b38c5af6760afc25",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-20T11:23:00+00:00",
+                "available": "2026-08-20T11:26:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          },
+          {
+            "first_penetration": "2026-08-20T13:36:00+00:00",
+            "state": "strict_inside_close",
+            "references": [
+              {
+                "id": "a1da2e1b969257d3e479407dc47c33ac03a81db92535538c6db3bf806a719c98",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T11:40:00+00:00",
+                "available": "2026-08-20T11:42:00+00:00"
+              },
+              {
+                "id": "fdc885b57949cabdeb4729b1223cf24d03af6214bbda7434adc6eaa5adabfea4",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-20T11:40:00+00:00",
+                "available": "2026-08-20T11:43:00+00:00"
+              },
+              {
+                "id": "2ca92380f856e5dbb4aa3b299cf6c903c2a52387c75175685821416190ccc917",
+                "tf": 5,
+                "width": 1,
+                "bar": "2026-08-20T11:40:00+00:00",
+                "available": "2026-08-20T11:50:00+00:00"
+              },
+              {
+                "id": "5146f3a9f0edb889704ecb08050dae7e716b556a085f48515facf5796aa2ce1c",
+                "tf": 5,
+                "width": 2,
+                "bar": "2026-08-20T11:40:00+00:00",
+                "available": "2026-08-20T11:55:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          },
+          {
+            "first_penetration": "2026-08-20T13:32:00+00:00",
+            "state": "outside_close",
+            "references": [
+              {
+                "id": "db1fdf20e7d8da86030059019621eb242762ff85e4ba71ccf650e397797a9af3",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T11:51:00+00:00",
+                "available": "2026-08-20T11:53:00+00:00"
+              },
+              {
+                "id": "4f9b06a3072516b825e01ab2cbc97ed8eb82df1cc6484c3cfb3458eae3ea49ce",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-20T11:51:00+00:00",
+                "available": "2026-08-20T11:54:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          },
+          {
+            "first_penetration": "2026-08-20T13:31:00+00:00",
+            "state": "strict_inside_close",
+            "references": [
+              {
+                "id": "3c0185dfa574982218bcd3081aeb399ddad90850c564c84c10bb5af426a66bae",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T12:01:00+00:00",
+                "available": "2026-08-20T12:03:00+00:00"
+              },
+              {
+                "id": "a01421d4ab63a578dedbcc5fb16cddec759756ef44157d2776544c17caa40cf7",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-20T12:01:00+00:00",
+                "available": "2026-08-20T12:04:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          },
+          {
+            "first_penetration": "2026-08-20T13:31:00+00:00",
+            "state": "strict_inside_close",
+            "references": [
+              {
+                "id": "bdce062a0c11a2374430e1a15285c0f317d6dc371549c672e7f14934518a05a4",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T13:04:00+00:00",
+                "available": "2026-08-20T13:06:00+00:00"
+              },
+              {
+                "id": "5793f5bf3850db96073858e686b9fb319a72d29a744faf753788be2e5b1cd3aa",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-20T13:04:00+00:00",
+                "available": "2026-08-20T13:07:00+00:00"
+              },
+              {
+                "id": "89b5128527a13e04942a518652bcf8c4f047b301a173a30fd076ae1c6612d109",
+                "tf": 5,
+                "width": 1,
+                "bar": "2026-08-20T13:00:00+00:00",
+                "available": "2026-08-20T13:10:00+00:00"
+              },
+              {
+                "id": "79ec7f5ace494560df93e17c539a18ac5b426f8a990b2373425e279e462be5b8",
+                "tf": 5,
+                "width": 2,
+                "bar": "2026-08-20T13:00:00+00:00",
+                "available": "2026-08-20T13:15:00+00:00"
+              },
+              {
+                "id": "e470a0b913293accee5b865b042262b9567dba06b6ed5727ed2f752fa243b45a",
+                "tf": 15,
+                "width": 1,
+                "bar": "2026-08-20T13:00:00+00:00",
+                "available": "2026-08-20T13:30:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          },
+          {
+            "first_penetration": "2026-08-20T13:31:00+00:00",
+            "state": "strict_inside_close",
+            "references": [
+              {
+                "id": "f05f7f269f92e98903783cec612a66f4f5ae7b3b6efcedad4cead08154cd5910",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T13:25:00+00:00",
+                "available": "2026-08-20T13:27:00+00:00"
+              },
+              {
+                "id": "3cc763bae648e8fcfeac3c6b305f306b99641ea0f83d1014c179ebf1687a9dc7",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-20T13:25:00+00:00",
+                "available": "2026-08-20T13:28:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          }
+        ],
+        "prior_high_groups": 6,
+        "parent_poi_candidates": [
+          {
+            "id": "0421e84fa3bd1e73f4f2c8381dba6eae6a05e300cb878eb108e4eda013b357c9",
+            "tf": 5,
+            "formation": "2026-08-20T11:25:00+00:00",
+            "available": "2026-08-20T11:30:00+00:00",
+            "contact": "2026-08-20T13:36:00+00:00",
+            "wick": "2026-08-20T13:38:00+00:00",
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": false,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "f1119f58d43acf4cae19b1c3e51db58c52ceb8db810482a959ec4778514ef6c5",
+            "tf": 5,
+            "formation": "2026-08-20T11:50:00+00:00",
+            "available": "2026-08-20T11:55:00+00:00",
+            "contact": "2026-08-20T13:32:00+00:00",
+            "wick": "2026-08-20T13:32:00+00:00",
+            "close": "2026-08-20T13:32:00+00:00",
+            "strict_close_intact": false,
+            "wick_intact": false,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "47a309a078e8e774a0e4871f30fed352dec90174d63850cb442f824ac97416fd",
+            "tf": 15,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "available": "2026-08-20T11:45:00+00:00",
+            "contact": "2026-08-20T13:36:00+00:00",
+            "wick": "2026-08-20T13:37:00+00:00",
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": false,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "a5cd656f5e681c15b54777130eac15971c67f26b23251f7ed4f10ffc30155c0e",
+            "tf": 15,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "available": "2026-08-20T12:15:00+00:00",
+            "contact": "2026-08-20T13:31:00+00:00",
+            "wick": "2026-08-20T13:32:00+00:00",
+            "close": "2026-08-20T13:32:00+00:00",
+            "strict_close_intact": false,
+            "wick_intact": false,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "0fb20aff04d47e97419c4d27db7551a4f34a9f759f6532e63d95823575fa4175",
+            "tf": 30,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "available": "2026-08-20T12:00:00+00:00",
+            "contact": "2026-08-20T13:36:00+00:00",
+            "wick": null,
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": true,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "2d1894843617f4b43d3d2ba238419e28b1fa4ebfe6f59aff6dcdd87873095ec0",
+            "tf": 30,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "available": "2026-08-20T12:30:00+00:00",
+            "contact": "2026-08-20T13:31:00+00:00",
+            "wick": "2026-08-20T13:32:00+00:00",
+            "close": "2026-08-20T13:32:00+00:00",
+            "strict_close_intact": false,
+            "wick_intact": false,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "8122d699c6491b64c273a8b6003d3dd922ae2423adcfd7af84a403ab49f6aa44",
+            "tf": 60,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "available": "2026-08-20T13:00:00+00:00",
+            "contact": "2026-08-20T13:31:00+00:00",
+            "wick": null,
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": true,
+            "contact_before_trigger": true
+          }
+        ],
+        "strict_close_intact_parent_count": 4,
+        "wick_intact_parent_count": 2,
+        "current_strict_close_gap_count": 1,
+        "current_strict_close_gap_formations": [
+          "2026-08-20T13:36:00+00:00"
+        ],
+        "conditional_gap": {
+          "id": "1fb17d0c361cba91ae47a294f9b5fc69c26f9ffa1cdc73b5c5e295fd441a5a62",
+          "formation": "2026-08-20T13:36:00+00:00",
+          "available": "2026-08-20T13:37:00+00:00",
+          "first_wick": "2026-08-20T13:41:00+00:00",
+          "first_close": "2026-08-20T13:41:00+00:00"
+        },
+        "visually_supported_parent_comparator": null,
+        "illustrated_target_comparator": null,
+        "conditional_sequence": null,
+        "source_conditions": {
+          "opening_manipulation": "geometry_observed_not_source_selection",
+          "liquidity_selection": "unresolved_exact_reference",
+          "poi_reaction": "unresolved_parent",
+          "ifvg_invalidation": "conditional_gap_reproduced",
+          "path_clarity": "conditional_path_not_universal",
+          "target_selection": "unresolved_exact_target",
+          "htf_context_reviewed": "unresolved_source_hierarchy"
+        },
+        "source_original_30s_available": false,
+        "source_feed_authenticated": false,
+        "source_model_certified": false,
+        "source_trade_reproduced": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false,
+        "case_sha256": "6cb54e06ef49013c51ae007b44d27b079138e19d051f27574f836f6b60adc66e"
+      }
+    },
+    "MNQ": {
+      "17": {
+        "day": 17,
+        "cut": "2026-08-17T13:33:00+00:00",
+        "prefix_sha256": "fa990ceca89faac8e0bcb12f96b5315e253f9973f6b755631b3ca3179c2387d3",
+        "minutes": 933,
+        "highs_narrated": 2,
+        "opening_high_price_groups": 3,
+        "opening_high_reference_groups": [
+          {
+            "first_penetration": "2026-08-17T13:31:00+00:00",
+            "state": "outside_close",
+            "references": [
+              {
+                "id": "2ff3fd448e6d8d1aa0f359c6aa8cdb450852cf147b9446d0117adbfb2488aa48",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-17T12:30:00+00:00",
+                "available": "2026-08-17T12:32:00+00:00"
+              }
+            ],
+            "reclaim_at": "2026-08-17T13:32:00+00:00"
+          },
+          {
+            "first_penetration": "2026-08-17T13:31:00+00:00",
+            "state": "outside_close",
+            "references": [
+              {
+                "id": "2ee2baddaddeb1119ff8c82e933d3b290ed35b726a4d5a4aa89f548eed8a6c4b",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-17T12:34:00+00:00",
+                "available": "2026-08-17T12:36:00+00:00"
+              }
+            ],
+            "reclaim_at": "2026-08-17T13:33:00+00:00"
+          },
+          {
+            "first_penetration": "2026-08-17T13:31:00+00:00",
+            "state": "outside_close",
+            "references": [
+              {
+                "id": "1f44eb2b9183b62812a680ff9a57eb95cfca2e217a7c0d3b050c0bbc151144e8",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-17T13:27:00+00:00",
+                "available": "2026-08-17T13:29:00+00:00"
+              },
+              {
+                "id": "813a65f670e97f382ce1b9343b18bd19b34d802b00e33238fb24036f1c16d822",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-17T13:27:00+00:00",
+                "available": "2026-08-17T13:30:00+00:00"
+              }
+            ],
+            "reclaim_at": "2026-08-17T13:33:00+00:00"
+          }
+        ],
+        "prior_high_groups": 3,
+        "parent_poi_candidates": [
+          {
+            "id": "0763350b4a5466ec6efbdb1094682a453979d5257efcc710fba579733efba4be",
+            "tf": 5,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "available": "2026-08-17T12:35:00+00:00",
+            "contact": "2026-08-17T13:31:00+00:00",
+            "wick": null,
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": true,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "6a74a690ac00665a5789a75ea5397fb4cc6950a9e775e1e6c486d5fe5785f8a8",
+            "tf": 30,
+            "formation": "2026-08-17T12:30:00+00:00",
+            "available": "2026-08-17T13:00:00+00:00",
+            "contact": "2026-08-17T13:31:00+00:00",
+            "wick": null,
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": true,
+            "contact_before_trigger": true
+          }
+        ],
+        "strict_close_intact_parent_count": 2,
+        "wick_intact_parent_count": 2,
+        "current_strict_close_gap_count": 2,
+        "current_strict_close_gap_formations": [
+          "2026-08-17T13:26:00+00:00",
+          "2026-08-17T13:31:00+00:00"
+        ],
+        "conditional_gap": {
+          "id": "7ae6fb3e5817d0f7adab6bc5e5318e9cd02d2852f91c54908c67728f4816f888",
+          "formation": "2026-08-17T13:31:00+00:00",
+          "available": "2026-08-17T13:32:00+00:00",
+          "first_wick": "2026-08-17T13:33:00+00:00",
+          "first_close": "2026-08-17T13:33:00+00:00"
+        },
+        "visually_supported_parent_comparator": {
+          "id": "6a74a690ac00665a5789a75ea5397fb4cc6950a9e775e1e6c486d5fe5785f8a8",
+          "tf": 30,
+          "formation": "2026-08-17T12:30:00+00:00",
+          "available": "2026-08-17T13:00:00+00:00",
+          "contact": "2026-08-17T13:31:00+00:00",
+          "wick": null,
+          "close": null,
+          "strict_close_intact": true,
+          "wick_intact": true,
+          "contact_before_trigger": true
+        },
+        "illustrated_target_comparator": {
+          "bar": "2026-08-17T12:49:00+00:00",
+          "refs": [
+            "13b3bb738c6bbf05ac2809cb5a04cff87e50c403e1819d47f9a8dc07af2c251f",
+            "2a86d4501e260c9ef27150ce43c7ccc8973e6e9a6d0cd9daa00a22691e22307e"
+          ],
+          "distance_ticks": 102,
+          "strict_breach_unobserved": true,
+          "exact_touch_unobserved": true
+        },
+        "conditional_sequence": {
+          "penetration_before_or_same_contact": 3,
+          "contact_before_gap_available": true,
+          "gap_available_before_close": true,
+          "close_below_poi": true,
+          "intrabar_order_certified": false
+        },
+        "source_conditions": {
+          "opening_manipulation": "geometry_observed_not_source_selection",
+          "liquidity_selection": "unresolved_exact_reference",
+          "poi_reaction": "conditional_visual_match",
+          "ifvg_invalidation": "conditional_gap_reproduced",
+          "path_clarity": "conditional_path_not_universal",
+          "target_selection": "conditional_reference",
+          "htf_context_reviewed": "unresolved_source_hierarchy"
+        },
+        "source_original_30s_available": false,
+        "source_feed_authenticated": false,
+        "source_model_certified": false,
+        "source_trade_reproduced": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false,
+        "case_sha256": "d16b78bd89a83162f3e3246db113e8b947da411c4fa7725135a1d4812dddf589"
+      },
+      "20": {
+        "day": 20,
+        "cut": "2026-08-20T13:41:00+00:00",
+        "prefix_sha256": "fb83e4f7dfbfad00cc5465d6a69ebbe3508f0070cbcd470412c3630e5fa8bb85",
+        "minutes": 941,
+        "highs_narrated": 1,
+        "opening_high_price_groups": 6,
+        "opening_high_reference_groups": [
+          {
+            "first_penetration": "2026-08-20T13:38:00+00:00",
+            "state": "strict_inside_close",
+            "references": [
+              {
+                "id": "2c359a7fb9b7553ad6586bebb64749ff317b3e3242afdbfaa04a6c92b37b8cb2",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T11:23:00+00:00",
+                "available": "2026-08-20T11:25:00+00:00"
+              },
+              {
+                "id": "7a3cf10f0c039bcee80972944b27d9de86670ca6e55f46978063de0775ee1a65",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-20T11:23:00+00:00",
+                "available": "2026-08-20T11:26:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          },
+          {
+            "first_penetration": "2026-08-20T13:36:00+00:00",
+            "state": "strict_inside_close",
+            "references": [
+              {
+                "id": "927f121031205a4cbba6a288408dfae59732beb6a4ffb5d274db5b9df819fc1d",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T11:40:00+00:00",
+                "available": "2026-08-20T11:42:00+00:00"
+              },
+              {
+                "id": "8b7aee1033372b1ec99070382bac11114185cf5e02bf2ae5666745b8af5c287c",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-20T11:40:00+00:00",
+                "available": "2026-08-20T11:43:00+00:00"
+              },
+              {
+                "id": "e77c27706f9e1053db64b573b88bd78ea1fd298e30329c568b68654cea245f68",
+                "tf": 5,
+                "width": 1,
+                "bar": "2026-08-20T11:40:00+00:00",
+                "available": "2026-08-20T11:50:00+00:00"
+              },
+              {
+                "id": "a56c770d2877b0f14995356ef9e1c9d2a13fa60b33776bf0b82f789f61ef9bed",
+                "tf": 5,
+                "width": 2,
+                "bar": "2026-08-20T11:40:00+00:00",
+                "available": "2026-08-20T11:55:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          },
+          {
+            "first_penetration": "2026-08-20T13:32:00+00:00",
+            "state": "outside_close",
+            "references": [
+              {
+                "id": "8cdcd4ea5928cf1685cd800b4936496186a845168c36a7d79976e493a7d0c83b",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T11:50:00+00:00",
+                "available": "2026-08-20T11:52:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          },
+          {
+            "first_penetration": "2026-08-20T13:31:00+00:00",
+            "state": "strict_inside_close",
+            "references": [
+              {
+                "id": "c8dc11d7bfe56b8840829a8d344b77230ce7c9d1cf2f41894f586128cb2ef97d",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T12:01:00+00:00",
+                "available": "2026-08-20T12:03:00+00:00"
+              },
+              {
+                "id": "5e8c064600ff75cb87590d9b2c07e6eed42a78bcfa8dd97af56ff0c22e4c7c7b",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-20T12:01:00+00:00",
+                "available": "2026-08-20T12:04:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          },
+          {
+            "first_penetration": "2026-08-20T13:31:00+00:00",
+            "state": "strict_inside_close",
+            "references": [
+              {
+                "id": "09f663d2f9e3a1158fa30e6c534e3f81ffec6bc47455015a0395b2b5d5b63c28",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T13:04:00+00:00",
+                "available": "2026-08-20T13:06:00+00:00"
+              },
+              {
+                "id": "c18eac851188eedaa4fa0fa55e76f494eb37701f5f2c924450a0f93d874e45d8",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-20T13:04:00+00:00",
+                "available": "2026-08-20T13:07:00+00:00"
+              },
+              {
+                "id": "e548788dd9405dee866ca804fae80135a256d01bcad7b2a1227f50effaa79653",
+                "tf": 5,
+                "width": 1,
+                "bar": "2026-08-20T13:00:00+00:00",
+                "available": "2026-08-20T13:10:00+00:00"
+              },
+              {
+                "id": "dfb5275ac0cc18f20bec2a0a3a959571f1eceaa09d3066f615580e5059484937",
+                "tf": 5,
+                "width": 2,
+                "bar": "2026-08-20T13:00:00+00:00",
+                "available": "2026-08-20T13:15:00+00:00"
+              },
+              {
+                "id": "d911ae54f108104f9ad64a76bd24753047840f99437fcaccd6bfd3ef5071d724",
+                "tf": 15,
+                "width": 1,
+                "bar": "2026-08-20T13:00:00+00:00",
+                "available": "2026-08-20T13:30:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          },
+          {
+            "first_penetration": "2026-08-20T13:31:00+00:00",
+            "state": "strict_inside_close",
+            "references": [
+              {
+                "id": "35cbd101f9a69e3aabe86ddf13ee43a946bf96338a9987c55c6edf5b759c14d4",
+                "tf": 1,
+                "width": 1,
+                "bar": "2026-08-20T13:26:00+00:00",
+                "available": "2026-08-20T13:28:00+00:00"
+              },
+              {
+                "id": "8ec8a82709d22764f5f22f1007de2b70f2e5f0d73dce21f37ae35d116c93a480",
+                "tf": 1,
+                "width": 2,
+                "bar": "2026-08-20T13:26:00+00:00",
+                "available": "2026-08-20T13:29:00+00:00"
+              }
+            ],
+            "reclaim_at": null
+          }
+        ],
+        "prior_high_groups": 6,
+        "parent_poi_candidates": [
+          {
+            "id": "0aa934243d65c6b361ce6f82ec109c20434883c30a9a7cb1b2fe0c6325fe3457",
+            "tf": 5,
+            "formation": "2026-08-20T11:25:00+00:00",
+            "available": "2026-08-20T11:30:00+00:00",
+            "contact": "2026-08-20T13:36:00+00:00",
+            "wick": "2026-08-20T13:38:00+00:00",
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": false,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "59265776e0791201e116d261ea045ad78359e4f155815022430c548683858c1e",
+            "tf": 5,
+            "formation": "2026-08-20T11:50:00+00:00",
+            "available": "2026-08-20T11:55:00+00:00",
+            "contact": "2026-08-20T13:32:00+00:00",
+            "wick": "2026-08-20T13:32:00+00:00",
+            "close": "2026-08-20T13:32:00+00:00",
+            "strict_close_intact": false,
+            "wick_intact": false,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "24a43d0077909696a83b8211a6887d4dfe5a934d3d501a168dc1fba3c194c5b7",
+            "tf": 15,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "available": "2026-08-20T11:45:00+00:00",
+            "contact": "2026-08-20T13:36:00+00:00",
+            "wick": "2026-08-20T13:37:00+00:00",
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": false,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "fa0b9e618e4c28be0e3aa64603227367d7057677b122a7c257514e202eebecb9",
+            "tf": 15,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "available": "2026-08-20T12:15:00+00:00",
+            "contact": "2026-08-20T13:31:00+00:00",
+            "wick": "2026-08-20T13:32:00+00:00",
+            "close": "2026-08-20T13:32:00+00:00",
+            "strict_close_intact": false,
+            "wick_intact": false,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "69ab61ca9ac6e93c2234f84a76cccc1613e9c77303eedee5c602790ed0f151cd",
+            "tf": 30,
+            "formation": "2026-08-20T11:30:00+00:00",
+            "available": "2026-08-20T12:00:00+00:00",
+            "contact": "2026-08-20T13:36:00+00:00",
+            "wick": null,
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": true,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "822d8ecd9085bd0a4c1663183f260d05ad24c8fd7fea64e9903911f13816c462",
+            "tf": 30,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "available": "2026-08-20T12:30:00+00:00",
+            "contact": "2026-08-20T13:31:00+00:00",
+            "wick": "2026-08-20T13:32:00+00:00",
+            "close": "2026-08-20T13:32:00+00:00",
+            "strict_close_intact": false,
+            "wick_intact": false,
+            "contact_before_trigger": true
+          },
+          {
+            "id": "844c7728bdad3e5650f13f87ca770dcc4ed71a7301253ad3872fc4114b52d741",
+            "tf": 60,
+            "formation": "2026-08-20T12:00:00+00:00",
+            "available": "2026-08-20T13:00:00+00:00",
+            "contact": "2026-08-20T13:31:00+00:00",
+            "wick": null,
+            "close": null,
+            "strict_close_intact": true,
+            "wick_intact": true,
+            "contact_before_trigger": true
+          }
+        ],
+        "strict_close_intact_parent_count": 4,
+        "wick_intact_parent_count": 2,
+        "current_strict_close_gap_count": 1,
+        "current_strict_close_gap_formations": [
+          "2026-08-20T13:36:00+00:00"
+        ],
+        "conditional_gap": {
+          "id": "b4d029f5b602def93b5664f98801f537bf262f680aec8ccd0a8c6dc39e3e73d0",
+          "formation": "2026-08-20T13:36:00+00:00",
+          "available": "2026-08-20T13:37:00+00:00",
+          "first_wick": "2026-08-20T13:41:00+00:00",
+          "first_close": "2026-08-20T13:41:00+00:00"
+        },
+        "visually_supported_parent_comparator": null,
+        "illustrated_target_comparator": null,
+        "conditional_sequence": null,
+        "source_conditions": {
+          "opening_manipulation": "geometry_observed_not_source_selection",
+          "liquidity_selection": "unresolved_exact_reference",
+          "poi_reaction": "unresolved_parent",
+          "ifvg_invalidation": "conditional_gap_reproduced",
+          "path_clarity": "conditional_path_not_universal",
+          "target_selection": "unresolved_exact_target",
+          "htf_context_reviewed": "unresolved_source_hierarchy"
+        },
+        "source_original_30s_available": false,
+        "source_feed_authenticated": false,
+        "source_model_certified": false,
+        "source_trade_reproduced": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false,
+        "case_sha256": "5e41b2bd5f292a86835bec507576924d87641ec3c2a2c1cb2e145f394ec685db"
+      }
+    }
+  },
+  "distinct_source_cases": 2,
+  "correlated_feeds_not_independent": true,
+  "scope": "source-case regression, not universal decision or independent performance validation",
+  "source_selector_certified": false,
+  "source_model_certified": false,
+  "official_results_changed": false,
+  "execution_authorized": false
+}
