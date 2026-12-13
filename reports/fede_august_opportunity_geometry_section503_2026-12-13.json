@@ -1,0 +1,1515 @@
+{
+  "backtest_trades": 0,
+  "execution_authorized": false,
+  "limitations": [
+    "Actual exposed MNQ minute archive; all opportunity declarations and binding times are synthetic, not source adjudications.",
+    "Explicit market identity is caller supplied, not authenticated; geometry at event or knowledge is retrospective unless binding known at that instant.",
+    "Only M1/M2 minute geometry binding supported; M3 remains unbound, not reconstructed from minutes.",
+    "No source rule that invalidation requires reverse close; diagnostics only. No automatic opportunity, execution, budget or expiry inference."
+  ],
+  "live_orders": 0,
+  "parent_sha256": "48571b4822298853173c0a9f80b97beb7070273ebdaa26a6df1f4092507fc1f8",
+  "scenarios": [
+    {
+      "name": "no_declarations",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [],
+        "review_sha256": "802b7077338f9762133f3fb39fef4fa7a2aa6fd5f0d30dd1da2d061e056c2d2e",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": null,
+        "trade_signal": false,
+        "visible_ledger_sha256": "b1bfaa6fe4f39b829d92d32d396933b30bfd95e2fb13089bf685565c44c879bf"
+      }
+    },
+    {
+      "name": "observed",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [
+          {
+            "binding": {
+              "evidence_ref": "synthetic binding",
+              "formation": "2026-08-19T13:44:00+00:00",
+              "known_at": "2026-08-19T13:45:00+00:00",
+              "model": "M2",
+              "opportunity_id": "b",
+              "side": -1
+            },
+            "declared_latest_state": "observed",
+            "geometry_at_cut": {
+              "completed_through": "2026-08-19T13:50:00+00:00",
+              "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+              "first_inversion_close": "2026-08-19T13:47:00+00:00",
+              "first_reinversion_close": null,
+              "first_reverse_close": null,
+              "geometry_sha256": "95d212737c3e29aadb093f2660bfdb9a2f2bc40347e1796d58e4bf47fecab1dd",
+              "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+              "status": "historical"
+            },
+            "model": "M2",
+            "opportunity_id": "b",
+            "transitions": [
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "observed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:45:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:45:00+00:00"
+              }
+            ]
+          }
+        ],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [],
+        "review_sha256": "4d0b1dd74fdc7e51412f2296b6659f97f6f9045af044ce0512168d67efd74915",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": null,
+        "trade_signal": false,
+        "visible_ledger_sha256": "0e48afe82f1954d6ae6684e8223360e9b46e5b56602979c8bb94e05dcc8b206b"
+      }
+    },
+    {
+      "name": "available_before_close",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [
+          {
+            "binding": {
+              "evidence_ref": "synthetic binding",
+              "formation": "2026-08-19T13:44:00+00:00",
+              "known_at": "2026-08-19T13:45:00+00:00",
+              "model": "M2",
+              "opportunity_id": "b",
+              "side": -1
+            },
+            "declared_latest_state": "available",
+            "geometry_at_cut": {
+              "completed_through": "2026-08-19T13:50:00+00:00",
+              "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+              "first_inversion_close": "2026-08-19T13:47:00+00:00",
+              "first_reinversion_close": null,
+              "first_reverse_close": null,
+              "geometry_sha256": "95d212737c3e29aadb093f2660bfdb9a2f2bc40347e1796d58e4bf47fecab1dd",
+              "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+              "status": "historical"
+            },
+            "model": "M2",
+            "opportunity_id": "b",
+            "transitions": [
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "observed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:45:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:45:00+00:00"
+              },
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "available",
+                "diagnostic_flags": [
+                  "strict_inversion_not_observed_at_available_event"
+                ],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:46:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:46:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "63050406f441dec284ac30cde6ac967252180202c78ec48179cee288a5d38272",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:46:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "63050406f441dec284ac30cde6ac967252180202c78ec48179cee288a5d38272",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:46:00+00:00"
+              }
+            ]
+          }
+        ],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [],
+        "review_sha256": "4739dc01761f3dea4752bc0c66229c0c42074f0a49637c79431cb645d4b0484a",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": null,
+        "trade_signal": false,
+        "visible_ledger_sha256": "b62478d9057cf52a00a8af77252f84899709f95c1627b1398c21cb1177f6e2ef"
+      }
+    },
+    {
+      "name": "available_at_close",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [
+          {
+            "binding": {
+              "evidence_ref": "synthetic binding",
+              "formation": "2026-08-19T13:44:00+00:00",
+              "known_at": "2026-08-19T13:45:00+00:00",
+              "model": "M2",
+              "opportunity_id": "b",
+              "side": -1
+            },
+            "declared_latest_state": "available",
+            "geometry_at_cut": {
+              "completed_through": "2026-08-19T13:50:00+00:00",
+              "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+              "first_inversion_close": "2026-08-19T13:47:00+00:00",
+              "first_reinversion_close": null,
+              "first_reverse_close": null,
+              "geometry_sha256": "95d212737c3e29aadb093f2660bfdb9a2f2bc40347e1796d58e4bf47fecab1dd",
+              "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+              "status": "historical"
+            },
+            "model": "M2",
+            "opportunity_id": "b",
+            "transitions": [
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "observed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:45:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:45:00+00:00"
+              },
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "available",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:47:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "known_at": "2026-08-19T13:47:00+00:00"
+              }
+            ]
+          }
+        ],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [],
+        "review_sha256": "b864797470c9380a453c974c97971eab5ae9dc5aad1cd6616f731a0ecf67b2d5",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": null,
+        "trade_signal": false,
+        "visible_ledger_sha256": "bc27e29103bf04a69fc6df0622ce0020d57d905d07dda284471ead5aee25ad65"
+      }
+    },
+    {
+      "name": "rejected",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [
+          {
+            "binding": {
+              "evidence_ref": "synthetic binding",
+              "formation": "2026-08-19T13:44:00+00:00",
+              "known_at": "2026-08-19T13:45:00+00:00",
+              "model": "M2",
+              "opportunity_id": "b",
+              "side": -1
+            },
+            "declared_latest_state": "rejected",
+            "geometry_at_cut": {
+              "completed_through": "2026-08-19T13:50:00+00:00",
+              "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+              "first_inversion_close": "2026-08-19T13:47:00+00:00",
+              "first_reinversion_close": null,
+              "first_reverse_close": null,
+              "geometry_sha256": "95d212737c3e29aadb093f2660bfdb9a2f2bc40347e1796d58e4bf47fecab1dd",
+              "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+              "status": "historical"
+            },
+            "model": "M2",
+            "opportunity_id": "b",
+            "transitions": [
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "observed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:45:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:45:00+00:00"
+              },
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "rejected",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:46:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:46:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "63050406f441dec284ac30cde6ac967252180202c78ec48179cee288a5d38272",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:46:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "63050406f441dec284ac30cde6ac967252180202c78ec48179cee288a5d38272",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:46:00+00:00"
+              }
+            ]
+          }
+        ],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [],
+        "review_sha256": "3ce06891316c77b882c9ad21784f2ce9850a25c11db595341f0a148f80f9a582",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": null,
+        "trade_signal": false,
+        "visible_ledger_sha256": "3d86e81bb11c3cb6fb05ff99b59ba22216a9cb017543061f1919b060c7bac212"
+      }
+    },
+    {
+      "name": "missed",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [
+          {
+            "binding": {
+              "evidence_ref": "synthetic binding",
+              "formation": "2026-08-19T13:44:00+00:00",
+              "known_at": "2026-08-19T13:45:00+00:00",
+              "model": "M2",
+              "opportunity_id": "b",
+              "side": -1
+            },
+            "declared_latest_state": "missed",
+            "geometry_at_cut": {
+              "completed_through": "2026-08-19T13:50:00+00:00",
+              "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+              "first_inversion_close": "2026-08-19T13:47:00+00:00",
+              "first_reinversion_close": null,
+              "first_reverse_close": null,
+              "geometry_sha256": "95d212737c3e29aadb093f2660bfdb9a2f2bc40347e1796d58e4bf47fecab1dd",
+              "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+              "status": "historical"
+            },
+            "model": "M2",
+            "opportunity_id": "b",
+            "transitions": [
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "observed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:45:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:45:00+00:00"
+              },
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "available",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:47:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "known_at": "2026-08-19T13:47:00+00:00"
+              },
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "missed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:48:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:48:00+00:00",
+                  "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "0faf7b2398a334b956debf4c2fcf063d22413ffba2864cf6afa07bb62c9ab0a0",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "historical"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:48:00+00:00",
+                  "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "0faf7b2398a334b956debf4c2fcf063d22413ffba2864cf6afa07bb62c9ab0a0",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "historical"
+                },
+                "known_at": "2026-08-19T13:48:00+00:00"
+              }
+            ]
+          }
+        ],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [],
+        "review_sha256": "e4e149d924da4afd886908ce63822b37ac3b6929fd6f110e40e86f0827d03227",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": null,
+        "trade_signal": false,
+        "visible_ledger_sha256": "3e9088ade213460647819a1841ecebb5bc22995798d81b76d91023a4ae284a26"
+      }
+    },
+    {
+      "name": "invalidated",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [
+          {
+            "binding": {
+              "evidence_ref": "synthetic binding",
+              "formation": "2026-08-19T13:44:00+00:00",
+              "known_at": "2026-08-19T13:45:00+00:00",
+              "model": "M2",
+              "opportunity_id": "b",
+              "side": -1
+            },
+            "declared_latest_state": "invalidated",
+            "geometry_at_cut": {
+              "completed_through": "2026-08-19T13:50:00+00:00",
+              "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+              "first_inversion_close": "2026-08-19T13:47:00+00:00",
+              "first_reinversion_close": null,
+              "first_reverse_close": null,
+              "geometry_sha256": "95d212737c3e29aadb093f2660bfdb9a2f2bc40347e1796d58e4bf47fecab1dd",
+              "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+              "status": "historical"
+            },
+            "model": "M2",
+            "opportunity_id": "b",
+            "transitions": [
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "observed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:45:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:45:00+00:00"
+              },
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "available",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:47:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "known_at": "2026-08-19T13:47:00+00:00"
+              },
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "invalidated",
+                "diagnostic_flags": [
+                  "reverse_close_not_observed_at_invalidated_event"
+                ],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:48:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:48:00+00:00",
+                  "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "0faf7b2398a334b956debf4c2fcf063d22413ffba2864cf6afa07bb62c9ab0a0",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "historical"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:48:00+00:00",
+                  "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "0faf7b2398a334b956debf4c2fcf063d22413ffba2864cf6afa07bb62c9ab0a0",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "historical"
+                },
+                "known_at": "2026-08-19T13:48:00+00:00"
+              }
+            ]
+          }
+        ],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [],
+        "review_sha256": "e2c1652c3a8da15787412313bb0197c933b9126f6df0317e6549a76afa457c05",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": null,
+        "trade_signal": false,
+        "visible_ledger_sha256": "9517a6e099a7637a3427d628827521ff4a4d1fc8f972fae9bafde827cb381f20"
+      }
+    },
+    {
+      "name": "taken",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [
+          {
+            "binding": {
+              "evidence_ref": "synthetic binding",
+              "formation": "2026-08-19T13:44:00+00:00",
+              "known_at": "2026-08-19T13:45:00+00:00",
+              "model": "M2",
+              "opportunity_id": "b",
+              "side": -1
+            },
+            "declared_latest_state": "taken",
+            "geometry_at_cut": {
+              "completed_through": "2026-08-19T13:50:00+00:00",
+              "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+              "first_inversion_close": "2026-08-19T13:47:00+00:00",
+              "first_reinversion_close": null,
+              "first_reverse_close": null,
+              "geometry_sha256": "95d212737c3e29aadb093f2660bfdb9a2f2bc40347e1796d58e4bf47fecab1dd",
+              "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+              "status": "historical"
+            },
+            "model": "M2",
+            "opportunity_id": "b",
+            "transitions": [
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "observed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:45:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:45:00+00:00"
+              },
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "available",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:47:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "known_at": "2026-08-19T13:47:00+00:00"
+              },
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "taken",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:48:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:48:00+00:00",
+                  "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "0faf7b2398a334b956debf4c2fcf063d22413ffba2864cf6afa07bb62c9ab0a0",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "historical"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:48:00+00:00",
+                  "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "0faf7b2398a334b956debf4c2fcf063d22413ffba2864cf6afa07bb62c9ab0a0",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "historical"
+                },
+                "known_at": "2026-08-19T13:48:00+00:00"
+              }
+            ]
+          }
+        ],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [
+          "b"
+        ],
+        "review_sha256": "48f7de9ea3d508888d619ab55dfb00d977bd1136e6e78dba31d773efebb574f6",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": true,
+        "trade_signal": false,
+        "visible_ledger_sha256": "d956b2c7b1bd845db079220dd4aa5624d5e1548e739fdcdd84a6208c652e31b0"
+      }
+    },
+    {
+      "name": "late_binding",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [
+          {
+            "binding": {
+              "evidence_ref": "synthetic binding",
+              "formation": "2026-08-19T13:44:00+00:00",
+              "known_at": "2026-08-19T13:49:00+00:00",
+              "model": "M2",
+              "opportunity_id": "b",
+              "side": -1
+            },
+            "declared_latest_state": "available",
+            "geometry_at_cut": {
+              "completed_through": "2026-08-19T13:50:00+00:00",
+              "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+              "first_inversion_close": "2026-08-19T13:47:00+00:00",
+              "first_reinversion_close": null,
+              "first_reverse_close": null,
+              "geometry_sha256": "95d212737c3e29aadb093f2660bfdb9a2f2bc40347e1796d58e4bf47fecab1dd",
+              "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+              "status": "historical"
+            },
+            "model": "M2",
+            "opportunity_id": "b",
+            "transitions": [
+              {
+                "binding_known_at_event": false,
+                "binding_known_at_knowledge": false,
+                "declared_state": "observed",
+                "diagnostic_flags": [
+                  "binding_not_known_at_event",
+                  "binding_not_known_at_event_evidence"
+                ],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:45:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:45:00+00:00"
+              },
+              {
+                "binding_known_at_event": false,
+                "binding_known_at_knowledge": false,
+                "declared_state": "available",
+                "diagnostic_flags": [
+                  "binding_not_known_at_event",
+                  "binding_not_known_at_event_evidence"
+                ],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:47:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "known_at": "2026-08-19T13:47:00+00:00"
+              }
+            ]
+          }
+        ],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [],
+        "review_sha256": "980a709822af252308e5e40115296ef99e118ed8760956d02addb00a64b2f981",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": null,
+        "trade_signal": false,
+        "visible_ledger_sha256": "bc27e29103bf04a69fc6df0622ce0020d57d905d07dda284471ead5aee25ad65"
+      }
+    },
+    {
+      "name": "prior_missed_late",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [
+          {
+            "binding": null,
+            "declared_latest_state": "missed",
+            "geometry_at_cut": null,
+            "model": "M1",
+            "opportunity_id": "a",
+            "transitions": [
+              {
+                "binding_known_at_event": false,
+                "binding_known_at_knowledge": false,
+                "declared_state": "observed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {},
+                "earlier_states_at_knowledge": {},
+                "event_at": "2026-08-19T13:31:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": null,
+                "geometry_at_knowledge": null,
+                "known_at": "2026-08-19T13:31:00+00:00"
+              },
+              {
+                "binding_known_at_event": false,
+                "binding_known_at_knowledge": false,
+                "declared_state": "available",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {},
+                "earlier_states_at_knowledge": {},
+                "event_at": "2026-08-19T13:32:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": null,
+                "geometry_at_knowledge": null,
+                "known_at": "2026-08-19T13:32:00+00:00"
+              },
+              {
+                "binding_known_at_event": false,
+                "binding_known_at_knowledge": false,
+                "declared_state": "missed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {},
+                "earlier_states_at_knowledge": {},
+                "event_at": "2026-08-19T13:33:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": null,
+                "geometry_at_knowledge": null,
+                "known_at": "2026-08-19T13:49:00+00:00"
+              }
+            ]
+          },
+          {
+            "binding": {
+              "evidence_ref": "synthetic binding",
+              "formation": "2026-08-19T13:44:00+00:00",
+              "known_at": "2026-08-19T13:45:00+00:00",
+              "model": "M2",
+              "opportunity_id": "b",
+              "side": -1
+            },
+            "declared_latest_state": "available",
+            "geometry_at_cut": {
+              "completed_through": "2026-08-19T13:50:00+00:00",
+              "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+              "first_inversion_close": "2026-08-19T13:47:00+00:00",
+              "first_reinversion_close": null,
+              "first_reverse_close": null,
+              "geometry_sha256": "95d212737c3e29aadb093f2660bfdb9a2f2bc40347e1796d58e4bf47fecab1dd",
+              "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+              "status": "historical"
+            },
+            "model": "M2",
+            "opportunity_id": "b",
+            "transitions": [
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "observed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:45:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:45:00+00:00"
+              },
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "available",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved"
+                },
+                "event_at": "2026-08-19T13:47:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "known_at": "2026-08-19T13:47:00+00:00"
+              }
+            ]
+          }
+        ],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [],
+        "review_sha256": "7561dbc058df4da5221aedd6384cf715cf526a5186caa55cf7e9940b45a07b31",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": null,
+        "trade_signal": false,
+        "visible_ledger_sha256": "c7311a315d3cf1a019d762cfc2ad3fe89ce633ad1a5974526a5ca6600c77adff"
+      }
+    },
+    {
+      "name": "explicit_prior_coverage",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [
+          "M1"
+        ],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "no_entry",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [
+          {
+            "binding": {
+              "evidence_ref": "synthetic binding",
+              "formation": "2026-08-19T13:44:00+00:00",
+              "known_at": "2026-08-19T13:45:00+00:00",
+              "model": "M2",
+              "opportunity_id": "b",
+              "side": -1
+            },
+            "declared_latest_state": "available",
+            "geometry_at_cut": {
+              "completed_through": "2026-08-19T13:50:00+00:00",
+              "first_far_strict_wick": "2026-08-19T13:48:00+00:00",
+              "first_inversion_close": "2026-08-19T13:47:00+00:00",
+              "first_reinversion_close": null,
+              "first_reverse_close": null,
+              "geometry_sha256": "95d212737c3e29aadb093f2660bfdb9a2f2bc40347e1796d58e4bf47fecab1dd",
+              "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+              "status": "historical"
+            },
+            "model": "M2",
+            "opportunity_id": "b",
+            "transitions": [
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "observed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "no_entry"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "no_entry"
+                },
+                "event_at": "2026-08-19T13:45:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:45:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": null,
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "a0bc04e7eaea42f4f412ed9246201b0ad722c731ac2709df681215675d111634",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "unobserved"
+                },
+                "known_at": "2026-08-19T13:45:00+00:00"
+              },
+              {
+                "binding_known_at_event": true,
+                "binding_known_at_knowledge": true,
+                "declared_state": "available",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "no_entry"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "no_entry"
+                },
+                "event_at": "2026-08-19T13:47:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "geometry_at_knowledge": {
+                  "completed_through": "2026-08-19T13:47:00+00:00",
+                  "first_far_strict_wick": null,
+                  "first_inversion_close": "2026-08-19T13:47:00+00:00",
+                  "first_reinversion_close": null,
+                  "first_reverse_close": null,
+                  "geometry_sha256": "14ed20b09ded23702bcc024e8331c29834a544755ec0b43d5973c3e312751c7d",
+                  "market_geometry_id": "734669eceece6adc0c78ede4b6ec1bb80f303ede1387614bf388c068dcaabc58",
+                  "status": "first_close_at_cut"
+                },
+                "known_at": "2026-08-19T13:47:00+00:00"
+              }
+            ]
+          }
+        ],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [],
+        "review_sha256": "d589c6248b12c259861cef4a2077a9a3951987a1b1efe36a3529bed58a0fafeb",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": null,
+        "trade_signal": false,
+        "visible_ledger_sha256": "e405b1aaff3a128128598e95ee21be25164e22045ddc345beb9c016bf8afa926"
+      }
+    },
+    {
+      "name": "unbound_m3",
+      "review": {
+        "backtest_trade": false,
+        "covered_scopes": [],
+        "cut": "2026-08-19T13:50:00+00:00",
+        "execution_authorized": false,
+        "format": "fede_august_opportunity_geometry/v1",
+        "geometry_does_not_assign_states": true,
+        "live_order": false,
+        "market": {
+          "feed_id": "exposed_minute_sample",
+          "instrument": "MNQ"
+        },
+        "model_states": {
+          "M1": "unresolved",
+          "M2": "unresolved",
+          "M3": "unresolved"
+        },
+        "opportunities": [
+          {
+            "binding": null,
+            "declared_latest_state": "observed",
+            "geometry_at_cut": null,
+            "model": "M3",
+            "opportunity_id": "c",
+            "transitions": [
+              {
+                "binding_known_at_event": false,
+                "binding_known_at_knowledge": false,
+                "declared_state": "observed",
+                "diagnostic_flags": [],
+                "earlier_states_at_event": {
+                  "M1": "unresolved",
+                  "M2": "unresolved"
+                },
+                "earlier_states_at_knowledge": {
+                  "M1": "unresolved",
+                  "M2": "unresolved"
+                },
+                "event_at": "2026-08-19T13:48:00+00:00",
+                "evidence_ref": "synthetic declaration",
+                "geometry_at_event": null,
+                "geometry_at_knowledge": null,
+                "known_at": "2026-08-19T13:48:00+00:00"
+              }
+            ]
+          }
+        ],
+        "prefix_sha256": "e39bed630265cd6807fa1a7dc2a3173aa5ac96e67b56d7bcf2517b6d4774b604",
+        "reported_taken_ids": [],
+        "review_sha256": "13deded47694e372fc162c7056222880d90365ec1d8af837fc9f6d67c248cdb6",
+        "selected_model": null,
+        "source_expiry_certified": false,
+        "source_model_certified": false,
+        "trade_already_taken": null,
+        "trade_signal": false,
+        "visible_ledger_sha256": "55a9ff04adf6c69d05b864c9ef8fe32e82979458fd18cebb369c00c891e337a7"
+      }
+    }
+  ],
+  "section": 503,
+  "source_model_certified": false,
+  "summary": {
+    "flagged_transitions": 4,
+    "scenarios": 12
+  },
+  "synthetic_declarations": true,
+  "trade_signals": 0
+}
