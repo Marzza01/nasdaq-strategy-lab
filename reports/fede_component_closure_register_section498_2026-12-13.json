@@ -1,0 +1,456 @@
+{
+  "backtest_trades": 0,
+  "components": [
+    {
+      "component": "Horario NY AM y Asia PM",
+      "id": "F01",
+      "local_scope": "local_review",
+      "next_gate": "INTEGRATION",
+      "overall_status": "SOURCE_CLOCK_VERIFIED",
+      "remaining": "Native session/receipt and budget reconciliation",
+      "representative_artifact_sha256": {
+        "fede_2026_source_schedule.py": "366782b9b4063ea832e41f1f35a97757705ef4bf8328543752cbb29168d17900",
+        "test_fede_live_market_calendar.py": "66e6af8cb25b85ea9866e115b360699efe910dee2c64a52dc6527e833601e990"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Geometr?a FVG / IFVG",
+      "id": "F02",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Exact body/wick and IFVG threshold by profile",
+      "representative_artifact_sha256": {
+        "fede_2026_ifvg.py": "9c7265a0c7672f5b093cd6b30c26f9abfc5c737745bde310ac62ddd930f8a137",
+        "test_fede_2026_october_profile.py": "2296a3520785f9ba8cad86e45c9b49f120a98b77de0a366f4525a9920d667e91"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Liquidez externa/interna y sweeps",
+      "id": "F03",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Source external/internal swing selection",
+      "representative_artifact_sha256": {
+        "fede_b2026_liquidity_hierarchy_inventory.py": "a9ec1ebfc208d482eca5072ae458e7611108371d0a81166628ff3ea78775bd70",
+        "test_fede_b2026_liquidity_hierarchy_inventory.py": "43b2d477b7dfab528ea1430ebf1981315a1e198a6a383eec8c817d2ab8cbb87b"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Swings, BOS/MSS/CHoCH",
+      "id": "F04",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Protected endpoint and break selector",
+      "representative_artifact_sha256": {
+        "fede_htf_swing_review.py": "8530d3a454647825fd9e9418108c302e21f447ecfc12f5cc0d0d539496eb1f81",
+        "test_fede_protected_swing_closure489.py": "c92b5ffb99a2f23c6e9a5f8202fc0b015875abc07c8499da875a396c28fc5cfe"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "HTF y Daily Bias",
+      "id": "F05",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "2026 HTF bias and hierarchy",
+      "representative_artifact_sha256": {
+        "fede_daily_bias_2025.py": "7441b5d6ed94ec6f70910cf65f28863f0329a480d3a1daadd190497e7220e558",
+        "test_fede_definitive_2026_daily_bias_coverage.py": "cb06c86fd2dc0bd8fb9955c48dee443de689a352c82c3d6f85a2ddc32bae37b2"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "SMT NQ/ES",
+      "id": "F06",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Source pair, external swing and expiry",
+      "representative_artifact_sha256": {
+        "fede_protected_swing_pair_lifecycle479.py": "6664f445f39e6990173397807e2fe982cf871ad9c12c824ca9b486e1b9141858",
+        "test_fede_protected_swing_pair_lifecycle479.py": "16514f8710258265083d487d5ea1ef128b9a1d447a3142b0cabbd13deeca8392"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "CISD",
+      "id": "F07",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Exact October reference and directional break",
+      "representative_artifact_sha256": {
+        "fede_cisd_scope424.py": "c3759aeabb17a0714459266c1e4b96c532c16776ce86de6b52c079982102ba28",
+        "test_fede_october_management_reference_audit495.py": "3e3b0f5d5fcd0a1a045fff441f32bf3e625ced4a20f6b4a44603ffc0eafc8b91"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "POI FVG, ciclo de vida y reacci?n",
+      "id": "F08",
+      "local_scope": "local_review",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Source POI selection and reaction",
+      "representative_artifact_sha256": {
+        "fede_m1_selected_poi464.py": "85bba0aa80164d64becb9dcd986d1a9d2c856b052e8123ba502708f207f78289",
+        "test_fede_october_trailing_support493.py": "75a32fee477b0828a0b4de94dbd5c5502b6c74f2f61f87a2e32a9c45e2a68c19"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "OB, Breaker, Reject Block",
+      "id": "F09",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Exact boundary, mitigation, lifecycle",
+      "representative_artifact_sha256": {
+        "fede_historical_ob_roles446.py": "36e1ac151683e403c69254b28347223bffcfe070ca3c2f6b6e9e98df26c212e6",
+        "test_fede_order_block_primary_review.py": "57e82e3a359be1e01a3c91b3419e7eeb82f30ee4d19f6784985720a088124413"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "VPR/BPR",
+      "id": "F10",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "BLOCKED_SOURCE",
+      "remaining": "Original acronym and geometry; no equivalence inferred",
+      "representative_artifact_sha256": {
+        "fede_vpr_scope_audit.py": "18e7f8d1612de714b2962ac03a5e7f5697f0b168653b1c143346a5c428686c9a",
+        "test_fede_vpr_bpr_caption_inventory.py": "441780db2cf0d90e844f741ffd18174ae2c76ba7b3de776c2c64813caa3236b9"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Recorrido y FVG ?nico",
+      "id": "F11",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Source-defined path and unique gap",
+      "representative_artifact_sha256": {
+        "fede_ifvg_path_gate.py": "6034212339eaa3d4a6e188846cd41dec173b8c9db6424b0bdef77284944ca6d1",
+        "test_fede_ifvg_path_gate.py": "738b7874c594f3520a7a2cae49c811ec9ed9175459e305b23e472c62a0185423"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Objetivo final/intermedio",
+      "id": "F12",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Intermediate/final selector",
+      "representative_artifact_sha256": {
+        "fede_2026_m1_objective_ladder.py": "b2882f1ae609b653d55dabfbd454d03c3a853e88f260bd1853bd1222e3e7171c",
+        "test_fede_protected_low_objective_ladder487.py": "433806d0b1989b5927ebd33723e4624bc18494cde3ba05dcb50adc066a6eae56"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "M1 manipulaci?n",
+      "id": "F13",
+      "local_scope": "local_review",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Source adjudication of exposed cases",
+      "representative_artifact_sha256": {
+        "fede_m1_original_case_dossier430.py": "9309aa3c7129e78c541df4f22f30399fcb2620264c22ef06af7ef9d92a1acf27",
+        "test_fede_m1_offline_coverage_registry.py": "c95861d4a680514ab5a2ba5647e86418218448851b95eadc5206649ad8cf410e"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "M2 continuaci?n",
+      "id": "F14",
+      "local_scope": "local_review",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Expansion/retracement and prior M1 abstention",
+      "representative_artifact_sha256": {
+        "fede_m2_dossier417.py": "7dfb72061030c0e4ac488993fabac92539c4e181d1d70518a9530d1bb18364d2",
+        "test_fede_m2_coverage441.py": "de298a3108c5fa8edf9a7c4328d5c97f57d37b16131d789bc93a40e76ff0aa81"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "M3 retroceso",
+      "id": "F15",
+      "local_scope": "local_review",
+      "next_gate": "DATA",
+      "overall_status": "PARTIAL",
+      "remaining": "Authorized original August 30s data",
+      "representative_artifact_sha256": {
+        "fede_m3_dossier420.py": "1a0c3540656975452478bb55a482bac6c04d602c36037e7d97ad017bf899f680",
+        "test_fede_2026_m3_subminute_intake.py": "3698efd95eab3c11325ae0ca225259d0873ef360ae1f89d69a1969ff9ee5f5c2"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Precedencia y abstenci?n",
+      "id": "F16",
+      "local_scope": "local_review",
+      "next_gate": "SOURCE",
+      "overall_status": "MANUAL_REVIEW_IMPLEMENTED",
+      "remaining": "Source abstention/precedence",
+      "representative_artifact_sha256": {
+        "fede_august_precedence_clocks470.py": "52e364d9b960f085cc0d0ad9536a7b416c9828a14b0a6bf4400e99acc1d70773",
+        "test_fede_august_precedence_clocks470.py": "63be221e53ae7c35d11dac69132dfb82250a108b90e54b46cb2fd6e212f5a6b3"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "SL y TP",
+      "id": "F17",
+      "local_scope": "local_review",
+      "next_gate": "SOURCE",
+      "overall_status": "MANUAL_REVIEW_IMPLEMENTED",
+      "remaining": "Protected reference and offset",
+      "representative_artifact_sha256": {
+        "fede_protected_low_risk_geometry488.py": "eb204ae8d91343444c25075e11b1a4375f3465d9dd890be8fd823e0da2e222b4",
+        "test_fede_protected_low_risk_geometry488.py": "f733cf2b8c8dbfad82eb2f8edc7201877cf88c4522aca1e709b8002aaaf77091"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Sizing y costes MNQ",
+      "id": "F18",
+      "local_scope": "local_review",
+      "next_gate": "DATA",
+      "overall_status": "MANUAL_REVIEW_IMPLEMENTED",
+      "remaining": "Authorized actual costs and margin",
+      "representative_artifact_sha256": {
+        "fede_2026_risk_position_review.py": "07c170db2883b7fb3a08816ab107771f1ae9effedd06507a08d1fd5241242096",
+        "test_fede_october_management_lot_reconciliation494.py": "06d05452e31c611d7ca14c8e529fe7234ab7d325311b9d7997203d1ffde345ff"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Market/limit y parciales",
+      "id": "F19",
+      "local_scope": "local_review",
+      "next_gate": "SOURCE",
+      "overall_status": "MANUAL_REVIEW_IMPLEMENTED",
+      "remaining": "Source order/partial/scale-in policy; guided local entry",
+      "representative_artifact_sha256": {
+        "fede_october_diagnostic_views496.py": "b0edd72cf0c694e7c5a5df2411d7f4c44891439bee8b511996bb3c798603cef7",
+        "smoke_fede_october_flagged_panel497.py": "ee8e5c7f1940f286dbeee4df24d56ec4ce666a8ed6aba979d57a33c0a8055e68"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "BE y modificaci?n de stop",
+      "id": "F20",
+      "local_scope": "local_review",
+      "next_gate": "SOURCE",
+      "overall_status": "MANUAL_REVIEW_IMPLEMENTED",
+      "remaining": "Source trailing and break-even policy",
+      "representative_artifact_sha256": {
+        "fede_october_management_reference_audit495.py": "5efca4c8620c49942ac2d40156d2786d223456c3fcdc30f6c248f42c48fbc46c",
+        "test_fede_october_management_reference_audit495.py": "3e3b0f5d5fcd0a1a045fff441f32bf3e625ced4a20f6b4a44603ffc0eafc8b91"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Datos subminuto",
+      "id": "F21",
+      "local_scope": "local_review",
+      "next_gate": "DATA",
+      "overall_status": "PARTIAL",
+      "remaining": "Native contract clock and permission",
+      "representative_artifact_sha256": {
+        "fede_nt_historical_tick_intake474.py": "232c8eed0a532eaa30088d426951031e61089210db93c7edfdaaa156bd69aac5",
+        "test_fede_nt_historical_tick_intake474.py": "4f865cecb5acf30468d5c87dcdf4500ec18ee26f4886ca2e6889794d1c860592"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Riesgo de sesi?n y guardrails",
+      "id": "F22",
+      "local_scope": "local_review",
+      "next_gate": "INTEGRATION",
+      "overall_status": "PARTIAL",
+      "remaining": "External execution/capture integration",
+      "representative_artifact_sha256": {
+        "fede_2026_session_budget_review.py": "4afd55d5be035428acdff518af1eba15266efe08005a624f81a47b6122568af9",
+        "test_fede_october_management_lot_reconciliation494.py": "06d05452e31c611d7ca14c8e529fe7234ab7d325311b9d7997203d1ffde345ff"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Motor B-2026",
+      "id": "F23",
+      "local_scope": "offline_bridge",
+      "next_gate": "DEPENDENCY",
+      "overall_status": "BLOCKED_INTEGRATION",
+      "remaining": "Provider permission and native SDK/feed validation",
+      "representative_artifact_sha256": {
+        "fede_ninjatrader_preflight.py": "ac0ddcd3d8d3fa8151cb0178b0ab2300325a64a7a2ea131c868d971d3a8ce77d",
+        "test_fede_ninjatrader_exporter_offline.py": "6d7541c0899280c79cbdbaa0428e6a11190b3c22dbca7a5e1741b6ddd3f4c1c9"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Validaci?n de rendimiento",
+      "id": "F24",
+      "local_scope": "metadata_only",
+      "next_gate": "DEPENDENCY",
+      "overall_status": "BLOCKED_INTEGRATION",
+      "remaining": "Frozen protocol and independently admitted unseen data",
+      "representative_artifact_sha256": {
+        "fede_validation_intake461.py": "bdb51a01b07382b77bc78c44d8dcd41c46cf1e0de9cc8589909db0c13bd10347",
+        "test_fede_validation_intake461.py": "8ac7ea3fd378af44577425e76120cb93d140eb339ec7a3be86dbe44ebf44e472"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Variantes hist?ricas 2024/2025",
+      "id": "F25",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Historical scope and exact exceptions",
+      "representative_artifact_sha256": {
+        "fede_historical_unicorn448.py": "a37596da4c8ab9d94594b1cd2100c7258c783ab9a59cc6c5d0a556c3e0a08ad0",
+        "test_fede_order_block_primary_review.py": "57e82e3a359be1e01a3c91b3419e7eeb82f30ee4d19f6784985720a088124413"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Equilibrium, quarter theory, Midnight Open",
+      "id": "F26",
+      "local_scope": "comparison",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Source presets/phase and range selection",
+      "representative_artifact_sha256": {
+        "fede_historical_quarters442.py": "ab81053a7b08a09f3cf3e4969cc1f3ad9165b00ea027fb20f3af36bf7a847ad5",
+        "test_fede_historical_quarters442.py": "640a24650a184cc20bcae777847ef2094e638a4e21cffc81add780f30e28e154"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Noticias, disciplina, journal y plan",
+      "id": "F27",
+      "local_scope": "local_review",
+      "next_gate": "SOURCE",
+      "overall_status": "PARTIAL",
+      "remaining": "Source news policy and vendor parity; guided fill entry",
+      "representative_artifact_sha256": {
+        "fede_integrated_journal_ui.py": "04281edaf7745035aed338433046afd20812838458f2e26c21baa82612c2943a",
+        "smoke_fede_integrated_journal_ui.py": "787b1ac5c062c23d1c7d395f87139961f6c55d20128fd91b91bdacfa4f83ac8c"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    },
+    {
+      "component": "Software hist?rico y copia de cuentas",
+      "id": "F28",
+      "local_scope": "documented",
+      "next_gate": "SOURCE",
+      "overall_status": "DOCUMENTED_ONLY",
+      "remaining": "Original vendor/preset identity and permissions",
+      "representative_artifact_sha256": {
+        "FEDE_TOOL_SOURCE_INVENTORY_2026-12-03.md": "bfb409ad722f2a680e763b92081544b91a016bc0cb2d1d18a87c41961a829512"
+      },
+      "representative_not_exhaustive": true,
+      "source_certified": false
+    }
+  ],
+  "counts": {
+    "local_scope": {
+      "comparison": 12,
+      "documented": 1,
+      "local_review": 13,
+      "metadata_only": 1,
+      "offline_bridge": 1
+    },
+    "next_gate": {
+      "DATA": 3,
+      "DEPENDENCY": 2,
+      "INTEGRATION": 2,
+      "SOURCE": 21
+    },
+    "status": {
+      "BLOCKED_INTEGRATION": 2,
+      "BLOCKED_SOURCE": 1,
+      "DOCUMENTED_ONLY": 1,
+      "MANUAL_REVIEW_IMPLEMENTED": 5,
+      "PARTIAL": 18,
+      "SOURCE_CLOCK_VERIFIED": 1
+    }
+  },
+  "dependency_order": [
+    "G1 source selectors and versioned rule adjudication",
+    "G2 native data permission/identity/coverage",
+    "G3 integrated rule freeze",
+    "G4 independent unseen-data admission",
+    "G5 independent performance validation"
+  ],
+  "execution_authorized": false,
+  "latest_local_evidence": {
+    "expected_flags": 4,
+    "guided_fill_form_status": "not_demonstrated_in_current_integrated_partial_fill_panel",
+    "native_scenarios": 5,
+    "october_panel_views": 9
+  },
+  "limitations": [
+    "Representative file hashes establish presence, not fresh full-suite tests or complete feature parity.",
+    "Local scopes are engineering classifications, not source fidelity or percentage complete.",
+    "Existing overall matrix statuses retained. The guided form gap concerns the inspected integrated partial-fill workflow, not every UI.",
+    "No original source/audio certification or data acquisition in this section."
+  ],
+  "live_orders": 0,
+  "matrix_sha256": "89f31f7733655176c263e2aae11dac203e3df6f6d945d24090117718caa901c0",
+  "next_local_task": {
+    "acceptance": [
+      "manual fields and explicit parent identity",
+      "same validator as JSON import",
+      "preview before save",
+      "stale revision rejection",
+      "no changes to old records",
+      "synthetic native UI regression"
+    ],
+    "id": "F19/F27",
+    "task": "Guided local partial-fill entry editor using existing validated request contract; no broker connection"
+  },
+  "section": 498,
+  "source_model_certified": false,
+  "trade_signals": 0
+}
