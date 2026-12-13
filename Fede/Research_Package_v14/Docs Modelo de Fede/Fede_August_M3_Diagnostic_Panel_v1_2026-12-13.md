@@ -1,0 +1,7 @@
+# August M3 diagnostic panel - section 507
+
+Section507: separate M3 IFVG diagnostic and export integrated into August Revision conjunta alongside M1/M2. Replay verified v1/v2 dossiers, exact 30s prefix and formation hash, strict wick/close chronology, post-inversion overlap, far-edge contact, strict wick, reverse close and reinversion; retrospective association only to matching declared opportunity. Missing tape remains missing, synthetic data remains blocked, declared observations remain unauthenticated. No receipts inferred from bar completion; trailing half-minute remains independently unreconciled in v2. Five new tests and sixteen regressions passed, including synthetic v1/v2 session dossiers, saved November sample v2 projection and missing Aug20 tape. Native targeted Tk 9.0 M1/M2/M3 smokes passed; M3 native smoke exercises missing-tape case, not populated native August data. Existing database bytes preserved and stale revisions rejected. Separate unencrypted exports, no atomic cross-store snapshot or full integrated smoke this section. No source certification, data acquisition or execution. G1/G2 open, V1/V2 intact, Fabio paused.
+
+## Usage
+
+Open verified session manifest, select IFVG M3, then Exportar IFVG M3. Read geometry alongside original blockers and data provenance. Next: full integrated smoke, consolidate the remaining source/data dependencies, and avoid repeated diagnostic layers. Actual authorized August 30s data still required.
