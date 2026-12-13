@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "clean_pois": [
+        {
+          "contact_et": "2026-07-31T10:11:00-04:00",
+          "exit_et": "2026-07-31T10:12:00-04:00",
+          "formed_et": "2026-07-30T13:00:00-04:00",
+          "timeframe": 5
+        }
+      ],
+      "endpoint": {
+        "extreme_available_et": [
+          "2026-07-31T10:17:00-04:00"
+        ],
+        "extreme_tie_count": 1,
+        "first_later_equal_touch": null,
+        "first_later_strict_close": null,
+        "first_later_strict_wick": null,
+        "interval_extreme_unbreached_through_decision": true,
+        "penetration_bar_is_interval_extreme": false,
+        "post_reclaim_minutes": 9,
+        "sweep_minutes": 15
+      },
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "extra_30m_clean_exit": 0,
+      "extra_30m_contacts": 4,
+      "historical_tf_sequence_candidates": 1,
+      "inversions": [
+        {
+          "clean_poi_exit_same_clock": 0,
+          "clean_poi_exit_strictly_before": 1,
+          "formed_et": "2026-07-31T10:08:00-04:00",
+          "historical_checklist_tf": true,
+          "historical_tf_sequence_geometry": false,
+          "inverted_et": "2026-07-31T10:21:00-04:00",
+          "phase": "same_reclaim_clock",
+          "timeframe": 1
+        },
+        {
+          "clean_poi_exit_same_clock": 0,
+          "clean_poi_exit_strictly_before": 1,
+          "formed_et": "2026-07-31T10:09:00-04:00",
+          "historical_checklist_tf": true,
+          "historical_tf_sequence_geometry": false,
+          "inverted_et": "2026-07-31T10:21:00-04:00",
+          "phase": "same_reclaim_clock",
+          "timeframe": 1
+        },
+        {
+          "clean_poi_exit_same_clock": 0,
+          "clean_poi_exit_strictly_before": 1,
+          "formed_et": "2026-07-31T10:10:00-04:00",
+          "historical_checklist_tf": true,
+          "historical_tf_sequence_geometry": true,
+          "inverted_et": "2026-07-31T10:24:00-04:00",
+          "phase": "after_reclaim",
+          "timeframe": 2
+        },
+        {
+          "clean_poi_exit_same_clock": 0,
+          "clean_poi_exit_strictly_before": 1,
+          "formed_et": "2026-07-31T10:12:00-04:00",
+          "historical_checklist_tf": true,
+          "historical_tf_sequence_geometry": false,
+          "inverted_et": "2026-07-31T10:21:00-04:00",
+          "phase": "same_reclaim_clock",
+          "timeframe": 3
+        },
+        {
+          "clean_poi_exit_same_clock": 0,
+          "clean_poi_exit_strictly_before": 1,
+          "formed_et": "2026-07-31T10:15:00-04:00",
+          "historical_checklist_tf": false,
+          "historical_tf_sequence_geometry": false,
+          "inverted_et": "2026-07-31T10:30:00-04:00",
+          "phase": "after_reclaim",
+          "timeframe": 5
+        }
+      ],
+      "penetration_close_below_reference": true,
+      "primary_ifvg_in_historical_checklist_tf": false,
+      "primary_ifvg_reproduced": true,
+      "primary_ifvg_timeframe": 5,
+      "prior_daily_close_geometry": "bullish_close_above_prior_high",
+      "source_protected_low": null,
+      "source_stop_reference": null
+    },
+    {
+      "clean_pois": [],
+      "endpoint": {
+        "extreme_available_et": [
+          "2026-10-14T08:36:00-04:00"
+        ],
+        "extreme_tie_count": 1,
+        "first_later_equal_touch": null,
+        "first_later_strict_close": "2026-10-14T08:39:00-04:00",
+        "first_later_strict_wick": "2026-10-14T08:38:00-04:00",
+        "interval_extreme_unbreached_through_decision": false,
+        "penetration_bar_is_interval_extreme": true,
+        "post_reclaim_minutes": 11,
+        "sweep_minutes": 1
+      },
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "extra_30m_clean_exit": 0,
+      "extra_30m_contacts": 0,
+      "historical_tf_sequence_candidates": 0,
+      "inversions": [
+        {
+          "clean_poi_exit_same_clock": 0,
+          "clean_poi_exit_strictly_before": 0,
+          "formed_et": "2026-10-14T08:43:00-04:00",
+          "historical_checklist_tf": true,
+          "historical_tf_sequence_geometry": false,
+          "inverted_et": "2026-10-14T08:47:00-04:00",
+          "phase": "after_reclaim",
+          "timeframe": 1
+        }
+      ],
+      "penetration_close_below_reference": false,
+      "primary_ifvg_in_historical_checklist_tf": true,
+      "primary_ifvg_reproduced": true,
+      "primary_ifvg_timeframe": 1,
+      "prior_daily_close_geometry": "bearish_close_below_prior_low",
+      "source_protected_low": null,
+      "source_stop_reference": null
+    }
+  ],
+  "inputs": {
+    "FEDE_2025_FOUR_STEP_CHECKLIST_PRIMARY_REVIEW_2026-12-04.md": "27469f38a19460513e61bb9ef65afbcd2337502b57c8f21f980418b4a5680597",
+    "fede_b2026_poi_contact_evidence_2026-12-03.csv": "c4df15dc497a89c482d472b77472765bdb0c8564de022a6b5ecffdd6bca27c5b",
+    "fede_b2026_priority_chronology_audit_2026-11-30.csv": "cb8ad7fd1a05b32de46a298652cd865fd04c881fb813f1e6ecb78d18b29bf5e1",
+    "fede_protected_swing_sequence_section481_2026-12-13.json": "d54cff13d90fe9114c14332c1c2881da3820ce026698fffbcdaf86faaf869a8b",
+    "fede_protected_swing_source_protocol_2026-12-04.json": "662552bc589789ae76b81d010c14fa4933e53e09b860152299b24b3e2d9dba2b"
+  },
+  "limitations": [
+    "Historical 2025 checklist specifies 1m/2m/3m IFVG and 5m+ POI; 5m primary retained separately. No universal 2026 veto.",
+    "Added 30m FVG contact coverage; existing 5/15/60/240m evidence reused. Clean exit is engineering sensitivity, not source POI selector.",
+    "Prior daily close comparison is historical geometry using observed sessions, not certified Daily Bias. No mandatory BOS/SMT added to historical checklist.",
+    "Strict post-reclaim and post-exit ordering is a technical comparator; same-clock order unknown. Interval low is not source-protected low or stop.",
+    "No native-feed authentication, no post-decision outcomes. October morning label is legacy, not verified evening Asia."
+  ],
+  "live_orders": 0,
+  "section": 484,
+  "source_protected_lows_selected": 0,
+  "summary": {
+    "cases": 2,
+    "extra_30m_clean_exit": 0,
+    "extra_30m_contacts": 4,
+    "historical_tf_sequence_candidates": 1,
+    "primary_in_historical_tf": 1,
+    "unbreached_interval_lows": 1
+  },
+  "trade_signals": 0
+}

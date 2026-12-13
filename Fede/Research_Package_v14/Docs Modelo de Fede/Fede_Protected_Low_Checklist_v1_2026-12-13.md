@@ -1,0 +1,7 @@
+# Protected Low historical checklist - section 484
+
+Section484: independent historical 2025 Protected Low checklist review on July31 and Oct14. Added 30m POI contact coverage (four additional July contacts, no additional clean exit) and 2m/3m IFVG inversion coverage alongside 1m/5m. Both primary inversions reproduced. July31: prior daily close above preceding high, 5m POI exit 10:12 ET, interval low available 10:17, reclaim 10:21, distinct 2m strict close IFVG 10:24, original 5m IFVG 10:30. Three other historical-timeframe inversions share reclaim clock; intrabar order unresolved. Interval low untouched through decision. Oct14: prior daily close below preceding low, no 5m+ POI contact within tested coverage, initial sweep low breached by wick 08:38 and close 08:39 before 1m IFVG 08:47. One historical-timeframe sequence candidate, not a certified 2026 protected low or trade. Historical Daily Bias geometry and strict post-reclaim comparator do not certify source selection. SMT/BOS not imposed as separate mandatory historical checklist steps. 7/7 focused tests (3 new,4 regression). G1/G2 open, V1/V2 unchanged, Fabio paused; no new acquisition.
+
+## Disposition
+
+Review the July31 2m variant at its own 10:24 cutoff, independently of the later 5m decision. The POI reaction predates the interval minimum, so endpoint linkage must not be presumed. Reconstruct the October14 later low and reassess its liquidity provenance separately. No manual source selection fields populated.
