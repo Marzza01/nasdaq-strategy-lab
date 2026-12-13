@@ -1,0 +1,26 @@
+{
+  "actual_august_data_acquired": false,
+  "artifact_sha256": {
+    "smoke_fede_integrated_journal_ui.py": "85c7c5bcadac5eb066df8048780c38f3dd26d4e4c42242a30b26b6b6ae8c9004",
+    "test_fede_august_session_m3_diagnostic507.py": "a86dc9b61654b24d7fa5448a50d398cc1a87be4d79b12c89d5756dbd3971227b"
+  },
+  "diagnostic_scenarios": [
+    "m1_delayed_receipt",
+    "m2_minute",
+    "m3_missing",
+    "m3_v1_synthetic",
+    "m3_v2_synthetic"
+  ],
+  "execution_authorized": false,
+  "focused_tests_passed": 5,
+  "full_integrated_native_smoke_passed": true,
+  "live_orders": 0,
+  "production_logic_changed": false,
+  "section": 508,
+  "separate_manifests": true,
+  "source_model_certified": false,
+  "stale_export_rejected": true,
+  "test_process_seconds": 79.8,
+  "tk_version": "9.0",
+  "trade_signals": 0
+}

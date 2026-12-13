@@ -25,6 +25,27 @@ def make_manifest(p,q):
 
 def missing_request():return dict(instrument='MNQ',feed_id='local historical sample',review=encode(case('MNQ')))
 
+def synthetic_requests():
+    from fede_2026_m3_destination_poi_review import inventory
+    from fede_2026_ifvg import detect_fvgs
+    start=datetime.fromisoformat('2026-08-20T12:00:00+00:00')
+    rows=[]
+    for i in range(231):
+     px=100+((i%40)//5 if i%40<20 else (39-i%40)//5)*3
+     rows.append(dict(timestamp=start+timedelta(seconds=30*i),open=px,high=px+0.25,low=px-0.25,close=px))
+    minute=[dict(timestamp=a['timestamp'],open=a['open'],high=max(a['high'],b['high']),low=min(a['low'],b['low']),close=b['close']) for a,b in zip(rows[0:230:2],rows[1:230:2])]
+    basecut=start+timedelta(minutes=115)
+    _,zones=inventory(bars=minute,decision=basecut,direction=1)
+    react=next(z for z in zones if z['direction']==1);dest=next(z for z in zones if z['direction']==-1)
+    gap=next(g for g in detect_fvgs(rows[:230]) if g.direction==-1)
+    for version in (1,2):
+     q=dict(bars=minute,cut=basecut+timedelta(seconds=30*(version-1)),side=1,
+        selection=dict(liquidity_bar=minute[0]['timestamp'],width=1,reaction_id=react['id'],destination_id=dest['id'],trigger_formation=rows[gap.created_index]['timestamp']),
+        context=case('MNQ')['context'],tape=dict(feed_id='synthetic',provenance='synthetic_test',bars=rows[:229+version]))
+     packet=dict(instrument='MNQ',feed_id='synthetic',review=encode(q))
+     if version==2:packet['review_version']=2
+     yield version,packet
+
 class DiagnosticTests(unittest.TestCase):
  def test_missing_export_and_stale(self):
     with TemporaryDirectory() as d:
@@ -56,24 +77,7 @@ class DiagnosticTests(unittest.TestCase):
       self.assertFalse(r['receipt_authenticated'])
       self.assertEqual(r['tape_status'],'declared_observed')
  def test_synthetic_dossiers_both_versions(self):
-    from fede_2026_m3_destination_poi_review import inventory
-    from fede_2026_ifvg import detect_fvgs
-    start=datetime.fromisoformat('2026-08-20T12:00:00+00:00')
-    rows=[]
-    for i in range(231):
-     px=100+((i%40)//5 if i%40<20 else (39-i%40)//5)*3
-     rows.append(dict(timestamp=start+timedelta(seconds=30*i),open=px,high=px+0.25,low=px-0.25,close=px))
-    minute=[dict(timestamp=a['timestamp'],open=a['open'],high=max(a['high'],b['high']),low=min(a['low'],b['low']),close=b['close']) for a,b in zip(rows[0:230:2],rows[1:230:2])]
-    basecut=start+timedelta(minutes=115)
-    _,zones=inventory(bars=minute,decision=basecut,direction=1)
-    react=next(z for z in zones if z['direction']==1);dest=next(z for z in zones if z['direction']==-1)
-    gap=next(g for g in detect_fvgs(rows[:230]) if g.direction==-1)
-    for version in (1,2):
-     q=dict(bars=minute,cut=basecut+timedelta(seconds=30*(version-1)),side=1,
-        selection=dict(liquidity_bar=minute[0]['timestamp'],width=1,reaction_id=react['id'],destination_id=dest['id'],trigger_formation=rows[gap.created_index]['timestamp']),
-        context=case('MNQ')['context'],tape=dict(feed_id='synthetic',provenance='synthetic_test',bars=rows[:229+version]))
-     packet=dict(instrument='MNQ',feed_id='synthetic',review=encode(q))
-     if version==2:packet['review_version']=2
+    for version,packet in synthetic_requests():
      with TemporaryDirectory() as d:
       p=Path(d);manifest,row=make_manifest(p,packet);r=derive(manifest,p)
       self.assertEqual(r['status'],'synthetic')

@@ -220,6 +220,51 @@ def main():
                 assert sp.summary()["selected_model"] is None and sp.detail()==sr
                 session_out=p/"session-export.json"
                 assert sp.export_path(session_out)==sr and loads(session_out.read_text(encoding="utf-8"))==sr
+                # Exercise the actual integrated panel with independently verified manifests.
+                missing=sp.show_m3_diagnostic()
+                assert missing["status"]=="missing" and missing["m3"]["lifecycle"] is None
+                missing_path=p/"m3-missing-diagnostic.json"
+                assert sp.export_m3_diagnostic_path(missing_path)==missing
+                from test_fede_august_session_m1_diagnostic505 import ReceiptTests
+                from test_fede_august_session_m2_diagnostic504 import DiagnosticTests as M2Tests
+                from test_fede_august_session_m3_diagnostic507 import synthetic_requests,make_manifest
+                def exercise(manifest_dir,packet,show,export,model,check):
+                    path=manifest_dir/"integrated-session.json"
+                    path.write_text(canonical(packet),encoding="utf-8")
+                    parent=sp.load_path(path);result=show()
+                    assert result["parent_session_sha256"]==parent["review_sha256"]
+                    assert not result["execution_authorized"]
+                    check(result)
+                    dest=manifest_dir/("integrated-"+model+".json")
+                    assert export(dest)==result and loads(dest.read_text(encoding="utf-8"))==result
+                    sp.refresh()
+                    try:export(manifest_dir/"stale.json")
+                    except ValueError:pass
+                    else:raise AssertionError("Export after refresh")
+                    assert not (manifest_dir/"stale.json").exists()
+                ReceiptTests.setUpClass()
+                try:
+                    def m1_check(r):
+                        assert r["m1"]["receipt_delay_seconds"]==3
+                        assert not r["m1"]["declared_transitions"][-1]["anchor_received_by_event"]
+                    exercise(ReceiptTests.p,ReceiptTests.manifest,sp.show_m1_diagnostic,sp.export_m1_diagnostic_path,"m1",m1_check)
+                finally:ReceiptTests.tearDownClass()
+                mf=M2Tests();mf.setUp()
+                try:
+                    def m2_check(r):
+                        assert r["m2"]["lifecycle"]["first_inversion_close"]==r["cut"]
+                    exercise(mf.p,mf.manifest,sp.show_diagnostic,sp.export_diagnostic_path,"m2",m2_check)
+                finally:mf.doCleanups()
+                for version,packet in synthetic_requests():
+                    d3=p/("m3-synthetic-"+str(version));d3.mkdir()
+                    manifest3,_=make_manifest(d3,packet)
+                    def m3_check(r):
+                        assert r["status"]=="synthetic" and r["m3"]["lifecycle"] is not None
+                        assert "synthetic_data_only" in r["m3"]["geometry_blockers"]
+                        assert r["m3"]["review_format"].endswith("/v"+str(version))
+                    exercise(d3,manifest3,sp.show_m3_diagnostic,sp.export_m3_diagnostic_path,"m3",m3_check)
+                print("Integrated M1/M2 and M3 v1/v2 plus missing-tape diagnostics PASS",flush=True)
+                sp.load_path(manifest)
                 qsession["dossiers"]["M3"]["row_hash"]="foreign"
                 manifest.write_text(json.dumps(qsession,default=lambda x:x.isoformat()),encoding="utf-8")
                 try:sp.export_path(p/"invalid-export.json");raise AssertionError("Foreign row accepted")
