@@ -1,0 +1,7 @@
+# October management lot reconciliation - section 494
+
+Section494: optional lot-level FIFO reconciliation around unchanged section411 supplied-event engine. Legacy realizes no-profit-credit losses by exit event, so profitable and losing FIFO pieces may offset inside a grouped exit. New review independently allocates entry/exit fees, reconciles remaining quantity, weighted entry, net P&L, signed open stop scenario and legacy conservative exposure. Four synthetic long/short grouped/split scenarios: net -4 USD, gains 8, losses 12, fees 4. Grouped legacy loss 4 vs lot-level 12; split legacy loss 12. Lot-level loss invariant for these equivalent splits; no claim of universal split invariance with different fees or fills. Both policies and peak/budget results retained, neither certified as source risk policy. 19/19 focused tests (5 new,14 regression). No original engine changes, no native data acquisition, no source-selected stop or execution. G1/G2 open, V1/V2 intact, Fabio paused.
+
+## Usage
+
+Call review(q) in fede_october_management_lot_reconciliation494.py with the existing section411 supplied-event contract. Inspect both risk accounting conventions. The old engine remains authoritative for its own archived outputs, not for source policy. Next: examine reference identity and confirmation-to-stop binding in section412 without importing a mandatory Fede rule or migrating persisted reviews.
