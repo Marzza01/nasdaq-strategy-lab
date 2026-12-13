@@ -28,7 +28,7 @@ class IntegratedJournalUI(ReviewJournalUI):
         page=ttk.Frame(self.tabs,padding=10);self.tabs.add(page,text="Fills parciales")
         ttk.Label(page,text="Registros aportados; P&L separado del diario principal. Revisiones y evidencia conservadas.").pack(anchor="w")
         actions=ttk.Frame(page);actions.pack(fill="x")
-        for label,fn in (("Actualizar",self.refresh_partial),("Importar JSON",self.import_partial),("Guardar revision",self.save_partial),("Historial",self.show_history)):
+        for label,fn in (("Actualizar",self.refresh_partial),("Importar JSON",self.import_partial),("Editor guiado",self.open_guided_partial),("Guardar revision",self.save_partial),("Historial",self.show_history)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
         f=ttk.Frame(page);f.pack(fill="x",pady=4);f.columnconfigure(1,weight=1)
         self.partial_choice=tk.StringVar(root);self.partial_revision=tk.StringVar(root,value="0");self.partial_reason=tk.StringVar(root)
@@ -364,6 +364,13 @@ class IntegratedJournalUI(ReviewJournalUI):
             if not self.opportunity_editor.confirm_discard():return
         self.root.destroy()
 
+    def open_guided_partial(self):
+        from fede_partial_guided_editor499 import GuidedPartialEditor
+        old=getattr(self,"guided_partial",None)
+        if old is not None and old.window.winfo_exists():
+            old.window.lift();return old
+        self.guided_partial=GuidedPartialEditor(self)
+        return self.guided_partial
     def companion(self):
         return PartialJournal(self.companion_path,self.legacy_path)
     def refresh_partial(self):
