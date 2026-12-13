@@ -1,0 +1,7 @@
+# August M2/M3 source framework - section 509
+
+Section509: consolidated M2/M3 source framework, all 16 manual contract fields (9 M2,7 M3) mapped to source roles, specific adjudication questions and prohibited inferences. Reopened original August automatic captions and existing Descript automatic transcript, hashes pinned; nine paired anchors and six caption-only anchors. M2 permits pre-open or no opening manipulation, not blanket removal of liquidity context. M3 example is a countertrend retracement relative to narrated global direction; no universal permission or alignment veto. M3 path clarity remains engineering field without source-specific single-gap rule. Separate intermediate target and discretionary BE from final objective. Prior co-occurrence/precedence observations formalized, not newly discovered. Three new reproducibility/scope tests passed. No fresh human audio or chart inspection; both ASR tracks same video. No case states or selectors assigned, no production rule changes, no native data acquisition, execution or holdout. G1/G2 open; V1/V2 intact, Fabio paused.
+
+## Next adjudication
+
+Use the sixteen field-specific questions in the report rather than mark confirmations from chart geometry. Prioritize the exact source acceptance of the Aug19 M2 trigger, then M3 destination/trigger when authorized native August data are available. No new diagnostic UI layers unless a concrete missing capability is identified.

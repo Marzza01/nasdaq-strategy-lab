@@ -1,0 +1,359 @@
+{
+  "anchors": {
+    "cooccurrence": {
+      "caption_seconds": [
+        790,
+        823
+      ],
+      "descript_paragraph": "00:13:12"
+    },
+    "fallback": {
+      "caption_seconds": [
+        750,
+        790
+      ],
+      "descript_paragraph": "00:12:39"
+    },
+    "htf_context": {
+      "caption_seconds": [
+        810,
+        839
+      ],
+      "descript_paragraph": null
+    },
+    "m2_example": {
+      "caption_seconds": [
+        1045,
+        1080
+      ],
+      "descript_paragraph": null
+    },
+    "m2_flow": {
+      "caption_seconds": [
+        680,
+        715
+      ],
+      "descript_paragraph": "00:11:32"
+    },
+    "m2_management": {
+      "caption_seconds": [
+        1070,
+        1115
+      ],
+      "descript_paragraph": "00:17:51"
+    },
+    "m2_objective": {
+      "caption_seconds": [
+        1000,
+        1045
+      ],
+      "descript_paragraph": null
+    },
+    "m2_opening": {
+      "caption_seconds": [
+        640,
+        680
+      ],
+      "descript_paragraph": "00:11:01"
+    },
+    "m2_sequence": {
+      "caption_seconds": [
+        680,
+        715
+      ],
+      "descript_paragraph": "00:11:17"
+    },
+    "m3_context": {
+      "caption_seconds": [
+        930,
+        950
+      ],
+      "descript_paragraph": "00:15:28"
+    },
+    "m3_destination": {
+      "caption_seconds": [
+        900,
+        940
+      ],
+      "descript_paragraph": "00:14:48"
+    },
+    "m3_geometry": {
+      "caption_seconds": [
+        860,
+        900
+      ],
+      "descript_paragraph": null
+    },
+    "m3_opening": {
+      "caption_seconds": [
+        705,
+        740
+      ],
+      "descript_paragraph": "00:11:51"
+    },
+    "shared_concepts": {
+      "caption_seconds": [
+        594,
+        613
+      ],
+      "descript_paragraph": null
+    },
+    "stop_after_trade": {
+      "caption_seconds": [
+        1115,
+        1145
+      ],
+      "descript_paragraph": null
+    }
+  },
+  "backtest_trades": 0,
+  "execution_authorized": false,
+  "fields": [
+    {
+      "adjudication_required": "Identify the actual liquidity reference, timing and relevance; explicitly distinguish pre-open manipulation, opening manipulation and no opening manipulation.",
+      "anchor_ids": [
+        "shared_concepts",
+        "m2_opening"
+      ],
+      "case_state": null,
+      "field": "liquidity_selection",
+      "model": "M2",
+      "prohibited_inference": "Do not require the M1 opening sweep or infer that every form of liquidity review is optional.",
+      "source_role": "shared_concept_context_unresolved",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Identify selected POI, formation cadence, bounds, contact and directional reaction.",
+      "anchor_ids": [
+        "m2_example"
+      ],
+      "case_state": null,
+      "field": "poi_reaction",
+      "model": "M2",
+      "prohibited_inference": "5m FVG in this example does not establish universal cadence or reaction threshold.",
+      "source_role": "worked_example",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Bind selected opposing gap, first wick and close, evidence of first accepted confirmation.",
+      "anchor_ids": [
+        "shared_concepts",
+        "m2_example"
+      ],
+      "case_state": null,
+      "field": "ifvg_invalidation",
+      "model": "M2",
+      "prohibited_inference": "1m example is not proof of mandatory close, expiry or reuse.",
+      "source_role": "shared_concept_worked_example",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Adjudicate final target separately from intermediate non-target swing and known-at clock.",
+      "anchor_ids": [
+        "shared_concepts",
+        "m2_objective",
+        "m2_management"
+      ],
+      "case_state": null,
+      "field": "target_selection",
+      "model": "M2",
+      "prohibited_inference": "Do not choose by later result or set automatic BE on contact.",
+      "source_role": "shared_concept_worked_example",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Identify endpoints, cadence and gap eligibility for the narrated single-gap path.",
+      "anchor_ids": [
+        "m2_example"
+      ],
+      "case_state": null,
+      "field": "path_clarity",
+      "model": "M2",
+      "prohibited_inference": "A universal count of exactly one active gap is unconfirmed.",
+      "source_role": "worked_example",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Record HTF evidence, timeframes and relation to trade direction.",
+      "anchor_ids": [
+        "htf_context",
+        "m2_flow"
+      ],
+      "case_state": null,
+      "field": "htf_context_reviewed",
+      "model": "M2",
+      "prohibited_inference": "No universal hierarchy or hard direction veto.",
+      "source_role": "context_preference",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Identify opening reference and expansion endpoint; distinguish pre-open context.",
+      "anchor_ids": [
+        "m2_sequence"
+      ],
+      "case_state": null,
+      "field": "expansion",
+      "model": "M2",
+      "prohibited_inference": "No fixed minimum displacement or swing width.",
+      "source_role": "explicit_model_sequence",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Identify retracement after expansion and selected POI interaction.",
+      "anchor_ids": [
+        "m2_sequence",
+        "m2_example"
+      ],
+      "case_state": null,
+      "field": "pullback",
+      "model": "M2",
+      "prohibited_inference": "No fixed percentage or automatic contact-to-reaction conversion.",
+      "source_role": "explicit_model_sequence",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Adjudicate continuation in expansion direction and actual accepted trigger.",
+      "anchor_ids": [
+        "m2_flow",
+        "m2_example"
+      ],
+      "case_state": null,
+      "field": "continuation",
+      "model": "M2",
+      "prohibited_inference": "No automatic model eligibility from geometry or time alone.",
+      "source_role": "explicit_model_sequence",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Identify swept reference, threshold, timeframe and recovery.",
+      "anchor_ids": [
+        "shared_concepts",
+        "m3_geometry",
+        "m3_context"
+      ],
+      "case_state": null,
+      "field": "liquidity_selection",
+      "model": "M3",
+      "prohibited_inference": "Illustrated low sweep does not establish universal wick/close sequence.",
+      "source_role": "shared_concept_worked_example",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Identify reaction zone and distinguish it from destination POI.",
+      "anchor_ids": [
+        "m3_geometry",
+        "m3_context"
+      ],
+      "case_state": null,
+      "field": "poi_reaction",
+      "model": "M3",
+      "prohibited_inference": "No universal fixed cadence, boundary or mitigation selector.",
+      "source_role": "shared_concept_worked_example",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Bind actual 30s gap and first accepted confirmation to native data.",
+      "anchor_ids": [
+        "shared_concepts",
+        "m3_geometry"
+      ],
+      "case_state": null,
+      "field": "ifvg_invalidation",
+      "model": "M3",
+      "prohibited_inference": "30s example route; first wick vs body close remains open.",
+      "source_role": "shared_concept_worked_example",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Select an unreached destination POI distinct from reaction area; adjudicate exact target/offset.",
+      "anchor_ids": [
+        "m3_destination"
+      ],
+      "case_state": null,
+      "field": "target_selection",
+      "model": "M3",
+      "prohibited_inference": "No fixed nearest-zone or full-fill rule.",
+      "source_role": "explicit_model_objective",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Record path, active opposing zones and their roles; obtain a source-specific clarity criterion.",
+      "anchor_ids": [
+        "m3_geometry"
+      ],
+      "case_state": null,
+      "field": "path_clarity",
+      "model": "M3",
+      "prohibited_inference": "Do not import M2 single-gap count as mandatory M3 condition.",
+      "source_role": "engineering_field_source_scope_open",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Record HTF context and direction relation; explain retracement role and evidence.",
+      "anchor_ids": [
+        "htf_context",
+        "m3_context"
+      ],
+      "case_state": null,
+      "field": "htf_context_reviewed",
+      "model": "M3",
+      "prohibited_inference": "Do not equate HTF review with mandatory trend alignment or universal countertrend permission.",
+      "source_role": "context_preference_with_countertrend_example",
+      "source_selector_certified": false
+    },
+    {
+      "adjudication_required": "Adjudicate initial expansion, missing suitable earlier entries, retracement and separate execution status.",
+      "anchor_ids": [
+        "m3_opening",
+        "fallback",
+        "cooccurrence"
+      ],
+      "case_state": null,
+      "field": "retracement",
+      "model": "M3",
+      "prohibited_inference": "Earlier missed opportunity is not proven equivalent to no_entry; exact fallback eligibility open.",
+      "source_role": "explicit_model_sequence",
+      "source_selector_certified": false
+    }
+  ],
+  "limitations": [
+    "Both transcripts are automatic and of the same video. Prior visual reviews distinguish chart examples from rules; no fresh frame or human audio review here.",
+    "Narrated role mapping and adjudication questions only. Exact selectors, source-specific mandatory conditions and case states remain unresolved.",
+    "Existing manual contract and dossiers unchanged; no native August acquisition or independent holdout."
+  ],
+  "live_orders": 0,
+  "section": 509,
+  "source_boundaries": {
+    "m2_any_liquidity_review_optional_certified": false,
+    "m2_opening_manipulation_required": false,
+    "m3_single_gap_mandatory_certified": false,
+    "m3_universal_countertrend_permission_certified": false,
+    "m3_universal_htf_alignment_certified": false,
+    "missed_equals_no_entry_certified": false,
+    "new_trade_after_taken_certified": false
+  },
+  "source_hashes": {
+    "caption": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+    "descript": "90d74398d93b65da2962a99a784b919ad08c3830fa085d9c5305ed59ef47fa50"
+  },
+  "source_model_certified": false,
+  "source_video_id": "IzV6U0RjU7k",
+  "summary": {
+    "caption_only_anchors": 6,
+    "fields": 16,
+    "m2_fields": 9,
+    "m3_fields": 7,
+    "paired_anchors": 9,
+    "roles": {
+      "context_preference": 1,
+      "context_preference_with_countertrend_example": 1,
+      "engineering_field_source_scope_open": 1,
+      "explicit_model_objective": 1,
+      "explicit_model_sequence": 4,
+      "shared_concept_context_unresolved": 1,
+      "shared_concept_worked_example": 5,
+      "worked_example": 2
+    }
+  },
+  "trade_signals": 0
+}
