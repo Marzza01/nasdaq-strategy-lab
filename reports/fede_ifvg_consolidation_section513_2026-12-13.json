@@ -1,0 +1,29 @@
+{
+  "artifact_sha256": {
+    "fede_2026_ifvg.py": "26a4b4f0d418427ba2da98276ef5d427ed1dd16d9b9a4ebb29938c8dde40e423",
+    "fede_2026_october_profile.py": "10e730017d864ea4a711380070381d83d4a06cb129e2094859c7ee4206098dca",
+    "fede_august_ifvg_lifecycle502.py": "dc6540d7bea7b03cdc150b63b3a92f5c02b51c894b753291ea926909c3f52fc8",
+    "fede_august_session_m3_diagnostic507.py": "2cbdf36ed7d5d04eacaad3d72aad0a92f7b5f7643bc224cb612523ece8561bae",
+    "fede_m3_halfminute434.py": "6c2ca275a36d5451f9c4acdf05bd2d7a8773f17239420bd9d8b45a0ba3c73c37",
+    "fede_m3_sequence419.py": "72397fa96751910332971d2b5a95e16791a53ac148697fe47498c8e78cb96ae0",
+    "test_fede_ifvg_day28.py": "5be42d581234eaaa0ee388d12be717d9be1d463a64278c8ed87c690be84736f8"
+  },
+  "component": "F02",
+  "consumers": [
+    "fede_2026_october_profile.py",
+    "fede_m3_sequence419.py",
+    "fede_m3_halfminute434.py",
+    "fede_august_ifvg_lifecycle502.py",
+    "fede_august_session_m3_diagnostic507.py"
+  ],
+  "differential_tests_passed": 1,
+  "engineering_consolidation_complete": true,
+  "execution_authorized": false,
+  "historical_register_reproduction_gap": true,
+  "live_orders": 0,
+  "regressions_passed": 34,
+  "section": 513,
+  "source_gate": "parked_pending_discriminating_evidence",
+  "source_model_certified": false,
+  "trade_signals": 0
+}

@@ -4,7 +4,7 @@ from datetime import timedelta
 from hashlib import sha256
 import json
 from fede_structure_liquidity_poi_tool import clock
-from fede_2026_ifvg import detect_fvgs
+from fede_2026_ifvg import detect_fvgs, selected_crossing_indices
 from fede_day17_19_execution_review import ticks
 from fede_m2_sequence416 import case, review as legacy
 from fede_august_trigger_clock501 import OUT as PARENT
@@ -31,7 +31,7 @@ def lifecycle(bars,cut,formation,side):
     lo,hi=int(g.lower),int(g.upper)
     near,far=(hi,lo) if side==1 else (lo,hi)
     at=lambda i:(start+(i+1)*STEP).isoformat()
-    first=next((i for i in range(g.created_index+1,len(data)) if side*(data[i]['close']-near)>0),None)
+    first=selected_crossing_indices(data,g)['far_close']
     identity=digest(dict(formation=formation.isoformat(),side=side,lower_ticks=lo,upper_ticks=hi))
     result=dict(gap_geometry_sha256=identity,formation=formation.isoformat(),available_at=at(g.created_index),
         cut=cut.isoformat(),width_ticks=hi-lo,side=side,first_inversion_close=at(first) if first is not None else None,

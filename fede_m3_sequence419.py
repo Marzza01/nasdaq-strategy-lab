@@ -8,7 +8,7 @@ from fede_2026_source_schedule import NY
 from fede_structure_liquidity_poi_tool import inventory,clock
 from fede_2026_m3_destination_poi_review import inventory as destinations
 from fede_m1_liquidity_source_boundary import observe
-from fede_2026_ifvg import detect_fvgs
+from fede_2026_ifvg import detect_fvgs, selected_crossing_indices
 from fede_2026_model_review_contract import review as model_review
 from fede_2026_bound_context_review import digest
 from fede_day17_19_execution_review import ticks
@@ -63,10 +63,8 @@ def half_review(minute,cut,side,tape,formation):
     selected=half_clock(formation);g=next((g for g in gs if start+g.created_index*STEP==selected and g.direction==-side),None)
     if g is None:raise ValueError("Selected 30s gap absent")
     i=g.created_index
-    first=lambda fn:next((at(j+1) for j in range(i+1,len(data)) if fn(data[j])),None)
-    edge=g.upper if side==1 else g.lower
-    wick=first(lambda b:side*(b["high" if side==1 else "low"]-edge)>0)
-    close=first(lambda b:side*(b["close"]-edge)>0)
+    cross=selected_crossing_indices(data,g)
+    wick,close=(at(cross[k]+1) if cross[k] is not None else None for k in ("wick_far","far_close"))
     return dict(formation_bar=selected.isoformat(),available_at=at(i+1),wick=wick,close=close,
         prefix_sha256=digest(dict(origin=start.isoformat(),cut=cut.isoformat(),bars=data)),feed_id=tape["feed_id"],provenance=tape["provenance"],minute_ohlc_reconciled=True,
         volume_reconciled=False,provider_authenticated=False,source_selected=None)

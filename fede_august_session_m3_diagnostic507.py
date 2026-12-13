@@ -4,7 +4,7 @@ from datetime import datetime,timedelta
 from fede_august_session_review422 import run_request,collect,find
 from fede_m3_dossier420 import M3Store
 from fede_m3_sequence419 import decode_request,half_clock
-from fede_2026_ifvg import detect_fvgs
+from fede_2026_ifvg import detect_fvgs, selected_crossing_indices
 from fede_day17_19_execution_review import ticks
 from fede_2026_bound_context_review import digest as sequence_digest
 from fede_local_journal_store import canonical,digest
@@ -29,8 +29,8 @@ def lifecycle(q,trigger):
     lo,hi=int(g.lower),int(g.upper)
     near,far=(hi,lo) if side==1 else (lo,hi)
     at=lambda i:(start+(i+1)*STEP).isoformat()
-    wick=next((i for i in range(g.created_index+1,len(data)) if side*(data[i]['high' if side==1 else 'low']-near)>0),None)
-    close=next((i for i in range(g.created_index+1,len(data)) if side*(data[i]['close']-near)>0),None)
+    cross=selected_crossing_indices(data,g)
+    wick,close=cross["wick_far"],cross["far_close"]
     first_wick=None if wick is None else at(wick);first_close=None if close is None else at(close)
     if (trigger['formation_bar'],trigger['available_at'],trigger['wick'],trigger['close'])!=(selected.isoformat(),at(g.created_index),first_wick,first_close):raise ValueError('Trigger chronology mismatch')
     out=dict(cadence_seconds=30,formation_bar=selected.isoformat(),formation_available_at=at(g.created_index),

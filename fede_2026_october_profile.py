@@ -7,7 +7,7 @@ import argparse,json
 from fede_2026_asia_pm_candidates import ROOT
 from fede_2026_bound_context_review import digest
 from fede_2026_source_schedule import NY
-from fede_2026_ifvg import detect_fvgs
+from fede_2026_ifvg import detect_fvgs, selected_crossing_indices
 from fede_local_journal_backup import write_new
 from fede_local_journal_ui import strict_json
 
@@ -67,15 +67,8 @@ def review(packet):
     g=next((g for g in detect_fvgs(rows) if g.created_index==i),None)
     if g is None:raise ValueError("Selected triplet is not an FVG")
     lower,upper=int(g.lower),int(g.upper);side=-g.direction
-    first=dict(wick_far=None,midpoint_close=None,far_close=None,midpoint_directional_body=None,far_directional_body=None,midpoint_equal=None,far_equal=None)
-    mid=lower+upper;edge=upper if side==1 else lower
-    for j,b in enumerate(rows[i+1:],i+1):
-        c,o=b["close"],b["open"];w=b["high"] if side==1 else b["low"]
-        m=side*(2*c-mid);f=side*(c-edge);body=side*(c-o)>0
-        checks=dict(wick_far=side*(w-edge)>0,midpoint_close=m>0,far_close=f>0,
-            midpoint_directional_body=m>0 and body,far_directional_body=f>0 and body,midpoint_equal=m==0,far_equal=f==0)
-        for k,v in checks.items():
-            if v and first[k] is None:first[k]=(start+(j+1)*step).isoformat()
+    first={k:(start+(j+1)*step).isoformat() if j is not None else None
+           for k,j in selected_crossing_indices(rows,g).items()}
     def clock_state(t):
         if t is None:return None
         local=clock(t).astimezone(NY)

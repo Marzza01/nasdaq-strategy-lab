@@ -172,6 +172,36 @@ def detect_ifvg_events(
     return sorted(events, key=lambda event: (event.inverted_index, event.created_index))
 
 
+def selected_crossing_indices(rows, gap):
+    """Shared completed-bar comparison for an explicitly selected FVG.
+
+    Prices must use a common unit. No chronology inference within a bar;
+    no profile, eligibility, or source acceptance implied. The caller owns
+    prefix alignment and provenance. Formation itself cannot invert its gap.
+    """
+    if type(gap.direction) is not int or gap.direction not in (-1, 1) or not 2 <= gap.created_index < len(rows) or not gap.lower < gap.upper:
+        raise ValueError("Invalid selected gap")
+    side = -gap.direction
+    edge = gap.upper if side == 1 else gap.lower
+    mid = gap.lower + gap.upper
+    first = dict(wick_far=None, midpoint_close=None, far_close=None,
+                 midpoint_directional_body=None, far_directional_body=None,
+                 midpoint_equal=None, far_equal=None)
+    for j in range(gap.created_index + 1, len(rows)):
+        o, h, l, c = _ohlc(rows[j])
+        w = h if side == 1 else l
+        m = side * (2*c-mid)
+        f = side * (c-edge)
+        body = side * (c-o) > 0
+        checks = dict(wick_far=side*(w-edge)>0, midpoint_close=m>0, far_close=f>0,
+                      midpoint_directional_body=m>0 and body, far_directional_body=f>0 and body,
+                      midpoint_equal=m==0, far_equal=f==0)
+        for k, hit in checks.items():
+            if hit and first[k] is None:
+                first[k] = j
+    return first
+
+
 def fvgs_on_path(
     fvgs: Iterable[FVG], current_price: float, liquidity_target: float, *, as_of_index: int
 ) -> list[FVG]:

@@ -7,7 +7,7 @@ from fede_m3_sequence419 import half_clock,review as legacy,decode_request,STEP
 from fede_structure_liquidity_poi_tool import clock,inventory
 from fede_2026_m3_destination_poi_review import inventory as destinations
 from fede_2026_model_review_contract import review as model_review
-from fede_2026_ifvg import detect_fvgs
+from fede_2026_ifvg import detect_fvgs, selected_crossing_indices
 from fede_day17_19_execution_review import ticks
 from fede_2026_bound_context_review import digest
 
@@ -42,12 +42,12 @@ def review(*,bars,cut,side,selection,context,tape):
     selected=half_clock(selection["trigger_formation"])
     g=next((g for g in detect_fvgs(data) if origin+g.created_index*STEP==selected and g.direction==-side),None)
     if g is None:raise ValueError("Selected 30s gap absent")
-    edge=g.upper if side==1 else g.lower
+    cross=selected_crossing_indices(data,g)
     def first(fn,start):
         return next((at(j+1) for j in range(start,len(data)) if fn(data[j])),None)
     trigger=dict(formation_bar=selected.isoformat(),available_at=at(g.created_index+1),
-        wick=first(lambda b:side*(b["high" if side==1 else "low"]-edge)>0,g.created_index+1),
-        close=first(lambda b:side*(b["close"]-edge)>0,g.created_index+1),
+        wick=at(cross["wick_far"]+1) if cross["wick_far"] is not None else None,
+        close=at(cross["far_close"]+1) if cross["far_close"] is not None else None,
         prefix_sha256=digest(dict(origin=origin.isoformat(),cut=cut.isoformat(),bars=data)),feed_id=tape["feed_id"],provenance=tape["provenance"],
         minute_ohlc_reconciled=True,reconciled_complete_minutes=len(bars),trailing_half_independently_reconciled=False,
         volume_reconciled=False,provider_authenticated=False,source_selected=None)
