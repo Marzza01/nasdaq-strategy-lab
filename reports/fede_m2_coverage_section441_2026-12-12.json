@@ -1,0 +1,234 @@
+{
+  "section": 441,
+  "coverage_sha256": "a4f8af227a111a026f03ba224b1dbb85b25765341492bd567e95e70ea497f1f1",
+  "archive_sha256": "27982d03da7384a5ba210edffe3640c29c836ea2cdd331d1bae88ce614d8a2a2",
+  "source": {
+    "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+    "earlier_manipulation_optional": true,
+    "exact_expansion_anchor_certified": false,
+    "source_spans": [
+      [
+        640,
+        713
+      ],
+      [
+        1020,
+        1120
+      ]
+    ],
+    "source_target_selector_certified": false,
+    "wick_vs_close_poi_rule_certified": false
+  },
+  "totals": {
+    "opening_wick_intact": {
+      "funnel": {
+        "contact_before_trigger": 19,
+        "directional_zone_pairs": 205,
+        "poi_intact_under_comparator": 2,
+        "strict_close_gaps": 74
+      },
+      "candidate_cutoffs": 0,
+      "economic_compatible": 0
+    },
+    "early_wick_intact": {
+      "funnel": {
+        "contact_before_trigger": 174,
+        "directional_expansion_combinations": 10,
+        "directional_zone_pairs": 205,
+        "ordered_target_combinations": 2,
+        "poi_intact_under_comparator": 9,
+        "strict_close_gaps": 74
+      },
+      "candidate_cutoffs": 1,
+      "economic_compatible": 0
+    },
+    "early_close_intact": {
+      "funnel": {
+        "contact_before_trigger": 174,
+        "directional_expansion_combinations": 16,
+        "directional_zone_pairs": 205,
+        "ordered_target_combinations": 5,
+        "poi_intact_under_comparator": 11,
+        "strict_close_gaps": 74
+      },
+      "candidate_cutoffs": 2,
+      "economic_compatible": 1
+    }
+  },
+  "sessions": [
+    {
+      "day": "2026-11-10",
+      "profiles": {
+        "early_close_intact": {
+          "funnel": {
+            "contact_before_trigger": 31,
+            "directional_expansion_combinations": 8,
+            "directional_zone_pairs": 36,
+            "ordered_target_combinations": 5,
+            "poi_intact_under_comparator": 4,
+            "strict_close_gaps": 15
+          },
+          "candidate_cutoffs": 2,
+          "economic_compatible": 1
+        },
+        "early_wick_intact": {
+          "funnel": {
+            "contact_before_trigger": 31,
+            "directional_expansion_combinations": 2,
+            "directional_zone_pairs": 36,
+            "ordered_target_combinations": 2,
+            "poi_intact_under_comparator": 2,
+            "strict_close_gaps": 15
+          },
+          "candidate_cutoffs": 1,
+          "economic_compatible": 0
+        },
+        "opening_wick_intact": {
+          "funnel": {
+            "contact_before_trigger": 11,
+            "directional_zone_pairs": 36,
+            "poi_intact_under_comparator": 2,
+            "strict_close_gaps": 15
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-11",
+      "profiles": {
+        "early_close_intact": {
+          "funnel": {
+            "contact_before_trigger": 33,
+            "directional_zone_pairs": 34,
+            "strict_close_gaps": 13
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        },
+        "early_wick_intact": {
+          "funnel": {
+            "contact_before_trigger": 33,
+            "directional_zone_pairs": 34,
+            "strict_close_gaps": 13
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        },
+        "opening_wick_intact": {
+          "funnel": {
+            "directional_zone_pairs": 34,
+            "strict_close_gaps": 13
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "profiles": {
+        "early_close_intact": {
+          "funnel": {
+            "contact_before_trigger": 52,
+            "directional_zone_pairs": 55,
+            "strict_close_gaps": 17
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        },
+        "early_wick_intact": {
+          "funnel": {
+            "contact_before_trigger": 52,
+            "directional_zone_pairs": 55,
+            "strict_close_gaps": 17
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        },
+        "opening_wick_intact": {
+          "funnel": {
+            "contact_before_trigger": 8,
+            "directional_zone_pairs": 55,
+            "strict_close_gaps": 17
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "profiles": {
+        "early_close_intact": {
+          "funnel": {
+            "contact_before_trigger": 22,
+            "directional_expansion_combinations": 8,
+            "directional_zone_pairs": 43,
+            "poi_intact_under_comparator": 7,
+            "strict_close_gaps": 11
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        },
+        "early_wick_intact": {
+          "funnel": {
+            "contact_before_trigger": 22,
+            "directional_expansion_combinations": 8,
+            "directional_zone_pairs": 43,
+            "poi_intact_under_comparator": 7,
+            "strict_close_gaps": 11
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        },
+        "opening_wick_intact": {
+          "funnel": {
+            "directional_zone_pairs": 43,
+            "strict_close_gaps": 11
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        }
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "profiles": {
+        "early_close_intact": {
+          "funnel": {
+            "contact_before_trigger": 36,
+            "directional_zone_pairs": 37,
+            "strict_close_gaps": 18
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        },
+        "early_wick_intact": {
+          "funnel": {
+            "contact_before_trigger": 36,
+            "directional_zone_pairs": 37,
+            "strict_close_gaps": 18
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        },
+        "opening_wick_intact": {
+          "funnel": {
+            "directional_zone_pairs": 37,
+            "strict_close_gaps": 18
+          },
+          "candidate_cutoffs": 0,
+          "economic_compatible": 0
+        }
+      }
+    }
+  ],
+  "old_results_unchanged": true,
+  "prior_archive_exposed": true,
+  "independent_holdout": false,
+  "raw_prices_published": false,
+  "source_model_certified": false,
+  "execution_authorized": false
+}
