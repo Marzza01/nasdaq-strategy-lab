@@ -393,7 +393,8 @@ class CompleteTests(unittest.TestCase):
 
     def test_three_persisted_dossiers_same_cut_through_complete_panel(self):
         from datetime import timedelta,datetime
-        from types import SimpleNamespace
+        import tkinter as tk
+        from smoke_fede_august_session_m2_diagnostic504 import Host
         from test_fede_live_observer_store import CFG
         from test_fede_live_observer import row
         from test_fede_m2_dossier417 import request as m2_request
@@ -511,47 +512,43 @@ class CompleteTests(unittest.TestCase):
                 position_lifecycle=encode(dict(risk_inputs=risk,binding=binding,closure=None)))
             manifest_path=base_dir/"three-model-manifest.json"
             manifest_path.write_text(canonical(manifest),encoding="utf-8")
-            class Status:
-                def set(self,value):self.value=value
-            panel=SimpleNamespace(path=None,result=None,complete_result=None,request_digest=None,
-                diagnostic=None,m1_diagnostic=None,m3_diagnostic=None,status=Status(),output=None,
-                ui=SimpleNamespace(put=lambda widget,value:None),display=lambda value:value)
-            panel.invalidate=lambda message:AugustSessionPanel.invalidate(panel,message)
-            panel.require=lambda:panel.result
-            panel.position_lifecycle_summary=lambda:AugustSessionPanel.position_lifecycle_summary(panel)
-            panel.summary=lambda:AugustSessionPanel.summary(panel)
-            AugustSessionPanel.load_path(panel,manifest_path)
-            result=panel.complete_result
-            self.assertEqual(result["cut"],cut.isoformat())
-            self.assertEqual(set(result["diagnostics"]),{"M1","M2","M3"})
-            self.assertTrue(all(result["session_review"]["cases"][m] is not None for m in ("M1","M2","M3")))
-            self.assertTrue(all(result["session_review"]["cases"][m]["cut"]==cut.isoformat()
-                for m in ("M1","M2","M3")))
-            self.assertEqual({m:v["status"] for m,v in result["diagnostics"].items()},
-                {"M1":"retrospective_association","M2":"retrospective_association","M3":"missing"})
-            self.assertEqual(result["position_lifecycle"]["model"],"M1")
-            self.assertEqual(result["position_lifecycle"]["dossier_row_hash"],m1row["row_hash"])
-            self.assertTrue(result["position_lifecycle"]["review"]["ledger_execution_linked"])
-            self.assertEqual(result["position_lifecycle"]["review"]["later_ledger_budget"],"consumed_reported")
-            self.assertFalse(result["position_lifecycle"]["review"]["reentry_authorized"])
-            self.assertEqual(result["position_lifecycle"]["review"]["reported_remaining_contracts"],3)
-            self.assertIn("native_30s_prefix_unavailable",
-                result["diagnostics"]["M3"]["diagnostic"]["geometry_blockers"])
-            for model in ("M1","M2","M3"):
-                diagnostic=result["diagnostics"][model]["diagnostic"]
-                if "execution_authorized" in diagnostic:self.assertFalse(diagnostic["execution_authorized"])
-            self.assertIn("simultaneous_availability_requires_adjudication",result["session_review"]["blockers"])
-            self.assertIn("single_available_model_not_established",result["session_review"]["blockers"])
-            self.assertIsNone(result["session_review"]["selected_model"])
-            self.assertFalse(result["execution_authorized"])
-            self.assertEqual(AugustSessionPanel.position_lifecycle_summary(panel)["model"],"M1")
-            self.assertEqual(AugustSessionPanel.detail(panel),result)
-            self.assertEqual(AugustSessionPanel.show_m1_diagnostic(panel)["status"],"retrospective_association")
-            self.assertEqual(AugustSessionPanel.show_diagnostic(panel)["status"],"retrospective_association")
-            self.assertEqual(AugustSessionPanel.show_m3_diagnostic(panel)["status"],"missing")
-            exported=AugustSessionPanel.export_complete_path(panel,base_dir/"three-model-complete.json")
-            self.assertEqual(exported,result)
-            self.assertEqual(json.loads((base_dir/"three-model-complete.json").read_text()),result)
+            root=tk.Tk();root.withdraw()
+            try:
+                panel=AugustSessionPanel(Host(root))
+                panel.load_path(manifest_path)
+                result=panel.complete_result
+                self.assertEqual(result["cut"],cut.isoformat())
+                self.assertEqual(set(result["diagnostics"]),{"M1","M2","M3"})
+                self.assertTrue(all(result["session_review"]["cases"][m] is not None for m in ("M1","M2","M3")))
+                self.assertTrue(all(result["session_review"]["cases"][m]["cut"]==cut.isoformat()
+                    for m in ("M1","M2","M3")))
+                self.assertEqual({m:v["status"] for m,v in result["diagnostics"].items()},
+                    {"M1":"retrospective_association","M2":"retrospective_association","M3":"missing"})
+                self.assertEqual(result["position_lifecycle"]["model"],"M1")
+                self.assertEqual(result["position_lifecycle"]["dossier_row_hash"],m1row["row_hash"])
+                self.assertTrue(result["position_lifecycle"]["review"]["ledger_execution_linked"])
+                self.assertEqual(result["position_lifecycle"]["review"]["later_ledger_budget"],"consumed_reported")
+                self.assertFalse(result["position_lifecycle"]["review"]["reentry_authorized"])
+                self.assertEqual(result["position_lifecycle"]["review"]["reported_remaining_contracts"],3)
+                self.assertIn("native_30s_prefix_unavailable",
+                    result["diagnostics"]["M3"]["diagnostic"]["geometry_blockers"])
+                for model in ("M1","M2","M3"):
+                    diagnostic=result["diagnostics"][model]["diagnostic"]
+                    if "execution_authorized" in diagnostic:self.assertFalse(diagnostic["execution_authorized"])
+                self.assertIn("simultaneous_availability_requires_adjudication",result["session_review"]["blockers"])
+                self.assertIn("single_available_model_not_established",result["session_review"]["blockers"])
+                self.assertIsNone(result["session_review"]["selected_model"])
+                self.assertFalse(result["execution_authorized"])
+                self.assertEqual(panel.position_lifecycle_summary()["model"],"M1")
+                self.assertEqual(panel.detail(),result)
+                self.assertEqual(panel.show_m1_diagnostic()["status"],"retrospective_association")
+                self.assertEqual(panel.show_diagnostic()["status"],"retrospective_association")
+                self.assertEqual(panel.show_m3_diagnostic()["status"],"missing")
+                exported=panel.export_complete_path(base_dir/"three-model-complete.json")
+                self.assertEqual(exported,result)
+                self.assertEqual(json.loads((base_dir/"three-model-complete.json").read_text()),result)
+            finally:
+                root.destroy()
 
     def test_empty(self):
         with TemporaryDirectory() as tmp:
