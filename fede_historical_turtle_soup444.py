@@ -52,6 +52,10 @@ def review(*,bars,cut,side,external_id,poi_id,trigger_id=None,target_id=None):
     if trigger is not None and trigger["side"]!=-side:raise ValueError("Opposing IFVG required")
     target=None if target_id is None else get(p["liquidity"],target_id)
     if target is not None and (target["side"]!=side or target["timeframe"] not in (60,240)):raise ValueError("Opposite external target required")
+    return _project(bars=bars,cut=cut,side=side,p=p,ext=ext,z=z,trigger=trigger,target=target,
+        external_id=external_id,poi_id=poi_id,trigger_id=trigger_id,target_id=target_id)
+
+def _project(*,bars,cut,side,p,ext,z,trigger,target,external_id,poi_id,trigger_id,target_id):
     data=[dict(t=clock(b["timestamp"]),**{k:ticks(b[k]) for k in ("open","high","low","close")}) for b in bars]
     px=ticks(ext["price"]);lo,hi=ticks(z["lower"]),ticks(z["upper"])
     av=datetime.fromisoformat(ext["available_at"]);zav=datetime.fromisoformat(z["available_at"])
