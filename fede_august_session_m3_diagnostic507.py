@@ -80,7 +80,8 @@ def project(row,ledger):
         source_model_certified=False,execution_authorized=False)
 
 def derive(manifest,base_dir=None):
-    base=run_request(manifest,base_dir=base_dir);slot=manifest['dossiers']['M3'];d=None
+    session_manifest={k:v for k,v in manifest.items() if k!="position_lifecycle"}
+    base=run_request(session_manifest,base_dir=base_dir);slot=manifest['dossiers']['M3'];d=None
     if slot is not None:
         p=Path(slot['database'])
         if base_dir is not None and not p.is_absolute():p=Path(base_dir)/p
@@ -88,7 +89,7 @@ def derive(manifest,base_dir=None):
             c=collect('M3',s,slot['row_hash'],datetime.fromisoformat(base['cut']))
             if c!=base['cases']['M3']:raise ValueError('M3 selection changed')
             d=project(find(s.history(),slot['row_hash']),base['budget_review']['ledger'])
-    if run_request(manifest,base_dir=base_dir)!=base:raise ValueError('Session changed during diagnostic')
+    if run_request(session_manifest,base_dir=base_dir)!=base:raise ValueError('Session changed during diagnostic')
     out=dict(format='fede_august_session_m3_diagnostic/v1',parent_session_sha256=base['review_sha256'],
         cut=base['cut'],status='no_m3_dossier' if d is None else d['tape_status'],m3=d,
         independent_store_snapshots=True,atomic_cross_store_snapshot=False,

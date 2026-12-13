@@ -31,7 +31,8 @@ def project(row,c,base,ledger,cut):
     return status,d
 
 def derive(manifest,base_dir=None):
-    base=run_request(manifest,base_dir=base_dir)
+    session_manifest={k:v for k,v in manifest.items() if k!="position_lifecycle"}
+    base=run_request(session_manifest,base_dir=base_dir)
     slot=manifest['dossiers']['M2'];d=None;status='no_m2_dossier'
     if slot is not None:
         path=Path(slot['database'])
@@ -42,7 +43,7 @@ def derive(manifest,base_dir=None):
             if c!=base['cases']['M2']:raise ValueError('M2 selection changed')
             row=find(s.history(),slot['row_hash'])
             status,d=project(row,c,base,ledger,cut)
-    if run_request(manifest,base_dir=base_dir)!=base:raise ValueError('Session changed during diagnostic')
+    if run_request(session_manifest,base_dir=base_dir)!=base:raise ValueError('Session changed during diagnostic')
     out=dict(format='fede_august_session_m2_diagnostic/v1',parent_session_sha256=base['review_sha256'],
         cut=base['cut'],status=status,m2=d,m1_binding_status='not_integrated_observer_contract',
         m3_binding_status='not_integrated_native_30s_contract',association_at_reviewed_cut_is_retrospective=True,

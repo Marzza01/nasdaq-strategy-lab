@@ -4,12 +4,13 @@ import tkinter as tk
 from tkinter import ttk,filedialog
 from fede_august_session_review422 import run_request
 from fede_october_dossier413 import read_json
-from fede_local_journal_store import canonical
+from fede_local_journal_store import canonical,digest
 from fede_local_journal_backup import write_new
 
 class AugustSessionPanel:
     def __init__(self,ui):
-        self.ui=ui;self.path=None;self.result=None;self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None
+        self.ui=ui;self.path=None;self.result=None;self.complete_result=None;self.request_digest=None
+        self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None
         page=ttk.Frame(ui.tabs,padding=10);ui.tabs.add(page,text="Revision conjunta")
         ttk.Label(page,text="Agosto M1 / M2 / M3: presupuesto y expedientes del mismo corte. Sin ejecucion.").pack(anchor="w")
         self.status=tk.StringVar(ui.root,value="Importe una solicitud JSON local.")
@@ -22,7 +23,8 @@ class AugustSessionPanel:
             ttk.Button(a,text=label,command=lambda f=fn:ui.attempt(f)).pack(side="left",padx=3)
         self.output=ui.text_panel(page,readonly=True)
     def invalidate(self,message):
-        self.result=None;self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None;self.status.set(message);self.ui.put(self.output,"")
+        self.result=None;self.complete_result=None;self.request_digest=None
+        self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None;self.status.set(message);self.ui.put(self.output,"")
     def require(self):
         if self.result is None:raise ValueError("No hay revision conjunta vigente")
         return self.result
@@ -34,10 +36,19 @@ class AugustSessionPanel:
         p=Path(path).resolve()
         self.path=p
         try:
-            r=run_request(read_json(p),base_dir=p.parent)
+            request=read_json(p)
+            has_position_lifecycle="position_lifecycle" in request
+            r=run_request(request,base_dir=p.parent,include_complete=has_position_lifecycle)
         except BaseException:
             self.invalidate("Revision no valida; exportacion deshabilitada.");raise
-        self.result=r
+        self.request_digest=digest(request)
+        if has_position_lifecycle:
+            self.complete_result=r
+            self.result=r["session_review"]
+        else:
+            self.complete_result=None
+            self.result=r
+        r=self.result
         self.status.set("Corte "+r["cut"]+" | "+r["session"]+" | "+str(len(r["blockers"]))+" bloqueos | Sin seleccion automatica")
         self.summary();return r
     def load(self):
@@ -58,8 +69,23 @@ class AugustSessionPanel:
         return self.display(dict(cut=r["cut"],session=r["session"],budget_mode=b["budget_mode"],
             budget_status=b["applicable_budget_status"],models=models,blockers=r["blockers"],
             comparison_ready=r["comparison_ready"],selected_model=None,execution_authorized=False,
-            atomic_cross_store_snapshot=False,review_sha256=r["review_sha256"]))
-    def detail(self):return self.display(self.require())
+            atomic_cross_store_snapshot=False,review_sha256=r["review_sha256"],
+            position_lifecycle=self.position_lifecycle_summary()))
+    def position_lifecycle_summary(self):
+        if self.complete_result is None:return None
+        item=self.complete_result.get("position_lifecycle")
+        if item is None:return None
+        q=item["review"]
+        return dict(model=item["model"],opportunity_id=item["opportunity_id"],
+            dossier_row_hash=item["dossier_row_hash"],entry_reported=q["entry_reported"],
+            ledger_execution_linked=q["ledger_execution_linked"],
+            later_ledger_budget=q["later_ledger_budget"],
+            reported_remaining_contracts=q["reported_remaining_contracts"],
+            closure_reason_reported=q["closure_reason_reported"],blockers=q["blockers"],
+            broker_execution_authenticated=False,execution_authorized=False)
+    def detail(self):
+        self.require()
+        return self.display(self.complete_result if self.complete_result is not None else self.result)
     def show_m1_diagnostic(self):
         from fede_august_session_m1_diagnostic505 import derive
         parent=self.require();self.m1_diagnostic=None
@@ -113,8 +139,12 @@ class AugustSessionPanel:
         write_new(dest,canonical(current).encode("utf-8"));return current
     def export_complete_path(self,dest):
         old=self.require()
-        current=run_request(read_json(self.path),base_dir=self.path.parent,include_complete=True)
-        if current["session_review"]!=old:
+        request=read_json(self.path)
+        if self.request_digest is not None and digest(request)!=self.request_digest:
+            self.invalidate("La solicitud cambio; reimporte antes de exportar.")
+            raise ValueError("La solicitud cambio; reimporte antes de exportar")
+        current=run_request(request,base_dir=self.path.parent,include_complete=True)
+        if current["session_review"]!=old or (self.complete_result is not None and current!=self.complete_result):
             self.invalidate("Revision cambio; revalide antes de exportar.")
             raise ValueError("La revision cambio; revalide antes de exportar")
         write_new(dest,canonical(current).encode("utf-8"));return current

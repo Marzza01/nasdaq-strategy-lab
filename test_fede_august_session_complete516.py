@@ -40,7 +40,7 @@ class CompleteTests(unittest.TestCase):
         from unittest.mock import Mock
         # Test actual panel export method without constructing native widgets.
         path=f.p/"manifest.json";path.write_text(canonical(f.manifest),encoding="utf-8")
-        panel=SimpleNamespace(path=path,require=lambda:r["session_review"],invalidate=Mock())
+        panel=SimpleNamespace(path=path,require=lambda:r["session_review"],invalidate=Mock(),request_digest=digest(f.manifest),complete_result=None)
         dest=f.p/"full.json"
         self.assertEqual(AugustSessionPanel.export_complete_path(panel,dest),r)
         self.assertEqual(json.loads(dest.read_text()),r)
@@ -104,6 +104,150 @@ class CompleteTests(unittest.TestCase):
                 exported=run_request(manifest,include_complete=True)
         self.assertTrue(exported["position_lifecycle_received"])
         self.assertEqual(captured["block"]["risk_inputs"]["context_packet"]["context"]["day"],ctx["day"])
+    def test_native_panel_loads_and_displays_optional_position_lifecycle(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from fede_august_session_panel423 import AugustSessionPanel
+        from fede_local_journal_store import digest
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)/"manifest.json"
+            manifest=dict(ledger={},dossiers=dict(M1=None,M2=None,M3=None),position_lifecycle={"risk_inputs":{},"binding":{},"closure":None})
+            p.write_text(canonical(manifest),encoding="utf-8")
+            session=dict(cut="2026-08-20T14:00:00+00:00",session="NY_AM",blockers=[],
+                budget_review={"budget_mode":"one_each_session","applicable_budget_status":"consumed_reported",
+                    "ledger":{"model_states":dict(M1="available",M2="no_entry",M3="no_entry")}},
+                cases=dict(M1=None,M2=None,M3=None),comparison_ready=False,review_sha256="session")
+            lifecycle=dict(model="M1",opportunity_id="a",dossier_row_hash="row",
+                review=dict(entry_reported=True,ledger_execution_linked=True,later_ledger_budget="consumed_reported",
+                    reported_remaining_contracts=2,closure_reason_reported=None,blockers=["position_reported_open"],
+                    broker_execution_authenticated=False,execution_authorized=False))
+            complete=dict(session_review=session,position_lifecycle=lifecycle,review_sha256="complete")
+            class Status:
+                def set(self,value):self.value=value
+            panel=SimpleNamespace(path=None,result=None,complete_result=None,request_digest=None,
+                diagnostic=None,m1_diagnostic=None,m3_diagnostic=None,status=Status(),output=None,
+                require=lambda:session,invalidate=Mock(),summary=Mock(return_value="summary"),
+                display=lambda value:value)
+            with patch("fede_august_session_panel423.run_request",return_value=complete) as run:
+                loaded=AugustSessionPanel.load_path(panel,p)
+            self.assertEqual(loaded,session)
+            self.assertTrue(run.call_args.kwargs["include_complete"])
+            self.assertEqual(panel.result,session)
+            self.assertEqual(panel.complete_result,complete)
+            self.assertEqual(panel.request_digest,digest(manifest))
+            self.assertEqual(AugustSessionPanel.position_lifecycle_summary(panel)["reported_remaining_contracts"],2)
+            self.assertEqual(AugustSessionPanel.detail(panel),complete)
+            with patch("fede_august_session_panel423.run_request",return_value=complete) as run:
+                dest=Path(tmp)/"complete.json"
+                exported=AugustSessionPanel.export_complete_path(panel,dest)
+            self.assertTrue(run.call_args.kwargs["include_complete"])
+            self.assertEqual(json.loads(dest.read_text()),complete)
+            self.assertEqual(exported,complete)
+            manifest["position_lifecycle"]["binding"]["trade_id"]="changed"
+            p.write_text(canonical(manifest),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"solicitud cambio"):
+                AugustSessionPanel.export_complete_path(panel,Path(tmp)/"stale.json")
+
+            plain=Path(tmp)/"plain_manifest.json"
+            plain.write_text(canonical({"ledger":{},"dossiers":dict(M1=None,M2=None,M3=None)}),encoding="utf-8")
+            with patch("fede_august_session_panel423.run_request",return_value=session) as run:
+                AugustSessionPanel.load_path(panel,plain)
+            self.assertFalse(run.call_args.kwargs["include_complete"])
+            self.assertIsNone(panel.complete_result)
+
+    def test_persisted_m2_position_lifecycle_end_to_end_through_panel(self):
+        from copy import deepcopy
+        from datetime import timedelta
+        from types import SimpleNamespace
+        from test_fede_2026_position_budget_lifecycle import fixture as lifecycle_fixture
+        from test_fede_2026_bound_context_review import packet as bound_packet
+        from fede_august_session_review422 import decode_ledger
+        from fede_2026_bound_context_review import context_identity,budget_binding,digest as context_digest
+        from fede_2026_risk_position_review import review_plan
+        from fede_2026_session_budget_review import review_budget
+        from fede_local_journal_store import encode
+        from fede_august_session_panel423 import AugustSessionPanel
+        f=M2Fixture();f.setUp();self.addCleanup(f.doCleanups)
+        later=decode_ledger(f.manifest["ledger"]);cut=later["as_of"]
+        q=lifecycle_fixture();ri=q["risk_inputs"]
+        cp=bound_packet(model="M2",session=later["session"]);ctx=cp["context"]
+        ctx.update(day=later["day"],as_of=cut-timedelta(seconds=20),opportunity_id="a",
+            instrument=f.row["result"]["instrument"],feed_id=f.row["result"]["feed_id"],trigger_seconds=60)
+        pre=deepcopy(later);pre["as_of"]=ctx["as_of"]
+        pre["events"]=[
+            dict(opportunity_id="a",model="M2",state="observed",event_at=ctx["as_of"]-timedelta(seconds=60),known_at=ctx["as_of"]-timedelta(seconds=60),evidence_ref="synthetic"),
+            dict(opportunity_id="a",model="M2",state="available",event_at=ctx["as_of"]-timedelta(seconds=30),known_at=ctx["as_of"]-timedelta(seconds=30),evidence_ref="synthetic")]
+        for c in pre["coverage"]:c["end"]=c["known_at"]=ctx["as_of"]
+        pre["execution_reports"]=[]
+        cp["ledger_inputs"]=pre
+        _,h=context_identity(ctx)
+        for v in cp["conditions"].values():v.update(context_sha256=h,available_at=ctx["as_of"])
+        cp["trigger_coverage"].update(context_sha256=h,available_at=ctx["as_of"])
+        cp["budget_scope"]=budget_binding(context=ctx,ledger_inputs=pre,known_at=ctx["as_of"],
+            evidence_ref="synthetic coverage",all_account_instruments=True)
+        ri["context_packet"]=cp
+        ri["plan"]["context_sha256"]=h;ri["plan"]["known_at"]=ctx["as_of"]
+        rr=review_plan(context_packet=cp,plan=ri["plan"])
+        pos=ri["position"];old=pos["entry_fill"]["at"];entry=cut-timedelta(seconds=10);delta=entry-old
+        pos["as_of"]=cut;pos["order"]["requested_at"]+=delta
+        pos["entry_fill"]["at"]+=delta;pos["entry_fill"]["known_at"]+=delta
+        pos["plan"]["known_at"]=ctx["as_of"]
+        ri["position_binding"].update(risk_plan_sha256=rr["risk_plan_sha256"],
+            budget_snapshot_sha256=rr["budget_snapshot_sha256"],known_at=pos["entry_fill"]["known_at"])
+        later["events"]=deepcopy(pre["events"])+[
+            dict(opportunity_id="a",model="M2",state="taken",event_at=entry,known_at=entry,evidence_ref="synthetic")]
+        for c in later["coverage"]:c["end"]=c["known_at"]=cut
+        later["execution_reports"]=[dict(trade_id=ri["position_binding"]["trade_id"],
+            opportunity_id="a",event_at=entry,known_at=entry,evidence_ref="synthetic")]
+        binding=dict(account_scope=ctx["account_scope"],context_sha256=h,
+            risk_plan_sha256=rr["risk_plan_sha256"],trade_id=ri["position_binding"]["trade_id"],
+            budget_sha256=context_digest(review_budget(**later)),known_at=cut,evidence_ref="synthetic")
+        block=dict(risk_inputs=ri,binding=binding,closure=None)
+        manifest=dict(ledger=encode(later),dossiers=deepcopy(f.manifest["dossiers"]),
+            position_lifecycle=encode(block))
+        path=f.p/"position_manifest.json";path.write_text(canonical(manifest),encoding="utf-8")
+        class Status:
+            def set(self,value):self.value=value
+        panel=SimpleNamespace(path=None,result=None,complete_result=None,request_digest=None,
+            diagnostic=None,m1_diagnostic=None,m3_diagnostic=None,status=Status(),output=None,
+            ui=SimpleNamespace(put=lambda widget,value:None),display=lambda value:value)
+        panel.invalidate=lambda message:AugustSessionPanel.invalidate(panel,message)
+        panel.require=lambda:panel.result
+        panel.position_lifecycle_summary=lambda:AugustSessionPanel.position_lifecycle_summary(panel)
+        panel.summary=lambda:AugustSessionPanel.summary(panel)
+        loaded=AugustSessionPanel.load_path(panel,path)
+        self.assertEqual(loaded,panel.result)
+        self.assertEqual(panel.complete_result["format"],"fede_august_complete_review_with_position_lifecycle/v1")
+        summary=AugustSessionPanel.position_lifecycle_summary(panel)
+        self.assertEqual(summary["model"],"M2")
+        self.assertTrue(summary["ledger_execution_linked"])
+        self.assertEqual(summary["reported_remaining_contracts"],3)
+        self.assertIn("position_reported_open",summary["blockers"])
+        m1_diagnostic=AugustSessionPanel.show_m1_diagnostic(panel)
+        m2_diagnostic=AugustSessionPanel.show_diagnostic(panel)
+        m3_diagnostic=AugustSessionPanel.show_m3_diagnostic(panel)
+        self.assertEqual(m1_diagnostic["status"],"no_m1_dossier")
+        self.assertEqual(m2_diagnostic["status"],"retrospective_association")
+        self.assertEqual(m3_diagnostic["status"],"no_m3_dossier")
+        self.assertEqual(m1_diagnostic["parent_session_sha256"],panel.result["review_sha256"])
+        self.assertEqual(m2_diagnostic["parent_session_sha256"],panel.result["review_sha256"])
+        self.assertEqual(m3_diagnostic["parent_session_sha256"],panel.result["review_sha256"])
+        full=AugustSessionPanel.detail(panel)
+        self.assertEqual(full["position_lifecycle"]["dossier_row_hash"],f.row["row_hash"])
+        dest=f.p/"position_complete.json"
+        exported=AugustSessionPanel.export_complete_path(panel,dest)
+        self.assertEqual(exported,full)
+        self.assertEqual(AugustSessionPanel.export_m1_diagnostic_path(panel,f.p/"m1-diagnostic.json"),m1_diagnostic)
+        self.assertEqual(AugustSessionPanel.export_diagnostic_path(panel,f.p/"m2-diagnostic.json"),m2_diagnostic)
+        self.assertEqual(AugustSessionPanel.export_m3_diagnostic_path(panel,f.p/"m3-diagnostic.json"),m3_diagnostic)
+        self.assertEqual(json.loads(dest.read_text()),full)
+        self.assertFalse(exported["position_lifecycle"]["execution_authorized"])
+        self.assertFalse(exported["position_lifecycle"]["broker_execution_authenticated"])
+        self.assertTrue(exported["position_lifecycle"]["review"]["ledger_execution_linked"])
+        self.assertIn("reported_entry_consumes_session_slot",exported["position_lifecycle"]["review"]["blockers"])
+        self.assertFalse(exported["execution_authorized"])
+        self.assertEqual(exported["review_sha256"],digest({k:v for k,v in exported.items() if k!="review_sha256"}))
+
     def test_empty(self):
         with TemporaryDirectory() as tmp:
             p=Path(tmp);m,_=make_manifest(p,missing_request());m["dossiers"]=dict.fromkeys(("M1","M2","M3"))

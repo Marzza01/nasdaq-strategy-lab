@@ -68,7 +68,8 @@ def project(store,row,ledger):
         declared_transitions=transitions,association_retrospective=True,receipt_authenticated=False,source_trigger_selected=None)
 
 def derive(manifest,base_dir=None):
-    base=run_request(manifest,base_dir=base_dir);slot=manifest['dossiers']['M1'];d=None
+    session_manifest={k:v for k,v in manifest.items() if k!="position_lifecycle"}
+    base=run_request(session_manifest,base_dir=base_dir);slot=manifest['dossiers']['M1'];d=None
     def local(v):
         p=Path(v)
         return p if base_dir is None or p.is_absolute() else Path(base_dir)/p
@@ -79,7 +80,7 @@ def derive(manifest,base_dir=None):
             if c!=base['cases']['M1']:raise ValueError('M1 selection changed')
             r=find(s.history(),slot['row_hash'])
             d=project(s,r,base['budget_review']['ledger'])
-    if run_request(manifest,base_dir=base_dir)!=base:raise ValueError('Session changed during diagnostic')
+    if run_request(session_manifest,base_dir=base_dir)!=base:raise ValueError('Session changed during diagnostic')
     out=dict(format='fede_august_session_m1_receipt_diagnostic/v1',parent_session_sha256=base['review_sha256'],
         cut=base['cut'],status='no_m1_dossier' if d is None else d['association_status'],m1=d,
         independent_store_snapshots=True,atomic_cross_store_snapshot=False,source_model_certified=False,
