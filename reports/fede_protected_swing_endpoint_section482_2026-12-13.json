@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "directional_pivot_et": "2026-09-25T01:25:00-04:00",
+      "endpoint": {
+        "extreme_available_et": [
+          "2026-09-25T07:36:00-04:00"
+        ],
+        "extreme_tie_count": 1,
+        "first_later_equal_touch": null,
+        "first_later_strict_close": null,
+        "first_later_strict_wick": null,
+        "interval_extreme_unbreached_through_decision": true,
+        "penetration_bar_is_interval_extreme": false,
+        "post_reclaim_minutes": 35,
+        "sweep_minutes": 479
+      },
+      "endpoint_side": "high",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "first_close_et": "2026-09-25T09:32:00-04:00",
+      "local_charts": [
+        {
+          "bars": 530,
+          "file": "2026-09-25_sequence.svg",
+          "first_start_et": "2026-09-25T01:15:00-04:00",
+          "last_available_et": "2026-09-25T10:05:00-04:00"
+        },
+        {
+          "bars": 30,
+          "file": "2026-09-25_decision_detail.svg",
+          "first_start_et": "2026-09-25T09:35:00-04:00",
+          "last_available_et": "2026-09-25T10:05:00-04:00"
+        }
+      ],
+      "poi_timeframe": 240,
+      "source_protected_swing": null,
+      "stop_reference": null
+    },
+    {
+      "directional_pivot_et": "2026-10-07T10:23:00-04:00",
+      "endpoint": {
+        "extreme_available_et": [
+          "2026-10-07T10:26:00-04:00"
+        ],
+        "extreme_tie_count": 1,
+        "first_later_equal_touch": null,
+        "first_later_strict_close": null,
+        "first_later_strict_wick": null,
+        "interval_extreme_unbreached_through_decision": true,
+        "penetration_bar_is_interval_extreme": true,
+        "post_reclaim_minutes": 2,
+        "sweep_minutes": 1
+      },
+      "endpoint_side": "high",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "first_close_et": "2026-10-07T10:28:00-04:00",
+      "local_charts": [
+        {
+          "bars": 15,
+          "file": "2026-10-07_sequence.svg",
+          "first_start_et": "2026-10-07T10:13:00-04:00",
+          "last_available_et": "2026-10-07T10:28:00-04:00"
+        },
+        {
+          "bars": 30,
+          "file": "2026-10-07_decision_detail.svg",
+          "first_start_et": "2026-10-07T09:58:00-04:00",
+          "last_available_et": "2026-10-07T10:28:00-04:00"
+        }
+      ],
+      "poi_timeframe": 5,
+      "source_protected_swing": null,
+      "stop_reference": null
+    }
+  ],
+  "limitations": [
+    "Sweep-to-reclaim extreme is a geometric candidate, not a protected swing or stop rule.",
+    "Only through IFVG decision, no post-decision performance or intrabar ordering. Local SVGs are excluded from git.",
+    "No source-specific adjudication, no authenticated native feed; visual files generated, not independent manual visual verification."
+  ],
+  "live_orders": 0,
+  "parent_sha256": "d54cff13d90fe9114c14332c1c2881da3820ce026698fffbcdaf86faaf869a8b",
+  "section": 482,
+  "source_protected_swings_selected": 0,
+  "summary": {
+    "cases": 2,
+    "local_charts": 4,
+    "original_penetration_is_extreme": 1,
+    "unbreached_interval_extremes": 2
+  },
+  "trade_signals": 0
+}
