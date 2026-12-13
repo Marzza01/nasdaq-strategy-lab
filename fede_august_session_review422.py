@@ -23,8 +23,8 @@ def find(rows,h):
 def safe(r):
     if any(r.get(k) is not False for k in FLAGS):raise ValueError("Unexpected authorization")
 
-def collect(model,store,h,cut):
-    rows=store.history();r=find(rows,h)
+def collect(model,store,h,cut,*,verified_rows=None):
+    rows=store.history() if verified_rows is None else verified_rows;r=find(rows,h)
     if model=="M1":
         if r["kind"]!="integrated_review":raise ValueError("M1 integrated review required")
         raw=r["input"];result=r["result"];safe(result)
@@ -64,7 +64,7 @@ def collect(model,store,h,cut):
         opportunity_id=r["dossier_id"],trade_taken=value("trade_taken"),day_suitable=value("day_suitable"),
         instrument=result["instrument"],feed_id=result["feed_id"],source_certified=False,retrospective_snapshot=True)
 
-def review(*,ledger_inputs,stores,selection):
+def review(*,ledger_inputs,stores,selection,verified_rows=None):
     if set(selection)!=set(MODELS) or set(stores)!=set(MODELS):raise ValueError("Explicit three model slots required")
     cut=clock(ledger_inputs["as_of"]);budget=review_budget(**ledger_inputs);safe(budget)
     states=budget["ledger"]["model_states"]
@@ -76,7 +76,7 @@ def review(*,ledger_inputs,stores,selection):
             if states[m]=="available":blockers.append(m+":available_without_dossier")
             continue
         if stores[m] is None:raise ValueError("Selected review requires its store")
-        c=collect(m,stores[m],h,cut);cases[m]=c
+        c=collect(m,stores[m],h,cut,verified_rows=None if verified_rows is None else verified_rows[m]);cases[m]=c
         if c["opportunity_states"] is not None and c["opportunity_states"]!=states:
             blockers.append(m+":opportunity_declarations_conflict_with_session")
         if c["declared_budget"] is not None and c["declared_budget"]!=budget:
@@ -114,7 +114,7 @@ def decode_ledger(q):
                 if k in item:item[k]=datetime.fromisoformat(item[k])
     return q
 
-def run_request(q,*,base_dir=None,include_precedence=False):
+def run_request(q,*,base_dir=None,include_precedence=False,include_complete=False):
     # CLI retains original cwd resolution; UI resolves relative paths beside manifest.
     def local(v):
         if not isinstance(v,str) or not v.strip():raise ValueError("Explicit local file path required")
@@ -132,7 +132,22 @@ def run_request(q,*,base_dir=None,include_precedence=False):
                 if set(s)!={"database","row_hash"}:raise ValueError("Exact dossier reference required")
                 stores[m]=stack.enter_context((M2Store if m=="M2" else M3Store)(local(s["database"])))
             selected[m]=s["row_hash"]
-        r=review(ledger_inputs=decode_ledger(q["ledger"]),stores=stores,selection=selected)
+        inputs=decode_ledger(q["ledger"])
+        if include_complete:
+            if include_precedence:raise ValueError("Complete review already includes precedence")
+            rows={m:stores[m].history() for m in MODELS if stores[m] is not None}
+            r=review(ledger_inputs=inputs,stores=stores,selection=selected,verified_rows=rows)
+            from fede_august_session_complete516 import project
+            r=project(r,inputs,stores,selected,rows)
+            # Recheck each selected dossier against a newly verified history.
+            # This catches a changed selection, not all possible cross-store races.
+            cut=clock(inputs["as_of"])
+            for m,h in selected.items():
+                if h is None:continue
+                c=collect(m,stores[m],h,cut)
+                if c!=r["session_review"]["cases"][m]:raise ValueError("Session changed during complete review")
+        else:
+            r=review(ledger_inputs=inputs,stores=stores,selection=selected)
     # Normalize tuple/list representations to the exported JSON contract.
     from fede_local_journal_ui import strict_json
     if include_precedence:
@@ -144,7 +159,7 @@ def run_request(q,*,base_dir=None,include_precedence=False):
     return strict_json(canonical(r))
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--request",required=True);p.add_argument("--output",required=True);a=p.parse_args()
-    r=run_request(read_json(a.request))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--request",required=True);p.add_argument("--output",required=True);p.add_argument("--complete",action="store_true");a=p.parse_args()
+    r=run_request(read_json(a.request),include_complete=a.complete)
     write_new(a.output,canonical(r).encode("utf-8"));print(r["review_sha256"])
 if __name__=="__main__":main()

@@ -15,7 +15,7 @@ class AugustSessionPanel:
         self.status=tk.StringVar(ui.root,value="Importe una solicitud JSON local.")
         ttk.Label(page,textvariable=self.status,wraplength=850).pack(anchor="w",pady=4)
         a=ttk.Frame(page);a.pack(fill="x",pady=6)
-        for label,fn in (("Importar solicitud",self.load),("Revalidar",self.refresh),("Resumen",self.summary),("Detalle",self.detail),("Exportar verificado",self.export)):
+        for label,fn in (("Importar solicitud",self.load),("Revalidar",self.refresh),("Resumen",self.summary),("Detalle",self.detail),("Exportar verificado",self.export),("Exportar completo",self.export_complete)):
             ttk.Button(a,text=label,command=lambda f=fn:ui.attempt(f)).pack(side="left",padx=3)
         a=ttk.Frame(page);a.pack(fill="x",pady=3)
         for label,fn in (("IFVG M1",self.show_m1_diagnostic),("Exportar IFVG M1",self.export_m1_diagnostic),("IFVG M2",self.show_diagnostic),("Exportar IFVG M2",self.export_diagnostic),("IFVG M3",self.show_m3_diagnostic),("Exportar IFVG M3",self.export_m3_diagnostic)):
@@ -111,6 +111,17 @@ class AugustSessionPanel:
         if old!=current:
             raise ValueError("La revision cambio; revise el nuevo resumen antes de exportar")
         write_new(dest,canonical(current).encode("utf-8"));return current
+    def export_complete_path(self,dest):
+        old=self.require()
+        current=run_request(read_json(self.path),base_dir=self.path.parent,include_complete=True)
+        if current["session_review"]!=old:
+            self.invalidate("Revision cambio; revalide antes de exportar.")
+            raise ValueError("La revision cambio; revalide antes de exportar")
+        write_new(dest,canonical(current).encode("utf-8"));return current
+    def export_complete(self):
+        self.require()
+        p=filedialog.asksaveasfilename(parent=self.ui.root,defaultextension=".json")
+        if p:return self.export_complete_path(p)
     def export(self):
         self.require()
         p=filedialog.asksaveasfilename(parent=self.ui.root,defaultextension=".json")
