@@ -1,0 +1,373 @@
+{
+  "aug20_case_order": [
+    {
+      "earlier_m1_absence": null,
+      "elapsed_seconds": 840,
+      "instrument": "NQ",
+      "m1_case_sha256": "6cb54e06ef49013c51ae007b44d27b079138e19d051f27574f836f6b60adc66e",
+      "m1_cut": "2026-08-20T13:41:00+00:00",
+      "m3_context_cut": "2026-08-20T13:55:00+00:00",
+      "m3_review_sha256": "a4459c426434efcf8092f6b0d39a5dae879cd70f77c8c6053c82cbd04f7dda34",
+      "m3_trigger_available": false,
+      "prior_execution": null,
+      "source_eligibility": null
+    },
+    {
+      "earlier_m1_absence": null,
+      "elapsed_seconds": 840,
+      "instrument": "MNQ",
+      "m1_case_sha256": "5e41b2bd5f292a86835bec507576924d87641ec3c2a2c1cb2e145f394ec685db",
+      "m1_cut": "2026-08-20T13:41:00+00:00",
+      "m3_context_cut": "2026-08-20T13:55:00+00:00",
+      "m3_review_sha256": "fd38ce5c311081a575a2c658d7820b8066c4fc31e13f52550e5b93c794216529",
+      "m3_trigger_available": false,
+      "prior_execution": null,
+      "source_eligibility": null
+    }
+  ],
+  "backtest_trades": 0,
+  "execution_authorized": false,
+  "inputs": {
+    "fede_m1_source_acceptance_section429_2026-12-12.json": "37f600004770943960c5293a6cca65b88f6500df8da92a6010822e901e4ee6b1",
+    "fede_m2_sequence_section416_2026-12-12.json": "ced17d5613fdab2b4ff65b4933742e5fe322fe8c273a60b81dae43e711c1a184",
+    "fede_m3_sequence_section419_2026-12-12.json": "dd86d0186f2c3ff0659c1c4a2ac2e9a88d176a8dabff556424eb5d53c4d1c3e5"
+  },
+  "limitations": [
+    "Exposed correlated NQ/MNQ archives, not independent source cases or holdout.",
+    "Artificial manual declarations isolate a contract gap; no adjudication or entry validity inferred.",
+    "Fresh-only diagnostic is an opt-in engineering convention, not a universal Fede expiry rule.",
+    "Aug20 context cutoff is not a native M3 trigger or authenticated source decision. Earlier M1 absence and execution remain unknown.",
+    "Legacy outputs, V1/V2 and persisted dossiers unchanged; no broker or native data acquisition."
+  ],
+  "live_orders": 0,
+  "m2_clock_comparisons": [
+    {
+      "completed_minutes": 166,
+      "instrument": "NQ",
+      "review": {
+        "backtest_trade": false,
+        "execution_authorized": false,
+        "format": "fede_august_m2_trigger_clock/v1",
+        "legacy_geometry_blockers": [
+          "strict_close_comparator_unobserved"
+        ],
+        "legacy_review_sha256": "b5ba72b7c212e51bd8105fadb6e2ad15ae7dc9fe4efd8edfee13da29d3b6e988",
+        "live_order": false,
+        "manual_blockers": [],
+        "review_sha256": "4fbb0a7a62ad6fce30f1818eda66a5a5420ecca165168506c7851baaab7d951a",
+        "source_model_certified": false,
+        "timing": {
+          "additional_blocker": "strict_close_not_at_snapshot_cut",
+          "age_seconds": null,
+          "cut": "2026-08-19T13:46:00+00:00",
+          "fresh_snapshot_comparison_ready": false,
+          "legacy_comparison_ready": false,
+          "source_expiry_certified": false,
+          "status": "unobserved",
+          "strict_close_at": null
+        },
+        "trade_signal": false
+      },
+      "synthetic_manual_assertions": true
+    },
+    {
+      "completed_minutes": 167,
+      "instrument": "NQ",
+      "review": {
+        "backtest_trade": false,
+        "execution_authorized": false,
+        "format": "fede_august_m2_trigger_clock/v1",
+        "legacy_geometry_blockers": [],
+        "legacy_review_sha256": "4d701e741a838ff8388949c8b6c55a7d7a54daff4b53151f8727781e01a11e52",
+        "live_order": false,
+        "manual_blockers": [],
+        "review_sha256": "005aafd73d3aeff94e6dc6d3be2d0d044fd11aa5b2757a9230411db00f3c4024",
+        "source_model_certified": false,
+        "timing": {
+          "additional_blocker": null,
+          "age_seconds": 0,
+          "cut": "2026-08-19T13:47:00+00:00",
+          "fresh_snapshot_comparison_ready": true,
+          "legacy_comparison_ready": true,
+          "source_expiry_certified": false,
+          "status": "at_cut",
+          "strict_close_at": "2026-08-19T13:47:00+00:00"
+        },
+        "trade_signal": false
+      },
+      "synthetic_manual_assertions": true
+    },
+    {
+      "completed_minutes": 168,
+      "instrument": "NQ",
+      "review": {
+        "backtest_trade": false,
+        "execution_authorized": false,
+        "format": "fede_august_m2_trigger_clock/v1",
+        "legacy_geometry_blockers": [],
+        "legacy_review_sha256": "84e5985189f760d623705c6fc272420c9a9c575b0fb31c69d87fd2d7f4c00ea7",
+        "live_order": false,
+        "manual_blockers": [],
+        "review_sha256": "364eaa2d1e00340e8d186c8382fa8a505dfb5255458d2c716c83d532b744af0e",
+        "source_model_certified": false,
+        "timing": {
+          "additional_blocker": "strict_close_not_at_snapshot_cut",
+          "age_seconds": 60,
+          "cut": "2026-08-19T13:48:00+00:00",
+          "fresh_snapshot_comparison_ready": false,
+          "legacy_comparison_ready": true,
+          "source_expiry_certified": false,
+          "status": "historical",
+          "strict_close_at": "2026-08-19T13:47:00+00:00"
+        },
+        "trade_signal": false
+      },
+      "synthetic_manual_assertions": true
+    },
+    {
+      "completed_minutes": 169,
+      "instrument": "NQ",
+      "review": {
+        "backtest_trade": false,
+        "execution_authorized": false,
+        "format": "fede_august_m2_trigger_clock/v1",
+        "legacy_geometry_blockers": [
+          "objective_order_incompatible",
+          "intermediate_reference_already_reached"
+        ],
+        "legacy_review_sha256": "85bb8cee3cb47b92eb8e2eb631cc9d342d77f8d4841a914e6b9927175d46b953",
+        "live_order": false,
+        "manual_blockers": [],
+        "review_sha256": "2f20ee70f4c705f1bbd1e3c0b334b166e0b8c590a0d06c00a9a21740a18a9ae1",
+        "source_model_certified": false,
+        "timing": {
+          "additional_blocker": "strict_close_not_at_snapshot_cut",
+          "age_seconds": 120,
+          "cut": "2026-08-19T13:49:00+00:00",
+          "fresh_snapshot_comparison_ready": false,
+          "legacy_comparison_ready": false,
+          "source_expiry_certified": false,
+          "status": "historical",
+          "strict_close_at": "2026-08-19T13:47:00+00:00"
+        },
+        "trade_signal": false
+      },
+      "synthetic_manual_assertions": true
+    },
+    {
+      "completed_minutes": 170,
+      "instrument": "NQ",
+      "review": {
+        "backtest_trade": false,
+        "execution_authorized": false,
+        "format": "fede_august_m2_trigger_clock/v1",
+        "legacy_geometry_blockers": [
+          "objective_order_incompatible",
+          "final_reference_already_reached",
+          "intermediate_reference_already_reached"
+        ],
+        "legacy_review_sha256": "d75b36de8891e69ede6c60ff84c71bb709a808c7498caa04c824180bd28fc25b",
+        "live_order": false,
+        "manual_blockers": [],
+        "review_sha256": "af01b44089c4f6e7f178339de062e414e403ea3a61a17a2b07cbc33c18249125",
+        "source_model_certified": false,
+        "timing": {
+          "additional_blocker": "strict_close_not_at_snapshot_cut",
+          "age_seconds": 180,
+          "cut": "2026-08-19T13:50:00+00:00",
+          "fresh_snapshot_comparison_ready": false,
+          "legacy_comparison_ready": false,
+          "source_expiry_certified": false,
+          "status": "historical",
+          "strict_close_at": "2026-08-19T13:47:00+00:00"
+        },
+        "trade_signal": false
+      },
+      "synthetic_manual_assertions": true
+    },
+    {
+      "completed_minutes": 166,
+      "instrument": "MNQ",
+      "review": {
+        "backtest_trade": false,
+        "execution_authorized": false,
+        "format": "fede_august_m2_trigger_clock/v1",
+        "legacy_geometry_blockers": [
+          "strict_close_comparator_unobserved"
+        ],
+        "legacy_review_sha256": "c1a851d8277b45384c810ccbf6339a81e7df170be01d77049ee9249cd8d715d2",
+        "live_order": false,
+        "manual_blockers": [],
+        "review_sha256": "6f4cf25bc6b14648ee2e14bf9c1e8c27496bf79eae283f55983ff5f8111f402b",
+        "source_model_certified": false,
+        "timing": {
+          "additional_blocker": "strict_close_not_at_snapshot_cut",
+          "age_seconds": null,
+          "cut": "2026-08-19T13:46:00+00:00",
+          "fresh_snapshot_comparison_ready": false,
+          "legacy_comparison_ready": false,
+          "source_expiry_certified": false,
+          "status": "unobserved",
+          "strict_close_at": null
+        },
+        "trade_signal": false
+      },
+      "synthetic_manual_assertions": true
+    },
+    {
+      "completed_minutes": 167,
+      "instrument": "MNQ",
+      "review": {
+        "backtest_trade": false,
+        "execution_authorized": false,
+        "format": "fede_august_m2_trigger_clock/v1",
+        "legacy_geometry_blockers": [],
+        "legacy_review_sha256": "5fd8f66d664a24b77c82d7b94cceeb46fd84ba838a0640d574952bba538c4ba6",
+        "live_order": false,
+        "manual_blockers": [],
+        "review_sha256": "c2868fda03b2529bd19d38be5c963c81c0ae3496145b93cd1c8ebb667094e1b2",
+        "source_model_certified": false,
+        "timing": {
+          "additional_blocker": null,
+          "age_seconds": 0,
+          "cut": "2026-08-19T13:47:00+00:00",
+          "fresh_snapshot_comparison_ready": true,
+          "legacy_comparison_ready": true,
+          "source_expiry_certified": false,
+          "status": "at_cut",
+          "strict_close_at": "2026-08-19T13:47:00+00:00"
+        },
+        "trade_signal": false
+      },
+      "synthetic_manual_assertions": true
+    },
+    {
+      "completed_minutes": 168,
+      "instrument": "MNQ",
+      "review": {
+        "backtest_trade": false,
+        "execution_authorized": false,
+        "format": "fede_august_m2_trigger_clock/v1",
+        "legacy_geometry_blockers": [],
+        "legacy_review_sha256": "2937b7dec259cdc40ce83358c1344ac171f98de17b2bc275513ce585680ae41d",
+        "live_order": false,
+        "manual_blockers": [],
+        "review_sha256": "d0df246c580f64a26c527960ecc1d636e6ccafe53168b7f7eeaecc52ecedf696",
+        "source_model_certified": false,
+        "timing": {
+          "additional_blocker": "strict_close_not_at_snapshot_cut",
+          "age_seconds": 60,
+          "cut": "2026-08-19T13:48:00+00:00",
+          "fresh_snapshot_comparison_ready": false,
+          "legacy_comparison_ready": true,
+          "source_expiry_certified": false,
+          "status": "historical",
+          "strict_close_at": "2026-08-19T13:47:00+00:00"
+        },
+        "trade_signal": false
+      },
+      "synthetic_manual_assertions": true
+    },
+    {
+      "completed_minutes": 169,
+      "instrument": "MNQ",
+      "review": {
+        "backtest_trade": false,
+        "execution_authorized": false,
+        "format": "fede_august_m2_trigger_clock/v1",
+        "legacy_geometry_blockers": [
+          "objective_order_incompatible",
+          "intermediate_reference_already_reached"
+        ],
+        "legacy_review_sha256": "837715f0f8ae15db6637ecd06c367c197fde9c46c303e1dd74410bcd219a357a",
+        "live_order": false,
+        "manual_blockers": [],
+        "review_sha256": "ebd6dd7cf16e8793087d0df38ad3756061c09d7778936be62cbe440fcf15db07",
+        "source_model_certified": false,
+        "timing": {
+          "additional_blocker": "strict_close_not_at_snapshot_cut",
+          "age_seconds": 120,
+          "cut": "2026-08-19T13:49:00+00:00",
+          "fresh_snapshot_comparison_ready": false,
+          "legacy_comparison_ready": false,
+          "source_expiry_certified": false,
+          "status": "historical",
+          "strict_close_at": "2026-08-19T13:47:00+00:00"
+        },
+        "trade_signal": false
+      },
+      "synthetic_manual_assertions": true
+    },
+    {
+      "completed_minutes": 170,
+      "instrument": "MNQ",
+      "review": {
+        "backtest_trade": false,
+        "execution_authorized": false,
+        "format": "fede_august_m2_trigger_clock/v1",
+        "legacy_geometry_blockers": [
+          "objective_order_incompatible",
+          "final_reference_already_reached",
+          "intermediate_reference_already_reached"
+        ],
+        "legacy_review_sha256": "b66631ce93af4ccc0bf43483778d1333d830ba6303199db5612c7c13415eb916",
+        "live_order": false,
+        "manual_blockers": [],
+        "review_sha256": "980b1df7f7242b91831acbf0503be754b4568d675604eee47fa593507536381f",
+        "source_model_certified": false,
+        "timing": {
+          "additional_blocker": "strict_close_not_at_snapshot_cut",
+          "age_seconds": 180,
+          "cut": "2026-08-19T13:50:00+00:00",
+          "fresh_snapshot_comparison_ready": false,
+          "legacy_comparison_ready": false,
+          "source_expiry_certified": false,
+          "status": "historical",
+          "strict_close_at": "2026-08-19T13:47:00+00:00"
+        },
+        "trade_signal": false
+      },
+      "synthetic_manual_assertions": true
+    }
+  ],
+  "section": 501,
+  "source": {
+    "aug19_m1_description": "not a very good M1 trade described; exact no-entry not established",
+    "aug19_m2_reported": true,
+    "aug20_reported_models": [
+      "M1",
+      "M3"
+    ],
+    "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+    "co_occurrence_not_execution": true,
+    "independent_audio_review": false,
+    "missed_fallback_rule_certified": false,
+    "spans": [
+      [
+        790,
+        815
+      ],
+      [
+        960,
+        1000
+      ],
+      [
+        1000,
+        1045
+      ],
+      [
+        1100,
+        1140
+      ]
+    ],
+    "video_id": "IzV6U0RjU7k"
+  },
+  "source_model_certified": false,
+  "summary": {
+    "fresh_ready": 2,
+    "historical_ready": 2,
+    "legacy_ready": 4,
+    "rows": 10
+  },
+  "trade_signals": 0
+}
