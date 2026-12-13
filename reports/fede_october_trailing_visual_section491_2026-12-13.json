@@ -1,0 +1,157 @@
+{
+  "acquisition_log_sha256": "09a6cec3e3f301660f196ad27528faa44f81a6b1ec3fa51ab4996c0e848da018",
+  "backtest_trades": 0,
+  "chart": {
+    "displayed_date": "2026-10-02",
+    "environment": "TradingView replay",
+    "symbol": "MNQZ2026",
+    "timeframe_minutes": 1,
+    "timezone_verified": false
+  },
+  "clip_requested_seconds": [
+    1574,
+    1610
+  ],
+  "clip_sha256": "844d5c512a9f908bee6332c49aa0f0a9e0016b4b6707af154811ff6f38c3f972",
+  "displayed_after": {
+    "average": "31141.00",
+    "quantity": 40,
+    "reward_label_ticks": 335,
+    "risk_label_ticks": 186,
+    "stop": "31094.50",
+    "target": "31224.50"
+  },
+  "displayed_before": {
+    "average": "31139.00",
+    "quantity": 30,
+    "reward_label_ticks": 342,
+    "risk_label_ticks": 260,
+    "stop": "31074.00",
+    "target": "31224.50"
+  },
+  "findings": [
+    "Six original local frame images inspected; support rectangle and upper black horizontal mark visible.",
+    "Displayed quantity increases from 30 to 40 between relative frames 16 and 22; frame 22 shows replay buy-10 notification.",
+    "Stop label moves upward while target unchanged; remains below displayed average.",
+    "Latest visible candles remain below the marked upper line in sampled frames, including after change; cannot bind that line to narrated break condition.",
+    "Displayed target distance after change is 335 ticks versus 334 from rounded price labels; do not infer exact weighted fill or correct replay display."
+  ],
+  "geometry": {
+    "average_move_ticks": 8,
+    "displayed_reward_ticks": [
+      342,
+      335
+    ],
+    "displayed_risk_ticks": [
+      260,
+      186
+    ],
+    "displayed_tick_contract_product": [
+      7800,
+      7440
+    ],
+    "execution_reconciled": false,
+    "quantity_change": 10,
+    "reward_distance_ticks_from_rounded_labels": [
+      342,
+      334
+    ],
+    "risk_distance_ticks_from_rounded_labels": [
+      260,
+      186
+    ],
+    "stop_move_ticks": 82,
+    "stop_still_below_displayed_average": true
+  },
+  "limitations": [
+    "Video-only clip; no independent audio review. Requested source span is not authenticated frame alignment.",
+    "Sampled frames do not establish uninterrupted intrabar sequence or identity of structural reference, support zone or selected protected low.",
+    "Publication date differs from visible replay chart date; no source trade/fill or timezone authentication.",
+    "UI values are replay observations, not actual risk accounting or position recommendations. Original management engine and six-case queue unchanged."
+  ],
+  "live_orders": 0,
+  "parent_sha256": "20793b0d4e1610df743e71b7615ced24481af2cc0255941c96c88f8901d7fadb",
+  "publication_date": "2026-10-28",
+  "queue_sha256": "1daf4655a56c6144fce49398731237457fd5399f99c960ca7ae24503fad935bc",
+  "relative_offsets_not_authenticated_source_clock": true,
+  "section": 491,
+  "snapshots": [
+    {
+      "displayed_chart_date": null,
+      "marked_upper_horizontal_line_above_visible_latest_candle": true,
+      "relative_offset_seconds": 4,
+      "replay_interface": true,
+      "sha256": "1465ab057ae23266a323adb8f1dccec195ce27d68a0713ef831d0b44cb479fc0",
+      "state": "before",
+      "visible_buy10_notification": false,
+      "visible_quantity_menu": false,
+      "visible_support_rectangle": true
+    },
+    {
+      "displayed_chart_date": "2026-10-02",
+      "marked_upper_horizontal_line_above_visible_latest_candle": true,
+      "relative_offset_seconds": 10,
+      "replay_interface": true,
+      "sha256": "3497dd3bba04b59b9d7ab607df1865c3e1488a849cb93cb787f720fc6c21d529",
+      "state": "before",
+      "visible_buy10_notification": false,
+      "visible_quantity_menu": false,
+      "visible_support_rectangle": true
+    },
+    {
+      "displayed_chart_date": null,
+      "marked_upper_horizontal_line_above_visible_latest_candle": true,
+      "relative_offset_seconds": 16,
+      "replay_interface": true,
+      "sha256": "4c36a1ffe16de7973af63742beaf3e0900f10b6bb09bfeb0ae71e4105921a038",
+      "state": "before",
+      "visible_buy10_notification": false,
+      "visible_quantity_menu": true,
+      "visible_support_rectangle": true
+    },
+    {
+      "displayed_chart_date": null,
+      "marked_upper_horizontal_line_above_visible_latest_candle": true,
+      "relative_offset_seconds": 22,
+      "replay_interface": true,
+      "sha256": "d72387963f154ac59d6ae065df0bc152e6e4d73d2376fcfa02ef6d5698b71ccd",
+      "state": "after",
+      "visible_buy10_notification": true,
+      "visible_quantity_menu": false,
+      "visible_support_rectangle": true
+    },
+    {
+      "displayed_chart_date": null,
+      "marked_upper_horizontal_line_above_visible_latest_candle": true,
+      "relative_offset_seconds": 28,
+      "replay_interface": true,
+      "sha256": "9f79d59811aa7d3a9bb08ace506a414863e64791f10f8e897336a939b53b9f58",
+      "state": "after",
+      "visible_buy10_notification": false,
+      "visible_quantity_menu": false,
+      "visible_support_rectangle": true
+    },
+    {
+      "displayed_chart_date": null,
+      "marked_upper_horizontal_line_above_visible_latest_candle": true,
+      "relative_offset_seconds": 34,
+      "replay_interface": true,
+      "sha256": "7b91b00b85ab907f64e596f4f7ea55bf38e06888c9bb4c3f9dec0de574d9eb75",
+      "state": "after",
+      "visible_buy10_notification": false,
+      "visible_quantity_menu": false,
+      "visible_support_rectangle": true
+    }
+  ],
+  "source_protected_low": null,
+  "source_stop_buffer": null,
+  "source_structure_point": null,
+  "source_trailing_selector": null,
+  "summary": {
+    "frames_reviewed": 6,
+    "source_case_adjudications": 0,
+    "source_structure_points_selected": 0
+  },
+  "trade_signals": 0,
+  "video_id": "f95Gt3-iIvo"
+}
