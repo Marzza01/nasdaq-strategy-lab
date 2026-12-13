@@ -23,7 +23,7 @@ COMMON=dict(equity_usd="10000",risk_percent="0.5",contracts=1,
     entry_slippage_ticks=1,exit_slippage_ticks=1,evidence_ref="engineering hypothesis; not source selection")
 def base(plan,cut):
     return dict(COMMON,known_at=cut.isoformat(),**plan)
-def screen_m1(out,rows,c,cut,minute):
+def screen_m1(out,rows,c,cut,minute,*,bracket_sink=None):
     rid=c["record_id"];side=c["identity"]["side"];b=minute[-1]
     r=next(r for r in observer_m1_review(out,prefix_rows=rows) if r["record_id"]==rid)
     ladder=r["objective_ladders"]["first_strict_close_observed_at"]
@@ -44,6 +44,7 @@ def screen_m1(out,rows,c,cut,minute):
         intermediate_level_id=None,contextual_dol_level_id=None,known_at=cut,evidence_ref=COMMON["evidence_ref"])
     result=review_objective_risk(**args,selection=sel)
     target=result["objective_declaration"]["roles"]["final"]["price_ticks"]
+    if bracket_sink is not None:bracket_sink(dict(model="M1",id=rid,cut=cut.isoformat(),side=side,entry=entry,stop=stop,target=target,binding_sha256=result["objective_declaration_sha256"]))
     return dict(meta,status="reviewed",binding_sha256=result["objective_declaration_sha256"],
         economic=math_summary(entry,stop,target,side),source_conditions=r["source_conditions"])
 def math_summary(entry,stop,target,side):
@@ -53,7 +54,7 @@ def math_summary(entry,stop,target,side):
     return dict(risk_usd=str(unit),net_reward_usd=str(Fraction(reward,2)-cost),
         net_rr=str((Fraction(reward,2)-cost)/unit),within_risk_cap=unit<=50,
         positive_net_reward=Fraction(reward,2)>cost)
-def screen_other(m,q):
+def screen_other(m,q,*,bracket_sink=None):
     cut=q["cut"];side=q["side"];b=q["bars"][-1] if m=="M2" else q["tape"]["bars"][-1]
     entry=ticks(b["close"]);stop=ticks(b["low" if side==1 else "high"])-side
     p=dict(instrument="MNQ",feed_id=FEED,review=encode(q))
@@ -78,9 +79,10 @@ def screen_other(m,q):
     metrics=math_summary(entry,stop,target,side)
     if Fraction(r["total_usd_exact"])!=Fraction(metrics["risk_usd"]) or Fraction(r["net_reward_risk_exact"])!=Fraction(metrics["net_rr"]):
         raise ValueError("Economic arithmetic mismatch")
+    if bracket_sink is not None:bracket_sink(dict(model=m,id=meta["id"],cut=cut.isoformat(),side=side,entry=entry,stop=stop,target=target,binding_sha256=result["economic_sha256"]))
     return dict(meta,status="reviewed",binding_sha256=result["economic_sha256"],economic=metrics,blockers=result["blockers"])
 
-def run():
+def run(*,bracket_sink=None):
     half,minute,vol=market();cfg=dict(day=DAY,session="NY_AM",feed_id=FEED,contract="MNQZ2026",input_kind="offline_replay")
     cases=[];counts=Counter()
     with TemporaryDirectory() as d,ObserverStore(Path(d)/"observer.db",**cfg) as o:
@@ -92,15 +94,15 @@ def run():
             mins=minute[:(i+1)//2]
             out=rec["output"]
             cs=[c for x in out["payload"]["observations"] if x["cadence"]==60 for c in x["candidate_geometry"] if "ifvg_first_strict_close" in c["comparators"]]
-            for c in cs:cases.append(screen_m1(out,o.observer.rows,c,cut,mins))
+            for c in cs:cases.append(screen_m1(out,o.observer.rows,c,cut,mins,bracket_sink=bracket_sink))
             if cut.second==0:
                 counts["M2_cutoffs_screened"]+=1
                 q=m2_candidate(mins,cut)
-                if q:cases.append(screen_other("M2",q))
+                if q:cases.append(screen_other("M2",q,bracket_sink=bracket_sink))
             else:
                 counts["M3_cutoffs_screened"]+=1
                 q=m3_candidate(half[:i+1],mins,cut)
-                if q:cases.append(screen_other("M3",q))
+                if q:cases.append(screen_other("M3",q,bracket_sink=bracket_sink))
         counts["observer_bars"]=o.count
     stats={}
     for m in ("M1","M2","M3"):
