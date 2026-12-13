@@ -68,7 +68,9 @@ def main():
                 with ui.companion() as c:assert c.history('guided')==[r1,r2,r3]
                 assert j.list_records()==[a]
                 assert ui.refreshed==2
-                ed.new_draft();assert not ed.events and ed.expected.get()=='0' and ed.loaded_identity is None
+                from unittest.mock import patch
+                with patch.object(ed,'confirm_discard',return_value=True):ed.new_draft()
+                assert not ed.events and ed.expected.get()=='0' and ed.loaded_identity is None
                 ed.window.destroy()
                 print('Guided native Tk smoke PASS',tk.TkVersion,flush=True)
         finally:root.destroy()

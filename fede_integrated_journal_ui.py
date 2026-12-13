@@ -362,6 +362,8 @@ class IntegratedJournalUI(ReviewJournalUI):
         if self.partial_record is not None and not messagebox.askyesno("Fill sin guardar","Descartar el fill importado?",parent=self.root):return
         if self.opportunity_window is not None and self.opportunity_window.winfo_exists():
             if not self.opportunity_editor.confirm_discard():return
+        guided=getattr(self,"guided_partial",None)
+        if guided is not None and guided.window.winfo_exists() and not guided.confirm_discard():return
         self.root.destroy()
 
     def open_guided_partial(self):

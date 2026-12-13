@@ -1,7 +1,7 @@
 """Guided local partial-fill editor. Supplied records only; existing store/validator."""
 from datetime import date,datetime
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk,messagebox
 from fede_partial_journal_store import decode,verified
 from fede_local_journal_store import canonical,digest
 from fede_local_journal_ui import pretty
@@ -32,7 +32,7 @@ def flatten(raw):
 class GuidedPartialEditor:
     def __init__(self,ui):
         self.ui=ui;self.window=tk.Toplevel(ui.root);self.window.title('Fills parciales - registro manual MNQ')
-        self.window.geometry('1100x760');self.window.protocol('WM_DELETE_WINDOW',self.window.destroy)
+        self.window.geometry('1100x760');self.window.protocol('WM_DELETE_WINDOW',self.close)
         self.vars={k:tk.StringVar(self.window) for k,_ in FIELDS}
         self.ev={k:tk.StringVar(self.window) for k,_ in EVENT_FIELDS}
         self.expected=tk.StringVar(self.window,value='0');self.reason=tk.StringVar(self.window)
@@ -76,6 +76,16 @@ class GuidedPartialEditor:
         self.output=ui.text_panel(self.window,readonly=True)
         for v in (*self.vars.values(),self.expected,self.reason):v.trace_add('write',self.invalidate)
         self.refresh()
+        self.baseline=self.snapshot()
+    def snapshot(self):
+        return canonical(dict(fields={k:v.get() for k,v in self.vars.items()},
+            events=self.events,revision=self.expected.get(),reason=self.reason.get()))
+    def dirty(self):
+        return self.snapshot()!=self.baseline
+    def confirm_discard(self):
+        return not self.dirty() or messagebox.askyesno('Cambios pendientes','Descartar el borrador de fills no guardado?',parent=self.window)
+    def close(self):
+        if self.confirm_discard():self.window.destroy()
     def invalidate(self,*args):
         self.preview_token=None;self.save_button.configure(state='disabled')
         self.status.set('Borrador pendiente de previsualizar. Sin ejecucion.')
@@ -89,11 +99,12 @@ class GuidedPartialEditor:
             with self.ui.companion() as j:ids=[r['input']['trade_id'] for r in j.inventory()['partial_latest']]
         self.existing_box.configure(values=ids)
     def new_draft(self):
+        if not self.confirm_discard():return
         self.loaded_identity=None
         for v in self.vars.values():v.set('')
         for v in self.ev.values():v.set('')
         self.expected.set('0');self.reason.set('');self.parent_choice.set('');self.existing.set('')
-        self.events=[];self.redraw()
+        self.events=[];self.redraw();self.baseline=self.snapshot()
     def select_parent(self):
         r=self.parents.get(self.parent_choice.get())
         if r is None:raise ValueError('Seleccione padre explicito')
@@ -103,9 +114,10 @@ class GuidedPartialEditor:
         if not tid or not self.ui.companion_path.is_file():raise ValueError('Seleccione operacion')
         with self.ui.companion() as j:rows=j.history(tid)
         if not rows:raise ValueError('Operacion desconocida')
+        if not self.confirm_discard():return
         r=rows[-1];self.loaded_identity=(r['input']['trade_id'],r['input']['order_id'])
         for k,v in flatten(r['input']).items():self.vars[k].set(v)
-        self.events=r['input']['events'];self.expected.set(str(r['revision']));self.reason.set('');self.redraw()
+        self.events=r['input']['events'];self.expected.set(str(r['revision']));self.reason.set('');self.redraw();self.baseline=self.snapshot()
     def redraw(self):
         self.tree.delete(*self.tree.get_children())
         for i,e in enumerate(self.events):
@@ -150,7 +162,7 @@ class GuidedPartialEditor:
         if self.preview_token!=digest(dict(raw=raw,revision=n,reason=reason)):raise ValueError('Previsualice el borrador actual')
         self.invalidate()
         with self.ui.companion() as j:row=j.save(record=r,expected_revision=n,revision_reason=reason)
-        self.loaded_identity=(raw['trade_id'],raw['order_id']);self.expected.set(str(row['revision']));self.reason.set('')
+        self.loaded_identity=(raw['trade_id'],raw['order_id']);self.expected.set(str(row['revision']));self.reason.set('');self.baseline=self.snapshot()
         self.ui.refresh_partial();self.ui.partial_choice.set(raw['trade_id']);self.ui.show_history()
         self.refresh();self.status.set('Revision guardada. Sin ejecucion.')
         return row

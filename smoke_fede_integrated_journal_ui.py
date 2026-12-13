@@ -29,6 +29,32 @@ def main():
                 f.write_text(canonical(encode(record)),encoding="utf-8")
                 ui.load_partial(f);ui.partial_reason.set("additional fill");assert ui.save_partial()["revision"]==2
                 assert len(ui.show_history())==2
+                # Guided revision of the same imported order; preserve both earlier rows.
+                old_rows=ui.show_history()
+                guided=ui.open_guided_partial();assert ui.open_guided_partial() is guided
+                guided.existing.set("partial-1");guided.load_existing()
+                assert not guided.dirty()
+                guided.vars["notes"].set("guided correction")
+                guided.reason.set("manual review")
+                assert guided.dirty()
+                with patch.object(guided,"confirm_discard",return_value=False):
+                    guided.new_draft();assert guided.vars["notes"].get()=="guided correction"
+                    guided.load_existing();assert guided.vars["notes"].get()=="guided correction"
+                    guided.close();assert guided.window.winfo_exists()
+                    with patch.object(ui,"confirm_discard",return_value=True):
+                        ui.close();assert root.winfo_exists()
+                guided.preview();third=guided.save()
+                assert third["revision"]==3 and not guided.dirty()
+                assert ui.show_history()==old_rows+[third]
+                guided.close();assert not guided.window.winfo_exists()
+                # JSON import remains compatible with the revision created via the form.
+                from fede_partial_journal_store import decode
+                record=decode(third["input"]);record["notes"]="JSON correction"
+                f.write_text(canonical(encode(record)),encoding="utf-8")
+                ui.load_partial(f);ui.partial_reason.set("JSON after guided")
+                fourth=ui.save_partial();assert fourth["revision"]==4
+                assert ui.show_history()==old_rows+[third,fourth]
+                print("Guided/JSON coexistence and draft guard PASS",flush=True)
                 archive=p/"joint.zip"
                 with patch("fede_integrated_journal_ui.filedialog.asksaveasfilename",return_value=str(archive)):m=ui.backup_joint()
                 with patch("fede_integrated_journal_ui.filedialog.askopenfilename",return_value=str(archive)):assert ui.verify_joint()==m
