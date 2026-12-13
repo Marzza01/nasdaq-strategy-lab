@@ -1,0 +1,135 @@
+{
+  "section": 427,
+  "source": {
+    "scope": "historical_bootcamp_and_examples",
+    "tracks": {
+      "equilibrium": {
+        "video_id": "r9pRDYLd-rY",
+        "sha256": "659754664472d3b84976764a10d6c563608a44874357e4b160348dfe93da8582"
+      },
+      "setup": {
+        "video_id": "rg6Pk9doyAU",
+        "sha256": "4c4e64d89a568092bc5f5085a4b2bb392666a063130b44b4618b16d0ad8e27ed"
+      },
+      "ideal_context": {
+        "video_id": "pF3-VLd0Tgg",
+        "sha256": "5c5d995d3da8d973886442a0e126e06fc278ae62dd73e7247e46ce77aa12d9f9"
+      },
+      "example": {
+        "video_id": "7cpiJbg00J8",
+        "sha256": "2ce16acc7204aa7409aab0fc7af4b7ef3048707a2ea4c5e2bc1e267558a8db55"
+      }
+    },
+    "spans": [
+      {
+        "track": "equilibrium",
+        "start": 10,
+        "end": 100
+      },
+      {
+        "track": "equilibrium",
+        "start": 100,
+        "end": 180
+      },
+      {
+        "track": "equilibrium",
+        "start": 260,
+        "end": 350
+      },
+      {
+        "track": "setup",
+        "start": 100,
+        "end": 145
+      },
+      {
+        "track": "ideal_context",
+        "start": 510,
+        "end": 550
+      },
+      {
+        "track": "example",
+        "start": 200,
+        "end": 245
+      }
+    ],
+    "midpoint_fraction": "1/2",
+    "below_midpoint": "discount",
+    "above_midpoint": "premium",
+    "buy_context": "discount",
+    "sell_context": "premium",
+    "structure_primary": true,
+    "mandatory": false,
+    "daily_h4_context_described": true,
+    "shorter_ranges_also_described": true,
+    "ote_approximate_discussion_not_exact_preset": true,
+    "universal_swing_selector": null,
+    "applies_as_mandatory_2026_rule": false,
+    "source_midpoint_concept_confirmed": true
+  },
+  "examples": {
+    "-1": {
+      "format": "fede_historical_equilibrium_context/v1",
+      "cut": "2026-10-09T14:15:00+00:00",
+      "prefix_sha256": "c4b5746a67049bc3716a2c04c77bbef0e757c577ada114e63bb3baf5d593cbc3",
+      "timeframe": 1,
+      "width": 1,
+      "side": -1,
+      "low_id": "dad4426f0f4e2eb3b19e3ce5c26fefdbc01c803752bad51f00702953b055beb3",
+      "high_id": "9606eba08a62f8e7a07ed2d848fc7cf68ab55aae3c421bbd4978d277edd572e1",
+      "poi_id": "5a72987894d2abd0424b0b8102703532ee85e0d0aaf9b0bce22780c30c45f3ea",
+      "available_at": "2026-10-09T13:28:00+00:00",
+      "range_width_ticks": 190,
+      "current_fraction_from_low": "-298/95",
+      "midpoint_offset_ticks": "691",
+      "current_region": "below_range",
+      "favorable_half": "premium",
+      "current_in_favorable_half": false,
+      "poi_relation": "fully_in_favorable_half",
+      "poi_same_direction": true,
+      "poi_far_native_close_unobserved": true,
+      "source_midpoint_concept_confirmed": true,
+      "source_range_selected": null,
+      "source_poi_selected": null,
+      "automatic_entry_gate": false,
+      "source_model_certified": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "38f6906a4bac4e7f906aa1a43b50905d01f75fecc9a2a13745733e5d671859b5"
+    },
+    "1": {
+      "format": "fede_historical_equilibrium_context/v1",
+      "cut": "2026-10-09T14:15:00+00:00",
+      "prefix_sha256": "c4b5746a67049bc3716a2c04c77bbef0e757c577ada114e63bb3baf5d593cbc3",
+      "timeframe": 1,
+      "width": 1,
+      "side": 1,
+      "low_id": "dad4426f0f4e2eb3b19e3ce5c26fefdbc01c803752bad51f00702953b055beb3",
+      "high_id": "b2e6a9d8293fcf607b6fd2e4323fdce56f333294daa060264f4462b590dc8b95",
+      "poi_id": "a40ee7ac8a2c597710579db23a10a7d1dced9ad455094ba20ebcca5eb9da784f",
+      "available_at": "2026-10-09T13:29:00+00:00",
+      "range_width_ticks": 49,
+      "current_fraction_from_low": "-596/49",
+      "midpoint_offset_ticks": "1241/2",
+      "current_region": "below_range",
+      "favorable_half": "discount",
+      "current_in_favorable_half": false,
+      "poi_relation": "no_favorable_half_overlap",
+      "poi_same_direction": true,
+      "poi_far_native_close_unobserved": false,
+      "source_midpoint_concept_confirmed": true,
+      "source_range_selected": null,
+      "source_poi_selected": null,
+      "automatic_entry_gate": false,
+      "source_model_certified": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "ae850dcd0afa5b0f8f5c47b6653209f9534d9199afb27eaf0c0395daa006b21a"
+    }
+  },
+  "historical_market_example_not_source_trade": true,
+  "official_results_changed": false
+}
