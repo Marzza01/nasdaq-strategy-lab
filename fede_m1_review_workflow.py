@@ -54,6 +54,7 @@ def main():
     a=sub.add_parser("checklist");a.add_argument("--row-hash",required=True);a.add_argument("--output",required=True);a.add_argument("--version",type=int,choices=(1,2,3),default=2)
     a=sub.add_parser("review-selection");a.add_argument("--request",required=True);a.add_argument("--output",required=True)
     a=sub.add_parser("review-poi");a.add_argument("--request",required=True);a.add_argument("--output",required=True)
+    a=sub.add_parser("review-expanded-poi");a.add_argument("--request",required=True);a.add_argument("--output",required=True)
     a=p.parse_args();config=read_packet(a.config)
     with open_pair(a.observer,a.evidence,config,create=a.action=="save") as e:
         if a.action=="save":
@@ -68,6 +69,9 @@ def main():
             r=export(e,read_packet(a.request),a.output);result=dict(selection_review_sha256=r["selection_review_sha256"])
         elif a.action=="review-poi":
             from fede_m1_selected_poi464 import export
+            r=export(e,read_packet(a.request),a.output);result=dict(review_sha256=r["review_sha256"])
+        elif a.action=="review-expanded-poi":
+            from fede_m1_expanded_poi465 import export
             r=export(e,read_packet(a.request),a.output);result=dict(review_sha256=r["review_sha256"])
         elif a.action=="checklist":
             from fede_m1_source_checklist import export
