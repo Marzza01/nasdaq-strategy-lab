@@ -9,17 +9,17 @@ from fede_local_journal_backup import write_new
 
 class AugustSessionPanel:
     def __init__(self,ui):
-        self.ui=ui;self.path=None;self.result=None;self.diagnostic=None
+        self.ui=ui;self.path=None;self.result=None;self.diagnostic=None;self.m1_diagnostic=None
         page=ttk.Frame(ui.tabs,padding=10);ui.tabs.add(page,text="Revision conjunta")
         ttk.Label(page,text="Agosto M1 / M2 / M3: presupuesto y expedientes del mismo corte. Sin ejecucion.").pack(anchor="w")
         self.status=tk.StringVar(ui.root,value="Importe una solicitud JSON local.")
         ttk.Label(page,textvariable=self.status,wraplength=850).pack(anchor="w",pady=4)
         a=ttk.Frame(page);a.pack(fill="x",pady=6)
-        for label,fn in (("Importar solicitud",self.load),("Revalidar",self.refresh),("Resumen",self.summary),("Detalle",self.detail),("IFVG M2",self.show_diagnostic),("Exportar IFVG M2",self.export_diagnostic),("Exportar verificado",self.export)):
+        for label,fn in (("Importar solicitud",self.load),("Revalidar",self.refresh),("Resumen",self.summary),("Detalle",self.detail),("IFVG M1",self.show_m1_diagnostic),("Exportar IFVG M1",self.export_m1_diagnostic),("IFVG M2",self.show_diagnostic),("Exportar IFVG M2",self.export_diagnostic),("Exportar verificado",self.export)):
             ttk.Button(a,text=label,command=lambda f=fn:ui.attempt(f)).pack(side="left",padx=3)
         self.output=ui.text_panel(page,readonly=True)
     def invalidate(self,message):
-        self.result=None;self.diagnostic=None;self.status.set(message);self.ui.put(self.output,"")
+        self.result=None;self.diagnostic=None;self.m1_diagnostic=None;self.status.set(message);self.ui.put(self.output,"")
     def require(self):
         if self.result is None:raise ValueError("No hay revision conjunta vigente")
         return self.result
@@ -57,6 +57,21 @@ class AugustSessionPanel:
             comparison_ready=r["comparison_ready"],selected_model=None,execution_authorized=False,
             atomic_cross_store_snapshot=False,review_sha256=r["review_sha256"]))
     def detail(self):return self.display(self.require())
+    def show_m1_diagnostic(self):
+        from fede_august_session_m1_diagnostic505 import derive
+        parent=self.require();self.m1_diagnostic=None
+        r=derive(read_json(self.path),self.path.parent)
+        if r["parent_session_sha256"]!=parent["review_sha256"]:raise ValueError("La revision cambio; revalide")
+        self.m1_diagnostic=r
+        return self.display(r)
+    def export_m1_diagnostic_path(self,dest):
+        from fede_august_session_m1_diagnostic505 import export
+        if self.m1_diagnostic is None:raise ValueError("Visualice IFVG M1 antes de exportar")
+        return export(read_json(self.path),self.m1_diagnostic,dest,self.path.parent)
+    def export_m1_diagnostic(self):
+        if self.m1_diagnostic is None:raise ValueError("Visualice IFVG M1 antes de exportar")
+        p=filedialog.asksaveasfilename(parent=self.ui.root,defaultextension=".json")
+        if p:return self.export_m1_diagnostic_path(p)
     def show_diagnostic(self):
         from fede_august_session_m2_diagnostic504 import derive
         parent=self.require();self.diagnostic=None
