@@ -1,0 +1,1556 @@
+{
+  "section": 467,
+  "source_video_id": "IzV6U0RjU7k",
+  "source_spans": [
+    [
+      1070,
+      1120
+    ],
+    [
+      1145,
+      1191
+    ]
+  ],
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "one_source_case": true,
+  "correlated_feeds_not_independent": true,
+  "source_contextual_intermediate_distinct": true,
+  "source_intermediate_exact_selector": null,
+  "source_timeframe_priority": null,
+  "results": {
+    "NQ": {
+      "session18_31": {
+        "prefix_sha256": "2bf2de08097ffdf9c2739f4f902795c0358db621b19204799b3aa05d31b729d4",
+        "cut": "2026-08-17T13:31:00+00:00",
+        "minutes": 931,
+        "target_distance_ticks": 293,
+        "target_rank": 6,
+        "levels": [
+          {
+            "distance_ticks": 192,
+            "timeframes": [
+              1,
+              5
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "references": 3,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 201,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 228,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 244,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 272,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ]
+            ],
+            "references": 1,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 293,
+            "timeframes": [
+              1,
+              5,
+              15,
+              30
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                30,
+                1
+              ]
+            ],
+            "references": 7,
+            "illustrated_comparator": true
+          }
+        ],
+        "alternatives": {
+          "min_tf_1_width_1": {
+            "count": 6,
+            "nearest_distance_ticks": 192,
+            "matches_illustrated": false
+          },
+          "min_tf_1_width_2": {
+            "count": 5,
+            "nearest_distance_ticks": 192,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_1": {
+            "count": 2,
+            "nearest_distance_ticks": 192,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 293,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 293,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 293,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 293,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          }
+        },
+        "source_selected": null,
+        "scope": "completed prefix threshold-unobserved since pivot confirmation",
+        "source_model_certified": false,
+        "source_target_rule_confirmed": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "session18_33": {
+        "prefix_sha256": "274e6c887faf48b976f0b04f9b859c7f4cc3acf939c51d5bd92141be26541e61",
+        "cut": "2026-08-17T13:33:00+00:00",
+        "minutes": 933,
+        "target_distance_ticks": 102,
+        "target_rank": 4,
+        "levels": [
+          {
+            "distance_ticks": 37,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 53,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 81,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ]
+            ],
+            "references": 1,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 102,
+            "timeframes": [
+              1,
+              5,
+              15,
+              30
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                30,
+                1
+              ]
+            ],
+            "references": 7,
+            "illustrated_comparator": true
+          }
+        ],
+        "alternatives": {
+          "min_tf_1_width_1": {
+            "count": 4,
+            "nearest_distance_ticks": 37,
+            "matches_illustrated": false
+          },
+          "min_tf_1_width_2": {
+            "count": 3,
+            "nearest_distance_ticks": 37,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_5_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          }
+        },
+        "source_selected": null,
+        "scope": "completed prefix threshold-unobserved since pivot confirmation",
+        "source_model_certified": false,
+        "source_target_rule_confirmed": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "0730_31": {
+        "prefix_sha256": "88ba2265cbd6e94bb1fb80099dd65bbfb69b59eb8b21f439e34e736b5f084d2f",
+        "cut": "2026-08-17T13:31:00+00:00",
+        "minutes": 121,
+        "target_distance_ticks": 293,
+        "target_rank": 6,
+        "levels": [
+          {
+            "distance_ticks": 192,
+            "timeframes": [
+              1,
+              5
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "references": 3,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 201,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 228,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 244,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 272,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ]
+            ],
+            "references": 1,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 293,
+            "timeframes": [
+              1,
+              5,
+              15,
+              30
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                30,
+                1
+              ]
+            ],
+            "references": 7,
+            "illustrated_comparator": true
+          }
+        ],
+        "alternatives": {
+          "min_tf_1_width_1": {
+            "count": 6,
+            "nearest_distance_ticks": 192,
+            "matches_illustrated": false
+          },
+          "min_tf_1_width_2": {
+            "count": 5,
+            "nearest_distance_ticks": 192,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_1": {
+            "count": 2,
+            "nearest_distance_ticks": 192,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 293,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 293,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 293,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 293,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          }
+        },
+        "source_selected": null,
+        "scope": "completed prefix threshold-unobserved since pivot confirmation",
+        "source_model_certified": false,
+        "source_target_rule_confirmed": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "0730_33": {
+        "prefix_sha256": "edc0995e64ffe486203c37776c7b84b2e49dfb8f3dcd6240c18200b982f181b4",
+        "cut": "2026-08-17T13:33:00+00:00",
+        "minutes": 123,
+        "target_distance_ticks": 102,
+        "target_rank": 4,
+        "levels": [
+          {
+            "distance_ticks": 37,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 53,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 81,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ]
+            ],
+            "references": 1,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 102,
+            "timeframes": [
+              1,
+              5,
+              15,
+              30
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                30,
+                1
+              ]
+            ],
+            "references": 7,
+            "illustrated_comparator": true
+          }
+        ],
+        "alternatives": {
+          "min_tf_1_width_1": {
+            "count": 4,
+            "nearest_distance_ticks": 37,
+            "matches_illustrated": false
+          },
+          "min_tf_1_width_2": {
+            "count": 3,
+            "nearest_distance_ticks": 37,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_5_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          }
+        },
+        "source_selected": null,
+        "scope": "completed prefix threshold-unobserved since pivot confirmation",
+        "source_model_certified": false,
+        "source_target_rule_confirmed": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      }
+    },
+    "MNQ": {
+      "session18_31": {
+        "prefix_sha256": "ec724640138d40bbb8ce1c1b8cc551c8c40d550b46f116c86acaaf78c35aa2be",
+        "cut": "2026-08-17T13:31:00+00:00",
+        "minutes": 931,
+        "target_distance_ticks": 292,
+        "target_rank": 6,
+        "levels": [
+          {
+            "distance_ticks": 191,
+            "timeframes": [
+              1,
+              5
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "references": 3,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 199,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 230,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 244,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 272,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ]
+            ],
+            "references": 1,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 292,
+            "timeframes": [
+              1,
+              5,
+              15,
+              30
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                30,
+                1
+              ]
+            ],
+            "references": 7,
+            "illustrated_comparator": true
+          }
+        ],
+        "alternatives": {
+          "min_tf_1_width_1": {
+            "count": 6,
+            "nearest_distance_ticks": 191,
+            "matches_illustrated": false
+          },
+          "min_tf_1_width_2": {
+            "count": 5,
+            "nearest_distance_ticks": 191,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_1": {
+            "count": 2,
+            "nearest_distance_ticks": 191,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 292,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 292,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 292,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 292,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          }
+        },
+        "source_selected": null,
+        "scope": "completed prefix threshold-unobserved since pivot confirmation",
+        "source_model_certified": false,
+        "source_target_rule_confirmed": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "session18_33": {
+        "prefix_sha256": "fa990ceca89faac8e0bcb12f96b5315e253f9973f6b755631b3ca3179c2387d3",
+        "cut": "2026-08-17T13:33:00+00:00",
+        "minutes": 933,
+        "target_distance_ticks": 102,
+        "target_rank": 4,
+        "levels": [
+          {
+            "distance_ticks": 40,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 54,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 82,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ]
+            ],
+            "references": 1,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 102,
+            "timeframes": [
+              1,
+              5,
+              15,
+              30
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                30,
+                1
+              ]
+            ],
+            "references": 7,
+            "illustrated_comparator": true
+          }
+        ],
+        "alternatives": {
+          "min_tf_1_width_1": {
+            "count": 4,
+            "nearest_distance_ticks": 40,
+            "matches_illustrated": false
+          },
+          "min_tf_1_width_2": {
+            "count": 3,
+            "nearest_distance_ticks": 40,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_5_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          }
+        },
+        "source_selected": null,
+        "scope": "completed prefix threshold-unobserved since pivot confirmation",
+        "source_model_certified": false,
+        "source_target_rule_confirmed": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "0730_31": {
+        "prefix_sha256": "b121f4339113d911e25fd2f0f93456364aba8fe3cda57aa023da89634e50bc9f",
+        "cut": "2026-08-17T13:31:00+00:00",
+        "minutes": 121,
+        "target_distance_ticks": 292,
+        "target_rank": 6,
+        "levels": [
+          {
+            "distance_ticks": 191,
+            "timeframes": [
+              1,
+              5
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "references": 3,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 199,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 230,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 244,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 272,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ]
+            ],
+            "references": 1,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 292,
+            "timeframes": [
+              1,
+              5,
+              15,
+              30
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                30,
+                1
+              ]
+            ],
+            "references": 7,
+            "illustrated_comparator": true
+          }
+        ],
+        "alternatives": {
+          "min_tf_1_width_1": {
+            "count": 6,
+            "nearest_distance_ticks": 191,
+            "matches_illustrated": false
+          },
+          "min_tf_1_width_2": {
+            "count": 5,
+            "nearest_distance_ticks": 191,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_1": {
+            "count": 2,
+            "nearest_distance_ticks": 191,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 292,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 292,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 292,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 292,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          }
+        },
+        "source_selected": null,
+        "scope": "completed prefix threshold-unobserved since pivot confirmation",
+        "source_model_certified": false,
+        "source_target_rule_confirmed": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      },
+      "0730_33": {
+        "prefix_sha256": "15ca7eb7b374e81a1aaa6d8e0e3860f606457d9521990b353e90f25701bad1a6",
+        "cut": "2026-08-17T13:33:00+00:00",
+        "minutes": 123,
+        "target_distance_ticks": 102,
+        "target_rank": 4,
+        "levels": [
+          {
+            "distance_ticks": 40,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 54,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "references": 2,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 82,
+            "timeframes": [
+              1
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ]
+            ],
+            "references": 1,
+            "illustrated_comparator": false
+          },
+          {
+            "distance_ticks": 102,
+            "timeframes": [
+              1,
+              5,
+              15,
+              30
+            ],
+            "configurations": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                30,
+                1
+              ]
+            ],
+            "references": 7,
+            "illustrated_comparator": true
+          }
+        ],
+        "alternatives": {
+          "min_tf_1_width_1": {
+            "count": 4,
+            "nearest_distance_ticks": 40,
+            "matches_illustrated": false
+          },
+          "min_tf_1_width_2": {
+            "count": 3,
+            "nearest_distance_ticks": 40,
+            "matches_illustrated": false
+          },
+          "min_tf_5_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_5_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_15_width_2": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_1": {
+            "count": 1,
+            "nearest_distance_ticks": 102,
+            "matches_illustrated": true
+          },
+          "min_tf_30_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_60_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_1": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          },
+          "min_tf_240_width_2": {
+            "count": 0,
+            "nearest_distance_ticks": null,
+            "matches_illustrated": false
+          }
+        },
+        "source_selected": null,
+        "scope": "completed prefix threshold-unobserved since pivot confirmation",
+        "source_model_certified": false,
+        "source_target_rule_confirmed": false,
+        "execution_authorized": false,
+        "trade_signal": false,
+        "backtest_trade": false,
+        "live_order": false
+      }
+    }
+  },
+  "source_model_certified": false,
+  "source_target_rule_confirmed": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
