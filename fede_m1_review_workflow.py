@@ -51,7 +51,7 @@ def main():
     sub.add_parser("list")
     a=sub.add_parser("export");a.add_argument("--row-hash",required=True);a.add_argument("--output",required=True)
     a=sub.add_parser("revise-conditions");a.add_argument("--request",required=True)
-    a=sub.add_parser("checklist");a.add_argument("--row-hash",required=True);a.add_argument("--output",required=True);a.add_argument("--version",type=int,choices=(1,2),default=2)
+    a=sub.add_parser("checklist");a.add_argument("--row-hash",required=True);a.add_argument("--output",required=True);a.add_argument("--version",type=int,choices=(1,2,3),default=2)
     a=p.parse_args();config=read_packet(a.config)
     with open_pair(a.observer,a.evidence,config,create=a.action=="save") as e:
         if a.action=="save":

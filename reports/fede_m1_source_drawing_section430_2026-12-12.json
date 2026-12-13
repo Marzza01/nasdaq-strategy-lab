@@ -1,0 +1,119 @@
+{
+  "section": 430,
+  "source_video_id": "IzV6U0RjU7k",
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "sheets": {
+    "aug17_sheet.jpg": "b196c1b4e040af8a32179e854afbde882fcb8de35308130cc708acc05e3ee888",
+    "aug20_sheet.jpg": "126c82f756ebc0909f07f1174cb21417dc3a9536bff9d64787cc3798cb2c033b"
+  },
+  "extraction": {
+    "video_start_seconds": {
+      "aug17": 1177,
+      "aug20": 977
+    },
+    "samples_per_second": 1,
+    "columns": 2,
+    "rows": 4,
+    "crop": "1450:900:0:90",
+    "scale": "725:450",
+    "slots_zero_based": true,
+    "exact_cursor_event_time_certified": false
+  },
+  "august17": {
+    "states": [
+      {
+        "slot": 1,
+        "stop_ticks": 178,
+        "target_ticks": 117,
+        "total_span_ticks": 295,
+        "gross_rr": "117/178"
+      },
+      {
+        "slot": 4,
+        "stop_ticks": 101,
+        "target_ticks": 194,
+        "total_span_ticks": 295,
+        "gross_rr": "194/101"
+      },
+      {
+        "slot": 5,
+        "stop_ticks": 101,
+        "target_ticks": 183,
+        "total_span_ticks": 284,
+        "gross_rr": "183/101"
+      },
+      {
+        "slot": 6,
+        "stop_ticks": 101,
+        "target_ticks": 137,
+        "total_span_ticks": 238,
+        "gross_rr": "137/101"
+      }
+    ],
+    "changes": [
+      {
+        "from_slot": 1,
+        "to_slot": 4,
+        "stop_distance_change_ticks": -77,
+        "target_distance_change_ticks": 77,
+        "total_span_change_ticks": 0,
+        "compatible_with_entry_only_shift": true,
+        "compatible_with_target_only_shift": false,
+        "exact_price_anchor_certified": false,
+        "actual_order_amendment_verified": false
+      },
+      {
+        "from_slot": 4,
+        "to_slot": 5,
+        "stop_distance_change_ticks": 0,
+        "target_distance_change_ticks": -11,
+        "total_span_change_ticks": -11,
+        "compatible_with_entry_only_shift": false,
+        "compatible_with_target_only_shift": true,
+        "exact_price_anchor_certified": false,
+        "actual_order_amendment_verified": false
+      },
+      {
+        "from_slot": 5,
+        "to_slot": 6,
+        "stop_distance_change_ticks": 0,
+        "target_distance_change_ticks": -46,
+        "total_span_change_ticks": -46,
+        "compatible_with_entry_only_shift": false,
+        "compatible_with_target_only_shift": true,
+        "exact_price_anchor_certified": false,
+        "actual_order_amendment_verified": false
+      }
+    ],
+    "source_stop_rule_certified": false,
+    "actual_entry_verified": false,
+    "actual_fill_verified": false,
+    "retrospective_position_tool_only": true
+  },
+  "august20": {
+    "states": [
+      {
+        "slot": 0,
+        "stop_ticks": 255,
+        "target_ticks": 324,
+        "total_span_ticks": 579,
+        "gross_rr": "108/85"
+      }
+    ],
+    "changes": [],
+    "source_stop_rule_certified": false,
+    "actual_entry_verified": false,
+    "actual_fill_verified": false,
+    "retrospective_position_tool_only": true
+  },
+  "source_case_report_sha256": "85039a780f25210e6ce819c4af917b84015680598db89f351d7ca209aa066830",
+  "source_framework_sha256": "c0638001d8cf7ed2dad52a1af83c8ed559e915c12eef931a0506de54aa5cd122",
+  "manual_label_observations": true,
+  "raw_prices_published": false,
+  "source_fixed_rr": null,
+  "source_entry_stop_target_certified": false,
+  "actual_execution_verified": false,
+  "source_model_certified": false,
+  "official_results_changed": false,
+  "execution_authorized": false
+}

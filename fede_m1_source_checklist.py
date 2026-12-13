@@ -67,7 +67,7 @@ def from_store(store,row_hash,*,version=2):
         status="manual_review_required",retrospective_evidence_only=True,source_model_certified=False,
         provider_authenticated=False,execution_authorized=False,trade_signal=False,backtest_trade=False,live_order=False)
     if version==1:return dict(out,checklist_sha256=digest(out))
-    if version!=2:raise ValueError("Unknown checklist version")
+    if version not in (2,3):raise ValueError("Unknown checklist version")
     from fede_m1_source_framework407 import load_verified,REPORT_SHA
     framework=load_verified()
     legacy_hash=digest(out)
@@ -81,6 +81,11 @@ def from_store(store,row_hash,*,version=2):
         row["source_concept_role"]=role["role"]
         row["source_concept_boundary"]=role["boundary"]
         row["source_framework_seconds"]=role["caption_seconds"]
+    if version==3:
+        from fede_m1_original_case_dossier430 import teaching_evidence
+        out["legacy_v2_checklist_sha256"]=digest(out)
+        out["format"]="fede_m1_source_checklist/v3"
+        out["original_teaching_evidence"]=teaching_evidence()
     return dict(out,checklist_sha256=digest(out))
 
 def export(store,row_hash,path,*,version=2):
