@@ -114,7 +114,7 @@ def decode_ledger(q):
                 if k in item:item[k]=datetime.fromisoformat(item[k])
     return q
 
-def run_request(q,*,base_dir=None):
+def run_request(q,*,base_dir=None,include_precedence=False):
     # CLI retains original cwd resolution; UI resolves relative paths beside manifest.
     def local(v):
         if not isinstance(v,str) or not v.strip():raise ValueError("Explicit local file path required")
@@ -135,6 +135,12 @@ def run_request(q,*,base_dir=None):
         r=review(ledger_inputs=decode_ledger(q["ledger"]),stores=stores,selection=selected)
     # Normalize tuple/list representations to the exported JSON contract.
     from fede_local_journal_ui import strict_json
+    if include_precedence:
+        from fede_august_precedence_clocks470 import project
+        p=project(**decode_ledger(q["ledger"]))
+        if p["current_budget_sha256"]!=digest(r["budget_review"]):raise ValueError("Budget identity mismatch")
+        out=dict(format="fede_august_session_review_with_precedence/v1",session_review=r,precedence=p,selected_model=None,source_model_certified=False,**dict.fromkeys(FLAGS,False))
+        r=dict(out,review_sha256=digest(out))
     return strict_json(canonical(r))
 
 def main():
