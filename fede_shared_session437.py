@@ -67,7 +67,7 @@ def m2_candidate(minute,cut):
                 final_bar=ts(f["bar_start"]),intermediate_bar=ts(m["bar_start"]),pivot_width=1)
             return dict(bars=minute,cut=cut,side=side,selection=sel,context=unknown())
     return None
-def m3_candidate(half,minute,cut):
+def m3_candidate(half,minute,cut,*,feed_id=FEED):
     if cut.second!=30:return None
     origin=minute[0]["timestamp"];base=cut-STEP
     for g in detect_fvgs(half):
@@ -81,7 +81,7 @@ def m3_candidate(half,minute,cut):
         if not all((react,dest,liq)):continue
         return dict(bars=minute,cut=cut,side=side,selection=dict(liquidity_bar=ts(liq["bar_start"]),width=1,
             reaction_id=react["id"],destination_id=dest["id"],trigger_formation=half[g.created_index]["timestamp"]),context=unknown(),
-            tape=dict(feed_id=FEED,provenance="declared_observed_30s",bars=half))
+            tape=dict(feed_id=feed_id,provenance="declared_observed_30s",bars=half))
     return None
 def workflow(root):
     root=Path(root);root.mkdir(exist_ok=False)

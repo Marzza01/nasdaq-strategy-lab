@@ -23,7 +23,7 @@ COMMON=dict(equity_usd="10000",risk_percent="0.5",contracts=1,
     entry_slippage_ticks=1,exit_slippage_ticks=1,evidence_ref="engineering hypothesis; not source selection")
 def base(plan,cut):
     return dict(COMMON,known_at=cut.isoformat(),**plan)
-def screen_m1(out,rows,c,cut,minute,*,bracket_sink=None):
+def screen_m1(out,rows,c,cut,minute,*,bracket_sink=None,day=DAY,feed_id=FEED):
     rid=c["record_id"];side=c["identity"]["side"];b=minute[-1]
     r=next(r for r in observer_m1_review(out,prefix_rows=rows) if r["record_id"]==rid)
     ladder=r["objective_ladders"]["first_strict_close_observed_at"]
@@ -32,10 +32,10 @@ def screen_m1(out,rows,c,cut,minute,*,bracket_sink=None):
     entry=ticks(b["close"]);stop=ticks(b["low" if side==1 else "high"])-side
     meta=dict(model="M1",cut=cut.isoformat(),id=rid,side=side,untouched_objective_count=len(levels))
     if not levels:return dict(meta,status="no_untouched_objective",economic=None)
-    ctx=dict(account_scope="engineering hypothetical",instrument="MNQ",feed_id=FEED,day=DAY,session="NY_AM",
+    ctx=dict(account_scope="engineering hypothetical",instrument="MNQ",feed_id=feed_id,day=day,session="NY_AM",
         as_of=cut,model="M1",opportunity_id=rid,trigger_seconds=60)
     _,h=context_identity(ctx)
-    packet=dict(context=ctx,ledger_inputs=dict(day=DAY,session="NY_AM",as_of=cut,events=[],coverage=[]))
+    packet=dict(context=ctx,ledger_inputs=dict(day=day,session="NY_AM",as_of=cut,events=[],coverage=[]))
     plan=dict(COMMON,context_sha256=h,known_at=cut,side=side,entry_reference=entry/4,initial_stop=stop/4)
     args=dict(output=out,prefix_rows=rows,record_id=rid,context_packet=packet,plan=plan)
     risk=review_observer_m1_risk(**args)["declared_risk_review"]
@@ -54,10 +54,10 @@ def math_summary(entry,stop,target,side):
     return dict(risk_usd=str(unit),net_reward_usd=str(Fraction(reward,2)-cost),
         net_rr=str((Fraction(reward,2)-cost)/unit),within_risk_cap=unit<=50,
         positive_net_reward=Fraction(reward,2)>cost)
-def screen_other(m,q,*,bracket_sink=None):
+def screen_other(m,q,*,bracket_sink=None,feed_id=FEED):
     cut=q["cut"];side=q["side"];b=q["bars"][-1] if m=="M2" else q["tape"]["bars"][-1]
     entry=ticks(b["close"]);stop=ticks(b["low" if side==1 else "high"])-side
-    p=dict(instrument="MNQ",feed_id=FEED,review=encode(q))
+    p=dict(instrument="MNQ",feed_id=feed_id,review=encode(q))
     if m=="M3":p["review_version"]=2
     replay=m2_replay if m=="M2" else m3_replay
     seq=replay(p)["sequence"]
@@ -82,27 +82,33 @@ def screen_other(m,q,*,bracket_sink=None):
     if bracket_sink is not None:bracket_sink(dict(model=m,id=meta["id"],cut=cut.isoformat(),side=side,entry=entry,stop=stop,target=target,binding_sha256=result["economic_sha256"]))
     return dict(meta,status="reviewed",binding_sha256=result["economic_sha256"],economic=metrics,blockers=result["blockers"])
 
-def run(*,bracket_sink=None):
-    half,minute,vol=market();cfg=dict(day=DAY,session="NY_AM",feed_id=FEED,contract="MNQZ2026",input_kind="offline_replay")
+def run(*,bracket_sink=None,day=DAY,feed_id=FEED,market_input=None,bar_source_sha256=None):
+    if market_input is None:
+        if day!=DAY or feed_id!=FEED or bar_source_sha256 is not None:raise ValueError("Default tick sample identity required")
+        half,minute,vol=market()
+    else:
+        if not bar_source_sha256:raise ValueError("Explicit alternate bar source hash required")
+        half,minute,vol=market_input
+    cfg=dict(day=day,session="NY_AM",feed_id=feed_id,contract="MNQZ2026",input_kind="offline_replay")
     cases=[];counts=Counter()
     with TemporaryDirectory() as d,ObserverStore(Path(d)/"observer.db",**cfg) as o:
         for i,b in enumerate(half[60:],60):
             cut=b["timestamp"]+STEP
-            rec=o.ingest(dict(start=b["timestamp"],received_at=cut,feed_id=FEED,contract=cfg["contract"],
+            rec=o.ingest(dict(start=b["timestamp"],received_at=cut,feed_id=feed_id,contract=cfg["contract"],
                 **{k+"_ticks":ticks(b[k]) for k in ("open","high","low","close")},volume=vol[i]))
             if not o.observer.start<=cut<o.observer.end:continue
             mins=minute[:(i+1)//2]
             out=rec["output"]
             cs=[c for x in out["payload"]["observations"] if x["cadence"]==60 for c in x["candidate_geometry"] if "ifvg_first_strict_close" in c["comparators"]]
-            for c in cs:cases.append(screen_m1(out,o.observer.rows,c,cut,mins,bracket_sink=bracket_sink))
+            for c in cs:cases.append(screen_m1(out,o.observer.rows,c,cut,mins,bracket_sink=bracket_sink,day=day,feed_id=feed_id))
             if cut.second==0:
                 counts["M2_cutoffs_screened"]+=1
                 q=m2_candidate(mins,cut)
-                if q:cases.append(screen_other("M2",q,bracket_sink=bracket_sink))
+                if q:cases.append(screen_other("M2",q,bracket_sink=bracket_sink,feed_id=feed_id))
             else:
                 counts["M3_cutoffs_screened"]+=1
-                q=m3_candidate(half[:i+1],mins,cut)
-                if q:cases.append(screen_other("M3",q,bracket_sink=bracket_sink))
+                q=m3_candidate(half[:i+1],mins,cut,feed_id=feed_id)
+                if q:cases.append(screen_other("M3",q,bracket_sink=bracket_sink,feed_id=feed_id))
         counts["observer_bars"]=o.count
     stats={}
     for m in ("M1","M2","M3"):
@@ -110,11 +116,16 @@ def run(*,bracket_sink=None):
         stats[m]=dict(fixtures=len(v),economic_reviews=len(e),missing_economic=len(v)-len(e),
             within_cap=sum(x["within_risk_cap"] for x in e),positive_net_reward=sum(x["positive_net_reward"] for x in e),
             both=sum(x["within_risk_cap"] and x["positive_net_reward"] for x in e))
-    result=dict(format="fede_shared_session_economic_screen/v1",day=DAY.isoformat(),feed_id=FEED,tick_sha256=SAMPLE_SHA,
+    result=dict(format="fede_shared_session_economic_screen/v1",day=day.isoformat(),feed_id=feed_id,tick_sha256=SAMPLE_SHA,
         counts=dict(counts),stats=stats,cases=cases,hypothesis=COMMON,
         scope="all observer first strict closes; first engineering M2 fixture per minute and M3 fixture per half-minute :30 cutoff",
         no_full_role_combination_enumeration=True,source_eligibility_unresolved=True,source_model_certified=False,
         source_budget_unresolved=True,independent_holdout=False,**FLAGS)
+    if market_input is not None:
+        result["format"]="fede_shared_session_economic_bar_screen/v1"
+        del result["tick_sha256"]
+        result["bar_source_sha256"]=bar_source_sha256
+        result["bar_source_independently_authenticated"]=False
     return dict(result,screen_sha256=digest(result))
 if __name__=="__main__":
     import argparse
