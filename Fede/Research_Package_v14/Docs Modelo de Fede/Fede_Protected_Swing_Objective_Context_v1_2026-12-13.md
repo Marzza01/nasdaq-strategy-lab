@@ -1,0 +1,7 @@
+# Protected swing objective context - section 483
+
+Section483: two priority endpoint cases joined to HTF completed-bar geometry, directional liquidity inventory and observed SMT first-breach context. Sep25 decision geometry 15m both higher, 1H both lower, 4H mixed; Oct7 15m mixed, 1H/4H both lower. This is a two-bar geometry comparator, not the source trend selector. Ten distinct case/price objective points: five session contacts, one from freeze, neither existing proxy reached. The one post-freeze contact precedes its 15m pivot confirmation; no post-confirmation touch for that reference. Two other distinct points have post-confirmation touches before freeze (Oct7). One persistent wick record Sep25 (ES-only low); zero Oct7 in the bounded HTF pairing inventory, which cannot exclude other SMT variants. Day26 objective-based SMT expiry remains separate from protected swing invalidation. No source direction, objective, expiry, swing or stop selected. Seven focused tests passed (4 new,3 regression). No raw price data published, no new acquisition; G1/G2 open; V1/V2 unchanged; Fabio paused.
+
+## Disposition
+
+Do not interpret the geometric 1H/4H alignment as a Daily Bias rule or a certified trend. Objective candidates remain unranked. Historical Protected Low needs a distinct review; do not invert the Day26 bearish example mechanically. All source adjudication fields remain unresolved.

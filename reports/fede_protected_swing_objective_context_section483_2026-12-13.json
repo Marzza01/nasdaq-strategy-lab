@@ -1,0 +1,340 @@
+{
+  "cases": [
+    {
+      "daily_fvg_path_overlap": 2,
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "htf_geometry": {
+        "decision": {
+          "15": {
+            "close_vs_prior_range": "above",
+            "high_relation": "higher",
+            "last_completed_et": "2026-09-25T10:00:00-04:00",
+            "low_relation": "higher",
+            "state": "both_higher"
+          },
+          "240": {
+            "close_vs_prior_range": "inside_or_boundary",
+            "high_relation": "higher",
+            "last_completed_et": "2026-09-25T10:00:00-04:00",
+            "low_relation": "lower",
+            "state": "mixed_or_equal"
+          },
+          "60": {
+            "close_vs_prior_range": "inside_or_boundary",
+            "high_relation": "lower",
+            "last_completed_et": "2026-09-25T10:00:00-04:00",
+            "low_relation": "lower",
+            "state": "both_lower"
+          }
+        },
+        "freeze": {
+          "15": {
+            "close_vs_prior_range": "inside_or_boundary",
+            "high_relation": "lower",
+            "last_completed_et": "2026-09-25T01:30:00-04:00",
+            "low_relation": "higher",
+            "state": "mixed_or_equal"
+          },
+          "240": {
+            "close_vs_prior_range": "inside_or_boundary",
+            "high_relation": "lower",
+            "last_completed_et": "2026-09-24T22:00:00-04:00",
+            "low_relation": "higher",
+            "state": "mixed_or_equal"
+          },
+          "60": {
+            "close_vs_prior_range": "inside_or_boundary",
+            "high_relation": "lower",
+            "last_completed_et": "2026-09-25T01:00:00-04:00",
+            "low_relation": "lower",
+            "state": "both_lower"
+          }
+        }
+      },
+      "objective_candidates": [
+        {
+          "before_proxy": false,
+          "existing_proxy": false,
+          "first_contact_from_freeze": null,
+          "first_session_contact": null,
+          "htf_references": [],
+          "id": 1,
+          "prior_period_names": [
+            "prev_week_low"
+          ],
+          "source_selected": false
+        },
+        {
+          "before_proxy": false,
+          "existing_proxy": true,
+          "first_contact_from_freeze": null,
+          "first_session_contact": null,
+          "htf_references": [
+            {
+              "available_et": "2026-09-24T10:00:00-04:00",
+              "first_contact_in_session_after_confirmation": null,
+              "tf": 240,
+              "width": 1
+            },
+            {
+              "available_et": "2026-09-24T14:00:00-04:00",
+              "first_contact_in_session_after_confirmation": null,
+              "tf": 240,
+              "width": 2
+            }
+          ],
+          "id": 2,
+          "prior_period_names": [
+            "prev_day_low"
+          ],
+          "source_selected": false
+        },
+        {
+          "before_proxy": true,
+          "existing_proxy": false,
+          "first_contact_from_freeze": null,
+          "first_session_contact": null,
+          "htf_references": [
+            {
+              "available_et": "2026-09-22T14:00:00-04:00",
+              "first_contact_in_session_after_confirmation": null,
+              "tf": 240,
+              "width": 2
+            }
+          ],
+          "id": 3,
+          "prior_period_names": [],
+          "source_selected": false
+        },
+        {
+          "before_proxy": true,
+          "existing_proxy": false,
+          "first_contact_from_freeze": null,
+          "first_session_contact": "2026-09-24T20:16:00-04:00",
+          "htf_references": [
+            {
+              "available_et": "2026-09-24T23:00:00-04:00",
+              "first_contact_in_session_after_confirmation": null,
+              "tf": 60,
+              "width": 2
+            }
+          ],
+          "id": 4,
+          "prior_period_names": [],
+          "source_selected": false
+        },
+        {
+          "before_proxy": true,
+          "existing_proxy": false,
+          "first_contact_from_freeze": "2026-09-25T09:33:00-04:00",
+          "first_session_contact": "2026-09-24T18:01:00-04:00",
+          "htf_references": [
+            {
+              "available_et": "2026-09-25T10:00:00-04:00",
+              "first_contact_in_session_after_confirmation": null,
+              "tf": 15,
+              "width": 1
+            }
+          ],
+          "id": 5,
+          "prior_period_names": [],
+          "source_selected": false
+        }
+      ],
+      "persistent_wick_records": [
+        {
+          "first_wick_et": "2026-09-24T17:00:00-04:00",
+          "mnq_pivot_et": "2026-09-24T14:00:00-04:00",
+          "side": "low",
+          "state": "ES_only",
+          "timeframe": 60,
+          "width": 1
+        }
+      ],
+      "source_htf_direction": null,
+      "source_objective": null,
+      "source_protected_swing": null,
+      "source_smt_expired": null,
+      "source_stop_reference": null
+    },
+    {
+      "daily_fvg_path_overlap": 2,
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "htf_geometry": {
+        "decision": {
+          "15": {
+            "close_vs_prior_range": "inside_or_boundary",
+            "high_relation": "lower",
+            "last_completed_et": "2026-10-07T10:15:00-04:00",
+            "low_relation": "higher",
+            "state": "mixed_or_equal"
+          },
+          "240": {
+            "close_vs_prior_range": "below",
+            "high_relation": "lower",
+            "last_completed_et": "2026-10-07T10:00:00-04:00",
+            "low_relation": "lower",
+            "state": "both_lower"
+          },
+          "60": {
+            "close_vs_prior_range": "inside_or_boundary",
+            "high_relation": "lower",
+            "last_completed_et": "2026-10-07T10:00:00-04:00",
+            "low_relation": "lower",
+            "state": "both_lower"
+          }
+        },
+        "freeze": {
+          "15": {
+            "close_vs_prior_range": "inside_or_boundary",
+            "high_relation": "lower",
+            "last_completed_et": "2026-10-07T10:15:00-04:00",
+            "low_relation": "higher",
+            "state": "mixed_or_equal"
+          },
+          "240": {
+            "close_vs_prior_range": "below",
+            "high_relation": "lower",
+            "last_completed_et": "2026-10-07T10:00:00-04:00",
+            "low_relation": "lower",
+            "state": "both_lower"
+          },
+          "60": {
+            "close_vs_prior_range": "inside_or_boundary",
+            "high_relation": "lower",
+            "last_completed_et": "2026-10-07T10:00:00-04:00",
+            "low_relation": "lower",
+            "state": "both_lower"
+          }
+        }
+      },
+      "objective_candidates": [
+        {
+          "before_proxy": false,
+          "existing_proxy": true,
+          "first_contact_from_freeze": null,
+          "first_session_contact": null,
+          "htf_references": [],
+          "id": 1,
+          "prior_period_names": [
+            "prev_week_low"
+          ],
+          "source_selected": false
+        },
+        {
+          "before_proxy": true,
+          "existing_proxy": false,
+          "first_contact_from_freeze": null,
+          "first_session_contact": null,
+          "htf_references": [
+            {
+              "available_et": "2026-10-05T10:00:00-04:00",
+              "first_contact_in_session_after_confirmation": null,
+              "tf": 240,
+              "width": 1
+            },
+            {
+              "available_et": "2026-10-05T14:00:00-04:00",
+              "first_contact_in_session_after_confirmation": null,
+              "tf": 240,
+              "width": 2
+            }
+          ],
+          "id": 2,
+          "prior_period_names": [],
+          "source_selected": false
+        },
+        {
+          "before_proxy": true,
+          "existing_proxy": false,
+          "first_contact_from_freeze": null,
+          "first_session_contact": "2026-10-07T09:49:00-04:00",
+          "htf_references": [
+            {
+              "available_et": "2026-10-07T10:15:00-04:00",
+              "first_contact_in_session_after_confirmation": null,
+              "tf": 15,
+              "width": 1
+            }
+          ],
+          "id": 3,
+          "prior_period_names": [],
+          "source_selected": false
+        },
+        {
+          "before_proxy": true,
+          "existing_proxy": false,
+          "first_contact_from_freeze": null,
+          "first_session_contact": "2026-10-07T08:29:00-04:00",
+          "htf_references": [
+            {
+              "available_et": "2026-10-07T08:45:00-04:00",
+              "first_contact_in_session_after_confirmation": "2026-10-07T09:38:00-04:00",
+              "tf": 15,
+              "width": 1
+            },
+            {
+              "available_et": "2026-10-07T09:00:00-04:00",
+              "first_contact_in_session_after_confirmation": "2026-10-07T09:38:00-04:00",
+              "tf": 15,
+              "width": 2
+            }
+          ],
+          "id": 4,
+          "prior_period_names": [],
+          "source_selected": false
+        },
+        {
+          "before_proxy": true,
+          "existing_proxy": false,
+          "first_contact_from_freeze": null,
+          "first_session_contact": "2026-10-07T07:31:00-04:00",
+          "htf_references": [
+            {
+              "available_et": "2026-10-07T08:15:00-04:00",
+              "first_contact_in_session_after_confirmation": "2026-10-07T08:28:00-04:00",
+              "tf": 15,
+              "width": 2
+            }
+          ],
+          "id": 5,
+          "prior_period_names": [],
+          "source_selected": false
+        }
+      ],
+      "persistent_wick_records": [],
+      "source_htf_direction": null,
+      "source_objective": null,
+      "source_protected_swing": null,
+      "source_smt_expired": null,
+      "source_stop_reference": null
+    }
+  ],
+  "inputs": {
+    "fede_b2026_liquidity_hierarchy_inventory_2026-12-08.json": "c3a3914a41689a7a1869d416de0741095ef2a220380abb7126405afebc93f9c0",
+    "fede_daily_bias_htf_context_review_2026-12-04.json": "16b2e6bb061724877f8b273a0575263ac837e13feaa44e5f9dd68909ada07e6c",
+    "fede_protected_swing_endpoint_section482_2026-12-13.json": "9f6579d5847841aba7e0099dac590ff2ad6458622cdcdbcd7de7bc8fdd6380b9",
+    "fede_protected_swing_pair_lifecycle_section479_2026-12-13.json": "6f45f5cec158363f978d1acf36bcccb74361f20c7af4f4e6e149ca6b69b42cf3",
+    "fede_protected_swing_sequence_section481_2026-12-13.json": "d54cff13d90fe9114c14332c1c2881da3820ce026698fffbcdaf86faaf869a8b",
+    "fede_protected_swing_source_protocol_2026-12-04.json": "662552bc589789ae76b81d010c14fa4933e53e09b860152299b24b3e2d9dba2b"
+  },
+  "limitations": [
+    "Last-two completed-bar geometry is not a trend or Daily Bias selector; historical bias rule not promoted to 2026.",
+    "MNQ objective contacts use inclusive extremes of completed 1m bars and observed session only; no NQ/ES source objective mapping.",
+    "Session touches can precede pivot confirmation; separate after-confirmation fields prevent future reference use.",
+    "Historical Day26 expiry requires intended objective; no objective selected, no expiry inferred from either contact or convergence.",
+    "No protected swing, stop, source bias or trade adjudication."
+  ],
+  "live_orders": 0,
+  "section": 483,
+  "source_adjudications": 0,
+  "summary": {
+    "cases": 2,
+    "objective_points": 10,
+    "persistent_wick_records": 1,
+    "points_touched_from_freeze": 1,
+    "points_touched_in_session": 5,
+    "proxy_touched": 0
+  },
+  "trade_signals": 0
+}
