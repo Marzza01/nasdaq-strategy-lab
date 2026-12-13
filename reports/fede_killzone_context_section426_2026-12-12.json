@@ -1,0 +1,221 @@
+{
+  "section": 426,
+  "documentary": {
+    "video_id": "rYrrDLdnge4",
+    "publication_date": "2025-06-22",
+    "caption_sha256": "95d2690118fe0ac12c1124fb1c426339734ce37cfdeb04c113eff73e257e0c07",
+    "spans": [
+      [
+        115,
+        130
+      ],
+      [
+        142,
+        148
+      ],
+      [
+        169,
+        188
+      ],
+      [
+        316,
+        350
+      ],
+      [
+        360,
+        395
+      ]
+    ],
+    "indicator": "ICT Killzones + Pivots [TFO]",
+    "author": "tradeforopp",
+    "display": {
+      "text_color": "black",
+      "boxes": false,
+      "display_text": false,
+      "day_labels": false,
+      "daily_separator_used": false,
+      "true_day_open": true,
+      "asia_high": true,
+      "asia_low": null,
+      "london_high": true,
+      "london_low_relevant": true,
+      "exact_london_low_toggle": null,
+      "session_segmentation_example_minutes": 30
+    },
+    "relevant_levels": [
+      "Asia high",
+      "Asia low",
+      "London high",
+      "London low"
+    ],
+    "midnight": {
+      "ny_clock": "00:00",
+      "above": "potential_sell_context",
+      "below": "potential_buy_context",
+      "daily_direction_determined": false
+    },
+    "exact_session_settings": null,
+    "exact_pivot_lifecycle": null,
+    "current_2026_usage_confirmed": false,
+    "audio_chart_verified": false,
+    "source_profile_certified": false
+  },
+  "historical": {
+    "format": "fede_historical_killzone_context/v1",
+    "ny_civil_date": "2026-10-09",
+    "cut": "2026-10-09T14:15:00+00:00",
+    "prefix_sha256": "81b944ca6cd3d73a385e94d72ae40e08049a98cde1e1dcfeb08800e893d505ff",
+    "midnight": {
+      "timestamp": "2026-10-09T04:00:00+00:00",
+      "available_at": "2026-10-09T04:01:00+00:00",
+      "status": "observed_completed_midnight_bar",
+      "close_offset_ticks": -355,
+      "relation": "below",
+      "historical_context": "potential_buy_context",
+      "daily_direction": null,
+      "no_nearest_bar_substitution": true
+    },
+    "sessions": {
+      "Asia": {
+        "start": "2026-10-09T00:00:00+00:00",
+        "end": "2026-10-09T04:00:00+00:00",
+        "elapsed_minutes": 240,
+        "observed_minutes": 240,
+        "missing_minutes": 0,
+        "state": "complete",
+        "high": {
+          "offset_from_current_close_ticks": 377,
+          "final_available_at": "2026-10-09T04:00:00+00:00",
+          "observations": {
+            "equal": null,
+            "touch_or_cross": {
+              "at": "2026-10-09T04:02:00+00:00",
+              "complete_prefix_before_observation": true
+            },
+            "strict_wick": {
+              "at": "2026-10-09T04:02:00+00:00",
+              "complete_prefix_before_observation": true
+            },
+            "strict_close": {
+              "at": "2026-10-09T04:02:00+00:00",
+              "complete_prefix_before_observation": true
+            }
+          },
+          "post_window_missing_minutes": 0,
+          "unbreached_certified": false
+        },
+        "low": {
+          "offset_from_current_close_ticks": -298,
+          "final_available_at": "2026-10-09T04:00:00+00:00",
+          "observations": {
+            "equal": null,
+            "touch_or_cross": null,
+            "strict_wick": null,
+            "strict_close": null
+          },
+          "post_window_missing_minutes": 0,
+          "unbreached_certified": false
+        }
+      },
+      "London": {
+        "start": "2026-10-09T06:00:00+00:00",
+        "end": "2026-10-09T09:00:00+00:00",
+        "elapsed_minutes": 180,
+        "observed_minutes": 180,
+        "missing_minutes": 0,
+        "state": "complete",
+        "high": {
+          "offset_from_current_close_ticks": 961,
+          "final_available_at": "2026-10-09T09:00:00+00:00",
+          "observations": {
+            "equal": null,
+            "touch_or_cross": null,
+            "strict_wick": null,
+            "strict_close": null
+          },
+          "post_window_missing_minutes": 0,
+          "unbreached_certified": false
+        },
+        "low": {
+          "offset_from_current_close_ticks": 425,
+          "final_available_at": "2026-10-09T09:00:00+00:00",
+          "observations": {
+            "equal": null,
+            "touch_or_cross": {
+              "at": "2026-10-09T13:31:00+00:00",
+              "complete_prefix_before_observation": true
+            },
+            "strict_wick": {
+              "at": "2026-10-09T13:31:00+00:00",
+              "complete_prefix_before_observation": true
+            },
+            "strict_close": {
+              "at": "2026-10-09T13:32:00+00:00",
+              "complete_prefix_before_observation": true
+            }
+          },
+          "post_window_missing_minutes": 0,
+          "unbreached_certified": false
+        }
+      },
+      "NY_AM": {
+        "start": "2026-10-09T13:30:00+00:00",
+        "end": "2026-10-09T15:00:00+00:00",
+        "elapsed_minutes": 45,
+        "observed_minutes": 45,
+        "missing_minutes": 0,
+        "state": "forming",
+        "high": {
+          "offset_from_current_close_ticks": 614,
+          "final_available_at": null,
+          "observations": {
+            "equal": null,
+            "touch_or_cross": null,
+            "strict_wick": null,
+            "strict_close": null
+          },
+          "post_window_missing_minutes": 0,
+          "unbreached_certified": false
+        },
+        "low": {
+          "offset_from_current_close_ticks": -176,
+          "final_available_at": null,
+          "observations": {
+            "equal": null,
+            "touch_or_cross": null,
+            "strict_wick": null,
+            "strict_close": null
+          },
+          "post_window_missing_minutes": 0,
+          "unbreached_certified": false
+        }
+      },
+      "NY_PM": {
+        "start": "2026-10-09T17:30:00+00:00",
+        "end": "2026-10-09T20:00:00+00:00",
+        "elapsed_minutes": 0,
+        "observed_minutes": 0,
+        "missing_minutes": 0,
+        "state": "not_started",
+        "high": null,
+        "low": null
+      }
+    },
+    "window_origin": "explicit_user_or_research_configuration",
+    "vendor_parity": false,
+    "source_exact_windows_certified": false,
+    "daily_bias_selected": null,
+    "provider_authenticated": false,
+    "source_model_certified": false,
+    "execution_authorized": false,
+    "trade_signal": false,
+    "backtest_trade": false,
+    "live_order": false,
+    "review_sha256": "e25ed39cb13c783b5f3191946cb51d6750c014fc8f254ca3b7e820ee328d1f51"
+  },
+  "market_provenance": "complete_minutes_from_local_10s",
+  "historical_window_settings_illustrative": true,
+  "raw_prices_published": false,
+  "official_results_changed": false,
+  "execution_authorized": false
+}
