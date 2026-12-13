@@ -1,0 +1,25 @@
+{
+  "actual_august_data_acquired": false,
+  "artifact_sha256": {
+    "fede_m3_intake_handoff506.py": "3b5b1ff9ae21e42e772b4de588287a4271c77505c0c48904dabc65885c98fc14",
+    "test_fede_m3_intake_handoff506.py": "08b280cde662104afd1b33030384ba31e3bdd0c49ff9a6c4ea4c1234f8931447"
+  },
+  "execution_authorized": false,
+  "expected_complete_minutes": 115,
+  "expected_half_minutes": 230,
+  "focused_tests_passed": 16,
+  "live_orders": 0,
+  "new_tests": 6,
+  "permission_authenticated": false,
+  "provider_authenticated": false,
+  "routes": [
+    "dense_csv",
+    "sparse_1s",
+    "nt_last_ticks"
+  ],
+  "section": 506,
+  "source_model_certified": false,
+  "synthetic": true,
+  "synthetic_dossier_saved": true,
+  "trade_signals": 0
+}
