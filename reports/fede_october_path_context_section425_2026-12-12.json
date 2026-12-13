@@ -1,0 +1,1283 @@
+{
+  "section": 425,
+  "documentary": {
+    "video_id": "f95Gt3-iIvo",
+    "caption_sha256": "01e1286eca07f7b53c737837e0cd682ca62b06795ad68cca7bde55eb86c14a2c",
+    "spans": [
+      [
+        290,
+        325
+      ],
+      [
+        515,
+        542
+      ],
+      [
+        600,
+        630
+      ],
+      [
+        628,
+        672
+      ],
+      [
+        1300,
+        1368
+      ]
+    ],
+    "october_m3": {
+      "explicit_retracement_model_reference": true,
+      "unreached_fvg_destination": true,
+      "example_trigger_seconds": 15,
+      "opposing_fvg_discussed_as_reason_to_avoid_farther_low": true,
+      "htf_context_examples_minutes": [
+        60,
+        240
+      ],
+      "fibonacci_favorable_context_mentioned": true,
+      "exact_fibonacci_range": null,
+      "exact_fibonacci_ratio": null,
+      "universal_trigger_seconds": null,
+      "august_m3_30s_example_unchanged": true
+    },
+    "path": {
+      "liquidity_highs_distinguished_from_obstacles_in_example": true,
+      "one_minute_path_review_mentioned": true,
+      "fvg_support_mentioned": true,
+      "clear_dol_trend_manipulation_ifvg_protected_low_and_path_in_variable_risk_example": true,
+      "universal_obstacle_rule": null,
+      "automatic_risk_increase": false
+    },
+    "audio_chart_adjudicated": false,
+    "source_model_certified": false
+  },
+  "market_date": "2026-10-09",
+  "market_provenance": "complete_1m_derived_from_local_10s",
+  "scenarios": {
+    "-1:100": {
+      "format": "fede_october_path_context/v1",
+      "cut": "2026-10-09T14:15:00+00:00",
+      "prefix_sha256": "c4b5746a67049bc3716a2c04c77bbef0e757c577ada114e63bb3baf5d593cbc3",
+      "side": -1,
+      "target_distance_ticks": 100,
+      "range": {
+        "start": "2026-10-09T13:15:00+00:00",
+        "last_bar": "2026-10-09T14:14:00+00:00",
+        "width_ticks": 962,
+        "entry_fraction_from_low": "88/481",
+        "target_fraction_from_low": "38/481",
+        "equilibrium_offset_from_entry_ticks": "305",
+        "source_range_selected": null,
+        "source_ratio_selected": null
+      },
+      "coverage": [
+        {
+          "tf": 1,
+          "completed_bars": 60
+        },
+        {
+          "tf": 5,
+          "completed_bars": 12
+        },
+        {
+          "tf": 15,
+          "completed_bars": 4
+        },
+        {
+          "tf": 30,
+          "completed_bars": 2
+        },
+        {
+          "tf": 60,
+          "completed_bars": 1
+        },
+        {
+          "tf": 240,
+          "completed_bars": 0
+        }
+      ],
+      "zones": [
+        {
+          "reference_id": "7c9ff2739a297e90ac338d3cf173954958fd495a36c023513ac8f4167ac84dda",
+          "tf": 1,
+          "role": "same_direction",
+          "relation": "strictly_between",
+          "near_offset_ticks": 1,
+          "far_offset_ticks": 5,
+          "available_at": "2026-10-09T13:56:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "dc9d982acc0cb9669a13e360b95c3064d7b1d1abc5d0a89a25d36a71956e7022",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 1,
+          "far_offset_ticks": 26,
+          "available_at": "2026-10-09T13:54:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        }
+      ],
+      "liquidity_points": [
+        {
+          "reference_id": "7467b2546eb0ffe9b46237f280563c689f9b283c1fb72265e872ca210e7d4421",
+          "tf": 1,
+          "offset_ticks": 10,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "a442280826c3cbfd91623643207093f8f7044892a806b1fda5db5f94c4c9166d",
+          "tf": 1,
+          "offset_ticks": 86,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        }
+      ],
+      "opposing_before_target_counts": {
+        "uncontacted": 0,
+        "far_threshold_unobserved": 0,
+        "far_wick_unobserved": 0,
+        "far_minute_close_unobserved": 0,
+        "far_native_close_unobserved": 0
+      },
+      "opposing_zone_relations": {
+        "strictly_between": 1
+      },
+      "same_direction_zone_count": 1,
+      "liquidity_not_counted_as_opposing_fvg": true,
+      "overlapping_timeframes_not_independent": true,
+      "uncontacted_means_only_since_available_within_prefix": true,
+      "source_dol_selected": null,
+      "source_path_clear": null,
+      "source_fib_confirmed": false,
+      "provider_authenticated": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "2f6c36fe79b7bc3edd3b6143d788263ffe132068ed3bd9933df8b7e554a475b7"
+    },
+    "-1:200": {
+      "format": "fede_october_path_context/v1",
+      "cut": "2026-10-09T14:15:00+00:00",
+      "prefix_sha256": "c4b5746a67049bc3716a2c04c77bbef0e757c577ada114e63bb3baf5d593cbc3",
+      "side": -1,
+      "target_distance_ticks": 200,
+      "range": {
+        "start": "2026-10-09T13:15:00+00:00",
+        "last_bar": "2026-10-09T14:14:00+00:00",
+        "width_ticks": 962,
+        "entry_fraction_from_low": "88/481",
+        "target_fraction_from_low": "-12/481",
+        "equilibrium_offset_from_entry_ticks": "305",
+        "source_range_selected": null,
+        "source_ratio_selected": null
+      },
+      "coverage": [
+        {
+          "tf": 1,
+          "completed_bars": 60
+        },
+        {
+          "tf": 5,
+          "completed_bars": 12
+        },
+        {
+          "tf": 15,
+          "completed_bars": 4
+        },
+        {
+          "tf": 30,
+          "completed_bars": 2
+        },
+        {
+          "tf": 60,
+          "completed_bars": 1
+        },
+        {
+          "tf": 240,
+          "completed_bars": 0
+        }
+      ],
+      "zones": [
+        {
+          "reference_id": "7c9ff2739a297e90ac338d3cf173954958fd495a36c023513ac8f4167ac84dda",
+          "tf": 1,
+          "role": "same_direction",
+          "relation": "strictly_between",
+          "near_offset_ticks": 1,
+          "far_offset_ticks": 5,
+          "available_at": "2026-10-09T13:56:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "dc9d982acc0cb9669a13e360b95c3064d7b1d1abc5d0a89a25d36a71956e7022",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 1,
+          "far_offset_ticks": 26,
+          "available_at": "2026-10-09T13:54:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        }
+      ],
+      "liquidity_points": [
+        {
+          "reference_id": "7467b2546eb0ffe9b46237f280563c689f9b283c1fb72265e872ca210e7d4421",
+          "tf": 1,
+          "offset_ticks": 10,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "a442280826c3cbfd91623643207093f8f7044892a806b1fda5db5f94c4c9166d",
+          "tf": 1,
+          "offset_ticks": 86,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "120cec9cfe3f2b02cbcccccdd85301bf54e862790da79c1ea6ef297fcba024a2",
+          "tf": 1,
+          "offset_ticks": 106,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "42790e60258aff58448f3e61227e4c2ab524b775e81e60d1c18a2bb44f2b4a2c",
+          "tf": 1,
+          "offset_ticks": 119,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "1ed045eec883c45578848f188dd4b62999978e11b3ab900ab930f948b5cecd4c",
+          "tf": 5,
+          "offset_ticks": 119,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "67109886fb10268443a13020d8e323cac8043172a6352e92ba60aeee5d949f8f",
+          "tf": 1,
+          "offset_ticks": 137,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "2b82a61580939772466ddf958fdcc24d8b64429e37a0baa40dde5d42038e46b5",
+          "tf": 5,
+          "offset_ticks": 137,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "6c8192e857bba1195defed46c3b2346cad5f83e6a7d3ecb3c352142c4cb86a0c",
+          "tf": 1,
+          "offset_ticks": 176,
+          "at_target": false,
+          "wick_breach_unobserved": true,
+          "native_close_breach_unobserved": true
+        }
+      ],
+      "opposing_before_target_counts": {
+        "uncontacted": 0,
+        "far_threshold_unobserved": 0,
+        "far_wick_unobserved": 0,
+        "far_minute_close_unobserved": 0,
+        "far_native_close_unobserved": 0
+      },
+      "opposing_zone_relations": {
+        "strictly_between": 1
+      },
+      "same_direction_zone_count": 1,
+      "liquidity_not_counted_as_opposing_fvg": true,
+      "overlapping_timeframes_not_independent": true,
+      "uncontacted_means_only_since_available_within_prefix": true,
+      "source_dol_selected": null,
+      "source_path_clear": null,
+      "source_fib_confirmed": false,
+      "provider_authenticated": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "d9e416a3cf96c40304a265065c0189e8f5998e48f233a1b0732ddfd414dd5840"
+    },
+    "-1:400": {
+      "format": "fede_october_path_context/v1",
+      "cut": "2026-10-09T14:15:00+00:00",
+      "prefix_sha256": "c4b5746a67049bc3716a2c04c77bbef0e757c577ada114e63bb3baf5d593cbc3",
+      "side": -1,
+      "target_distance_ticks": 400,
+      "range": {
+        "start": "2026-10-09T13:15:00+00:00",
+        "last_bar": "2026-10-09T14:14:00+00:00",
+        "width_ticks": 962,
+        "entry_fraction_from_low": "88/481",
+        "target_fraction_from_low": "-112/481",
+        "equilibrium_offset_from_entry_ticks": "305",
+        "source_range_selected": null,
+        "source_ratio_selected": null
+      },
+      "coverage": [
+        {
+          "tf": 1,
+          "completed_bars": 60
+        },
+        {
+          "tf": 5,
+          "completed_bars": 12
+        },
+        {
+          "tf": 15,
+          "completed_bars": 4
+        },
+        {
+          "tf": 30,
+          "completed_bars": 2
+        },
+        {
+          "tf": 60,
+          "completed_bars": 1
+        },
+        {
+          "tf": 240,
+          "completed_bars": 0
+        }
+      ],
+      "zones": [
+        {
+          "reference_id": "7c9ff2739a297e90ac338d3cf173954958fd495a36c023513ac8f4167ac84dda",
+          "tf": 1,
+          "role": "same_direction",
+          "relation": "strictly_between",
+          "near_offset_ticks": 1,
+          "far_offset_ticks": 5,
+          "available_at": "2026-10-09T13:56:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "dc9d982acc0cb9669a13e360b95c3064d7b1d1abc5d0a89a25d36a71956e7022",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 1,
+          "far_offset_ticks": 26,
+          "available_at": "2026-10-09T13:54:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        }
+      ],
+      "liquidity_points": [
+        {
+          "reference_id": "7467b2546eb0ffe9b46237f280563c689f9b283c1fb72265e872ca210e7d4421",
+          "tf": 1,
+          "offset_ticks": 10,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "a442280826c3cbfd91623643207093f8f7044892a806b1fda5db5f94c4c9166d",
+          "tf": 1,
+          "offset_ticks": 86,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "120cec9cfe3f2b02cbcccccdd85301bf54e862790da79c1ea6ef297fcba024a2",
+          "tf": 1,
+          "offset_ticks": 106,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "42790e60258aff58448f3e61227e4c2ab524b775e81e60d1c18a2bb44f2b4a2c",
+          "tf": 1,
+          "offset_ticks": 119,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "1ed045eec883c45578848f188dd4b62999978e11b3ab900ab930f948b5cecd4c",
+          "tf": 5,
+          "offset_ticks": 119,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "67109886fb10268443a13020d8e323cac8043172a6352e92ba60aeee5d949f8f",
+          "tf": 1,
+          "offset_ticks": 137,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "2b82a61580939772466ddf958fdcc24d8b64429e37a0baa40dde5d42038e46b5",
+          "tf": 5,
+          "offset_ticks": 137,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "6c8192e857bba1195defed46c3b2346cad5f83e6a7d3ecb3c352142c4cb86a0c",
+          "tf": 1,
+          "offset_ticks": 176,
+          "at_target": false,
+          "wick_breach_unobserved": true,
+          "native_close_breach_unobserved": true
+        }
+      ],
+      "opposing_before_target_counts": {
+        "uncontacted": 0,
+        "far_threshold_unobserved": 0,
+        "far_wick_unobserved": 0,
+        "far_minute_close_unobserved": 0,
+        "far_native_close_unobserved": 0
+      },
+      "opposing_zone_relations": {
+        "strictly_between": 1
+      },
+      "same_direction_zone_count": 1,
+      "liquidity_not_counted_as_opposing_fvg": true,
+      "overlapping_timeframes_not_independent": true,
+      "uncontacted_means_only_since_available_within_prefix": true,
+      "source_dol_selected": null,
+      "source_path_clear": null,
+      "source_fib_confirmed": false,
+      "provider_authenticated": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "2169f9fa398baf8b6a479d8d2338aaa144b01a1892d1cdd24e82fe7fe902bfb2"
+    },
+    "1:100": {
+      "format": "fede_october_path_context/v1",
+      "cut": "2026-10-09T14:15:00+00:00",
+      "prefix_sha256": "c4b5746a67049bc3716a2c04c77bbef0e757c577ada114e63bb3baf5d593cbc3",
+      "side": 1,
+      "target_distance_ticks": 100,
+      "range": {
+        "start": "2026-10-09T13:15:00+00:00",
+        "last_bar": "2026-10-09T14:14:00+00:00",
+        "width_ticks": 962,
+        "entry_fraction_from_low": "88/481",
+        "target_fraction_from_low": "138/481",
+        "equilibrium_offset_from_entry_ticks": "305",
+        "source_range_selected": null,
+        "source_ratio_selected": null
+      },
+      "coverage": [
+        {
+          "tf": 1,
+          "completed_bars": 60
+        },
+        {
+          "tf": 5,
+          "completed_bars": 12
+        },
+        {
+          "tf": 15,
+          "completed_bars": 4
+        },
+        {
+          "tf": 30,
+          "completed_bars": 2
+        },
+        {
+          "tf": 60,
+          "completed_bars": 1
+        },
+        {
+          "tf": 240,
+          "completed_bars": 0
+        }
+      ],
+      "zones": [
+        {
+          "reference_id": "dfc9284c0d65483117347f24db608c98e1b2f77393ebba31012ee78f6648177a",
+          "tf": 1,
+          "role": "same_direction",
+          "relation": "strictly_between",
+          "near_offset_ticks": 20,
+          "far_offset_ticks": 33,
+          "available_at": "2026-10-09T14:08:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "a164b90c87bbc941195380478ab06cdc420b8b540d1e5ed379613381feb4a5dc",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 26,
+          "far_offset_ticks": 53,
+          "available_at": "2026-10-09T14:12:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "966b52e1141855ec3a9094d748deb26601576f34d101ede6f46c20f39cff586f",
+          "tf": 1,
+          "role": "same_direction",
+          "relation": "strictly_between",
+          "near_offset_ticks": 59,
+          "far_offset_ticks": 93,
+          "available_at": "2026-10-09T14:09:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "61f3d503bb3742fc3398dad7db427c5e0a8b034a431049b9bbe88ea6b73debc5",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 76,
+          "far_offset_ticks": 93,
+          "available_at": "2026-10-09T14:11:00+00:00",
+          "state": {
+            "uncontacted": true,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "54912cc96a69f91a8f6ad6b5bfc6781ffd9ff85f394c39b6c5bc8aae6bd4c7ae",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "contains_target",
+          "near_offset_ticks": 86,
+          "far_offset_ticks": 106,
+          "available_at": "2026-10-09T13:46:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "1000a664158b4ef2feef924dad3f13747c66aa7bf227129b23fb4773fc3f5f56",
+          "tf": 5,
+          "role": "opposing",
+          "relation": "contains_target",
+          "near_offset_ticks": 86,
+          "far_offset_ticks": 169,
+          "available_at": "2026-10-09T13:50:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "c794765c537cd6ad5bc3dbceac6cb2a854ac40ab25642011b4cfa177c6ff2706",
+          "tf": 15,
+          "role": "opposing",
+          "relation": "contains_target",
+          "near_offset_ticks": 86,
+          "far_offset_ticks": 556,
+          "available_at": "2026-10-09T14:00:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        }
+      ],
+      "liquidity_points": [
+        {
+          "reference_id": "2b71d62236bad29024b3fec7fefc44525208e410d66daf36c767de592b6e3308",
+          "tf": 1,
+          "offset_ticks": 29,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "962183711edcd6b2d8c457f07f6f7fa98194efa38eebba2c11e6830e0475e8a9",
+          "tf": 1,
+          "offset_ticks": 43,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "cd8b955a7cab9688bf86769a872dd1886c363c3135aa3d9a1b4053275fc56fb9",
+          "tf": 1,
+          "offset_ticks": 52,
+          "at_target": false,
+          "wick_breach_unobserved": true,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "4aeed287357082471bc5e44cb4eb17cea7d51e191224821484c16c982e124c41",
+          "tf": 1,
+          "offset_ticks": 72,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "3b4e6ff3d565d4f8fa0a8bc952c8fe881b3f533b8a35555a6f37708f4c53ec73",
+          "tf": 1,
+          "offset_ticks": 81,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        }
+      ],
+      "opposing_before_target_counts": {
+        "uncontacted": 1,
+        "far_threshold_unobserved": 2,
+        "far_wick_unobserved": 2,
+        "far_minute_close_unobserved": 2,
+        "far_native_close_unobserved": 2
+      },
+      "opposing_zone_relations": {
+        "strictly_between": 2,
+        "contains_target": 3
+      },
+      "same_direction_zone_count": 2,
+      "liquidity_not_counted_as_opposing_fvg": true,
+      "overlapping_timeframes_not_independent": true,
+      "uncontacted_means_only_since_available_within_prefix": true,
+      "source_dol_selected": null,
+      "source_path_clear": null,
+      "source_fib_confirmed": false,
+      "provider_authenticated": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "178461cc96f786a4ea075ed777d3cf04d73d07f70ae779424aafbd0c7c648a36"
+    },
+    "1:200": {
+      "format": "fede_october_path_context/v1",
+      "cut": "2026-10-09T14:15:00+00:00",
+      "prefix_sha256": "c4b5746a67049bc3716a2c04c77bbef0e757c577ada114e63bb3baf5d593cbc3",
+      "side": 1,
+      "target_distance_ticks": 200,
+      "range": {
+        "start": "2026-10-09T13:15:00+00:00",
+        "last_bar": "2026-10-09T14:14:00+00:00",
+        "width_ticks": 962,
+        "entry_fraction_from_low": "88/481",
+        "target_fraction_from_low": "188/481",
+        "equilibrium_offset_from_entry_ticks": "305",
+        "source_range_selected": null,
+        "source_ratio_selected": null
+      },
+      "coverage": [
+        {
+          "tf": 1,
+          "completed_bars": 60
+        },
+        {
+          "tf": 5,
+          "completed_bars": 12
+        },
+        {
+          "tf": 15,
+          "completed_bars": 4
+        },
+        {
+          "tf": 30,
+          "completed_bars": 2
+        },
+        {
+          "tf": 60,
+          "completed_bars": 1
+        },
+        {
+          "tf": 240,
+          "completed_bars": 0
+        }
+      ],
+      "zones": [
+        {
+          "reference_id": "dfc9284c0d65483117347f24db608c98e1b2f77393ebba31012ee78f6648177a",
+          "tf": 1,
+          "role": "same_direction",
+          "relation": "strictly_between",
+          "near_offset_ticks": 20,
+          "far_offset_ticks": 33,
+          "available_at": "2026-10-09T14:08:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "a164b90c87bbc941195380478ab06cdc420b8b540d1e5ed379613381feb4a5dc",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 26,
+          "far_offset_ticks": 53,
+          "available_at": "2026-10-09T14:12:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "966b52e1141855ec3a9094d748deb26601576f34d101ede6f46c20f39cff586f",
+          "tf": 1,
+          "role": "same_direction",
+          "relation": "strictly_between",
+          "near_offset_ticks": 59,
+          "far_offset_ticks": 93,
+          "available_at": "2026-10-09T14:09:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "61f3d503bb3742fc3398dad7db427c5e0a8b034a431049b9bbe88ea6b73debc5",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 76,
+          "far_offset_ticks": 93,
+          "available_at": "2026-10-09T14:11:00+00:00",
+          "state": {
+            "uncontacted": true,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "54912cc96a69f91a8f6ad6b5bfc6781ffd9ff85f394c39b6c5bc8aae6bd4c7ae",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 86,
+          "far_offset_ticks": 106,
+          "available_at": "2026-10-09T13:46:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "1000a664158b4ef2feef924dad3f13747c66aa7bf227129b23fb4773fc3f5f56",
+          "tf": 5,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 86,
+          "far_offset_ticks": 169,
+          "available_at": "2026-10-09T13:50:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "c794765c537cd6ad5bc3dbceac6cb2a854ac40ab25642011b4cfa177c6ff2706",
+          "tf": 15,
+          "role": "opposing",
+          "relation": "contains_target",
+          "near_offset_ticks": 86,
+          "far_offset_ticks": 556,
+          "available_at": "2026-10-09T14:00:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "0ed1d1109e56662fd5f5f3cd618f5c53b0eb7964a4052169722376f59e2e5b5a",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 168,
+          "far_offset_ticks": 176,
+          "available_at": "2026-10-09T13:45:00+00:00",
+          "state": {
+            "uncontacted": true,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        }
+      ],
+      "liquidity_points": [
+        {
+          "reference_id": "2b71d62236bad29024b3fec7fefc44525208e410d66daf36c767de592b6e3308",
+          "tf": 1,
+          "offset_ticks": 29,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "962183711edcd6b2d8c457f07f6f7fa98194efa38eebba2c11e6830e0475e8a9",
+          "tf": 1,
+          "offset_ticks": 43,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "cd8b955a7cab9688bf86769a872dd1886c363c3135aa3d9a1b4053275fc56fb9",
+          "tf": 1,
+          "offset_ticks": 52,
+          "at_target": false,
+          "wick_breach_unobserved": true,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "4aeed287357082471bc5e44cb4eb17cea7d51e191224821484c16c982e124c41",
+          "tf": 1,
+          "offset_ticks": 72,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "3b4e6ff3d565d4f8fa0a8bc952c8fe881b3f533b8a35555a6f37708f4c53ec73",
+          "tf": 1,
+          "offset_ticks": 81,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "a1b05ab78d0e4150cf404106d789c6cc8610602498f15005a74b67772655ed0a",
+          "tf": 1,
+          "offset_ticks": 156,
+          "at_target": false,
+          "wick_breach_unobserved": true,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "30f0606e2dcc3cb8084a2d7e45937eb6ced0944de533cc1909ae304b80d035e7",
+          "tf": 5,
+          "offset_ticks": 156,
+          "at_target": false,
+          "wick_breach_unobserved": true,
+          "native_close_breach_unobserved": true
+        }
+      ],
+      "opposing_before_target_counts": {
+        "uncontacted": 2,
+        "far_threshold_unobserved": 4,
+        "far_wick_unobserved": 4,
+        "far_minute_close_unobserved": 4,
+        "far_native_close_unobserved": 4
+      },
+      "opposing_zone_relations": {
+        "strictly_between": 5,
+        "contains_target": 1
+      },
+      "same_direction_zone_count": 2,
+      "liquidity_not_counted_as_opposing_fvg": true,
+      "overlapping_timeframes_not_independent": true,
+      "uncontacted_means_only_since_available_within_prefix": true,
+      "source_dol_selected": null,
+      "source_path_clear": null,
+      "source_fib_confirmed": false,
+      "provider_authenticated": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "5097d157424ac62e3d7403e3e53911182280ef967ef9978ed007efd571f05d54"
+    },
+    "1:400": {
+      "format": "fede_october_path_context/v1",
+      "cut": "2026-10-09T14:15:00+00:00",
+      "prefix_sha256": "c4b5746a67049bc3716a2c04c77bbef0e757c577ada114e63bb3baf5d593cbc3",
+      "side": 1,
+      "target_distance_ticks": 400,
+      "range": {
+        "start": "2026-10-09T13:15:00+00:00",
+        "last_bar": "2026-10-09T14:14:00+00:00",
+        "width_ticks": 962,
+        "entry_fraction_from_low": "88/481",
+        "target_fraction_from_low": "288/481",
+        "equilibrium_offset_from_entry_ticks": "305",
+        "source_range_selected": null,
+        "source_ratio_selected": null
+      },
+      "coverage": [
+        {
+          "tf": 1,
+          "completed_bars": 60
+        },
+        {
+          "tf": 5,
+          "completed_bars": 12
+        },
+        {
+          "tf": 15,
+          "completed_bars": 4
+        },
+        {
+          "tf": 30,
+          "completed_bars": 2
+        },
+        {
+          "tf": 60,
+          "completed_bars": 1
+        },
+        {
+          "tf": 240,
+          "completed_bars": 0
+        }
+      ],
+      "zones": [
+        {
+          "reference_id": "dfc9284c0d65483117347f24db608c98e1b2f77393ebba31012ee78f6648177a",
+          "tf": 1,
+          "role": "same_direction",
+          "relation": "strictly_between",
+          "near_offset_ticks": 20,
+          "far_offset_ticks": 33,
+          "available_at": "2026-10-09T14:08:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "a164b90c87bbc941195380478ab06cdc420b8b540d1e5ed379613381feb4a5dc",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 26,
+          "far_offset_ticks": 53,
+          "available_at": "2026-10-09T14:12:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "966b52e1141855ec3a9094d748deb26601576f34d101ede6f46c20f39cff586f",
+          "tf": 1,
+          "role": "same_direction",
+          "relation": "strictly_between",
+          "near_offset_ticks": 59,
+          "far_offset_ticks": 93,
+          "available_at": "2026-10-09T14:09:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "61f3d503bb3742fc3398dad7db427c5e0a8b034a431049b9bbe88ea6b73debc5",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 76,
+          "far_offset_ticks": 93,
+          "available_at": "2026-10-09T14:11:00+00:00",
+          "state": {
+            "uncontacted": true,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "54912cc96a69f91a8f6ad6b5bfc6781ffd9ff85f394c39b6c5bc8aae6bd4c7ae",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 86,
+          "far_offset_ticks": 106,
+          "available_at": "2026-10-09T13:46:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "1000a664158b4ef2feef924dad3f13747c66aa7bf227129b23fb4773fc3f5f56",
+          "tf": 5,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 86,
+          "far_offset_ticks": 169,
+          "available_at": "2026-10-09T13:50:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "c794765c537cd6ad5bc3dbceac6cb2a854ac40ab25642011b4cfa177c6ff2706",
+          "tf": 15,
+          "role": "opposing",
+          "relation": "contains_target",
+          "near_offset_ticks": 86,
+          "far_offset_ticks": 556,
+          "available_at": "2026-10-09T14:00:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "0ed1d1109e56662fd5f5f3cd618f5c53b0eb7964a4052169722376f59e2e5b5a",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 168,
+          "far_offset_ticks": 176,
+          "available_at": "2026-10-09T13:45:00+00:00",
+          "state": {
+            "uncontacted": true,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        },
+        {
+          "reference_id": "b5b5c62ad8020349492675f14ee0652d718b71578f6a7beff5fe685775ab2a20",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "strictly_between",
+          "near_offset_ticks": 308,
+          "far_offset_ticks": 337,
+          "available_at": "2026-10-09T13:38:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": false,
+            "far_wick_unobserved": false,
+            "far_minute_close_unobserved": false,
+            "far_native_close_unobserved": false
+          }
+        },
+        {
+          "reference_id": "5e75afd72ef3df0f341bde8ce3b7d0e006d708568bf1d78e5bc65dca15cb17dc",
+          "tf": 1,
+          "role": "opposing",
+          "relation": "contains_target",
+          "near_offset_ticks": 370,
+          "far_offset_ticks": 460,
+          "available_at": "2026-10-09T13:37:00+00:00",
+          "state": {
+            "uncontacted": false,
+            "far_threshold_unobserved": true,
+            "far_wick_unobserved": true,
+            "far_minute_close_unobserved": true,
+            "far_native_close_unobserved": true
+          }
+        }
+      ],
+      "liquidity_points": [
+        {
+          "reference_id": "2b71d62236bad29024b3fec7fefc44525208e410d66daf36c767de592b6e3308",
+          "tf": 1,
+          "offset_ticks": 29,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "962183711edcd6b2d8c457f07f6f7fa98194efa38eebba2c11e6830e0475e8a9",
+          "tf": 1,
+          "offset_ticks": 43,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "cd8b955a7cab9688bf86769a872dd1886c363c3135aa3d9a1b4053275fc56fb9",
+          "tf": 1,
+          "offset_ticks": 52,
+          "at_target": false,
+          "wick_breach_unobserved": true,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "4aeed287357082471bc5e44cb4eb17cea7d51e191224821484c16c982e124c41",
+          "tf": 1,
+          "offset_ticks": 72,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "3b4e6ff3d565d4f8fa0a8bc952c8fe881b3f533b8a35555a6f37708f4c53ec73",
+          "tf": 1,
+          "offset_ticks": 81,
+          "at_target": false,
+          "wick_breach_unobserved": false,
+          "native_close_breach_unobserved": false
+        },
+        {
+          "reference_id": "a1b05ab78d0e4150cf404106d789c6cc8610602498f15005a74b67772655ed0a",
+          "tf": 1,
+          "offset_ticks": 156,
+          "at_target": false,
+          "wick_breach_unobserved": true,
+          "native_close_breach_unobserved": true
+        },
+        {
+          "reference_id": "30f0606e2dcc3cb8084a2d7e45937eb6ced0944de533cc1909ae304b80d035e7",
+          "tf": 5,
+          "offset_ticks": 156,
+          "at_target": false,
+          "wick_breach_unobserved": true,
+          "native_close_breach_unobserved": true
+        }
+      ],
+      "opposing_before_target_counts": {
+        "uncontacted": 2,
+        "far_threshold_unobserved": 4,
+        "far_wick_unobserved": 4,
+        "far_minute_close_unobserved": 4,
+        "far_native_close_unobserved": 4
+      },
+      "opposing_zone_relations": {
+        "strictly_between": 6,
+        "contains_target": 2
+      },
+      "same_direction_zone_count": 2,
+      "liquidity_not_counted_as_opposing_fvg": true,
+      "overlapping_timeframes_not_independent": true,
+      "uncontacted_means_only_since_available_within_prefix": true,
+      "source_dol_selected": null,
+      "source_path_clear": null,
+      "source_fib_confirmed": false,
+      "provider_authenticated": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "edbca364cdcbdff4577dea475e653174df9cc8156d538b991dbeef9ef69c40e6"
+    }
+  },
+  "scenario_distances_ticks": [
+    100,
+    200,
+    400
+  ],
+  "not_source_trade_reproduction": true,
+  "raw_prices_published": false,
+  "source_model_certified": false,
+  "official_results_changed": false,
+  "execution_authorized": false
+}
