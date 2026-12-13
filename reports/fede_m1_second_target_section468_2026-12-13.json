@@ -1,0 +1,146 @@
+{
+  "section": 468,
+  "source_video_id": "IzV6U0RjU7k",
+  "source_span": [
+    975,
+    1000
+  ],
+  "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+  "frame": "section390/example_993.jpg",
+  "frame_sha256": "be880386c93338c39cfd4323bf87d808a7f8984a6a1f125288aa0193acdaecc4",
+  "fresh_visual_review": true,
+  "manual_pixel_approximation": true,
+  "first_comparison_sha256": "e4b4a97b1f7549b7cbbae2ef7445dd1fc6f18d31d1bb67f58195341aebc659a4",
+  "results": {
+    "NQ": {
+      "prefix_sha256": "dab213860d8169ee2c305ed971a85511c770208e19d5bd3dbd4081b32aab768b",
+      "fit": {
+        "negative_slope": true,
+        "normalized_rmse": 0.00473,
+        "max_error_pixels": 2.32
+      },
+      "drawn_target_y": 608,
+      "drawn_entry_y": 399,
+      "inferred_drawn_distance_ticks": 323.14,
+      "closest_pivot": {
+        "distance_ticks": 313,
+        "pixel_y": 601.52,
+        "error_px": 6.48,
+        "configurations": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ]
+      },
+      "tolerance_matches": {
+        "3": [],
+        "6": [],
+        "12": [
+          313
+        ]
+      },
+      "filters": {
+        "min_tf_5_width_2": {
+          "nearest_distance_ticks": 313,
+          "matches_approximate_candidate": true
+        },
+        "min_tf_15_width_1": {
+          "nearest_distance_ticks": 649,
+          "matches_approximate_candidate": false
+        },
+        "min_tf_15_width_2": {
+          "nearest_distance_ticks": 649,
+          "matches_approximate_candidate": false
+        },
+        "min_tf_30_width_1": {
+          "nearest_distance_ticks": 649,
+          "matches_approximate_candidate": false
+        }
+      },
+      "source_target_id": null,
+      "source_target_certified": false
+    },
+    "MNQ": {
+      "prefix_sha256": "fb83e4f7dfbfad00cc5465d6a69ebbe3508f0070cbcd470412c3630e5fa8bb85",
+      "fit": {
+        "negative_slope": true,
+        "normalized_rmse": 0.001121,
+        "max_error_pixels": 0.47
+      },
+      "drawn_target_y": 608,
+      "drawn_entry_y": 399,
+      "inferred_drawn_distance_ticks": 325.02,
+      "closest_pivot": {
+        "distance_ticks": 316,
+        "pixel_y": 602.23,
+        "error_px": 5.77,
+        "configurations": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ]
+      },
+      "tolerance_matches": {
+        "3": [],
+        "6": [
+          316
+        ],
+        "12": [
+          316
+        ]
+      },
+      "filters": {
+        "min_tf_5_width_2": {
+          "nearest_distance_ticks": 316,
+          "matches_approximate_candidate": true
+        },
+        "min_tf_15_width_1": {
+          "nearest_distance_ticks": 651,
+          "matches_approximate_candidate": false
+        },
+        "min_tf_15_width_2": {
+          "nearest_distance_ticks": 651,
+          "matches_approximate_candidate": false
+        },
+        "min_tf_30_width_1": {
+          "nearest_distance_ticks": 651,
+          "matches_approximate_candidate": false
+        }
+      },
+      "source_target_id": null,
+      "source_target_certified": false
+    }
+  },
+  "second_source_case": true,
+  "independent_performance_sample": false,
+  "source_target_certified": false,
+  "source_rule_confirmed": false,
+  "source_model_certified": false,
+  "execution_authorized": false
+}
