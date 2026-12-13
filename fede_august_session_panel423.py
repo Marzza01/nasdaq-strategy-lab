@@ -37,12 +37,12 @@ class AugustSessionPanel:
         self.path=p
         try:
             request=read_json(p)
-            has_position_lifecycle="position_lifecycle" in request
-            r=run_request(request,base_dir=p.parent,include_complete=has_position_lifecycle)
+            has_complete_inputs=bool({"position_lifecycle","scenario_adjudications"}&set(request))
+            r=run_request(request,base_dir=p.parent,include_complete=has_complete_inputs)
         except BaseException:
             self.invalidate("Revision no valida; exportacion deshabilitada.");raise
         self.request_digest=digest(request)
-        if has_position_lifecycle:
+        if has_complete_inputs:
             self.complete_result=r
             self.result=r["session_review"]
         else:
@@ -70,7 +70,8 @@ class AugustSessionPanel:
             budget_status=b["applicable_budget_status"],models=models,blockers=r["blockers"],
             comparison_ready=r["comparison_ready"],selected_model=None,execution_authorized=False,
             atomic_cross_store_snapshot=False,review_sha256=r["review_sha256"],
-            position_lifecycle=self.position_lifecycle_summary()))
+            position_lifecycle=self.position_lifecycle_summary(),
+            scenario_precedence=self.scenario_precedence_summary()))
     def position_lifecycle_summary(self):
         if self.complete_result is None:return None
         item=self.complete_result.get("position_lifecycle")
@@ -83,6 +84,19 @@ class AugustSessionPanel:
             reported_remaining_contracts=q["reported_remaining_contracts"],
             closure_reason_reported=q["closure_reason_reported"],blockers=q["blockers"],
             broker_execution_authenticated=False,execution_authorized=False)
+    def scenario_precedence_summary(self):
+        if self.complete_result is None:return None
+        item=self.complete_result.get("scenario_precedence")
+        if item is None:return None
+        q=item["review"]
+        return dict(status=q["status"],opportunity_states=q["opportunity_states"],
+            trade_already_taken=q["trade_already_taken"],day_conditions_good=q["day_conditions_good"],
+            selected_scenario_for_manual_review=q["selected_scenario_for_manual_review"],
+            missed_earlier_opportunities=q["missed_earlier_opportunities"],
+            m3_no_entry_fallback_satisfied=q["m3_no_entry_fallback_satisfied"],
+            m3_after_missed_requires_adjudication=q["m3_after_missed_requires_adjudication"],
+            execution_authorized=False)
+
     def detail(self):
         self.require()
         return self.display(self.complete_result if self.complete_result is not None else self.result)

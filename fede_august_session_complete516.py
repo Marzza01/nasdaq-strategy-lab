@@ -5,9 +5,9 @@ from fede_august_session_m1_diagnostic505 import project as m1
 from fede_august_session_m2_diagnostic504 import project as m2
 from fede_august_session_m3_diagnostic507 import project as m3
 from fede_2026_opportunity_ledger_review import clock
-from fede_local_journal_store import digest
+from fede_local_journal_store import digest,encode
 
-def project(base,inputs,stores,selected,rows,position_lifecycle=None):
+def project(base,inputs,stores,selected,rows,position_lifecycle=None,scenario_adjudications=None):
     ledger=base["budget_review"]["ledger"]
     cut=clock(inputs["as_of"])
     p=precedence(**inputs)
@@ -34,6 +34,11 @@ def project(base,inputs,stores,selected,rows,position_lifecycle=None):
     if position_lifecycle is not None:
         out["format"]="fede_august_complete_review_with_position_lifecycle/v1"
         out["position_lifecycle"]=project_position_lifecycle(base,inputs,selected,position_lifecycle)
+    if scenario_adjudications is not None:
+        out["format"]="fede_august_complete_review_with_scenario_precedence/v1"
+        if position_lifecycle is not None:
+            out["format"]="fede_august_complete_review_with_position_lifecycle_and_scenario_precedence/v1"
+        out["scenario_precedence"]=project_scenario_precedence(base,inputs,scenario_adjudications)
     return dict(out,review_sha256=digest(out))
 
 
@@ -113,3 +118,98 @@ def project_position_lifecycle(base,inputs,selected,block):
         source_model_certified=False,execution_authorized=False,trade_signal=False,
         backtest_trade=False,live_order=False)
     return dict(out,review_sha256=digest(out))
+
+
+
+def decode_scenario_adjudications(raw):
+    """Decode explicit human adjudications for the source-ordered M1/M2/M3 gate."""
+    from copy import deepcopy
+    from datetime import date,datetime
+    from fede_2026_scenario_precedence import OPPORTUNITY_STATES
+    if not isinstance(raw,dict) or set(raw)!={"opportunities","trade_already_taken","day_conditions_good","binding"}:
+        raise ValueError("Exact scenario adjudications block required")
+    q=deepcopy(raw)
+    if not isinstance(q["opportunities"],dict) or set(q["opportunities"])!=set(MODELS):
+        raise ValueError("Explicit M1/M2/M3 opportunity adjudications required")
+    def dt(v):
+        return datetime.fromisoformat(v) if isinstance(v,str) else v
+    def evidence_ref(v):
+        if not isinstance(v,str) or not v.strip():raise ValueError("Non-empty evidence reference required")
+    for model,item in q["opportunities"].items():
+        if not isinstance(item,dict) or set(item)!={"state","known_at","evidence_ref"}:
+            raise ValueError("Exact per-model adjudication required")
+        if type(item["state"]) is not str or item["state"] not in OPPORTUNITY_STATES:
+            raise ValueError("Invalid manual opportunity state")
+        item["known_at"]=dt(item["known_at"]);evidence_ref(item["evidence_ref"])
+    for name in ("trade_already_taken","day_conditions_good"):
+        item=q[name]
+        if not isinstance(item,dict) or set(item)!={"value","known_at","evidence_ref"}:
+            raise ValueError("Exact session claim required")
+        if item["value"] is not None and type(item["value"]) is not bool:
+            raise ValueError("Session claim must be true, false or null")
+        item["known_at"]=dt(item["known_at"]);evidence_ref(item["evidence_ref"])
+    binding=q["binding"]
+    expected={"parent_session_sha256","budget_sha256","day","session","as_of","instrument","feed_id","known_at","evidence_ref"}
+    if not isinstance(binding,dict) or set(binding)!=expected:
+        raise ValueError("Exact scenario adjudication binding required")
+    binding["day"]=date.fromisoformat(binding["day"]) if isinstance(binding["day"],str) else binding["day"]
+    binding["as_of"]=dt(binding["as_of"]);binding["known_at"]=dt(binding["known_at"])
+    for k in ("parent_session_sha256","budget_sha256","session","instrument","feed_id","evidence_ref"):
+        evidence_ref(binding[k])
+    return q
+
+
+def project_scenario_precedence(base,inputs,block):
+    """Apply source-order precedence only to explicitly supplied manual states."""
+    from datetime import datetime
+    from fede_2026_scenario_precedence import review_2026_session_opportunities
+    if not isinstance(block,dict) or set(block)!={"opportunities","trade_already_taken","day_conditions_good","binding"}:
+        raise ValueError("Exact scenario adjudications block required")
+    binding=block["binding"]
+    if binding["day"]!=inputs["day"] or binding["session"]!=inputs["session"]:
+        raise ValueError("Scenario adjudication day/session mismatch")
+    if binding["as_of"]!=inputs["as_of"] or binding["known_at"]!=inputs["as_of"]:
+        raise ValueError("Scenario adjudication cutoff mismatch")
+    if binding["parent_session_sha256"]!=base["review_sha256"]:
+        raise ValueError("Scenario adjudication parent session mismatch")
+    if binding["budget_sha256"]!=digest(base["budget_review"]):
+        raise ValueError("Scenario adjudication budget identity mismatch")
+    cases=[c for c in base["cases"].values() if c is not None]
+    if not cases:raise ValueError("Scenario precedence requires at least one selected dossier")
+    identities={(c["instrument"],c["feed_id"],clock(datetime.fromisoformat(c["cut"]))) for c in cases}
+    if len(identities)!=1 or identities!={(binding["instrument"],binding["feed_id"],clock(binding["as_of"]))}:
+        raise ValueError("Scenario adjudication market/cut identity mismatch")
+    for model,item in block["opportunities"].items():
+        if item["known_at"]>binding["as_of"]:
+            raise ValueError(model+" adjudication is future evidence")
+        if item["state"]=="available" and base["cases"].get(model) is None:
+            raise ValueError(model+" available adjudication requires its selected dossier")
+    for name in ("trade_already_taken","day_conditions_good"):
+        if block[name]["known_at"]>binding["as_of"]:
+            raise ValueError(name+" is future evidence")
+    budget=base["budget_review"];trade=block["trade_already_taken"]["value"]
+    if budget["applicable_budget_status"]=="consumed_reported" and trade is not True:
+        raise ValueError("Trade adjudication conflicts with consumed budget")
+    if budget["applicable_budget_status"]=="not_consumed_reported" and trade is not False:
+        raise ValueError("Trade adjudication conflicts with unconsumed budget")
+    day=block["day_conditions_good"]["value"]
+    ledger_day=budget["ledger"]["day_conditions_good"]
+    if ledger_day is not None and day is not ledger_day:
+        raise ValueError("Day-conditions adjudication conflicts with session ledger")
+    states={m:block["opportunities"][m]["state"] for m in MODELS}
+    review=review_2026_session_opportunities(
+        m1=states["M1"],m2=states["M2"],m3=states["M3"],
+        trade_already_taken=trade,day_conditions_good=day)
+    out=dict(format="fede_session_scenario_precedence/v1",review=review,
+        opportunity_evidence=encode(block["opportunities"]),
+        trade_already_taken_evidence=encode(block["trade_already_taken"]),
+        day_conditions_evidence=encode(block["day_conditions_good"]),
+        binding=encode(binding),
+        budget_crosscheck=dict(applicable_budget_status=budget["applicable_budget_status"],
+            ledger_session_trade_taken=budget["session_trade_taken"],
+            manual_trade_already_taken=trade,day_conditions_good=day,
+            budget_identity_verified=True),
+        source_basis="F01-07 scenario precedence refinement; manual transcript-derived adjudication",
+        chronology_verified_by_function=False,source_model_certified=False,
+        execution_authorized=False,trade_signal=False,backtest_trade=False,live_order=False)
+    return dict(out,scenario_precedence_sha256=digest(out))

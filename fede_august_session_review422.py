@@ -121,10 +121,11 @@ def run_request(q,*,base_dir=None,include_precedence=False,include_complete=Fals
         p=Path(v)
         return p if base_dir is None or p.is_absolute() else Path(base_dir)/p
     expected={"ledger","dossiers"}
-    if set(q) not in (expected,expected|{"position_lifecycle"}) or set(q["dossiers"])!=set(MODELS):
+    optional={"position_lifecycle","scenario_adjudications"}
+    if not expected.issubset(set(q)) or set(q)-expected-optional or set(q["dossiers"])!=set(MODELS):
         raise ValueError("Exact session request required")
-    if "position_lifecycle" in q and not include_complete:
-        raise ValueError("Position lifecycle requires complete review export")
+    if set(q)&optional and not include_complete:
+        raise ValueError("Complete-review inputs require complete review export")
     with ExitStack() as stack:
         stores={};selected={}
         for m,s in q["dossiers"].items():
@@ -141,9 +142,12 @@ def run_request(q,*,base_dir=None,include_precedence=False,include_complete=Fals
             if include_precedence:raise ValueError("Complete review already includes precedence")
             rows={m:stores[m].history() for m in MODELS if stores[m] is not None}
             r=review(ledger_inputs=inputs,stores=stores,selection=selected,verified_rows=rows)
-            from fede_august_session_complete516 import project,decode_position_lifecycle
+            from fede_august_session_complete516 import (
+                project,decode_position_lifecycle,decode_scenario_adjudications)
             position_lifecycle=None if "position_lifecycle" not in q else decode_position_lifecycle(q["position_lifecycle"])
-            r=project(r,inputs,stores,selected,rows,position_lifecycle=position_lifecycle)
+            scenario_adjudications=None if "scenario_adjudications" not in q else decode_scenario_adjudications(q["scenario_adjudications"])
+            r=project(r,inputs,stores,selected,rows,position_lifecycle=position_lifecycle,
+                scenario_adjudications=scenario_adjudications)
             # Recheck each selected dossier against a newly verified history.
             # This catches a changed selection, not all possible cross-store races.
             cut=clock(inputs["as_of"])

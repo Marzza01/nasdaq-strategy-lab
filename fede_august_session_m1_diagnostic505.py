@@ -68,7 +68,7 @@ def project(store,row,ledger):
         declared_transitions=transitions,association_retrospective=True,receipt_authenticated=False,source_trigger_selected=None)
 
 def derive(manifest,base_dir=None):
-    session_manifest={k:v for k,v in manifest.items() if k!="position_lifecycle"}
+    session_manifest={k:v for k,v in manifest.items() if k not in {"position_lifecycle","scenario_adjudications"}}
     base=run_request(session_manifest,base_dir=base_dir);slot=manifest['dossiers']['M1'];d=None
     def local(v):
         p=Path(v)

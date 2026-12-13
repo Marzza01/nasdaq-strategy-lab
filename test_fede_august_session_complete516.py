@@ -96,7 +96,7 @@ class CompleteTests(unittest.TestCase):
         manifest=dict(ledger=encode(inputs),dossiers=dict(M1=None,M2=None,M3=None),
             position_lifecycle=encode(block))
         captured={}
-        def fake_project(base0,inputs0,stores0,selected0,rows0,position_lifecycle=None):
+        def fake_project(base0,inputs0,stores0,selected0,rows0,position_lifecycle=None,scenario_adjudications=None):
             captured["block"]=position_lifecycle
             return {"format":"test_complete/v1","position_lifecycle_received":position_lifecycle is not None}
         with patch("fede_august_session_review422.review",return_value=base):
@@ -104,6 +104,50 @@ class CompleteTests(unittest.TestCase):
                 exported=run_request(manifest,include_complete=True)
         self.assertTrue(exported["position_lifecycle_received"])
         self.assertEqual(captured["block"]["risk_inputs"]["context_packet"]["context"]["day"],ctx["day"])
+    def test_scenario_adjudications_are_cut_and_budget_bound(self):
+        from copy import deepcopy
+        from datetime import timedelta
+        from fede_2026_session_budget_review import review_budget
+        from test_fede_2026_session_budget_review import fixture,report,AM
+        from fede_august_session_complete516 import decode_scenario_adjudications,project_scenario_precedence
+        from fede_local_journal_store import encode,digest
+        q=fixture();budget=review_budget(**q);row_hash="selected-m1-row"
+        case=dict(model="M1",opportunity_id="a",instrument="MNQ",feed_id="synthetic-feed",
+            cut=q["as_of"].isoformat(),row_hash=row_hash)
+        base=dict(budget_review=budget,cases=dict(M1=case,M2=None,M3=None),review_sha256="parent-session")
+        block=dict(opportunities={
+            "M1":dict(state="available",known_at=q["as_of"],evidence_ref="reviewed M1 dossier"),
+            "M2":dict(state="no_entry",known_at=q["as_of"],evidence_ref="reviewed M2"),
+            "M3":dict(state="no_entry",known_at=q["as_of"],evidence_ref="reviewed M3")},
+            trade_already_taken=dict(value=False,known_at=q["as_of"],evidence_ref="session ledger"),
+            day_conditions_good=dict(value=True,known_at=q["as_of"],evidence_ref="session review"),
+            binding=dict(parent_session_sha256="parent-session",budget_sha256=digest(budget),
+                day=q["day"],session=q["session"],as_of=q["as_of"],instrument="MNQ",
+                feed_id="synthetic-feed",known_at=q["as_of"],evidence_ref="reviewer binding"))
+        decoded=decode_scenario_adjudications(json.loads(canonical(encode(block))))
+        result=project_scenario_precedence(base,q,decoded)
+        self.assertEqual(result["review"]["selected_scenario_for_manual_review"],"M1")
+        self.assertEqual(result["review"]["status"],"manual_review_in_source_order")
+        self.assertTrue(result["budget_crosscheck"]["budget_identity_verified"])
+        self.assertFalse(result["chronology_verified_by_function"])
+        self.assertFalse(result["execution_authorized"])
+        self.assertFalse(result["trade_signal"])
+        self.assertEqual(result["review"]["opportunity_states"]["M2"],"no_entry")
+        bad=deepcopy(decoded);bad["binding"]["budget_sha256"]="wrong"
+        with self.assertRaisesRegex(ValueError,"budget identity"):project_scenario_precedence(base,q,bad)
+        bad=deepcopy(decoded);bad["opportunities"]["M1"]["known_at"]=q["as_of"]+timedelta(seconds=1)
+        with self.assertRaisesRegex(ValueError,"future evidence"):project_scenario_precedence(base,q,bad)
+        bad=deepcopy(decoded);bad["opportunities"]["M1"]["state"]="available";bad["binding"]["feed_id"]="other"
+        with self.assertRaisesRegex(ValueError,"market/cut identity"):project_scenario_precedence(base,q,bad)
+        bad=deepcopy(decoded);bad["trade_already_taken"]["value"]=True
+        with self.assertRaisesRegex(ValueError,"unconsumed budget"):project_scenario_precedence(base,q,bad)
+        consumed=fixture();consumed["execution_reports"]=[report(AM+timedelta(minutes=5))]
+        consumed_budget=review_budget(**consumed)
+        consumed_base=dict(budget_review=consumed_budget,cases=base["cases"],review_sha256="parent-session")
+        bad=deepcopy(decoded);bad["trade_already_taken"]["value"]=False
+        bad["binding"]["budget_sha256"]=digest(consumed_budget)
+        with self.assertRaisesRegex(ValueError,"consumed budget"):project_scenario_precedence(consumed_base,consumed,bad)
+
     def test_native_panel_loads_and_displays_optional_position_lifecycle(self):
         from types import SimpleNamespace
         from unittest.mock import Mock
@@ -161,7 +205,7 @@ class CompleteTests(unittest.TestCase):
         from types import SimpleNamespace
         from test_fede_2026_position_budget_lifecycle import fixture as lifecycle_fixture
         from test_fede_2026_bound_context_review import packet as bound_packet
-        from fede_august_session_review422 import decode_ledger
+        from fede_august_session_review422 import decode_ledger,run_request
         from fede_2026_bound_context_review import context_identity,budget_binding,digest as context_digest
         from fede_2026_risk_position_review import review_plan
         from fede_2026_session_budget_review import review_budget
@@ -205,6 +249,19 @@ class CompleteTests(unittest.TestCase):
         block=dict(risk_inputs=ri,binding=binding,closure=None)
         manifest=dict(ledger=encode(later),dossiers=deepcopy(f.manifest["dossiers"]),
             position_lifecycle=encode(block))
+        parent=run_request(manifest,base_dir=f.p,include_complete=True)
+        session=parent["session_review"];session_budget=session["budget_review"]
+        manifest["scenario_adjudications"]=encode(dict(
+            opportunities={
+                "M1":dict(state="no_entry",known_at=cut,evidence_ref="synthetic M1 review"),
+                "M2":dict(state="available",known_at=cut,evidence_ref="synthetic M2 review"),
+                "M3":dict(state="no_entry",known_at=cut,evidence_ref="synthetic M3 review")},
+            trade_already_taken=dict(value=True,known_at=cut,evidence_ref="linked execution report"),
+            day_conditions_good=dict(value=True,known_at=cut,evidence_ref="session review"),
+            binding=dict(parent_session_sha256=session["review_sha256"],
+                budget_sha256=digest(session_budget),day=later["day"],session=later["session"],
+                as_of=cut,instrument=f.row["result"]["instrument"],feed_id=f.row["result"]["feed_id"],
+                known_at=cut,evidence_ref="synthetic reviewer binding")))
         path=f.p/"position_manifest.json";path.write_text(canonical(manifest),encoding="utf-8")
         class Status:
             def set(self,value):self.value=value
@@ -214,10 +271,13 @@ class CompleteTests(unittest.TestCase):
         panel.invalidate=lambda message:AugustSessionPanel.invalidate(panel,message)
         panel.require=lambda:panel.result
         panel.position_lifecycle_summary=lambda:AugustSessionPanel.position_lifecycle_summary(panel)
+        panel.scenario_precedence_summary=lambda:AugustSessionPanel.scenario_precedence_summary(panel)
         panel.summary=lambda:AugustSessionPanel.summary(panel)
         loaded=AugustSessionPanel.load_path(panel,path)
         self.assertEqual(loaded,panel.result)
-        self.assertEqual(panel.complete_result["format"],"fede_august_complete_review_with_position_lifecycle/v1")
+        self.assertEqual(panel.complete_result["format"],"fede_august_complete_review_with_position_lifecycle_and_scenario_precedence/v1")
+        self.assertEqual(panel.complete_result["scenario_precedence"]["review"]["status"],"session_trade_budget_consumed")
+        self.assertIsNone(panel.scenario_precedence_summary()["selected_scenario_for_manual_review"])
         summary=AugustSessionPanel.position_lifecycle_summary(panel)
         self.assertEqual(summary["model"],"M2")
         self.assertTrue(summary["ledger_execution_linked"])
@@ -394,7 +454,9 @@ class CompleteTests(unittest.TestCase):
     def test_three_persisted_dossiers_same_cut_through_complete_panel(self):
         from datetime import timedelta,datetime
         import tkinter as tk
-        from smoke_fede_august_session_m2_diagnostic504 import Host
+        from fede_integrated_journal_ui import IntegratedJournalUI,ChartAssets
+        from fede_local_journal_store import JournalStore
+        from fede_local_opportunity_store import OpportunityStore
         from test_fede_live_observer_store import CFG
         from test_fede_live_observer import row
         from test_fede_m2_dossier417 import request as m2_request
@@ -512,43 +574,46 @@ class CompleteTests(unittest.TestCase):
                 position_lifecycle=encode(dict(risk_inputs=risk,binding=binding,closure=None)))
             manifest_path=base_dir/"three-model-manifest.json"
             manifest_path.write_text(canonical(manifest),encoding="utf-8")
-            root=tk.Tk();root.withdraw()
-            try:
-                panel=AugustSessionPanel(Host(root))
-                panel.load_path(manifest_path)
-                result=panel.complete_result
-                self.assertEqual(result["cut"],cut.isoformat())
-                self.assertEqual(set(result["diagnostics"]),{"M1","M2","M3"})
-                self.assertTrue(all(result["session_review"]["cases"][m] is not None for m in ("M1","M2","M3")))
-                self.assertTrue(all(result["session_review"]["cases"][m]["cut"]==cut.isoformat()
-                    for m in ("M1","M2","M3")))
-                self.assertEqual({m:v["status"] for m,v in result["diagnostics"].items()},
-                    {"M1":"retrospective_association","M2":"retrospective_association","M3":"missing"})
-                self.assertEqual(result["position_lifecycle"]["model"],"M1")
-                self.assertEqual(result["position_lifecycle"]["dossier_row_hash"],m1row["row_hash"])
-                self.assertTrue(result["position_lifecycle"]["review"]["ledger_execution_linked"])
-                self.assertEqual(result["position_lifecycle"]["review"]["later_ledger_budget"],"consumed_reported")
-                self.assertFalse(result["position_lifecycle"]["review"]["reentry_authorized"])
-                self.assertEqual(result["position_lifecycle"]["review"]["reported_remaining_contracts"],3)
-                self.assertIn("native_30s_prefix_unavailable",
-                    result["diagnostics"]["M3"]["diagnostic"]["geometry_blockers"])
-                for model in ("M1","M2","M3"):
-                    diagnostic=result["diagnostics"][model]["diagnostic"]
-                    if "execution_authorized" in diagnostic:self.assertFalse(diagnostic["execution_authorized"])
-                self.assertIn("simultaneous_availability_requires_adjudication",result["session_review"]["blockers"])
-                self.assertIn("single_available_model_not_established",result["session_review"]["blockers"])
-                self.assertIsNone(result["session_review"]["selected_model"])
-                self.assertFalse(result["execution_authorized"])
-                self.assertEqual(panel.position_lifecycle_summary()["model"],"M1")
-                self.assertEqual(panel.detail(),result)
-                self.assertEqual(panel.show_m1_diagnostic()["status"],"retrospective_association")
-                self.assertEqual(panel.show_diagnostic()["status"],"retrospective_association")
-                self.assertEqual(panel.show_m3_diagnostic()["status"],"missing")
-                exported=panel.export_complete_path(base_dir/"three-model-complete.json")
-                self.assertEqual(exported,result)
-                self.assertEqual(json.loads((base_dir/"three-model-complete.json").read_text()),result)
-            finally:
-                root.destroy()
+            with JournalStore(base_dir/"journal.db") as journal, OpportunityStore(base_dir/"opportunities.db") as opportunities:
+                root=tk.Tk();root.withdraw()
+                try:
+                    app=IntegratedJournalUI(root,journal,ChartAssets(base_dir/"assets"),opportunities,
+                        companion_path=base_dir/"partial.db",legacy_path=base_dir/"journal.db",assets_path=base_dir/"assets")
+                    panel=app.august_session_panel
+                    panel.load_path(manifest_path)
+                    result=panel.complete_result
+                    self.assertEqual(result["cut"],cut.isoformat())
+                    self.assertEqual(set(result["diagnostics"]),{"M1","M2","M3"})
+                    self.assertTrue(all(result["session_review"]["cases"][m] is not None for m in ("M1","M2","M3")))
+                    self.assertTrue(all(result["session_review"]["cases"][m]["cut"]==cut.isoformat()
+                        for m in ("M1","M2","M3")))
+                    self.assertEqual({m:v["status"] for m,v in result["diagnostics"].items()},
+                        {"M1":"retrospective_association","M2":"retrospective_association","M3":"missing"})
+                    self.assertEqual(result["position_lifecycle"]["model"],"M1")
+                    self.assertEqual(result["position_lifecycle"]["dossier_row_hash"],m1row["row_hash"])
+                    self.assertTrue(result["position_lifecycle"]["review"]["ledger_execution_linked"])
+                    self.assertEqual(result["position_lifecycle"]["review"]["later_ledger_budget"],"consumed_reported")
+                    self.assertFalse(result["position_lifecycle"]["review"]["reentry_authorized"])
+                    self.assertEqual(result["position_lifecycle"]["review"]["reported_remaining_contracts"],3)
+                    self.assertIn("native_30s_prefix_unavailable",
+                        result["diagnostics"]["M3"]["diagnostic"]["geometry_blockers"])
+                    for model in ("M1","M2","M3"):
+                        diagnostic=result["diagnostics"][model]["diagnostic"]
+                        if "execution_authorized" in diagnostic:self.assertFalse(diagnostic["execution_authorized"])
+                    self.assertIn("simultaneous_availability_requires_adjudication",result["session_review"]["blockers"])
+                    self.assertIn("single_available_model_not_established",result["session_review"]["blockers"])
+                    self.assertIsNone(result["session_review"]["selected_model"])
+                    self.assertFalse(result["execution_authorized"])
+                    self.assertEqual(panel.position_lifecycle_summary()["model"],"M1")
+                    self.assertEqual(panel.detail(),result)
+                    self.assertEqual(panel.show_m1_diagnostic()["status"],"retrospective_association")
+                    self.assertEqual(panel.show_diagnostic()["status"],"retrospective_association")
+                    self.assertEqual(panel.show_m3_diagnostic()["status"],"missing")
+                    exported=panel.export_complete_path(base_dir/"three-model-complete.json")
+                    self.assertEqual(exported,result)
+                    self.assertEqual(json.loads((base_dir/"three-model-complete.json").read_text()),result)
+                finally:
+                    root.destroy()
 
     def test_empty(self):
         with TemporaryDirectory() as tmp:
