@@ -89,3 +89,99 @@ def build():
 if __name__=="__main__":
     r=build();write_new(PUBLIC,canonical(r).encode("utf-8"))
     print("ROLES",r["synthetic"],"SHA",digest(r),flush=True)
+
+# Section 449: version-separated context, using the same inventory and block tool.
+INDUCEMENT_SOURCES=(
+ ("cxOu2bcgDjo.es.vtt","28231b6a342005fb89ee3848461927df1516cb32f02643138566d49113db97c5",642,750,("liquidez que se va generando en la estructura media","oferta no mitigada","reaccionamos el fair value gap","liquida estos minimos")),
+ ("66XrQphkgbE.es.vtt","6fd3c781056d66beacb9fcd59348d991959645e91eafc1004c0babbbb6dae217",1065,1120,("liquidez que se va","swing low","punto de interes")),
+ ("8S2r0eqPt4g.es-orig.vtt","f3372dc6eeab011696a4ddbb53e3b55033bc22867dc7e5a344c6457f8b906aaf",855,895,("inducement","liquidez interna","liquidez externa")),
+ ("Fn3ag4ZCtv8.es-orig.vtt","bde008dc3533c2265f5d9596eae67158dfdc7cf534dddd61aa56a41825bdeaba",1160,1230,("reject block","cuando hablamos de la mecha","vuelve y lo respeta")),
+)
+def approach_documentary():
+    anchors=[]
+    for n,h,a,b,terms in INDUCEMENT_SOURCES:
+        raw=(ROOT/"reports/_source_caption_temp"/n).read_bytes()
+        if sha256(raw).hexdigest()!=h or not all(t in norm(window(cues(raw),a,b)) for t in terms):raise ValueError("Source anchor mismatch "+n)
+        anchors.append(dict(video=n.split(".")[0],sha256=h,span=[a,b]))
+    return dict(anchors=anchors,inducement_context="intermediate liquidity generated toward a POI or relevant swing",
+        historical_example="FVG reaction before reaching an unused demand/supply zone",
+        mandatory_inducement=False,exact_selector=None,source_mitigation_predicate=None,
+        reject_block="wick-oriented OB description; distinct from Breaker",
+        exact_reject_wick_boundary=None,mandatory_2026_gate=False,source_model_certified=False,**FLAGS)
+
+def approach_review(*,bars,cut,side,pivot_id,zone_id,fvg_id,liquidity_ids):
+    from fede_day17_19_execution_review import ticks
+    if type(side) is not int or side not in (-1,1):raise ValueError("Explicit direction required")
+    if not isinstance(liquidity_ids,list) or not 1<=len(liquidity_ids)<=32 or len(set(liquidity_ids))!=len(liquidity_ids):raise ValueError("Unique explicit liquidity references required")
+    cut=clock(cut);inv=inventory(bars=bars,cut=cut);p=inv["payload"]
+    z=selected(block(output=inv,bars=bars,pivot_id=pivot_id)["zones"],zone_id)
+    g=selected(p["poi"],fvg_id)
+    if z["side"]!=side or g["side"]!=side:raise ValueError("Directional block and FVG required")
+    for b in bars:
+        for k in ("open","high","low","close"):ticks(b[k])
+    bc=z["first_overlap_at"];fc=g["first_overlap_at"]
+    def rel(a,b):return "unobserved" if a is None or b is None else "before" if a<b else "after" if a>b else "same_completed_minute"
+    # Compare the actual selected POI's first contact, not a later contact chosen with hindsight.
+    refs=[]
+    for rid in liquidity_ids:
+        v=selected(p["liquidity"],rid)
+        if v["side"]!=-side:raise ValueError("Approach liquidity must oppose direction")
+        price=ticks(v["price"]);near=ticks(z["upper"] if side==1 else z["lower"])
+        wick=v["first_wick_breach_at"]
+        refs.append(dict(reference_id=rid,timeframe=v["timeframe"],available_at=v["available_at"],
+            pivot_vs_block_availability=rel(v["bar_start"],z["available_at"]),
+            availability_vs_fvg_contact=rel(v["available_at"],fc),
+            availability_vs_block_contact=rel(v["available_at"],bc),
+            first_strict_sweep=wick,sweep_vs_block_contact=rel(wick,bc),
+            price_on_approach_side=side*(price-near)>0,first_minute_close_breach=v["first_minute_close_breach_at"],
+            first_native_close_breach=v["first_native_close_breach_at"]))
+    notes=[]
+    if rel(fc,bc)!="before":notes.append("fvg_contact_not_strictly_before_first_block_contact")
+    if any(v["availability_vs_block_contact"]!="before" for v in refs):notes.append("liquidity_not_known_strictly_before_block_contact")
+    if any(v["sweep_vs_block_contact"]!="before" for v in refs):notes.append("liquidity_sweep_not_strictly_before_block_contact")
+    if any(not v["price_on_approach_side"] for v in refs):notes.append("liquidity_not_on_declared_approach_side")
+    out=dict(format="fede_historical_ob_approach/v1",cut=cut.isoformat(),prefix_sha256=p["prefix_sha256"],
+        side=side,block_reference_id=zone_id,block_available_at=z["available_at"],first_block_contact=bc,
+        fvg_reference_id=fvg_id,fvg_available_at=g["available_at"],first_fvg_contact=fc,
+        fvg_contact_vs_block_contact=rel(fc,bc),
+        fvg_far_close=g["first_minute_close_beyond_at"],block_far_close=z["first_minute_close_beyond_at"],
+        liquidity=refs,diagnostics=notes,diagnostics_not_source_vetoes=True,
+        source_inducement_selected=None,source_mitigation_certified=None,intrabar_order_resolved=False,
+        source_model_certified=False,**FLAGS)
+    return dict(out,review_sha256=digest(out))
+
+def reject_wick_review(*,bars,cut,side,candle_start,timeframe):
+    from fede_day17_19_execution_review import ticks
+    from fede_2026_asia_pm_candidates import aggregate
+    from fede_block_geometry_tool import lifecycle
+    cut=clock(cut);start=clock(candle_start)
+    if type(side) is not int or side not in (-1,1):raise ValueError("Explicit side required")
+    inv=inventory(bars=bars,cut=cut,timeframes=(timeframe,),widths=(1,))
+    origin=clock(bars[0]["timestamp"]);i=(start-origin)//MIN
+    if i<0 or (start-origin)%(timeframe*MIN) or i+timeframe>len(bars):raise ValueError("Exact completed native candle required")
+    data=[dict(timestamp=clock(b["timestamp"]),**{k:float(b[k]) for k in ("open","high","low","close")}) for b in bars]
+    for b in data:
+        for k in ("open","high","low","close"):ticks(b[k])
+    c=aggregate(data[i:i+timeframe],timeframe)[0]
+    lo,hi=(c["low"],min(c["open"],c["close"])) if side==1 else (max(c["open"],c["close"]),c["high"])
+    if lo>=hi:raise ValueError("Selected wick has no positive width")
+    life=lifecycle(data,origin,i+timeframe,timeframe,side,lo,hi)
+    ident=dict(candle_start=start.isoformat(),timeframe=timeframe,side=side,available_at=(start+timeframe*MIN).isoformat(),lower_ticks=ticks(lo),upper_ticks=ticks(hi))
+    out=dict(format="fede_historical_reject_wick_geometry/v1",cut=cut.isoformat(),prefix_sha256=inv["payload"]["prefix_sha256"],
+        zone=dict(ident,reference_id=digest(ident)),lifecycle=life,
+        wick_boundary="engineering comparator: extreme to nearer body edge",
+        source_reject_block_selected=None,source_mitigation_certified=None,
+        distinct_from_breaker=True,source_model_certified=False,**FLAGS)
+    return dict(out,review_sha256=digest(out))
+
+def approach_fixture():
+    q=fixture();p=inventory(bars=q["bars"],cut=q["cut"])["payload"];a=q["bars"][0]["timestamp"]
+    ref=next(v for v in p["liquidity"] if v["timeframe"]==1 and v["width"]==1 and v["side"]==-1 and v["bar_start"]==(a+7*MIN).isoformat())
+    e=q["extreme"]
+    return dict(bars=q["bars"],cut=q["cut"],side=1,pivot_id=e["pivot_id"],zone_id=e["zone_id"],fvg_id=e["fvg_id"],liquidity_ids=[ref["reference_id"]])
+
+def build_approach():
+    q=approach_fixture();a=q["bars"][0]["timestamp"]
+    return dict(section=449,source=approach_documentary(),synthetic_approach=approach_review(**q),
+        synthetic_reject_wick=reject_wick_review(bars=q["bars"],cut=q["cut"],side=1,candle_start=a+7*MIN,timeframe=1),
+        source_example=False,source_model_certified=False,**FLAGS)
