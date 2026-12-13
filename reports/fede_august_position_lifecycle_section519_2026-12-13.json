@@ -1,0 +1,30 @@
+{
+  "account_authenticated": false,
+  "all_three_diagnostics_and_complete_export": true,
+  "artifact_sha256": {
+    "test_fede_august_session_complete516.py": "72e056e33d82f7f08cf4654378d4638b4084287587be08cb889e5d3bfd634f8a"
+  },
+  "broker_authenticated": false,
+  "execution_authorized": false,
+  "live_orders": 0,
+  "m1_diagnostic": "retrospective_association",
+  "m2_diagnostic": "retrospective_association",
+  "m3_blocker": "native_30s_prefix_unavailable",
+  "m3_diagnostic": "missing",
+  "panel_load_summary_detail": true,
+  "persisted_m1_lifecycle": true,
+  "persisted_m2_lifecycle": true,
+  "persisted_m3_lifecycle": true,
+  "position_lifecycle_model": "M1",
+  "section": 519,
+  "selected_model": null,
+  "shared_cut": "2026-10-01T13:55:00+00:00",
+  "shared_feed": "fixture",
+  "shared_instrument": "MNQ",
+  "simultaneous_availability_adjudicated": false,
+  "source_model_certified": false,
+  "synthetic_fixtures_only": true,
+  "test_runtime_seconds": 87.68,
+  "tests_passed": 70,
+  "three_dossier_same_cut": true
+}

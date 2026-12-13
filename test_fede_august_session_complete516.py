@@ -248,6 +248,311 @@ class CompleteTests(unittest.TestCase):
         self.assertFalse(exported["execution_authorized"])
         self.assertEqual(exported["review_sha256"],digest({k:v for k,v in exported.items() if k!="review_sha256"}))
 
+    def test_persisted_m3_position_lifecycle_end_to_end(self):
+        from copy import deepcopy
+        from datetime import timedelta
+        from test_fede_august_session_m3_diagnostic507 import make_manifest,missing_request
+        from test_fede_2026_position_budget_lifecycle import fixture as lifecycle_fixture
+        from test_fede_2026_bound_context_review import packet as bound_packet
+        from fede_august_session_review422 import decode_ledger,run_request
+        from fede_2026_bound_context_review import context_identity,budget_binding,digest as context_digest
+        from fede_2026_risk_position_review import review_plan
+        from fede_2026_session_budget_review import review_budget
+        from fede_local_journal_store import encode
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp);manifest,row=make_manifest(p,missing_request())
+            later=decode_ledger(manifest["ledger"]);cut=later["as_of"]
+            q=lifecycle_fixture();ri=q["risk_inputs"]
+            cp=bound_packet(model="M3",session=later["session"]);ctx=cp["context"]
+            ctx.update(day=later["day"],as_of=cut-timedelta(seconds=20),opportunity_id=row["dossier_id"],
+                instrument=row["result"]["instrument"],feed_id=row["result"]["feed_id"],trigger_seconds=60)
+            pre=deepcopy(later);pre["as_of"]=ctx["as_of"]
+            pre["events"]=[
+                dict(opportunity_id=row["dossier_id"],model="M3",state="observed",
+                    event_at=ctx["as_of"]-timedelta(seconds=60),known_at=ctx["as_of"]-timedelta(seconds=60),evidence_ref="synthetic"),
+                dict(opportunity_id=row["dossier_id"],model="M3",state="available",
+                    event_at=ctx["as_of"]-timedelta(seconds=30),known_at=ctx["as_of"]-timedelta(seconds=30),evidence_ref="synthetic")]
+            for c in pre["coverage"]:c["end"]=c["known_at"]=ctx["as_of"]
+            pre["execution_reports"]=[]
+            cp["ledger_inputs"]=pre
+            _,h=context_identity(ctx)
+            for v in cp["conditions"].values():v.update(context_sha256=h,available_at=ctx["as_of"])
+            cp["trigger_coverage"].update(context_sha256=h,available_at=ctx["as_of"])
+            cp["budget_scope"]=budget_binding(context=ctx,ledger_inputs=pre,known_at=ctx["as_of"],
+                evidence_ref="synthetic coverage",all_account_instruments=True)
+            ri["context_packet"]=cp
+            ri["plan"]["context_sha256"]=h;ri["plan"]["known_at"]=ctx["as_of"]
+            rr=review_plan(context_packet=cp,plan=ri["plan"])
+            pos=ri["position"];old=pos["entry_fill"]["at"];entry=cut-timedelta(seconds=10);delta=entry-old
+            pos["as_of"]=cut;pos["order"]["requested_at"]+=delta
+            pos["entry_fill"]["at"]+=delta;pos["entry_fill"]["known_at"]+=delta
+            pos["plan"]["known_at"]=ctx["as_of"]
+            ri["position_binding"].update(risk_plan_sha256=rr["risk_plan_sha256"],
+                budget_snapshot_sha256=rr["budget_snapshot_sha256"],known_at=pos["entry_fill"]["known_at"])
+            later["events"]=deepcopy(pre["events"])+[
+                dict(opportunity_id=row["dossier_id"],model="M3",state="taken",
+                    event_at=entry,known_at=entry,evidence_ref="synthetic")]
+            for c in later["coverage"]:c["end"]=c["known_at"]=cut
+            later["execution_reports"]=[dict(trade_id=ri["position_binding"]["trade_id"],
+                opportunity_id=row["dossier_id"],event_at=entry,known_at=entry,evidence_ref="synthetic")]
+            binding=dict(account_scope=ctx["account_scope"],context_sha256=h,
+                risk_plan_sha256=rr["risk_plan_sha256"],trade_id=ri["position_binding"]["trade_id"],
+                budget_sha256=context_digest(review_budget(**later)),known_at=cut,evidence_ref="synthetic")
+            manifest["ledger"]=encode(later)
+            manifest["position_lifecycle"]=encode(dict(risk_inputs=ri,binding=binding,closure=None))
+            result=run_request(manifest,base_dir=p,include_complete=True)
+            item=result["position_lifecycle"]
+            self.assertEqual(item["model"],"M3")
+            self.assertEqual(item["dossier_row_hash"],row["row_hash"])
+            self.assertTrue(item["review"]["ledger_execution_linked"])
+            self.assertEqual(item["review"]["reported_remaining_contracts"],3)
+            self.assertIn("position_reported_open",item["review"]["blockers"])
+            self.assertEqual(result["diagnostics"]["M3"]["status"],"missing")
+            self.assertFalse(item["broker_execution_authenticated"])
+            self.assertFalse(item["execution_authorized"])
+            self.assertFalse(result["execution_authorized"])
+
+    def test_persisted_m1_position_lifecycle_end_to_end(self):
+        from copy import deepcopy
+        from datetime import timedelta
+        from test_fede_m1_evidence_store import EvidenceTests
+        from test_fede_live_observer_store import CFG
+        from test_fede_2026_position_budget_lifecycle import fixture as lifecycle_fixture
+        from test_fede_2026_bound_context_review import packet as bound_packet
+        from fede_live_observer_store import ObserverStore
+        from fede_m1_evidence_store import M1EvidenceStore
+        from fede_m1_review_workflow import save_review
+        from fede_august_session_review422 import run_request
+        from fede_2026_bound_context_review import context_identity,budget_binding,digest as context_digest
+        from fede_2026_risk_position_review import review_plan
+        from fede_2026_session_budget_review import review_budget
+        from fede_2026_opportunity_ledger_review import bounds
+        from fede_local_journal_store import encode
+        f=EvidenceTests();f.setUp();self.addCleanup(f.doCleanups)
+        record_id=f.risk["record_id"];cut=f.risk["context_packet"]["context"]["as_of"]
+        side=f.risk["plan"]["side"]
+        q=lifecycle_fixture();ri=q["risk_inputs"]
+        cp=bound_packet(model="M1",session=CFG["session"]);ctx=cp["context"]
+        ctx.update(day=CFG["day"],as_of=cut-timedelta(seconds=20),opportunity_id=record_id,
+            instrument="MNQ",feed_id=CFG["feed_id"],trigger_seconds=60)
+        pre=deepcopy(cp["ledger_inputs"]);pre.update(day=CFG["day"],session=CFG["session"],as_of=ctx["as_of"])
+        start,end=bounds(CFG["day"],CFG["session"])
+        pre["events"]=[
+            dict(opportunity_id=record_id,model="M1",state="observed",
+                event_at=ctx["as_of"]-timedelta(seconds=60),known_at=ctx["as_of"]-timedelta(seconds=60),evidence_ref="synthetic"),
+            dict(opportunity_id=record_id,model="M1",state="available",
+                event_at=ctx["as_of"]-timedelta(seconds=30),known_at=ctx["as_of"]-timedelta(seconds=30),evidence_ref="synthetic")]
+        for c in pre["coverage"]:c.update(start=start,end=ctx["as_of"],known_at=ctx["as_of"])
+        pre["day_suitability"]["known_at"]=start;pre["budget_plan"]["known_at"]=start;pre["execution_reports"]=[]
+        cp["ledger_inputs"]=pre
+        _,h=context_identity(ctx)
+        for v in cp["conditions"].values():v.update(context_sha256=h,available_at=ctx["as_of"])
+        cp["trigger_coverage"].update(context_sha256=h,available_at=ctx["as_of"])
+        cp["budget_scope"]=budget_binding(context=ctx,ledger_inputs=pre,known_at=ctx["as_of"],
+            evidence_ref="synthetic coverage",all_account_instruments=True)
+        ri["context_packet"]=cp
+        ri["plan"].update(context_sha256=h,known_at=ctx["as_of"],side=side,initial_stop=100-side*5)
+        rr=review_plan(context_packet=cp,plan=ri["plan"])
+        pos=ri["position"];pos["side"]=side;pos["entry_fill"]["price"]=100+side*0.25
+        pos["plan"].update(initial_stop=100-side*5,final_target=100+side*10,intermediate=100+side*4)
+        old=pos["entry_fill"]["at"];entry=cut-timedelta(seconds=10);delta=entry-old
+        pos["as_of"]=cut;pos["order"]["requested_at"]+=delta
+        pos["entry_fill"]["at"]+=delta;pos["entry_fill"]["known_at"]+=delta
+        pos["plan"]["known_at"]=ctx["as_of"]
+        ri["position_binding"].update(risk_plan_sha256=rr["risk_plan_sha256"],
+            budget_snapshot_sha256=rr["budget_snapshot_sha256"],known_at=pos["entry_fill"]["known_at"])
+        with ObserverStore(f.parent,**CFG) as o,M1EvidenceStore(f.path,o) as e:
+            saved=save_review(e,dict(**f.anchor,expected_head=None,
+                review_inputs=dict(record_id=record_id,context_packet=f.risk["context_packet"])))
+            config=o.observer.config
+        base_dir=f.parent.parent
+        (base_dir/"config.json").write_text(canonical(config),encoding="utf-8")
+        later=deepcopy(pre);later["as_of"]=cut
+        later["events"]=deepcopy(pre["events"])+[
+            dict(opportunity_id=record_id,model="M1",state="taken",event_at=entry,known_at=entry,evidence_ref="synthetic")]
+        later["execution_reports"]=[dict(trade_id=ri["position_binding"]["trade_id"],
+            opportunity_id=record_id,event_at=entry,known_at=entry,evidence_ref="synthetic")]
+        for c in later["coverage"]:c["end"]=c["known_at"]=cut
+        binding=dict(account_scope=ctx["account_scope"],context_sha256=h,
+            risk_plan_sha256=rr["risk_plan_sha256"],trade_id=ri["position_binding"]["trade_id"],
+            budget_sha256=context_digest(review_budget(**later)),known_at=cut,evidence_ref="synthetic")
+        manifest=dict(ledger=encode(later),dossiers=dict(
+            M1=dict(observer=f.parent.name,evidence=f.path.name,config="config.json",row_hash=saved["row_hash"]),
+            M2=None,M3=None),position_lifecycle=encode(dict(risk_inputs=ri,binding=binding,closure=None)))
+        result=run_request(manifest,base_dir=base_dir,include_complete=True)
+        item=result["position_lifecycle"]
+        self.assertEqual(item["model"],"M1")
+        self.assertEqual(item["dossier_row_hash"],saved["row_hash"])
+        self.assertTrue(item["review"]["ledger_execution_linked"])
+        self.assertEqual(item["review"]["reported_remaining_contracts"],3)
+        self.assertIn("position_reported_open",item["review"]["blockers"])
+        self.assertEqual(result["diagnostics"]["M1"]["status"],"retrospective_association")
+        self.assertFalse(item["broker_execution_authenticated"])
+        self.assertFalse(item["execution_authorized"])
+        self.assertFalse(result["execution_authorized"])
+
+    def test_three_persisted_dossiers_same_cut_through_complete_panel(self):
+        from datetime import timedelta,datetime
+        from types import SimpleNamespace
+        from test_fede_live_observer_store import CFG
+        from test_fede_live_observer import row
+        from test_fede_m2_dossier417 import request as m2_request
+        from test_fede_m3_dossier420 import request as m3_request
+        from test_fede_2026_position_budget_lifecycle import fixture as lifecycle_fixture
+        from test_fede_2026_bound_context_review import packet as bound_packet
+        from fede_live_observer_store import ObserverStore
+        from fede_m1_evidence_store import M1EvidenceStore
+        from fede_m1_review_workflow import save_review
+        from fede_m2_dossier417 import M2Store
+        from fede_m3_dossier420 import M3Store
+        from fede_august_session_review422 import run_request
+        from fede_2026_bound_context_review import context_identity,budget_binding,digest as context_digest
+        from fede_2026_risk_position_review import review_plan
+        from fede_2026_session_budget_review import review_budget
+        from fede_2026_opportunity_ledger_review import bounds
+        from fede_local_journal_store import encode
+        from fede_august_session_panel423 import AugustSessionPanel
+        def shift_clocks(value,delta):
+            if isinstance(value,dict):return {k:shift_clocks(v,delta) for k,v in value.items()}
+            if isinstance(value,list):return [shift_clocks(v,delta) for v in value]
+            if isinstance(value,str) and "T" in value:
+                try:return (datetime.fromisoformat(value)+delta).isoformat()
+                except ValueError:return value
+            return value
+        with TemporaryDirectory() as tmp:
+            base_dir=Path(tmp);day=CFG["day"];session=CFG["session"];start,end=bounds(day,session)
+            with ObserverStore(base_dir/"observer.db",**CFG) as observer:
+                for i in range(239+46):observer.ingest(row(observer.observer,i))
+                selected=None
+                for i,prices in enumerate([(400,404,396,400),(410,414,408,412),(420,424,418,422),
+                    (422,425,402,420),(420,422,398,400),(400,404,396,400)],239+46):
+                    output=observer.ingest(row(observer.observer,i,prices))["output"]
+                    from fede_2026_model_review_contract import observer_m1_review
+                    candidates=observer_m1_review(output,prefix_rows=observer.observer.rows)
+                    if candidates:selected=candidates[0];break
+                self.assertIsNotNone(selected)
+                record_id=selected["record_id"];cut=datetime.fromisoformat(output["payload"]["cut"])
+                candidate=next(c for ob in output["payload"]["observations"] if ob["cadence"]==60
+                    for c in ob["candidate_geometry"] if c["record_id"]==record_id)
+                side=candidate["identity"]["side"]
+                observer_seq=observer.count;observer_hash=observer.head;config=observer.observer.config
+                with M1EvidenceStore(base_dir/"evidence.db",observer) as evidence:
+                    ctx1=dict(account_scope="synthetic",instrument="MNQ",feed_id=CFG["feed_id"],day=day,
+                        session=session,as_of=cut,model="M1",opportunity_id=record_id,trigger_seconds=60)
+                    cp1=dict(context=ctx1,ledger_inputs=dict(day=day,session=session,as_of=cut,events=[],coverage=[]))
+                    m1row=save_review(evidence,dict(observer_seq=observer_seq,observer_row_hash=observer_hash,
+                        expected_head=None,review_inputs=dict(record_id=record_id,context_packet=cp1)))
+            (base_dir/"observer-config.json").write_text(canonical(config),encoding="utf-8")
+            m2=m2_request();m2["feed_id"]=CFG["feed_id"]
+            m2delta=cut-datetime.fromisoformat(m2["review"]["cut"])
+            m2["review"]=shift_clocks(m2["review"],m2delta)
+            m3=m3_request();m3["feed_id"]=CFG["feed_id"]
+            original_m3=m3_request()["review"]
+            m3delta=cut-datetime.fromisoformat(m3["review"]["cut"])
+            m3["review"]=shift_clocks(m3["review"],m3delta)
+            if isinstance(m3["review"].get("tape"),dict):m3["review"]["tape"]["feed_id"]=CFG["feed_id"]
+            for key in ("reaction_id","destination_id"):
+                old_id=original_m3["selection"][key]
+                tf,rest=old_id.split(":",1);stamp,direction=rest.rsplit(":",1)
+                new_stamp=(datetime.fromisoformat(stamp)+m3delta).isoformat()
+                m3["review"]["selection"][key]=f"{tf}:{new_stamp}:{direction}"
+            with M2Store(base_dir/"m2.db",create=True) as store:
+                m2row=store.save(dict(dossier_id="m2",expected_head=None,request=m2))
+            with M3Store(base_dir/"m3.db",create=True) as store:
+                m3row=store.save(dict(dossier_id="m3",expected_head=None,request=m3))
+            ids=((record_id,"M1"),("m2","M2"),("m3","M3"))
+            events=[]
+            for oid,model in ids:
+                events.extend([
+                    dict(opportunity_id=oid,model=model,state="observed",event_at=cut-timedelta(seconds=60),
+                        known_at=cut-timedelta(seconds=60),evidence_ref="synthetic"),
+                    dict(opportunity_id=oid,model=model,state="available",event_at=cut-timedelta(seconds=30),
+                        known_at=cut-timedelta(seconds=30),evidence_ref="synthetic")])
+            pre=dict(day=day,session=session,as_of=cut-timedelta(seconds=20),events=deepcopy(events),
+                coverage=[dict(scope=m,start=start,end=cut-timedelta(seconds=20),
+                    known_at=cut-timedelta(seconds=20),evidence_ref="synthetic") for m in ("M1","M2","M3","execution")],
+                day_suitability=dict(value=True,known_at=start,evidence_ref="synthetic"),
+                budget_plan=dict(value="one_each_session",known_at=start,evidence_ref="synthetic"),
+                execution_reports=[],prior_execution_coverage=None)
+            risk=lifecycle_fixture()["risk_inputs"]
+            cp=bound_packet(model="M1",session=session);ctx=cp["context"]
+            ctx.update(day=day,as_of=pre["as_of"],opportunity_id=record_id,instrument="MNQ",
+                feed_id=CFG["feed_id"],trigger_seconds=60)
+            cp["ledger_inputs"]=pre
+            _,h=context_identity(ctx)
+            for v in cp["conditions"].values():v.update(context_sha256=h,available_at=pre["as_of"])
+            cp["trigger_coverage"].update(context_sha256=h,available_at=pre["as_of"])
+            cp["budget_scope"]=budget_binding(context=ctx,ledger_inputs=pre,known_at=pre["as_of"],
+                evidence_ref="synthetic coverage",all_account_instruments=True)
+            risk["context_packet"]=cp
+            risk["plan"].update(context_sha256=h,known_at=pre["as_of"],side=side,initial_stop=100-side*5)
+            rr=review_plan(context_packet=cp,plan=risk["plan"])
+            pos=risk["position"];pos["side"]=side;pos["entry_fill"]["price"]=100+side*0.25
+            pos["plan"].update(initial_stop=100-side*5,final_target=100+side*10,intermediate=100+side*4)
+            entry=cut-timedelta(seconds=10);delta=entry-pos["entry_fill"]["at"]
+            pos["as_of"]=cut;pos["order"]["requested_at"]+=delta
+            pos["entry_fill"]["at"]+=delta;pos["entry_fill"]["known_at"]+=delta
+            pos["plan"]["known_at"]=pre["as_of"]
+            risk["position_binding"].update(risk_plan_sha256=rr["risk_plan_sha256"],
+                budget_snapshot_sha256=rr["budget_snapshot_sha256"],known_at=pos["entry_fill"]["known_at"])
+            later=deepcopy(pre);later["as_of"]=cut
+            later["events"]=deepcopy(events)+[dict(opportunity_id=record_id,model="M1",state="taken",
+                event_at=entry,known_at=entry,evidence_ref="synthetic")]
+            for c in later["coverage"]:c["end"]=c["known_at"]=cut
+            later["execution_reports"]=[dict(trade_id=risk["position_binding"]["trade_id"],
+                opportunity_id=record_id,event_at=entry,known_at=entry,evidence_ref="synthetic")]
+            binding=dict(account_scope=ctx["account_scope"],context_sha256=h,
+                risk_plan_sha256=rr["risk_plan_sha256"],trade_id=risk["position_binding"]["trade_id"],
+                budget_sha256=context_digest(review_budget(**later)),known_at=cut,evidence_ref="synthetic")
+            manifest=dict(ledger=encode(later),dossiers=dict(
+                M1=dict(observer="observer.db",evidence="evidence.db",config="observer-config.json",row_hash=m1row["row_hash"]),
+                M2=dict(database="m2.db",row_hash=m2row["row_hash"]),
+                M3=dict(database="m3.db",row_hash=m3row["row_hash"])),
+                position_lifecycle=encode(dict(risk_inputs=risk,binding=binding,closure=None)))
+            manifest_path=base_dir/"three-model-manifest.json"
+            manifest_path.write_text(canonical(manifest),encoding="utf-8")
+            class Status:
+                def set(self,value):self.value=value
+            panel=SimpleNamespace(path=None,result=None,complete_result=None,request_digest=None,
+                diagnostic=None,m1_diagnostic=None,m3_diagnostic=None,status=Status(),output=None,
+                ui=SimpleNamespace(put=lambda widget,value:None),display=lambda value:value)
+            panel.invalidate=lambda message:AugustSessionPanel.invalidate(panel,message)
+            panel.require=lambda:panel.result
+            panel.position_lifecycle_summary=lambda:AugustSessionPanel.position_lifecycle_summary(panel)
+            panel.summary=lambda:AugustSessionPanel.summary(panel)
+            AugustSessionPanel.load_path(panel,manifest_path)
+            result=panel.complete_result
+            self.assertEqual(result["cut"],cut.isoformat())
+            self.assertEqual(set(result["diagnostics"]),{"M1","M2","M3"})
+            self.assertTrue(all(result["session_review"]["cases"][m] is not None for m in ("M1","M2","M3")))
+            self.assertTrue(all(result["session_review"]["cases"][m]["cut"]==cut.isoformat()
+                for m in ("M1","M2","M3")))
+            self.assertEqual({m:v["status"] for m,v in result["diagnostics"].items()},
+                {"M1":"retrospective_association","M2":"retrospective_association","M3":"missing"})
+            self.assertEqual(result["position_lifecycle"]["model"],"M1")
+            self.assertEqual(result["position_lifecycle"]["dossier_row_hash"],m1row["row_hash"])
+            self.assertTrue(result["position_lifecycle"]["review"]["ledger_execution_linked"])
+            self.assertEqual(result["position_lifecycle"]["review"]["later_ledger_budget"],"consumed_reported")
+            self.assertFalse(result["position_lifecycle"]["review"]["reentry_authorized"])
+            self.assertEqual(result["position_lifecycle"]["review"]["reported_remaining_contracts"],3)
+            self.assertIn("native_30s_prefix_unavailable",
+                result["diagnostics"]["M3"]["diagnostic"]["geometry_blockers"])
+            for model in ("M1","M2","M3"):
+                diagnostic=result["diagnostics"][model]["diagnostic"]
+                if "execution_authorized" in diagnostic:self.assertFalse(diagnostic["execution_authorized"])
+            self.assertIn("simultaneous_availability_requires_adjudication",result["session_review"]["blockers"])
+            self.assertIn("single_available_model_not_established",result["session_review"]["blockers"])
+            self.assertIsNone(result["session_review"]["selected_model"])
+            self.assertFalse(result["execution_authorized"])
+            self.assertEqual(AugustSessionPanel.position_lifecycle_summary(panel)["model"],"M1")
+            self.assertEqual(AugustSessionPanel.detail(panel),result)
+            self.assertEqual(AugustSessionPanel.show_m1_diagnostic(panel)["status"],"retrospective_association")
+            self.assertEqual(AugustSessionPanel.show_diagnostic(panel)["status"],"retrospective_association")
+            self.assertEqual(AugustSessionPanel.show_m3_diagnostic(panel)["status"],"missing")
+            exported=AugustSessionPanel.export_complete_path(panel,base_dir/"three-model-complete.json")
+            self.assertEqual(exported,result)
+            self.assertEqual(json.loads((base_dir/"three-model-complete.json").read_text()),result)
+
     def test_empty(self):
         with TemporaryDirectory() as tmp:
             p=Path(tmp);m,_=make_manifest(p,missing_request());m["dossiers"]=dict.fromkeys(("M1","M2","M3"))
