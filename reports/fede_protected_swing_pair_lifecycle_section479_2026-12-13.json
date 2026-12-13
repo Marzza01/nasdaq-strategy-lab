@@ -1,0 +1,4557 @@
+{
+  "asynchronous_lifecycle": {
+    "close": {
+      "first_predates_joint": 0,
+      "one_sided_at_decision": 1,
+      "one_sided_first_after_freeze": 0,
+      "states_at_decision": {
+        "NQ_only": 1,
+        "both": 5,
+        "neither": 4
+      },
+      "transient_after_joint": 3
+    },
+    "wick": {
+      "first_predates_joint": 0,
+      "one_sided_at_decision": 1,
+      "one_sided_first_after_freeze": 0,
+      "states_at_decision": {
+        "NQ_only": 1,
+        "both": 5,
+        "neither": 4
+      },
+      "transient_after_joint": 3
+    }
+  },
+  "asynchronous_pairs": 10,
+  "backtest_trades": 0,
+  "cases": [
+    {
+      "alternative_pairs": 14,
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact": 13,
+      "newly_pairable": 1,
+      "records": 20,
+      "still_unpaired": 6
+    },
+    {
+      "alternative_pairs": 17,
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact": 16,
+      "newly_pairable": 1,
+      "records": 21,
+      "still_unpaired": 4
+    },
+    {
+      "alternative_pairs": 13,
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact": 13,
+      "newly_pairable": 0,
+      "records": 20,
+      "still_unpaired": 7
+    },
+    {
+      "alternative_pairs": 20,
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact": 16,
+      "newly_pairable": 4,
+      "records": 24,
+      "still_unpaired": 4
+    },
+    {
+      "alternative_pairs": 10,
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact": 8,
+      "newly_pairable": 2,
+      "records": 21,
+      "still_unpaired": 11
+    },
+    {
+      "alternative_pairs": 13,
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact": 11,
+      "newly_pairable": 2,
+      "records": 21,
+      "still_unpaired": 8
+    }
+  ],
+  "exact_lifecycle": {
+    "close": {
+      "first_predates_joint": 0,
+      "one_sided_at_decision": 6,
+      "one_sided_first_after_freeze": 0,
+      "states_at_decision": {
+        "ES_only": 2,
+        "NQ_only": 4,
+        "both": 33,
+        "neither": 38
+      },
+      "transient_after_joint": 16
+    },
+    "wick": {
+      "first_predates_joint": 0,
+      "one_sided_at_decision": 11,
+      "one_sided_first_after_freeze": 0,
+      "states_at_decision": {
+        "ES_only": 2,
+        "NQ_only": 9,
+        "both": 36,
+        "neither": 30
+      },
+      "transient_after_joint": 16
+    }
+  },
+  "exact_pairs": 77,
+  "limitations": [
+    "One completed HTF bar offset each direction from MNQ and between NQ/ES is a technical sensitivity, not a source rule.",
+    "All alternatives retained, not a selected pairing. Widths and timeframes overlap; counts are not independent SMT events.",
+    "First breach lifecycle only: both observed is not a certified source expiry; repeated sweeps and intrabar order are not assessed.",
+    "Session anchor and public sample not authenticated; no external/internal scope or protected swing selected."
+  ],
+  "live_orders": 0,
+  "newly_pairable": 10,
+  "parent_sha256": "035faff247f55705f6ffe221a8b19b617a886df3ba3895d82ae8dd750333a143",
+  "protected_swings_selected": 0,
+  "records": 127,
+  "rows": [
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-03T07:30:00-04:00",
+          "joint_available_et": "2026-06-03T08:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-03T07:30:00-04:00",
+          "wick": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T08:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T07:30:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": false,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T08:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": false,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T07:45:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-06-03T09:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-03T08:45:00-04:00",
+          "joint_available_et": "2026-06-03T09:15:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-03T08:45:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-06-03T09:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T08:45:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T08:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-03T06:00:00-04:00",
+          "joint_available_et": "2026-06-03T06:45:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-03T06:00:00-04:00",
+          "wick": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T07:30:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T06:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": false,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T08:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-06-03T09:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T08:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-03T06:00:00-04:00",
+          "joint_available_et": "2026-06-03T06:45:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-03T06:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-06-03T08:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T08:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T06:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-06-03T09:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-03T08:45:00-04:00",
+          "joint_available_et": "2026-06-03T09:30:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-03T08:45:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-06-03T09:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T08:45:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T06:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-02T20:00:00-04:00",
+          "joint_available_et": "2026-06-02T22:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-02T20:00:00-04:00",
+          "wick": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T01:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-02T20:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T06:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-03T00:00:00-04:00",
+          "joint_available_et": "2026-06-03T02:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-03T00:00:00-04:00",
+          "wick": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T04:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T00:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "ES_only",
+            "at_freeze": "ES_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T02:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-02T21:00:00-04:00",
+          "joint_available_et": "2026-06-02T23:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-02T21:00:00-04:00",
+          "wick": {
+            "at_decision": "ES_only",
+            "at_freeze": "ES_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T02:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-02T21:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": false,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-02T17:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": -1,
+          "es_pivot_et": "2026-06-02T11:00:00-04:00",
+          "joint_available_et": "2026-06-02T15:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-02T12:00:00-04:00",
+          "wick": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-02T16:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": false,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-02T12:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T06:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-03T00:00:00-04:00",
+          "joint_available_et": "2026-06-03T03:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-03T00:00:00-04:00",
+          "wick": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T04:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T00:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "ES_only",
+            "at_freeze": "ES_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-06-03T06:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-02T14:00:00-04:00",
+          "joint_available_et": "2026-06-02T17:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-02T14:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-06-02T20:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-06-02T20:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-02T14:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": false,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-03T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-05-29T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-05-28T14:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-05-27T06:00:00-04:00",
+          "joint_available_et": "2026-05-27T14:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-05-27T06:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-05-29T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-05-28T14:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-05-27T06:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": false,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-05-31T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-01T22:00:00-04:00",
+          "joint_available_et": "2026-06-02T06:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-01T22:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-01T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-06-02T06:00:00-04:00",
+          "joint_available_et": "2026-06-02T14:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-06-02T06:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "exact_baseline": true,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "mnq_pivot_et": "2026-06-02T06:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": false,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T07:45:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-31T09:30:00-04:00",
+          "joint_available_et": "2026-07-31T10:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-31T09:30:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T09:30:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T08:15:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T08:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-31T07:30:00-04:00",
+          "joint_available_et": "2026-07-31T08:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-31T07:30:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T08:15:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T08:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T07:30:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-31T08:30:00-04:00",
+          "joint_available_et": "2026-07-31T09:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-31T08:30:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T08:30:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-31T05:00:00-04:00",
+          "joint_available_et": "2026-07-31T05:45:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-31T05:00:00-04:00",
+          "wick": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T05:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-31T07:00:00-04:00",
+          "joint_available_et": "2026-07-31T07:45:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-31T07:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T09:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T07:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T08:15:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T07:30:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-31T06:00:00-04:00",
+          "joint_available_et": "2026-07-31T06:45:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-31T06:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T08:15:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T07:30:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T06:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-31T08:30:00-04:00",
+          "joint_available_et": "2026-07-31T09:15:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-31T08:30:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T08:30:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-31T05:00:00-04:00",
+          "joint_available_et": "2026-07-31T07:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-31T05:00:00-04:00",
+          "wick": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T05:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": false,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T07:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T09:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-31T02:00:00-04:00",
+          "joint_available_et": "2026-07-31T04:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-31T02:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T09:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T09:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": false,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T06:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": false,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-31T05:00:00-04:00",
+          "joint_available_et": "2026-07-31T08:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-31T05:00:00-04:00",
+          "wick": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-31T05:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-30T04:00:00-04:00",
+          "joint_available_et": "2026-07-30T07:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-30T04:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-30T04:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T09:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 1,
+          "es_pivot_et": "2026-07-30T23:00:00-04:00",
+          "joint_available_et": "2026-07-31T02:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-30T22:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-31T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-31T09:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": false,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-30T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-27T02:00:00-04:00",
+          "joint_available_et": "2026-07-27T10:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-27T02:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-27T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-30T22:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-30T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-29T02:00:00-04:00",
+          "joint_available_et": "2026-07-29T10:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-29T02:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-30T22:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-30T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-29T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-30T02:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-29T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-28T22:00:00-04:00",
+          "joint_available_et": "2026-07-29T06:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-28T22:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-07-29T14:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-07-29T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-28T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-30T02:00:00-04:00",
+          "joint_available_et": "2026-07-30T10:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-30T02:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-30T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-07-27T02:00:00-04:00",
+          "joint_available_et": "2026-07-27T14:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-07-27T02:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "exact_baseline": true,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "mnq_pivot_et": "2026-07-27T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": false,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T06:30:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-08-07T08:30:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-08-07T08:30:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-07T07:30:00-04:00",
+          "joint_available_et": "2026-08-07T08:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-07T07:30:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-08-07T08:30:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-08-07T08:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T07:30:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-07T06:15:00-04:00",
+          "joint_available_et": "2026-08-07T06:45:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-07T06:15:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T06:15:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-07T06:45:00-04:00",
+          "joint_available_et": "2026-08-07T07:15:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-07T06:45:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T06:45:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": false,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T03:15:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": false,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T05:15:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-07T03:45:00-04:00",
+          "joint_available_et": "2026-08-07T04:30:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-07T03:45:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T03:45:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-07T06:15:00-04:00",
+          "joint_available_et": "2026-08-07T07:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-07T06:15:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T06:15:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": false,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-06T23:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": false,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T05:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-07T00:00:00-04:00",
+          "joint_available_et": "2026-08-07T02:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-07T00:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T00:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-07T06:00:00-04:00",
+          "joint_available_et": "2026-08-07T08:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-07T06:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T06:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": false,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-06T14:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-08-07T05:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-08-07T05:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-06T20:00:00-04:00",
+          "joint_available_et": "2026-08-06T23:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-06T20:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-08-07T05:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-08-07T04:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-06T20:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-06T12:00:00-04:00",
+          "joint_available_et": "2026-08-06T15:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-06T12:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-06T12:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-07T00:00:00-04:00",
+          "joint_available_et": "2026-08-07T03:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-07T00:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-07T00:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-08-03T14:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-08-03T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-02T22:00:00-04:00",
+          "joint_available_et": "2026-08-03T06:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-02T22:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-08-03T14:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-08-03T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-02T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-05T06:00:00-04:00",
+          "joint_available_et": "2026-08-05T14:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-05T06:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-05T06:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": false,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-06T06:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-08-06T22:00:00-04:00",
+          "joint_available_et": "2026-08-07T06:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-08-06T22:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "exact_baseline": true,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "mnq_pivot_et": "2026-08-06T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T01:30:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-09-25T01:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-25T00:30:00-04:00",
+          "joint_available_et": "2026-09-25T01:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-25T00:30:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T01:15:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-09-25T01:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-25T00:30:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": false,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-25T01:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": false,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-25T00:15:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-25T00:45:00-04:00",
+          "joint_available_et": "2026-09-25T01:15:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-25T00:45:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-25T00:45:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T01:45:00-04:00",
+            "first_after_freeze": true,
+            "first_observed": "2026-09-25T01:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-24T22:15:00-04:00",
+          "joint_available_et": "2026-09-24T23:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T22:15:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "ES_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T01:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-09-24T23:30:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T22:15:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T01:45:00-04:00",
+            "first_after_freeze": true,
+            "first_observed": "2026-09-25T01:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": -1,
+          "es_pivot_et": "2026-09-24T23:15:00-04:00",
+          "joint_available_et": "2026-09-25T00:15:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T23:30:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T01:45:00-04:00",
+            "first_after_freeze": true,
+            "first_observed": "2026-09-25T01:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": false,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T23:30:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-24T22:30:00-04:00",
+          "joint_available_et": "2026-09-24T23:15:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T22:30:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T22:30:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": false,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-25T00:15:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T05:00:00-04:00",
+            "first_after_freeze": true,
+            "first_observed": "2026-09-25T02:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": -1,
+          "es_pivot_et": "2026-09-24T12:00:00-04:00",
+          "joint_available_et": "2026-09-24T15:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T13:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T05:00:00-04:00",
+            "first_after_freeze": true,
+            "first_observed": "2026-09-25T02:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": false,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T13:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T02:00:00-04:00",
+            "first_after_freeze": true,
+            "first_observed": "2026-09-25T02:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 1,
+          "es_pivot_et": "2026-09-24T23:00:00-04:00",
+          "joint_available_et": "2026-09-25T01:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T22:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T02:00:00-04:00",
+            "first_after_freeze": true,
+            "first_observed": "2026-09-25T02:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": false,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-24T14:00:00-04:00",
+          "joint_available_et": "2026-09-24T16:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T14:00:00-04:00",
+          "wick": {
+            "at_decision": "ES_only",
+            "at_freeze": "ES_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-09-24T17:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T14:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-24T20:00:00-04:00",
+          "joint_available_et": "2026-09-24T22:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T20:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T20:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T05:00:00-04:00",
+            "first_after_freeze": true,
+            "first_observed": "2026-09-25T02:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": -1,
+          "es_pivot_et": "2026-09-24T12:00:00-04:00",
+          "joint_available_et": "2026-09-24T16:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T13:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-25T05:00:00-04:00",
+            "first_after_freeze": true,
+            "first_observed": "2026-09-25T02:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": false,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T13:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": false,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-24T05:00:00-04:00",
+          "joint_available_et": "2026-09-24T08:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T05:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T05:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-24T20:00:00-04:00",
+          "joint_available_et": "2026-09-24T23:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T20:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T20:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-21T02:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-09-20T22:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-18T02:00:00-04:00",
+          "joint_available_et": "2026-09-18T10:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-18T02:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-20T22:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-09-20T22:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-18T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-23T02:00:00-04:00",
+          "joint_available_et": "2026-09-23T10:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-23T02:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-23T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-23T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-09-23T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-22T22:00:00-04:00",
+          "joint_available_et": "2026-09-23T06:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-22T22:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-23T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-09-23T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-22T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-24T02:00:00-04:00",
+          "joint_available_et": "2026-09-24T10:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T02:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-21T02:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-09-20T22:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-18T02:00:00-04:00",
+          "joint_available_et": "2026-09-18T14:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-18T02:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-20T22:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-09-20T22:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-18T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-23T02:00:00-04:00",
+          "joint_available_et": "2026-09-23T14:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-23T02:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-23T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-24T02:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-09-23T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-22T02:00:00-04:00",
+          "joint_available_et": "2026-09-22T14:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-22T02:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-09-23T14:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-09-23T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-22T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-09-24T02:00:00-04:00",
+          "joint_available_et": "2026-09-24T14:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-09-24T02:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "exact_baseline": true,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "mnq_pivot_et": "2026-09-24T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T09:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T09:30:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-07T09:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-07T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-07T08:15:00-04:00",
+          "joint_available_et": "2026-10-07T08:45:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-07T08:15:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-07T09:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-07T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T08:15:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T09:45:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T08:15:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T09:30:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T07:30:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-07T09:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-07T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-07T08:15:00-04:00",
+          "joint_available_et": "2026-10-07T09:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-07T08:15:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-07T09:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-07T09:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T08:15:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T01:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 1,
+          "es_pivot_et": "2026-10-07T04:00:00-04:00",
+          "joint_available_et": "2026-10-07T06:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-07T03:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T03:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-07T05:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-07T03:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-06T22:00:00-04:00",
+          "joint_available_et": "2026-10-07T00:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-06T22:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-07T04:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-07T03:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-06T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-07T06:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-07T06:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-07T03:00:00-04:00",
+          "joint_available_et": "2026-10-07T05:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-07T03:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-07T06:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-07T06:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T03:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-06T11:00:00-04:00",
+          "joint_available_et": "2026-10-06T14:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-06T11:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-06T11:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-07T01:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-05T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-07T05:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-07T03:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-06T22:00:00-04:00",
+          "joint_available_et": "2026-10-07T01:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-06T22:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-07T04:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-07T03:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-06T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-02T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-02T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-01T02:00:00-04:00",
+          "joint_available_et": "2026-10-01T10:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-01T02:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-02T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-02T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-01T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 1,
+          "es_pivot_et": "2026-10-05T06:00:00-04:00",
+          "joint_available_et": "2026-10-05T14:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-05T02:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-05T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-05T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-02T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-02T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-01T02:00:00-04:00",
+          "joint_available_et": "2026-10-01T14:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-01T02:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-02T10:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-02T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-01T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "mnq_pivot_et": "2026-10-05T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T05:45:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T08:15:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-14T08:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-14T06:15:00-04:00",
+          "joint_available_et": "2026-10-14T06:45:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-14T06:15:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T08:15:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-14T08:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T06:15:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T06:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-14T06:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-14T06:00:00-04:00",
+          "joint_available_et": "2026-10-14T06:30:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-14T06:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T06:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-14T06:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T06:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T08:45:00-04:00",
+            "first_after_freeze": true,
+            "first_observed": "2026-10-14T08:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-14T07:00:00-04:00",
+          "joint_available_et": "2026-10-14T07:30:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-14T07:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "ES_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T08:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-14T08:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T07:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T08:30:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-14T08:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-14T05:15:00-04:00",
+          "joint_available_et": "2026-10-14T06:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-14T05:15:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T08:15:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-14T08:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T05:15:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T08:15:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-14T08:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-14T06:15:00-04:00",
+          "joint_available_et": "2026-10-14T07:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-14T06:15:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T08:15:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-14T08:15:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T06:15:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T05:30:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "both",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T08:45:00-04:00",
+            "first_after_freeze": true,
+            "first_observed": "2026-10-14T08:45:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": true,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-14T07:00:00-04:00",
+          "joint_available_et": "2026-10-14T07:45:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-14T07:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "ES_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-14T08:45:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-14T08:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T07:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 15,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 1,
+          "es_pivot_et": "2026-10-14T00:00:00-04:00",
+          "joint_available_et": "2026-10-14T02:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-13T23:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-13T23:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T04:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-14T02:00:00-04:00",
+          "joint_available_et": "2026-10-14T04:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-14T02:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T05:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 1,
+          "es_pivot_et": "2026-10-14T00:00:00-04:00",
+          "joint_available_et": "2026-10-14T03:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-13T23:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-13T23:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T04:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-13T20:00:00-04:00",
+          "joint_available_et": "2026-10-13T23:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-13T20:00:00-04:00",
+          "wick": {
+            "at_decision": "NQ_only",
+            "at_freeze": "NQ_only",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": "2026-10-14T03:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": true,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-13T20:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-14T02:00:00-04:00",
+          "joint_available_et": "2026-10-14T05:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-14T02:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-14T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 60,
+      "width": 2
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-09T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-13T22:00:00-04:00",
+          "joint_available_et": "2026-10-14T06:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-13T22:00:00-04:00",
+          "wick": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-13T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [
+        {
+          "close": {
+            "at_decision": "neither",
+            "at_freeze": "neither",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": null,
+            "first_after_freeze": false,
+            "first_observed": null,
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": false
+          },
+          "es_offset": 0,
+          "es_pivot_et": "2026-10-12T22:00:00-04:00",
+          "joint_available_et": "2026-10-13T06:00:00-04:00",
+          "nq_offset": 0,
+          "nq_pivot_et": "2026-10-12T22:00:00-04:00",
+          "wick": {
+            "at_decision": "both",
+            "at_freeze": "both",
+            "at_joint_confirmation": "neither",
+            "both_observed_at": "2026-10-13T14:00:00-04:00",
+            "first_after_freeze": false,
+            "first_observed": "2026-10-13T10:00:00-04:00",
+            "first_predates_joint": false,
+            "one_sided_at_decision": false,
+            "same_completed_clock": false,
+            "transient_after_joint": true
+          }
+        }
+      ],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": true,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-12T22:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-13T06:00:00-04:00",
+      "scope": "unassigned",
+      "side": "low",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 1
+    },
+    {
+      "alternatives": [],
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "exact_baseline": false,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "mnq_pivot_et": "2026-10-09T02:00:00-04:00",
+      "scope": "unassigned",
+      "side": "high",
+      "source_selected": false,
+      "timeframe": 240,
+      "width": 2
+    }
+  ],
+  "section": 479,
+  "smt_adjudications": 0,
+  "still_unpaired": 40,
+  "trade_signals": 0
+}
