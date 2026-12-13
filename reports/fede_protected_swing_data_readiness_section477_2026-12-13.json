@@ -1,0 +1,305 @@
+{
+  "section": 477,
+  "scope": "six-case data-readiness and as-of timestamp audit only; no swing selection or SMT adjudication",
+  "source": {
+    "provider": "MultiAlphas public ES/NQ/MNQ 1-minute CSV samples",
+    "source_url": "https://multialphas.com/en/tools/free-futures-data/",
+    "timestamp_convention": "UTC, bar start; converted to America/New_York using timezone database",
+    "session_convention": "CME equity index session 18:00 previous calendar day to 17:00 trading date; 17:00-18:00 maintenance excluded",
+    "expected_full_session_minutes": 1380,
+    "all_three_common_minute_rows_in_full_archive": 181432,
+    "archive_date_range": [
+      "2026-05-26",
+      "2026-11-25"
+    ],
+    "raw_rows": {
+      "MNQ": 181440,
+      "NQ": 181439,
+      "ES": 181433
+    },
+    "archive_timestamp_mismatches": {
+      "ES_only_vs_NQ": [
+        "2026-07-03T10:28:00+00:00"
+      ],
+      "NQ_only_vs_ES": [
+        "2026-08-11T23:21:00+00:00",
+        "2026-08-17T23:15:00+00:00",
+        "2026-09-02T23:25:00+00:00",
+        "2026-09-03T23:39:00+00:00",
+        "2026-09-08T23:17:00+00:00",
+        "2026-09-09T23:34:00+00:00",
+        "2026-09-13T23:20:00+00:00"
+      ],
+      "MNQ_only_vs_ES": [
+        "2026-08-11T23:21:00+00:00",
+        "2026-08-17T23:15:00+00:00",
+        "2026-09-02T23:25:00+00:00",
+        "2026-09-03T23:39:00+00:00",
+        "2026-09-08T23:17:00+00:00",
+        "2026-09-09T23:34:00+00:00",
+        "2026-09-13T23:20:00+00:00"
+      ],
+      "all_three_common": 181432
+    },
+    "observed_short_sessions": [
+      "2026-06-19",
+      "2026-07-03",
+      "2026-09-07"
+    ],
+    "htf_bar_anchor": "18:00 America/New_York",
+    "limitations": [
+      "Three dates have 1,140 observed minutes in all three instruments; they are flagged, not expanded.",
+      "Several ES sessions have one missing minute; missing timestamps are listed and no prices are interpolated.",
+      "Seven timestamps appear in NQ/MNQ but not ES; SMT calculations must use synchronized timestamps only.",
+      "4-hour bars are anchored at the 18:00 ET session open; this is an explicit engineering convention to compare with chart-platform bar boundaries.",
+      "Derived 5m, 15m, 1h, 4h and daily bars are anchored to 18:00 ET; this convention must be compared with chart-platform boundaries.",
+      "The 1-minute sample supports OHLCV context but not true aggressor-side volume, BBO or market depth."
+    ],
+    "hashes": {
+      "raw_1m_csv": {
+        "MNQ": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+        "NQ": "57c6feec8e8478d9b67178d1eb9612d5899dcec6a461028d179871aae06dca1d",
+        "ES": "4915d35d7de73bfcc9c5be8dbecfac0aef78611e83e3a7266c690be65f105e84"
+      },
+      "common_nq_es_1m": "5362052bb1686f1733da89c1d1c3fe2847d11cc4820445c3442b035a332f456a",
+      "full_session_audit": "6b7e5f4d077c2b37f1aa1fe6c0edf55e90868069b5b7f92933d77c79f1c2d2a4",
+      "prewindow_manifest": "cf6bec3e86b662b60605ec23d152e80e2db0e12f157b05270a56dba3413e9a52",
+      "candidate_inventory": "fd464dfaa830f9a8f6055896a85f085d8b3cc6e147e5c4b56a2aabece08ed8de",
+      "manual_queue": "1daf4655a56c6144fce49398731237457fd5399f99c960ca7ae24503fad935bc",
+      "htf_parquet": {
+        "MNQ_15m": "9cf7333a47c520c8ee441157b82c282525295f2c014bec84cef4642b036eabec",
+        "MNQ_60m": "710c869f2122bc83fc36f765696a388599728dace87b532c4e4b8736c18ab5ac",
+        "MNQ_240m": "72608e639ff7184191baf7a42138aa0cc86fe5309f0d158c9090e51ac8a3261d",
+        "NQ_15m": "5778398c4f7ad307b2b48e1dc06e66df45f401c1eefc3f9c5db21e6de93e949d",
+        "NQ_60m": "474a83f9b99db86592e0f3f70a70fb341af2cb99354d45dc2b2da0a9617eee84",
+        "NQ_240m": "36de2a1e40d37f4be59acddbe784e91345cd38576be20ec06aac74e2504fdca5",
+        "ES_15m": "43d3961544c226db7366d0abc0fd938948900f07e412bdad45c47e67fadf6cbe",
+        "ES_60m": "fe50c36c9a5daff28ac62afb3915bb8dc54983e77998f4307be0570609ba7f82",
+        "ES_240m": "c2a2597dd4137bc522487d60fdacaf709a6fb4aea3f4c6d1d5cdfdf32c20f9ac"
+      }
+    }
+  },
+  "coverage": {
+    "cases": 6,
+    "target_dates": [
+      "2026-06-03",
+      "2026-07-31",
+      "2026-08-07",
+      "2026-09-25",
+      "2026-10-07",
+      "2026-10-14"
+    ],
+    "full_1380_minute_common_sessions": 6,
+    "common_1m_rows_across_target_dates": 8280,
+    "raw_symbol_rows_complete_for_all_cases": true,
+    "no_missing_or_irregular_1m_timestamps": true,
+    "event_cutoffs": 18,
+    "last_completed_1m_bars_asof_cutoff": 18,
+    "htf_availability_rows": 54,
+    "htf_bars_complete_for_all_cases": true,
+    "htf_bucket_boundaries_aligned_across_mnq_nq_es": true,
+    "prewindow_context_complete_cases": 6,
+    "prewindow_methodology_flags_populated": 0
+  },
+  "cases": [
+    {
+      "event_id": "2026-06-03|ny_am_0930_1100|prev_week_high|1m|954",
+      "trading_date": "2026-06-03",
+      "window": "ny_am_0930_1100",
+      "direction": "short",
+      "level_name": "prev_week_high",
+      "level_price": 30535.75,
+      "freeze_et": "2026-06-03T09:49:00-04:00",
+      "reclaim_available_at_et": "2026-06-03T09:50:00-04:00",
+      "decision_et": "2026-06-03T09:55:00-04:00",
+      "common_1m_rows": 1380,
+      "raw_rows_by_symbol": {
+        "MNQ": 1380,
+        "NQ": 1380,
+        "ES": 1380
+      },
+      "event_cutoffs_present": 3,
+      "last_completed_htf_bar_end_by_timeframe": {
+        "15": "2026-06-03T13:45:00+00:00",
+        "60": "2026-06-03T13:00:00+00:00",
+        "240": "2026-06-03T10:00:00+00:00"
+      },
+      "prewindow_context_available_at": "2026-06-03T09:30:00-04:00",
+      "prewindow_context_status": "complete",
+      "prewindow_context_missing_fields": "[]",
+      "prewindow_methodology_flags_populated": [],
+      "manual_review_status": "pending"
+    },
+    {
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "trading_date": "2026-07-31",
+      "window": "ny_am_0930_1100",
+      "direction": "long",
+      "level_name": "prev_week_low",
+      "level_price": 28212.5,
+      "freeze_et": "2026-07-31T10:06:00-04:00",
+      "reclaim_available_at_et": "2026-07-31T10:21:00-04:00",
+      "decision_et": "2026-07-31T10:30:00-04:00",
+      "common_1m_rows": 1380,
+      "raw_rows_by_symbol": {
+        "MNQ": 1380,
+        "NQ": 1380,
+        "ES": 1380
+      },
+      "event_cutoffs_present": 3,
+      "last_completed_htf_bar_end_by_timeframe": {
+        "15": "2026-07-31T14:30:00+00:00",
+        "60": "2026-07-31T14:00:00+00:00",
+        "240": "2026-07-31T14:00:00+00:00"
+      },
+      "prewindow_context_available_at": "2026-07-31T09:30:00-04:00",
+      "prewindow_context_status": "complete",
+      "prewindow_context_missing_fields": "[]",
+      "prewindow_methodology_flags_populated": [],
+      "manual_review_status": "pending"
+    },
+    {
+      "event_id": "2026-08-07|ny_am_0930_1100|prev_day_high|5m|191",
+      "trading_date": "2026-08-07",
+      "window": "ny_am_0930_1100",
+      "direction": "short",
+      "level_name": "prev_day_high",
+      "level_price": 29686.25,
+      "freeze_et": "2026-08-07T08:30:00-04:00",
+      "reclaim_available_at_et": "2026-08-07T09:58:00-04:00",
+      "decision_et": "2026-08-07T10:00:00-04:00",
+      "common_1m_rows": 1380,
+      "raw_rows_by_symbol": {
+        "MNQ": 1380,
+        "NQ": 1380,
+        "ES": 1380
+      },
+      "event_cutoffs_present": 3,
+      "last_completed_htf_bar_end_by_timeframe": {
+        "15": "2026-08-07T14:00:00+00:00",
+        "60": "2026-08-07T14:00:00+00:00",
+        "240": "2026-08-07T14:00:00+00:00"
+      },
+      "prewindow_context_available_at": "2026-08-07T09:30:00-04:00",
+      "prewindow_context_status": "complete",
+      "prewindow_context_missing_fields": "[]",
+      "prewindow_methodology_flags_populated": [],
+      "manual_review_status": "pending"
+    },
+    {
+      "event_id": "2026-09-25|ny_am_0930_1100|prev_day_high|5m|192",
+      "trading_date": "2026-09-25",
+      "window": "ny_am_0930_1100",
+      "direction": "short",
+      "level_name": "prev_day_high",
+      "level_price": 30827.5,
+      "freeze_et": "2026-09-25T01:31:00-04:00",
+      "reclaim_available_at_et": "2026-09-25T09:30:00-04:00",
+      "decision_et": "2026-09-25T10:05:00-04:00",
+      "common_1m_rows": 1380,
+      "raw_rows_by_symbol": {
+        "MNQ": 1380,
+        "NQ": 1380,
+        "ES": 1380
+      },
+      "event_cutoffs_present": 3,
+      "last_completed_htf_bar_end_by_timeframe": {
+        "15": "2026-09-25T14:00:00+00:00",
+        "60": "2026-09-25T14:00:00+00:00",
+        "240": "2026-09-25T14:00:00+00:00"
+      },
+      "prewindow_context_available_at": "2026-09-25T09:30:00-04:00",
+      "prewindow_context_status": "complete",
+      "prewindow_context_missing_fields": "[]",
+      "prewindow_methodology_flags_populated": [],
+      "manual_review_status": "pending"
+    },
+    {
+      "event_id": "2026-10-07|ny_am_0930_1100|prev_week_high|1m|987",
+      "trading_date": "2026-10-07",
+      "window": "ny_am_0930_1100",
+      "direction": "short",
+      "level_name": "prev_week_high",
+      "level_price": 31282.75,
+      "freeze_et": "2026-10-07T10:25:00-04:00",
+      "reclaim_available_at_et": "2026-10-07T10:26:00-04:00",
+      "decision_et": "2026-10-07T10:28:00-04:00",
+      "common_1m_rows": 1380,
+      "raw_rows_by_symbol": {
+        "MNQ": 1380,
+        "NQ": 1380,
+        "ES": 1380
+      },
+      "event_cutoffs_present": 3,
+      "last_completed_htf_bar_end_by_timeframe": {
+        "15": "2026-10-07T14:15:00+00:00",
+        "60": "2026-10-07T14:00:00+00:00",
+        "240": "2026-10-07T14:00:00+00:00"
+      },
+      "prewindow_context_available_at": "2026-10-07T09:30:00-04:00",
+      "prewindow_context_status": "complete",
+      "prewindow_context_missing_fields": "[]",
+      "prewindow_methodology_flags_populated": [],
+      "manual_review_status": "pending"
+    },
+    {
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "trading_date": "2026-10-14",
+      "window": "asia_0800_0930",
+      "direction": "long",
+      "level_name": "prev_day_low",
+      "level_price": 30591.25,
+      "freeze_et": "2026-10-14T08:35:00-04:00",
+      "reclaim_available_at_et": "2026-10-14T08:36:00-04:00",
+      "decision_et": "2026-10-14T08:47:00-04:00",
+      "common_1m_rows": 1380,
+      "raw_rows_by_symbol": {
+        "MNQ": 1380,
+        "NQ": 1380,
+        "ES": 1380
+      },
+      "event_cutoffs_present": 3,
+      "last_completed_htf_bar_end_by_timeframe": {
+        "15": "2026-10-14T12:45:00+00:00",
+        "60": "2026-10-14T12:00:00+00:00",
+        "240": "2026-10-14T10:00:00+00:00"
+      },
+      "prewindow_context_available_at": "2026-10-14T08:00:00-04:00",
+      "prewindow_context_status": "complete",
+      "prewindow_context_missing_fields": "[]",
+      "prewindow_methodology_flags_populated": [],
+      "manual_review_status": "pending"
+    }
+  ],
+  "asof_semantics": {
+    "one_minute_source_timestamp": "bar start in UTC",
+    "bar_ohlcv_available_at": "bar start plus one minute",
+    "snapshot_rule": "For a cutoff at T, use the 1m bar starting at T-1m; never use the bar starting at T as if its OHLC were already complete.",
+    "htf_rule": "Use only complete HTF bars with bucket_end less than or equal to the decision cutoff.",
+    "no_lookahead_checks_passed": true
+  },
+  "outputs": {
+    "snapshot_csv": "reports/fede_protected_swing_case_bar_snapshots_section477_2026-12-13.csv",
+    "snapshot_csv_sha256": "5cbd54166967bc427089db77752127b8c0be0449e74af64d079e99dddffb3985",
+    "snapshot_rows": 18,
+    "htf_csv": "reports/fede_protected_swing_case_htf_availability_section477_2026-12-13.csv",
+    "htf_csv_sha256": "d239c6dc7216affd4ed22a964e87f5530aa38ebdce8d18e9e68ec73644cf42d9",
+    "htf_rows": 54
+  },
+  "raw_price_values_published": false,
+  "interpretation_limits": [
+    "Common minute timestamps establish bar-time alignment, not tick-level or intrabar event order.",
+    "The source is a public MultiAlphas sample, not a certified original Fede execution/data feed.",
+    "1m OHLCV does not include true aggressor-side volume, BBO or market depth.",
+    "The 4h/15m/60m derived bars use an 18:00 ET anchor; compare this convention with Fede's chart platform before structural labels.",
+    "The prewindow context snapshots are complete but Daily Bias and other methodology decision flags remain blank/NA.",
+    "This audit does not compute SMT, choose a protected swing, establish direction or generate a trade signal."
+  ],
+  "source_selector_certified": false,
+  "protected_swings_selected": 0,
+  "smt_adjudications": 0,
+  "trade_signals": 0,
+  "backtest_trades": 0,
+  "live_orders": 0,
+  "execution_authorized": false
+}
