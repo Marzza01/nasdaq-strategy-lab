@@ -1,0 +1,512 @@
+{
+  "section": 469,
+  "august_source": {
+    "video_id": "IzV6U0RjU7k",
+    "caption_sha256": "d5257e3c722ceaccc7e99e96bec068e81de9c5af5a0a6cb6ee056f2e974c056e",
+    "spans": [
+      [
+        1070,
+        1120
+      ],
+      [
+        910,
+        940
+      ]
+    ],
+    "intermediate_management_habitual": true,
+    "optional_addition_example": true,
+    "exact_stop_destination": null,
+    "partial_schedule": null,
+    "reentry_after_be": null,
+    "source_model_certified": false,
+    "execution_authorized": false,
+    "trade_signal": false,
+    "backtest_trade": false,
+    "live_order": false
+  },
+  "october_source": {
+    "video_id": "f95Gt3-iIvo",
+    "caption_sha256": "01e1286eca07f7b53c737837e0cd682ca62b06795ad68cca7bde55eb86c14a2c",
+    "spans": [
+      [
+        271,
+        295
+      ],
+      [
+        301,
+        325
+      ],
+      [
+        998,
+        1044
+      ],
+      [
+        1045,
+        1070
+      ],
+      [
+        1070,
+        1150
+      ],
+      [
+        1240,
+        1305
+      ],
+      [
+        1300,
+        1368
+      ]
+    ],
+    "breakeven": "Explicit rejection of automatic break-even during averaging/adding; distinct from August intermediate-reference management."
+  },
+  "cases": {
+    "NQ": {
+      "sequence_sha256": "f548a61a3e0dccd38af64b1fc9b1d2cef080223eb22506c88e8f64ed6fc8e8dc",
+      "prefix_sha256": "19c724deb60b6c66207f8a4eb122f0d365abf24c2b65c1933087fe49bc84a1a6",
+      "extended_prefix_sha256": "ffa4896136649966e4b38e23f5195b7d6f774118086ca79579e6976d1af98126",
+      "cut": "2026-08-19T13:47:00+00:00",
+      "extended_cut": "2026-08-19T13:50:00+00:00",
+      "levels": [
+        {
+          "distance_ticks": 149,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "intermediate": true,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:49:00+00:00"
+        },
+        {
+          "distance_ticks": 194,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:49:00+00:00"
+        },
+        {
+          "distance_ticks": 257,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:49:00+00:00"
+        },
+        {
+          "distance_ticks": 303,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:49:00+00:00"
+        },
+        {
+          "distance_ticks": 345,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:50:00+00:00"
+        },
+        {
+          "distance_ticks": 350,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:50:00+00:00"
+        },
+        {
+          "distance_ticks": 364,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              30,
+              1
+            ]
+          ],
+          "intermediate": false,
+          "final": true,
+          "first_post_cut_threshold_at": "2026-08-19T13:50:00+00:00"
+        }
+      ],
+      "intermediate_distance_ticks": 149,
+      "final_distance_ticks": 364,
+      "intermediate_is_nearest_nonfinal": true,
+      "intermediate_first_post_cut_threshold": "2026-08-19T13:49:00+00:00",
+      "final_first_post_cut_threshold": "2026-08-19T13:50:00+00:00",
+      "alternatives": {
+        "min_tf_1_width_1": {
+          "distance_ticks": 149,
+          "matches_declared_intermediate": true
+        },
+        "min_tf_1_width_2": {
+          "distance_ticks": 149,
+          "matches_declared_intermediate": true
+        },
+        "min_tf_5_width_1": {
+          "distance_ticks": 194,
+          "matches_declared_intermediate": false
+        },
+        "min_tf_5_width_2": {
+          "distance_ticks": 194,
+          "matches_declared_intermediate": false
+        },
+        "min_tf_15_width_1": {
+          "distance_ticks": 194,
+          "matches_declared_intermediate": false
+        },
+        "min_tf_15_width_2": {
+          "distance_ticks": null,
+          "matches_declared_intermediate": false
+        },
+        "min_tf_30_width_1": {
+          "distance_ticks": null,
+          "matches_declared_intermediate": false
+        },
+        "min_tf_30_width_2": {
+          "distance_ticks": null,
+          "matches_declared_intermediate": false
+        }
+      },
+      "source_intermediate_selector": null,
+      "actual_amendment": null,
+      "actual_fill": null,
+      "frozen_reference_catalog": true,
+      "threshold_is_not_fill": true,
+      "break_even_authorized": false,
+      "source_model_certified": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "dbb56f7f4292a4985f4fd3fc40b9619d9e42ba9a3121304346d5371b7ded8653"
+    },
+    "MNQ": {
+      "sequence_sha256": "aa98fe6abac4ff39f8d29daf815060a4074438753e04beab11acc7beae618787",
+      "prefix_sha256": "e12ec910c92a8aa23986ff3472a0892cc6866c5a5980824a1ce691852aab011e",
+      "extended_prefix_sha256": "564607e5d8ccf9150cd86917b6fd856c6598da416f4cb50d0b68147fe354f44b",
+      "cut": "2026-08-19T13:47:00+00:00",
+      "extended_cut": "2026-08-19T13:50:00+00:00",
+      "levels": [
+        {
+          "distance_ticks": 149,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "intermediate": true,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:49:00+00:00"
+        },
+        {
+          "distance_ticks": 199,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:49:00+00:00"
+        },
+        {
+          "distance_ticks": 226,
+          "configurations": [
+            [
+              1,
+              1
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:49:00+00:00"
+        },
+        {
+          "distance_ticks": 257,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:49:00+00:00"
+        },
+        {
+          "distance_ticks": 304,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:49:00+00:00"
+        },
+        {
+          "distance_ticks": 347,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:50:00+00:00"
+        },
+        {
+          "distance_ticks": 349,
+          "configurations": [
+            [
+              1,
+              1
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:50:00+00:00"
+        },
+        {
+          "distance_ticks": 351,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "intermediate": false,
+          "final": false,
+          "first_post_cut_threshold_at": "2026-08-19T13:50:00+00:00"
+        },
+        {
+          "distance_ticks": 365,
+          "configurations": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              30,
+              1
+            ]
+          ],
+          "intermediate": false,
+          "final": true,
+          "first_post_cut_threshold_at": "2026-08-19T13:50:00+00:00"
+        }
+      ],
+      "intermediate_distance_ticks": 149,
+      "final_distance_ticks": 365,
+      "intermediate_is_nearest_nonfinal": true,
+      "intermediate_first_post_cut_threshold": "2026-08-19T13:49:00+00:00",
+      "final_first_post_cut_threshold": "2026-08-19T13:50:00+00:00",
+      "alternatives": {
+        "min_tf_1_width_1": {
+          "distance_ticks": 149,
+          "matches_declared_intermediate": true
+        },
+        "min_tf_1_width_2": {
+          "distance_ticks": 149,
+          "matches_declared_intermediate": true
+        },
+        "min_tf_5_width_1": {
+          "distance_ticks": 199,
+          "matches_declared_intermediate": false
+        },
+        "min_tf_5_width_2": {
+          "distance_ticks": 199,
+          "matches_declared_intermediate": false
+        },
+        "min_tf_15_width_1": {
+          "distance_ticks": 199,
+          "matches_declared_intermediate": false
+        },
+        "min_tf_15_width_2": {
+          "distance_ticks": null,
+          "matches_declared_intermediate": false
+        },
+        "min_tf_30_width_1": {
+          "distance_ticks": null,
+          "matches_declared_intermediate": false
+        },
+        "min_tf_30_width_2": {
+          "distance_ticks": null,
+          "matches_declared_intermediate": false
+        }
+      },
+      "source_intermediate_selector": null,
+      "actual_amendment": null,
+      "actual_fill": null,
+      "frozen_reference_catalog": true,
+      "threshold_is_not_fill": true,
+      "break_even_authorized": false,
+      "source_model_certified": false,
+      "execution_authorized": false,
+      "trade_signal": false,
+      "backtest_trade": false,
+      "live_order": false,
+      "review_sha256": "afbe4e2886a811cbe5caabb4a34308ed2f9a6505ec7cc00f89d4edeea744e6a0"
+    }
+  },
+  "source_versions_distinct": true,
+  "exposed_case_only": true,
+  "correlated_feeds_not_independent": true,
+  "source_model_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
