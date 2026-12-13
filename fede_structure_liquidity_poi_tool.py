@@ -12,6 +12,7 @@ from fede_local_journal_backup import write_new
 
 MIN=timedelta(minutes=1)
 TFS=(1,5,15,30,60,240)
+SUPPORTED_TFS=(1,2,5,15,30,60,240)
 WIDTHS=(1,2)
 MAX_MINUTES=1500
 
@@ -32,7 +33,7 @@ def inventory(*,bars,cut,timeframes=TFS,widths=WIDTHS):
         if t!=origin+i*MIN:raise ValueError("Noncontiguous minute prefix")
         if not all(isfinite(x) and x>0 for x in v.values()) or not v["low"]<=min(v["open"],v["close"])<=max(v["open"],v["close"])<=v["high"]:raise ValueError("Invalid OHLC")
         data.append(dict(timestamp=t,**v))
-    if not timeframes or any(type(x) is not int or x not in TFS for x in timeframes) or len(set(timeframes))!=len(timeframes):raise ValueError("Invalid timeframes")
+    if not timeframes or any(type(x) is not int or x not in SUPPORTED_TFS for x in timeframes) or len(set(timeframes))!=len(timeframes):raise ValueError("Invalid timeframes")
     if not widths or any(type(x) is not int or x not in WIDTHS for x in widths) or len(set(widths))!=len(widths):raise ValueError("Invalid widths")
     def at(i):return (origin+i*MIN).isoformat() if i is not None else None
     prefix_hash=digest([dict(b,timestamp=b["timestamp"].isoformat()) for b in data])
