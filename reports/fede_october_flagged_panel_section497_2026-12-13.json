@@ -1,0 +1,54 @@
+{
+  "execution_authorized": false,
+  "live_orders": 0,
+  "original_rows_preserved": true,
+  "scenarios": [
+    {
+      "events": 3,
+      "export_verified": true,
+      "flags": [],
+      "parent_bytes_unchanged": true,
+      "scenario": "baseline"
+    },
+    {
+      "events": 5,
+      "export_verified": true,
+      "flags": [],
+      "parent_bytes_unchanged": true,
+      "scenario": "matching_stop"
+    },
+    {
+      "events": 4,
+      "export_verified": true,
+      "flags": [
+        "confirmation_not_bound_to_same_structural_selection",
+        "stop_reference_observed_after_confirmation"
+      ],
+      "parent_bytes_unchanged": true,
+      "scenario": "unrelated_stop_confirmation"
+    },
+    {
+      "events": 5,
+      "export_verified": true,
+      "flags": [
+        "reference_reused_for_addition"
+      ],
+      "parent_bytes_unchanged": true,
+      "scenario": "aliased_addition"
+    },
+    {
+      "events": 5,
+      "export_verified": true,
+      "flags": [
+        "geometry_not_reproduced_at_action"
+      ],
+      "parent_bytes_unchanged": true,
+      "scenario": "crossed_protected_reference"
+    }
+  ],
+  "section": 497,
+  "stale_selection_rejected": true,
+  "synthetic": true,
+  "tk_version": "9.0",
+  "trade_signals": 0
+}
