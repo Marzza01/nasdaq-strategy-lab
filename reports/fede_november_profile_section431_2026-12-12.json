@@ -1,0 +1,76 @@
+{
+  "format": "fede_november_2026_documentary/v1",
+  "publication_date": "2026-11-21",
+  "video_id": "1lvGRmVX9J0",
+  "caption_sha256": "0c8f7b5d6229fde75ec6fd6f604c46d67327c5b273427802d5a9a74e05d92ce1",
+  "spans": [
+    [
+      440,
+      455
+    ],
+    [
+      500,
+      555
+    ],
+    [
+      575,
+      615
+    ]
+  ],
+  "entry": {
+    "ifvg": true,
+    "take_of_liquidity": true,
+    "trend_alignment_described": true,
+    "other_conditions_acknowledged": true,
+    "first_ifvg_in_session_aligned_with_trend": true,
+    "first_eligible_selector": null,
+    "trigger_cadence": null,
+    "exact_poi_selector": null
+  },
+  "context": {
+    "pre_open_minutes": [
+      5,
+      10
+    ],
+    "timeframes_minutes": [
+      1440,
+      240,
+      60,
+      30,
+      15
+    ],
+    "daily_direction_required_in_described_plan": true,
+    "ranking": null
+  },
+  "clock": {
+    "start": "09:30",
+    "end": "10:15",
+    "timezone": "America/New_York",
+    "previous_end": "11:00",
+    "exact_end_inclusion": null
+  },
+  "risk": {
+    "per_trade_percent": [
+      "0.5",
+      "0.7"
+    ],
+    "daily_loss_limit_percent": "1",
+    "stop_after_win": true,
+    "stop_after_two_losses": true,
+    "first_loss_may_allow_another_trade": true,
+    "break_even_treatment": null,
+    "remaining_risk_below_minimum_rule": null,
+    "gross_vs_net_outcome_rule": null,
+    "account_equity_basis": null
+  },
+  "scope": "November 21 personal/recommended plan in original automatic captions; not a universal strategy specification",
+  "source_win_rate_verified": false,
+  "source_audio_independently_verified": false,
+  "august_unchanged": true,
+  "october_unchanged": true,
+  "source_model_certified": false,
+  "execution_authorized": false,
+  "trade_signal": false,
+  "backtest_trade": false,
+  "live_order": false
+}
