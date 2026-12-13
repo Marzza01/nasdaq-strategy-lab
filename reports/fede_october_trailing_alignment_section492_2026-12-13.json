@@ -1,0 +1,226 @@
+{
+  "backtest_trades": 0,
+  "coverage": {
+    "minute_parity": {
+      "left": 73,
+      "left_only": 0,
+      "matched": 73,
+      "mismatches": {
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 1
+      },
+      "right": 73,
+      "right_only": 0
+    },
+    "ten_seconds": {
+      "complete": true,
+      "expected": 438,
+      "missing": 0,
+      "present": 438
+    },
+    "thirty_seconds": {
+      "complete": true,
+      "expected": 146,
+      "missing": 0,
+      "present": 146
+    },
+    "volume_disagreements": [
+      {
+        "bar_start_et": "2026-10-02T08:30:00-04:00",
+        "delta": 3
+      }
+    ]
+  },
+  "input_hashes": {
+    "MNQ_1m_sample.csv": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f",
+    "cme.mnq.bars.10s.2026-10.parquet": "85fe0e8944059f6110cd3b8bcacb7784abbbf683c61f6818697584a61d342f86"
+  },
+  "limitations": [
+    "Window inferred from sampled chart time labels, not authenticated source clock; generic MNQ archives are not proof of exact MNQZ2026 contract identity.",
+    "Frame quotes are UI observations, not necessarily completed candle closes. Repeated frames are not independent samples.",
+    "Strict width-one pivots and threshold observations are engineering comparators, not source selections. A break after the reference bar close may precede pivot confirmation; both clocks kept separate.",
+    "No observations beyond candidate decision cutoff; 10s vendor receive-time bars do not establish exchange event sequence or native 15s.",
+    "No new price publication apart from prior UI labels; no fills or live orders inferred."
+  ],
+  "live_orders": 0,
+  "native_report_sha256": "638ee710f72321c4a775829c8a3db78c0709f9a64a920812d84b234a512627d1",
+  "parent_sha256": "497d3b734398fc0507506e8164aa39a8999845320faf88a4d9c9d4ded2b5b5d5",
+  "queue_sha256": "1daf4655a56c6144fce49398731237457fd5399f99c960ca7ae24503fad935bc",
+  "section": 492,
+  "source_clock_confirmed": false,
+  "source_contract_identity_confirmed": false,
+  "source_protected_low": null,
+  "source_stop_buffer": null,
+  "source_structural_reference": null,
+  "structural_references": [
+    {
+      "bar_start_et": "2026-10-02T09:35:00-04:00",
+      "observations_after_pivot_confirmation": {
+        "first_equal_touch": null,
+        "first_strict_close": null,
+        "first_strict_wick": null
+      },
+      "observations_from_reference_bar_close": {
+        "10": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": null
+        },
+        "30": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": null
+        },
+        "60": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": null
+        }
+      },
+      "pivot_available_et": "2026-10-02T09:37:00-04:00",
+      "side": "high",
+      "stop_minus_reference_ticks": null,
+      "strict_width_one": true
+    },
+    {
+      "bar_start_et": "2026-10-02T09:37:00-04:00",
+      "observations_after_pivot_confirmation": {
+        "first_equal_touch": null,
+        "first_strict_close": null,
+        "first_strict_wick": "2026-10-02T09:43:00-04:00"
+      },
+      "observations_from_reference_bar_close": {
+        "10": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": "2026-10-02T09:43:00-04:00"
+        },
+        "30": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": "2026-10-02T09:43:00-04:00"
+        },
+        "60": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": "2026-10-02T09:43:00-04:00"
+        }
+      },
+      "pivot_available_et": "2026-10-02T09:39:00-04:00",
+      "side": "high",
+      "stop_minus_reference_ticks": null,
+      "strict_width_one": true
+    },
+    {
+      "bar_start_et": "2026-10-02T09:39:00-04:00",
+      "observations_after_pivot_confirmation": {
+        "first_equal_touch": null,
+        "first_strict_close": null,
+        "first_strict_wick": null
+      },
+      "observations_from_reference_bar_close": {
+        "10": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": null
+        },
+        "30": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": null
+        },
+        "60": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": null
+        }
+      },
+      "pivot_available_et": "2026-10-02T09:41:00-04:00",
+      "side": "low",
+      "stop_minus_reference_ticks": 5,
+      "strict_width_one": true
+    },
+    {
+      "bar_start_et": "2026-10-02T09:41:00-04:00",
+      "observations_after_pivot_confirmation": {
+        "first_equal_touch": null,
+        "first_strict_close": null,
+        "first_strict_wick": null
+      },
+      "observations_from_reference_bar_close": {
+        "10": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": null
+        },
+        "30": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": null
+        },
+        "60": {
+          "first_equal_touch": null,
+          "first_strict_close": null,
+          "first_strict_wick": null
+        }
+      },
+      "pivot_available_et": "2026-10-02T09:43:00-04:00",
+      "side": "low",
+      "stop_minus_reference_ticks": 0,
+      "strict_width_one": true
+    }
+  ],
+  "trade_signals": 0,
+  "visual_anchors": [
+    {
+      "candidate_available_et": "2026-10-02T09:40:00-04:00",
+      "candidate_bar_start_et": "2026-10-02T09:39:00-04:00",
+      "frame_offset": 4,
+      "quote_minus_minute_close_ticks": -1,
+      "quote_within_minute_range": true
+    },
+    {
+      "candidate_available_et": "2026-10-02T09:42:00-04:00",
+      "candidate_bar_start_et": "2026-10-02T09:41:00-04:00",
+      "frame_offset": 10,
+      "quote_minus_minute_close_ticks": 1,
+      "quote_within_minute_range": true
+    },
+    {
+      "candidate_available_et": "2026-10-02T09:43:00-04:00",
+      "candidate_bar_start_et": "2026-10-02T09:42:00-04:00",
+      "frame_offset": 16,
+      "quote_minus_minute_close_ticks": 0,
+      "quote_within_minute_range": true
+    },
+    {
+      "candidate_available_et": "2026-10-02T09:43:00-04:00",
+      "candidate_bar_start_et": "2026-10-02T09:42:00-04:00",
+      "frame_offset": 22,
+      "quote_minus_minute_close_ticks": 0,
+      "quote_within_minute_range": true
+    },
+    {
+      "candidate_available_et": "2026-10-02T09:43:00-04:00",
+      "candidate_bar_start_et": "2026-10-02T09:42:00-04:00",
+      "frame_offset": 28,
+      "quote_minus_minute_close_ticks": 0,
+      "quote_within_minute_range": true
+    },
+    {
+      "candidate_available_et": "2026-10-02T09:43:00-04:00",
+      "candidate_bar_start_et": "2026-10-02T09:42:00-04:00",
+      "frame_offset": 34,
+      "quote_minus_minute_close_ticks": 0,
+      "quote_within_minute_range": true
+    }
+  ],
+  "window": {
+    "candidate_clock_only": true,
+    "cutoff_et": "2026-10-02T09:43:00-04:00",
+    "start_et": "2026-10-02T08:30:00-04:00"
+  }
+}

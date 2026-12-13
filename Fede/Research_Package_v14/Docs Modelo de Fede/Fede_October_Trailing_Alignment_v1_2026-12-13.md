@@ -1,0 +1,7 @@
+# October trailing alignment - section 492
+
+Section492: Oct2 candidate clock 08:30-09:43 ET, 438/438 vendor 10s bars and 146/146 derived 30s bars, 73 complete 1m bars. Exact OHLC parity across all 73 with minute archive; one volume discrepancy at 08:30 (+3 in aggregated 10s), retained rather than silently corrected. Six visual quote anchors within candidate minute ranges, four exact close matches (same 09:42 bar repeated), two +/-1 tick. Candidate 09:35 high not breached through cutoff; 09:37 high first strict wick breach available 09:43, no strict close beyond on 10s/30s/1m. 09:39 and 09:41 strict width-one lows both intact through cutoff; modified stop 5 ticks above former, equal latter. Latest 09:41 pivot confirms exactly at cutoff, no subsequent observation. Neither proves source selection, stop buffer or exact contract/clock. Prior failed full-OHLCV parity guard corrected to separate price parity and report volume discrepancy, not modify raw data. 6/6 focused tests (3 new,3 regression); original queue unchanged. No new acquisition, no orders or replay outcomes. G1/G2 open, V1/V2 unchanged, Fabio paused.
+
+## Disposition
+
+Do not infer that the marked upper line is the actual source break reference. The local high at 09:37 has a wick-only breach; the 09:35 high has none. Distinguish the stop at the latest low from the prior lower pivot. Source contract and exact replay clock are not independently authenticated. Review the precise support-zone and structural anchor against original chart and audio; no automatic trailing rule added.
