@@ -1,0 +1,1260 @@
+{
+  "cases": [
+    {
+      "cutoff_et": "2026-07-31T10:24:00-04:00",
+      "event_id": "2026-07-31|ny_am_0930_1100|prev_week_low|5m|197",
+      "proxy_name": "prev_day_high",
+      "scopes": {
+        "current_session": [
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 26,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T10:06:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T10:07:00-04:00",
+                  "first_intersection": "2026-07-31T10:07:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T10:07:00-04:00",
+                  "first_intersection": "2026-07-31T10:07:00-04:00"
+                }
+              }
+            ],
+            "not_inverted": 1,
+            "not_inverted_far_edge_reached": 1,
+            "not_inverted_opposing_direction": 1,
+            "not_inverted_opposing_without_far_edge": 0,
+            "not_inverted_partial_contact": 0,
+            "not_inverted_without_minute_far_edge": 0,
+            "not_inverted_without_minute_intersection": 0,
+            "timeframe": 1
+          },
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 11,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T09:50:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T09:53:00-04:00",
+                  "first_intersection": "2026-07-31T09:52:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T09:54:00-04:00",
+                  "first_intersection": "2026-07-31T09:52:00-04:00"
+                }
+              }
+            ],
+            "not_inverted": 1,
+            "not_inverted_far_edge_reached": 1,
+            "not_inverted_opposing_direction": 1,
+            "not_inverted_opposing_without_far_edge": 0,
+            "not_inverted_partial_contact": 0,
+            "not_inverted_without_minute_far_edge": 0,
+            "not_inverted_without_minute_intersection": 0,
+            "timeframe": 2
+          },
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 10,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T09:51:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T09:58:00-04:00",
+                  "first_intersection": "2026-07-31T09:52:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T10:00:00-04:00",
+                  "first_intersection": "2026-07-31T09:54:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T10:06:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              }
+            ],
+            "not_inverted": 2,
+            "not_inverted_far_edge_reached": 1,
+            "not_inverted_opposing_direction": 2,
+            "not_inverted_opposing_without_far_edge": 1,
+            "not_inverted_partial_contact": 0,
+            "not_inverted_without_minute_far_edge": 1,
+            "not_inverted_without_minute_intersection": 1,
+            "timeframe": 3
+          },
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 8,
+            "minute_vs_tf_far_edge_difference": 1,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T09:55:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T09:58:00-04:00",
+                  "first_intersection": "2026-07-31T09:58:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T10:00:00-04:00",
+                  "first_intersection": "2026-07-31T10:00:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T10:10:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T10:15:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T10:23:00-04:00",
+                  "first_intersection": "2026-07-31T10:19:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-07-31T10:20:00-04:00"
+                }
+              }
+            ],
+            "not_inverted": 3,
+            "not_inverted_far_edge_reached": 2,
+            "not_inverted_opposing_direction": 3,
+            "not_inverted_opposing_without_far_edge": 1,
+            "not_inverted_partial_contact": 0,
+            "not_inverted_without_minute_far_edge": 1,
+            "not_inverted_without_minute_intersection": 1,
+            "timeframe": 5
+          }
+        ],
+        "six_observed_sessions": [
+          {
+            "far_edge_without_intersection": 2,
+            "geometric": 96,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T10:06:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T10:07:00-04:00",
+                  "first_intersection": "2026-07-31T10:07:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T10:07:00-04:00",
+                  "first_intersection": "2026-07-31T10:07:00-04:00"
+                }
+              }
+            ],
+            "not_inverted": 1,
+            "not_inverted_far_edge_reached": 1,
+            "not_inverted_opposing_direction": 1,
+            "not_inverted_opposing_without_far_edge": 0,
+            "not_inverted_partial_contact": 0,
+            "not_inverted_without_minute_far_edge": 0,
+            "not_inverted_without_minute_intersection": 0,
+            "timeframe": 1
+          },
+          {
+            "far_edge_without_intersection": 5,
+            "geometric": 50,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T09:50:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T09:53:00-04:00",
+                  "first_intersection": "2026-07-31T09:52:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T09:54:00-04:00",
+                  "first_intersection": "2026-07-31T09:52:00-04:00"
+                }
+              }
+            ],
+            "not_inverted": 1,
+            "not_inverted_far_edge_reached": 1,
+            "not_inverted_opposing_direction": 1,
+            "not_inverted_opposing_without_far_edge": 0,
+            "not_inverted_partial_contact": 0,
+            "not_inverted_without_minute_far_edge": 0,
+            "not_inverted_without_minute_intersection": 0,
+            "timeframe": 2
+          },
+          {
+            "far_edge_without_intersection": 3,
+            "geometric": 40,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T09:51:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T09:58:00-04:00",
+                  "first_intersection": "2026-07-31T09:52:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T10:00:00-04:00",
+                  "first_intersection": "2026-07-31T09:54:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T10:06:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              }
+            ],
+            "not_inverted": 2,
+            "not_inverted_far_edge_reached": 1,
+            "not_inverted_opposing_direction": 2,
+            "not_inverted_opposing_without_far_edge": 1,
+            "not_inverted_partial_contact": 0,
+            "not_inverted_without_minute_far_edge": 1,
+            "not_inverted_without_minute_intersection": 1,
+            "timeframe": 3
+          },
+          {
+            "far_edge_without_intersection": 3,
+            "geometric": 27,
+            "minute_vs_tf_far_edge_difference": 1,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T09:55:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T09:58:00-04:00",
+                  "first_intersection": "2026-07-31T09:58:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T10:00:00-04:00",
+                  "first_intersection": "2026-07-31T10:00:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T10:10:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-07-31T10:15:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-07-31T10:23:00-04:00",
+                  "first_intersection": "2026-07-31T10:19:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-07-31T10:20:00-04:00"
+                }
+              }
+            ],
+            "not_inverted": 3,
+            "not_inverted_far_edge_reached": 2,
+            "not_inverted_opposing_direction": 3,
+            "not_inverted_opposing_without_far_edge": 1,
+            "not_inverted_partial_contact": 0,
+            "not_inverted_without_minute_far_edge": 1,
+            "not_inverted_without_minute_intersection": 1,
+            "timeframe": 5
+          }
+        ]
+      },
+      "source_clear_path": null,
+      "source_target": null,
+      "source_timeframe": null
+    },
+    {
+      "cutoff_et": "2026-10-14T08:47:00-04:00",
+      "event_id": "2026-10-14|asia_0800_0930|prev_day_low|1m|886",
+      "proxy_name": "prev_day_high",
+      "scopes": {
+        "current_session": [
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 181,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T00:36:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:57:00-04:00",
+                  "first_intersection": "2026-10-14T00:57:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:57:00-04:00",
+                  "first_intersection": "2026-10-14T00:57:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T01:01:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T01:02:00-04:00",
+                  "first_intersection": "2026-10-14T01:02:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T01:02:00-04:00",
+                  "first_intersection": "2026-10-14T01:02:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T04:25:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:32:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:33:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:33:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:35:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              }
+            ],
+            "not_inverted": 5,
+            "not_inverted_far_edge_reached": 3,
+            "not_inverted_opposing_direction": 5,
+            "not_inverted_opposing_without_far_edge": 2,
+            "not_inverted_partial_contact": 1,
+            "not_inverted_without_minute_far_edge": 2,
+            "not_inverted_without_minute_intersection": 1,
+            "timeframe": 1
+          },
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 80,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T00:16:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:31:00-04:00",
+                  "first_intersection": "2026-10-14T00:23:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:32:00-04:00",
+                  "first_intersection": "2026-10-14T00:24:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T00:38:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:56:00-04:00",
+                  "first_intersection": "2026-10-14T00:52:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:56:00-04:00",
+                  "first_intersection": "2026-10-14T00:52:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T01:04:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T01:06:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T01:06:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T04:26:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:34:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:38:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:41:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:42:00-04:00"
+                }
+              }
+            ],
+            "not_inverted": 6,
+            "not_inverted_far_edge_reached": 3,
+            "not_inverted_opposing_direction": 6,
+            "not_inverted_opposing_without_far_edge": 3,
+            "not_inverted_partial_contact": 2,
+            "not_inverted_without_minute_far_edge": 3,
+            "not_inverted_without_minute_intersection": 1,
+            "timeframe": 2
+          },
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 59,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T00:18:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:31:00-04:00",
+                  "first_intersection": "2026-10-14T00:21:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:33:00-04:00",
+                  "first_intersection": "2026-10-14T00:21:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T01:06:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T01:08:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T01:09:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T04:27:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:36:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:39:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:41:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:42:00-04:00"
+                }
+              }
+            ],
+            "not_inverted": 5,
+            "not_inverted_far_edge_reached": 2,
+            "not_inverted_opposing_direction": 5,
+            "not_inverted_opposing_without_far_edge": 3,
+            "not_inverted_partial_contact": 2,
+            "not_inverted_without_minute_far_edge": 3,
+            "not_inverted_without_minute_intersection": 1,
+            "timeframe": 3
+          },
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 39,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T01:10:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T04:11:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T04:15:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T04:30:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T04:31:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T04:35:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:40:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              }
+            ],
+            "not_inverted": 3,
+            "not_inverted_far_edge_reached": 1,
+            "not_inverted_opposing_direction": 3,
+            "not_inverted_opposing_without_far_edge": 2,
+            "not_inverted_partial_contact": 1,
+            "not_inverted_without_minute_far_edge": 2,
+            "not_inverted_without_minute_intersection": 1,
+            "timeframe": 5
+          }
+        ],
+        "six_observed_sessions": [
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 518,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-12T18:28:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-12T18:31:00-04:00",
+                  "first_intersection": "2026-10-12T18:29:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-12T18:31:00-04:00",
+                  "first_intersection": "2026-10-12T18:29:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-12T18:51:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-12T18:52:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-12T18:52:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T00:36:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:57:00-04:00",
+                  "first_intersection": "2026-10-14T00:57:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:57:00-04:00",
+                  "first_intersection": "2026-10-14T00:57:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T01:01:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T01:02:00-04:00",
+                  "first_intersection": "2026-10-14T01:02:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T01:02:00-04:00",
+                  "first_intersection": "2026-10-14T01:02:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T04:25:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:32:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:33:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:33:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:35:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              }
+            ],
+            "not_inverted": 7,
+            "not_inverted_far_edge_reached": 4,
+            "not_inverted_opposing_direction": 7,
+            "not_inverted_opposing_without_far_edge": 3,
+            "not_inverted_partial_contact": 2,
+            "not_inverted_without_minute_far_edge": 3,
+            "not_inverted_without_minute_intersection": 1,
+            "timeframe": 1
+          },
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 248,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-12T18:30:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-12T18:31:00-04:00",
+                  "first_intersection": "2026-10-12T18:31:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-12T18:32:00-04:00",
+                  "first_intersection": "2026-10-12T18:32:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-12T18:50:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-12T18:52:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-13T23:21:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-13T23:22:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T00:16:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:31:00-04:00",
+                  "first_intersection": "2026-10-14T00:23:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:32:00-04:00",
+                  "first_intersection": "2026-10-14T00:24:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T00:38:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:56:00-04:00",
+                  "first_intersection": "2026-10-14T00:52:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:56:00-04:00",
+                  "first_intersection": "2026-10-14T00:52:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T01:04:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T01:06:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T01:06:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T04:26:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:34:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:38:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:41:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:42:00-04:00"
+                }
+              }
+            ],
+            "not_inverted": 9,
+            "not_inverted_far_edge_reached": 4,
+            "not_inverted_opposing_direction": 9,
+            "not_inverted_opposing_without_far_edge": 5,
+            "not_inverted_partial_contact": 3,
+            "not_inverted_without_minute_far_edge": 5,
+            "not_inverted_without_minute_intersection": 2,
+            "timeframe": 2
+          },
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 168,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-12T18:54:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-13T23:21:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-13T23:21:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T00:18:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:31:00-04:00",
+                  "first_intersection": "2026-10-14T00:21:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T00:33:00-04:00",
+                  "first_intersection": "2026-10-14T00:21:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T01:06:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T01:08:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T01:09:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T04:27:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T08:30:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:36:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:39:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:41:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T08:42:00-04:00"
+                }
+              }
+            ],
+            "not_inverted": 6,
+            "not_inverted_far_edge_reached": 2,
+            "not_inverted_opposing_direction": 6,
+            "not_inverted_opposing_without_far_edge": 4,
+            "not_inverted_partial_contact": 3,
+            "not_inverted_without_minute_far_edge": 4,
+            "not_inverted_without_minute_intersection": 1,
+            "timeframe": 3
+          },
+          {
+            "far_edge_without_intersection": 0,
+            "geometric": 108,
+            "minute_vs_tf_far_edge_difference": 0,
+            "non_inverted_zones": [
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-12T13:00:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-12T15:36:00-04:00",
+                  "first_intersection": "2026-10-12T13:06:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-12T15:40:00-04:00",
+                  "first_intersection": "2026-10-12T13:10:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-12T18:55:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-13T23:21:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-13T23:25:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-12T19:00:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-13T23:17:00-04:00",
+                  "first_intersection": "2026-10-13T23:15:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-13T23:20:00-04:00",
+                  "first_intersection": "2026-10-13T23:15:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T01:10:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T04:11:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": "2026-10-14T04:15:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T04:30:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T04:31:00-04:00"
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": "2026-10-14T08:30:00-04:00",
+                  "first_intersection": "2026-10-14T04:35:00-04:00"
+                }
+              },
+              {
+                "direction": "bearish",
+                "first_strict_inversion_et": null,
+                "formed_et": "2026-10-14T08:40:00-04:00",
+                "minute": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                },
+                "source_clear": null,
+                "timeframe_observation": {
+                  "far_edge_without_intersection": false,
+                  "first_far_edge": null,
+                  "first_intersection": null
+                }
+              }
+            ],
+            "not_inverted": 6,
+            "not_inverted_far_edge_reached": 3,
+            "not_inverted_opposing_direction": 6,
+            "not_inverted_opposing_without_far_edge": 3,
+            "not_inverted_partial_contact": 2,
+            "not_inverted_without_minute_far_edge": 3,
+            "not_inverted_without_minute_intersection": 1,
+            "timeframe": 5
+          }
+        ]
+      },
+      "source_clear_path": null,
+      "source_target": null,
+      "source_timeframe": null
+    }
+  ],
+  "limitations": [
+    "Historical 2025 checklist describes one unique clear FVG; exact lifecycle and history scope not established.",
+    "Far-edge threshold is inclusive, not proof of executed fill. Intersection and far-edge clocks are separate; gap-through may skip intersection.",
+    "Strict inversion on completed FVG timeframe; minute observations may include a partial higher-timeframe tail.",
+    "No target selected, no visual clarity certified, no 2026 gate added. No postdecision data or native authentication."
+  ],
+  "live_orders": 0,
+  "parent_sha256": "574612fde73b5d7963404f0df85a4a627d42f3ec493c2883b2c246e8e24d3f51",
+  "section": 486,
+  "source_clear_paths_selected": 0,
+  "source_review_sha256": "27469f38a19460513e61bb9ef65afbcd2337502b57c8f21f980418b4a5680597",
+  "trade_signals": 0
+}
