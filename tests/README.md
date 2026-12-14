@@ -9,3 +9,12 @@ The target test layout is organized by shared, Fede, Fabio, Hybrid and smoke-tes
 - `tests/shared/test_audit_report_references.py`: thirteen synthetic cases for exact/basename/dynamic references, HTML/Markdown relative links, missing assets, external links and JavaScript/CSS asset paths.
 
 These are test cases added to the repository, not verified passes. Neither suite has been executed on the canonical workstation.
+
+
+## Static discovery review
+
+The current tree contains 590 Python files named test*.py: 556 at the repository root, two under the package-marked tests/shared/ directory, and 32 in Fede archival directories without __init__.py markers. The filename/package structure suggests 558 ordinary unittest discovery candidates, but this is not a verified runtime count.
+
+No root pytest.ini, pyproject.toml, setup.cfg, tox.ini, setup.py or conftest.py was found, and the observed requirements lock does not list pytest. The exact current runner command and baseline remain to be confirmed on the canonical workstation. Historical test totals are not the current baseline.
+
+See [the test discovery and migration review](../docs/architecture/TEST_DISCOVERY_MIGRATION_REVIEW_2026-12-14.md) before moving tests.
