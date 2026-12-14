@@ -299,11 +299,10 @@ def resolve_report_reference(
     reference_path = unquote(parsed.path).replace("\\", "/")
     if not reference_path or reference_path.endswith("/"):
         return None
-    if reference_path.startswith("reports/"):
-        return None
-
     if reference_path.startswith("/"):
         candidate = root / reference_path.lstrip("/")
+    elif reference_path.startswith("reports/"):
+        candidate = root / reference_path
     else:
         candidate = (root / source_relative).parent / reference_path
 
@@ -368,6 +367,11 @@ def text_references(
                 )
 
         for match in REPORT_PATH.finditer(line):
+            if any(
+                match.start() < end and match.end() > start
+                for start, end in exact_spans
+            ):
+                continue
             token = normalize_path(match.group(0))
             exact_spans.append(match.span())
             if token in report_set:
