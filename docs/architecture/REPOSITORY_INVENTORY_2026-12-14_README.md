@@ -19,7 +19,7 @@ This catalog includes every tracked Git blob in the branch snapshot except this 
 - Research files: 6.
 - Package scaffold files: 13.
 - Test scaffold files: 12.
-- Additional test-suite files: 2 focused regression suites for the Python dependency and report-reference auditors, with 12 synthetic test cases total (not yet executed).
+- Additional test-suite files: 2 focused regression suites for the Python dependency and report-reference auditors, with 17 synthetic test cases total (not yet executed).
 
 The root compatibility files are intentionally retained for now. The Python modules, tests, Markdown reference stubs and CMD/PS1 forwarding wrappers have not been removed merely to reduce the root count.
 
