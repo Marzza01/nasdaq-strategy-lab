@@ -238,6 +238,73 @@ class CompleteTests(unittest.TestCase):
                 self.assertIsNone(displayed["selected_model"])
                 self.assertFalse(displayed["execution_authorized"])
 
+    def test_verified_export_rejects_stale_manifest_or_review(self):
+        from unittest.mock import Mock
+        for failure in ("optional_changed","missing_digest","missing_file","malformed",
+            "base_changed","complete_changed","replay_error"):
+            with self.subTest(failure=failure),TemporaryDirectory() as tmp:
+                p=Path(tmp);path=p/"manifest.json";dest=p/"verified.json"
+                manifest=dict(ledger={},dossiers=dict(M1=None,M2=None,M3=None),
+                    scenario_adjudications={"synthetic":True})
+                path.write_text(canonical(manifest),encoding="utf-8")
+                panel=AugustSessionPanel.__new__(AugustSessionPanel)
+                panel.path=path;panel.result={"review_sha256":"parent"}
+                panel.complete_result=dict(session_review=panel.result,scenario_precedence={"status":"original"})
+                panel.request_digest=digest(manifest)
+                panel.diagnostic=panel.m1_diagnostic=panel.m3_diagnostic={"old":True}
+                panel.status=Mock();panel.ui=Mock();panel.output=object()
+                replayed=deepcopy(panel.complete_result)
+                if failure=="optional_changed":
+                    altered=deepcopy(manifest);altered["scenario_adjudications"]["synthetic"]=False
+                    path.write_text(canonical(altered),encoding="utf-8")
+                elif failure=="missing_digest":panel.request_digest=None
+                elif failure=="missing_file":path.unlink()
+                elif failure=="malformed":path.write_text("{",encoding="utf-8")
+                elif failure=="base_changed":replayed["session_review"]["review_sha256"]="new"
+                elif failure=="complete_changed":replayed["scenario_precedence"]["status"]="new"
+                with patch("fede_august_session_panel423.run_request",return_value=replayed,
+                    side_effect=ValueError("synthetic replay failure") if failure=="replay_error" else None) as replay:
+                    with self.assertRaises(FileNotFoundError if failure=="missing_file" else ValueError):
+                        panel.export_path(dest)
+                    if failure in ("optional_changed","missing_digest","missing_file","malformed"):
+                        replay.assert_not_called()
+                    else:replay.assert_called_once_with(manifest,base_dir=p,include_complete=True)
+                for field in ("result","complete_result","request_digest","diagnostic","m1_diagnostic","m3_diagnostic"):
+                    self.assertIsNone(getattr(panel,field),field)
+                self.assertFalse(dest.exists())
+                panel.ui.put.assert_called_once_with(panel.output,"")
+                with self.assertRaisesRegex(ValueError,"No hay revision conjunta vigente"):
+                    panel.export_path(dest)
+
+    def test_verified_export_preserves_valid_review_and_destination(self):
+        from unittest.mock import Mock
+        for complete in (False,True):
+            with self.subTest(complete=complete),TemporaryDirectory() as tmp:
+                p=Path(tmp);path=p/"manifest.json";dest=p/"verified.json"
+                manifest=dict(ledger={},dossiers=dict(M1=None,M2=None,M3=None))
+                if complete:manifest["scenario_adjudications"]={"synthetic":True}
+                path.write_text(canonical(manifest),encoding="utf-8")
+                panel=AugustSessionPanel.__new__(AugustSessionPanel)
+                panel.path=path;parent={"review_sha256":"parent"};panel.result=parent
+                panel.complete_result=dict(session_review=parent,scenario_precedence={"status":"original"}) if complete else None
+                panel.request_digest=digest(manifest)
+                panel.diagnostic=panel.m1_diagnostic=panel.m3_diagnostic={"valid":True}
+                panel.status=Mock();panel.ui=Mock();panel.output=object()
+                with patch("fede_august_session_panel423.run_request",
+                    return_value=panel.complete_result if complete else parent) as replay:
+                    self.assertEqual(panel.export_path(dest),parent)
+                    original=dest.read_bytes()
+                    self.assertEqual(json.loads(original),parent)
+                    with self.assertRaises(FileExistsError):panel.export_path(dest)
+                    self.assertEqual(replay.call_count,2)
+                    replay.assert_called_with(manifest,base_dir=p,include_complete=complete)
+                self.assertEqual(dest.read_bytes(),original)
+                self.assertEqual(panel.result,parent)
+                self.assertEqual(panel.request_digest,digest(manifest))
+                self.assertEqual(panel.diagnostic,{"valid":True})
+                panel.status.set.assert_not_called()
+                panel.ui.put.assert_not_called()
+
     def test_m3_missing_and_synthetic(self):
         for q in [missing_request(),*(packet for _,packet in synthetic_requests())]:
             with TemporaryDirectory() as tmp:
