@@ -78,7 +78,24 @@ class ReportReferenceAuditTests(unittest.TestCase):
         ]
         self.assertEqual({row["reference_kind"] for row in matches}, {"exact_path", "basename"})
 
-    def test_duplicate_basenames_are_low_confidence_candidates(self) -> None:
+    def test_python_docstring_basename_references_use_actual_line(self) -> None:
+        (self.root / "src" / "documentation.py").write_text(
+            '"""Generated evidence\\nresult.json\\n"""\\n',
+            encoding="utf-8",
+        )
+
+        _, rows = self.run_audit()
+
+        matches = [
+            row for row in rows
+            if row["source_path"] == "src/documentation.py"
+            and row["reference_kind"] == "basename"
+        ]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["line"], "2")
+        self.assertEqual(matches[0]["report_path"], "reports/nested/result.json")
+
+    def test_duplicate_basenames_are_low_confidence_candidates(self) -> None
         (self.root / "reports" / "other").mkdir()
         (self.root / "reports" / "other" / "result.json").write_text(
             '{"other": true}\n', encoding="utf-8"
