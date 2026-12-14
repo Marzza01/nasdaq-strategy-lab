@@ -1,4 +1,4 @@
-> Current project state (2026-12-07): see CONTINUITY.md and docs/reference/fede/FEDE_CONTINUIDAD_2026-12-07.md. Dated status sections below are retained as historical research snapshots and may be superseded by later evidence.
+> Current Fede status: see GitHub Issue #1 (latest master checkpoint). Repository reorganization: see GitHub Issue #2 and branch `chore/repository-reorganization`. Historical dated sections below are research snapshots, not the current status.
 
 - Execution acceleration protocol: docs/reference/methodology/METHODOLOGY_EXECUTION_ACCELERATION_2026-12-04.md (Fede -> Fabio -> Mixed; max two active tasks; preserve queued evidence; checkpoint and commit each bounded work block).
 - Fabio NASDAQ Effort: docs/reference/fabio/FABIO_NASDAQ_EFFORT_NAME_RECONCILIATION_2026-12-04.md keeps the IQCapital label, vendor Deep-M Effort (NQ) and My Signature Deep Effort separate until an alias/version mapping is verified.
@@ -44,7 +44,7 @@ The complete Bootcamp ZIP and original v14 ZIP are versioned here. Extracted VTT
 - Fabio ES profile extension: docs/reference/fabio/FABIO_ES_AUCTION_PROFILE_OBSERVATION_2026-12-04.md records a separate one-session ES auction/profile observation; it does not validate the Nasdaq drift model or infer acceptance.
 - Fede 2026 scenario precedence: docs/reference/fede/FEDE_2026_SCENARIO_PRECEDENCE_GATE_2026-12-04.md encodes the manual M1 ? M2 ? M3 fallback order without generating entries.
 - Fabio Candle Profile: docs/reference/fabio/FABIO_CANDLE_PROFILE_SCALP_REVIEW_2026-12-04.md adds a source-bounded NQ-only 1m/5m three-way alignment and conflict audit; candidates remain manual review only.
-## Current verified status - 2026-12-04
+## Historical verified status - 2026-12-04 (superseded by GitHub Issue #1)
 
 This section supersedes older dated status summaries; historical diagnostics below
 are retained as history.
