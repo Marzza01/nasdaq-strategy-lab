@@ -97,7 +97,8 @@ def review(*,ledger_inputs,stores,selection,verified_rows=None):
     if set(selection)!=set(MODELS) or set(stores)!=set(MODELS):raise ValueError("Explicit three model slots required")
     cut=clock(ledger_inputs["as_of"]);budget=review_budget(**ledger_inputs);safe(budget)
     states=budget["ledger"]["model_states"]
-    blockers=list(budget["blockers"]);cases={}
+    blockers=list(budget["blockers"]);cases={};prefixes={}
+    multi=sum(h is not None for h in selection.values())>1
     for m in MODELS:
         h=selection[m]
         if h is None:
@@ -105,7 +106,11 @@ def review(*,ledger_inputs,stores,selection,verified_rows=None):
             if states[m]=="available":blockers.append(m+":available_without_dossier")
             continue
         if stores[m] is None:raise ValueError("Selected review requires its store")
-        c=collect(m,stores[m],h,cut,verified_rows=None if verified_rows is None else verified_rows[m]);cases[m]=c
+        rows=stores[m].history() if verified_rows is None else verified_rows[m]
+        c=collect(m,stores[m],h,cut,verified_rows=rows);cases[m]=c
+        if multi:
+            from fede_august_session_market_consistency import extract
+            prefixes[m]=extract(m,stores[m],find(rows,h))
         if c["opportunity_states"] is not None and c["opportunity_states"]!=states:
             blockers.append(m+":opportunity_declarations_conflict_with_session")
         if c["declared_budget"] is not None and c["declared_budget"]!=budget:
@@ -122,6 +127,12 @@ def review(*,ledger_inputs,stores,selection,verified_rows=None):
     identities={(c["instrument"],c["feed_id"]) for c in cases.values() if c is not None}
     if any(i is None or f is None for i,f in identities):blockers.append("dossier_market_identity_unresolved")
     if len(identities)>1:blockers.append("dossier_market_identity_conflict")
+    market={}
+    if multi:
+        from fede_august_session_market_consistency import reconcile
+        consistency=reconcile(cases,prefixes)
+        blockers.extend(consistency["blockers"])
+        market["market_consistency"]=consistency
     active=[m for m in MODELS if states[m]=="available"]
     # No automatic choice, and no inferred absence of an earlier setup.
     if len(active)!=1:blockers.append("single_available_model_not_established")
@@ -131,7 +142,7 @@ def review(*,ledger_inputs,stores,selection,verified_rows=None):
         session=budget["ledger"]["session"],budget_review=budget,cases=cases,available_models=active,
         blockers=list(dict.fromkeys(blockers)),comparison_ready=not blockers,
         selected_model=None,source_model_certified=False,account_authenticated=False,provider_authenticated=False,
-        independent_store_snapshots=True,atomic_cross_store_snapshot=False,execution_authorized=False,trade_signal=False,backtest_trade=False,live_order=False)
+        independent_store_snapshots=True,atomic_cross_store_snapshot=False,execution_authorized=False,trade_signal=False,backtest_trade=False,live_order=False,**market)
     return dict(out,review_sha256=digest(out))
 
 def decode_ledger(q):

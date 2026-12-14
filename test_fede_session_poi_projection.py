@@ -110,6 +110,14 @@ class SessionPOITests(unittest.TestCase):
         for model,h in (("M1",f.comparison["review_sha256"]),("M2",r2["review_sha256"]),("M3",r3["review_sha256"])):
             self.assertEqual(shown["models"][model]["poi_selection"]["review_sha256"],h)
             self.assertEqual(result["cases"][model]["poi_selection"]["review_sha256"],h)
+        market=result["market_consistency"]
+        self.assertEqual(shown["market_consistency"],market)
+        self.assertEqual(market["status"],"conflict_or_unresolved")
+        self.assertEqual(len(market["pairs"]),3)
+        for pair in market["pairs"]:
+            self.assertEqual(pair["cadences"]["60"]["status"],"conflict")
+            self.assertGreater(pair["cadences"]["60"]["mismatch_bars"],0)
+        self.assertTrue(all(b in result["blockers"] for b in market["blockers"]))
         self.assertFalse(shown["execution_authorized"])
         self.assertIsNone(shown["selected_model"])
         self.assertFalse(shown["comparison_ready"])

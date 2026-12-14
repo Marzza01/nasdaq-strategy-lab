@@ -221,6 +221,8 @@ def project_scenario_precedence(base,inputs,block):
         budget_block="applicable_budget_unresolved"
     elif review["selected_scenario_for_manual_review"] is not None and (schedule["phase"]!="operating_window" or schedule["source_window"]!=expected_window):
         budget_block="outside_half_open_operating_window"
+    if budget_block is None and base.get("market_consistency",{}).get("blockers") and review["selected_scenario_for_manual_review"] is not None:
+        budget_block="market_prefix_consistency_unresolved"
     if budget_block is not None:
         review.update(status=budget_block,selected_scenario_for_manual_review=None,
                       m3_no_entry_fallback_satisfied=False,m3_after_missed_requires_adjudication=False)

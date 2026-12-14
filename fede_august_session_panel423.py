@@ -91,7 +91,8 @@ class AugustSessionPanel:
             comparison_ready=r["comparison_ready"],selected_model=None,execution_authorized=False,
             atomic_cross_store_snapshot=False,review_sha256=r["review_sha256"],
             position_lifecycle=self.position_lifecycle_summary(),
-            scenario_precedence=self.scenario_precedence_summary()))
+            scenario_precedence=self.scenario_precedence_summary(),
+            **({"market_consistency":r["market_consistency"]} if "market_consistency" in r else {})))
     def position_lifecycle_summary(self):
         if self.complete_result is None:return None
         item=self.complete_result.get("position_lifecycle")
