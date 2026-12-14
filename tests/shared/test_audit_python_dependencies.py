@@ -169,5 +169,35 @@ class PythonDependencyAuditTests(unittest.TestCase):
                 ("joinpath", "'review.json'"),
             }.issubset(components))
 
+    def test_pathlib_division_records_literal_and_dynamic_components(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory) / "repository"
+            root.mkdir()
+            (root / "path_division_sample.py").write_text(
+                "from pathlib import Path\\n"
+                "def build(instrument):\\n"
+                "    return Path(__file__).resolve().parent / 'data' / 'MNQ' / f'{instrument}.parquet'\\n",
+                encoding="utf-8",
+            )
+
+            _, output = self.run_audit(root)
+
+            with (output / "python_path_references.csv").open(
+                encoding="utf-8-sig", newline=""
+            ) as stream:
+                rows = list(csv.DictReader(stream))
+
+            components = {
+                row["path_expression"]
+                for row in rows
+                if row["path"] == "path_division_sample.py"
+                and row["pattern"] == "path_division"
+            }
+            self.assertTrue({
+                "'data'",
+                "'MNQ'",
+                "f'{instrument}.parquet'",
+            }.issubset(components))
+
 if __name__ == "__main__":
     unittest.main()
