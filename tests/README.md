@@ -66,3 +66,7 @@ The complete static partition now identifies 29 of 63 methods that require the u
 ### Seventh experimental batch — historical bias
 
 Two original historical-bias suites moved intact to `tests/fede/`. Seven exact files in an isolated Linux fixture: 18/18 methods before and after relocation, tests-only discovery and combined canonical invocation; same normalized identities. Legacy root names fail intentionally. Production modules remain at root, no methodology changes. Full caller and Windows regression remain pending. Do not merge.
+
+### Eighth experimental batch — historical production imports
+
+Two historical implementation files moved intact to `src/nasdaq_strategy_lab/fede/historical/` with root compatibility aliases. Combined 17-original-file fixture plus two aliases, Linux Python 3.13.5: root discovery before/after and tests-only discovery each 46/46; identical unique IDs; four independent module identity/import-order checks passed. No new distinct methods counted. Full consumer audit and native Windows regression pending. Do not merge.

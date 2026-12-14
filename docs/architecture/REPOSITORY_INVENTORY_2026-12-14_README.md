@@ -75,3 +75,5 @@ Fifth experimental batch: one exact-blob reference geometry test relocation. 3,8
 Sixth experimental batch: one exact-blob FVG mitigation test relocation. 3,876 tracked blobs / 3,874 catalogued rows; root 1,278. Six original methods pass in isolation before/after; combined three-suite fixture passes 28 distinct methods. No production modification. Full validation pending.
 
 Seventh experimental batch: two exact-blob historical bias test relocations. 3,876 tracked blobs / 3,874 catalogued rows; root 1,276. Eighteen distinct original methods pass in isolated before/after fixture. Full validation pending.
+
+Eighth experimental batch: two exact-blob historical production relocations with root aliases retained. 3,878 tracked blobs / 3,876 catalogued rows; root remains 1,276. Combined 46-method isolated regression passed before/after; full validation pending.
