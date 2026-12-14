@@ -1,0 +1,76 @@
+{
+  "section": 536,
+  "check": "FEDE-POSITION-ECON-01",
+  "scope": "supplied single-entry MNQ position economics and session-budget lifecycle; no automatic stop or partial-exit rules",
+  "tested_commit": "6d23f165859699918c22a7aaf854a88bfb74bc29",
+  "baseline_commit": "6a8520003c27fc533c268e595c0e449a401f68a9",
+  "platform": "Windows x64",
+  "python": "3.14.10",
+  "dependencies": {
+    "tzdata": "2026.6",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1"
+  },
+  "checkout": "isolated temporary sparse checkout; dependencies installed locally to temporary test directory",
+  "baseline": {
+    "tests": 119,
+    "passed": 114,
+    "failures": 5,
+    "errors": 0
+  },
+  "section535": {
+    "tests": 140,
+    "passed": 135,
+    "failures": 5,
+    "errors": 0
+  },
+  "with_acceptance": {
+    "tests": 143,
+    "passed": 138,
+    "failures": 5,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_acceptance_tests": {
+    "file": "test_fede_position_economics_acceptance.py",
+    "git_blob": "d236b0bc0f983e352965af5bba5680f798e8d0eb",
+    "passed": 3,
+    "failures": 0
+  },
+  "unchanged_failed_test_ids": [
+    "test_fede_day17_19_execution_review.Day17Day19ExecutionTests.test_reproduce_inventory",
+    "test_fede_2026_position_management_review.PositionTests.test_no_mutation_or_source_promotion",
+    "test_fede_2026_risk_position_review.RiskTests.test_manifest_and_immutability",
+    "test_fede_2026_position_budget_lifecycle.LifecycleTests.test_report_and_immutability",
+    "test_fede_2026_bound_context_review.ContextTests.test_input_not_mutated_and_manifest"
+  ],
+  "report_differences": {
+    "baseline_and_current": "All five report comparisons differed only in input_hashes/tool_hashes; no nonhash field differed.",
+    "windows_core_autocrlf": true,
+    "additional_current_hash_drift": [
+      "fede_b2026_execution_spec.py",
+      "fede_day17_19_execution_review.py",
+      "fede_2026_risk_position_review.py"
+    ],
+    "historical_reports_modified": false
+  },
+  "checks": [
+    "Exact realized and residual economics propagate through actual position, risk and budget lifecycle modules.",
+    "Stop remains unchanged until supplied amendment acknowledgement.",
+    "Flat position does not project a residual exit; closure reason is reported, not inferred.",
+    "Both sides reconcile symmetrically.",
+    "Unlinked supplied entry still consumes session slot; no reentry or execution authority."
+  ],
+  "tracked_worktree_diff": 0,
+  "staged_diff": 0,
+  "limitations": [
+    "The five baseline hash failures remain open and were not skipped or suppressed.",
+    "This is a focused regression across 16 suites, not whole-repository validation.",
+    "No broker records authenticated; no source stop or partial schedule confirmed.",
+    "Synthetic supplied fills are not historical trades."
+  ],
+  "source_rules_promoted": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}
