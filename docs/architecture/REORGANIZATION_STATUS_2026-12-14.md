@@ -112,3 +112,11 @@ The 67 nested files divide into 34 test-named files and 33 other Python files:
 - No nested Python file is moved by this review.
 - Keep active Fede reference tools, dated Addenda, legacy source scripts, audit tooling and package markers in their current locations until their respective compatibility requirements are reviewed.
 - This is a static Git-tree and source-header/path review. It does not execute the auditors or tests and makes no runtime-validation claim.
+
+
+## Navigation and access checkpoint
+
+- Added [the Spanish navigation hub](../navigation/README.md) and seven resource indexes, with 3,540 direct links: 1,081 root Python files, 1,516 reports, 708 Fede source files, and 235 Markdown documents under docs/ at the starting snapshot.
+- All catalog paths were matched to the tracked-file inventory. The root README exposes the new hub. Grouping uses provisional migration/source classifications and does not certify rules.
+- Commit `c84ae65d5551a84e9f4c70769f1328cbd526470c` published eight new Markdown files and updated the root README and inventory. The new tree contains 3,867 tracked blobs, with 3,865 catalog rows and the two self-reference exclusions. All rows were checked against Git tree paths, blob SHAs and byte sizes; zero mismatches. Earlier counts above describe the prior snapshot.
+- User priority: finish repository organization and improve information access before resuming Fede feature development. The isolated Fede integration branch remains intact. No Python module/test or existing report was moved in this checkpoint; dependency and runtime gates remain open.
