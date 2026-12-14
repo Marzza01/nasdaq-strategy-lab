@@ -199,5 +199,39 @@ class PythonDependencyAuditTests(unittest.TestCase):
                 "f'{instrument}.parquet'",
             }.issubset(components))
 
+    def test_pathlib_division_follows_simple_path_assignments(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory) / "repository"
+            root.mkdir()
+            (root / "path_alias_sample.py").write_text(
+                "from pathlib import Path\\n"
+                "ROOT = Path(__file__).resolve().parent\\n"
+                "DATA_DIR = ROOT / 'data'\\n"
+                "def build():\\n"
+                "    return DATA_DIR / 'MNQ' / 'bars.parquet'\\n",
+                encoding="utf-8",
+            )
+
+            _, output = self.run_audit(root)
+
+            with (output / "python_path_references.csv").open(
+                encoding="utf-8-sig", newline=""
+            ) as stream:
+                rows = list(csv.DictReader(stream))
+
+            components = {
+                row["path_expression"]
+                for row in rows
+                if row["path"] == "path_alias_sample.py"
+                and row["pattern"] == "path_division"
+            }
+            self.assertTrue({
+                "ROOT",
+                "'data'",
+                "DATA_DIR",
+                "'MNQ'",
+                "'bars.parquet'",
+            }.issubset(components))
+
 if __name__ == "__main__":
     unittest.main()
