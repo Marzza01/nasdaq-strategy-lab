@@ -30,7 +30,7 @@ class ReportReferenceAuditTests(unittest.TestCase):
         (self.root / "reports" / "nested" / "result.json").write_text(
             '{"ok": true}\n', encoding="utf-8"
         )
-        self.output = self.root / "audit" / "references.csv"
+        self.output = self.root / "reports" / "repository_reorganization" / "references.csv"
 
     def run_audit(self) -> tuple[dict, list[dict[str, str]]]:
         summary = AUDITOR.audit(self.root, self.output)
@@ -43,6 +43,7 @@ class ReportReferenceAuditTests(unittest.TestCase):
             "import pandas as pd\n"
             "pd.read_csv('reports/input.csv')\n"
             "pd.DataFrame().to_csv('reports/output.csv', index=False)\n"
+            "Path('reports/output.csv').write_text('x')\n"
             "with open('reports/output.csv', 'w', encoding='utf-8') as stream:\n"
             "    stream.write('x')\n",
             encoding="utf-8",
@@ -102,7 +103,8 @@ class ReportReferenceAuditTests(unittest.TestCase):
     def test_dynamic_reports_directory_is_not_claimed_as_a_specific_report(self) -> None:
         (self.root / "src" / "dynamic.py").write_text(
             "from pathlib import Path\n"
-            "output = Path('reports') / f'{model}_summary.csv'\n",
+            "output = Path('reports') / f'{model}_summary.csv'\n"
+            "template = f'reports/{model}_summary.csv'\n",
             encoding="utf-8",
         )
 
@@ -111,11 +113,38 @@ class ReportReferenceAuditTests(unittest.TestCase):
         candidates = [
             row for row in rows
             if row["source_path"] == "src/dynamic.py"
-            and row["reference_kind"] == "reports_directory_only"
+            and row["reference_kind"] in {
+                "reports_directory_only", "dynamic_path_template"
+            }
         ]
-        self.assertEqual(len(candidates), 1)
-        self.assertEqual(candidates[0]["report_path"], "")
-        self.assertEqual(candidates[0]["confidence"], "low")
+        self.assertEqual(
+            {row["reference_kind"] for row in candidates},
+            {"reports_directory_only", "dynamic_path_template"},
+        )
+        self.assertTrue(all(row["report_path"] == "" for row in candidates))
+        self.assertTrue(all(row["confidence"] == "low" for row in candidates))
+
+    def test_syntax_error_files_still_receive_textual_reference_scan(self) -> None:
+        (self.root / "src" / "broken.py").write_text(
+            "def broken(:\n    # reports/input.csv\n",
+            encoding="utf-8",
+        )
+
+        summary, rows = self.run_audit()
+
+        self.assertEqual(summary["python_parse_errors"], 1)
+        self.assertTrue(any(
+            row["source_path"] == "src/broken.py"
+            and row["report_path"] == "reports/input.csv"
+            and row["reference_kind"] == "exact_path"
+            for row in rows
+        ))
+
+    def test_report_output_csv_is_not_added_to_its_own_inventory(self) -> None:
+        first = AUDITOR.audit(self.root, self.output)
+        second = AUDITOR.audit(self.root, self.output)
+        self.assertEqual(first["report_files_indexed"], 3)
+        self.assertEqual(second["report_files_indexed"], 3)
 
     def test_report_outputs_and_inventory_catalogs_are_not_scanned_as_consumers(self) -> None:
         (self.root / "reports" / "self_reference.md").write_text(
