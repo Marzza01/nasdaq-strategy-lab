@@ -32,9 +32,6 @@ REPORT_SOURCE_EXTENSIONS = {
     ".html", ".htm", ".js", ".jsx", ".ts", ".tsx", ".css",
     ".ps1", ".cmd", ".bat", ".sh", ".sql", ".xml",
 }
-LINK_SOURCE_EXTENSIONS = {
-    ".html", ".htm", ".md", ".markdown", ".mdx", ".rst", ".css",
-}
 HTML_LINK = re.compile(
     r"""(?:href|src|data|poster|action)\s*=\s*["']([^"']+)["']""",
     re.IGNORECASE,
@@ -293,7 +290,10 @@ def resolve_report_reference(
     if not raw_reference or raw_reference.startswith("#"):
         return None
 
-    parsed = urlsplit(raw_reference)
+    try:
+        parsed = urlsplit(raw_reference)
+    except ValueError:
+        return None
     if parsed.scheme or parsed.netloc:
         return None
     reference_path = unquote(parsed.path).replace("\\", "/")
@@ -425,10 +425,16 @@ def audit(root: Path, output: Path, report_root: Path | None = None) -> dict[str
     scanned = 0
     parsed_python = 0
     python_parse_errors = 0
+    report_source_files_scanned = 0
 
     for path in source_files(root, report_root, output):
         scanned += 1
         relative = path.relative_to(root).as_posix()
+        try:
+            path.resolve().relative_to(report_root)
+            report_source_files_scanned += 1
+        except ValueError:
+            pass
         try:
             content = path.read_text(encoding="utf-8-sig", errors="replace")
         except OSError:
@@ -442,11 +448,13 @@ def audit(root: Path, output: Path, report_root: Path | None = None) -> dict[str
             else:
                 python_parse_errors += 1
                 text_references(
-                    relative, content, report_set, basename_map, rows, seen
+                    relative, content, report_set, basename_map, rows, seen,
+                    root, report_root,
                 )
         else:
             text_references(
-                relative, content, report_set, basename_map, rows, seen
+                relative, content, report_set, basename_map, rows, seen,
+                root, report_root,
             )
 
     output = output.resolve()
@@ -464,6 +472,7 @@ def audit(root: Path, output: Path, report_root: Path | None = None) -> dict[str
     counts: dict[str, int | Path] = {
         "report_files_indexed": len(reports),
         "source_files_scanned": scanned,
+        "report_source_files_scanned": report_source_files_scanned,
         "python_files_parsed": parsed_python,
         "python_parse_errors": python_parse_errors,
         "references_found": len(rows),
@@ -477,6 +486,12 @@ def audit(root: Path, output: Path, report_root: Path | None = None) -> dict[str
         ),
         "dynamic_path_templates": sum(
             row[3] == "dynamic_path_template" for row in rows
+        ),
+        "relative_path_references": sum(
+            row[3] == "relative_path" for row in rows
+        ),
+        "unresolved_relative_paths": sum(
+            row[3] == "unresolved_relative_path" for row in rows
         ),
         "output": output,
     }
