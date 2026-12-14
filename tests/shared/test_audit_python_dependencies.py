@@ -238,11 +238,11 @@ class PythonDependencyAuditTests(unittest.TestCase):
             root = Path(temporary_directory) / "repository"
             root.mkdir()
             (root / "path_origin_sample.py").write_text(
-                "from pathlib import Path\\n"
-                "ROOT = Path.cwd()\\n"
-                "HOME = Path.home()\\n"
-                "def build():\\n"
-                "    return ROOT / 'reports' / 'daily.json', HOME / '.cache'\\n",
+                "from pathlib import Path\n"
+                "ROOT = Path.cwd()\n"
+                "HOME = Path.home()\n"
+                "def build():\n"
+                "    return ROOT / 'reports' / 'daily.json', HOME / '.cache'\n",
                 encoding="utf-8",
             )
 
