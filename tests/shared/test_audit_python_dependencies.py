@@ -267,5 +267,38 @@ class PythonDependencyAuditTests(unittest.TestCase):
                 "'.cache'",
             }.issubset(components))
 
+    def test_pathlib_parents_index_follows_repository_root_assignments(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory) / "repository"
+            root.mkdir()
+            (root / "bootcamp_builder.py").write_text(
+                "from pathlib import Path\n"
+                "ROOT = Path(__file__).resolve().parents[3]\n"
+                "LIB = ROOT / 'Fede' / 'Bootcamp_50_Lessons'\n"
+                "SOURCE_ZIP = ROOT.parent / 'fede_caption_sources.zip'\n",
+                encoding="utf-8",
+            )
+
+            _, output = self.run_audit(root)
+
+            with (output / "python_path_references.csv").open(
+                encoding="utf-8-sig", newline=""
+            ) as stream:
+                rows = list(csv.DictReader(stream))
+
+            components = {
+                row["path_expression"]
+                for row in rows
+                if row["path"] == "bootcamp_builder.py"
+                and row["pattern"] == "path_division"
+            }
+            self.assertTrue({
+                "ROOT",
+                "'Fede'",
+                "'Bootcamp_50_Lessons'",
+                "ROOT.parent",
+                "'fede_caption_sources.zip'",
+            }.issubset(components))
+
 if __name__ == "__main__":
     unittest.main()
