@@ -1,4 +1,5 @@
 import unittest,json
+from fede_review_manifest_integrity import verify_current
 from copy import deepcopy
 from datetime import timedelta
 from fede_2026_position_budget_lifecycle import review,build,PUBLIC
@@ -63,7 +64,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertIn("earlier_opportunity_history_not_preserved",review(**q)["blockers"])
     def test_report_and_immutability(self):
         q=fixture();before=deepcopy(q);review(**q);self.assertEqual(q,before)
-        self.assertEqual(build(),json.loads(PUBLIC.read_text(encoding="utf-8")))
+        verify_current(build,PUBLIC)
     def test_acknowledged_break_even_and_partial(self):
         q=fixture();p=q["risk_inputs"]["position"];ent=p["entry_fill"]["at"]
         def ev(sec,price):

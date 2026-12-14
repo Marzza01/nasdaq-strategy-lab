@@ -1,4 +1,5 @@
 import unittest,json
+from fede_review_manifest_integrity import verify_current
 from datetime import datetime,timedelta,timezone
 from fede_day17_19_execution_review import review_invalidation,review_fills,build,PUBLIC,STOP_KINDS
 T=datetime(2026,8,19,13,47,tzinfo=timezone.utc)
@@ -62,8 +63,7 @@ class Day17Day19ExecutionTests(unittest.TestCase):
         with self.assertRaises(ValueError):review_fills(**q)
 
     def test_reproduce_inventory(self):
-        r=build()
-        self.assertEqual(r,json.loads(PUBLIC.read_text(encoding="utf-8")))
+        r=verify_current(build,PUBLIC)
         self.assertEqual(len(r["coverage"]),8)
         self.assertEqual(r["source_version"],"HISTORICAL_2025_ONLY")
         self.assertFalse(r["source_2026_rule_promoted"])

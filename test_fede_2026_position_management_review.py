@@ -1,4 +1,5 @@
 import unittest,json
+from fede_review_manifest_integrity import verify_current
 from datetime import timedelta
 from copy import deepcopy
 from fede_2026_position_management_review import review,build,PUBLIC
@@ -75,7 +76,7 @@ class PositionTests(unittest.TestCase):
         with self.assertRaises(ValueError):review(**q)
     def test_no_mutation_or_source_promotion(self):
         q=fixture();before=deepcopy(q);review(**q);self.assertEqual(q,before)
-        r=build();self.assertEqual(r,json.loads(PUBLIC.read_text(encoding="utf-8")))
+        r=verify_current(build,PUBLIC)
         self.assertTrue(all(x is None for x in r["actual_event_inputs"].values()))
         self.assertEqual(r["source_rules_promoted"],0)
         self.assertEqual(r["actual_trades_inferred"],0)

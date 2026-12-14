@@ -1,4 +1,5 @@
 import unittest,json
+from fede_review_manifest_integrity import verify_current
 from datetime import timedelta
 from fractions import Fraction
 from copy import deepcopy
@@ -82,5 +83,5 @@ class RiskTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"differs"):reconcile(**q)
     def test_manifest_and_immutability(self):
         q=position_case();before=deepcopy(q);reconcile(**q);self.assertEqual(q,before)
-        r=build();self.assertEqual(r,json.loads(PUBLIC.read_text(encoding="utf-8")))
+        r=verify_current(build,PUBLIC)
         self.assertFalse(r["real_account_data_accessed"])

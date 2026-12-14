@@ -1,4 +1,5 @@
 import unittest,json
+from fede_review_manifest_integrity import verify_current
 from copy import deepcopy
 from datetime import timedelta,timezone
 from fede_2026_bound_context_review import review,context_identity,budget_binding,build,PUBLIC
@@ -84,6 +85,6 @@ class ContextTests(unittest.TestCase):
         self.assertIsNone(r["budget_scope_evidence"])
     def test_input_not_mutated_and_manifest(self):
         p=packet();before=deepcopy(p);review(**p);self.assertEqual(p,before)
-        r=build();self.assertEqual(r,json.loads(PUBLIC.read_text(encoding="utf-8")))
+        r=verify_current(build,PUBLIC)
         self.assertEqual(r["ready_cases"],0)
         self.assertTrue(all(x["candidate_for_manual_review"] is None for x in r["source_cases"].values()))
