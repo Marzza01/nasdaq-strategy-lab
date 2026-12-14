@@ -21,7 +21,7 @@ This directory is the canonical home for repository structure, design decisions,
 
 No file is moved merely because its name suggests a category. Before moving executable code or tests, the migration must account for imports, dynamic imports, CLI execution, `__file__`-relative paths, generated-output paths and test discovery. Source evidence and historical model variants remain distinct from the definitive 2026 Fede methodology.
 
-See [the reorganization plan](REORGANIZATION_PLAN.md), [the current complete tree inventory](REPOSITORY_INVENTORY_2026-12-14.csv), and [the migration destination collision audit](MIGRATION_DESTINATION_COLLISION_AUDIT_2026-12-14.md).
+See [the reorganization plan](REORGANIZATION_PLAN.md), [the current complete tree inventory](REPOSITORY_INVENTORY_2026-12-14.csv), and [the migration destination collision audit](MIGRATION_DESTINATION_COLLISION_AUDIT_2026-12-14.md), and [the static dependency auditor coverage review](STATIC_DEPENDENCY_AUDITOR_REVIEW_2026-12-14.md).
 
 ## Complete inventories
 
