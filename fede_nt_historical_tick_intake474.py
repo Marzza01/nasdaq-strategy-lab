@@ -5,7 +5,7 @@ from pathlib import Path
 from datetime import datetime,timezone
 import re,json
 import pandas as pd
-from fede_2026_m3_subminute_intake import ROOT,DATA,START,CUT,END,SYMBOLS,quarter,vol,hash_file,reconcile
+from fede_2026_m3_subminute_intake import ROOT,DATA,START,CUT,END,SYMBOLS,quarter,vol,hash_file,reconcile,check_volume_sum
 from fede_local_journal_store import canonical,digest
 from fede_local_journal_backup import write_new
 PUBLIC=ROOT/"reports/fede_nt_historical_tick_intake_section474_2026-12-13.json"
@@ -24,6 +24,7 @@ def parse(path,fmt):
             last=t
             rows.append((t,quarter(parts[1]),vol(parts[2])))
     if not rows:raise ValueError("Empty delivery")
+    check_volume_sum(r[2] for r in rows)
     return pd.DataFrame(rows,columns=["timestamp","price","volume"]).set_index("timestamp")
 def buckets(frame,sec):
     if sec not in (15,30,60):raise ValueError("Unsupported cadence")

@@ -29,17 +29,31 @@ def stamp(x):
     if pd.isna(t) or t.tzinfo is None:raise ValueError("Aware timestamp required")
     return t.tz_convert("UTC")
 
-def quarter(x):
-    try:v=Decimal(str(x))*4
-    except InvalidOperation as e:raise ValueError("Invalid price") from e
-    if not v.is_finite() or v<=0 or v!=v.to_integral_value():raise ValueError("Raw quarter-tick price required")
-    return int(v)
+MAX_TICKS=2**53  # exact subsequent tick-to-float price representation
+MAX_VOLUME=2**63-1  # signed int64 aggregation bound
 
-def vol(x):
+def exact_units(x,*,factor,minimum,maximum,message):
+    # Decimal multiplication can round at the current context precision.
+    # Inspect its exact integer ratio instead, before accepting a tick/count.
     try:v=Decimal(str(x))
-    except InvalidOperation as e:raise ValueError("Invalid volume") from e
-    if not v.is_finite() or v<=0 or v!=v.to_integral_value():raise ValueError("Positive integer traded volume required")
-    return int(v)
+    except (InvalidOperation,ValueError,TypeError) as e:raise ValueError(message) from e
+    if not v.is_finite() or not Decimal(minimum)/factor<=v<=Decimal(maximum)/factor:
+        raise ValueError(message)
+    numerator,denominator=v.as_integer_ratio()
+    n,remainder=divmod(numerator*factor,denominator)
+    if remainder or not minimum<=n<=maximum:raise ValueError(message)
+    return n
+
+def quarter(x):
+    return exact_units(x,factor=4,minimum=1,maximum=MAX_TICKS,message="Raw quarter-tick price required")
+
+def vol(x,*,allow_zero=False):
+    return exact_units(x,factor=1,minimum=0 if allow_zero else 1,maximum=MAX_VOLUME,
+                       message="Exact integer traded volume required")
+
+def check_volume_sum(values):
+    # pandas int64 group sums must not wrap into apparently matching volumes.
+    if sum(int(v) for v in values)>MAX_VOLUME:raise ValueError("Total volume exceeds aggregation representation")
 
 def read_normalized(path,symbol,seconds):
     if symbol not in SYMBOLS or type(seconds) is not int or seconds not in (1,10,30):
@@ -57,6 +71,7 @@ def read_normalized(path,symbol,seconds):
             o,h,l,c=(quarter(r[k]) for k in COLS[:4])
             if not l<=min(o,c)<=max(o,c)<=h:raise ValueError("Invalid OHLC")
             rows.append(dict(timestamp=t,open=o,high=h,low=l,close=c,volume=vol(r["volume"])))
+    check_volume_sum(r["volume"] for r in rows)
     return pd.DataFrame(rows,columns=["timestamp",*COLS]).set_index("timestamp")
 
 def aggregate(frame,seconds,bucket):
@@ -70,13 +85,27 @@ def aggregate(frame,seconds,bucket):
 
 def reconcile(frame,baseline):
     """Compare actual observed minute aggregates; no estimated roll adjustment applied."""
-    base=pd.read_csv(baseline)
-    base["timestamp"]=[stamp(t) for t in base.timestamp]
-    base=base.set_index("timestamp").loc[lambda x:(x.index>=START)&(x.index<END),list(COLS)]
+    # Read the baseline as original decimal strings, never inferred floats.
+    # Both feeds are then compared in integer ticks and integer contracts.
+    rows=[]
+    with Path(baseline).open(encoding="utf-8-sig",newline="") as f:
+        reader=csv.DictReader(f)
+        names=reader.fieldnames or []
+        if not {"timestamp",*COLS}<=set(names) or len(names)!=len(set(names)):
+            raise ValueError("Invalid baseline fields")
+        for r in reader:
+            if None in r:raise ValueError("Invalid baseline row")
+            t=stamp(r["timestamp"])
+            if not START<=t<END:continue
+            if t.value%(60*10**9):raise ValueError("Baseline minute off grid")
+            o,h,l,c=(quarter(r[k]) for k in COLS[:4])
+            if not l<=min(o,c)<=max(o,c)<=h:raise ValueError("Invalid baseline OHLC")
+            rows.append(dict(timestamp=t,open=o,high=h,low=l,close=c,volume=vol(r["volume"],allow_zero=True)))
+    base=pd.DataFrame(rows,columns=["timestamp",*COLS]).set_index("timestamp")
     if base.index.duplicated().any():raise ValueError("Duplicate baseline minute")
     j=frame.merge(base,how="inner",left_index=True,right_index=True,suffixes=("_raw","_base"),validate="one_to_one")
     exact=pd.Series(True,index=j.index,dtype=bool)
-    for k in COLS[:4]:exact &= (j[k+"_raw"]/4-j[k+"_base"]).abs()<=1e-9
+    for k in COLS[:4]:exact &= j[k+"_raw"]==j[k+"_base"]
     volume=j.volume_raw==j.volume_base
     full=exact&volume
     return {"baseline_minutes":len(base),"matched_minutes":len(j),
@@ -91,11 +120,12 @@ def audit_csv(*,path,symbol,seconds,provider,delivery_ref,baseline=None):
     frame=read_normalized(path,symbol,seconds)
     half=aggregate(frame,seconds,30);minute=aggregate(frame,seconds,60)
     base=Path(baseline) if baseline is not None else DATA.with_name(SYMBOLS[symbol]+"_1m_sample.csv")
+    bh=hash_file(base)
     checks=reconcile(minute,base)
-    if hash_file(path)!=before:raise ValueError("Input changed during review")
+    if hash_file(path)!=before or hash_file(base)!=bh:raise ValueError("Input changed during review")
     prefix=half[half.index<CUT];expected=230
     result={"raw_contract":symbol,"provider":provider,"delivery_ref":delivery_ref,"input_sha256":before,
-      "baseline_sha256":hash_file(base),"input_seconds":seconds,"observed_input_rows":len(frame),
+      "baseline_sha256":bh,"input_seconds":seconds,"observed_input_rows":len(frame),
       "expected_input_slots":10800//seconds,"observed_30s_buckets":len(half),
       "fully_observed_30s_buckets":int(half.all_slots_present.sum()),
       "observed_30s_prefix_buckets":len(prefix),"fully_observed_30s_prefix_buckets":int(prefix.all_slots_present.sum()),
