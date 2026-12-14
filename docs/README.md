@@ -24,3 +24,11 @@ This folder is the canonical home for repository documentation.
 
 ## Important
 Historical source reviews are not automatically current rules. Keep Fede 2024/2025 material separate from the definitive 2026 methodology. Fabio and Hybrid remain preserved and paused. No raw local market datasets, private media or Git bundles are to be added without a separate distribution review.
+
+## File inventories and migration maps
+
+- [Fede source inventory](architecture/FEDE_SOURCE_INVENTORY_2026-12-14.csv): every tracked file in `Fede/`, with Git blob SHA and byte size.
+- [Full report inventory](architecture/REPORT_FULL_INVENTORY_2026-12-14.csv): all tracked files in `reports/`; current paths are preserved.
+- [Tracked data inventory](architecture/TRACKED_DATA_INVENTORY_2026-12-14.csv): all tracked files under `data/`.
+- [Python migration map](architecture/PYTHON_MIGRATION_MAP_2026-12-13.csv): provisional destinations for root Python files; gated on dependency audit.
+- [Report migration map](architecture/REPORT_MIGRATION_MAP_2026-12-13.csv): provisional destinations for root reports; gated on producer/consumer audit.

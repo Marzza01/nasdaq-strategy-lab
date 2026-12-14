@@ -65,6 +65,13 @@ These are structural counts, not a statement that every file is production code 
 13. Preserve old report paths until every producer and consumer has been updated and verified.
 14. Update README, AGENTS, CONTINUITY and issue tracking only after the corresponding changes are actually verified.
 
+## Additional source/output catalogs
+
+- [x] Generate a complete per-file Fede source inventory, including Git blob SHA and byte size.
+- [x] Generate a complete per-file report inventory across root and nested output folders; no report paths are moved.
+- [x] Generate a tracked-data inventory and document the boundary between tracked metadata and local-only market datasets.
+- [x] Correct v14 GitHub documentation so it accurately states that both the extracted package and its original ZIP are versioned in this repository.
+
 ## Work phases
 
 - [x] Create isolated branch from current `project-main`.

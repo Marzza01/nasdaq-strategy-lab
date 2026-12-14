@@ -22,3 +22,9 @@ This directory is the canonical home for repository structure, design decisions,
 No file is moved merely because its name suggests a category. Before moving executable code or tests, the migration must account for imports, dynamic imports, CLI execution, `__file__`-relative paths, generated-output paths and test discovery. Source evidence and historical model variants remain distinct from the definitive 2026 Fede methodology.
 
 See [the reorganization plan](REORGANIZATION_PLAN.md) and [the complete tree inventory](REPOSITORY_INVENTORY_2026-12-13.csv).
+
+## Complete inventories
+
+- [Fede source inventory](FEDE_SOURCE_INVENTORY_2026-12-14.csv): every tracked file in `Fede/`, with Git blob SHA and byte size.
+- [Full report inventory](REPORT_FULL_INVENTORY_2026-12-14.csv): all tracked files in `reports/`; current paths are preserved.
+- [Tracked data inventory](TRACKED_DATA_INVENTORY_2026-12-14.csv): all tracked files under `data/`.
