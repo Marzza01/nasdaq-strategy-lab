@@ -50,3 +50,7 @@ Third-batch dependency audit: see `docs/architecture/M1_OFFLINE_TEST_RELOCATION_
 ### Focused M1 subset gate
 
 The complete static partition now identifies 29 of 63 methods that require the untracked baseline CSV; the remaining 34 are candidates, not proven independent. `scripts/run_m1_relocation_subset.py` reads the audit JSON and validates all 31 suite blobs and method identities. Copy the same runner and JSON outside each clean checkout; use `--layout before` or `--layout after` from the respective repository root. The default is a static plan; add `--run` only in trusted environments. Five Linux synthetic Git-fixture tests passed, including 34 selected synthetic methods before and after, 29 deliberately failing excluded methods not run, and rejection of dirty/changed blobs, duplicate partition, both layouts and skipped methods. Exact worktree bytes are required; line-ending conversion can block the gate. No original M1 methods executed. Do not integrate on this evidence alone.
+
+### Fourth experimental batch — context rules
+
+`test_fede_context_rules.py` moved unchanged to `tests/fede/test_fede_context_rules.py`. In a four-file exact-blob Linux fixture, all 19 original tests passed before and after root discovery; tests-only discovery and `python -m unittest tests.fede.test_fede_context_rules` also passed 19/19. The old root module invocation intentionally fails in this experiment; caller audit and full Windows regression remain pending. No production code or private data changed; no original M1 offline methods were executed. Do not merge yet.
