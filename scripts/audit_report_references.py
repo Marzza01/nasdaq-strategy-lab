@@ -33,6 +33,9 @@ REPORT_PATH = re.compile(
 FILENAME_TOKEN = re.compile(
     r"(?<![A-Za-z0-9_./\\-])[A-Za-z0-9_.-]+\.[A-Za-z0-9]{1,10}"
 )
+REPORTS_DIR_TOKEN = re.compile(
+    r"(?<![A-Za-z0-9_.-])reports(?:[/\\]|(?=$))"
+)
 CALL_WRITERS = {
     "to_csv", "to_parquet", "to_json", "to_excel", "to_pickle",
     "to_feather", "to_hdf", "write_text", "write_bytes", "savefig",
@@ -205,7 +208,7 @@ def python_references(
         expression = ast.get_source_segment(content, node) or ""
 
         def line_for_offset(offset: int) -> int:
-            return line + value.count("\\n", 0, offset)
+            return line + value.count("\n", 0, offset)
 
         for match in REPORT_PATH.finditer(value):
             token = normalize_path(match.group(0))
@@ -246,7 +249,7 @@ def python_references(
             for match in REPORTS_DIR_TOKEN.finditer(value):
                 reference_kind = (
                     "dynamic_path_template"
-                    if match.group(0).endswith(("/", "\\\\"))
+                    if match.group(0).endswith(("/", "\\"))
                     else "reports_directory_only"
                 )
                 add_reference(
