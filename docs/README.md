@@ -37,3 +37,9 @@ Historical source reviews are not automatically current rules. Keep Fede 2024/20
 - [Report migration map](architecture/REPORT_MIGRATION_MAP_2026-12-13.csv): provisional destinations for root reports; gated on producer/consumer audit.
 
 - [Current full repository inventory](architecture/REPOSITORY_INVENTORY_2026-12-14.csv): complete pre-artifact snapshot of the working branch.
+
+## Documentation domains
+- [Audits and integrity evidence](audits/README.md).
+- [Operations and continuity](operations/README.md).
+- [Methodology documentation](methodology/README.md).
+- [Research documentation](research/README.md).
