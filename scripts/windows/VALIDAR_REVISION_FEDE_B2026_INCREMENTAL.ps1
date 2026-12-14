@@ -13,7 +13,7 @@ if ($result -ne [System.Windows.Forms.DialogResult]::OK) {
     exit 2
 }
 $validator = Join-Path $repoRoot "fede_b2026_incremental_review.py"
-$output = Join-Path $PSScriptRoot "reports\fede_b2026_incremental_review_status.json"
+$output = Join-Path $repoRoot "reports\fede_b2026_incremental_review_status.json"
 & py -3 $validator --csv $dialog.FileName --output $output
 $exitCode = $LASTEXITCODE
 if ($exitCode -eq 0) {
