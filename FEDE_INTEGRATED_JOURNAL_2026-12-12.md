@@ -1,12 +1,5 @@
-# Integrated local Fede journal
-Launch from the repository with the existing virtual environment:
-```powershell
-.\.venv\Scripts\python.exe fede_integrated_journal_ui.py --journal PATH_TO_JOURNAL --opportunities PATH_TO_OPPORTUNITIES --assets PATH_TO_ASSETS --partial PATH_TO_PARTIAL_DB
-```
-The seventh tab imports a partial-fill JSON record in the existing companion schema, previews it, saves an explicit revision, and displays the full history. The JSON must identify an existing parent revision and its hash. Existing main and opportunity stores are required; the companion is created only on save.
-The joint ZIP includes both journal databases and all referenced local journal charts, including earlier revisions. Verify before restore; restore only to a new folder. The eighth tab opens the existing chart-enabled opportunity editor, reuses a single window, and exposes backup, verification and restore of saved opportunity records and their referenced charts. Opportunity archives remain separate from the joint journal ZIP; there is no cross-archive atomic snapshot. The main window asks before abandoning an imported partial fill or unsaved opportunity editor changes. Archives are private but not encrypted; no combined P&L, no broker connection, no live order. Existing old clients can create conflicts after save; inventory detects them.
-Validation: four new tests pass, native Tk 9.0 smoke passes. Expanded journal/management suite: 119/120 passed; the historical report fingerprint test differs solely because fede_2026_model_review_contract.py was already changed before this checkpoint (8cc77ba). Historical report retained, not regenerated. No user records accessed; temporary fixtures only. No source methodology promotion.
+# Documento reubicado
 
-Section 394: native Tk 9.0 smoke covers opportunity editor access, single-window reuse, close veto, backup/verify/restore, and exact recovery of a synthetic opportunity and PNG. Focused regression: 33/33 passed. No private records accessed or source rules changed.
+El contenido íntegro y vigente de este documento se conserva en [`docs/reference/fede/FEDE_INTEGRATED_JOURNAL_2026-12-12.md`](docs/reference/fede/FEDE_INTEGRATED_JOURNAL_2026-12-12.md).
 
-Section 395: ninth tab Risk and session imports an explicit JSON packet with trade_id, row_hash and review_inputs (position_inputs, ledger_inputs, binding as in fede_2026_partial_budget_review). The latest saved partial revision, exact order/fill inputs, declared risk assumptions and recomputed fill review must match. Export uses exclusive creation and rechecks the current saved evidence. Parent revision warnings remain visible. No ledger mutation, authenticated account coverage, real orders or source promotion. Six new bridge tests, 64 focused tests and native Tk 9.0 smoke passed. The packet still requires reviewer-supplied context and ledger evidence; no automatic ledger capture.
+Esta ruta raíz se mantiene temporalmente como referencia de compatibilidad durante la reorganización del repositorio.
