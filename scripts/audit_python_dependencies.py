@@ -102,11 +102,57 @@ def positional_or_keyword(
     return None
 
 
+def import_aliases(
+    tree: ast.AST,
+) -> tuple[dict[str, str], dict[str, str], set[str], set[str]]:
+    dynamic: dict[str, str] = {}
+    path_calls: dict[str, str] = {}
+    sys_aliases = {"sys"}
+    sys_path_aliases: set[str] = set()
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name == "sys":
+                    sys_aliases.add(alias.asname or "sys")
+        elif isinstance(node, ast.ImportFrom):
+            for alias in node.names:
+                bound_name = alias.asname or alias.name
+                if node.module == "importlib" and alias.name == "import_module":
+                    dynamic[bound_name] = "import_module"
+                elif node.module == "importlib.util" and alias.name in {
+                    "find_spec", "spec_from_file_location"
+                }:
+                    dynamic[bound_name] = alias.name
+                elif node.module == "runpy" and alias.name in {
+                    "run_module", "run_path"
+                }:
+                    dynamic[bound_name] = alias.name
+                elif node.module == "importlib.machinery" and alias.name in {
+                    "SourceFileLoader", "SourcelessFileLoader"
+                }:
+                    dynamic[bound_name] = alias.name
+
+                if node.module == "pathlib" and alias.name in {
+                    "Path", "PurePath", "PosixPath", "WindowsPath"
+                }:
+                    path_calls[bound_name] = alias.name
+                elif node.module == "os" and alias.name in {"chdir", "getcwd"}:
+                    path_calls[bound_name] = alias.name
+                elif node.module == "os.path" and alias.name in PATH_CALL_LEAVES:
+                    path_calls[bound_name] = alias.name
+                elif node.module == "sys" and alias.name == "path":
+                    sys_path_aliases.add(bound_name)
+
+    return dynamic, path_calls, sys_aliases, sys_path_aliases
+
+
 def dynamic_call_info(
-    call: ast.Call,
+    call: ast.Call, aliases: dict[str, str]
 ) -> tuple[str, int | None, int | None, str] | None:
     name = dotted_name(call.func)
     leaf = name.rsplit(".", 1)[-1]
+    leaf = aliases.get(leaf, leaf)
 
     if leaf in {"__import__", "import_module", "find_spec"}:
         return leaf, 0, None, "import"
@@ -178,6 +224,9 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
             ])
             continue
 
+        dynamic_alias_map, path_call_aliases, sys_aliases, sys_path_aliases = (
+            import_aliases(tree)
+        )
         imports: list[tuple[int, str, str]] = []
         file_refs = 0
         path_refs = 0
@@ -213,7 +262,7 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
                 is_sys_path = (
                     node.attr == "path"
                     and isinstance(node.value, ast.Name)
-                    and node.value.id == "sys"
+                    and node.value.id in sys_aliases
                 )
                 if is_sys_path:
                     path_refs += 1
@@ -222,21 +271,29 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
                         source_expression(node, source), "",
                     ])
 
+            if isinstance(node, ast.Name) and node.id in sys_path_aliases:
+                path_refs += 1
+                path_rows.append([
+                    relative, node.lineno, "sys.path",
+                    source_expression(node, source), "",
+                ])
+
             if not isinstance(node, ast.Call):
                 continue
 
             call_name = dotted_name(node.func)
             call_leaf = call_name.rsplit(".", 1)[-1]
-            if call_leaf in PATH_CALL_LEAVES:
+            canonical_path_call = path_call_aliases.get(call_leaf, call_leaf)
+            if canonical_path_call in PATH_CALL_LEAVES:
                 path_refs += 1
                 first_arg = positional_or_keyword(node, 0, "path")
                 path_rows.append([
-                    relative, node.lineno, call_name,
+                    relative, node.lineno, canonical_path_call,
                     source_expression(node, source),
                     source_expression(first_arg, source) if first_arg else "",
                 ])
 
-            dynamic = dynamic_call_info(node)
+            dynamic = dynamic_call_info(node, dynamic_alias_map)
             if dynamic is None:
                 continue
             loader, module_position, location_position, classification = dynamic
