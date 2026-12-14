@@ -6,6 +6,7 @@ from fede_2026_bound_context_review import review as bound_review,digest
 from fede_2026_position_management_review import review as position_review,utc
 from fede_day17_19_execution_review import ticks,fill
 from fede_b2026_execution_spec import exact_number
+from fede_mnq_risk_arithmetic import planned_risk, filled_initial_risk
 from fede_2026_opportunity_ledger_review import ident,bounds
 from fede_2026_asia_pm_candidates import ROOT
 
@@ -42,9 +43,10 @@ def review_plan(*,context_packet,plan):
     exfee=money(plan["exit_fee_per_contract"],"exit fee")
     ens=count(plan["entry_slippage_ticks"],"entry slippage")
     exs=count(plan["exit_slippage_ticks"],"exit slippage")
-    budget=equity*pct/100
-    unit=Fraction(distance+ens+exs,2)+enfee+exfee
-    maximum=budget//unit;total=n*unit
+    budget,_,_,unit,maximum=planned_risk(
+        distance_ticks=distance,equity=equity,risk_percent=pct,
+        entry_fee=enfee,exit_fee=exfee,entry_slippage_ticks=ens,exit_slippage_ticks=exs)
+    total=n*unit
     blockers=list(r["blockers"])
     if r["status"]!="manual_case_review_ready":blockers.append("opportunity_review_not_ready")
     if n>maximum:blockers.append("planned_quantity_exceeds_budget")
@@ -82,7 +84,9 @@ def reconcile(*,context_packet,plan,position,position_binding):
     budget=Fraction(r["risk_budget_usd_exact"])
     # Actual entry price and paid entry fee replace their estimates; no double
     # counting of entry slippage. Exit fee/slippage remain declared estimates.
-    initial=Fraction(side*(entry-stop)+q["exit_slippage_ticks"],2)*n+entry_fee+Fraction(q["exit_fee_per_contract"])*n
+    initial=filled_initial_risk(distance_ticks=side*(entry-stop),contracts=n,
+        paid_entry_fee=entry_fee,exit_fee=Fraction(q["exit_fee_per_contract"]),
+        exit_slippage_ticks=q["exit_slippage_ticks"])
     blockers=list(r["blockers"])
     if initial>budget:blockers.append("reported_entry_implied_risk_exceeds_original_budget")
     return {"pre_entry_review":r,"position_review":observed,"trade_id":ident(position_binding["trade_id"]),

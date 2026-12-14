@@ -13,6 +13,7 @@ from math import isfinite
 from fractions import Fraction
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+from fede_mnq_risk_arithmetic import planned_risk
 
 from fede_2026_ifvg import (
     IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026,
@@ -128,11 +129,11 @@ def size_mnq(entry, stop, equity, risk_pct, commission, slip_ticks: int) -> dict
     distance = abs(entry_ticks - stop_ticks)
     if not distance:
         raise ValueError("entry and stop cannot be equal")
-    budget = equity * risk_pct / 100
-    stop_cost = distance * Fraction(1, 2)
-    slippage_cost = slip_ticks * Fraction(1, 1)
-    per_contract = stop_cost + slippage_cost + commission
-    contracts = budget // per_contract
+    budget, stop_cost, slippage_cost, per_contract, contracts = planned_risk(
+        distance_ticks=distance, equity=equity, risk_percent=risk_pct,
+        entry_fee=commission, exit_fee=Fraction(0),
+        entry_slippage_ticks=slip_ticks, exit_slippage_ticks=slip_ticks,
+    )
     total = contracts * per_contract
     def usd(x):
         return float(round(x, 2))
