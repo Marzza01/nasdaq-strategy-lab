@@ -22,7 +22,7 @@ def compare(request,sequence,plan):
     if request["instrument"]!="MNQ":raise ValueError("Only MNQ economic comparison supported")
     v2=request.get("review_version")==2
     required=FIELDS|{"stop_cadence_seconds"} if v2 else FIELDS
-    if not isinstance(plan,dict) or set(plan)!=required:raise ValueError("Exact M3 economic declaration required")
+    if not isinstance(plan,dict) or not required<=set(plan)<=required|{"poi_role_selection"}:raise ValueError("Exact M3 economic declaration required")
     q=decode_request(request["review"])
     if v2:
         from fede_m3_halfminute434 import review as review_half
@@ -110,4 +110,64 @@ def compare(request,sequence,plan):
         out["trigger_prefix_sha256"]=trigger["prefix_sha256"]
         out["trailing_half_independently_reconciled"]=False
         out["stop_cadence_is_reviewer_choice"]=True
+    if "poi_role_selection" in plan:
+        selected=bind_role_selection(q,sequence,basecut,plan["poi_role_selection"])
+        out["poi_role_selection"]=selected
+        out["blockers"]=list(dict.fromkeys(out["blockers"]+[
+            "poi_role_review:"+b for b in selected["role_review"]["blockers"]]))
+        out["comparison_ready"]=not out["blockers"]
     return dict(out,economic_sha256=digest(out))
+
+
+def preview_role_selection(q,sequence,basecut,chosen):
+    """Bind completed-minute role evidence, not a 30s source selection rule."""
+    from fede_2026_m3_destination_poi_review import review as review_roles
+    from fede_structure_liquidity_poi_tool import inventory as structural
+    if not isinstance(chosen,dict) or set(chosen)!={"reaction","destination","liquidity"}:
+        raise ValueError("Exact M3 role selection required")
+    roles={}
+    for role in ("reaction","destination"):
+        r=chosen[role]
+        if not isinstance(r,dict) or set(r)!={"zone_id","selected_at","available_at","rationale","evidence_ref"}:
+            raise ValueError("Exact M3 zone role evidence required")
+        if r["zone_id"]!=sequence[role]["id"]:raise ValueError("Selected zone differs from M3 sequence")
+        if any(not isinstance(r[k],str) for k in ("selected_at","available_at")):
+            raise ValueError("ISO minute role clocks required")
+        roles[role]=dict(r,selected_at=clock(datetime.fromisoformat(r["selected_at"])),
+            available_at=clock(datetime.fromisoformat(r["available_at"])))
+    role_review=review_roles(bars=q["bars"],decision=basecut,direction=q["side"],selections=roles)
+    r=chosen["liquidity"]
+    if not isinstance(r,dict) or set(r)!={"reference_id","timeframe","selected_at","evidence_ref"}:
+        raise ValueError("Exact M3 liquidity selection required")
+    tf=r["timeframe"]
+    if type(tf) is not int or tf not in (1,5):raise ValueError("M3 liquidity timeframe required")
+    observed=sequence["liquidity"][str(tf)]
+    if observed is None or observed["reference_id"]!=r["reference_id"]:
+        raise ValueError("Selected liquidity differs from M3 sequence")
+    if not isinstance(r["selected_at"],str):raise ValueError("ISO minute liquidity clock required")
+    t=clock(datetime.fromisoformat(r["selected_at"]))
+    origin=clock(q["bars"][0]["timestamp"])
+    if not origin<t<=basecut:raise ValueError("Liquidity selection cutoff outside completed minute prefix")
+    n=(t-origin)//MIN
+    prefix=structural(bars=q["bars"][:n],cut=t,timeframes=(1,5),widths=(q["selection"]["width"],))
+    matches=[x for x in prefix["payload"]["liquidity"] if x["reference_id"]==r["reference_id"]]
+    if len(matches)!=1:raise ValueError("Selected liquidity not available at selection cutoff")
+    body=dict(scope="completed_minute_context_only",completed_minute_cut=basecut.isoformat(),
+        sequence_sha256=sequence["review_sha256"],role_review=role_review,
+        liquidity=dict(selection_at=t.isoformat(),evidence_ref=ident(r["evidence_ref"]),
+            reference_at_selection=matches[0],selection_prefix_sha256=prefix["payload"]["prefix_sha256"],
+            observation_at_review=observed),
+        observation_at_decision={k:sequence[k] for k in ("reaction","destination")},
+        trailing_half_not_used_for_minute_selection=True,declared_selection_clock_authenticated=False,
+        source_selection_confirmed=False,source_stop_or_target_rule_confirmed=False,execution_authorized=False)
+    h=source_digest(body)
+    return dict(body,review_sha256=h)
+
+
+def bind_role_selection(q,sequence,basecut,chosen):
+    if not isinstance(chosen,dict) or set(chosen)!={"reaction","destination","liquidity","review_sha256"}:
+        raise ValueError("Exact M3 role selection binding required")
+    result=preview_role_selection(q,sequence,basecut,{k:v for k,v in chosen.items() if k!="review_sha256"})
+    if result["review_sha256"]!=chosen["review_sha256"]:
+        raise ValueError("M3 role selection review binding mismatch")
+    return result
