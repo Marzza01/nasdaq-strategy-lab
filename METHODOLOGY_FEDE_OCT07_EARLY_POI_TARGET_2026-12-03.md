@@ -1,9 +1,5 @@
-# October 7 early POI and target comparison - 2026-12-03
+# Documento reubicado
 
-Archived Fede 2026 rules reviewed: manipulation precedes continuation; a valid opportunity requires relevant liquidity, POI, IFVG, context and clear target. No new audio verification. Earlier geometric candidates selected by the already recorded 09:34 local-high reclaim and 09:38/39 bearish inversions, not outcomes.
+El contenido íntegro y vigente de este documento se conserva en [`docs/reference/methodology/METHODOLOGY_FEDE_OCT07_EARLY_POI_TARGET_2026-12-03.md`](docs/reference/methodology/METHODOLOGY_FEDE_OCT07_EARLY_POI_TARGET_2026-12-03.md).
 
-Reused existing six-session POI contact audit (5/15/60/240m) for all three variants. Each has one aligned pre-existing unfilled/not invalidated FVG with later exit and no opposite close, the same 5m bearish zone 31269-31298.50 formed 07:10, first contact available 09:34 and later exit 09:35. 35 prior touch minutes (vs 38 for the 10:28 candidate); not an untouched zone. None qualify under this convention on 15/60/240m. Two 09:38 variants close 31204.50, 09:39 3m variant closes 31166. All three inversion gaps were formed before NY open. These are three variants of one possible sequence, not independent opportunities.
-
-At each decision, existing causal target selector with 1x1/2x2 pivots and completed prewindow day/week references returns only prior-week low 30356.50. Distances 848/848/809.50 points from inversion closes. No other qualifying targets under that engineering convention. Existing path counts all zero in their respective execution timeframe, which is not evidence of a single clear FVG or a source-defined target. This differs from later 10:28 case with six intraday low candidates and prior-week low. Prewindow reference verified 09:30, both periods complete in archive. Future case data not used. No chosen entry, risk or stop; no valid or invalid author label. Earlier manipulation absence still unresolved, continuation cannot be approved. No economic outcomes, backtest, optimization, Mixta, live orders, purchases or new Fabio data.
-
-Reproduce fede_oct07_early_poi_target_review.py with project venv. Three focused tests. Original task status counts unchanged: 19 active, one pending, eight blocked, zero complete.
+Esta ruta raíz se mantiene temporalmente como referencia de compatibilidad durante la reorganización del repositorio.
