@@ -4,8 +4,8 @@ This catalog includes every tracked Git blob in the branch snapshot except this 
 
 ## Snapshot counts
 
-- Full Git tree entries: 3,951 (3,854 blobs/files and 97 tree directories).
-- Tracked files catalogued: 3,852 (excluding this inventory CSV and this companion README).
+- Full Git tree entries: 3,952 (3,855 blobs/files and 97 tree directories).
+- Tracked files catalogued: 3,853 (excluding this inventory CSV and this companion README).
 - Root files: 1,315.
 - Root Python files: 1,081 (525 non-test modules/scripts and 556 `test_*.py` files).
 - Root Markdown files: 209 (206 legacy reference stubs plus README.md, AGENTS.md and CONTINUITY.md).
@@ -13,7 +13,7 @@ This catalog includes every tracked Git blob in the branch snapshot except this 
 - Fede files: 708.
 - Report files: 1,516.
 - Data files: 3.
-- Documentation files: 246 (excluding this inventory CSV and its companion README).
+- Documentation files: 247 (excluding this inventory CSV and its companion README).
 - Integration files: 4.
 - Script files: 27.
 - Research files: 6.
