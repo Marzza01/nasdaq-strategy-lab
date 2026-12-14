@@ -174,9 +174,9 @@ class PythonDependencyAuditTests(unittest.TestCase):
             root = Path(temporary_directory) / "repository"
             root.mkdir()
             (root / "path_division_sample.py").write_text(
-                "from pathlib import Path\\n"
-                "def build(instrument):\\n"
-                "    return Path(__file__).resolve().parent / 'data' / 'MNQ' / f'{instrument}.parquet'\\n",
+                "from pathlib import Path\n"
+                "def build(instrument):\n"
+                "    return Path(__file__).resolve().parent / 'data' / 'MNQ' / f'{instrument}.parquet'\n",
                 encoding="utf-8",
             )
 
