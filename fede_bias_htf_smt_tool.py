@@ -76,7 +76,8 @@ def selected_pair_review(nq,es,origin,cut,selection):
     return dict(body,review_sha256=digest(body))
 
 def paired_smt(nq,es,origin,cut):
-    if nq is None or es is None:return dict(status="paired_market_data_unavailable",configurations=[],source_smt_confirmed=False)
+    if (nq is None)!=(es is None):raise ValueError("Both paired prefixes required; partial input is not absence")
+    if nq is None:return dict(status="paired_market_data_unavailable",configurations=[],source_smt_confirmed=False)
     n,e=paired_prefix(nq,es,origin,cut)
     configs=[]
     for tf in (1,5,15):
@@ -113,7 +114,8 @@ def review(*,output,bars,direction,daily=None,nq=None,es=None,selected_smt=None)
 
 
 
-def from_observer(*,output,prefix_rows,record_id,htf_history,daily=None,nq=None,es=None):
+def from_observer(*,output,prefix_rows,record_id,htf_history,daily=None,nq=None,es=None,selected_smt=None):
+    """Bind the optional selected SMT lifecycle to the same observer cutoff."""
     from fede_structure_liquidity_poi_tool import from_observer as structural
     from fede_2026_model_review_contract import bound_minute_prefix,htf_context_geometry
     if htf_history is None:raise ValueError("Explicit bound HTF history required")
@@ -123,7 +125,7 @@ def from_observer(*,output,prefix_rows,record_id,htf_history,daily=None,nq=None,
     minute=bound_minute_prefix(p,prefix_rows,o["completed_bars"])
     bars=[dict(timestamp=b.start,open=b.open,high=b.high,low=b.low,close=b.close) for b in minute]
     direction="bullish" if c["identity"]["side"]==1 else "bearish"
-    result=review(output=inv,bars=bars,direction=direction,daily=daily,nq=nq,es=es)["payload"]
+    result=review(output=inv,bars=bars,direction=direction,daily=daily,nq=nq,es=es,selected_smt=selected_smt)["payload"]
     h=htf_context_geometry(payload=p,minute_prefix=minute,prefix_rows=prefix_rows,history=htf_history)
     comparisons=[]
     for w in (1,2):
