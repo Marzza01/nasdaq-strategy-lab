@@ -6,6 +6,10 @@ This directory contains generated research outputs, audit records, review artifa
 - [Full report inventory](../docs/architecture/REPORT_FULL_INVENTORY_2026-12-14.csv): all tracked files under `reports/`, including nested directories, Git blob SHA, byte size, extension, provisional model scope and current path.
 - [Root report migration map](../docs/architecture/REPORT_MIGRATION_MAP_2026-12-13.csv): provisional destination families for files directly under the report root.
 
+## Producer/consumer audit
+- [Report producer/consumer audit method](../docs/architecture/REPORT_PRODUCER_CONSUMER_AUDIT_2026-12-14.md): explains the read-only reference scanner, confidence classes, operation hints and limitations.
+- The generated `repository_reorganization/report_reference_audit.csv` is a review lead only. Exact paths, basename matches and dynamic references must be checked manually; no report is moved automatically.
+
 ## Rules
 - Do not move or rename report files until producer/consumer references are audited.
 - Keep Fede, Fabio, Hybrid and shared outputs separately identifiable.
