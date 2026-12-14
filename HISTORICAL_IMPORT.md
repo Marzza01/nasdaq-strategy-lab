@@ -1,2 +1,5 @@
-﻿# Historical import
-MetaTrader deferred; no platform installation needed for this stage. Databento portal: export trades, dated MNQ contract, CSV with symbol mapping, decimal prices and explicit UTC ISO event timestamps. Import locally using py -3 import_databento.py INPUT.csv data/OUTPUT.parquet --symbol MNQZ6. Adapter accepts B buy/A sell and rejects unknown sides, other contracts, invalid prices, out-of-order times. Preserves nanoseconds. Synthetic tests only; real Databento export not yet available. No API key needed for local import; portal access and cost estimate required before obtaining data. Do not infer feed provenance or completeness from schema validation. Official https://databento.com/docs/schemas/trades and https://databento.com/docs/portal/batch-download .
+# Documento reubicado
+
+El contenido íntegro y vigente de este documento se conserva en [`docs/reference/operations/HISTORICAL_IMPORT.md`](docs/reference/operations/HISTORICAL_IMPORT.md).
+
+Esta ruta raíz se mantiene temporalmente como referencia de compatibilidad durante la reorganización del repositorio.
