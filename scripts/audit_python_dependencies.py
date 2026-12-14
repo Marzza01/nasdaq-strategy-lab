@@ -135,6 +135,8 @@ def is_path_expression(
         return canonical in {
             "Path", "PurePath", "PosixPath", "WindowsPath",
             "resolve", "absolute", "relative_to", "join", "joinpath",
+            "cwd", "home", "abspath", "realpath", "relpath",
+            "dirname", "expanduser",
         }
     if isinstance(node, ast.Attribute) and node.attr in {"parent", "parents"}:
         return is_path_expression(node.value, aliases, path_names)
