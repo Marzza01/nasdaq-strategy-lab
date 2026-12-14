@@ -1,0 +1,383 @@
+#!/usr/bin/env python3
+"""Inventory references to tracked report outputs without executing project code.
+
+Exact paths and unique basenames are useful leads. A reference is not proof that
+a file is read, written, or still used; unresolved and dynamic references remain
+explicitly classified for manual review.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import csv
+import re
+from collections import defaultdict
+from pathlib import Path
+from typing import Iterable
+
+EXCLUDED_DIRS = {
+    ".git", ".venv", "venv", "__pycache__", ".pytest_cache",
+    ".mypy_cache", ".ruff_cache", "node_modules", "site-packages",
+    "build", "dist",
+}
+SOURCE_EXTENSIONS = {
+    ".py", ".pyw", ".md", ".markdown", ".mdx", ".rst", ".txt",
+    ".html", ".htm", ".js", ".jsx", ".ts", ".tsx", ".json",
+    ".yaml", ".yml", ".toml", ".ini", ".cfg", ".ps1", ".cmd",
+    ".bat", ".sh", ".sql",
+}
+MAX_SOURCE_BYTES = 5 * 1024 * 1024
+REPORT_PATH = re.compile(
+    r"(?<![A-Za-z0-9_.-])(?:\./)?reports(?:[/\\][A-Za-z0-9_.-]+)+"
+)
+FILENAME_TOKEN = re.compile(
+    r"(?<![A-Za-z0-9_./\\-])[A-Za-z0-9_.-]+\.[A-Za-z0-9]{1,10}"
+)
+CALL_WRITERS = {
+    "to_csv", "to_parquet", "to_json", "to_excel", "to_pickle",
+    "to_feather", "to_hdf", "write_text", "write_bytes", "savefig",
+    "dump", "writestr", "write", "touch",
+}
+CALL_READERS = {
+    "read_csv", "read_parquet", "read_json", "read_excel",
+    "read_pickle", "read_feather", "read_hdf", "read_text",
+    "read_bytes", "load",
+}
+CALL_MUTATORS = {"copy", "copy2", "move", "replace", "rename"}
+CATALOG_NAME = re.compile(
+    r"^(?:REPORT_FULL_INVENTORY|REPORT_MIGRATION_MAP)(?:_.*)?\.csv$",
+    re.IGNORECASE,
+)
+
+
+def normalize_path(value: str) -> str:
+    value = value.replace(chr(96), "").strip().strip("'\"<> \t\r\n")
+    value = value.replace("\\", "/")
+    while value.startswith("./"):
+        value = value[2:]
+    return value.rstrip(".,;:!?)]}")
+
+
+def report_files(report_root: Path, root: Path) -> list[str]:
+    found = []
+    for path in report_root.rglob("*"):
+        if not path.is_file():
+            continue
+        try:
+            relative = path.resolve().relative_to(root.resolve()).as_posix()
+        except ValueError:
+            continue
+        found.append(relative)
+    return sorted(found)
+
+
+def source_files(root: Path, report_root: Path, output: Path) -> Iterable[Path]:
+    root = root.resolve()
+    report_root = report_root.resolve()
+    output = output.resolve()
+    report_relative = report_root.relative_to(root)
+    report_prefix = report_relative.parts[0]
+    for path in root.rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in SOURCE_EXTENSIONS:
+            continue
+        try:
+            relative = path.resolve().relative_to(root)
+        except ValueError:
+            continue
+        if any(part in EXCLUDED_DIRS for part in relative.parts):
+            continue
+        if relative.parts and relative.parts[0] == report_prefix:
+            continue
+        if path.resolve() == output:
+            continue
+        if CATALOG_NAME.match(path.name):
+            continue
+        try:
+            if path.stat().st_size > MAX_SOURCE_BYTES:
+                continue
+        except OSError:
+            continue
+        yield path
+
+
+def call_operation(call: ast.Call) -> str:
+    name = dotted_name(call.func)
+    leaf = name.rsplit(".", 1)[-1]
+    if leaf in CALL_WRITERS:
+        return "write"
+    if leaf in CALL_READERS:
+        return "read"
+    if leaf in CALL_MUTATORS:
+        return "write"
+    if leaf == "open":
+        mode = "r"
+        if len(call.args) > 1 and isinstance(call.args[1], ast.Constant):
+            mode = str(call.args[1].value)
+        for item in call.keywords:
+            if item.arg == "mode" and isinstance(item.value, ast.Constant):
+                mode = str(item.value.value)
+        if any(flag in mode for flag in ("w", "a", "x")):
+            return "write"
+        if "r" in mode or mode == "":
+            return "read"
+        return "ambiguous"
+    if leaf in {"Path", "PurePath", "PosixPath", "WindowsPath"}:
+        return "ambiguous"
+    return "unknown"
+
+
+def dotted_name(node: ast.AST) -> str:
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        prefix = dotted_name(node.value)
+        return f"{prefix}.{node.attr}" if prefix else node.attr
+    return ""
+
+
+def operation_for(node: ast.AST, parents: dict[ast.AST, ast.AST]) -> str:
+    current = node
+    while current in parents:
+        current = parents[current]
+        if isinstance(current, ast.Call):
+            operation = call_operation(current)
+            if operation != "unknown":
+                return operation
+    return "unknown"
+
+
+def add_reference(
+    rows: list[list[object]],
+    seen: set[tuple[object, ...]],
+    source_path: str,
+    line: int,
+    source_type: str,
+    reference_kind: str,
+    matched_text: str,
+    report_path: str,
+    operation: str,
+    confidence: str,
+    expression: str = "",
+) -> None:
+    row = (
+        source_path, line, source_type, reference_kind, matched_text,
+        report_path, operation, confidence, expression,
+    )
+    if row not in seen:
+        seen.add(row)
+        rows.append(list(row))
+
+
+def python_references(
+    relative: str,
+    content: str,
+    report_set: set[str],
+    basename_map: dict[str, list[str]],
+    rows: list[list[object]],
+    seen: set[tuple[object, ...]],
+) -> bool:
+    try:
+        tree = ast.parse(content, filename=relative)
+    except SyntaxError:
+        return False
+
+    parents: dict[ast.AST, ast.AST] = {}
+    for parent in ast.walk(tree):
+        for child in ast.iter_child_nodes(parent):
+            parents[child] = parent
+
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Constant) or not isinstance(node.value, str):
+            continue
+        value = node.value
+        operation = operation_for(node, parents)
+        line = getattr(node, "lineno", 1)
+        matched_any = False
+
+        for match in REPORT_PATH.finditer(value):
+            token = normalize_path(match.group(0))
+            if token in report_set:
+                add_reference(
+                    rows, seen, relative, line, "python", "exact_path",
+                    match.group(0), token, operation, "high",
+                    ast.get_source_segment(content, node) or "",
+                )
+            else:
+                add_reference(
+                    rows, seen, relative, line, "python", "unresolved_report_path",
+                    match.group(0), "", operation, "low",
+                    ast.get_source_segment(content, node) or "",
+                )
+            matched_any = True
+
+        stripped = normalize_path(value)
+        if stripped in basename_map and "/" not in stripped:
+            for candidate in basename_map[stripped]:
+                add_reference(
+                    rows, seen, relative, line, "python", "basename",
+                    value, candidate, operation,
+                    "medium" if len(basename_map[stripped]) == 1 else "low",
+                    ast.get_source_segment(content, node) or "",
+                )
+            matched_any = True
+
+        if not matched_any and (
+            stripped == "reports"
+            or stripped.endswith("/reports")
+            or stripped.endswith("\\reports")
+        ):
+            add_reference(
+                rows, seen, relative, line, "python", "reports_directory_only",
+                value, "", operation, "low",
+                ast.get_source_segment(content, node) or "",
+            )
+
+    return True
+
+
+def text_references(
+    relative: str,
+    content: str,
+    report_set: set[str],
+    basename_map: dict[str, list[str]],
+    rows: list[list[object]],
+    seen: set[tuple[object, ...]],
+) -> None:
+    for line_number, line in enumerate(content.splitlines(), 1):
+        exact_spans: list[tuple[int, int]] = []
+        for match in REPORT_PATH.finditer(line):
+            token = normalize_path(match.group(0))
+            exact_spans.append(match.span())
+            if token in report_set:
+                add_reference(
+                    rows, seen, relative, line_number, "text", "exact_path",
+                    match.group(0), token, "unknown", "high",
+                )
+            else:
+                add_reference(
+                    rows, seen, relative, line_number, "text",
+                    "unresolved_report_path", match.group(0), "",
+                    "unknown", "low",
+                )
+
+        for match in FILENAME_TOKEN.finditer(line):
+            if any(match.start() >= start and match.end() <= end for start, end in exact_spans):
+                continue
+            token = match.group(0)
+            if token not in basename_map:
+                continue
+            candidates = basename_map[token]
+            for candidate in candidates:
+                add_reference(
+                    rows, seen, relative, line_number, "text", "basename",
+                    token, candidate, "unknown",
+                    "medium" if len(candidates) == 1 else "low",
+                )
+
+        if "reports" in line.lower() and not exact_spans:
+            add_reference(
+                rows, seen, relative, line_number, "text",
+                "reports_directory_only", "reports", "", "unknown", "low",
+            )
+
+
+def audit(root: Path, output: Path, report_root: Path | None = None) -> dict[str, int | Path]:
+    root = root.resolve(strict=True)
+    report_root = (report_root or (root / "reports")).resolve(strict=True)
+    try:
+        report_root.relative_to(root)
+    except ValueError as error:
+        raise ValueError("Report root must be inside the repository") from error
+
+    reports = report_files(report_root, root)
+    report_set = set(reports)
+    basename_map: dict[str, list[str]] = defaultdict(list)
+    for report in reports:
+        basename_map[Path(report).name].append(report)
+
+    rows: list[list[object]] = []
+    seen: set[tuple[object, ...]] = set()
+    scanned = 0
+    parsed_python = 0
+    python_parse_errors = 0
+
+    for path in source_files(root, report_root, output):
+        scanned += 1
+        relative = path.relative_to(root).as_posix()
+        try:
+            content = path.read_text(encoding="utf-8-sig", errors="replace")
+        except OSError:
+            continue
+
+        if path.suffix.lower() in {".py", ".pyw"}:
+            if python_references(
+                relative, content, report_set, basename_map, rows, seen
+            ):
+                parsed_python += 1
+            else:
+                python_parse_errors += 1
+        else:
+            text_references(
+                relative, content, report_set, basename_map, rows, seen
+            )
+
+    output = output.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    rows.sort(key=lambda row: (str(row[0]), int(row[1]), str(row[3]), str(row[5])))
+    with output.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow([
+            "source_path", "line", "source_type", "reference_kind",
+            "matched_text", "report_path", "operation", "confidence",
+            "source_expression",
+        ])
+        writer.writerows(rows)
+
+    counts: dict[str, int | Path] = {
+        "report_files_indexed": len(reports),
+        "source_files_scanned": scanned,
+        "python_files_parsed": parsed_python,
+        "python_parse_errors": python_parse_errors,
+        "references_found": len(rows),
+        "exact_path_references": sum(row[3] == "exact_path" for row in rows),
+        "basename_references": sum(row[3] == "basename" for row in rows),
+        "unresolved_report_paths": sum(
+            row[3] == "unresolved_report_path" for row in rows
+        ),
+        "reports_directory_only_references": sum(
+            row[3] == "reports_directory_only" for row in rows
+        ),
+        "output": output,
+    }
+    return counts
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--root", type=Path, default=Path(__file__).resolve().parents[1],
+        help="Repository root (defaults to the parent of scripts/).",
+    )
+    parser.add_argument(
+        "--report-root", type=Path, default=None,
+        help="Report directory (defaults to reports/ under the repository root).",
+    )
+    parser.add_argument(
+        "--output", type=Path, default=None,
+        help="CSV output path; defaults to reports/repository_reorganization/report_reference_audit.csv.",
+    )
+    args = parser.parse_args()
+    root = args.root.resolve()
+    output = (
+        args.output.resolve()
+        if args.output
+        else root / "reports" / "repository_reorganization" / "report_reference_audit.csv"
+    )
+    result = audit(root, output, args.report_root)
+    for key, value in result.items():
+        print(f"{key}: {value}")
+    return 0 if result["python_parse_errors"] == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
