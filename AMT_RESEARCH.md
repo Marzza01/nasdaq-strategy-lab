@@ -1,2 +1,5 @@
-﻿# Model A research — separate from model B
-Public material located: https://www.chartacademy.com/masterclass/complete-order-flow-trading-system and https://www.chartfanatics.com/strategies/auction-market-strategy . They describe auction market theory, volume profile, footprint and CVD, and balanced versus imbalanced regimes. Full recordings not reviewed. The rolling 20-minute value-area reentry and 15% delta threshold are engineering hypotheses, not attributed to Fabio. No resting-book data, no validated absorption or execution speed. Compare continuation and rejection independently before hybridizing. One previously examined session is development data, not out-of-sample proof. No spending or broker connection.
+# Documento reubicado
+
+El contenido íntegro y vigente de este documento se conserva en [`docs/reference/shared/AMT_RESEARCH.md`](docs/reference/shared/AMT_RESEARCH.md).
+
+Esta ruta raíz se mantiene temporalmente como referencia de compatibilidad durante la reorganización del repositorio.
