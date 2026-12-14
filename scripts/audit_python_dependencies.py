@@ -95,9 +95,15 @@ def positional_or_keyword(
 ) -> ast.AST | None:
     if len(call.args) > position:
         return call.args[position]
-    if keyword:
+    fallbacks = {
+        0: ("name", "module", "mod_name", "path_name", "path",
+            "filepath_or_buffer", "path_or_buf"),
+        1: ("location", "path", "filename"),
+    }
+    candidates = ([keyword] if keyword else []) + list(fallbacks.get(position, ()))
+    for candidate in candidates:
         for item in call.keywords:
-            if item.arg == keyword:
+            if item.arg == candidate:
                 return item.value
     return None
 
@@ -243,6 +249,16 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
             elif isinstance(node, ast.ImportFrom):
                 imported = ("." * node.level) + (node.module or "")
                 imports.append((node.lineno, imported, "static"))
+                for alias in node.names:
+                    if alias.name != "*":
+                        member_candidate = (
+                            imported + alias.name
+                            if node.module is None
+                            else imported + "." + alias.name
+                        )
+                        imports.append((
+                            node.lineno, member_candidate, "static_member_candidate"
+                        ))
             elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 function_count += 1
             elif isinstance(node, ast.ClassDef):
