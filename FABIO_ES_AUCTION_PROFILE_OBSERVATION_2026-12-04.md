@@ -1,24 +1,5 @@
-﻿# Fabio ES auction/profile observation
+# Documento reubicado
 
-Date: 2026-12-04
+El contenido íntegro y vigente de este documento se conserva en [`docs/reference/fabio/FABIO_ES_AUCTION_PROFILE_OBSERVATION_2026-12-04.md`](docs/reference/fabio/FABIO_ES_AUCTION_PROFILE_OBSERVATION_2026-12-04.md).
 
-## Purpose
-
-The sample archive contains executed ESZ6 ticks as well as NQZ6 ticks. The cash-session developing-profile calculation is instrument-generic for ES/NQ tick-size-compatible index contracts. This addition allows an independent ES profile observation without transferring Fabio's Nasdaq-only drift model to ES.
-
-## Scope
-
-- ESZ6 only, 2026-11-09, 09:30-16:00 ET, five-minute completed bars.
-- Developing profile and each interval's executed volume/delta are measured against the prior completed developing value area.
-- Volume and delta partitions must reconcile; reference timestamps must precede decision timestamps.
-- Manual bias, regime and acceptance fields remain blank.
-- No ES strategy, NQ/ES SMT, cross-market confirmation, acceptance threshold or trade signal is inferred.
-
-## Source limitations
-
-Fabio's Orderflow Guide gives a qualitative definition of acceptance outside value based on both price and volume, but no numeric duration/volume threshold. It states his intraday drift model was tested on Nasdaq; the ES observation therefore does not validate or broaden that strategy.
-
-## Verification
-
-Run python -m unittest test_fabio_es_auction_profile_observation test_fabio_developing_profile_timeline.DevelopingTimelineTests.test_es_profile_measurement_is_supported_without_changing_strategy_scope.
-
+Esta ruta raíz se mantiene temporalmente como referencia de compatibilidad durante la reorganización del repositorio.
