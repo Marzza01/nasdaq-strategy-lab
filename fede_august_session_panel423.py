@@ -161,9 +161,18 @@ class AugustSessionPanel:
         if p:return self.export_diagnostic_path(p)
     def export_path(self,dest):
         old=self.require()
-        current=self.refresh()
-        if old!=current:
-            raise ValueError("La revision cambio; revise el nuevo resumen antes de exportar")
+        try:
+            request=read_json(self.path)
+            if self.request_digest is None or digest(request)!=self.request_digest:
+                raise ValueError("La solicitud cambio; reimporte antes de exportar")
+            complete=self.complete_result is not None
+            replay=run_request(request,base_dir=self.path.parent,include_complete=complete)
+            current=replay["session_review"] if complete else replay
+            if current!=old or (complete and replay!=self.complete_result):
+                raise ValueError("La revision cambio; revalide antes de exportar")
+        except Exception:
+            self.invalidate("Revision no vigente; revalide antes de exportar.")
+            raise
         write_new(dest,canonical(current).encode("utf-8"));return current
     def export_complete_path(self,dest):
         old=self.require()
