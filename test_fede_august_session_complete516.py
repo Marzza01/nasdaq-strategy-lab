@@ -572,6 +572,19 @@ class CompleteTests(unittest.TestCase):
                 M2=dict(database="m2.db",row_hash=m2row["row_hash"]),
                 M3=dict(database="m3.db",row_hash=m3row["row_hash"])),
                 position_lifecycle=encode(dict(risk_inputs=risk,binding=binding,closure=None)))
+            parent_review=run_request(manifest,base_dir=base_dir,include_complete=True)["session_review"]
+            selected_case=parent_review["cases"]["M1"]
+            manifest["scenario_adjudications"]=encode(dict(
+                opportunities={
+                    "M1":dict(state="available",known_at=cut,evidence_ref="synthetic M1 dossier review"),
+                    "M2":dict(state="no_entry",known_at=cut,evidence_ref="synthetic M2 dossier review"),
+                    "M3":dict(state="no_entry",known_at=cut,evidence_ref="synthetic M3 dossier review")},
+                trade_already_taken=dict(value=True,known_at=cut,evidence_ref="linked synthetic execution report"),
+                day_conditions_good=dict(value=True,known_at=cut,evidence_ref="synthetic session review"),
+                binding=dict(parent_session_sha256=parent_review["review_sha256"],
+                    budget_sha256=digest(parent_review["budget_review"]),day=day,session=session,
+                    as_of=cut,instrument=selected_case["instrument"],feed_id=selected_case["feed_id"],
+                    known_at=cut,evidence_ref="synthetic reviewer binding")))
             manifest_path=base_dir/"three-model-manifest.json"
             manifest_path.write_text(canonical(manifest),encoding="utf-8")
             with JournalStore(base_dir/"journal.db") as journal, OpportunityStore(base_dir/"opportunities.db") as opportunities:
@@ -605,6 +618,13 @@ class CompleteTests(unittest.TestCase):
                     self.assertIsNone(result["session_review"]["selected_model"])
                     self.assertFalse(result["execution_authorized"])
                     self.assertEqual(panel.position_lifecycle_summary()["model"],"M1")
+                    self.assertEqual(result["scenario_precedence"]["review"]["status"],"session_trade_budget_consumed")
+                    scenario_summary=panel.scenario_precedence_summary()
+                    self.assertEqual(scenario_summary["status"],"session_trade_budget_consumed")
+                    self.assertEqual(scenario_summary["opportunity_states"],
+                        {"M1":"available","M2":"no_entry","M3":"no_entry"})
+                    self.assertIsNone(scenario_summary["selected_scenario_for_manual_review"])
+                    self.assertFalse(scenario_summary["execution_authorized"])
                     self.assertEqual(panel.detail(),result)
                     self.assertEqual(panel.show_m1_diagnostic()["status"],"retrospective_association")
                     self.assertEqual(panel.show_diagnostic()["status"],"retrospective_association")
