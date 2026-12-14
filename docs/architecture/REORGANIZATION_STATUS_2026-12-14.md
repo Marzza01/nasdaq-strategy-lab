@@ -52,3 +52,8 @@ The connected Desktop Commander device is `DESKTOP-NE02F0F`, not the canonical d
 - No GitHub Actions, Git LFS, paid services or additional spend.
 - Fede remains the only active model; Fabio and Hybrid remain preserved and paused.
 - No live feeds, broker connection, trading signals or order execution.
+
+## Static review of the dependency auditor — 2026-12-14
+- Found and corrected a CSV schema defect: syntax-error inventory rows were one field shorter than the 12-column header.
+- Added a focused regression test at `tests/shared/test_audit_python_dependencies.py` to verify row width and syntax-error classification.
+- The regression test has **not** been executed. Runtime validation remains gated on the canonical workstation `DESKTOP-VA9BGV3`; this change is not represented as a passing test.

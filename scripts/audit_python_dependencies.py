@@ -99,7 +99,7 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
             ])
             inventory_rows.append([
                 relative, module_name(path, root), "test" if path.name.startswith("test_") else "source",
-                len(lines), digest, 0, 0, 0, 0, 0, "syntax_error",
+                len(lines), digest, 0, 0, 0, 0, 0, 0, "syntax_error",
             ])
             continue
 
