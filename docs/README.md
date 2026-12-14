@@ -2,6 +2,9 @@
 
 This folder is the canonical home for repository documentation.
 
+## Current status
+- [Repository reorganization status](architecture/REORGANIZATION_STATUS_2026-12-14.md): completed organization work, integrity checks and remaining gates.
+
 ## Architecture and governance
 - [Architecture overview](architecture/README.md)
 - [Reorganization plan and completion gates](architecture/REORGANIZATION_PLAN.md)

@@ -2,6 +2,14 @@
 
 Current checkpoint: docs/reference/fede/FEDE_CONTINUIDAD_2026-12-07.md. Read this first when opening a new chat or resuming work.
 
+## Repository reorganization checkpoint — 2026-12-14
+- Working branch: `chore/repository-reorganization`; tracking Issue #2.
+- The root documentation and Windows launchers have been centralized with compatibility references/wrappers; source hashes were checked against the initial Git inventory.
+- Current per-file catalogs: Fede, reports, tracked data and full repository inventory are linked from `docs/README.md`.
+- Do not move root Python modules, tests or report outputs until import/path/producer-consumer dependencies are audited and regression tests pass on the canonical workstation `DESKTOP-VA9BGV3`.
+- Connected Desktop Commander device `DESKTOP-NE02F0F` is not the canonical workstation; no local tests or native Windows launchers have been validated.
+- See `docs/architecture/REORGANIZATION_STATUS_2026-12-14.md` for exact counts, integrity results and remaining gates.
+
 ## Priority and guardrails
 - Work exclusively on Fede until the complete audit is closed. Fabio and Hybrid remain paused; their historical files are preserved, not actively developed.
 - Bloom Universal and Meme Radar AI are separate projects.

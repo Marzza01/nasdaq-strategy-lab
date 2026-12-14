@@ -1,0 +1,53 @@
+# Repository reorganization status — 2026-12-14
+
+## Branch and protection
+- Working branch: `chore/repository-reorganization`.
+- Protected comparison base: `project-main` at `5bad59ba06ef3df4aa7d708a2f147005b9f9dcd6`.
+- The original `main` and `project-main` branches have not been modified by this work.
+- No pull request has been opened because executable migration and validation are incomplete.
+
+## Completed organization work
+- Centralized 206 root Markdown research/operating documents under `docs/reference/`, retaining root reference stubs.
+- Verified all 206 canonical document blob SHAs match the original root-file SHAs in the initial inventory; all 206 legacy references resolve.
+- Centralized all 22 CMD/PS1 launchers under `scripts/windows/`, retaining root forwarding wrappers.
+- Verified all 22 launcher source SHAs match the original inventory and all 22 canonical launcher targets and wrappers exist. Native Windows execution remains unverified.
+- Scaffolded `src/nasdaq_strategy_lab/`, `tests/`, `research/`, `scripts/` and the corresponding domain indexes without moving Python modules or tests.
+- Added a read-only AST audit tool at `scripts/audit_python_dependencies.py`; it has not yet been run on the canonical workstation.
+- Added per-file inventories for Fede sources, reports, tracked data and the whole repository.
+- Added provisional migration maps for 1,081 root Python files and 752 root-level report outputs.
+- Corrected v14 documentation: both the extracted package and original v14 ZIP are versioned in this repository.
+
+## Current tracked-file catalogs
+- Fede source collection: 706 tracked files.
+- Reports and generated evidence: 1,516 tracked files.
+- Tracked files under `data/`: 2 (README and source metadata JSON); raw market datasets and replay inputs remain local.
+- Root Python files: 1,081, including 556 tests.
+- Root Markdown: 209; 206 are reference stubs and three are root governance/continuity documents.
+- Root CMD/PS1: 22 compatibility wrappers.
+- The current full tracked-file inventory excludes itself and its companion README to avoid self-referential hashes; it records exact Git blob SHAs, not SHA-256 file digests.
+
+## Integrity checks completed
+- 206/206 documentation moves: original blob SHA matches canonical destination; all legacy references resolve.
+- 22/22 Windows launcher moves: original blob SHA matches the migration log; canonical target and root wrapper exist.
+- Fede, reports, data, Python migration and root-report migration catalogs were reconciled against the current Git tree with no missing paths or blob-SHA mismatches at the time of verification.
+- Full tree API response is not truncated.
+
+## Pending work
+- Run the AST import/path audit in the canonical local environment.
+- Establish the current unittest baseline and fixture/path behavior.
+- Audit static/dynamic imports, `__file__` assumptions, CLI entry points and report/data consumers before moving executable files.
+- Migrate Python modules and tests in bounded, verified batches.
+- Reorganize report outputs only after producer/consumer updates are proven.
+- Run the 22 Windows launchers on the canonical workstation.
+- Run full regression and focused smoke tests.
+- Open a draft PR against `project-main` only after these checks pass.
+
+## Environment limitation
+The connected Desktop Commander device is `DESKTOP-NE02F0F`, not the canonical development workstation `DESKTOP-VA9BGV3`. No test execution or Windows runtime validation is claimed. Do not substitute the connected device for the canonical source environment.
+
+## Safety constraints
+- No edits to `main` or `project-main`; no history rewriting or deletion of original sources/backups.
+- No raw market Parquet files, replay inputs, private source media, Git bundles, credentials or secrets added to Git.
+- No GitHub Actions, Git LFS, paid services or additional spend.
+- Fede remains the only active model; Fabio and Hybrid remain preserved and paused.
+- No live feeds, broker connection, trading signals or order execution.

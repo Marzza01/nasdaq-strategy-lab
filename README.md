@@ -7,7 +7,8 @@
 
 ## Repository map — reorganization branch
 
-- Current repository organization and migration status: `docs/README.md` and `docs/architecture/`.
+- Current repository organization and migration status: `docs/README.md`, `docs/architecture/` and `docs/architecture/REORGANIZATION_STATUS_2026-12-14.md`.
+- Current full tracked-file inventory: `docs/architecture/REPOSITORY_INVENTORY_2026-12-14.csv`.
 - Root research notes are now preserved under `docs/reference/`; legacy root paths point to their canonical copies.
 
 - Continuity and operating rules: CONTINUITY.md and AGENTS.md.

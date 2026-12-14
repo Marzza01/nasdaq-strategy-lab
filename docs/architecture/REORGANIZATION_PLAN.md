@@ -67,6 +67,11 @@ These are structural counts, not a statement that every file is production code 
 
 ## Additional source/output catalogs
 
+- [x] Verify all 206 documentation destinations against original Git blob SHAs and resolve all 206 legacy reference stubs.
+- [x] Verify all 22 Windows launcher originals against their initial blob SHAs and confirm each root wrapper points to an existing canonical launcher.
+- [x] Reconcile Fede, reports, data, Python and report catalogs against the current Git tree with no missing paths or blob-SHA mismatches.
+- [x] Publish a current status report with explicit runtime and workstation validation gates.
+
 - [x] Refresh the complete current-branch tree inventory (full tree, no truncation), including all newly created organization artifacts.
 
 - [x] Generate a complete per-file Fede source inventory, including Git blob SHA and byte size.

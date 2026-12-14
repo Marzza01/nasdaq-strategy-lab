@@ -30,3 +30,5 @@ See [the reorganization plan](REORGANIZATION_PLAN.md) and [the complete tree inv
 - [Tracked data inventory](TRACKED_DATA_INVENTORY_2026-12-14.csv): all tracked files under `data/`.
 
 - [Current full repository inventory](REPOSITORY_INVENTORY_2026-12-14.csv): complete Git tree snapshot and migration classification.
+
+- [Current reorganization status](REORGANIZATION_STATUS_2026-12-14.md): verified file organization, inventories, integrity checks and outstanding runtime gates.
