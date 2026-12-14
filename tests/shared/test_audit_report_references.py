@@ -80,7 +80,7 @@ class ReportReferenceAuditTests(unittest.TestCase):
 
     def test_python_docstring_basename_references_use_actual_line(self) -> None:
         (self.root / "src" / "documentation.py").write_text(
-            '"""Generated evidence\\nresult.json\\n"""\\n',
+            '"""Generated evidence\nresult.json\n"""\n',
             encoding="utf-8",
         )
 
