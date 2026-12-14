@@ -123,10 +123,12 @@ def path_arguments(call: ast.Call, operation: str) -> list[ast.AST]:
     return [argument] if argument is not None else []
 
 
-def is_path_expression(node: ast.AST, aliases: dict[str, str]) -> bool:
+def is_path_expression(
+    node: ast.AST, aliases: dict[str, str], path_names: set[str]
+) -> bool:
     """Heuristically identify pathlib-style expressions used in path joins."""
     if isinstance(node, ast.Name):
-        return node.id == "__file__"
+        return node.id == "__file__" or node.id in path_names
     if isinstance(node, ast.Call):
         leaf = dotted_name(node.func).rsplit(".", 1)[-1]
         canonical = aliases.get(leaf, leaf)
@@ -135,13 +137,48 @@ def is_path_expression(node: ast.AST, aliases: dict[str, str]) -> bool:
             "resolve", "absolute", "relative_to", "join", "joinpath",
         }
     if isinstance(node, ast.Attribute) and node.attr in {"parent", "parents"}:
-        return is_path_expression(node.value, aliases)
+        return is_path_expression(node.value, aliases, path_names)
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
         return (
-            is_path_expression(node.left, aliases)
-            or is_path_expression(node.right, aliases)
+            is_path_expression(node.left, aliases, path_names)
+            or is_path_expression(node.right, aliases, path_names)
         )
     return False
+
+
+def assigned_target_names(target: ast.AST) -> set[str]:
+    if isinstance(target, ast.Name):
+        return {target.id}
+    if isinstance(target, (ast.Tuple, ast.List)):
+        names: set[str] = set()
+        for element in target.elts:
+            names.update(assigned_target_names(element))
+        return names
+    return set()
+
+
+def path_variable_names(tree: ast.AST, aliases: dict[str, str]) -> set[str]:
+    """Collect simple local names assigned from recognizable path expressions.
+
+    This is a syntactic hint, not scope-aware data-flow analysis. A name assigned
+    a path in any scope may be over-approximated if it is reused elsewhere.
+    """
+    path_names: set[str] = set()
+    assignments = sorted(
+        (
+            node for node in ast.walk(tree)
+            if isinstance(node, (ast.Assign, ast.AnnAssign, ast.NamedExpr))
+        ),
+        key=lambda node: getattr(node, "lineno", 0),
+    )
+    for node in assignments:
+        value = node.value
+        if not is_path_expression(value, aliases, path_names):
+            continue
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+        for target in targets:
+            path_names.update(assigned_target_names(target))
+    return path_names
 
 
 def import_aliases(
@@ -269,6 +306,7 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
         dynamic_alias_map, path_call_aliases, sys_aliases, sys_path_aliases = (
             import_aliases(tree)
         )
+        path_names = path_variable_names(tree, path_call_aliases)
         imports: list[tuple[int, str, str]] = []
         file_refs = 0
         path_refs = 0
@@ -334,8 +372,8 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
                 isinstance(node, ast.BinOp)
                 and isinstance(node.op, ast.Div)
                 and (
-                    is_path_expression(node.left, path_call_aliases)
-                    or is_path_expression(node.right, path_call_aliases)
+                    is_path_expression(node.left, path_call_aliases, path_names)
+                    or is_path_expression(node.right, path_call_aliases, path_names)
                 )
             ):
                 for component in (node.left, node.right):
