@@ -304,7 +304,7 @@ def text_references(
             for match in REPORTS_DIR_TOKEN.finditer(line):
                 reference_kind = (
                     "dynamic_path_template"
-                    if match.group(0).endswith(("/", "\\\\"))
+                    if match.group(0).endswith(("/", "\\"))
                     else "reports_directory_only"
                 )
                 add_reference(
