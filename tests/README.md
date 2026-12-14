@@ -5,7 +5,7 @@ The target test layout is organized by shared, Fede, Fabio, Hybrid and smoke-tes
 
 ## Focused reorganization tests
 
-- `tests/shared/test_audit_python_dependencies.py`: six synthetic cases for import/path dependency inventory, including joined path components and pathlib `/` composition.
+- `tests/shared/test_audit_python_dependencies.py`: seven synthetic cases for import/path dependency inventory, including joined path components, pathlib `/` composition and simple path-valued assignment chains.
 - `tests/shared/test_audit_report_references.py`: thirteen synthetic cases for exact/basename/dynamic references, HTML/Markdown relative links, missing assets, external links and JavaScript/CSS asset paths.
 
 These are test cases added to the repository, not verified passes. Neither suite has been executed on the canonical workstation.
