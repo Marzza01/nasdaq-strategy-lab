@@ -19,6 +19,7 @@
 - Added `scripts/audit_report_references.py` to inventory exact report paths, basename references, unresolved paths and dynamic report-directory templates; Python call sites receive read/write hints when visible from direct AST context.
 - Added thirteen synthetic regression cases for the report-reference scanner and documented its confidence classes and limitations in `REPORT_PRODUCER_CONSUMER_AUDIT_2026-12-14.md`.
 - Reviewed all 31 tracked HTML files under `reports/`; confirmed `fede_b2026_manual_review_6_unique/index.html` links CSV/SVG/Markdown assets, `fede_liquidity_cycle_review_queue/index.html` links CSV/JSON/SVG and a sibling HTML page, and `fede_daily_bias_chart_pair/index.html` links twelve sibling HTML pages. Corrected the scanner to include source-like report documents and resolve relative HTML/Markdown/CSS/JavaScript paths. Generated JSON/CSV/SVG/image files remain targets, not source documents.
+- Added `TEST_DISCOVERY_MIGRATION_REVIEW_2026-12-14.md`: the tree has 590 test-named Python files (556 root, 2 under `tests/shared/`, 32 in Fede archival directories without package markers). The 558 root/package candidates are structural only; current runtime discovery is unverified.
 - Corrected v14 documentation: both the extracted package and original v14 ZIP are versioned in this repository.
 - Corrected the complete-inventory README after independently reconciling root counts against the recursive Git tree.
 
@@ -42,7 +43,7 @@
 
 ## Pending work
 - Run the AST import/path audit in the canonical local environment.
-- Establish the current unittest baseline and fixture/path behavior.
+- Confirm the exact current test command and establish the unittest baseline, unique test count and fixture/path behavior on the canonical workstation; the 558 structural candidates are not a verified discovery result.
 - Run the updated report-reference scanner and inspect exact-path, basename, unresolved, dynamic and relative dashboard/document candidates on the canonical workstation.
 - Audit static/dynamic imports, `__file__` assumptions, CLI entry points and report/data consumers before moving executable files.
 - Migrate Python modules and tests in bounded, verified batches.
