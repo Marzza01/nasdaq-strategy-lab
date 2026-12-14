@@ -33,24 +33,25 @@ class AugustSessionPanel:
         self.ui.put(self.output,json.dumps(value,indent=2,ensure_ascii=False));return value
     def load_path(self,path):
         self.path=None;self.invalidate("Solicitud sin validar.")
-        p=Path(path).resolve()
-        self.path=p
         try:
+            p=Path(path).resolve()
+            self.path=p
             request=read_json(p)
             has_complete_inputs=bool({"position_lifecycle","scenario_adjudications"}&set(request))
             r=run_request(request,base_dir=p.parent,include_complete=has_complete_inputs)
+            self.request_digest=digest(request)
+            if has_complete_inputs:
+                self.complete_result=r
+                self.result=r["session_review"]
+            else:
+                self.complete_result=None
+                self.result=r
+            r=self.result
+            self.status.set("Corte "+r["cut"]+" | "+r["session"]+" | "+str(len(r["blockers"]))+" bloqueos | Sin seleccion automatica")
+            self.summary()
         except BaseException:
             self.invalidate("Revision no valida; exportacion deshabilitada.");raise
-        self.request_digest=digest(request)
-        if has_complete_inputs:
-            self.complete_result=r
-            self.result=r["session_review"]
-        else:
-            self.complete_result=None
-            self.result=r
-        r=self.result
-        self.status.set("Corte "+r["cut"]+" | "+r["session"]+" | "+str(len(r["blockers"]))+" bloqueos | Sin seleccion automatica")
-        self.summary();return r
+        return r
     def load(self):
         p=filedialog.askopenfilename(parent=self.ui.root,filetypes=[("JSON","*.json")])
         if p:return self.load_path(p)
