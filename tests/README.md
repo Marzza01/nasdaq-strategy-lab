@@ -36,3 +36,5 @@ In `chore/reorganization-root-reduction-experiment` only, HTF is now named `test
 ### Root-reduction experiment: second batch (runtime pending)
 
 Only in `chore/reorganization-root-reduction-experiment`, all three relocated suites now use their final `tests/fede/test_fede_2026_{htf_alignment,rules,scenario_precedence}.py` paths. Run `python -m unittest tests.fede.test_fede_2026_htf_alignment tests.fede.test_fede_2026_rules tests.fede.test_fede_2026_scenario_precedence` from repository root. Legacy root and provisional suite_ invocations for these three are retired on this branch. The 50 newly relocated methods and combined 57-method discovery are pending execution after retirement. Compatible pilot remains available; do not merge.
+
+Partial root-reduction verification: HTF and scenario precedence passed 24/24 before and after removing both forwarders in an isolated 13-file exact-hash fixture. Root and tests-only discovery, explicit canonical invocation and negative controls for the retired scenario names were verified. Rules/IFVG (33 methods) and combined 57-method discovery after retirement remain pending.

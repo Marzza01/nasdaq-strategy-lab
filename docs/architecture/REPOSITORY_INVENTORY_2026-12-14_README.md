@@ -57,3 +57,5 @@ Second test batch isolated runtime gate passed; snapshot counts unchanged (3,874
 ## Root-reduction experiment — second batch snapshot
 
 3,873 tracked blobs, 3,871 catalogued rows (excluding this README and CSV). Two further original test blobs renamed with exact contents; only two generated root forwarders retired. Root count 1,312 (1,315 at compatible pilot baseline). Runtime verification of second batch, full caller audit and Windows regression pending.
+
+Partial runtime update: 24 methods (HTF and scenario precedence) verified in isolated root-reduction fixture; rules/IFVG and combined discovery remain pending. Counts unchanged (3,871 catalogued files / 3,873 blobs; 1,312 root files).
