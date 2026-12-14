@@ -1541,7 +1541,7 @@ Section521: added optional scenario_adjudications to the complete session review
 ## 2026-12-14 — Dependency auditor path-composition follow-up
 
 - Static review found that the dependency auditor recorded only the first argument of path-join calls. This omitted literal path fragments in expressions such as `os.path.join(ROOT, "data", "file.csv")` and `Path(root).joinpath("reports", "...")`.
-- Extended `scripts/audit_python_dependencies.py` to record every explicit positional component for `Path` constructors, `join`, `joinpath` and `relative_to`; it also records operands of pathlib-style `/` composition when a path expression can be identified syntactically.
-- Added two synthetic regression methods in `tests/shared/test_audit_python_dependencies.py`: all `join`/`joinpath` components, and literal plus f-string components in a `Path(__file__).resolve().parent / ...` expression. The dependency auditor now has six focused test methods.
+- Extended `scripts/audit_python_dependencies.py` to record every explicit positional component for `Path` constructors, `join`, `joinpath` and `relative_to`; it also records operands of pathlib-style `/` composition and follows simple path-valued assignments in source order. The assignment tracing is scope-agnostic and remains a heuristic.
+- Added three synthetic regression methods in `tests/shared/test_audit_python_dependencies.py`: all `join`/`joinpath` components, literal plus f-string components in pathlib `/` expressions, and path-valued assignment chains. The dependency auditor now has seven focused test methods.
 - The six tests and full repository audit remain **not executed**. This is source-level coverage improvement only; it is not a passing test result or proof of complete path/data-flow analysis.
 - No production Python modules, tests, report outputs or data were moved. Canonical workstation `DESKTOP-VA9BGV3` remains the required environment for the full scan and regression baseline.
