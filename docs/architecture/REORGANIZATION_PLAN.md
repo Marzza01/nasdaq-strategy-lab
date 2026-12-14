@@ -1,0 +1,84 @@
+# NASDAQ Strategy Lab — integral repository reorganization
+
+## Baseline
+
+The inventory was generated from the full Git tree on 2026-12-13. The tree contains 3,601 entries and is not truncated. The root contains 1,320 files: 1,081 Python files (525 non-test modules/scripts and 556 `test_*.py` files), 209 Markdown files, and 22 CMD/PowerShell scripts. `reports/` contains 1,550 entries, including 752 files directly in its root. `Fede/` contains 715 entries.
+
+These are structural counts, not a statement that every file is production code or current methodology.
+
+## Intended layout
+
+```text
+.
+├── AGENTS.md
+├── README.md
+├── CONTINUITY.md
+├── pyproject.toml                 # only after dependency/runtime audit
+├── src/nasdaq_strategy_lab/
+│   ├── core/
+│   ├── market_data/
+│   ├── fede/
+│   ├── fabio/
+│   ├── hybrid/
+│   └── integrations/
+├── tests/
+│   ├── shared/
+│   ├── fede/
+│   ├── fabio/
+│   ├── hybrid/
+│   └── smoke/
+├── scripts/
+│   ├── windows/
+│   └── maintenance/
+├── research/
+│   ├── methodology/
+│   ├── fede/
+│   ├── fabio/
+│   ├── hybrid/
+│   └── shared/
+├── docs/
+│   ├── architecture/
+│   ├── operations/
+│   ├── methodology/
+│   ├── audits/
+│   └── research/
+├── reports/
+├── data/
+├── integrations/
+└── Fede/                          # provenance-preserving archive during migration
+```
+
+## Migration rules
+
+1. Work only on this branch. Do not modify `main` or rewrite existing history.
+2. Keep `project-main` as the comparison baseline; integrate only through a reviewed PR.
+3. Preserve all source archives, manifests, checksums, original transcripts and historical research.
+4. Do not commit raw market datasets, local replay inputs, Git bundles, credentials or other private/unapproved assets.
+5. Do not promote 2024/2025 historical rules into the definitive 2026 model.
+6. Keep Fede as the active model; Fabio and Hybrid remain preserved but paused.
+7. Do not enable GitHub Actions, Git LFS, paid services, live feeds, broker connections or order execution.
+8. Before code moves, inventory static/dynamic imports, entry points, CLI behavior, `__file__` path assumptions, working-directory assumptions and report destinations.
+9. Before test moves, preserve test discovery, package imports, fixture paths and direct test commands.
+10. Move in bounded batches. Record the old path, new path, blob SHA, reason and validation for each batch.
+11. Keep compatibility entry points only when a real caller requires them; do not create hundreds of speculative shims.
+12. Run the existing regression suite and focused tests after each migration batch. A test count alone is not market validation.
+13. Preserve old report paths until every producer and consumer has been updated and verified.
+14. Update README, AGENTS, CONTINUITY and issue tracking only after the corresponding changes are actually verified.
+
+## Work phases
+
+- [x] Create isolated branch from current `project-main`.
+- [x] Create a separate tracking issue for repository organization.
+- [x] Capture a full Git-tree inventory and proposed destinations.
+- [ ] Establish a local/remote test baseline and inventory Python import/path dependencies.
+- [ ] Finalize file-by-file move map and identify non-movable compatibility assets.
+- [ ] Introduce package and test-runner configuration.
+- [ ] Migrate stable modules and tests in bounded batches.
+- [ ] Move research scripts, Windows commands and documentation with redirects/reference updates.
+- [ ] Reorganize report outputs only after path compatibility is proven.
+- [ ] Run full regression, focused smoke tests, path/reference checks and integrity comparison.
+- [ ] Publish final architecture map and open a draft PR for review.
+
+## Current limitation
+
+The inventory classifies files by path/name and proposes destinations; it does not claim that imports or runtime paths have been validated. The actual moves remain gated on that dependency audit.

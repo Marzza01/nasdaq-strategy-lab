@@ -1,0 +1,24 @@
+# Repository architecture
+
+This directory is the canonical home for repository structure, design decisions, migration inventories and validation records.
+
+## Current working branch
+`chore/repository-reorganization`, forked from the verified `project-main` checkpoint `5bad59ba06ef3df4aa7d708a2f147005b9f9dcd6`.
+
+## Target architecture
+
+- `src/nasdaq_strategy_lab/`: reusable Python modules, separated by domain and model.
+- `tests/`: unit, integration and smoke tests, grouped by model/domain.
+- `scripts/`: operational entry points and maintenance commands.
+- `research/`: exploratory studies, one-off diagnostics and non-production experiments.
+- `docs/`: architecture, operating procedures, methodology and audit records.
+- `reports/`: generated outputs grouped by model and report family.
+- `data/`: manifests and explicitly approved sample assets only; raw/private market datasets remain local.
+- `integrations/`: external platform adapters, including NinjaTrader.
+- `Fede/`: provenance-preserving source library and v14 research package until a separately reviewed archive migration.
+
+## Safety principle
+
+No file is moved merely because its name suggests a category. Before moving executable code or tests, the migration must account for imports, dynamic imports, CLI execution, `__file__`-relative paths, generated-output paths and test discovery. Source evidence and historical model variants remain distinct from the definitive 2026 Fede methodology.
+
+See [the reorganization plan](REORGANIZATION_PLAN.md) and [the complete tree inventory](REPOSITORY_INVENTORY_2026-12-13.csv).
