@@ -577,8 +577,8 @@ class CompleteTests(unittest.TestCase):
             manifest["scenario_adjudications"]=encode(dict(
                 opportunities={
                     "M1":dict(state="available",known_at=cut,evidence_ref="synthetic M1 dossier review"),
-                    "M2":dict(state="no_entry",known_at=cut,evidence_ref="synthetic M2 dossier review"),
-                    "M3":dict(state="no_entry",known_at=cut,evidence_ref="synthetic M3 dossier review")},
+                    "M2":dict(state="available",known_at=cut,evidence_ref="synthetic M2 dossier review"),
+                    "M3":dict(state="unresolved",known_at=cut,evidence_ref="synthetic M3 native tape unavailable")},
                 trade_already_taken=dict(value=True,known_at=cut,evidence_ref="linked synthetic execution report"),
                 day_conditions_good=dict(value=True,known_at=cut,evidence_ref="synthetic session review"),
                 binding=dict(parent_session_sha256=parent_review["review_sha256"],
@@ -622,9 +622,17 @@ class CompleteTests(unittest.TestCase):
                     scenario_summary=panel.scenario_precedence_summary()
                     self.assertEqual(scenario_summary["status"],"session_trade_budget_consumed")
                     self.assertEqual(scenario_summary["opportunity_states"],
-                        {"M1":"available","M2":"no_entry","M3":"no_entry"})
+                        {"M1":"available","M2":"available","M3":"unresolved"})
                     self.assertIsNone(scenario_summary["selected_scenario_for_manual_review"])
                     self.assertFalse(scenario_summary["execution_authorized"])
+                    # Verify the actual read-only widget, not only the summary helper.
+                    displayed=json.loads(panel.output.get("1.0","end-1c"))
+                    self.assertEqual(displayed["scenario_precedence"],scenario_summary)
+                    self.assertEqual(displayed["position_lifecycle"],panel.position_lifecycle_summary())
+                    self.assertEqual(displayed["review_sha256"],parent_review["review_sha256"])
+                    self.assertIsNone(displayed["selected_model"])
+                    self.assertFalse(displayed["execution_authorized"])
+                    self.assertEqual(str(panel.output.cget("state")),"disabled")
                     self.assertEqual(panel.detail(),result)
                     self.assertEqual(panel.show_m1_diagnostic()["status"],"retrospective_association")
                     self.assertEqual(panel.show_diagnostic()["status"],"retrospective_association")
@@ -632,6 +640,22 @@ class CompleteTests(unittest.TestCase):
                     exported=panel.export_complete_path(base_dir/"three-model-complete.json")
                     self.assertEqual(exported,result)
                     self.assertEqual(json.loads((base_dir/"three-model-complete.json").read_text()),result)
+                    # Editing only the optional scenario block must invalidate the cached review.
+                    altered=deepcopy(manifest)
+                    altered["scenario_adjudications"]["binding"]["budget_sha256"]="tampered"
+                    manifest_path.write_text(canonical(altered),encoding="utf-8")
+                    stale_path=base_dir/"stale-scenario-export.json"
+                    with self.assertRaisesRegex(ValueError,"solicitud cambio"):
+                        panel.export_complete_path(stale_path)
+                    self.assertFalse(stale_path.exists())
+                    self.assertIsNone(panel.result)
+                    self.assertIsNone(panel.complete_result)
+                    self.assertIsNone(panel.request_digest)
+                    self.assertEqual(panel.output.get("1.0","end-1c"),"")
+                    self.assertEqual(str(panel.output.cget("state")),"disabled")
+                    with self.assertRaisesRegex(ValueError,"No hay revision conjunta vigente"):
+                        panel.export_complete_path(stale_path)
+                    self.assertFalse(stale_path.exists())
                 finally:
                     root.destroy()
 
