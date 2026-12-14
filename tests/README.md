@@ -62,3 +62,7 @@ The complete static partition now identifies 29 of 63 methods that require the u
 ### Sixth experimental batch — FVG mitigation
 
 `test_fede_fvg_mitigation.py` moved unchanged into `tests/fede/`. Exact seven-file Linux fixture: 6/6 original tests before and after root discovery, tests-only and canonical invocation; old test name fails intentionally. Production alias identity verified and definitive-2026 invalidation remains unresolved. Combined context, reference and mitigation fixture (12 exact files) passed 28 unique tests. Legacy consumer audit and native Windows regression remain pending. Do not merge.
+
+### Seventh experimental batch — historical bias
+
+Two original historical-bias suites moved intact to `tests/fede/`. Seven exact files in an isolated Linux fixture: 18/18 methods before and after relocation, tests-only discovery and combined canonical invocation; same normalized identities. Legacy root names fail intentionally. Production modules remain at root, no methodology changes. Full caller and Windows regression remain pending. Do not merge.

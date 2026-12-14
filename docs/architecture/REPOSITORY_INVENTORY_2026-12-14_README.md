@@ -73,3 +73,5 @@ Fourth experimental batch: one exact-blob context-rule test relocation. 3,876 tr
 Fifth experimental batch: one exact-blob reference geometry test relocation. 3,876 tracked blobs / 3,874 catalogued rows; root count 1,279. Three isolated original methods passed before and after, including 1,920 differential cases within one method. Full consumer audit and Windows pending.
 
 Sixth experimental batch: one exact-blob FVG mitigation test relocation. 3,876 tracked blobs / 3,874 catalogued rows; root 1,278. Six original methods pass in isolation before/after; combined three-suite fixture passes 28 distinct methods. No production modification. Full validation pending.
+
+Seventh experimental batch: two exact-blob historical bias test relocations. 3,876 tracked blobs / 3,874 catalogued rows; root 1,276. Eighteen distinct original methods pass in isolated before/after fixture. Full validation pending.
