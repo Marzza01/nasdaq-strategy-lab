@@ -2,6 +2,9 @@
 
 Only approved, distributable samples and integrity/source manifests belong in this repository. Raw market Parquet datasets, replay inputs and other local-only source assets remain outside Git.
 
+## Source metadata
+- `source_transcripts/`: metadata for the separate definitive-2026 source video; raw transcript text is intentionally not stored in Git.
+
 ## Catalogs
 - [Tracked data inventory](../docs/architecture/TRACKED_DATA_INVENTORY_2026-12-14.csv): all files currently tracked under `data/`, with Git blob SHA and byte size.
 - [Local dataset manifest](../docs/LOCAL_DATASET_MANIFEST_2026-12-07.csv): local-only datasets, SHA-256 and classification.
