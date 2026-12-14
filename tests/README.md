@@ -40,3 +40,7 @@ Only in `chore/reorganization-root-reduction-experiment`, all three relocated su
 Partial root-reduction verification: HTF and scenario precedence passed 24/24 before and after removing both forwarders in an isolated 13-file exact-hash fixture. Root and tests-only discovery, explicit canonical invocation and negative controls for the retired scenario names were verified. Rules/IFVG (33 methods) and combined 57-method discovery after retirement remain pending.
 
 Complete isolated root-reduction verification: all 57 original methods passed before and after retiring the three test forwarders (19/19 baseline and 16/16 canonical exact hashes). Normalized discovery IDs matched, no duplicates; root discovery, tests-only discovery and combined canonical invocation each passed 57/57. Six retired-name negative controls behaved as expected. Full checkout and Windows validation remain pending.
+
+### Experimental M1 offline test batch (execution pending)
+
+The 24 chronological-batch files (342, 343, 345–366) and seven HTF-upgrade files (367–373) have moved to `tests/fede/` without root aliases. They contain 63 statically counted test methods and depend on production modules and report/manifest inputs. Use package-qualified unittest names from the repository root, e.g. `python -m unittest tests.fede.test_fede_m1_offline_chronological_batch342`. No runtime validation of this batch has been performed; full discovery, consumers and Windows regression are pending. Previous compatible branch remains unchanged. Do not merge the experiment.

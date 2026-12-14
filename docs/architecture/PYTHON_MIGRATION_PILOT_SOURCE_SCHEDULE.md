@@ -78,3 +78,43 @@ Branch `chore/reorganization-root-reduction-experiment`, forked from compatible 
 - Default discovery and execution passed 57/57 in both layouts; the 57 distinct normalized class/method IDs matched exactly with no duplicates or loader errors. Canonical tests-only discovery (`python -m unittest discover -s tests -t .`) and combined explicit canonical invocation each passed 57/57. Each canonical module-as-script passed its original suite (7 HTF, 17 scenario precedence, 33 rules/IFVG). The separately executed rules/IFVG suite also passed 33/33. No unexpected failures/errors.
 - Six negative controls verified that the three retired root test names and three provisional suite_ module names each fail with expected ModuleNotFoundError (exit 1). The five production aliases remain; four were used in the fixture. Repeated executions do not increase unique coverage. No extra files retired in this checkpoint.
 - This closes the isolated runtime verification for the three-suite root-reduction experiment, not the complete consumer or native regression gate. Full checkout selectors, caller audit, explicit CLI compatibility decisions, installed package namespace, remaining root reduction and Windows regression remain pending. Do not merge the experiment. No Desktop Commander, methodology changes or main-branch changes.
+
+## Root-reduction experiment — third batch: M1 offline chronology and HTF upgrades (static verification only)
+
+- Move 24 chronological-batch suites (342, 343, 345–366) and seven HTF-upgrade suites (367–373) from root to `tests/fede/`, preserving each original Git blob and mode. Total 31 suites, 63 `test_` method definitions (static count). No forwarders created in this isolated experiment. Production modules, report files, source evidence, history and compatible branches remain unchanged.
+- Focused content review inspected all 31 files at the parent commit, verified their returned blob IDs against the tree, and found no direct cross-test imports or selected location/discovery markers (`__file__`, `__package__`, `sys.path`, relative imports, etc.). These suites read report/manifest data via imported production paths; they are NOT self-contained. No test execution, full checkout discovery, transitive dependency review or comprehensive inbound consumer search has been performed for this batch. No claim of passing tests. Legacy root module names and path-based commands will require adaptation. Full runtime and Windows regression mandatory before integration.
+- Explicit migration ledger (source → destination; original SHA; static method count):
+
+- `test_fede_m1_offline_chronological_batch342.py` → `tests/fede/test_fede_m1_offline_chronological_batch342.py`; `944881b63668b13268096319adbd4a8d079c315f`; 2.
+- `test_fede_m1_offline_chronological_batch343.py` → `tests/fede/test_fede_m1_offline_chronological_batch343.py`; `2aebaa174b5b9e96d828648526aeaf7254d5cedd`; 2.
+- `test_fede_m1_offline_chronological_batch345.py` → `tests/fede/test_fede_m1_offline_chronological_batch345.py`; `976ecc764e0e57dc1f1936c0a82cbf2bece0403b`; 2.
+- `test_fede_m1_offline_chronological_batch346.py` → `tests/fede/test_fede_m1_offline_chronological_batch346.py`; `1bf171502bfbb79367c60f8bec7b33028605c741`; 2.
+- `test_fede_m1_offline_chronological_batch347.py` → `tests/fede/test_fede_m1_offline_chronological_batch347.py`; `4e3d886acf9672f6ab560082973ef18927b4e73c`; 2.
+- `test_fede_m1_offline_chronological_batch348.py` → `tests/fede/test_fede_m1_offline_chronological_batch348.py`; `55cf143c6b91cf2d962b85111740d32c482d57ef`; 2.
+- `test_fede_m1_offline_chronological_batch349.py` → `tests/fede/test_fede_m1_offline_chronological_batch349.py`; `d713b6786a1e9de1017db068e9e3dce6b452232e`; 2.
+- `test_fede_m1_offline_chronological_batch350.py` → `tests/fede/test_fede_m1_offline_chronological_batch350.py`; `62203108b33a70aa5fd1b22ad549ca913ac0f227`; 2.
+- `test_fede_m1_offline_chronological_batch351.py` → `tests/fede/test_fede_m1_offline_chronological_batch351.py`; `2e1788fa3f254ea3a8c4ca7695678b199c8d14a0`; 2.
+- `test_fede_m1_offline_chronological_batch352.py` → `tests/fede/test_fede_m1_offline_chronological_batch352.py`; `70a2225bae31c1a3efd578619259168312becf31`; 2.
+- `test_fede_m1_offline_chronological_batch353.py` → `tests/fede/test_fede_m1_offline_chronological_batch353.py`; `d96470d27f0afb023c61f1972bc3c3f75cccddac`; 2.
+- `test_fede_m1_offline_chronological_batch354.py` → `tests/fede/test_fede_m1_offline_chronological_batch354.py`; `1d300d0fe756fd6842056f295e88f310fe541001`; 2.
+- `test_fede_m1_offline_chronological_batch355.py` → `tests/fede/test_fede_m1_offline_chronological_batch355.py`; `f8d7ef9927fd0c445f3b66195918aa253ad2f56a`; 2.
+- `test_fede_m1_offline_chronological_batch356.py` → `tests/fede/test_fede_m1_offline_chronological_batch356.py`; `4de9e98bae5b235dc5fb1c1833e05fc4718d5afb`; 2.
+- `test_fede_m1_offline_chronological_batch357.py` → `tests/fede/test_fede_m1_offline_chronological_batch357.py`; `4ecc131a4de240ecdc95198d3784e56e57b851e5`; 2.
+- `test_fede_m1_offline_chronological_batch358.py` → `tests/fede/test_fede_m1_offline_chronological_batch358.py`; `ac40a918085340ac4a1cfcc6bacfb38b6067409c`; 2.
+- `test_fede_m1_offline_chronological_batch359.py` → `tests/fede/test_fede_m1_offline_chronological_batch359.py`; `36f6c7d724e7cce46f34179d63cf3256d7003cfa`; 2.
+- `test_fede_m1_offline_chronological_batch360.py` → `tests/fede/test_fede_m1_offline_chronological_batch360.py`; `b64c9d5772d01ba38bfaabf6fb6364d249c2cae6`; 2.
+- `test_fede_m1_offline_chronological_batch361.py` → `tests/fede/test_fede_m1_offline_chronological_batch361.py`; `b75a55ff42f45e52ea35a3f51186b81ff32af768`; 2.
+- `test_fede_m1_offline_chronological_batch362.py` → `tests/fede/test_fede_m1_offline_chronological_batch362.py`; `d08b86df4381e1fff166a2bd11a948bde2907247`; 2.
+- `test_fede_m1_offline_chronological_batch363.py` → `tests/fede/test_fede_m1_offline_chronological_batch363.py`; `fd308825cd0421ae25dd7c2aaba58ae1638858d1`; 2.
+- `test_fede_m1_offline_chronological_batch364.py` → `tests/fede/test_fede_m1_offline_chronological_batch364.py`; `c4a8b22e4e1c2f6106960e0ff7cf5bf1f5882102`; 2.
+- `test_fede_m1_offline_chronological_batch365.py` → `tests/fede/test_fede_m1_offline_chronological_batch365.py`; `8c2c8ac0c743191fc9e93cafdb57b1c15c368d76`; 2.
+- `test_fede_m1_offline_chronological_batch366.py` → `tests/fede/test_fede_m1_offline_chronological_batch366.py`; `843e04e51c93195b74d7e87910d6e5fe21bfd86b`; 2.
+- `test_fede_m1_offline_htf_upgrade367.py` → `tests/fede/test_fede_m1_offline_htf_upgrade367.py`; `ba13cf89c5a8e21486b924151b52cc3b01a26c30`; 3.
+- `test_fede_m1_offline_htf_upgrade368.py` → `tests/fede/test_fede_m1_offline_htf_upgrade368.py`; `30002219643f43dbd53a107747302b9b0018b6cc`; 2.
+- `test_fede_m1_offline_htf_upgrade369.py` → `tests/fede/test_fede_m1_offline_htf_upgrade369.py`; `f85568d494d1b726dea83d3c6ddf0c3f796e5401`; 2.
+- `test_fede_m1_offline_htf_upgrade370.py` → `tests/fede/test_fede_m1_offline_htf_upgrade370.py`; `c32d3004a9d46790b488ffadeb787c5335c29fd0`; 2.
+- `test_fede_m1_offline_htf_upgrade371.py` → `tests/fede/test_fede_m1_offline_htf_upgrade371.py`; `1975c83aeab17d11a106fb70eadec33841b2b558`; 2.
+- `test_fede_m1_offline_htf_upgrade372.py` → `tests/fede/test_fede_m1_offline_htf_upgrade372.py`; `23011bb81fe7aee75f8bbefe9f7d3e2e20fecb1d`; 2.
+- `test_fede_m1_offline_htf_upgrade373.py` → `tests/fede/test_fede_m1_offline_htf_upgrade373.py`; `86cb35b9cb49e30bc4473555cbe414a6bfcc93f3`; 2.
+
+- Root count 1,312 → 1,281; 34 total root reductions since compatible pilot baseline (1,315). The three previously relocated suites' recorded isolated results are not expanded by this batch. Do not merge until dependencies, callers, full discovery and execution are validated. No Desktop Commander used.
