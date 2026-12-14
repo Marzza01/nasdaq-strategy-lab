@@ -74,13 +74,14 @@ These are structural counts, not a statement that every file is production code 
 - [x] Update README and CONTINUITY references to canonical documentation paths.
 - [ ] Establish a local/remote test baseline and inventory Python import/path dependencies.
 - [ ] Finalize file-by-file move map and identify non-movable compatibility assets.
-- [ ] Introduce package and test-runner configuration.
+- [x] Scaffold the `src/nasdaq_strategy_lab/` domain package tree and the `tests/` domain directories; [ ] finalize package metadata and test-runner configuration after the runtime/dependency audit.
 - [ ] Migrate stable modules and tests in bounded batches.
-- [ ] Move research scripts, Windows commands and documentation with redirects/reference updates.
+- [x] Move all 22 CMD/PS1 launchers into `scripts/windows/`, keep root forwarding wrappers, and adjust paths to the repository root (native Windows validation still pending).
+- [x] Move 206 root Markdown documents into `docs/reference/` with legacy root references.
 - [ ] Reorganize report outputs only after path compatibility is proven.
 - [ ] Run full regression, focused smoke tests, path/reference checks and integrity comparison.
 - [ ] Publish final architecture map and open a draft PR for review.
 
 ## Current limitation
 
-The inventory classifies files by path/name and proposes destinations; it does not claim that imports or runtime paths have been validated. The documentation migration is complete, but Python modules, tests, scripts and generated-report paths remain gated on dependency and runtime audits.
+The inventory classifies files by path/name and proposes destinations; it does not claim that imports or runtime paths have been validated. The documentation and Windows launcher files have been centralized, and package/test directory scaffolds exist. Python modules, the 556 root tests and generated-report paths remain gated on dependency and runtime audits. The launchers still require native Windows validation.
