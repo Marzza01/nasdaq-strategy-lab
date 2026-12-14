@@ -233,5 +233,39 @@ class PythonDependencyAuditTests(unittest.TestCase):
                 "'bars.parquet'",
             }.issubset(components))
 
+    def test_pathlib_cwd_and_home_assignments_are_followed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory) / "repository"
+            root.mkdir()
+            (root / "path_origin_sample.py").write_text(
+                "from pathlib import Path\\n"
+                "ROOT = Path.cwd()\\n"
+                "HOME = Path.home()\\n"
+                "def build():\\n"
+                "    return ROOT / 'reports' / 'daily.json', HOME / '.cache'\\n",
+                encoding="utf-8",
+            )
+
+            _, output = self.run_audit(root)
+
+            with (output / "python_path_references.csv").open(
+                encoding="utf-8-sig", newline=""
+            ) as stream:
+                rows = list(csv.DictReader(stream))
+
+            components = {
+                row["path_expression"]
+                for row in rows
+                if row["path"] == "path_origin_sample.py"
+                and row["pattern"] == "path_division"
+            }
+            self.assertTrue({
+                "ROOT",
+                "'reports'",
+                "'daily.json'",
+                "HOME",
+                "'.cache'",
+            }.issubset(components))
+
 if __name__ == "__main__":
     unittest.main()
