@@ -109,7 +109,7 @@ def positional_or_keyword(
 
 
 def path_arguments(call: ast.Call, operation: str) -> list[ast.AST]:
-    """Return all explicit components for path-composition calls.
+    """Return all explicit positional components for path-composition calls.
 
     Later arguments to join/path constructors are dependencies too, e.g.
     join(ROOT, "data", "file.csv"). Other calls keep their primary path arg.
@@ -118,10 +118,7 @@ def path_arguments(call: ast.Call, operation: str) -> list[ast.AST]:
         "Path", "PurePath", "PosixPath", "WindowsPath",
         "join", "joinpath", "relative_to",
     }:
-        return [
-            *call.args,
-            *(item.value for item in call.keywords if item.arg is not None),
-        ]
+        return list(call.args)
     argument = positional_or_keyword(call, 0, "path")
     return [argument] if argument is not None else []
 
