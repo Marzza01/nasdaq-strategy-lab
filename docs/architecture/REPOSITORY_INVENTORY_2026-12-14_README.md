@@ -37,3 +37,7 @@ The root compatibility files are intentionally retained for now. The Python modu
 ## Root test migration planner snapshot
 
 3,871 tracked blobs, 3,869 catalogued rows (excluding this README and CSV). Two new planner files; no root file relocations. The separate pilot is not merged into this branch.
+
+## Discovery comparison gate snapshot
+
+3,873 tracked blobs, 3,871 catalogued rows (excluding this README and CSV). Added two discovery-audit files. No physical relocation in this commit.

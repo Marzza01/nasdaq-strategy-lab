@@ -24,3 +24,7 @@ See [the test discovery and migration review](../docs/architecture/TEST_DISCOVER
 ## Test migration planner
 
 `tests/shared/test_plan_test_migration_batch.py`: seven isolated Git-fixture tests passed on Linux Python 3.13.5; these validate only the planner. Full repository scan and Windows validation remain pending. Run `python -m unittest tests.shared.test_plan_test_migration_batch`.
+
+## Discovery equivalence audit
+
+`python -m unittest tests.shared.test_audit_unittest_discovery` — 5/5 isolated unit tests passed. The auditor captures discovery without running test methods; run the same external copy from each clean checkout, save JSON outside the repo, and compare the two snapshots. See reorganization status for limitations and actual Git fixture evidence.
