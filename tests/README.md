@@ -18,3 +18,7 @@ The current tree contains 590 Python files named test*.py: 556 at the repository
 No root pytest.ini, pyproject.toml, setup.cfg, tox.ini, setup.py or conftest.py was found, and the observed requirements lock does not list pytest. The exact current runner command and baseline remain to be confirmed on the canonical workstation. Historical test totals are not the current baseline.
 
 See [the test discovery and migration review](../docs/architecture/TEST_DISCOVERY_MIGRATION_REVIEW_2026-12-14.md) before moving tests.
+
+## Experimental pilot: relocated Fede rules/IFVG suite
+
+`tests/fede/suite_fede_2026_rules.py` holds the unchanged original suite. The root `test_fede_2026_rules.py` remains the only default-discovery entry. Use either `python -m unittest test_fede_2026_rules` or `python -m unittest tests.fede.suite_fede_2026_rules`, not both together. Isolated Linux discovery retained 33 unique methods and five separate invocation modes passed; full repository/Windows baseline remains pending. See the pilot record under docs/architecture. The nonstandard `suite_` filename is temporary to avoid duplicate discovery; a tests-only scan does not discover this suite yet.

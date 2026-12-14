@@ -39,3 +39,7 @@ The root compatibility files are intentionally retained for now. The Python modu
 This experimental branch has 3,873 tracked blobs and 3,871 catalogued files, excluding this README and CSV. The earlier counts above describe the historical baseline, not this pilot. Five original implementation blobs are now under the package path, each with a root compatibility alias; root file counts are unchanged. The third batch is provisional and its 33 existing tests have not been executed.
 
 Third-batch validation update: all 33 original methods now pass before and after relocation in the isolated Linux environment; four import-order checks and eight pilot file hashes verified. Full regression and native Windows validation remain pending. Counts unchanged.
+
+## Pilot snapshot override — first test relocation
+
+3,874 tracked blobs, 3,872 catalogued rows (excluding this README and CSV). One original test suite moved to tests/fede/ with a root discovery forwarder; root file count remains unchanged. Isolated discovery and invocation checks passed; full Windows regression remains pending.
