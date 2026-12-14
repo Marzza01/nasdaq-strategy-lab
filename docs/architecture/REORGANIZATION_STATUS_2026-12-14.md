@@ -60,3 +60,12 @@ The connected Desktop Commander device is `DESKTOP-NE02F0F`, not the canonical d
 - Found and corrected a CSV schema defect: syntax-error inventory rows were one field shorter than the 12-column header.
 - Added a focused regression test at `tests/shared/test_audit_python_dependencies.py` to verify row width and syntax-error classification.
 - The regression test has **not** been executed. Runtime validation remains gated on the canonical workstation `DESKTOP-VA9BGV3`; this change is not represented as a passing test.
+
+
+## Static dependency auditor coverage review — 2026-12-14
+- Reviewed the first AST auditor and found it omitted relative imports, possible `from package import member` submodule edges, file-based dynamic loaders, `runpy`, `find_spec`, common imported aliases, `sys.path`, working-directory operations and common file/data I/O path calls.
+- Expanded the auditor to emit a separate dynamic-loading inventory and broader path-reference inventory; relative imports are now retained and possible from-import submodule edges are labelled as candidates, not confirmed imports.
+- Added four focused synthetic regression tests covering syntax-error CSV shape, relative/local imports, dynamic loaders and path assumptions.
+- Coverage, false-positive risks and remaining static-analysis blind spots are documented in `STATIC_DEPENDENCY_AUDITOR_REVIEW_2026-12-14.md`.
+- Neither the focused tests nor the full repository audit has been executed. No runtime success is claimed. Validation remains gated on canonical workstation `DESKTOP-VA9BGV3`.
+- No production Python module, test or report was moved.
