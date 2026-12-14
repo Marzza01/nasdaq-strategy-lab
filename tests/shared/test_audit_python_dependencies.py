@@ -204,11 +204,11 @@ class PythonDependencyAuditTests(unittest.TestCase):
             root = Path(temporary_directory) / "repository"
             root.mkdir()
             (root / "path_alias_sample.py").write_text(
-                "from pathlib import Path\\n"
-                "ROOT = Path(__file__).resolve().parent\\n"
-                "DATA_DIR = ROOT / 'data'\\n"
-                "def build():\\n"
-                "    return DATA_DIR / 'MNQ' / 'bars.parquet'\\n",
+                "from pathlib import Path\n"
+                "ROOT = Path(__file__).resolve().parent\n"
+                "DATA_DIR = ROOT / 'data'\n"
+                "def build():\n"
+                "    return DATA_DIR / 'MNQ' / 'bars.parquet'\n",
                 encoding="utf-8",
             )
 
