@@ -107,9 +107,58 @@ def compare(*,output,liquidity_id,poi_id):
         contact_vs_reclaim=relation(z["first_overlap_at"],l["reclaim_at"]),
         source_selection_confirmed=False,execution_authorized=False)
 
+def compare_at(*,output,bars,liquidity_id,poi_id,selection_at):
+    """Reproduce selected geometry at a declared earlier completed-minute cutoff.
+
+    A declared selection clock is not proof of actual knowledge or a source
+    choice. First observations at that clock are known, but their intrabar
+    order is not resolved. Earlier first observations never become new ones.
+    """
+    from fede_block_geometry_tool import checked
+    p,origin,data=checked(output,bars)
+    cut=clock(datetime.fromisoformat(p["cut"]))
+    selected_at=clock(selection_at)
+    if not origin<selected_at<=cut:raise ValueError("Selection cutoff outside completed prefix")
+    n=(selected_at-origin)//MIN
+    current=compare(output=output,liquidity_id=liquidity_id,poi_id=poi_id)
+    prior=inventory(bars=data[:n],cut=selected_at,
+        timeframes=sorted({x["timeframe"] for x in p["configurations"]}),
+        widths=sorted({x["width"] for x in p["configurations"]}))
+    try:
+        initial=compare(output=prior,liquidity_id=liquidity_id,poi_id=poi_id)
+    except ValueError as exc:
+        raise ValueError("Selected reference not available at selection cutoff") from exc
+    chronology={}
+    fields={"liquidity":("first_wick_breach_at","first_minute_close_breach_at",
+            "first_native_close_breach_at","penetration_at","reclaim_at"),
+            "poi":("first_overlap_at","first_far_threshold_at","first_wick_beyond_at",
+            "first_minute_close_beyond_at","first_native_close_beyond_at")}
+    for kind,names in fields.items():
+        chronology[kind]={}
+        for name in names:
+            earlier=initial[kind][name];later=current[kind][name]
+            t=None if later is None else clock(datetime.fromisoformat(later))
+            expected=later if t is not None and t<=selected_at else None
+            if earlier!=expected:raise ValueError("First observation history changed across cutoffs")
+            relation=("unobserved" if t is None else "before_selection" if t<selected_at
+                      else "at_selection" if t==selected_at else "after_selection")
+            chronology[kind][name]=dict(first_available_at=later,relation=relation,
+                observed_by_selection=earlier is not None,
+                first_observed_after_selection=t is not None and t>selected_at)
+    body=dict(format="fede_liquidity_poi_selection_review/v1",
+        origin=origin.isoformat(),selection_at=selected_at.isoformat(),cut=cut.isoformat(),
+        selection_prefix_sha256=prior["payload"]["prefix_sha256"],
+        current_prefix_sha256=p["prefix_sha256"],
+        selection_inventory_sha256=prior["payload_sha256"],
+        current_inventory_sha256=output["payload_sha256"],
+        at_selection=initial,at_review=current,first_observation_chronology=chronology,
+        declared_selection_clock_authenticated=False,source_selection_confirmed=False,
+        source_eligibility=None,intrabar_order_resolved=False,execution_authorized=False)
+    return dict(body,review_sha256=digest(body))
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--csv",type=Path,required=True);p.add_argument("--start",required=True);p.add_argument("--cut",required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--liquidity-id");p.add_argument("--poi-id");p.add_argument("--block-pivot-id");p.add_argument("--overlap-first-id");p.add_argument("--overlap-second-id")
+    p.add_argument("--csv",type=Path,required=True);p.add_argument("--start",required=True);p.add_argument("--cut",required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--liquidity-id");p.add_argument("--poi-id");p.add_argument("--selection-at");p.add_argument("--block-pivot-id");p.add_argument("--overlap-first-id");p.add_argument("--overlap-second-id")
     a=p.parse_args();start=clock(datetime.fromisoformat(a.start));cut=clock(datetime.fromisoformat(a.cut))
     n=(cut-start)//MIN
     if not 0<n<=MAX_MINUTES:p.error("Invalid prefix length")
@@ -118,6 +167,7 @@ def main():
     except KeyError:raise ValueError("Missing minute in requested prefix") from None
     out=inventory(bars=bars,cut=cut)
     if (a.liquidity_id is None)!=(a.poi_id is None):p.error("Both selection IDs required")
+    if a.selection_at is not None and a.liquidity_id is None:p.error("Selection cutoff requires both liquidity and POI IDs")
     if (a.overlap_first_id is None)!=(a.overlap_second_id is None):p.error("Both overlap IDs required")
     if sum(x is not None for x in (a.liquidity_id,a.block_pivot_id,a.overlap_first_id))>1:p.error("Choose one comparison mode")
     if a.block_pivot_id is not None:
@@ -126,6 +176,8 @@ def main():
     elif a.overlap_first_id is not None:
         from fede_block_geometry_tool import overlap
         result=overlap(output=out,bars=bars,first_id=a.overlap_first_id,second_id=a.overlap_second_id)
+    elif a.selection_at is not None:
+        result=compare_at(output=out,bars=bars,liquidity_id=a.liquidity_id,poi_id=a.poi_id,selection_at=datetime.fromisoformat(a.selection_at))
     else:result=out if a.liquidity_id is None else compare(output=out,liquidity_id=a.liquidity_id,poi_id=a.poi_id)
     write_new(a.output,canonical(result).encode("utf-8"))
     print("Saved",len(out["payload"]["liquidity"]),"pivot references and",len(out["payload"]["poi"]),"FVG zones")
