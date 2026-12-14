@@ -65,6 +65,7 @@ def review(*,risk_inputs,ledger_inputs,binding,closure=None):
        "entry_reported":True,"ledger_execution_linked":matched,"later_ledger_budget":b["applicable_budget_status"],
        "session_slot_consumed_from_supplied_entry":True,"slot_released_by_exit":False,
        "reported_remaining_contracts":remain,"closed_net_usd":a["closed_net_usd"],
+       "closed_net_usd_exact":a["exact_amounts"]["closed_net_usd"],"position_economics":r["position_economics"],
        "closure_reason_reported":reason,"closure_evidence_ref":evidence,"closure_reason_inferred_from_price":False,
        "stop_change_reported_acknowledged":p["stop_change_reported_acknowledged"],
        "blockers":list(dict.fromkeys(blockers)),"broker_execution_authenticated":False,

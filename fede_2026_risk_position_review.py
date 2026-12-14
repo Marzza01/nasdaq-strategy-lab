@@ -7,6 +7,7 @@ from fede_2026_position_management_review import review as position_review,utc
 from fede_day17_19_execution_review import ticks,fill
 from fede_b2026_execution_spec import exact_number
 from fede_mnq_risk_arithmetic import planned_risk, filled_initial_risk
+from fede_mnq_position_economics import project as project_economics
 from fede_2026_opportunity_ledger_review import ident,bounds
 from fede_2026_asia_pm_candidates import ROOT
 
@@ -81,6 +82,15 @@ def reconcile(*,context_packet,plan,position,position_binding):
     if position["side"]!=side or ticks(position["plan"]["initial_stop"])!=stop or n!=q["contracts"]:
         raise ValueError("Supplied position differs from planned side/stop/quantity")
     observed=position_review(**position)
+    accounting=observed["fill_accounting"]
+    exact=accounting["exact_amounts"]
+    economics=project_economics(side=side,entry_ticks=entry,
+        remaining_contracts=observed["reported_remaining_contracts"],
+        closed_net=Fraction(exact["closed_net_usd"]),
+        unallocated_entry_fee=Fraction(exact["unallocated_entry_fee_usd"]),
+        reported_stop_ticks=observed["open_position_stop_reference_ticks"],
+        exit_fee_per_contract=Fraction(q["exit_fee_per_contract"]),
+        exit_slippage_ticks=q["exit_slippage_ticks"])
     budget=Fraction(r["risk_budget_usd_exact"])
     # Actual entry price and paid entry fee replace their estimates; no double
     # counting of entry slippage. Exit fee/slippage remain declared estimates.
@@ -89,7 +99,7 @@ def reconcile(*,context_packet,plan,position,position_binding):
         exit_slippage_ticks=q["exit_slippage_ticks"])
     blockers=list(r["blockers"])
     if initial>budget:blockers.append("reported_entry_implied_risk_exceeds_original_budget")
-    return {"pre_entry_review":r,"position_review":observed,"trade_id":ident(position_binding["trade_id"]),
+    return {"pre_entry_review":r,"position_review":observed,"position_economics":economics,"trade_id":ident(position_binding["trade_id"]),
       "position_binding_evidence":ident(position_binding["evidence_ref"]),
       "position_binding_known_at":utc(position_binding["known_at"]).isoformat(),
       "entry_implied_initial_risk_usd_exact":str(initial),

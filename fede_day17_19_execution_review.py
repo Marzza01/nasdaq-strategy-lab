@@ -89,13 +89,19 @@ def review_fills(*,as_of,side,order,entry_fill,exit_fills):
         allocated=entry_fee*Fraction(num,qty)
         detail.append({"closed_contracts":num,"remaining_contracts":remaining,
           "gross_usd":float(g),"allocated_entry_fee_usd":float(allocated),
-          "exit_fee_usd":float(commission),"net_closed_lot_usd":float(g-allocated-commission)})
+          "exit_fee_usd":float(commission),"net_closed_lot_usd":float(g-allocated-commission),
+          "exact_amounts":{"gross_usd":str(g),"allocated_entry_fee_usd":str(allocated),
+              "exit_fee_usd":str(commission),"net_closed_lot_usd":str(g-allocated-commission)}})
     closed=qty-remaining;allocated=entry_fee*Fraction(closed,qty)
     return {"status":"closed_supplied_position" if not remaining else "open_supplied_position",
       "entry_order_type":typ,"entry_contracts":qty,"closed_contracts":closed,"remaining_contracts":remaining,
       "closed_gross_usd":float(gross),"paid_fees_usd":float(entry_fee+exit_fees),
       "closed_allocated_fee_usd":float(allocated+exit_fees),"closed_net_usd":float(gross-allocated-exit_fees),
       "unallocated_entry_fee_usd":float(entry_fee-allocated),"closed_gross_less_all_paid_fees_usd":float(gross-entry_fee-exit_fees),
+      "exact_amounts":{"closed_gross_usd":str(gross),"paid_fees_usd":str(entry_fee+exit_fees),
+        "closed_allocated_fee_usd":str(allocated+exit_fees),"closed_net_usd":str(gross-allocated-exit_fees),
+        "unallocated_entry_fee_usd":str(entry_fee-allocated),
+        "closed_gross_less_all_paid_fees_usd":str(gross-entry_fee-exit_fees)},
       "exit_rows":detail,"unrealized_pnl_computed":False,"supplied_fills_not_authenticated":True,
       "partial_schedule_source_confirmed":False,"execution_authorized":False,"backtest_trade":False}
 
