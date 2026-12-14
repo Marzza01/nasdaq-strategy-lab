@@ -163,9 +163,85 @@ class ReportReferenceAuditTests(unittest.TestCase):
         self.assertEqual(first["report_files_indexed"], 3)
         self.assertEqual(second["report_files_indexed"], 3)
 
+    def test_html_relative_links_resolve_from_the_dashboard_directory(self) -> None:
+        dashboard = self.root / "reports" / "review"
+        dashboard.mkdir()
+        (dashboard / "index.html").write_text(
+            '<img src="../nested/result.json"><a href="variant.html">variant</a>\n',
+            encoding="utf-8",
+        )
+        (dashboard / "variant.html").write_text(
+            "<p>variant</p>\n", encoding="utf-8"
+        )
+
+        _, rows = self.run_audit()
+
+        matches = [
+            row for row in rows
+            if row["source_path"] == "reports/review/index.html"
+            and row["reference_kind"] == "relative_path"
+        ]
+        self.assertEqual(
+            {row["report_path"] for row in matches},
+            {"reports/nested/result.json", "reports/review/variant.html"},
+        )
+        self.assertTrue(all(row["source_type"] == "html" for row in matches))
+        self.assertTrue(all(row["operation"] == "read" for row in matches))
+
+    def test_markdown_relative_links_resolve_from_the_document_directory(self) -> None:
+        (self.root / "docs" / "guide.md").write_text(
+            "[report](../reports/nested/result.json)\n",
+            encoding="utf-8",
+        )
+
+        _, rows = self.run_audit()
+
+        self.assertTrue(any(
+            row["source_path"] == "docs/guide.md"
+            and row["reference_kind"] == "relative_path"
+            and row["report_path"] == "reports/nested/result.json"
+            and row["source_type"] == "markdown"
+            for row in rows
+        ))
+
+    def test_missing_relative_report_links_are_recorded_as_unresolved(self) -> None:
+        dashboard = self.root / "reports" / "review"
+        dashboard.mkdir()
+        (dashboard / "index.html").write_text(
+            '<img src="../missing/chart.svg">\n', encoding="utf-8"
+        )
+
+        _, rows = self.run_audit()
+
+        self.assertTrue(any(
+            row["source_path"] == "reports/review/index.html"
+            and row["reference_kind"] == "unresolved_relative_path"
+            and row["report_path"] == "reports/missing/chart.svg"
+            and row["confidence"] == "low"
+            for row in rows
+        ))
+
+    def test_external_and_fragment_links_are_not_report_file_dependencies(self) -> None:
+        dashboard = self.root / "reports" / "review"
+        dashboard.mkdir()
+        (dashboard / "index.html").write_text(
+            '<a href="https://example.com/report.csv">external</a>'
+            '<a href="#case-1">fragment</a>'
+            '<img src="data:image/svg+xml;base64,AAAA">\n',
+            encoding="utf-8",
+        )
+
+        _, rows = self.run_audit()
+
+        self.assertFalse(any(
+            row["source_path"] == "reports/review/index.html"
+            and row["reference_kind"] in {"relative_path", "unresolved_relative_path"}
+            for row in rows
+        ))
+
     def test_report_outputs_and_inventory_catalogs_are_not_scanned_as_consumers(self) -> None:
-        (self.root / "reports" / "self_reference.md").write_text(
-            "reports/input.csv\n", encoding="utf-8"
+        (self.root / "reports" / "self_reference.json").write_text(
+            '{"path": "reports/input.csv"}\n', encoding="utf-8"
         )
         catalog = self.root / "docs" / "REPORT_FULL_INVENTORY_TEST.csv"
         catalog.write_text(
@@ -175,7 +251,7 @@ class ReportReferenceAuditTests(unittest.TestCase):
         _, rows = self.run_audit()
 
         scanned_paths = {row["source_path"] for row in rows}
-        self.assertNotIn("reports/self_reference.md", scanned_paths)
+        self.assertNotIn("reports/self_reference.json", scanned_paths)
         self.assertNotIn("docs/REPORT_FULL_INVENTORY_TEST.csv", scanned_paths)
 
 
