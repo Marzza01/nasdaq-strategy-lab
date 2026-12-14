@@ -1240,5 +1240,144 @@
     },
     "note": "Counts are static expectations only; capture actual IDs, duplicate/loader errors, failures and skips before and after relocation. Do not regenerate reports or run production CLI entrypoints to satisfy tests."
   },
-  "integration_authorized": false
+  "integration_authorized": false,
+  "htf_focused_source_and_report_review": {
+    "review_commit": "676ffdb6b984ba273a64145b3200ff463a611758",
+    "status": "STATIC_SOURCE_AND_JSON_FIELD_CHECK_ONLY",
+    "suite_count": 7,
+    "method_definitions": 15,
+    "report_scalar_checks": 6,
+    "report_scalar_matches": 6,
+    "tests_executed": 0,
+    "suites": [
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade367.py",
+        "git_blob_sha": "ba13cf89c5a8e21486b924151b52cc3b01a26c30",
+        "methods": [
+          "test_selection_and_scope",
+          "test_prior_audit",
+          "test_upgrade_proof_rejects_tampering_and_duplicates"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade368.py",
+        "git_blob_sha": "30002219643f43dbd53a107747302b9b0018b6cc",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade369.py",
+        "git_blob_sha": "f85568d494d1b726dea83d3c6ddf0c3f796e5401",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade370.py",
+        "git_blob_sha": "c32d3004a9d46790b488ffadeb787c5335c29fd0",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade371.py",
+        "git_blob_sha": "1975c83aeab17d11a106fb70eadec33841b2b558",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade372.py",
+        "git_blob_sha": "23011bb81fe7aee75f8bbefe9f7d3e2e20fecb1d",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade373.py",
+        "git_blob_sha": "86cb35b9cb49e30bc4473555cbe414a6bfcc93f3",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      }
+    ],
+    "reports": [
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section367_2026-12-11.json",
+        "git_blob_sha": "bd2647c7e9ec540d7f4bfdd9eb44cd194aaaebab",
+        "field": "matched_candidate_observations",
+        "expected": 484,
+        "observed": 484,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section368_2026-12-11.json",
+        "git_blob_sha": "9e3f7fdb7610578de53c40f8af7c95fab283b20e",
+        "field": "matched_candidate_observations",
+        "expected": 499,
+        "observed": 499,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section369_2026-12-11.json",
+        "git_blob_sha": "7901716e535e592fe33b0643071bb48fceee590e",
+        "field": "matched_candidate_observations",
+        "expected": 508,
+        "observed": 508,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section370_2026-12-11.json",
+        "git_blob_sha": "85d14385964479b5eb0ca4ddc159729e6ea5e057",
+        "field": "matched_candidate_observations",
+        "expected": 521,
+        "observed": 521,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section371_2026-12-11.json",
+        "git_blob_sha": "e4faab5289f3fc95461cb41ddc3eed3b097a39b6",
+        "field": "matched_candidate_observations",
+        "expected": 529,
+        "observed": 529,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section372_2026-12-11.json",
+        "git_blob_sha": "0d659217b14101254367aee32f96ccdeb36020e1",
+        "field": "matched_candidate_observations",
+        "expected": 538,
+        "observed": 538,
+        "matches": true
+      }
+    ],
+    "findings": [
+      "All seven relocated test files were fetched and inspected. None directly uses __file__, changes cwd, or reads private DATA/TAPES. They import ROOT, prior registry and manifest paths from retained root production modules.",
+      "All seven suites call check_selection/preflight and audit_reports; suite 367 additionally calls original_entries and upgrade_proof. Reviewed preflight implementation uses supplied in-memory manifest/coverage plus select; it does not call registry build or replay directly. Transitive imports and helper side effects remain unverified.",
+      "The six literal expected matched_candidate_observations values in suites 368–373 match the corresponding parsed prior cumulative report JSON. This does not establish that recalculated audit_reports matches the report or that any unittest passed.",
+      "No tests or production builders executed, no report regeneration, no private data accessed. Full dependency closure, discovery, runtime comparison and native Windows validation remain pending."
+    ],
+    "integration_authorized": false
+  }
 }
