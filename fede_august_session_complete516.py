@@ -188,10 +188,17 @@ def project_scenario_precedence(base,inputs,block):
         if block[name]["known_at"]>binding["as_of"]:
             raise ValueError(name+" is future evidence")
     budget=base["budget_review"];trade=block["trade_already_taken"]["value"]
-    if budget["applicable_budget_status"]=="consumed_reported" and trade is not True:
+    budget_status=budget["applicable_budget_status"]
+    session_taken=budget["session_trade_taken"]
+    if budget_status not in ("consumed_reported","not_consumed_reported","unresolved"):
+        raise ValueError("Unknown applicable budget status")
+    # The manual claim describes this session, not an earlier daily trade.
+    if session_taken is True and trade is not True:
         raise ValueError("Trade adjudication conflicts with consumed budget")
-    if budget["applicable_budget_status"]=="not_consumed_reported" and trade is not False:
+    if budget_status=="not_consumed_reported" and trade is not False:
         raise ValueError("Trade adjudication conflicts with unconsumed budget")
+    if session_taken is False and trade is not False:
+        raise ValueError("Trade adjudication conflicts with current session ledger")
     day=block["day_conditions_good"]["value"]
     ledger_day=budget["ledger"]["day_conditions_good"]
     if ledger_day is not None and day is not ledger_day:
@@ -200,6 +207,16 @@ def project_scenario_precedence(base,inputs,block):
     review=review_2026_session_opportunities(
         m1=states["M1"],m2=states["M2"],m3=states["M3"],
         trade_already_taken=trade,day_conditions_good=day)
+    # A resolved, timely applicable budget is a prerequisite even for a
+    # manual-review candidate. Preserve the supplied session claim and states.
+    budget_block=None
+    if budget_status=="consumed_reported" and trade is not True:
+        budget_block="applicable_budget_consumed_reported"
+    elif (budget_status=="unresolved" or "budget_plan_not_known_at_session_start" in budget["blockers"]) and review["selected_scenario_for_manual_review"] is not None:
+        budget_block="applicable_budget_unresolved"
+    if budget_block is not None:
+        review.update(status=budget_block,selected_scenario_for_manual_review=None,
+                      m3_no_entry_fallback_satisfied=False,m3_after_missed_requires_adjudication=False)
     out=dict(format="fede_session_scenario_precedence/v1",review=review,
         opportunity_evidence=encode(block["opportunities"]),
         trade_already_taken_evidence=encode(block["trade_already_taken"]),
