@@ -178,7 +178,7 @@ class AugustSessionPanel:
         old=self.require()
         try:
             request=read_json(self.path)
-            changed=self.request_digest is not None and digest(request)!=self.request_digest
+            changed=self.request_digest is None or digest(request)!=self.request_digest
         except Exception:
             self.invalidate("Solicitud ilegible o no valida; reimporte antes de exportar.")
             raise
