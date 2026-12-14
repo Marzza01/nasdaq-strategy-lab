@@ -167,7 +167,7 @@ class ReportReferenceAuditTests(unittest.TestCase):
         dashboard = self.root / "reports" / "review"
         dashboard.mkdir()
         (dashboard / "index.html").write_text(
-            '<img src="../nested/result.json"><a href="variant.html">variant</a>\n',
+            '<img src="../nested/result.json"><a href="variant.html">variant</a>''<a href="/reports/input.csv">root path</a>\n',
             encoding="utf-8",
         )
         (dashboard / "variant.html").write_text(
@@ -183,7 +183,11 @@ class ReportReferenceAuditTests(unittest.TestCase):
         ]
         self.assertEqual(
             {row["report_path"] for row in matches},
-            {"reports/nested/result.json", "reports/review/variant.html"},
+            {
+                "reports/nested/result.json",
+                "reports/review/variant.html",
+                "reports/input.csv",
+            },
         )
         self.assertTrue(all(row["source_type"] == "html" for row in matches))
         self.assertTrue(all(row["operation"] == "read" for row in matches))
