@@ -1,9 +1,16 @@
-# Fede source library
+# Fede source collections
 
-This folder preserves the source packages and provenance material used for Fede research.
+This folder is a provenance-preserving source library, not a single undifferentiated active-methodology folder.
 
-- `Bootcamp_50_Lessons/`: indexed 50-lesson transcript library and original archive.
-- `Research_Package_v14/`: active extracted v14 document package and source archive.
-- `Source_Library/`: source-caption and historical research archives.
+## Collections
+- [Bootcamp 50 lessons](Bootcamp_50_Lessons/README.md): indexed 50-lesson source-caption library and its versioned ZIP.
+- [Research Package v14](Research_Package_v14/README.md): extracted source package, historical addenda, source archive and original source ZIP.
+- [Source Library](Source_Library/README.md): historical caption archives, IFVG 2024 playlist and archive reconciliation.
 
-Do not merge source archives into production modules or infer that a caption track is human-verified. Keep 2024/2025 historical material separate from the definitive 2026 methodology. The active progress register is GitHub Issue #1.
+## Integrity and boundaries
+- File-level Git object inventory: [FEDE source inventory](../docs/architecture/FEDE_SOURCE_INVENTORY_2026-12-14.csv).
+- The inventory records Git blob SHAs and tracked byte sizes. Git blob SHAs are not SHA-256 file digests.
+- Source captions are automatic captions, not human-verified transcripts.
+- Keep historical 2024/2025 sources separate from the definitive 2026 methodology.
+- Do not promote a source excerpt or ASR wording into a verified rule without primary-source review.
+- Current Fede implementation and methodology progress are tracked in GitHub Issue #1.

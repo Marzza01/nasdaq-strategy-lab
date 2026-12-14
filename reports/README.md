@@ -1,3 +1,14 @@
-# Reports
+# Reports and generated evidence
 
-This directory contains generated research outputs, audit records and visual evidence. Existing output paths are preserved during the first migration phase because Python modules, tests, documents and the Fede master issue may refer to them. Reorganize report families only after producer/consumer references have been mapped and updated together. Raw market datasets and replay inputs remain local and are not to be added here.
+This directory contains generated research outputs, audit records, review artifacts and visual evidence. Existing report paths are intentionally preserved until all Python producers, tests, HTML viewers, documentation and review workflows that consume them have been mapped and updated together.
+
+## Catalogs
+- [Full report inventory](../docs/architecture/REPORT_FULL_INVENTORY_2026-12-14.csv): all tracked files under `reports/`, including nested directories, Git blob SHA, byte size, extension, provisional model scope and current path.
+- [Root report migration map](../docs/architecture/REPORT_MIGRATION_MAP_2026-12-13.csv): provisional destination families for files directly under the report root.
+
+## Rules
+- Do not move or rename report files until producer/consumer references are audited.
+- Keep Fede, Fabio, Hybrid and shared outputs separately identifiable.
+- Preserve historical results and their timestamps; do not overwrite older evidence with newer output.
+- Raw market datasets, replay inputs, private media and secrets remain local and must not be added here.
+- Git blob SHAs in the inventory identify repository objects; they are not presented as SHA-256 file digests.
