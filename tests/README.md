@@ -58,3 +58,7 @@ The complete static partition now identifies 29 of 63 methods that require the u
 ### Fifth experimental batch — reference geometry
 
 `test_fede_reference_geometry.py` moved unchanged to `tests/fede/test_fede_reference_geometry.py`. In an exact four-blob Linux fixture, 3/3 original methods passed before and after relocation, including the differential method covering 1,920 deterministic cases. Tests-only discovery and `python -m unittest tests.fede.test_fede_reference_geometry` passed 3/3. Old root module invocation intentionally fails; full caller audit and native Windows regression pending. Production module unchanged. Do not merge yet.
+
+### Sixth experimental batch — FVG mitigation
+
+`test_fede_fvg_mitigation.py` moved unchanged into `tests/fede/`. Exact seven-file Linux fixture: 6/6 original tests before and after root discovery, tests-only and canonical invocation; old test name fails intentionally. Production alias identity verified and definitive-2026 invalidation remains unresolved. Combined context, reference and mitigation fixture (12 exact files) passed 28 unique tests. Legacy consumer audit and native Windows regression remain pending. Do not merge.
