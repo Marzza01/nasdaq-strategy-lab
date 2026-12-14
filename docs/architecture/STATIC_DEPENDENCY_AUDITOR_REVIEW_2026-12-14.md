@@ -24,13 +24,13 @@ The read-only AST auditor at `scripts/audit_python_dependencies.py` now emits:
 
 Common aliases imported from `importlib`, `importlib.util`, `importlib.machinery`, `runpy`, `pathlib`, `os.path` and `sys` are recognized. Keyword-form path arguments are also considered. Path composition calls (`os.path.join`, `Path` constructors, `joinpath` and `relative_to`) now emit every explicit positional component, not only the first. This makes literal directory/file fragments visible when the base is a variable.
 
-Seven focused synthetic regression tests are present in `tests/shared/test_audit_python_dependencies.py` for syntax-error CSV shape, relative/local import edges, dynamic loaders, path assumptions, all explicit components of `os.path.join`/`Path.joinpath` calls, pathlib `/` composition and simple path-valued assignment chains.
+Eight focused synthetic regression tests are present in `tests/shared/test_audit_python_dependencies.py` for syntax-error CSV shape, relative/local import edges, dynamic loaders, path assumptions, all explicit components of `os.path.join`/`Path.joinpath` calls, pathlib `/` composition, simple path-valued assignment chains and `Path.cwd()`/`Path.home()` origins.
 
 ## Interpretation rules
 
 - A `static_member_candidate` is a candidate dependency, not proof that the imported member is a submodule. It must be reviewed against the source and package layout.
 - Dynamic-loader rows are call sites, not unique imported modules. A non-literal expression is recorded as an expression and cannot be resolved statically.
-- Path-call matching is heuristic. Generic method names such as `join`, `joinpath`, `resolve` or `read_text` can produce false positives. Simple path-valued assignment chains are followed syntactically, but the analysis is not scope-aware; computed values, environment/configuration paths and non-literal path fragments still require manual review.
+- Path-call matching is heuristic. Generic method names such as `join`, `joinpath`, `resolve` or `read_text` can produce false positives. Simple path-valued assignment chains and `Path.cwd()`/`Path.home()` origins are followed syntactically, but the analysis is not scope-aware; computed values, environment/configuration paths and non-literal path fragments still require manual review.
 - The auditor does not execute modules, import project code, follow runtime values or inspect arbitrary custom loader wrappers.
 - This audit does not replace a test-discovery baseline, runtime smoke tests, CLI checks, report producer/consumer analysis or Windows launcher validation.
 
@@ -40,6 +40,6 @@ Static AST analysis cannot reliably resolve imports or paths assembled from runt
 
 ## Validation status
 
-The auditor and its seven focused tests have been committed to the reorganization branch, but neither the tests nor the full repository scan has been executed. The canonical workstation `DESKTOP-VA9BGV3` is not available through the current connection; the connected device is not a substitute.
+The auditor and its eight focused tests have been committed to the reorganization branch, but neither the tests nor the full repository scan has been executed. The canonical workstation `DESKTOP-VA9BGV3` is not available through the current connection; the connected device is not a substitute.
 
 No production Python module, test or report was moved as part of this review.
