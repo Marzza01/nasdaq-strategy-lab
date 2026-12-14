@@ -100,47 +100,60 @@ class AugustSessionPanel:
     def detail(self):
         self.require()
         return self.display(self.complete_result if self.complete_result is not None else self.result)
+    def _replay_diagnostic(self,derive,expected=None):
+        parent=self.require()
+        try:
+            request=read_json(self.path)
+            if self.request_digest is None or digest(request)!=self.request_digest:
+                raise ValueError("La solicitud cambio; reimporte antes de continuar")
+            r=derive(request,self.path.parent)
+            if r["parent_session_sha256"]!=parent["review_sha256"]:
+                raise ValueError("La revision cambio; revalide")
+            if expected is not None and r!=expected:
+                raise ValueError("Diagnostic replay mismatch")
+        except Exception:
+            self.invalidate("Diagnostico no vigente; revalide antes de continuar.")
+            raise
+        return r
+
     def show_m1_diagnostic(self):
         from fede_august_session_m1_diagnostic505 import derive
-        parent=self.require();self.m1_diagnostic=None
-        r=derive(read_json(self.path),self.path.parent)
-        if r["parent_session_sha256"]!=parent["review_sha256"]:raise ValueError("La revision cambio; revalide")
+        r=AugustSessionPanel._replay_diagnostic(self,derive)
         self.m1_diagnostic=r
         return self.display(r)
     def export_m1_diagnostic_path(self,dest):
-        from fede_august_session_m1_diagnostic505 import export
+        from fede_august_session_m1_diagnostic505 import derive
         if self.m1_diagnostic is None:raise ValueError("Visualice IFVG M1 antes de exportar")
-        return export(read_json(self.path),self.m1_diagnostic,dest,self.path.parent)
+        r=AugustSessionPanel._replay_diagnostic(self,derive,self.m1_diagnostic)
+        write_new(dest,canonical(r).encode("utf-8"));return r
     def export_m1_diagnostic(self):
         if self.m1_diagnostic is None:raise ValueError("Visualice IFVG M1 antes de exportar")
         p=filedialog.asksaveasfilename(parent=self.ui.root,defaultextension=".json")
         if p:return self.export_m1_diagnostic_path(p)
     def show_m3_diagnostic(self):
         from fede_august_session_m3_diagnostic507 import derive
-        parent=self.require();self.m3_diagnostic=None
-        r=derive(read_json(self.path),self.path.parent)
-        if r["parent_session_sha256"]!=parent["review_sha256"]:raise ValueError("La revision cambio; revalide")
+        r=AugustSessionPanel._replay_diagnostic(self,derive)
         self.m3_diagnostic=r
         return self.display(r)
     def export_m3_diagnostic_path(self,dest):
-        from fede_august_session_m3_diagnostic507 import export
+        from fede_august_session_m3_diagnostic507 import derive
         if self.m3_diagnostic is None:raise ValueError("Visualice IFVG M3 antes de exportar")
-        return export(read_json(self.path),self.m3_diagnostic,dest,self.path.parent)
+        r=AugustSessionPanel._replay_diagnostic(self,derive,self.m3_diagnostic)
+        write_new(dest,canonical(r).encode("utf-8"));return r
     def export_m3_diagnostic(self):
         if self.m3_diagnostic is None:raise ValueError("Visualice IFVG M3 antes de exportar")
         p=filedialog.asksaveasfilename(parent=self.ui.root,defaultextension=".json")
         if p:return self.export_m3_diagnostic_path(p)
     def show_diagnostic(self):
         from fede_august_session_m2_diagnostic504 import derive
-        parent=self.require();self.diagnostic=None
-        r=derive(read_json(self.path),self.path.parent)
-        if r["parent_session_sha256"]!=parent["review_sha256"]:raise ValueError("La revision cambio; revalide")
+        r=AugustSessionPanel._replay_diagnostic(self,derive)
         self.diagnostic=r
         return self.display(r)
     def export_diagnostic_path(self,dest):
-        from fede_august_session_m2_diagnostic504 import export
+        from fede_august_session_m2_diagnostic504 import derive
         if self.diagnostic is None:raise ValueError("Visualice IFVG M2 antes de exportar")
-        return export(read_json(self.path),self.diagnostic,dest,self.path.parent)
+        r=AugustSessionPanel._replay_diagnostic(self,derive,self.diagnostic)
+        write_new(dest,canonical(r).encode("utf-8"));return r
     def export_diagnostic(self):
         if self.diagnostic is None:raise ValueError("Visualice IFVG M2 antes de exportar")
         p=filedialog.asksaveasfilename(parent=self.ui.root,defaultextension=".json")
