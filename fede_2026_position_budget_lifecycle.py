@@ -46,6 +46,23 @@ def review(*,risk_inputs,ledger_inputs,binding,closure=None):
     if before["budget_mode"]!=b["budget_mode"]:blockers.append("budget_plan_changed_or_unresolved")
     if any(x not in b["execution_reports"] for x in before["execution_reports"]):
         blockers.append("earlier_execution_reports_not_preserved")
+    # A later snapshot may extend coverage and disclose late evidence, but
+    # must not silently rewrite what was declared known at the earlier cut.
+    # Distinguish new retrospective knowledge from a claim of prior knowledge.
+    pre_cut=utc(pre["as_of"])
+    prior_history=before["ledger"]["event_history_by_id"]
+    if any(x not in prior_history.get(oid,[]) and utc(datetime.fromisoformat(x["known_at"]))<=pre_cut
+           for oid,seq in l["event_history_by_id"].items() for x in seq):
+        blockers.append("new_opportunity_evidence_claimed_known_at_earlier_cut")
+    if any(x not in before["execution_reports"] and utc(datetime.fromisoformat(x["known_at"]))<=pre_cut
+           for x in b["execution_reports"]):
+        blockers.append("new_execution_evidence_claimed_known_at_earlier_cut")
+    if before["budget_plan_evidence"]!=b["budget_plan_evidence"]:
+        blockers.append("earlier_budget_plan_evidence_not_preserved")
+    earlier_day=before["ledger"]["day_suitability_evidence"]
+    later_day=l["day_suitability_evidence"]
+    if earlier_day!=later_day and (later_day is None or utc(datetime.fromisoformat(later_day["known_at"]))<=pre_cut):
+        blockers.append("earlier_day_suitability_evidence_not_preserved")
     p=r["position_review"]; remain=p["reported_remaining_contracts"]; a=p["fill_accounting"]
     reason=None; evidence=None
     if closure is not None:
