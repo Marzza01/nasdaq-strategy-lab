@@ -125,6 +125,22 @@ def path_arguments(call: ast.Call, operation: str) -> list[ast.AST]:
     argument = positional_or_keyword(call, 0, "path")
     return [argument] if argument is not None else []
 
+def is_path_expression(node: ast.AST, aliases: dict[str, str]) -> bool:
+    """Heuristically identify pathlib-style expressions used in path joins."""
+    if isinstance(node, ast.Name):
+        return node.id == "__file__"
+    if isinstance(node, ast.Call):
+        leaf = dotted_name(node.func).rsplit(".", 1)[-1]
+        canonical = aliases.get(leaf, leaf)
+        return canonical in {"Path", "PurePath", "PosixPath", "WindowsPath"}
+    if isinstance(node, ast.Attribute) and node.attr in {"parent", "parents"}:
+        return is_path_expression(node.value, aliases)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        return (
+            is_path_expression(node.left, aliases)
+            or is_path_expression(node.right, aliases)
+        )
+    return False
 
 def import_aliases(
     tree: ast.AST,
@@ -311,6 +327,22 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
                     relative, node.lineno, "sys.path",
                     source_expression(node, source), "",
                 ])
+
+            if (
+                isinstance(node, ast.BinOp)
+                and isinstance(node.op, ast.Div)
+                and (
+                    is_path_expression(node.left, path_call_aliases)
+                    or is_path_expression(node.right, path_call_aliases)
+                )
+            ):
+                for component in (node.left, node.right):
+                    path_refs += 1
+                    path_rows.append([
+                        relative, node.lineno, "path_division",
+                        source_expression(node, source),
+                        source_expression(component, source),
+                    ])
 
             if not isinstance(node, ast.Call):
                 continue
