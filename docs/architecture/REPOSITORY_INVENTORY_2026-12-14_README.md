@@ -3,24 +3,31 @@
 This catalog includes every tracked Git blob in the branch snapshot except this CSV and this companion README, which are excluded to avoid self-referential hashes. Git tree directory objects are not listed. The tree was not truncated.
 
 ## Snapshot counts
-- Tracked files catalogued: 3849.
-- Root files: 1315.
-- Root Python files: 0 (0 test files).
-- Root Markdown files: 0.
-- Root CMD/PS1 forwarders: 0.
+
+- Full Git tree entries: 3,948 (3,851 blobs/files and 97 tree directories).
+- Tracked files catalogued: 3,849 (excluding this inventory CSV and this companion README).
+- Root files: 1,315.
+- Root Python files: 1,081 (525 non-test modules/scripts and 556 `test_*.py` files).
+- Root Markdown files: 209 (206 legacy reference stubs plus README.md, AGENTS.md and CONTINUITY.md).
+- Root CMD/PS1 forwarders: 22 (20 CMD and 2 PS1).
 - Fede files: 708.
-- Report files: 1516.
+- Report files: 1,516.
 - Data files: 3.
-- Documentation files: 244.
+- Documentation files: 244 (excluding this inventory CSV and its companion README).
 - Integration files: 4.
 - Script files: 27.
 - Research files: 6.
 - Package scaffold files: 13.
 - Test scaffold files: 12.
 
+The root compatibility files are intentionally retained for now. The Python modules, tests, Markdown reference stubs and CMD/PS1 forwarding wrappers have not been removed merely to reduce the root count.
+
 ## Fields and limitations
+
 - `git_blob_sha` identifies the exact Git blob object. It is not the file's SHA-256 digest.
 - The action/risk columns are organizational guidance, not evidence of runtime validation.
 - Root Python modules and tests remain in place until imports, dynamic loading, path assumptions, CLI entry points and test discovery are audited.
+- The 206 root Markdown reference stubs point to canonical copies under `docs/reference/`; the three governance documents remain at root.
+- The 22 root CMD/PS1 files are compatibility forwarders to canonical launchers under `scripts/windows/`; native Windows execution remains unverified.
 - Report paths remain unchanged until producers and consumers are mapped.
 - Historical source archives and methodology versions remain preserved.
