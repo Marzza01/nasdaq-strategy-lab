@@ -49,3 +49,7 @@ Third-batch validation update: all 33 original methods now pass before and after
 3,876 tracked blobs, 3,874 catalogued rows. Three original test suites and five implementation blobs are relocated in the pilot; root aliases remain. The second test batch is provisional and awaits execution.
 
 Second test batch isolated runtime gate passed; snapshot counts unchanged (3,874 catalogued files / 3,876 blobs). Complete regression remains pending.
+
+## Separate root-reduction experiment snapshot
+
+3,875 tracked blobs, 3,873 catalogued rows (excluding this README and CSV). One original suite renamed within tests/fede with blob intact; only its generated root test forwarder retired. Compatible pilot unchanged. Root count 1,314 (formerly 1,315). Full consumer audit and native regression pending.
