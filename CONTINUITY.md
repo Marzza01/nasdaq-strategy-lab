@@ -1545,3 +1545,12 @@ Section521: added optional scenario_adjudications to the complete session review
 - Added four synthetic regression methods in `tests/shared/test_audit_python_dependencies.py`: all `join`/`joinpath` components, literal plus f-string components in pathlib `/` expressions, path-valued assignment chains, and `Path.cwd()`/`Path.home()` origins. The dependency auditor now has eight focused test methods.
 - The six tests and full repository audit remain **not executed**. This is source-level coverage improvement only; it is not a passing test result or proof of complete path/data-flow analysis.
 - No production Python modules, tests, report outputs or data were moved. Canonical workstation `DESKTOP-VA9BGV3` remains the required environment for the full scan and regression baseline.
+
+
+## 2026-12-14 — pathlib parents-index dependency follow-up
+
+- Static review of `scripts/audit_python_dependencies.py` against the nested Fede Bootcamp builder found a concrete blind spot: `ROOT = Path(__file__).resolve().parents[3]` was not recognized as a path-valued assignment because the AST expression is a `Subscript`, not an `Attribute`. Downstream `ROOT / ...` and `ROOT.parent / ...` dependencies could therefore be omitted.
+- The auditor now recognizes a subscripted pathlib `.parents[index]` expression as a path result and follows the derived root into later pathlib compositions.
+- Added one focused synthetic regression using the same root derivation and checking both repository-relative library paths and a parent-relative caption archive path.
+- The dependency auditor now has nine focused methods; together with the thirteen report-reference tests, the two synthetic audit modules contain 22 methods. They remain **not executed**. No runtime pass or full-repository audit is claimed.
+- Updated the auditor review, reorganization status, test README and test-discovery review. No production module, test suite outside the synthetic auditor test, report or data file was moved. Canonical workstation `DESKTOP-VA9BGV3` remains required for execution and full baseline.
