@@ -11,6 +11,7 @@ Current checkpoint: docs/reference/fede/FEDE_CONTINUIDAD_2026-12-07.md. Read thi
 - Do not move root Python modules, tests or report outputs until import/path/producer-consumer dependencies are audited and regression tests pass on the canonical workstation `DESKTOP-VA9BGV3`.
 - Connected Desktop Commander device `DESKTOP-NE02F0F` is not the canonical workstation; no local tests or native Windows launchers have been validated.
 - See `docs/architecture/REORGANIZATION_STATUS_2026-12-14.md` for exact counts, integrity results and remaining gates.
+- Nested Python scope reconciliation: 1,148 tracked `.py` files; 1,081 root-level files are mapped, while 67 nested files (34 test-named and 33 other) remain outside that root-only map. Four active v14 Fede reference tools remain in their source package; see the status document for the separate compatibility review.
 
 ## Priority and guardrails
 - Work exclusively on Fede until the complete audit is closed. Fabio and Hybrid remain paused; their historical files are preserved, not actively developed.
