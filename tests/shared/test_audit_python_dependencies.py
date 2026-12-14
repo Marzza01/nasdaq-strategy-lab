@@ -134,5 +134,40 @@ class PythonDependencyAuditTests(unittest.TestCase):
             )
 
 
+    def test_join_calls_record_every_path_component(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory) / "repository"
+            root.mkdir()
+            (root / "path_join_sample.py").write_text(
+                "import os\\n"
+                "from pathlib import Path\\n"
+                "def build(root):\\n"
+                "    return os.path.join(root, 'data', 'MNQ', 'bars.parquet'), "
+                "Path(root).joinpath('reports', 'fede', 'review.json')\\n",
+                encoding="utf-8",
+            )
+
+            _, output = self.run_audit(root)
+
+            with (output / "python_path_references.csv").open(
+                encoding="utf-8-sig", newline=""
+            ) as stream:
+                rows = list(csv.DictReader(stream))
+
+            components = {
+                (row["pattern"], row["path_expression"])
+                for row in rows
+                if row["path"] == "path_join_sample.py"
+            }
+            self.assertTrue({
+                ("join", "root"),
+                ("join", "'data'"),
+                ("join", "'MNQ'"),
+                ("join", "'bars.parquet'"),
+                ("joinpath", "'reports'"),
+                ("joinpath", "'fede'"),
+                ("joinpath", "'review.json'"),
+            }.issubset(components))
+
 if __name__ == "__main__":
     unittest.main()
