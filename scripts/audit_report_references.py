@@ -39,7 +39,7 @@ REPORTS_DIR_TOKEN = re.compile(
 CALL_WRITERS = {
     "to_csv", "to_parquet", "to_json", "to_excel", "to_pickle",
     "to_feather", "to_hdf", "write_text", "write_bytes", "savefig",
-    "dump", "writestr", "write", "touch",
+    "touch",
 }
 CALL_READERS = {
     "read_csv", "read_parquet", "read_json", "read_excel",
@@ -113,7 +113,7 @@ def call_operation(call: ast.Call) -> str:
     if leaf in CALL_READERS:
         return "read"
     if leaf in CALL_MUTATORS:
-        return "write"
+        return "ambiguous"
     if leaf == "open":
         mode = "r"
         if len(call.args) > 1 and isinstance(call.args[1], ast.Constant):
