@@ -140,6 +140,12 @@ def is_path_expression(
         }
     if isinstance(node, ast.Attribute) and node.attr in {"parent", "parents"}:
         return is_path_expression(node.value, aliases, path_names)
+    if (
+        isinstance(node, ast.Subscript)
+        and isinstance(node.value, ast.Attribute)
+        and node.value.attr == "parents"
+    ):
+        return is_path_expression(node.value.value, aliases, path_names)
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
         return (
             is_path_expression(node.left, aliases, path_names)
