@@ -85,3 +85,30 @@ The connected Desktop Commander device is `DESKTOP-NE02F0F`, not the canonical d
 - Findings and safe-migration requirements are documented in `MAINTENANCE_CLI_MIGRATION_REVIEW_2026-12-14.md`.
 - The Python migration map now classifies all 1,081 rows as HIGH risk: 1,079 retain the general import/path/CLI/test gate and these two maintenance CLIs have the additional root-default/CLI compatibility gate.
 - Both files remain at their original root paths. No archive, private asset or repository content was restored or moved.
+
+## Nested Python scope reconciliation — 2026-12-14
+
+A recursive Git-tree review at reorganization HEAD `34da5165869eda95ed618e6c80c50338c707870b` returned 3,956 entries and 1,148 tracked `.py` files. The existing migration map is explicitly a **root-level** map, so its 1,081 rows are correct for that scope; they are not a count of every Python file in the repository.
+
+| Python scope | Files | Disposition |
+|---|---:|---|
+| Root-level Python | 1,081 | Covered by the provisional map: 525 non-test modules/scripts and 556 root tests. |
+| Nested Python | 67 | Outside the root-level map; classified below, not silently omitted. |
+| **Total tracked Python** | **1,148** | Static Git-tree count only. |
+
+The 67 nested files divide into 34 test-named files and 33 other Python files:
+
+- **Nested tests (34):** two active synthetic auditor test modules under `tests/shared/` (17 test methods total) and 32 preserved Fede test-named files in the three historical/source-package directories identified by `TEST_DISCOVERY_MIGRATION_REVIEW_2026-12-14.md`. The 32 are not promoted into the active root test suite; their provenance and intended role remain separate.
+- **Four active extracted Fede 2026 tools** under `Fede/Research_Package_v14/Docs Modelo de Fede/`: `fede_2026_model_adjudication.py`, `fede_2026_risk_guard.py`, `fede_2026_strategy_guard.py` and `fede_b2026_10s_1m_source_reconciliation.py`. The Fede code audit and master audit already describe these as reference tools; they are not directly integrated into the root candidate/replay pipeline. The strategy guard imports the risk guard and adjudicator by sibling module names. The 10s/1m reconciliation tool uses repository-root-relative data/report paths and declares a repository-root execution contract. Preserve these paths and contracts; any future move requires its own import, CLI and data-path review.
+- **Two dated Addenda copies** of the risk guard and 10s/1m reconciliation tool under `Fede/Research_Package_v14/Downloads_Addenda_2026-12-07/`. Their blob SHAs differ from the active extracted files; retain them as dated snapshots and do not replace or merge them automatically.
+- **Six legacy source scripts** under `Fede/Source_Library/LegacyArchive_2026-12-06/`: IFVG, scenario precedence, cross-timeframe POI overlap, ten-second chronology, Bootcamp caption availability and Sep-25 bar reconciliation. Keep these historical artifacts separate from active production code.
+- **One Bootcamp library builder** at `Fede/Bootcamp_50_Lessons/_tools/build_bootcamp_library.py`. It derives the repository root from `Path(__file__).resolve().parents[3]` and references a local caption archive outside the repository; moving it unchanged would alter its root calculation.
+- **Three reorganization auditors** under `scripts/`: Markdown links, Python dependencies and report references. They belong to the new maintenance tooling area, not the root migration map.
+- **Seventeen `__init__.py` package markers** under the `src/` and `tests/` scaffolds. Preserve them; they establish the intended package/discovery structure.
+
+### Migration decision
+
+- The 1,081-row Python map remains correctly scoped to root-level files; no nested file is added to it by filename alone.
+- No nested Python file is moved by this review.
+- Keep active Fede reference tools, dated Addenda, legacy source scripts, audit tooling and package markers in their current locations until their respective compatibility requirements are reviewed.
+- This is a static Git-tree and source-header/path review. It does not execute the auditors or tests and makes no runtime-validation claim.
