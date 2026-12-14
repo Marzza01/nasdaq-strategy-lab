@@ -20,3 +20,7 @@ The current tree contains 591 Python files named test*.py: 556 at the repository
 No root pytest.ini, pyproject.toml, setup.cfg, tox.ini, setup.py or conftest.py was found, and the observed requirements lock does not list pytest. The exact current runner command and baseline remain to be confirmed on the canonical workstation. Historical test totals are not the current baseline.
 
 See [the test discovery and migration review](../docs/architecture/TEST_DISCOVERY_MIGRATION_REVIEW_2026-12-14.md) before moving tests.
+
+## Test migration planner
+
+`tests/shared/test_plan_test_migration_batch.py`: seven isolated Git-fixture tests passed on Linux Python 3.13.5; these validate only the planner. Full repository scan and Windows validation remain pending. Run `python -m unittest tests.shared.test_plan_test_migration_batch`.

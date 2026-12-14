@@ -39,3 +39,5 @@ See [the reorganization plan](REORGANIZATION_PLAN.md), [the current complete tre
 ## Batch migration tooling
 
 - [Read-only Python batch selector](../../scripts/plan_python_migration_batch.py): check tracked sources and prioritize candidates for manual review; no automatic moves. See [current status](REORGANIZATION_STATUS_2026-12-14.md) for commands and limitations.
+
+For root test migration review, run `python scripts/plan_test_migration_batch.py --limit 20` against a clean checkout. Output is a review-only shortlist, not authorization. See the current reorganization status for validation scope.
