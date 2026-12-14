@@ -17,6 +17,10 @@ SPEC.loader.exec_module(AUDITOR)
 
 
 class PythonDependencyAuditTests(unittest.TestCase):
+    def run_audit(self, root: Path) -> tuple[dict[str, int], Path]:
+        output = root / "audit_output"
+        return AUDITOR.audit(root, output), output
+
     def test_syntax_error_inventory_row_matches_header_width(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory) / "repository"
@@ -25,15 +29,13 @@ class PythonDependencyAuditTests(unittest.TestCase):
                 "def broken(:\n    pass\n",
                 encoding="utf-8",
             )
-            output = root / "audit_output"
 
-            summary = AUDITOR.audit(root, output)
+            summary, output = self.run_audit(root)
 
             self.assertEqual(summary["python_files"], 1)
             self.assertEqual(summary["syntax_errors"], 1)
             with (output / "python_file_inventory.csv").open(
-                encoding="utf-8-sig",
-                newline="",
+                encoding="utf-8-sig", newline=""
             ) as stream:
                 rows = list(csv.reader(stream))
 
@@ -41,6 +43,90 @@ class PythonDependencyAuditTests(unittest.TestCase):
             self.assertEqual(len(rows[1]), len(rows[0]))
             self.assertEqual(rows[1][0], "broken_module.py")
             self.assertEqual(rows[1][-1], "syntax_error")
+
+    def test_relative_and_root_local_imports_are_recorded(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory) / "repository"
+            package = root / "sample_package"
+            package.mkdir(parents=True)
+            (root / "local_helper.py").write_text("VALUE = 1\n", encoding="utf-8")
+            (package / "__init__.py").write_text("", encoding="utf-8")
+            (package / "module.py").write_text(
+                "from . import sibling\nimport local_helper\n",
+                encoding="utf-8",
+            )
+            (package / "sibling.py").write_text("VALUE = 2\n", encoding="utf-8")
+
+            _, output = self.run_audit(root)
+
+            with (output / "python_import_edges.csv").open(
+                encoding="utf-8-sig", newline=""
+            ) as stream:
+                rows = list(csv.DictReader(stream))
+
+            imported = {row["imported_module"] for row in rows}
+            self.assertIn(".", imported)
+            self.assertIn("local_helper", imported)
+
+    def test_dynamic_import_and_file_loader_patterns_are_recorded(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory) / "repository"
+            root.mkdir()
+            (root / "loader_sample.py").write_text(
+                "import importlib\n"
+                "import importlib.util\n"
+                "import runpy\n"
+                "def load(module_name, file_path):\n"
+                "    importlib.import_module(module_name)\n"
+                "    importlib.util.spec_from_file_location('plugin', file_path)\n"
+                "    runpy.run_path(file_path)\n"
+                "    __import__(module_name)\n",
+                encoding="utf-8",
+            )
+
+            summary, output = self.run_audit(root)
+
+            with (output / "python_dynamic_loading.csv").open(
+                encoding="utf-8-sig", newline=""
+            ) as stream:
+                rows = list(csv.DictReader(stream))
+
+            loaders = {row["loader"] for row in rows}
+            self.assertEqual(summary["dynamic_imports"], 4)
+            self.assertTrue(
+                {"import_module", "spec_from_file_location", "run_path", "__import__"}
+                .issubset(loaders)
+            )
+
+    def test_path_assumptions_and_working_directory_calls_are_recorded(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory) / "repository"
+            root.mkdir()
+            (root / "path_sample.py").write_text(
+                "import os\n"
+                "import sys\n"
+                "from pathlib import Path\n"
+                "ROOT = Path(__file__).resolve().parent\n"
+                "sys.path.insert(0, str(ROOT))\n"
+                "os.chdir(ROOT)\n"
+                "def read_data():\n"
+                "    return open('data/sample.csv', encoding='utf-8')\n",
+                encoding="utf-8",
+            )
+
+            summary, output = self.run_audit(root)
+
+            with (output / "python_path_references.csv").open(
+                encoding="utf-8-sig", newline=""
+            ) as stream:
+                rows = list(csv.DictReader(stream))
+
+            patterns = {row["pattern"] for row in rows}
+            self.assertGreater(summary["path_sensitive_references"], 0)
+            self.assertTrue(
+                {"__file__", "sys.path", "resolve", "os.chdir", "open"}
+                .issubset(patterns)
+            )
 
 
 if __name__ == "__main__":
