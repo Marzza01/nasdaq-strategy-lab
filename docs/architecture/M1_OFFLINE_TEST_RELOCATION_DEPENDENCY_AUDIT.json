@@ -1379,5 +1379,737 @@
       "No tests or production builders executed, no report regeneration, no private data accessed. Full dependency closure, discovery, runtime comparison and native Windows validation remain pending."
     ],
     "integration_authorized": false
+  },
+  "chronology_focused_source_and_report_review": {
+    "review_commit": "a9025b2acd8eb0de7dccaed3fa6886967a2cb632",
+    "status": "STATIC_SOURCE_AND_JSON_FIELD_CHECK_ONLY",
+    "suite_count": 24,
+    "method_definitions": 48,
+    "report_scalar_checks": 22,
+    "report_scalar_matches": 22,
+    "tests_executed": 0,
+    "suites": [
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch342.py",
+        "git_blob_sha": "944881b63668b13268096319adbd4a8d079c315f",
+        "methods": [
+          "test_selection",
+          "test_transition_reconciliation"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch343.py",
+        "git_blob_sha": "2aebaa174b5b9e96d828648526aeaf7254d5cedd",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch345.py",
+        "git_blob_sha": "976ecc764e0e57dc1f1936c0a82cbf2bece0403b",
+        "methods": [
+          "test_next_selection",
+          "test_recovery_reused_exactly"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch346.py",
+        "git_blob_sha": "1bf171502bfbb79367c60f8bec7b33028605c741",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch347.py",
+        "git_blob_sha": "4e3d886acf9672f6ab560082973ef18927b4e73c",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch348.py",
+        "git_blob_sha": "55cf143c6b91cf2d962b85111740d32c482d57ef",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch349.py",
+        "git_blob_sha": "d713b6786a1e9de1017db068e9e3dce6b452232e",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch350.py",
+        "git_blob_sha": "62203108b33a70aa5fd1b22ad549ca913ac0f227",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch351.py",
+        "git_blob_sha": "2e1788fa3f254ea3a8c4ca7695678b199c8d14a0",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch352.py",
+        "git_blob_sha": "70a2225bae31c1a3efd578619259168312becf31",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch353.py",
+        "git_blob_sha": "d96470d27f0afb023c61f1972bc3c3f75cccddac",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch354.py",
+        "git_blob_sha": "1d300d0fe756fd6842056f295e88f310fe541001",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch355.py",
+        "git_blob_sha": "f8d7ef9927fd0c445f3b66195918aa253ad2f56a",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch356.py",
+        "git_blob_sha": "4de9e98bae5b235dc5fb1c1833e05fc4718d5afb",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch357.py",
+        "git_blob_sha": "4ecc131a4de240ecdc95198d3784e56e57b851e5",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch358.py",
+        "git_blob_sha": "ac40a918085340ac4a1cfcc6bacfb38b6067409c",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch359.py",
+        "git_blob_sha": "36f6c7d724e7cce46f34179d63cf3256d7003cfa",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch360.py",
+        "git_blob_sha": "b64c9d5772d01ba38bfaabf6fb6364d249c2cae6",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch361.py",
+        "git_blob_sha": "b75a55ff42f45e52ea35a3f51186b81ff32af768",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch362.py",
+        "git_blob_sha": "d08b86df4381e1fff166a2bd11a948bde2907247",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch363.py",
+        "git_blob_sha": "fd308825cd0421ae25dd7c2aaba58ae1638858d1",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch364.py",
+        "git_blob_sha": "c4a8b22e4e1c2f6106960e0ff7cf5bf1f5882102",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch365.py",
+        "git_blob_sha": "8c2c8ac0c743191fc9e93cafdb57b1c15c368d76",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch366.py",
+        "git_blob_sha": "843e04e51c93195b74d7e87910d6e5fe21bfd86b",
+        "methods": [
+          "test_next_selection",
+          "test_prior_audit_reproduces"
+        ],
+        "direct_test_file_path_anchor": false,
+        "direct_private_data_read": false
+      }
+    ],
+    "reports": [
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section342_2026-12-11.json",
+        "git_blob_sha": "72461af5b3e704877ee84c4a54aad42c06651cd5",
+        "field": "matched_candidate_observations",
+        "expected": 150,
+        "observed": 150,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section345_2026-12-11.json",
+        "git_blob_sha": "cd61f232e5251737bb132d148251b3a63693c9de",
+        "field": "matched_candidate_observations",
+        "expected": 190,
+        "observed": 190,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section346_2026-12-11.json",
+        "git_blob_sha": "d0280f3e4cc51e5213314d17bc9c3a34a9042e6a",
+        "field": "matched_candidate_observations",
+        "expected": 209,
+        "observed": 209,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section347_2026-12-11.json",
+        "git_blob_sha": "c2804f459e323b4f7a3dab24a1abbbe74e35ebfa",
+        "field": "matched_candidate_observations",
+        "expected": 224,
+        "observed": 224,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section348_2026-12-11.json",
+        "git_blob_sha": "fcc0b0eda0c388579f1462b47488590e1282a60d",
+        "field": "matched_candidate_observations",
+        "expected": 243,
+        "observed": 243,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section349_2026-12-11.json",
+        "git_blob_sha": "743bbba299b9e1f838100803496579c5e5e77dca",
+        "field": "matched_candidate_observations",
+        "expected": 255,
+        "observed": 255,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section350_2026-12-11.json",
+        "git_blob_sha": "11f623918b20d7f1a51d93b40a1ec89dff084959",
+        "field": "matched_candidate_observations",
+        "expected": 273,
+        "observed": 273,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section351_2026-12-11.json",
+        "git_blob_sha": "f1c24f86db29b9e155c15a760ca70fc2600dadfa",
+        "field": "matched_candidate_observations",
+        "expected": 289,
+        "observed": 289,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section352_2026-12-11.json",
+        "git_blob_sha": "94ff42f3a8cac7cebc9af9166e74840c90b5f0db",
+        "field": "matched_candidate_observations",
+        "expected": 299,
+        "observed": 299,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section353_2026-12-11.json",
+        "git_blob_sha": "bb962d6a1cbd44c89dd36316884a0ae20411d3f8",
+        "field": "matched_candidate_observations",
+        "expected": 304,
+        "observed": 304,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section354_2026-12-11.json",
+        "git_blob_sha": "77948cc551fb19fc7d27d580f1b3ab9eb0167f71",
+        "field": "matched_candidate_observations",
+        "expected": 312,
+        "observed": 312,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section355_2026-12-11.json",
+        "git_blob_sha": "3ce22d808a1e28568950fc7cef6a84d97b93c6d7",
+        "field": "matched_candidate_observations",
+        "expected": 315,
+        "observed": 315,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section356_2026-12-11.json",
+        "git_blob_sha": "7cbadc2e04027b270a5ee8a62868d96664d78436",
+        "field": "matched_candidate_observations",
+        "expected": 334,
+        "observed": 334,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section357_2026-12-11.json",
+        "git_blob_sha": "b87a2cc1089b74a9f7228c340fb5d37cff4af0ed",
+        "field": "matched_candidate_observations",
+        "expected": 351,
+        "observed": 351,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section358_2026-12-11.json",
+        "git_blob_sha": "3bab420c235c92ab51dee040d187a221cd69c79f",
+        "field": "matched_candidate_observations",
+        "expected": 368,
+        "observed": 368,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section359_2026-12-11.json",
+        "git_blob_sha": "94816c4b98c8f06fc9c0ca2dee0e49ac5bbf03d3",
+        "field": "matched_candidate_observations",
+        "expected": 379,
+        "observed": 379,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section360_2026-12-11.json",
+        "git_blob_sha": "0cf16e8e84818c8e3e36d867d5a1ed86b5cebcf7",
+        "field": "matched_candidate_observations",
+        "expected": 397,
+        "observed": 397,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section361_2026-12-11.json",
+        "git_blob_sha": "17ab6f9f7f1b2c7d931270c3849c7518c67a0a84",
+        "field": "matched_candidate_observations",
+        "expected": 410,
+        "observed": 410,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section362_2026-12-11.json",
+        "git_blob_sha": "61af95f49ae7f15f9dd423cf9265911f71148cad",
+        "field": "matched_candidate_observations",
+        "expected": 427,
+        "observed": 427,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section363_2026-12-11.json",
+        "git_blob_sha": "0611b0a67f826ec748c529a08473e2d3db859f6d",
+        "field": "matched_candidate_observations",
+        "expected": 438,
+        "observed": 438,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section364_2026-12-11.json",
+        "git_blob_sha": "e25dd69eb2ae141043795a105f5586530973b603",
+        "field": "matched_candidate_observations",
+        "expected": 446,
+        "observed": 446,
+        "matches": true
+      },
+      {
+        "path": "reports/fede_m1_cumulative_transitions_section365_2026-12-11.json",
+        "git_blob_sha": "be7f9e254f0524d9b7da983a89c6ab09b0559865",
+        "field": "matched_candidate_observations",
+        "expected": 465,
+        "observed": 465,
+        "matches": true
+      }
+    ],
+    "findings": [
+      "All 24 chronological suite files were inspected at the pinned commit; no direct __file__, cwd change or private data read in their test bodies. Tests 342/343 exercise cumulative, while 345–366 exercise audit_reports.",
+      "The 22 literal expected matched_candidate_observations values in suites 343 and 346–366 match parsed archived report fields. This does not reproduce audit_reports or cumulative.",
+      "Report blobs reconciled against the pinned complete Git tree; the older cumulative_audit_reports group does not enumerate every report checked here."
+    ]
+  },
+  "runtime_dependency_partition": {
+    "review_commit": "a9025b2acd8eb0de7dccaed3fa6886967a2cb632",
+    "status": "STATIC_CONFIRMED_CALL_PATH_NOT_RUNTIME_RESULT",
+    "methods_total": 63,
+    "confirmed_baseline_csv_dependency": 29,
+    "remaining_methods_needing_transitive_and_runtime_validation": 34,
+    "tests_executed": 0,
+    "required_untracked_path": "data/multialphas_sample/MNQ_1m_sample.csv",
+    "evidence": [
+      {
+        "path": "fede_m1_offline_chronological_batch345.py",
+        "sha": "f7b41950b6b09c60454458b6f3f79835efc542e5",
+        "finding": "audit_reports calls registry(reports=reports). All 28 other corresponding production modules (346–366 and 367–373) import audit_reports from this exact module."
+      },
+      {
+        "path": "fede_m1_offline_coverage_registry.py",
+        "sha": "a17b0e412f142b30b9c9c0f62cb6d22ef8af202c",
+        "finding": "build unconditionally hashes DATA.read_bytes() and validates archive identity; also reads MANIFEST and COVERAGE."
+      },
+      {
+        "path": "fede_m1_offline_cohort.py",
+        "sha": "09fe829f77282387b3af2373539c33037830920a",
+        "finding": "Imports DATA from offline_session."
+      },
+      {
+        "path": "fede_m1_offline_session.py",
+        "sha": "6903dd8e376fdfd1e79e9df137e455af5cc1dc24",
+        "finding": "Imports DATA from asia_pm_candidates."
+      },
+      {
+        "path": "fede_2026_asia_pm_candidates.py",
+        "sha": "193468b53c6d7a705934da369cebdc1efca74bed",
+        "finding": "DATA is ROOT/data/multialphas_sample/MNQ_1m_sample.csv."
+      }
+    ],
+    "confirmed_csv_dependent_methods": [
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch345.py",
+        "test_method": "test_recovery_reused_exactly"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch346.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch347.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch348.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch349.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch350.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch351.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch352.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch353.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch354.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch355.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch356.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch357.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch358.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch359.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch360.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch361.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch362.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch363.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch364.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch365.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch366.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade367.py",
+        "test_method": "test_prior_audit"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade368.py",
+        "test_method": "test_prior_audit"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade369.py",
+        "test_method": "test_prior_audit"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade370.py",
+        "test_method": "test_prior_audit"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade371.py",
+        "test_method": "test_prior_audit"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade372.py",
+        "test_method": "test_prior_audit"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade373.py",
+        "test_method": "test_prior_audit"
+      }
+    ],
+    "other_methods": [
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch342.py",
+        "test_method": "test_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch342.py",
+        "test_method": "test_transition_reconciliation"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch343.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch343.py",
+        "test_method": "test_prior_audit_reproduces"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch345.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch346.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch347.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch348.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch349.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch350.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch351.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch352.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch353.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch354.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch355.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch356.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch357.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch358.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch359.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch360.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch361.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch362.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch363.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch364.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch365.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_chronological_batch366.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade367.py",
+        "test_method": "test_selection_and_scope"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade367.py",
+        "test_method": "test_upgrade_proof_rejects_tampering_and_duplicates"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade368.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade369.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade370.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade371.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade372.py",
+        "test_method": "test_next_selection"
+      },
+      {
+        "path": "tests/fede/test_fede_m1_offline_htf_upgrade373.py",
+        "test_method": "test_next_selection"
+      }
+    ],
+    "notes": [
+      "The 34 other methods are not proven independent of local files or import-time effects; do not declare runnable until validated.",
+      "No private tape requirement proven for these 29 audit methods. Do not copy private data, simulate the baseline, weaken identity checks, regenerate reports or mark any method passed from static evidence.",
+      "Combined focused reviews cover all 31 suites, 63 method definitions and 28 matching scalar report assertions, not runtime regression."
+    ],
+    "integration_authorized": false
   }
 }
