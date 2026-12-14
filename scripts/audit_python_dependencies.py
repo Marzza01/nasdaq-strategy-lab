@@ -107,6 +107,7 @@ def positional_or_keyword(
                 return item.value
     return None
 
+
 def path_arguments(call: ast.Call, operation: str) -> list[ast.AST]:
     """Return all explicit components for path-composition calls.
 
@@ -123,6 +124,7 @@ def path_arguments(call: ast.Call, operation: str) -> list[ast.AST]:
         ]
     argument = positional_or_keyword(call, 0, "path")
     return [argument] if argument is not None else []
+
 
 def import_aliases(
     tree: ast.AST,
