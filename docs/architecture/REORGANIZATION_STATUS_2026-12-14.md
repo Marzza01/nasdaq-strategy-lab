@@ -20,7 +20,7 @@
 ## Current tracked-file catalogs
 - Fede source collection: 708 tracked files.
 - Reports and generated evidence: 1,516 tracked files.
-- Tracked files under `data/`: 2 (README and source metadata JSON); raw market datasets and replay inputs remain local.
+- Tracked files under `data/`: 3 (two README indexes and one source metadata JSON); raw market datasets and replay inputs remain local.
 - Root Python files: 1,081, including 556 tests.
 - Root Markdown: 209; 206 are reference stubs and three are root governance/continuity documents.
 - Root CMD/PS1: 22 compatibility wrappers.
