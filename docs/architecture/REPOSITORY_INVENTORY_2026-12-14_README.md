@@ -47,3 +47,5 @@ Third-batch validation update: all 33 original methods now pass before and after
 ## Pilot snapshot override — second test relocation batch
 
 3,876 tracked blobs, 3,874 catalogued rows. Three original test suites and five implementation blobs are relocated in the pilot; root aliases remain. The second test batch is provisional and awaits execution.
+
+Second test batch isolated runtime gate passed; snapshot counts unchanged (3,874 catalogued files / 3,876 blobs). Complete regression remains pending.

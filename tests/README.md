@@ -26,3 +26,5 @@ See [the test discovery and migration review](../docs/architecture/TEST_DISCOVER
 ## Experimental pilot: second test batch (runtime pending)
 
 Two further exact test blobs are relocated: `tests/fede/suite_fede_2026_htf_alignment.py` (7 methods) and `tests/fede/suite_fede_2026_scenario_precedence.py` (17 methods). Legacy root entries remain the sole default-discovery paths. Explicitly run either the legacy or canonical module names, not both. This new relocation has not been runtime-tested yet.
+
+Second-batch validation update: 57/57 isolated default-discovery tests before and after migration, with identical normalized IDs and no duplicates; 24/24 through each explicit module route, individual script modes passed, 4/4 class identity checks. Full checkout and Windows remain unvalidated.
