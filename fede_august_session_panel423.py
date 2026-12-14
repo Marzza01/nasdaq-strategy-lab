@@ -153,12 +153,22 @@ class AugustSessionPanel:
         write_new(dest,canonical(current).encode("utf-8"));return current
     def export_complete_path(self,dest):
         old=self.require()
-        request=read_json(self.path)
-        if self.request_digest is not None and digest(request)!=self.request_digest:
+        try:
+            request=read_json(self.path)
+            changed=self.request_digest is not None and digest(request)!=self.request_digest
+        except Exception:
+            self.invalidate("Solicitud ilegible o no valida; reimporte antes de exportar.")
+            raise
+        if changed:
             self.invalidate("La solicitud cambio; reimporte antes de exportar.")
             raise ValueError("La solicitud cambio; reimporte antes de exportar")
-        current=run_request(request,base_dir=self.path.parent,include_complete=True)
-        if current["session_review"]!=old or (self.complete_result is not None and current!=self.complete_result):
+        try:
+            current=run_request(request,base_dir=self.path.parent,include_complete=True)
+            changed=current["session_review"]!=old or (self.complete_result is not None and current!=self.complete_result)
+        except Exception:
+            self.invalidate("Revision no valida; revalide antes de exportar.")
+            raise
+        if changed:
             self.invalidate("Revision cambio; revalide antes de exportar.")
             raise ValueError("La revision cambio; revalide antes de exportar")
         write_new(dest,canonical(current).encode("utf-8"));return current
