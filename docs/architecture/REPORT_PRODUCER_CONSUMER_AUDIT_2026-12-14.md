@@ -36,8 +36,8 @@ The CSV records source path, line, source type, reference kind, matched text, ca
 The scanner uses AST call context to classify direct, literal path call sites:
 
 - `read`: recognized readers such as `read_csv`, `read_parquet`, `read_json`, `read_text`, `load`, or `open(..., "r")`.
-- `write`: recognized writers such as `to_csv`, `to_parquet`, `to_json`, `write_text`, `savefig`, `dump`, or `open(..., "w")`.
-- `ambiguous`: a path constructor or read/write mode that cannot be safely classified.
+- `write`: recognized writers such as `to_csv`, `to_parquet`, `to_json`, `write_text`, `savefig`, `touch`, or `open(..., "w")`.
+- `ambiguous`: a path constructor, copy/move/rename operation, or read/write mode that cannot be safely classified.
 - `unknown`: no recognized direct call context.
 
 Non-Python references are labelled `unknown`. These labels are hints, not proof of runtime data flow.
@@ -50,7 +50,7 @@ Non-Python references are labelled `unknown`. These labels are hints, not proof 
 - An exact path in Markdown or documentation is not proof that the document is an active runtime consumer.
 - Operation classification is based on recognized AST call names and literal open modes; aliases, wrappers and application-specific APIs may be missed.
 - Python files with syntax errors receive a textual fallback scan, but their operation cannot be inferred from the AST.
-- Only supported text/source extensions and files up to 5 MiB are scanned. Binary assets and larger files are skipped.
+- Only supported text/source extensions and files up to 5 MiB are scanned. Binary assets, larger files, and path tokens with spaces or non-ASCII filename characters may be missed.
 - The scanner inventories the current working tree, not only Git-tracked files. Review its source paths against the Git inventory before treating a match as part of the tracked project.
 
 ## Test coverage
