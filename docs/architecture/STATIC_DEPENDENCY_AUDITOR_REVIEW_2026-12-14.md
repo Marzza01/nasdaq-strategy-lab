@@ -22,9 +22,9 @@ The read-only AST auditor at `scripts/audit_python_dependencies.py` now emits:
 4. `python_dynamic_loading.csv`: `__import__`, `import_module`, `find_spec`, `spec_from_file_location`, `SourceFileLoader`, `SourcelessFileLoader`, `run_module`, `run_path`, `exec_module`, plus `exec`/`eval` separately classified as dynamic code execution.
 5. `python_parse_errors.csv`: parse errors with source path, line, column, message and SHA-256.
 
-Common aliases imported from `importlib`, `importlib.util`, `importlib.machinery`, `runpy`, `pathlib`, `os.path` and `sys` are recognized. Keyword-form path arguments are also considered. Path composition calls (`os.path.join`, `Path` constructors, `joinpath` and `relative_to`) now emit every explicit positional/keyword component, not only the first. This makes literal directory/file fragments visible when the base is a variable.
+Common aliases imported from `importlib`, `importlib.util`, `importlib.machinery`, `runpy`, `pathlib`, `os.path` and `sys` are recognized. Keyword-form path arguments are also considered. Path composition calls (`os.path.join`, `Path` constructors, `joinpath` and `relative_to`) now emit every explicit positional component, not only the first. This makes literal directory/file fragments visible when the base is a variable.
 
-Five focused synthetic regression tests are present in `tests/shared/test_audit_python_dependencies.py` for syntax-error CSV shape, relative/local import edges, dynamic loaders, path assumptions and all explicit components of `os.path.join`/`Path.joinpath` calls.
+Six focused synthetic regression tests are present in `tests/shared/test_audit_python_dependencies.py` for syntax-error CSV shape, relative/local import edges, dynamic loaders, path assumptions, all explicit components of `os.path.join`/`Path.joinpath` calls and pathlib `/` path composition.
 
 ## Interpretation rules
 
@@ -40,6 +40,6 @@ Static AST analysis cannot reliably resolve imports or paths assembled from runt
 
 ## Validation status
 
-The auditor and its five focused tests have been committed to the reorganization branch, but neither the tests nor the full repository scan has been executed. The canonical workstation `DESKTOP-VA9BGV3` is not available through the current connection; the connected device is not a substitute.
+The auditor and its six focused tests have been committed to the reorganization branch, but neither the tests nor the full repository scan has been executed. The canonical workstation `DESKTOP-VA9BGV3` is not available through the current connection; the connected device is not a substitute.
 
 No production Python module, test or report was moved as part of this review.
