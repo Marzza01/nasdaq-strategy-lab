@@ -44,3 +44,5 @@ Complete isolated root-reduction verification: all 57 original methods passed be
 ### Experimental M1 offline test batch (execution pending)
 
 The 24 chronological-batch files (342, 343, 345–366) and seven HTF-upgrade files (367–373) have moved to `tests/fede/` without root aliases. They contain 63 statically counted test methods and depend on production modules and report/manifest inputs. Use package-qualified unittest names from the repository root, e.g. `python -m unittest tests.fede.test_fede_m1_offline_chronological_batch342`. No runtime validation of this batch has been performed; full discovery, consumers and Windows regression are pending. Previous compatible branch remains unchanged. Do not merge the experiment.
+
+Third-batch dependency audit: see `docs/architecture/M1_OFFLINE_TEST_RELOCATION_DEPENDENCY_AUDIT.json` for checked paths, Git blob identities and targeted regression commands. The 63 methods remain unexecuted after migration; two local data paths are not tracked, but their necessity for individual test methods is not established. Do not regenerate reports or run replay entrypoints merely to satisfy discovery.
