@@ -43,3 +43,7 @@ Third-batch validation update: all 33 original methods now pass before and after
 ## Pilot snapshot override — first test relocation
 
 3,874 tracked blobs, 3,872 catalogued rows (excluding this README and CSV). One original test suite moved to tests/fede/ with a root discovery forwarder; root file count remains unchanged. Isolated discovery and invocation checks passed; full Windows regression remains pending.
+
+## Pilot snapshot override — second test relocation batch
+
+3,876 tracked blobs, 3,874 catalogued rows. Three original test suites and five implementation blobs are relocated in the pilot; root aliases remain. The second test batch is provisional and awaits execution.

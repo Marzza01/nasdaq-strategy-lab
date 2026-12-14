@@ -22,3 +22,7 @@ See [the test discovery and migration review](../docs/architecture/TEST_DISCOVER
 ## Experimental pilot: relocated Fede rules/IFVG suite
 
 `tests/fede/suite_fede_2026_rules.py` holds the unchanged original suite. The root `test_fede_2026_rules.py` remains the only default-discovery entry. Use either `python -m unittest test_fede_2026_rules` or `python -m unittest tests.fede.suite_fede_2026_rules`, not both together. Isolated Linux discovery retained 33 unique methods and five separate invocation modes passed; full repository/Windows baseline remains pending. See the pilot record under docs/architecture. The nonstandard `suite_` filename is temporary to avoid duplicate discovery; a tests-only scan does not discover this suite yet.
+
+## Experimental pilot: second test batch (runtime pending)
+
+Two further exact test blobs are relocated: `tests/fede/suite_fede_2026_htf_alignment.py` (7 methods) and `tests/fede/suite_fede_2026_scenario_precedence.py` (17 methods). Legacy root entries remain the sole default-discovery paths. Explicitly run either the legacy or canonical module names, not both. This new relocation has not been runtime-tested yet.
