@@ -24,7 +24,7 @@ SOURCE_EXTENSIONS = {
     ".py", ".pyw", ".md", ".markdown", ".mdx", ".rst", ".txt",
     ".html", ".htm", ".js", ".jsx", ".ts", ".tsx", ".json",
     ".yaml", ".yml", ".toml", ".ini", ".cfg", ".ps1", ".cmd",
-    ".bat", ".sh", ".sql",
+    ".bat", ".sh", ".sql", ".csv", ".tsv", ".xml", ".ipynb",
 }
 MAX_SOURCE_BYTES = 5 * 1024 * 1024
 REPORT_PATH = re.compile(
@@ -201,48 +201,59 @@ def python_references(
         line = getattr(node, "lineno", 1)
         matched_any = False
 
+        exact_spans: list[tuple[int, int]] = []
+        expression = ast.get_source_segment(content, node) or ""
+
+        def line_for_offset(offset: int) -> int:
+            return line + value.count("\\n", 0, offset)
+
         for match in REPORT_PATH.finditer(value):
             token = normalize_path(match.group(0))
+            exact_spans.append(match.span())
             if token in report_set:
                 add_reference(
-                    rows, seen, relative, line, "python", "exact_path",
-                    match.group(0), token, operation, "high",
-                    ast.get_source_segment(content, node) or "",
+                    rows, seen, relative, line_for_offset(match.start()),
+                    "python", "exact_path", match.group(0), token,
+                    operation, "high", expression,
                 )
             else:
                 add_reference(
-                    rows, seen, relative, line, "python", "unresolved_report_path",
-                    match.group(0), "", operation, "low",
-                    ast.get_source_segment(content, node) or "",
+                    rows, seen, relative, line_for_offset(match.start()),
+                    "python", "unresolved_report_path", match.group(0), "",
+                    operation, "low", expression,
                 )
             matched_any = True
 
-        stripped = normalize_path(value)
-        if stripped in basename_map and "/" not in stripped:
-            for candidate in basename_map[stripped]:
+        for match in FILENAME_TOKEN.finditer(value):
+            if any(
+                match.start() >= start and match.end() <= end
+                for start, end in exact_spans
+            ):
+                continue
+            basename = match.group(0)
+            if basename not in basename_map:
+                continue
+            candidates = basename_map[basename]
+            for candidate in candidates:
                 add_reference(
-                    rows, seen, relative, line, "python", "basename",
-                    value, candidate, operation,
-                    "medium" if len(basename_map[stripped]) == 1 else "low",
-                    ast.get_source_segment(content, node) or "",
+                    rows, seen, relative, line_for_offset(match.start()),
+                    "python", "basename", basename, candidate, operation,
+                    "medium" if len(candidates) == 1 else "low", expression,
                 )
             matched_any = True
 
-        if not matched_any and (
-            stripped == "reports"
-            or stripped.endswith("/reports")
-            or stripped.startswith("reports/")
-        ):
-            reference_kind = (
-                "dynamic_path_template"
-                if stripped.startswith("reports/")
-                else "reports_directory_only"
-            )
-            add_reference(
-                rows, seen, relative, line, "python", reference_kind,
-                value, "", operation, "low",
-                ast.get_source_segment(content, node) or "",
-            )
+        if not matched_any:
+            for match in REPORTS_DIR_TOKEN.finditer(value):
+                reference_kind = (
+                    "dynamic_path_template"
+                    if match.group(0).endswith(("/", "\\\\"))
+                    else "reports_directory_only"
+                )
+                add_reference(
+                    rows, seen, relative, line_for_offset(match.start()),
+                    "python", reference_kind, match.group(0), "",
+                    operation, "low", expression,
+                )
 
     return True
 
@@ -286,11 +297,17 @@ def text_references(
                     "medium" if len(candidates) == 1 else "low",
                 )
 
-        if "reports" in line.lower() and not exact_spans:
-            add_reference(
-                rows, seen, relative, line_number, "text",
-                "reports_directory_only", "reports", "", "unknown", "low",
-            )
+        if not exact_spans:
+            for match in REPORTS_DIR_TOKEN.finditer(line):
+                reference_kind = (
+                    "dynamic_path_template"
+                    if match.group(0).endswith(("/", "\\\\"))
+                    else "reports_directory_only"
+                )
+                add_reference(
+                    rows, seen, relative, line_number, "text",
+                    reference_kind, match.group(0), "", "unknown", "low",
+                )
 
 
 def audit(root: Path, output: Path, report_root: Path | None = None) -> dict[str, int | Path]:
@@ -361,6 +378,9 @@ def audit(root: Path, output: Path, report_root: Path | None = None) -> dict[str
         ),
         "reports_directory_only_references": sum(
             row[3] == "reports_directory_only" for row in rows
+        ),
+        "dynamic_path_templates": sum(
+            row[3] == "dynamic_path_template" for row in rows
         ),
         "output": output,
     }
