@@ -26,13 +26,13 @@
 - Root Python files: 1,081, including 556 tests.
 - Root Markdown: 209; 206 are reference stubs and three are root governance/continuity documents.
 - Root CMD/PS1: 22 compatibility wrappers.
-- The current full tracked-file inventory contains 3,852 rows for 3,854 tracked blobs, excluding itself and its companion README to avoid self-referential hashes; it records exact Git blob SHAs, not SHA-256 file digests.
+- The current full tracked-file inventory contains 3,853 rows for 3,855 tracked blobs, excluding itself and its companion README to avoid self-referential hashes; it records exact Git blob SHAs, not SHA-256 file digests.
 
 ## Integrity checks completed
 - 206/206 documentation moves: original blob SHA matches canonical destination; all legacy references resolve.
 - 22/22 Windows launcher moves: original blob SHA matches the migration log; canonical target and root wrapper exist.
 - Fede, reports, data, Python migration and root-report migration catalogs were reconciled against the current Git tree with no missing paths or blob-SHA mismatches at the time of verification.
-- Full tree API response is not truncated (3,951 entries: 3,854 blobs and 97 tree directories at the latest inventory snapshot).
+- Full tree API response is not truncated (3,952 entries: 3,855 blobs and 97 tree directories at the latest inventory snapshot).
 - The inventory README root counts were reconciled against the Git tree: 1,081 Python files (556 tests), 209 Markdown files and 22 CMD/PS1 wrappers.
 - The [migration destination collision audit](MIGRATION_DESTINATION_COLLISION_AUDIT_2026-12-14.md) checked all 1,081 Python and 752 report destinations: zero duplicate target paths, zero existing-file collisions and zero parent-file conflicts. This is path availability only, not runtime or dependency validation.
 - The full inventory was reconciled after the auditor review: zero missing paths, zero stale blob SHAs/sizes and zero extra rows.
@@ -78,4 +78,5 @@ The connected Desktop Commander device is `DESKTOP-NE02F0F`, not the canonical d
 - Both currently expose root-level CLI entry points; moving them without forwarding wrappers or a caller migration would break existing root-level invocations.
 - Reclassified both map rows from MEDIUM to HIGH and added the gate `ROOT_DEFAULT_AND_CLI_COMPATIBILITY_AUDIT_REQUIRED`.
 - Findings and safe-migration requirements are documented in `MAINTENANCE_CLI_MIGRATION_REVIEW_2026-12-14.md`.
+- The Python migration map now classifies all 1,081 rows as HIGH risk: 1,079 retain the general import/path/CLI/test gate and these two maintenance CLIs have the additional root-default/CLI compatibility gate.
 - Both files remain at their original root paths. No archive, private asset or repository content was restored or moved.
