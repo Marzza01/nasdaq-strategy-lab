@@ -54,3 +54,7 @@ The complete static partition now identifies 29 of 63 methods that require the u
 ### Fourth experimental batch — context rules
 
 `test_fede_context_rules.py` moved unchanged to `tests/fede/test_fede_context_rules.py`. In a four-file exact-blob Linux fixture, all 19 original tests passed before and after root discovery; tests-only discovery and `python -m unittest tests.fede.test_fede_context_rules` also passed 19/19. The old root module invocation intentionally fails in this experiment; caller audit and full Windows regression remain pending. No production code or private data changed; no original M1 offline methods were executed. Do not merge yet.
+
+### Fifth experimental batch — reference geometry
+
+`test_fede_reference_geometry.py` moved unchanged to `tests/fede/test_fede_reference_geometry.py`. In an exact four-blob Linux fixture, 3/3 original methods passed before and after relocation, including the differential method covering 1,920 deterministic cases. Tests-only discovery and `python -m unittest tests.fede.test_fede_reference_geometry` passed 3/3. Old root module invocation intentionally fails; full caller audit and native Windows regression pending. Production module unchanged. Do not merge yet.

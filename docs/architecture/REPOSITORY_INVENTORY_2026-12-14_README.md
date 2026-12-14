@@ -69,3 +69,5 @@ Third batch dependency audit snapshot: one new JSON evidence file, 3,872 catalog
 Focused M1 subset gate snapshot: 3,876 tracked blobs, 3,874 catalogued rows; root remains 1,281. Two new tooling files; five synthetic fixture tests passed. No additional relocation or original M1 runtime execution.
 
 Fourth experimental batch: one exact-blob context-rule test relocation. 3,876 tracked blobs / 3,874 catalogued rows; root count 1,280. Isolated 19-method regression passed before and after; full consumer audit and Windows pending.
+
+Fifth experimental batch: one exact-blob reference geometry test relocation. 3,876 tracked blobs / 3,874 catalogued rows; root count 1,279. Three isolated original methods passed before and after, including 1,920 differential cases within one method. Full consumer audit and Windows pending.
