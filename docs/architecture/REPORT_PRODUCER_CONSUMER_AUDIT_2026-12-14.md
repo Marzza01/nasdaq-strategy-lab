@@ -74,6 +74,8 @@ Thirteen focused synthetic regression tests were added in `tests/shared/test_aud
 12. Ignoring external URLs, data URLs and fragment-only links.
 13. Resolving direct JavaScript fetch and CSS `url(...)` references.
 
+Manual inspection of the 31 tracked HTML files under `reports/` confirmed concrete local dependencies, including CSV/SVG/Markdown assets in `fede_b2026_manual_review_6_unique/index.html`, CSV/JSON/SVG assets and a sibling HTML page in `fede_liquidity_cycle_review_queue/index.html`, and twelve sibling HTML links in `fede_daily_bias_chart_pair/index.html`.
+
 The tests have not been executed. The scanner itself has not been run against the full repository. Validation remains gated on the canonical workstation `DESKTOP-VA9BGV3`; the connected non-canonical device must not be substituted.
 
 ## Migration decision
