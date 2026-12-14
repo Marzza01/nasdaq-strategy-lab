@@ -18,7 +18,7 @@
 - Corrected v14 documentation: both the extracted package and original v14 ZIP are versioned in this repository.
 
 ## Current tracked-file catalogs
-- Fede source collection: 706 tracked files.
+- Fede source collection: 708 tracked files.
 - Reports and generated evidence: 1,516 tracked files.
 - Tracked files under `data/`: 2 (README and source metadata JSON); raw market datasets and replay inputs remain local.
 - Root Python files: 1,081, including 556 tests.
