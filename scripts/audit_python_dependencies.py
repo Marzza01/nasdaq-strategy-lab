@@ -21,7 +21,7 @@ PATH_CALL_LEAVES = {
     "Path", "PurePath", "PosixPath", "WindowsPath",
     "resolve", "absolute", "relative_to", "cwd", "home",
     "abspath", "realpath", "relpath", "dirname", "basename",
-    "join", "getcwd", "chdir", "expanduser", "glob", "rglob",
+    "join", "joinpath", "getcwd", "chdir", "expanduser", "glob", "rglob",
     "open", "read_text", "read_bytes", "write_text", "write_bytes",
     "read_csv", "read_parquet", "read_json", "read_excel",
     "read_pickle", "read_feather", "read_hdf",
@@ -107,6 +107,22 @@ def positional_or_keyword(
                 return item.value
     return None
 
+def path_arguments(call: ast.Call, operation: str) -> list[ast.AST]:
+    """Return all explicit components for path-composition calls.
+
+    Later arguments to join/path constructors are dependencies too, e.g.
+    join(ROOT, "data", "file.csv"). Other calls keep their primary path arg.
+    """
+    if operation in {
+        "Path", "PurePath", "PosixPath", "WindowsPath",
+        "join", "joinpath", "relative_to",
+    }:
+        return [
+            *call.args,
+            *(item.value for item in call.keywords if item.arg is not None),
+        ]
+    argument = positional_or_keyword(call, 0, "path")
+    return [argument] if argument is not None else []
 
 def import_aliases(
     tree: ast.AST,
@@ -301,13 +317,13 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
             call_leaf = call_name.rsplit(".", 1)[-1]
             canonical_path_call = path_call_aliases.get(call_leaf, call_leaf)
             if canonical_path_call in PATH_CALL_LEAVES:
-                path_refs += 1
-                first_arg = positional_or_keyword(node, 0, "path")
-                path_rows.append([
-                    relative, node.lineno, canonical_path_call,
-                    source_expression(node, source),
-                    source_expression(first_arg, source) if first_arg else "",
-                ])
+                for path_argument in path_arguments(node, canonical_path_call):
+                    path_refs += 1
+                    path_rows.append([
+                        relative, node.lineno, canonical_path_call,
+                        source_expression(node, source),
+                        source_expression(path_argument, source),
+                    ])
 
             dynamic = dynamic_call_info(node, dynamic_alias_map)
             if dynamic is None:
