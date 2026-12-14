@@ -66,6 +66,7 @@ class PythonDependencyAuditTests(unittest.TestCase):
 
             imported = {row["imported_module"] for row in rows}
             self.assertIn(".", imported)
+            self.assertIn(".sibling", imported)
             self.assertIn("local_helper", imported)
 
     def test_dynamic_import_and_file_loader_patterns_are_recorded(self) -> None:
