@@ -66,6 +66,9 @@ class SessionPOITests(unittest.TestCase):
         with patch.object(m2fixture,"T",cut-25*timedelta(minutes=1)):
             p2,c2,r2=m2fixture.packet()
         p2["feed_id"]="fixture";p2["economic_plan"]["liquidity_poi_selection"]=c2
+        from fede_dossier_volume_evidence import build
+        p2["volume_evidence"]=build(p2,volumes={"60":[(b["timestamp"],99) for b in p2["review"]["bars"]]},
+            provenance="synthetic_test",evidence_ref="synthetic")
         with M2Store(root/"m2.db",create=True) as s:
             b=s.save(dict(dossier_id="m2",expected_head=None,request=p2))
         # M3 minute-context role fixture requires an hour-aligned origin.
@@ -101,6 +104,8 @@ class SessionPOITests(unittest.TestCase):
         c3["liquidity"].update(reference_id=seq["liquidity"]["1"]["reference_id"],selected_at=shift(c3["liquidity"]["selected_at"]))
         r3=preview_role_selection(decode_request(p3["review"]),seq,cut,{k:v for k,v in c3.items() if k!="review_sha256"})
         c3["review_sha256"]=r3["review_sha256"];ep["poi_role_selection"]=c3
+        p3["volume_evidence"]=build(p3,volumes={"60":[(b["timestamp"],100) for b in p3["review"]["bars"]]},
+            provenance="synthetic_test",evidence_ref="synthetic")
         with M3Store(root/"m3.db",create=True) as s:
             c=s.save(dict(dossier_id="m3",expected_head=None,request=p3))
         manifest=dict(ledger=q,dossiers=dict(M1=dict(observer=str(a.parent),evidence=str(a.path),config="config.json",row_hash=row["row_hash"]),
@@ -118,6 +123,9 @@ class SessionPOITests(unittest.TestCase):
             self.assertEqual(pair["cadences"]["60"]["status"],"conflict")
             self.assertGreater(pair["cadences"]["60"]["mismatch_bars"],0)
         self.assertTrue(all(b in result["blockers"] for b in market["blockers"]))
+        self.assertTrue(market["volume_compared"])
+        self.assertTrue(all(p["volume"]["60"]["status"]=="conflict" for p in market["pairs"]))
+        self.assertTrue(all(p["volume"]["30"]["status"]=="not_shared" for p in market["pairs"]))
         self.assertFalse(shown["execution_authorized"])
         self.assertIsNone(shown["selected_model"])
         self.assertFalse(shown["comparison_ready"])

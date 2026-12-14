@@ -1,6 +1,6 @@
 """Exact shared OHLC comparison of replay-verified session dossiers.
 
-No raw prices are exported. Coverage outside the overlap, volume, actual provider,
+No raw prices or volumes are exported. Coverage outside the overlap, actual provider,
 contract identity and intrabar trade order are not certified.
 """
 from datetime import datetime,timedelta
@@ -64,7 +64,10 @@ def extract(model,store,row):
             # Validate normalized observer prefix and receipt chronology through original contract.
             bound_minute_prefix(p,rows,matches[0]["completed_bars"])
             half=normalize(rows,p["cut"],HALF,observer=True)
-            return {"60":minute_projection(half),"30":half}
+            from fede_dossier_volume_evidence import volume,minute_volume
+            volumes={stamp(r["start"]).isoformat():volume(r["volume"]) for r in rows}
+            return {"60":minute_projection(half),"30":half,
+                "volume":{"60":minute_volume(volumes),"30":volumes}}
     if model not in ("M2","M3"):raise ValueError("Unsupported market model")
     raw=row["request"]["review"];seq=row["result"]["sequence"]
     cut=seq["cut"];basecut=seq.get("completed_minute_cut",cut)
@@ -75,6 +78,12 @@ def extract(model,store,row):
         half=normalize(tape["bars"],cut,HALF)
         if minute_projection(half)!=minute:raise ValueError("Native half-minute reconciliation mismatch")
         result["30"]=half
+    if "volume_evidence" in row["request"]:
+        from fede_dossier_volume_evidence import validate
+        values,summary=validate(row["request"],row["request"]["volume_evidence"])
+        if summary!=row["result"].get("volume_review"):
+            raise ValueError("Volume review replay mismatch")
+        result["volume"]=values
     return result
 
 
@@ -92,15 +101,27 @@ def compare_overlap(a,b):
         differences=differences)
 
 
+def compare_volume(left,right):
+    from fede_dossier_volume_evidence import hash_volume
+    if left is None or right is None:
+        return dict(status="not_shared",left_available=left is not None,right_available=right is not None,
+            compared_bars=0)
+    common=sorted(set(left)&set(right))
+    differences=[t for t in common if left[t]!=right[t]]
+    return dict(status="no_overlap" if not common else "conflict" if differences else "match",
+        compared_bars=len(common),matched_bars=len(common)-len(differences),mismatch_bars=len(differences),
+        mismatch_bar_starts=differences,left_volume_sha256=hash_volume(left),right_volume_sha256=hash_volume(right))
+
+
 def reconcile(cases,prefixes):
-    pairs=[];blockers=[]
+    pairs=[];blockers=[];volume_compared=False
     if set(prefixes)!={m for m,c in cases.items() if c is not None}:
         raise ValueError("Market prefixes must match selected cases")
     for a,b in combinations(sorted(prefixes),2):
         x,y=cases[a],cases[b]
         identity=(x["instrument"],x["feed_id"])
         same=all(identity) and identity==(y["instrument"],y["feed_id"])
-        comparisons={}
+        comparisons={};volumes={}
         if same:
             for cadence in ("60","30"):
                 left=prefixes[a].get(cadence);right=prefixes[b].get(cadence)
@@ -110,13 +131,20 @@ def reconcile(cases,prefixes):
                 r=compare_overlap(left,right);comparisons[cadence]=r
                 if r["status"]!="match":
                     blockers.append("market_ohlc_"+r["status"]+":"+a+":"+b+":"+cadence)
+            for cadence in ("60","30"):
+                left=prefixes[a].get("volume",{}).get(cadence)
+                right=prefixes[b].get("volume",{}).get(cadence)
+                vr=compare_volume(left,right);volumes[cadence]=vr
+                volume_compared|=vr["compared_bars"]>0
+                if vr["status"] in ("conflict","no_overlap"):
+                    blockers.append("market_volume_"+vr["status"]+":"+a+":"+b+":"+cadence)
             if comparisons["60"]["status"]=="not_shared":
                 blockers.append("market_minute_prefix_unavailable:"+a+":"+b)
         pairs.append(dict(models=[a,b],row_hashes=[x["row_hash"],y["row_hash"]],
-            declared_market_identity_matches=bool(same),cadences=comparisons))
-    body=dict(format="fede_session_market_consistency/v1",pairs=pairs,blockers=blockers,
+            declared_market_identity_matches=bool(same),cadences=comparisons,volume=volumes))
+    body=dict(format="fede_session_market_consistency/v2",pairs=pairs,blockers=blockers,
         status="conflict_or_unresolved" if blockers else "overlap_matches" if pairs and all(p["declared_market_identity_matches"] for p in pairs) else "not_comparable",
-        comparison_scope="shared_completed_ohlc_only",volume_compared=False,
+        comparison_scope="shared_completed_ohlc_and_declared_volume_where_available",volume_compared=volume_compared,
         provider_authenticated=False,contract_identity_authenticated=False,atomic_cross_store_snapshot=False,
         execution_authorized=False)
     return dict(body,review_sha256=digest(body))

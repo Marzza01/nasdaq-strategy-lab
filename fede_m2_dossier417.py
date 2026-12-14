@@ -10,6 +10,10 @@ from fede_local_journal_backup import write_new
 FORMAT="fede_august_m2_dossiers/v1"
 
 def replay(q):
+    from fede_dossier_volume_evidence import replay_with_volume
+    return replay_with_volume(q,_replay_prices)
+
+def _replay_prices(q):
     if not isinstance(q,dict) or set(q) not in ({"instrument","feed_id","review"},{"instrument","feed_id","review","economic_plan"}):raise ValueError("Explicit instrument and feed required")
     if q["instrument"] not in ("NQ","MNQ") or not isinstance(q["feed_id"],str) or not q["feed_id"].strip():raise ValueError("Invalid instrument or feed")
     result=dict(instrument=q["instrument"],feed_id=q["feed_id"],sequence=review(**decode_request(q["review"])),provider_authenticated=False)
@@ -19,6 +23,8 @@ def replay(q):
     return result
 
 def revise(old,new):
+    from fede_dossier_volume_evidence import check_revision
+    check_revision(old,new)
     # A dossier is a fixed decision-time snapshot; new cutoffs/geometry use another ID.
     if any(old[k]!=new[k] for k in ("instrument","feed_id")):raise ValueError("Dossier identity changed")
     if "economic_plan" in old and old["economic_plan"]!=new.get("economic_plan"):raise ValueError("Economic plan changed")

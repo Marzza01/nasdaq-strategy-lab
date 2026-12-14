@@ -12,7 +12,7 @@ from fede_local_journal_store import canonical,digest
 from fede_local_journal_backup import write_new
 OUT=ROOT/'reports/fede_m3_intake_handoff_section506_2026-12-13.json'
 
-def prepare(path,manifest,baseline=None):
+def prepare(path,manifest,baseline=None,*,include_volume=False):
     """No network. Both source and baseline bytes pinned through parsing."""
     if set(manifest)!={'route','permission_ref','provenance','delivery'}:raise ValueError('Exact handoff manifest required')
     if manifest['provenance'] not in ('synthetic_test','declared_observed_30s'):raise ValueError('Explicit provenance required')
@@ -52,11 +52,19 @@ def prepare(path,manifest,baseline=None):
         minute_context=minute,tape=dict(feed_id=feed_id,provenance=manifest['provenance'],bars=rows),
         prefix_volume_reconciled=True,permission_authenticated=False,provider_authenticated=False,
         source_contract_authenticated=False,source_trigger_selected=None,execution_authorized=False)
+    if include_volume:
+        from fede_dossier_volume_evidence import build,minute_volume
+        counts={t.isoformat():int(v) for t,v in prefix["volume"].items()}
+        request=dict(instrument=result["instrument"],feed_id=feed_id,
+            review=dict(bars=minute,cut=result["cut"],tape=result["tape"]))
+        result["volume_evidence"]=build(request,volumes={"60":list(minute_volume(counts).items()),"30":list(counts.items())},
+            provenance="synthetic_test" if manifest["provenance"]=="synthetic_test" else "declared_observed_traded_volume",
+            evidence_ref="audited_intake:"+digest(dict(input_sha256=h,baseline_sha256=bh,delivery=d)))
     return dict(result,handoff_sha256=digest(result))
 
-def attach(path,manifest,request,formation,baseline=None):
+def attach(path,manifest,request,formation,baseline=None,*,include_volume=False):
     """Reaudit source, require explicit gap selection and exact existing minute context."""
-    h=prepare(path,manifest,baseline)
+    h=prepare(path,manifest,baseline,include_volume=include_volume)
     if set(request)!={'instrument','feed_id','review'} or request['instrument']!=h['instrument']:raise ValueError('Exact M3 template identity required')
     q=decode_request(request['review'])
     if q['tape'] is not None or q['selection']['trigger_formation'] is not None:raise ValueError('Unbound template required')
@@ -70,12 +78,13 @@ def attach(path,manifest,request,formation,baseline=None):
     from copy import deepcopy
     r=deepcopy(request);r['feed_id']=h['tape']['feed_id'];r['review']['tape']=h['tape']
     r['review']['selection']['trigger_formation']=half_clock(formation).isoformat()
+    if include_volume:r["volume_evidence"]=h["volume_evidence"]
     out=replay(r)
     if out['sequence']['trigger']['provenance']!=manifest['provenance']:raise ValueError('Provenance mismatch')
     return dict(request=r,handoff_sha256=h['handoff_sha256'],review=out,source_model_certified=False,execution_authorized=False)
 
-def export(path,manifest,dest,baseline=None):
-    h=prepare(path,manifest,baseline)
+def export(path,manifest,dest,baseline=None,*,include_volume=False):
+    h=prepare(path,manifest,baseline,include_volume=include_volume)
     write_new(dest,canonical(h).encode('utf-8'));return h
 
 def main():
@@ -84,14 +93,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input',required=True);p.add_argument('--manifest',required=True)
     p.add_argument('--baseline');p.add_argument('--output',required=True)
-    p.add_argument('--template');p.add_argument('--formation')
+    p.add_argument('--template');p.add_argument('--formation');p.add_argument('--with-volume',action='store_true')
     a=p.parse_args()
     if bool(a.template)!=bool(a.formation):p.error('Template and explicit formation required together')
     m=read_json(a.manifest)
     if a.template:
-        r=attach(a.input,m,read_json(a.template),a.formation,a.baseline)
+        r=attach(a.input,m,read_json(a.template),a.formation,a.baseline,include_volume=a.with_volume)
         write_new(a.output,canonical(r).encode('utf-8'))
     else:
-        r=export(a.input,m,a.output,a.baseline)
+        r=export(a.input,m,a.output,a.baseline,include_volume=a.with_volume)
     print(r['handoff_sha256'],flush=True)
 if __name__=='__main__':main()
