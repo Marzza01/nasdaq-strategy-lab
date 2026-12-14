@@ -12,11 +12,12 @@
 - Centralized all 22 CMD/PS1 launchers under `scripts/windows/`, retaining root forwarding wrappers.
 - Verified all 22 launcher source SHAs match the original inventory and all 22 canonical launcher targets and wrappers exist. Native Windows execution remains unverified.
 - Scaffolded `src/nasdaq_strategy_lab/`, `tests/`, `research/`, `scripts/` and the corresponding domain indexes without moving Python modules or tests.
-- Added a read-only AST audit tool at `scripts/audit_python_dependencies.py`; it has not yet been run on the canonical workstation.
+- Added a read-only AST audit tool at `scripts/audit_python_dependencies.py`; its syntax-error inventory row width has a focused regression test, but neither the full audit nor that test has been run on the canonical workstation.
 - Added `scripts/audit_markdown_links.py` to validate internal Markdown/HTML paths locally; it has not yet been run on the canonical workstation.
 - Added per-file inventories for Fede sources, reports, tracked data and the whole repository.
 - Added provisional migration maps for 1,081 root Python files and 752 root-level report outputs.
 - Corrected v14 documentation: both the extracted package and original v14 ZIP are versioned in this repository.
+- Corrected the complete-inventory README after independently reconciling root counts against the recursive Git tree.
 
 ## Current tracked-file catalogs
 - Fede source collection: 708 tracked files.
@@ -32,6 +33,8 @@
 - 22/22 Windows launcher moves: original blob SHA matches the migration log; canonical target and root wrapper exist.
 - Fede, reports, data, Python migration and root-report migration catalogs were reconciled against the current Git tree with no missing paths or blob-SHA mismatches at the time of verification.
 - Full tree API response is not truncated.
+- The inventory README root counts were reconciled against the Git tree: 1,081 Python files (556 tests), 209 Markdown files and 22 CMD/PS1 wrappers.
+- The [migration destination collision audit](MIGRATION_DESTINATION_COLLISION_AUDIT_2026-12-14.md) checked all 1,081 Python and 752 report destinations: zero duplicate target paths, zero existing-file collisions and zero parent-file conflicts. This is path availability only, not runtime or dependency validation.
 
 ## Pending work
 - Run the AST import/path audit in the canonical local environment.
