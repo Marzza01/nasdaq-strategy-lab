@@ -1,3 +1,5 @@
-﻿# Platform decision
-Keep Python as the independent research/backtest engine. MT5 is optional for inspection, data export and later independent EA/demo validation. A NAS100 CFD is not a CME NQ/MNQ future. Require verified exchange/contract, historical Last/real volume and buy/sell flags before using MT5 as an order-flow source. Live DOM does not imply historical DOM coverage. The read-only diagnostic lists candidate metadata only; it does not certify data quality. MT5 is installed locally; Python connectors not installed at inspection. Databento is an alternative for CME historical trades and TBBO. Estimate only before any data download. No orders, paid charges or credential requests in this script. Official references: https://www.mql5.com/en/docs/python_metatrader5/mt5copyticksrange_py ; https://www.metatrader5.com/en/terminal/help/trading/depth_of_market ; https://databento.com/docs/api-historical/metadata/metadata-get-cost .
+# Documento reubicado
 
+El contenido íntegro y vigente de este documento se conserva en [`docs/reference/operations/PLATFORM_DECISION.md`](docs/reference/operations/PLATFORM_DECISION.md).
+
+Esta ruta raíz se mantiene temporalmente como referencia de compatibilidad durante la reorganización del repositorio.

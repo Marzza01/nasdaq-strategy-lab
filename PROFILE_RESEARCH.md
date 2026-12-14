@@ -1,3 +1,5 @@
-﻿# Strategy evidence and boundaries
-Public references: https://www.chartacademy.com/masterclass/complete-order-flow-trading-system and https://www.tradezella.com/strategies/auction-market-strategy .
-Documented concepts: market regime/direction, location through volume profile, and aggression confirmation; trend pullbacks to LVN. Our rolling 20-minute profile, 2-point buckets, 70% value area, local low-volume definition, 4-point proximity and 15% delta threshold are engineering hypotheses, not attributed parameters. The actual published approach includes discretionary leg selection and target logic not implemented here. Stops, fees, and fills use the initial engine assumptions. The single tick session has been inspected previously and cannot serve as an untouched holdout. No book-depth or verified quote history; no inferred resting liquidity. Do not tune on this session; obtain independent data first. Source sample: https://historicalfuturesdata.com/en/samples . No paid subscriptions authorized.
+# Documento reubicado
+
+El contenido íntegro y vigente de este documento se conserva en [`docs/reference/shared/PROFILE_RESEARCH.md`](docs/reference/shared/PROFILE_RESEARCH.md).
+
+Esta ruta raíz se mantiene temporalmente como referencia de compatibilidad durante la reorganización del repositorio.
