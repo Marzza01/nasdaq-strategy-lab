@@ -33,3 +33,7 @@ The root compatibility files are intentionally retained for now. The Python modu
 - The 22 root CMD/PS1 files are compatibility forwarders to canonical launchers under `scripts/windows/`; native Windows execution remains unverified.
 - Report paths remain unchanged until producers and consumers are mapped.
 - Historical source archives and methodology versions remain preserved.
+
+## Pilot snapshot override — third batch
+
+This experimental branch has 3,873 tracked blobs and 3,871 catalogued files, excluding this README and CSV. The earlier counts above describe the historical baseline, not this pilot. Five original implementation blobs are now under the package path, each with a root compatibility alias; root file counts are unchanged. The third batch is provisional and its 33 existing tests have not been executed.
