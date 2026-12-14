@@ -58,10 +58,11 @@ def normalize_path(value: str) -> str:
     return value.rstrip(".,;:!?)]}")
 
 
-def report_files(report_root: Path, root: Path) -> list[str]:
+def report_files(report_root: Path, root: Path, output: Path) -> list[str]:
     found = []
+    output = output.resolve()
     for path in report_root.rglob("*"):
-        if not path.is_file():
+        if not path.is_file() or path.resolve() == output:
             continue
         try:
             relative = path.resolve().relative_to(root.resolve()).as_posix()
@@ -75,8 +76,6 @@ def source_files(root: Path, report_root: Path, output: Path) -> Iterable[Path]:
     root = root.resolve()
     report_root = report_root.resolve()
     output = output.resolve()
-    report_relative = report_root.relative_to(root)
-    report_prefix = report_relative.parts[0]
     for path in root.rglob("*"):
         if not path.is_file() or path.suffix.lower() not in SOURCE_EXTENSIONS:
             continue
@@ -86,8 +85,11 @@ def source_files(root: Path, report_root: Path, output: Path) -> Iterable[Path]:
             continue
         if any(part in EXCLUDED_DIRS for part in relative.parts):
             continue
-        if relative.parts and relative.parts[0] == report_prefix:
+        try:
+            path.resolve().relative_to(report_root)
             continue
+        except ValueError:
+            pass
         if path.resolve() == output:
             continue
         if CATALOG_NAME.match(path.name):
@@ -116,6 +118,8 @@ def call_operation(call: ast.Call) -> str:
         for item in call.keywords:
             if item.arg == "mode" and isinstance(item.value, ast.Constant):
                 mode = str(item.value.value)
+        if "+" in mode:
+            return "ambiguous"
         if any(flag in mode for flag in ("w", "a", "x")):
             return "write"
         if "r" in mode or mode == "":
@@ -137,13 +141,16 @@ def dotted_name(node: ast.AST) -> str:
 
 def operation_for(node: ast.AST, parents: dict[ast.AST, ast.AST]) -> str:
     current = node
+    saw_ambiguous_call = False
     while current in parents:
         current = parents[current]
         if isinstance(current, ast.Call):
             operation = call_operation(current)
-            if operation != "unknown":
+            if operation in {"read", "write"}:
                 return operation
-    return "unknown"
+            if operation == "ambiguous":
+                saw_ambiguous_call = True
+    return "ambiguous" if saw_ambiguous_call else "unknown"
 
 
 def add_reference(
@@ -224,10 +231,15 @@ def python_references(
         if not matched_any and (
             stripped == "reports"
             or stripped.endswith("/reports")
-            or stripped.endswith("\\reports")
+            or stripped.startswith("reports/")
         ):
+            reference_kind = (
+                "dynamic_path_template"
+                if stripped.startswith("reports/")
+                else "reports_directory_only"
+            )
             add_reference(
-                rows, seen, relative, line, "python", "reports_directory_only",
+                rows, seen, relative, line, "python", reference_kind,
                 value, "", operation, "low",
                 ast.get_source_segment(content, node) or "",
             )
@@ -289,7 +301,7 @@ def audit(root: Path, output: Path, report_root: Path | None = None) -> dict[str
     except ValueError as error:
         raise ValueError("Report root must be inside the repository") from error
 
-    reports = report_files(report_root, root)
+    reports = report_files(report_root, root, output)
     report_set = set(reports)
     basename_map: dict[str, list[str]] = defaultdict(list)
     for report in reports:
@@ -316,6 +328,9 @@ def audit(root: Path, output: Path, report_root: Path | None = None) -> dict[str
                 parsed_python += 1
             else:
                 python_parse_errors += 1
+                text_references(
+                    relative, content, report_set, basename_map, rows, seen
+                )
         else:
             text_references(
                 relative, content, report_set, basename_map, rows, seen
