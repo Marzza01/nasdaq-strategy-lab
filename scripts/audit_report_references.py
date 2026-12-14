@@ -23,7 +23,7 @@ EXCLUDED_DIRS = {
 }
 SOURCE_EXTENSIONS = {
     ".py", ".pyw", ".md", ".markdown", ".mdx", ".rst", ".txt",
-    ".html", ".htm", ".js", ".jsx", ".ts", ".tsx", ".json",
+    ".html", ".htm", ".js", ".jsx", ".ts", ".tsx", ".css", ".json",
     ".yaml", ".yml", ".toml", ".ini", ".cfg", ".ps1", ".cmd",
     ".bat", ".sh", ".sql", ".csv", ".tsv", ".xml", ".ipynb",
 }
@@ -336,6 +336,7 @@ def text_references(
         "html" if suffix in {".html", ".htm"}
         else "markdown" if suffix in {".md", ".markdown", ".mdx", ".rst"}
         else "css" if suffix == ".css"
+        else "javascript" if suffix in {".js", ".jsx", ".ts", ".tsx"}
         else "text"
     )
     link_patterns = []
@@ -345,6 +346,8 @@ def text_references(
         link_patterns.append(MARKDOWN_LINK)
     elif suffix == ".css":
         link_patterns.append(CSS_URL)
+    elif suffix in {".js", ".jsx", ".ts", ".tsx"}:
+        link_patterns.append(SCRIPT_LOAD)
 
     for line_number, line in enumerate(content.splitlines(), 1):
         exact_spans: list[tuple[int, int]] = []
