@@ -139,11 +139,11 @@ class PythonDependencyAuditTests(unittest.TestCase):
             root = Path(temporary_directory) / "repository"
             root.mkdir()
             (root / "path_join_sample.py").write_text(
-                "import os\\n"
-                "from pathlib import Path\\n"
-                "def build(root):\\n"
+                "import os\n"
+                "from pathlib import Path\n"
+                "def build(root):\n"
                 "    return os.path.join(root, 'data', 'MNQ', 'bars.parquet'), "
-                "Path(root).joinpath('reports', 'fede', 'review.json')\\n",
+                "Path(root).joinpath('reports', 'fede', 'review.json')\n",
                 encoding="utf-8",
             )
 
