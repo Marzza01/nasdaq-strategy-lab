@@ -163,7 +163,7 @@ def project_scenario_precedence(base,inputs,block):
     """Apply source-order precedence only to explicitly supplied manual states."""
     from datetime import datetime
     from fede_2026_scenario_precedence import review_2026_session_opportunities
-    from fede_2026_source_schedule import review_source_schedule
+    from fede_2026_source_schedule import review_source_schedule, SESSION_SOURCE_WINDOWS
     if not isinstance(block,dict) or set(block)!={"opportunities","trade_already_taken","day_conditions_good","binding"}:
         raise ValueError("Exact scenario adjudications block required")
     binding=block["binding"]
@@ -172,7 +172,7 @@ def project_scenario_precedence(base,inputs,block):
     if binding["as_of"]!=inputs["as_of"] or binding["known_at"]!=inputs["as_of"]:
         raise ValueError("Scenario adjudication cutoff mismatch")
     schedule=review_source_schedule(inputs["as_of"])
-    expected_window={"NY_AM":"ny_am_0930_1100","ASIA_PM":"asia_pm_2000_2130"}.get(inputs["session"])
+    expected_window=SESSION_SOURCE_WINDOWS.get(inputs["session"])
     if expected_window is None or schedule["ny_calendar_date"]!=inputs["day"].isoformat():
         raise ValueError("Scenario adjudication source calendar mismatch")
     if binding["parent_session_sha256"]!=base["review_sha256"]:

@@ -6,7 +6,7 @@ The caller may pass explicit snapshots to the existing manual review contract.
 from datetime import date, datetime, time, timezone
 from zoneinfo import ZoneInfo
 
-NY = ZoneInfo('America/New_York')
+from fede_2026_source_schedule import NY, source_session_bounds
 MODELS = ('M1', 'M2', 'M3')
 STATES = ('observed', 'available', 'rejected', 'missed', 'taken', 'invalidated')
 TRANSITIONS = {None: {'observed'}, 'observed': {'available', 'rejected'},
@@ -30,10 +30,7 @@ def evidence(x):
 
 
 def bounds(day, session):
-    if type(day) is not date or session not in ('NY_AM', 'ASIA_PM'):
-        raise ValueError('Explicit NY civil date and source session required')
-    start, end = (time(9, 30), time(11)) if session == 'NY_AM' else (time(20), time(21, 30))
-    return tuple(clock(datetime.combine(day, t, NY)) for t in (start, end))
+    return source_session_bounds(day, session)
 
 
 def review(*, day, session, as_of, events, coverage, day_suitability=None):
