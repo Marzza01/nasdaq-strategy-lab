@@ -282,6 +282,45 @@ def python_references(
     return True
 
 
+def resolve_report_reference(
+    raw_reference: str,
+    source_relative: str,
+    root: Path,
+    report_root: Path,
+    report_set: set[str],
+) -> tuple[str, str, str] | None:
+    raw_reference = raw_reference.strip().strip("<>")
+    if not raw_reference or raw_reference.startswith("#"):
+        return None
+
+    parsed = urlsplit(raw_reference)
+    if parsed.scheme or parsed.netloc:
+        return None
+    reference_path = unquote(parsed.path).replace("\\", "/")
+    if not reference_path or reference_path.endswith("/"):
+        return None
+    if reference_path.startswith("reports/"):
+        return None
+
+    if reference_path.startswith("/"):
+        candidate = root / reference_path.lstrip("/")
+    else:
+        candidate = (root / source_relative).parent / reference_path
+
+    try:
+        resolved = candidate.resolve(strict=False)
+        resolved.relative_to(report_root)
+        root_relative = resolved.relative_to(root).as_posix()
+    except ValueError:
+        return None
+
+    if not resolved.suffix:
+        return None
+    if root_relative in report_set:
+        return "relative_path", root_relative, "high"
+    return "unresolved_relative_path", root_relative, "low"
+
+
 def text_references(
     relative: str,
     content: str,
@@ -289,9 +328,42 @@ def text_references(
     basename_map: dict[str, list[str]],
     rows: list[list[object]],
     seen: set[tuple[object, ...]],
+    root: Path,
+    report_root: Path,
 ) -> None:
+    suffix = Path(relative).suffix.lower()
+    source_type = (
+        "html" if suffix in {".html", ".htm"}
+        else "markdown" if suffix in {".md", ".markdown", ".mdx", ".rst"}
+        else "css" if suffix == ".css"
+        else "text"
+    )
+    link_patterns = []
+    if suffix in {".html", ".htm"}:
+        link_patterns.extend([HTML_LINK, SCRIPT_LOAD])
+    elif suffix in {".md", ".markdown", ".mdx", ".rst"}:
+        link_patterns.append(MARKDOWN_LINK)
+    elif suffix == ".css":
+        link_patterns.append(CSS_URL)
+
     for line_number, line in enumerate(content.splitlines(), 1):
         exact_spans: list[tuple[int, int]] = []
+        for pattern in link_patterns:
+            for match in pattern.finditer(line):
+                raw_reference = match.group(1)
+                resolved = resolve_report_reference(
+                    raw_reference, relative, root, report_root, report_set
+                )
+                if resolved is None:
+                    continue
+                reference_kind, report_path, confidence = resolved
+                exact_spans.append(match.span(1))
+                add_reference(
+                    rows, seen, relative, line_number, source_type,
+                    reference_kind, raw_reference, report_path, "read",
+                    confidence, match.group(0),
+                )
+
         for match in REPORT_PATH.finditer(line):
             token = normalize_path(match.group(0))
             exact_spans.append(match.span())
