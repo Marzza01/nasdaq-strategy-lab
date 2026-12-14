@@ -1,6 +1,5 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-echo REPLAY HISTORICO - NO ES TRADING EN VIVO
-py -3 local_proxy_replay.py
-if errorlevel 1 echo ERROR: replay detenido. No se enviaron ordenes.
-pause
+call "%~dp0scripts\windows\SIMULAR_MODELOS_A_B_C.cmd" %*
+exit /b %ERRORLEVEL%

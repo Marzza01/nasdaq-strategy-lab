@@ -1,5 +1,5 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-py -3 "%~dp0exclusive_portfolio_replay.py"
+call "%~dp0scripts\windows\SIMULAR_CARTERA_EXCLUSIVA.cmd" %*
 exit /b %ERRORLEVEL%

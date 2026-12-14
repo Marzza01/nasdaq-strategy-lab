@@ -1,10 +1,5 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-py -3 fede_b2026_scenario_replay.py %*
-set "rc=%errorlevel%"
-if not "%rc%"=="0" (
-  echo Scenario replay check returned exit code %rc%.
-)
-pause
-exit /b %rc%
+call "%~dp0scripts\windows\REPRODUCIR_ESCENARIOS_FEDE_B2026.cmd" %*
+exit /b %ERRORLEVEL%
