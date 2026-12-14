@@ -4,7 +4,7 @@ from fractions import Fraction
 from math import ceil
 import json
 from fede_2026_asia_pm_candidates import ROOT,MIN
-from fede_structure_liquidity_poi_tool import inventory,clock
+from fede_structure_liquidity_poi_tool import inventory,clock,compare_at
 from fede_m2_sequence416 import review,decode_request
 from fede_2026_risk_position_review import money,count
 from fede_day17_19_execution_review import ticks
@@ -19,7 +19,7 @@ FIELDS={"known_at","evidence_ref","trigger","final_reference_id","intermediate_r
 
 def compare(request,sequence,plan):
     if request["instrument"]!="MNQ":raise ValueError("Only MNQ economic comparison supported")
-    if not isinstance(plan,dict) or set(plan)!=FIELDS:raise ValueError("Exact M2 economic declaration required")
+    if not isinstance(plan,dict) or not FIELDS<=set(plan)<=FIELDS|{"liquidity_poi_selection"}:raise ValueError("Exact M2 economic declaration required")
     q=decode_request(request["review"])
     if review(**q)!=sequence:raise ValueError("Sequence replay mismatch")
     if source_digest(json.loads(SOURCE.read_text(encoding="utf-8")))!=SOURCE_SHA:raise ValueError("Management source identity mismatch")
@@ -31,7 +31,8 @@ def compare(request,sequence,plan):
     o=sequence["objectives"]
     if plan["final_reference_id"]!=o["final_reference_id"] or plan["intermediate_reference_id"]!=o["intermediate_reference_id"]:
         raise ValueError("Objective identity mismatch")
-    inv=inventory(bars=q["bars"],cut=cut,timeframes=(1,5),widths=(q["selection"]["pivot_width"],))["payload"]
+    inventory_output=inventory(bars=q["bars"],cut=cut,timeframes=(1,5),widths=(q["selection"]["pivot_width"],))
+    inv=inventory_output["payload"]
     if inv["prefix_sha256"]!=sequence["prefix_sha256"]:raise ValueError("Prefix mismatch")
     levels={v["reference_id"]:v for v in inv["liquidity"]}
     final=ticks(levels[o["final_reference_id"]]["price"]);mid=ticks(levels[o["intermediate_reference_id"]]["price"])
@@ -74,4 +75,20 @@ def compare(request,sequence,plan):
       blockers=list(dict.fromkeys(blockers)),comparison_ready=not blockers,
       source_stop_selector_certified=False,source_target_offset_certified=False,source_be_rule_certified=False,
       equity_authenticated=False,provider_authenticated=False,execution_authorized=False,trade_signal=False,backtest_trade=False,live_order=False)
+    if "liquidity_poi_selection" in plan:
+        chosen=plan["liquidity_poi_selection"]
+        if not isinstance(chosen,dict) or set(chosen)!={"liquidity_id","poi_id","selection_at","review_sha256","evidence_ref"}:
+            raise ValueError("Exact liquidity/POI selection declaration required")
+        if chosen["poi_id"]!=sequence["poi_reference_id"]:
+            raise ValueError("Selected POI differs from M2 sequence")
+        if not isinstance(chosen["selection_at"],str):
+            raise ValueError("Explicit ISO liquidity/POI selection cutoff required")
+        comparison=compare_at(output=inventory_output,bars=q["bars"],
+            liquidity_id=chosen["liquidity_id"],poi_id=chosen["poi_id"],
+            selection_at=datetime.fromisoformat(chosen["selection_at"]))
+        if comparison["review_sha256"]!=chosen["review_sha256"]:
+            raise ValueError("Liquidity/POI review binding mismatch")
+        out["liquidity_poi_selection"]=dict(scope="m2_completed_prefix_only",
+            evidence_ref=ident(chosen["evidence_ref"]),review=comparison,
+            source_selection_confirmed=False,source_stop_or_target_rule_confirmed=False)
     return dict(out,economic_sha256=digest(out))
