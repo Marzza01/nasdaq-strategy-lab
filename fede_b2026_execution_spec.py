@@ -83,11 +83,20 @@ def timestamp(value: str, name: str) -> datetime:
 
 
 def price_ticks(value, name: str) -> tuple[float, int]:
-    price = number(value, name, True)
-    count = round(price / TICK)
-    if abs(count * TICK - price) > 1e-8:
+    """Require an exact positive MNQ tick; never round an invalid input."""
+    exact = exact_number(value, name)
+    if exact <= 0:
+        raise ValueError(f"{name} must be positive")
+    count = exact * 4
+    if count.denominator != 1:
         raise ValueError(f"{name} is not aligned to the {TICK} MNQ tick")
-    return price, count
+    try:
+        price = float(exact)
+    except OverflowError as exc:
+        raise ValueError(f"{name} exceeds price representation") from exc
+    if not isfinite(price) or Fraction(price) != exact:
+        raise ValueError(f"{name} exceeds exact price representation")
+    return price, int(count)
 
 
 def exact_number(value, name: str) -> Fraction:
@@ -425,7 +434,7 @@ def cost_sensitivity(row: dict[str, str], commissions: list[float], slippage_tic
             "commission_round_trip_usd": fee,
             "slippage_ticks_per_side": slip,
             **size_mnq(
-                float(row["entry_price"]), float(row["stop_price"]),
+                row["entry_price"], row["stop_price"],
                 row["account_equity_usd"], row["risk_percent"],
                 fee, slip,
             ),
