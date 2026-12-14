@@ -30,16 +30,16 @@
 - Root Python files: 1,081, including 556 tests.
 - Root Markdown: 209; 206 are reference stubs and three are root governance/continuity documents.
 - Root CMD/PS1: 22 compatibility wrappers.
-- The current full tracked-file inventory contains 3,856 rows for 3,858 tracked blobs, excluding itself and its companion README to avoid self-referential hashes; it records exact Git blob SHAs, not SHA-256 file digests.
+- The current full tracked-file inventory contains 3,857 rows for 3,859 tracked blobs, excluding itself and its companion README to avoid self-referential hashes; it records exact Git blob SHAs, not SHA-256 file digests.
 
 ## Integrity checks completed
 - 206/206 documentation moves: original blob SHA matches canonical destination; all legacy references resolve.
 - 22/22 Windows launcher moves: original blob SHA matches the migration log; canonical target and root wrapper exist.
 - Fede, reports, data, Python migration and root-report migration catalogs were reconciled against the current Git tree with no missing paths or blob-SHA mismatches at the time of verification.
-- Full tree API response is not truncated (3,955 entries: 3,858 blobs and 97 tree directories at the latest inventory snapshot).
+- Full tree API response is not truncated (3,956 entries: 3,859 blobs and 97 tree directories at the latest inventory snapshot).
 - The inventory README root counts were reconciled against the Git tree: 1,081 Python files (556 tests), 209 Markdown files and 22 CMD/PS1 wrappers.
 - The [migration destination collision audit](MIGRATION_DESTINATION_COLLISION_AUDIT_2026-12-14.md) checked all 1,081 Python and 752 report destinations: zero duplicate target paths, zero existing-file collisions and zero parent-file conflicts. This is path availability only, not runtime or dependency validation.
-- The full inventory was reconciled after the auditor review: zero missing paths, zero stale blob SHAs/sizes and zero extra rows.
+- The full inventory was reconciled after the test discovery review: zero missing paths, zero stale blob SHAs/sizes and zero extra rows.
 
 ## Pending work
 - Run the AST import/path audit in the canonical local environment.
