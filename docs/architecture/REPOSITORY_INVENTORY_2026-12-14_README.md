@@ -53,3 +53,7 @@ Second test batch isolated runtime gate passed; snapshot counts unchanged (3,874
 ## Separate root-reduction experiment snapshot
 
 3,875 tracked blobs, 3,873 catalogued rows (excluding this README and CSV). One original suite renamed within tests/fede with blob intact; only its generated root test forwarder retired. Compatible pilot unchanged. Root count 1,314 (formerly 1,315). Full consumer audit and native regression pending.
+
+## Root-reduction experiment — second batch snapshot
+
+3,873 tracked blobs, 3,871 catalogued rows (excluding this README and CSV). Two further original test blobs renamed with exact contents; only two generated root forwarders retired. Root count 1,312 (1,315 at compatible pilot baseline). Runtime verification of second batch, full caller audit and Windows regression pending.

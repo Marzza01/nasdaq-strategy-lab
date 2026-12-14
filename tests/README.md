@@ -32,3 +32,7 @@ Second-batch validation update: 57/57 isolated default-discovery tests before an
 ## Root-reduction experiment (not the compatible pilot)
 
 In `chore/reorganization-root-reduction-experiment` only, HTF is now named `tests/fede/test_fede_2026_htf_alignment.py`; its root test forwarder has been retired. Run `python -m unittest tests.fede.test_fede_2026_htf_alignment`. Root and tests-only discovery passed in an isolated seven-method fixture, but the old root module invocation fails intentionally. Do not merge or infer full-suite equivalence. Other relocated suites retain their provisional suite_ names and root discovery entrypoints.
+
+### Root-reduction experiment: second batch (runtime pending)
+
+Only in `chore/reorganization-root-reduction-experiment`, all three relocated suites now use their final `tests/fede/test_fede_2026_{htf_alignment,rules,scenario_precedence}.py` paths. Run `python -m unittest tests.fede.test_fede_2026_htf_alignment tests.fede.test_fede_2026_rules tests.fede.test_fede_2026_scenario_precedence` from repository root. Legacy root and provisional suite_ invocations for these three are retired on this branch. The 50 newly relocated methods and combined 57-method discovery are pending execution after retirement. Compatible pilot remains available; do not merge.
