@@ -14,6 +14,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Iterable
+from urllib.parse import unquote, urlsplit
 
 EXCLUDED_DIRS = {
     ".git", ".venv", "venv", "__pycache__", ".pytest_cache",
@@ -26,6 +27,24 @@ SOURCE_EXTENSIONS = {
     ".yaml", ".yml", ".toml", ".ini", ".cfg", ".ps1", ".cmd",
     ".bat", ".sh", ".sql", ".csv", ".tsv", ".xml", ".ipynb",
 }
+REPORT_SOURCE_EXTENSIONS = {
+    ".py", ".pyw", ".md", ".markdown", ".mdx", ".rst", ".txt",
+    ".html", ".htm", ".js", ".jsx", ".ts", ".tsx", ".css",
+    ".ps1", ".cmd", ".bat", ".sh", ".sql", ".xml",
+}
+LINK_SOURCE_EXTENSIONS = {
+    ".html", ".htm", ".md", ".markdown", ".mdx", ".rst", ".css",
+}
+HTML_LINK = re.compile(
+    r"""(?:href|src|data|poster|action)\s*=\s*["']([^"']+)["']""",
+    re.IGNORECASE,
+)
+MARKDOWN_LINK = re.compile(r"""\]\(\s*<?([^\s)>]+)""")
+CSS_URL = re.compile(r"""url\(\s*["']?([^)"']+)""", re.IGNORECASE)
+SCRIPT_LOAD = re.compile(
+    r"""(?:fetch|d3\.json|d3\.csv|axios\.get)\s*\(\s*["']([^"']+)["']""",
+    re.IGNORECASE,
+)
 MAX_SOURCE_BYTES = 5 * 1024 * 1024
 REPORT_PATH = re.compile(
     r"(?<![A-Za-z0-9_.-])(?:\./)?reports(?:[/\\][A-Za-z0-9_.-]+)+"
@@ -90,9 +109,11 @@ def source_files(root: Path, report_root: Path, output: Path) -> Iterable[Path]:
             continue
         try:
             path.resolve().relative_to(report_root)
-            continue
+            in_report_tree = True
         except ValueError:
-            pass
+            in_report_tree = False
+        if in_report_tree and path.suffix.lower() not in REPORT_SOURCE_EXTENSIONS:
+            continue
         if path.resolve() == output:
             continue
         if CATALOG_NAME.match(path.name):
