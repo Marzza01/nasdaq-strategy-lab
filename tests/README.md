@@ -8,12 +8,14 @@ The target test layout is organized by shared, Fede, Fabio, Hybrid and smoke-tes
 - `tests/shared/test_audit_python_dependencies.py`: nine synthetic cases for import/path dependency inventory, including joined path components, pathlib `/` composition, simple path-valued assignment chains, `Path.cwd()`/`Path.home()` origins and `Path(...).parents[index]` root derivation.
 - `tests/shared/test_audit_report_references.py`: thirteen synthetic cases for exact/basename/dynamic references, HTML/Markdown relative links, missing assets, external links and JavaScript/CSS asset paths.
 
-These are test cases added to the repository, not verified passes. Neither suite has been executed on the canonical workstation.
+- `tests/shared/test_plan_python_migration_batch.py`: seven focused batch-planner tests, passed in isolated Linux temporary Git repositories. No full-tree scan or canonical Windows run.
+
+The first two suites remain unexecuted; none of the three has been executed on the canonical workstation.
 
 
 ## Static discovery review
 
-The current tree contains 590 Python files named test*.py: 556 at the repository root, two under the package-marked tests/shared/ directory, and 32 in Fede archival directories without __init__.py markers. The filename/package structure suggests 558 ordinary unittest discovery candidates, but this is not a verified runtime count.
+The current tree contains 591 Python files named test*.py: 556 at the repository root, three under the package-marked tests/shared/ directory, and 32 in Fede archival directories without __init__.py markers. The filename/package structure suggests 559 ordinary unittest discovery candidates, but this is not a verified runtime count.
 
 No root pytest.ini, pyproject.toml, setup.cfg, tox.ini, setup.py or conftest.py was found, and the observed requirements lock does not list pytest. The exact current runner command and baseline remain to be confirmed on the canonical workstation. Historical test totals are not the current baseline.
 

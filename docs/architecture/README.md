@@ -35,3 +35,7 @@ See [the reorganization plan](REORGANIZATION_PLAN.md), [the current complete tre
 ## Navigation by model and resource
 
 - [Repository navigation hub](../navigation/README.md): direct links to root Python code/tests, reports, Fede sources and canonical Markdown documents. Use this for day-to-day access while the migration remains pending.
+
+## Batch migration tooling
+
+- [Read-only Python batch selector](../../scripts/plan_python_migration_batch.py): check tracked sources and prioritize candidates for manual review; no automatic moves. See [current status](REORGANIZATION_STATUS_2026-12-14.md) for commands and limitations.
