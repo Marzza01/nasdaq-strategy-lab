@@ -19,15 +19,15 @@ EXCLUDED_DIRS = {
 }
 MARKDOWN_EXTENSIONS = {".md", ".markdown", ".mdx"}
 INLINE_LINK = re.compile(
-    r"!?\\[[^\\]]*\\]\\(\\s*(?:<([^>]+)>|([^\\s)]+))",
+    r"!?\[[^\]]*\]\(\s*(?:<([^>]+)>|([^\s)]+))",
     re.MULTILINE,
 )
 REFERENCE_DEFINITION = re.compile(
-    r"^\\s*\\[[^\\]]+\\]:\\s*(?:<([^>]+)>|(\\S+))",
+    r"^\s*\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))",
     re.MULTILINE,
 )
 HTML_LINK = re.compile(
-    r"\\b(?:href|src)\\s*=\\s*[\\\"']([^\\\"']+)[\\\"']",
+    r"\b(?:href|src)\s*=\s*[\"']([^\"']+)[\"']",
     re.IGNORECASE,
 )
 
@@ -64,11 +64,15 @@ def resolve_target(source: Path, target: str, root: Path):
     if parsed.scheme or parsed.netloc:
         return None, "external_or_non_repo"
 
-    raw_path = unquote(parsed.path).replace("\\\\", "/")
+    raw_path = unquote(parsed.path).replace(chr(92), "/")
     if not raw_path:
         return None, "fragment_only"
 
-    candidate = (root / raw_path.lstrip("/")) if raw_path.startswith("/") else (source.parent / raw_path)
+    candidate = (
+        root / raw_path.lstrip("/")
+        if raw_path.startswith("/")
+        else source.parent / raw_path
+    )
     candidate = candidate.resolve(strict=False)
     root = root.resolve(strict=True)
 
@@ -96,7 +100,7 @@ def audit(root: Path, output: Path):
             if status in {"fragment_only", "external_or_non_repo"}:
                 continue
             links_checked += 1
-            line = text.count("\\n", 0, offset) + 1
+            line = text.count("\n", 0, offset) + 1
             if status == "missing":
                 missing += 1
             elif status == "outside_repository":
