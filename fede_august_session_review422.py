@@ -23,6 +23,34 @@ def find(rows,h):
 def safe(r):
     if any(r.get(k) is not False for k in FLAGS):raise ValueError("Unexpected authorization")
 
+def selected_poi_projection(model,result):
+    """Expose only replayed, explicitly bound selections; absence is not no-entry."""
+    if model=="M1":
+        objective=result["sections"]["objective_risk"]
+        declaration=None if objective is None else objective["objective_declaration"]
+        bound=None if declaration is None else declaration.get("liquidity_poi_selection")
+        if bound is None:return {}
+        parent=objective["objective_declaration_sha256"]
+        r=bound["review"]
+        status="declared_pair"
+    else:
+        economic=result.get("economic")
+        if economic is None:return {}
+        key="poi_role_selection" if model=="M3" else "liquidity_poi_selection"
+        bound=economic.get(key)
+        if bound is None:return {}
+        parent=economic["economic_sha256"]
+        r=bound if model=="M3" else bound["review"]
+        status="declared_roles" if model=="M3" else "declared_pair"
+    if r["review_sha256"]!=digest({k:v for k,v in r.items() if k!="review_sha256"}):
+        raise ValueError("POI review digest mismatch")
+    if r["execution_authorized"] is not False or bound["source_selection_confirmed"] is not False:
+        raise ValueError("Unexpected POI authorization")
+    return {"poi_selection":dict(status=status,scope=bound["scope"],parent_declaration_sha256=parent,
+        review_sha256=r["review_sha256"],review=r,source_selection_confirmed=False,
+        declared_selection_clock_authenticated=False,execution_authorized=False)}
+
+
 def collect(model,store,h,cut,*,verified_rows=None):
     rows=store.history() if verified_rows is None else verified_rows;r=find(rows,h)
     if model=="M1":
@@ -47,7 +75,7 @@ def collect(model,store,h,cut,*,verified_rows=None):
             economic_present=economics is not None,declared_budget=declared_budget,opportunity_states=None,
             opportunity_id=identity["record_id"],trade_taken=None,day_suitable=None,
             instrument=None if ctx is None else ctx["context"]["instrument"],feed_id=None if ctx is None else ctx["context"]["feed_id"],
-            source_certified=False,retrospective_snapshot=True)
+            source_certified=False,retrospective_snapshot=True,**selected_poi_projection(model,result))
     if model not in ("M2","M3"):raise ValueError("Unsupported model")
     if [x for x in rows if x["dossier_id"]==r["dossier_id"]][-1]["row_hash"]!=h:raise ValueError("Superseded dossier revision")
     result=r["result"];seq=result["sequence"];safe(seq)
@@ -62,7 +90,8 @@ def collect(model,store,h,cut,*,verified_rows=None):
         geometry_blockers=list(seq["geometry_review"]["blockers"]),economic_blockers=eb,
         economic_present=e is not None,declared_budget=None,opportunity_states=g["opportunities"],
         opportunity_id=r["dossier_id"],trade_taken=value("trade_taken"),day_suitable=value("day_suitable"),
-        instrument=result["instrument"],feed_id=result["feed_id"],source_certified=False,retrospective_snapshot=True)
+        instrument=result["instrument"],feed_id=result["feed_id"],source_certified=False,retrospective_snapshot=True,
+        **selected_poi_projection(model,result))
 
 def review(*,ledger_inputs,stores,selection,verified_rows=None):
     if set(selection)!=set(MODELS) or set(stores)!=set(MODELS):raise ValueError("Explicit three model slots required")

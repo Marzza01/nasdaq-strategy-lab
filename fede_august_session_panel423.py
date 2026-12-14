@@ -67,6 +67,25 @@ class AugustSessionPanel:
                 manual_blockers=None if c is None else c["manual_blockers"],
                 geometry_blockers=None if c is None else c["geometry_blockers"],
                 economic_blockers=None if c is None else c["economic_blockers"])
+            if c is not None and "poi_selection" in c:
+                bound=c["poi_selection"];v=bound["review"]
+                summary=dict(status=bound["status"],scope=bound["scope"],review_sha256=bound["review_sha256"],
+                    parent_declaration_sha256=bound["parent_declaration_sha256"],
+                    source_selection_confirmed=False,declared_selection_clock_authenticated=False)
+                if m=="M3":
+                    summary.update(completed_minute_cut=v["completed_minute_cut"],
+                        liquidity_selection_at=v["liquidity"]["selection_at"],
+                        roles={k:dict(selection_at=x["selection_at"],zone_id=x["zone"]["id"])
+                            for k,x in v["role_review"]["roles"].items()},
+                        role_blockers=v["role_review"]["blockers"],
+                        destination_unreached_at_minute_cut=v["role_review"]["roles"]["destination"]["zone"]["unreached_ahead"],
+                        destination_unreached_at_decision=v["observation_at_decision"]["destination"]["unreached_ahead"])
+                else:
+                    summary.update(selection_at=v["selection_at"],
+                        liquidity_id=v["at_selection"]["liquidity"]["reference_id"],
+                        poi_id=v["at_selection"]["poi"]["reference_id"],
+                        first_observation_chronology=v["first_observation_chronology"])
+                models[m]["poi_selection"]=summary
         return self.display(dict(cut=r["cut"],session=r["session"],budget_mode=b["budget_mode"],
             budget_status=b["applicable_budget_status"],models=models,blockers=r["blockers"],
             comparison_ready=r["comparison_ready"],selected_model=None,execution_authorized=False,
