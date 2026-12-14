@@ -76,8 +76,10 @@ class PythonDependencyAuditTests(unittest.TestCase):
                 "import importlib\n"
                 "import importlib.util\n"
                 "import runpy\n"
+                "from importlib import import_module as load_module\n"
                 "def load(module_name, file_path):\n"
                 "    importlib.import_module(module_name)\n"
+                "    load_module(module_name)\n"
                 "    importlib.util.spec_from_file_location('plugin', file_path)\n"
                 "    runpy.run_path(file_path)\n"
                 "    __import__(module_name)\n",
@@ -92,7 +94,7 @@ class PythonDependencyAuditTests(unittest.TestCase):
                 rows = list(csv.DictReader(stream))
 
             loaders = {row["loader"] for row in rows}
-            self.assertEqual(summary["dynamic_imports"], 4)
+            self.assertEqual(summary["dynamic_imports"], 5)
             self.assertTrue(
                 {"import_module", "spec_from_file_location", "run_path", "__import__"}
                 .issubset(loaders)
@@ -105,9 +107,11 @@ class PythonDependencyAuditTests(unittest.TestCase):
             (root / "path_sample.py").write_text(
                 "import os\n"
                 "import sys\n"
-                "from pathlib import Path\n"
-                "ROOT = Path(__file__).resolve().parent\n"
+                "from pathlib import Path as P\n"
+                "from sys import path as module_search_path\n"
+                "ROOT = P(__file__).resolve().parent\n"
                 "sys.path.insert(0, str(ROOT))\n"
+                "module_search_path.append(str(ROOT))\n"
                 "os.chdir(ROOT)\n"
                 "def read_data():\n"
                 "    return open('data/sample.csv', encoding='utf-8')\n",
@@ -124,7 +128,7 @@ class PythonDependencyAuditTests(unittest.TestCase):
             patterns = {row["pattern"] for row in rows}
             self.assertGreater(summary["path_sensitive_references"], 0)
             self.assertTrue(
-                {"__file__", "sys.path", "resolve", "os.chdir", "open"}
+                {"__file__", "sys.path", "Path", "resolve", "os.chdir", "open"}
                 .issubset(patterns)
             )
 
