@@ -1,5 +1,5 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-py -3 local_results_dashboard.py
-if errorlevel 1 (echo ERROR: panel no actualizado.& pause & exit /b 1)
-start "" "%~dp0local_replay_runs\dashboard.html"
+call "%~dp0scripts\windows\ABRIR_PANEL_RESULTADOS.cmd" %*
+exit /b %ERRORLEVEL%

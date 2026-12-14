@@ -1,11 +1,5 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-py -3 fede_b2026_review_console.py
-if errorlevel 1 (
-  echo.
-  echo No se pudo generar la consola de revision.
-  pause
-  exit /b 1
-)
-start "" "%~dp0reports\fede_b2026_review_console\index.html"
+call "%~dp0scripts\windows\ABRIR_REVISION_FEDE_B2026.cmd" %*
+exit /b %ERRORLEVEL%

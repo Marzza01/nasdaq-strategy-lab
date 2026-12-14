@@ -1,2 +1,5 @@
 @echo off
-start "" "%~dp0reports\fede_b2026_decision_target_review\index.html"
+setlocal
+cd /d "%~dp0"
+call "%~dp0scripts\windows\ABRIR_OBJETIVOS_FEDE.cmd" %*
+exit /b %ERRORLEVEL%
