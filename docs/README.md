@@ -32,3 +32,5 @@ Historical source reviews are not automatically current rules. Keep Fede 2024/20
 - [Tracked data inventory](architecture/TRACKED_DATA_INVENTORY_2026-12-14.csv): all tracked files under `data/`.
 - [Python migration map](architecture/PYTHON_MIGRATION_MAP_2026-12-13.csv): provisional destinations for root Python files; gated on dependency audit.
 - [Report migration map](architecture/REPORT_MIGRATION_MAP_2026-12-13.csv): provisional destinations for root reports; gated on producer/consumer audit.
+
+- [Current full repository inventory](architecture/REPOSITORY_INVENTORY_2026-12-14.csv): complete pre-artifact snapshot of the working branch.

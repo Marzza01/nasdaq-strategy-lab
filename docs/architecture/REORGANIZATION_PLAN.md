@@ -67,6 +67,8 @@ These are structural counts, not a statement that every file is production code 
 
 ## Additional source/output catalogs
 
+- [x] Refresh the complete current-branch tree inventory (full tree, no truncation), including all newly created organization artifacts.
+
 - [x] Generate a complete per-file Fede source inventory, including Git blob SHA and byte size.
 - [x] Generate a complete per-file report inventory across root and nested output folders; no report paths are moved.
 - [x] Generate a tracked-data inventory and document the boundary between tracked metadata and local-only market datasets.

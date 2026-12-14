@@ -28,3 +28,5 @@ See [the reorganization plan](REORGANIZATION_PLAN.md) and [the complete tree inv
 - [Fede source inventory](FEDE_SOURCE_INVENTORY_2026-12-14.csv): every tracked file in `Fede/`, with Git blob SHA and byte size.
 - [Full report inventory](REPORT_FULL_INVENTORY_2026-12-14.csv): all tracked files in `reports/`; current paths are preserved.
 - [Tracked data inventory](TRACKED_DATA_INVENTORY_2026-12-14.csv): all tracked files under `data/`.
+
+- [Current full repository inventory](REPOSITORY_INVENTORY_2026-12-14.csv): complete Git tree snapshot and migration classification.
