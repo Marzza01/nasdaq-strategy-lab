@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Static inventory of Python imports, dynamic imports and path assumptions.
+"""Static inventory of Python imports, dynamic loaders and path assumptions.
 
-This script does not import project modules or execute trading code. It reads
-Python source, emits CSV audit files, and is intended to run before any module
-or test relocation.
+This tool parses source with ast; it does not import project modules or execute
+trading code. Its results are review leads, not proof that a relocation is safe.
 """
 from __future__ import annotations
 
@@ -11,13 +10,23 @@ import argparse
 import ast
 import csv
 import hashlib
-import sys
 from pathlib import Path
 from typing import Iterable
 
 EXCLUDED_DIRS = {
     ".git", ".venv", "venv", "__pycache__", ".pytest_cache",
     ".mypy_cache", ".ruff_cache", "site-packages", "build", "dist",
+}
+PATH_CALL_LEAVES = {
+    "Path", "PurePath", "PosixPath", "WindowsPath",
+    "resolve", "absolute", "relative_to", "cwd", "home",
+    "abspath", "realpath", "relpath", "dirname", "basename",
+    "join", "getcwd", "chdir", "expanduser", "glob", "rglob",
+    "open", "read_text", "read_bytes", "write_text", "write_bytes",
+    "read_csv", "read_parquet", "read_json", "read_excel",
+    "read_pickle", "read_feather", "read_hdf",
+    "to_csv", "to_parquet", "to_json", "to_excel",
+    "to_pickle", "to_feather", "to_hdf",
 }
 
 
@@ -60,6 +69,62 @@ def main_guard(node: ast.If) -> bool:
     )
 
 
+def dotted_name(node: ast.AST) -> str:
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        prefix = dotted_name(node.value)
+        return f"{prefix}.{node.attr}" if prefix else node.attr
+    return ""
+
+
+def source_expression(node: ast.AST, source: str) -> str:
+    return ast.get_source_segment(source, node) or ast.dump(
+        node, include_attributes=False
+    )
+
+
+def literal_string(node: ast.AST | None) -> str:
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    return ""
+
+
+def positional_or_keyword(
+    call: ast.Call, position: int, keyword: str | None = None
+) -> ast.AST | None:
+    if len(call.args) > position:
+        return call.args[position]
+    if keyword:
+        for item in call.keywords:
+            if item.arg == keyword:
+                return item.value
+    return None
+
+
+def dynamic_call_info(
+    call: ast.Call,
+) -> tuple[str, int | None, int | None, str] | None:
+    name = dotted_name(call.func)
+    leaf = name.rsplit(".", 1)[-1]
+
+    if leaf in {"__import__", "import_module", "find_spec"}:
+        return leaf, 0, None, "import"
+    if leaf == "spec_from_file_location":
+        return leaf, 0, 1, "import"
+    if leaf in {"SourceFileLoader", "SourcelessFileLoader"}:
+        return leaf, 0, 1, "import"
+    if leaf == "run_module":
+        return leaf, 0, None, "import"
+    if leaf == "run_path":
+        return leaf, None, 0, "import"
+    if leaf == "exec_module":
+        return leaf, None, None, "import"
+    if isinstance(call.func, ast.Name) and call.func.id in {"exec", "eval"}:
+        return call.func.id, None, 0, "dynamic_code"
+    return None
+
+
 def write_csv(path: Path, headers: list[str], rows: list[list[object]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8-sig", newline="") as stream:
@@ -75,13 +140,22 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
     root_modules = {
         path.stem for path in root.glob("*.py") if path.is_file()
     }
+    local_top_levels = set(root_modules)
+    local_top_levels.update(
+        path.relative_to(root).parts[0]
+        for path in files
+        if len(path.relative_to(root).parts) > 1
+    )
 
     inventory_rows: list[list[object]] = []
     import_rows: list[list[object]] = []
     path_rows: list[list[object]] = []
+    dynamic_rows: list[list[object]] = []
     error_rows: list[list[object]] = []
     dynamic_count = 0
+    dynamic_code_count = 0
     file_ref_count = 0
+    path_ref_count = 0
     entrypoint_count = 0
 
     for path in files:
@@ -98,14 +172,17 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
                 error.msg, digest,
             ])
             inventory_rows.append([
-                relative, module_name(path, root), "test" if path.name.startswith("test_") else "source",
+                relative, module_name(path, root),
+                "test" if path.name.startswith("test_") else "source",
                 len(lines), digest, 0, 0, 0, 0, 0, 0, "syntax_error",
             ])
             continue
 
         imports: list[tuple[int, str, str]] = []
-        dynamic_imports = 0
         file_refs = 0
+        path_refs = 0
+        dynamic_imports = 0
+        dynamic_code_calls = 0
         has_main = False
         function_count = 0
         class_count = 0
@@ -113,8 +190,7 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    imported = alias.name
-                    imports.append((node.lineno, imported, "static"))
+                    imports.append((node.lineno, alias.name, "static"))
             elif isinstance(node, ast.ImportFrom):
                 imported = ("." * node.level) + (node.module or "")
                 imports.append((node.lineno, imported, "static"))
@@ -124,31 +200,81 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
                 class_count += 1
             elif isinstance(node, ast.If) and main_guard(node):
                 has_main = True
-            elif isinstance(node, ast.Name) and node.id == "__file__":
+
+            if isinstance(node, ast.Name) and node.id == "__file__":
                 file_refs += 1
-                segment = ast.get_source_segment(source, node) or "__file__"
-                path_rows.append([relative, node.lineno, segment])
-            elif isinstance(node, ast.Call):
-                target = ""
-                if isinstance(node.func, ast.Name) and node.func.id == "__import__":
-                    target = "__import__"
-                elif (
-                    isinstance(node.func, ast.Attribute)
-                    and node.func.attr == "import_module"
-                ):
-                    target = "import_module"
-                if target and node.args and isinstance(node.args[0], ast.Constant):
-                    if isinstance(node.args[0].value, str):
-                        dynamic_imports += 1
-                        imports.append((node.lineno, node.args[0].value, "dynamic"))
+                path_refs += 1
+                path_rows.append([
+                    relative, node.lineno, "__file__",
+                    source_expression(node, source), "",
+                ])
+
+            if isinstance(node, ast.Attribute):
+                is_sys_path = (
+                    node.attr == "path"
+                    and isinstance(node.value, ast.Name)
+                    and node.value.id == "sys"
+                )
+                if is_sys_path:
+                    path_refs += 1
+                    path_rows.append([
+                        relative, node.lineno, "sys.path",
+                        source_expression(node, source), "",
+                    ])
+
+            if not isinstance(node, ast.Call):
+                continue
+
+            call_name = dotted_name(node.func)
+            call_leaf = call_name.rsplit(".", 1)[-1]
+            if call_leaf in PATH_CALL_LEAVES:
+                path_refs += 1
+                first_arg = positional_or_keyword(node, 0, "path")
+                path_rows.append([
+                    relative, node.lineno, call_name,
+                    source_expression(node, source),
+                    source_expression(first_arg, source) if first_arg else "",
+                ])
+
+            dynamic = dynamic_call_info(node)
+            if dynamic is None:
+                continue
+            loader, module_position, location_position, classification = dynamic
+            module_node = (
+                positional_or_keyword(node, module_position)
+                if module_position is not None else None
+            )
+            location_node = (
+                positional_or_keyword(node, location_position, "path")
+                if location_position is not None else None
+            )
+            module_expr = (
+                source_expression(module_node, source) if module_node else ""
+            )
+            location_expr = (
+                source_expression(location_node, source) if location_node else ""
+            )
+            dynamic_rows.append([
+                relative, node.lineno, loader, module_expr, location_expr,
+                classification,
+            ])
+            if classification == "import":
+                dynamic_imports += 1
+                module_literal = literal_string(module_node)
+                if module_literal:
+                    imports.append((node.lineno, module_literal, "dynamic"))
+            else:
+                dynamic_code_calls += 1
 
         for line, imported, kind in imports:
             top_level = imported.lstrip(".").split(".", 1)[0]
-            if top_level in root_modules or kind == "dynamic":
+            if imported.startswith(".") or top_level in local_top_levels:
                 import_rows.append([relative, line, imported, kind])
 
         dynamic_count += dynamic_imports
+        dynamic_code_count += dynamic_code_calls
         file_ref_count += file_refs
+        path_ref_count += path_refs
         entrypoint_count += int(has_main)
         category = (
             "smoke" if path.name.startswith("smoke_")
@@ -160,8 +286,8 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
         )
         inventory_rows.append([
             relative, module_name(path, root), category, len(lines), digest,
-            len(imports), sum(1 for _, _, kind in imports if kind == "dynamic"),
-            file_refs, int(has_main), function_count, class_count, "ok",
+            len(imports), dynamic_imports, file_refs, int(has_main),
+            function_count, class_count, "ok",
         ])
 
     write_csv(
@@ -178,8 +304,14 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
     )
     write_csv(
         output_dir / "python_path_references.csv",
-        ["path", "line", "source_expression"],
+        ["path", "line", "pattern", "source_expression", "path_expression"],
         path_rows,
+    )
+    write_csv(
+        output_dir / "python_dynamic_loading.csv",
+        ["path", "line", "loader", "module_expression",
+         "location_expression", "classification"],
+        dynamic_rows,
     )
     write_csv(
         output_dir / "python_parse_errors.csv",
@@ -191,7 +323,9 @@ def audit(root: Path, output_dir: Path) -> dict[str, int]:
         "python_files": len(files),
         "import_edges": len(import_rows),
         "dynamic_imports": dynamic_count,
+        "dynamic_code_calls": dynamic_code_count,
         "file_references": file_ref_count,
+        "path_sensitive_references": path_ref_count,
         "main_guards": entrypoint_count,
         "syntax_errors": len(error_rows),
     }
