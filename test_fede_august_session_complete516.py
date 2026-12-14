@@ -82,6 +82,78 @@ class CompleteTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"No hay revision conjunta vigente"):
                     panel.export_complete_path(dest)
                 self.assertFalse(dest.exists())
+    def test_individual_diagnostic_replay_invalidates_stale_review(self):
+        from unittest.mock import Mock
+        routes=(
+            ("fede_august_session_m1_diagnostic505","show_m1_diagnostic","export_m1_diagnostic_path","m1_diagnostic"),
+            ("fede_august_session_m2_diagnostic504","show_diagnostic","export_diagnostic_path","diagnostic"),
+            ("fede_august_session_m3_diagnostic507","show_m3_diagnostic","export_m3_diagnostic_path","m3_diagnostic"))
+        for module,show,export,field in routes:
+            for action in ("show","export"):
+                for failure in ("manifest_changed","missing","parent_changed","replay_error","diagnostic_changed"):
+                    if action=="show" and failure=="diagnostic_changed":continue
+                    with self.subTest(model=field,action=action,failure=failure),TemporaryDirectory() as tmp:
+                        p=Path(tmp);path=p/"manifest.json";dest=p/"diagnostic.json"
+                        manifest=dict(ledger={},dossiers=dict(M1=None,M2=None,M3=None),scenario_adjudications={})
+                        path.write_text(canonical(manifest),encoding="utf-8")
+                        panel=AugustSessionPanel.__new__(AugustSessionPanel)
+                        panel.path=path;panel.result={"review_sha256":"parent"}
+                        panel.complete_result={"session_review":panel.result}
+                        panel.request_digest=digest(manifest)
+                        expected=dict(parent_session_sha256="parent",status="synthetic")
+                        panel.diagnostic=panel.m1_diagnostic=panel.m3_diagnostic=expected
+                        panel.status=Mock();panel.ui=Mock();panel.output=object()
+                        if failure=="manifest_changed":
+                            changed=deepcopy(manifest);changed["scenario_adjudications"]["changed"]=True
+                            path.write_text(canonical(changed),encoding="utf-8")
+                        elif failure=="missing":path.unlink()
+                        replayed=deepcopy(expected)
+                        if failure=="parent_changed":replayed["parent_session_sha256"]="other"
+                        if failure=="diagnostic_changed":replayed["status"]="different"
+                        with patch(module+".derive",return_value=replayed,
+                            side_effect=ValueError("synthetic replay error") if failure=="replay_error" else None) as replay:
+                            with self.assertRaises(FileNotFoundError if failure=="missing" else ValueError):
+                                if action=="show":getattr(panel,show)()
+                                else:getattr(panel,export)(dest)
+                            if failure in ("manifest_changed","missing"):replay.assert_not_called()
+                            else:replay.assert_called_once_with(manifest,p)
+                        for key in ("result","complete_result","request_digest","diagnostic","m1_diagnostic","m3_diagnostic"):
+                            self.assertIsNone(getattr(panel,key),key)
+                        panel.ui.put.assert_called_once_with(panel.output,"")
+                        self.assertFalse(dest.exists())
+
+    def test_individual_diagnostic_valid_export_and_collision(self):
+        from unittest.mock import Mock
+        routes=(
+            ("fede_august_session_m1_diagnostic505","show_m1_diagnostic","export_m1_diagnostic_path","m1_diagnostic"),
+            ("fede_august_session_m2_diagnostic504","show_diagnostic","export_diagnostic_path","diagnostic"),
+            ("fede_august_session_m3_diagnostic507","show_m3_diagnostic","export_m3_diagnostic_path","m3_diagnostic"))
+        for module,show,export,field in routes:
+            with self.subTest(model=field),TemporaryDirectory() as tmp:
+                p=Path(tmp);path=p/"manifest.json";dest=p/"diagnostic.json"
+                manifest=dict(ledger={},dossiers=dict(M1=None,M2=None,M3=None))
+                path.write_text(canonical(manifest),encoding="utf-8")
+                panel=AugustSessionPanel.__new__(AugustSessionPanel)
+                panel.path=path;parent={"review_sha256":"parent"};panel.result=parent
+                panel.complete_result=None;panel.request_digest=digest(manifest)
+                panel.diagnostic=panel.m1_diagnostic=panel.m3_diagnostic=None
+                panel.status=Mock();panel.ui=Mock();panel.output=object()
+                expected=dict(parent_session_sha256="parent",status="synthetic")
+                with patch(module+".derive",return_value=expected) as replay:
+                    with self.assertRaisesRegex(ValueError,"Visualice IFVG"):
+                        getattr(panel,export)(dest)
+                    replay.assert_not_called()
+                    self.assertEqual(getattr(panel,show)(),expected)
+                    self.assertEqual(getattr(panel,field),expected)
+                    self.assertEqual(getattr(panel,export)(dest),expected)
+                    self.assertEqual(json.loads(dest.read_text(encoding="utf-8")),expected)
+                    with self.assertRaises(FileExistsError):getattr(panel,export)(dest)
+                    self.assertEqual(replay.call_count,3)
+                self.assertEqual(panel.result,parent)
+                self.assertEqual(getattr(panel,field),expected)
+                self.assertEqual(json.loads(dest.read_text(encoding="utf-8")),expected)
+                panel.status.set.assert_not_called()
+
     def test_m3_missing_and_synthetic(self):
         for q in [missing_request(),*(packet for _,packet in synthetic_requests())]:
             with TemporaryDirectory() as tmp:
