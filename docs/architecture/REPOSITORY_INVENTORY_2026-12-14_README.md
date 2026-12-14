@@ -3,7 +3,7 @@
 This catalog includes every tracked Git blob in the branch snapshot except this CSV and this companion README, which are excluded to avoid self-referential hashes. Git tree directory objects are not listed. The tree was not truncated.
 
 ## Snapshot counts
-- Tracked files catalogued: 3844.
+- Tracked files catalogued: 3848.
 - Root files: 1315.
 - Root Python files: 0 (0 test files).
 - Root Markdown files: 0.
@@ -11,7 +11,7 @@ This catalog includes every tracked Git blob in the branch snapshot except this 
 - Fede files: 708.
 - Report files: 1516.
 - Data files: 3.
-- Documentation files: 240.
+- Documentation files: 244.
 - Integration files: 4.
 - Script files: 26.
 - Research files: 6.
