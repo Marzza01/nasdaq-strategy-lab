@@ -1557,3 +1557,8 @@ Section521: added optional scenario_adjudications to the complete session review
 
 
 Repository access checkpoint: user prioritized completing organization before further Fede feature changes. Published `c84ae65d5551a84e9f4c70769f1328cbd526470c` on `chore/repository-reorganization` with the [navigation hub](docs/navigation/README.md), seven indexes and 3,540 direct links. Full catalog now 3,865 rows / 3,867 tracked blobs (two self-reference exclusions), verified against Git tree SHAs and sizes with zero discrepancies at that checkpoint. Existing Python/report paths and Fede branch remain intact; physical migration still requires dependency and baseline validation. No Desktop Commander or private data transfer.
+
+
+## First Python relocation pilot
+
+An isolated experimental branch `chore/reorganization-pilot-source-schedule` was published at `76a454c76071dbb154e499e201fcc1c373ccd583`, derived from `55dcde6`. The source schedule module is relocated byte-for-byte into `src/nasdaq_strategy_lab/fede/definitive_2026/`, retaining the observed legacy root import as a module-identity alias. In the Linux Python 3.13.5 sandbox, original source and test hashes matched GitHub, three existing self-contained clock tests passed before and after relocation and after restoring the exact package markers, and both import orders returned the same module object. The two remaining source-schedule tests and full regression were not run. GitHub inbound code search was incomplete; installed-package namespace, all callers and native Windows validation remain pending. The pilot is deliberately not integrated into this branch; existing root Python counts and catalogs here remain unchanged. No additional market rules, Desktop Commander usage or private data.
