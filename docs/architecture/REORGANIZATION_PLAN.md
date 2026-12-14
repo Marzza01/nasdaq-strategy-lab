@@ -70,6 +70,8 @@ These are structural counts, not a statement that every file is production code 
 - [x] Create isolated branch from current `project-main`.
 - [x] Create a separate tracking issue for repository organization.
 - [x] Capture a full Git-tree inventory and proposed destinations.
+- [x] Move all 206 root research/operating Markdown documents into `docs/reference/` by domain, preserving the originals and keeping root-path reference stubs.
+- [x] Update README and CONTINUITY references to canonical documentation paths.
 - [ ] Establish a local/remote test baseline and inventory Python import/path dependencies.
 - [ ] Finalize file-by-file move map and identify non-movable compatibility assets.
 - [ ] Introduce package and test-runner configuration.
@@ -81,4 +83,4 @@ These are structural counts, not a statement that every file is production code 
 
 ## Current limitation
 
-The inventory classifies files by path/name and proposes destinations; it does not claim that imports or runtime paths have been validated. The actual moves remain gated on that dependency audit.
+The inventory classifies files by path/name and proposes destinations; it does not claim that imports or runtime paths have been validated. The documentation migration is complete, but Python modules, tests, scripts and generated-report paths remain gated on dependency and runtime audits.
