@@ -16,6 +16,8 @@
 - Added `scripts/audit_markdown_links.py` to validate internal Markdown/HTML paths locally; it has not yet been run on the canonical workstation.
 - Added per-file inventories for Fede sources, reports, tracked data and the whole repository.
 - Added provisional migration maps for 1,081 root Python files and 752 root-level report outputs.
+- Added `scripts/audit_report_references.py` to inventory exact report paths, basename references, unresolved paths and dynamic report-directory templates; Python call sites receive read/write hints when visible from direct AST context.
+- Added eight synthetic regression cases for the report-reference scanner and documented its confidence classes and limitations in `REPORT_PRODUCER_CONSUMER_AUDIT_2026-12-14.md`.
 - Corrected v14 documentation: both the extracted package and original v14 ZIP are versioned in this repository.
 - Corrected the complete-inventory README after independently reconciling root counts against the recursive Git tree.
 
@@ -40,9 +42,10 @@
 ## Pending work
 - Run the AST import/path audit in the canonical local environment.
 - Establish the current unittest baseline and fixture/path behavior.
+- Run the report-reference scanner and inspect its exact-path, basename, unresolved and dynamic-reference candidates on the canonical workstation.
 - Audit static/dynamic imports, `__file__` assumptions, CLI entry points and report/data consumers before moving executable files.
 - Migrate Python modules and tests in bounded, verified batches.
-- Reorganize report outputs only after producer/consumer updates are proven.
+- Reorganize report outputs only after producer/consumer updates are proven. The new scanner and its eight focused tests have not been executed; its results must be manually adjudicated and are not runtime proof.
 - Run the 22 Windows launchers on the canonical workstation.
 - Run full regression and focused smoke tests.
 - Open a draft PR against `project-main` only after these checks pass.
