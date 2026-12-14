@@ -204,6 +204,34 @@ class ReportReferenceAuditTests(unittest.TestCase):
             for row in rows
         ))
 
+    def test_javascript_fetch_and_css_url_references_are_resolved(self) -> None:
+        dashboard = self.root / "reports" / "review"
+        dashboard.mkdir()
+        (dashboard / "app.js").write_text(
+            'fetch("../nested/result.json");\n', encoding="utf-8"
+        )
+        (dashboard / "style.css").write_text(
+            'background-image: url("../nested/result.json");\n',
+            encoding="utf-8",
+        )
+
+        _, rows = self.run_audit()
+
+        self.assertTrue(any(
+            row["source_path"] == "reports/review/app.js"
+            and row["reference_kind"] == "relative_path"
+            and row["report_path"] == "reports/nested/result.json"
+            and row["source_type"] == "javascript"
+            for row in rows
+        ))
+        self.assertTrue(any(
+            row["source_path"] == "reports/review/style.css"
+            and row["reference_kind"] == "relative_path"
+            and row["report_path"] == "reports/nested/result.json"
+            and row["source_type"] == "css"
+            for row in rows
+        ))
+
     def test_missing_relative_report_links_are_recorded_as_unresolved(self) -> None:
         dashboard = self.root / "reports" / "review"
         dashboard.mkdir()
