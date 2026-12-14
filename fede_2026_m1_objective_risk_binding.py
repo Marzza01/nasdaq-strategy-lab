@@ -15,7 +15,7 @@ def review_objective_risk(*,output,prefix_rows,record_id,context_packet,plan,sel
     base=review_observer_m1_risk(output=output,prefix_rows=prefix_rows,record_id=record_id,
         context_packet=context_packet,plan=plan)
     r=base["declared_risk_review"];p=r["risk_plan"];cut=utc(context_packet["context"]["as_of"])
-    if not isinstance(selection,dict) or not FIELDS<=set(selection)<=FIELDS|{"final_target_offset_ticks","stop_reference","contextual_dol_reference_id","period_dol"}:
+    if not isinstance(selection,dict) or not FIELDS<=set(selection)<=FIELDS|{"final_target_offset_ticks","stop_reference","contextual_dol_reference_id","period_dol","liquidity_poi_selection"}:
         raise ValueError("Exact objective declaration required")
     independent_dol="contextual_dol_reference_id" in selection
     if independent_dol and (selection["contextual_dol_level_id"] is not None or not isinstance(selection["contextual_dol_reference_id"],str)):
@@ -63,6 +63,26 @@ def review_objective_risk(*,output,prefix_rows,record_id,context_packet,plan,sel
     stop_distance=side*(p["entry_ticks"]-p["initial_stop_ticks"])
     declared=dict(**expected,trigger=trigger,known_at=known.isoformat(),evidence_ref=ident(selection["evidence_ref"]),
         roles=roles,ladder_sha256=digest(ladder))
+    if "liquidity_poi_selection" in selection:
+        from fede_structure_liquidity_poi_tool import from_observer as structural,compare_at
+        from fede_2026_model_review_contract import bound_minute_prefix
+        chosen=selection["liquidity_poi_selection"]
+        if not isinstance(chosen,dict) or set(chosen)!={"liquidity_id","poi_id","selection_at","review_sha256","evidence_ref"}:
+            raise ValueError("Exact liquidity/POI selection declaration required")
+        if not isinstance(chosen["selection_at"],str):
+            raise ValueError("Explicit ISO liquidity/POI selection cutoff required")
+        inv=structural(output=output,prefix_rows=prefix_rows,record_id=record_id)
+        ob=next(o for o in output["payload"]["observations"] if o["cadence"]==60
+                and any(c["record_id"]==record_id for c in o["candidate_geometry"]))
+        minute=bound_minute_prefix(output["payload"],prefix_rows,ob["completed_bars"])
+        bars=[dict(timestamp=b.start,open=b.open,high=b.high,low=b.low,close=b.close) for b in minute]
+        comparison=compare_at(output=inv,bars=bars,liquidity_id=chosen["liquidity_id"],
+            poi_id=chosen["poi_id"],selection_at=datetime.fromisoformat(chosen["selection_at"]))
+        if comparison["review_sha256"]!=chosen["review_sha256"]:
+            raise ValueError("Liquidity/POI review binding mismatch")
+        declared["liquidity_poi_selection"]=dict(scope="observer_completed_prefix_only",
+            evidence_ref=ident(chosen["evidence_ref"]),review=comparison,
+            source_selection_confirmed=False,source_stop_or_target_rule_confirmed=False)
     if "stop_reference" in selection:
         from fede_2026_m1_stop_geometry import from_observer,bind_stop
         stop=selection["stop_reference"]
