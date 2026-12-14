@@ -122,6 +122,7 @@ def path_arguments(call: ast.Call, operation: str) -> list[ast.AST]:
     argument = positional_or_keyword(call, 0, "path")
     return [argument] if argument is not None else []
 
+
 def is_path_expression(node: ast.AST, aliases: dict[str, str]) -> bool:
     """Heuristically identify pathlib-style expressions used in path joins."""
     if isinstance(node, ast.Name):
@@ -141,6 +142,7 @@ def is_path_expression(node: ast.AST, aliases: dict[str, str]) -> bool:
             or is_path_expression(node.right, aliases)
         )
     return False
+
 
 def import_aliases(
     tree: ast.AST,
