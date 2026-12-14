@@ -100,6 +100,10 @@ These are structural counts, not a statement that every file is production code 
 
 The inventory classifies files by path/name and proposes destinations; it does not claim that imports or runtime paths have been validated. The documentation and Windows launcher files have been centralized, and package/test directory scaffolds exist. Python modules, the 556 root tests and generated-report paths remain gated on dependency and runtime audits. The launchers still require native Windows validation.
 
+## Markdown link audit
+
+- [x] Add a local, dependency-free Markdown/HTML internal-link audit script. Runtime execution remains pending on the canonical workstation.
+
 ## Current branch snapshot
 - Working branch is tracked in `docs/architecture/REORGANIZATION_STATUS_2026-12-14.md`.
 - The complete tracked-file inventory is `REPOSITORY_INVENTORY_2026-12-14.csv` (the inventory excludes itself and its companion README to avoid self-referential hashes).
