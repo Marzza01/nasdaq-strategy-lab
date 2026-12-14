@@ -2111,5 +2111,31 @@
       "Combined focused reviews cover all 31 suites, 63 method definitions and 28 matching scalar report assertions, not runtime regression."
     ],
     "integration_authorized": false
+  },
+  "subset_runner": {
+    "status": "FIXTURE_TESTED_NOT_PROJECT_VALIDATED",
+    "runner": {
+      "path": "scripts/run_m1_relocation_subset.py",
+      "git_blob_sha": "f2a25da48bf9215ac0e2b5323fefa633c7230b0b"
+    },
+    "fixture_tests": {
+      "path": "tests/shared/test_run_m1_relocation_subset.py",
+      "git_blob_sha": "79194ea302ebfb34888b14fa36b41579dfa6baef",
+      "interpreter": "Python 3.13.5 Linux",
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "synthetic_selected_methods_before": 34,
+      "synthetic_selected_methods_after": 34,
+      "excluded_deliberate_failures": 29
+    },
+    "original_m1_methods_executed": 0,
+    "usage": "Copy the same runner and audit JSON outside the checkout. In the trusted clean baseline checkout run python /external/run_m1_relocation_subset.py /external/audit.json --layout before (plan), then add --run. Repeat from the migrated checkout with --layout after. Save stdout JSON outside the checkout and compare IDs after stripping only the expected tests.fede. prefix. Never run both layouts in one process.",
+    "limitations": [
+      "Requires exact worktree bytes matching recorded Git blobs (line-ending conversion may fail); trusted code imports can have side effects and ignored files are not covered by git status.",
+      "A plan does not import tests; --run explicitly imports and executes only selected IDs. A clean subset result does not prove full discovery, transitive dependency closure or integration readiness.",
+      "Full repository unavailable in Linux execution environment: direct GitHub clone failed DNS resolution; no Desktop Commander used. No original M1 methods were run."
+    ],
+    "integration_authorized": false
   }
 }
