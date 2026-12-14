@@ -6,7 +6,7 @@ Current checkpoint: docs/reference/fede/FEDE_CONTINUIDAD_2026-12-07.md. Read thi
 - Working branch: `chore/repository-reorganization`; tracking Issue #2.
 - The root documentation and Windows launchers have been centralized with compatibility references/wrappers; source hashes were checked against the initial Git inventory.
 - Current per-file catalogs: Fede, reports, tracked data and full repository inventory are linked from `docs/README.md`.
-- Report-reference audit now includes source-like files inside `reports/` and resolves relative HTML/Markdown/CSS/JavaScript links. All 31 tracked HTML files were reviewed; multiple Fede dashboards link to local CSV/SVG/HTML assets. Thirteen synthetic tests now cover the scanner, but neither these tests nor the full scan has been executed.
+- Report-reference audit now includes source-like files inside `reports/` and resolves relative HTML/Markdown/CSS/JavaScript links. All 31 tracked HTML files were reviewed; confirmed local CSV/SVG/Markdown links in the Fede manual review dashboard, CSV/JSON/SVG and sibling HTML dependencies in the liquidity-cycle queue, and twelve sibling HTML links in the daily-bias index. Thirteen synthetic tests now cover the scanner, but neither these tests nor the full scan has been executed.
 - Do not move root Python modules, tests or report outputs until import/path/producer-consumer dependencies are audited and regression tests pass on the canonical workstation `DESKTOP-VA9BGV3`.
 - Connected Desktop Commander device `DESKTOP-NE02F0F` is not the canonical workstation; no local tests or native Windows launchers have been validated.
 - See `docs/architecture/REORGANIZATION_STATUS_2026-12-14.md` for exact counts, integrity results and remaining gates.
