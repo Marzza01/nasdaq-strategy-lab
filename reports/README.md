@@ -8,7 +8,8 @@ This directory contains generated research outputs, audit records, review artifa
 
 ## Producer/consumer audit
 - [Report producer/consumer audit method](../docs/architecture/REPORT_PRODUCER_CONSUMER_AUDIT_2026-12-14.md): explains the read-only reference scanner, confidence classes, operation hints and limitations.
-- The generated `repository_reorganization/report_reference_audit.csv` is a review lead only. Exact paths, basename matches and dynamic references must be checked manually; no report is moved automatically.
+- The generated `repository_reorganization/report_reference_audit.csv` is a review lead only. Exact paths, basename matches, relative dashboard/document links and dynamic references must be checked manually; no report is moved automatically.
+- Source-like HTML/Markdown/JavaScript/CSS files under `reports/` are included so local dashboard dependencies are not omitted. Generated JSON/CSV/SVG/image files remain indexed targets, not source documents.
 
 ## Rules
 - Do not move or rename report files until producer/consumer references are audited.
