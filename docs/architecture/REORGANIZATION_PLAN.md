@@ -99,3 +99,9 @@ These are structural counts, not a statement that every file is production code 
 ## Current limitation
 
 The inventory classifies files by path/name and proposes destinations; it does not claim that imports or runtime paths have been validated. The documentation and Windows launcher files have been centralized, and package/test directory scaffolds exist. Python modules, the 556 root tests and generated-report paths remain gated on dependency and runtime audits. The launchers still require native Windows validation.
+
+## Current branch snapshot
+- Working branch is tracked in `docs/architecture/REORGANIZATION_STATUS_2026-12-14.md`.
+- The complete tracked-file inventory is `REPOSITORY_INVENTORY_2026-12-14.csv` (the inventory excludes itself and its companion README to avoid self-referential hashes).
+- Current per-domain catalogs cover Fede sources, all report outputs and tracked data.
+- The initial 2026-12-13 inventory is retained as a historical baseline; do not interpret it as the current tree.

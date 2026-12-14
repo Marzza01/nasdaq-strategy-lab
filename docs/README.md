@@ -8,7 +8,7 @@ This folder is the canonical home for repository documentation.
 ## Architecture and governance
 - [Architecture overview](architecture/README.md)
 - [Reorganization plan and completion gates](architecture/REORGANIZATION_PLAN.md)
-- [Full repository inventory (3,601 Git tree entries)](architecture/REPOSITORY_INVENTORY_2026-12-13.csv)
+- [Initial baseline inventory (3,601 Git tree entries)](architecture/REPOSITORY_INVENTORY_2026-12-13.csv)
 
 ## Research reference library
 - [Reference library index](reference/README.md)
