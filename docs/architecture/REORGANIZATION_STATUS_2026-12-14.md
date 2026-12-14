@@ -70,8 +70,8 @@ The connected Desktop Commander device is `DESKTOP-NE02F0F`, not the canonical d
 
 ## Static dependency auditor coverage review — 2026-12-14
 - Reviewed the first AST auditor and found it omitted relative imports, possible `from package import member` submodule edges, file-based dynamic loaders, `runpy`, `find_spec`, common imported aliases, `sys.path`, working-directory operations and common file/data I/O path calls.
-- Expanded the auditor to emit a separate dynamic-loading inventory and broader path-reference inventory; relative imports are now retained and possible from-import submodule edges are labelled as candidates, not confirmed imports. Path composition calls now emit every explicit positional/keyword component rather than only the first argument.
-- Added five focused synthetic regression tests covering syntax-error CSV shape, relative/local imports, dynamic loaders, path assumptions and complete explicit path-component capture for `os.path.join`/`Path.joinpath`.
+- Expanded the auditor to emit a separate dynamic-loading inventory and broader path-reference inventory; relative imports are now retained and possible from-import submodule edges are labelled as candidates, not confirmed imports. Path composition calls now emit every explicit positional component rather than only the first argument, and pathlib `/` expressions record their path operands.
+- Added six focused synthetic regression tests covering syntax-error CSV shape, relative/local imports, dynamic loaders, path assumptions, complete `os.path.join`/`Path.joinpath` components and pathlib `/` path composition.
 - Coverage, false-positive risks and remaining static-analysis blind spots are documented in `STATIC_DEPENDENCY_AUDITOR_REVIEW_2026-12-14.md`.
 - Neither the focused tests nor the full repository audit has been executed. No runtime success is claimed. Validation remains gated on canonical workstation `DESKTOP-VA9BGV3`.
 - No production Python module, test or report was moved.
