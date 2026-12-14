@@ -46,10 +46,42 @@ class CompleteTests(unittest.TestCase):
         self.assertEqual(json.loads(dest.read_text()),r)
         self.assertEqual(before,f.db.read_bytes())
         with self.assertRaises(FileExistsError):AugustSessionPanel.export_complete_path(panel,dest)
+        panel.invalidate.assert_not_called()
         q=deepcopy(f.row["request"]);q["review"]["context"]["opportunities"]["M1"]=dict(value="no_entry",available_at=q["review"]["cut"],evidence_ref="synthetic")
         with M2Store(f.db) as s:s.save(dict(dossier_id="a",expected_head=f.row["row_hash"],request=q))
         with self.assertRaisesRegex(ValueError,"Superseded"):AugustSessionPanel.export_complete_path(panel,f.p/"stale.json")
         self.assertFalse((f.p/"stale.json").exists())
+        panel.invalidate.assert_called_once()
+    def test_complete_export_validation_failure_clears_cached_state(self):
+        from unittest.mock import Mock
+        for failure in ("missing","malformed","replay"):
+            with self.subTest(failure=failure),TemporaryDirectory() as tmp:
+                p=Path(tmp);path=p/"manifest.json";dest=p/"export.json"
+                manifest=dict(ledger={},dossiers=dict(M1=None,M2=None,M3=None))
+                if failure!="missing":
+                    path.write_text("{" if failure=="malformed" else canonical(manifest),encoding="utf-8")
+                panel=AugustSessionPanel.__new__(AugustSessionPanel)
+                panel.path=path;panel.result={"review_sha256":"synthetic"}
+                panel.complete_result={"session_review":panel.result}
+                panel.request_digest=digest(manifest)
+                panel.diagnostic=panel.m1_diagnostic=panel.m3_diagnostic={"synthetic":True}
+                panel.status=Mock();panel.ui=Mock();panel.output=object()
+                expected_error=FileNotFoundError if failure=="missing" else ValueError
+                with patch("fede_august_session_panel423.run_request",side_effect=ValueError("synthetic replay failure")) as replay:
+                    with self.assertRaises(expected_error):
+                        panel.export_complete_path(dest)
+                    if failure=="replay":
+                        replay.assert_called_once_with(manifest,base_dir=p,include_complete=True)
+                    else:replay.assert_not_called()
+                for field in ("result","complete_result","request_digest","diagnostic","m1_diagnostic","m3_diagnostic"):
+                    self.assertIsNone(getattr(panel,field),field)
+                panel.ui.put.assert_called_once_with(panel.output,"")
+                panel.status.set.assert_called_once()
+                self.assertEqual(panel.path,path)
+                self.assertFalse(dest.exists())
+                with self.assertRaisesRegex(ValueError,"No hay revision conjunta vigente"):
+                    panel.export_complete_path(dest)
+                self.assertFalse(dest.exists())
     def test_m3_missing_and_synthetic(self):
         for q in [missing_request(),*(packet for _,packet in synthetic_requests())]:
             with TemporaryDirectory() as tmp:
