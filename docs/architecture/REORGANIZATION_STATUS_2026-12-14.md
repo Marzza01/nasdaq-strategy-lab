@@ -70,3 +70,12 @@ The connected Desktop Commander device is `DESKTOP-NE02F0F`, not the canonical d
 - Coverage, false-positive risks and remaining static-analysis blind spots are documented in `STATIC_DEPENDENCY_AUDITOR_REVIEW_2026-12-14.md`.
 - Neither the focused tests nor the full repository audit has been executed. No runtime success is claimed. Validation remains gated on canonical workstation `DESKTOP-VA9BGV3`.
 - No production Python module, test or report was moved.
+
+
+## Maintenance CLI migration review — 2026-12-14
+- Inspected both files currently mapped to `scripts/maintenance/`: `backup_local_assets.py` and `restore_repository_assets.py`.
+- Both use `Path(__file__).resolve().parent` as the default repository root and resolve the local asset integrity manifest relative to that root. Moving either file unchanged would point the default root at `scripts/maintenance/` and break the default manifest lookup.
+- Both currently expose root-level CLI entry points; moving them without forwarding wrappers or a caller migration would break existing root-level invocations.
+- Reclassified both map rows from MEDIUM to HIGH and added the gate `ROOT_DEFAULT_AND_CLI_COMPATIBILITY_AUDIT_REQUIRED`.
+- Findings and safe-migration requirements are documented in `MAINTENANCE_CLI_MIGRATION_REVIEW_2026-12-14.md`.
+- Both files remain at their original root paths. No archive, private asset or repository content was restored or moved.
