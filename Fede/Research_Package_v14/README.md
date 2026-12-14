@@ -1,7 +1,8 @@
 # Fede Research Package v14
 
 ## Contents
-- `Docs Modelo de Fede/`: extracted source documents, Python modules, tests and methodology matrices.
+- [`Docs Modelo de Fede/`](Docs%20Modelo%20de%20Fede/README.md): 548-file extracted source package (539 Markdown, 8 Python files and one JSON template), including the consolidated audit and progress records.
+- [`Downloads_Addenda_2026-12-07/`](Downloads_Addenda_2026-12-07/README.md): 44-file historical addenda set (39 Markdown, 4 Python and one JSON).
 - `Downloads_Addenda_2026-12-07/`: preserved historical/alternate snapshots and addenda.
 - `source_archives/`: original Downloads snapshot, source manifests and related provenance records.
 - `Fede_2026_Integrated_Updated_2026-12-06_v14.zip`: original v14 source archive, retained in Git.
