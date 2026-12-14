@@ -154,6 +154,90 @@ class CompleteTests(unittest.TestCase):
                 self.assertEqual(json.loads(dest.read_text(encoding="utf-8")),expected)
                 panel.status.set.assert_not_called()
 
+    def test_failed_import_clears_state_and_refresh_recovers(self):
+        from unittest.mock import Mock
+        for failure in ("malformed","replay","summary"):
+            with self.subTest(failure=failure),TemporaryDirectory() as tmp:
+                p=Path(tmp);path=p/"manifest.json";dest=p/"stale.json"
+                manifest=dict(ledger={},dossiers=dict(M1=None,M2=None,M3=None))
+                path.write_text(canonical(manifest),encoding="utf-8")
+                session=dict(cut="2026-08-20T14:00:00+00:00",session="NY_AM",blockers=[],
+                    budget_review=dict(budget_mode="one_each_session",applicable_budget_status="unresolved",
+                        ledger=dict(model_states=dict(M1="unresolved",M2="unresolved",M3="unresolved"))),
+                    cases=dict(M1=None,M2=None,M3=None),comparison_ready=False,review_sha256="fresh")
+                panel=AugustSessionPanel.__new__(AugustSessionPanel)
+                panel.status=Mock();panel.ui=Mock();panel.output=object()
+                panel.path=p/"old.json";panel.result={"review_sha256":"old"}
+                panel.complete_result={"session_review":panel.result}
+                panel.request_digest="old";panel.diagnostic=panel.m1_diagnostic=panel.m3_diagnostic={"old":True}
+                if failure=="malformed":path.write_text("{",encoding="utf-8")
+                invalid=deepcopy(session)
+                if failure=="summary":invalid.pop("budget_review")
+                with patch("fede_august_session_panel423.run_request",return_value=invalid,
+                    side_effect=ValueError("synthetic replay failure") if failure=="replay" else None) as replay:
+                    with self.assertRaises(KeyError if failure=="summary" else ValueError):
+                        panel.load_path(path)
+                    if failure=="malformed":replay.assert_not_called()
+                    else:replay.assert_called_once_with(manifest,base_dir=p,include_complete=False)
+                for field in ("result","complete_result","request_digest","diagnostic","m1_diagnostic","m3_diagnostic"):
+                    self.assertIsNone(getattr(panel,field),field)
+                self.assertEqual(panel.path,path.resolve())
+                panel.ui.put.assert_called_with(panel.output,"")
+                panel.status.set.assert_called_with("Revision no valida; exportacion deshabilitada.")
+                with self.assertRaisesRegex(ValueError,"No hay revision conjunta vigente"):
+                    panel.export_complete_path(dest)
+                self.assertFalse(dest.exists())
+                path.write_text(canonical(manifest),encoding="utf-8")
+                with patch("fede_august_session_panel423.run_request",return_value=session) as replay:
+                    self.assertEqual(panel.refresh(),session)
+                    replay.assert_called_once_with(manifest,base_dir=p,include_complete=False)
+                self.assertEqual(panel.request_digest,digest(manifest))
+                self.assertIsNone(panel.complete_result)
+                for field in ("diagnostic","m1_diagnostic","m3_diagnostic"):
+                    self.assertIsNone(getattr(panel,field),field)
+                displayed=json.loads(panel.ui.put.call_args.args[1])
+                self.assertEqual(displayed["review_sha256"],"fresh")
+                self.assertIsNone(displayed["position_lifecycle"])
+                self.assertIsNone(displayed["scenario_precedence"])
+                self.assertFalse(displayed["execution_authorized"])
+
+    def test_import_switches_between_complete_and_plain_manifests(self):
+        from unittest.mock import Mock
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp);first=p/"complete.json";second=p/"plain.json"
+            plain=dict(ledger={},dossiers=dict(M1=None,M2=None,M3=None))
+            manifest=dict(plain,scenario_adjudications={})
+            first.write_text(canonical(manifest),encoding="utf-8")
+            second.write_text(canonical(plain),encoding="utf-8")
+            session=dict(cut="2026-08-20T14:00:00+00:00",session="NY_AM",blockers=[],
+                budget_review=dict(budget_mode="one_each_session",applicable_budget_status="unresolved",
+                    ledger=dict(model_states=dict(M1="unresolved",M2="unresolved",M3="unresolved"))),
+                cases=dict(M1=None,M2=None,M3=None),comparison_ready=False,review_sha256="session")
+            scenario=dict(review=dict(status="session_trade_status_unresolved",
+                opportunity_states=dict(M1="unresolved",M2="unresolved",M3="unresolved"),
+                trade_already_taken=None,day_conditions_good=None,selected_scenario_for_manual_review=None,
+                missed_earlier_opportunities=[],m3_no_entry_fallback_satisfied=False,
+                m3_after_missed_requires_adjudication=False))
+            complete=dict(session_review=session,scenario_precedence=scenario,review_sha256="complete")
+            panel=AugustSessionPanel.__new__(AugustSessionPanel)
+            panel.status=Mock();panel.ui=Mock();panel.output=object()
+            for path,request,result,is_complete in ((first,manifest,complete,True),
+                (second,plain,session,False),(first,manifest,complete,True)):
+                panel.diagnostic=panel.m1_diagnostic=panel.m3_diagnostic={"old":True}
+                with patch("fede_august_session_panel423.run_request",return_value=result) as replay:
+                    self.assertEqual(panel.load_path(path),session)
+                    replay.assert_called_once_with(request,base_dir=p,include_complete=is_complete)
+                self.assertEqual(panel.path,path.resolve())
+                self.assertEqual(panel.request_digest,digest(request))
+                self.assertEqual(panel.complete_result,complete if is_complete else None)
+                for field in ("diagnostic","m1_diagnostic","m3_diagnostic"):
+                    self.assertIsNone(getattr(panel,field),field)
+                displayed=json.loads(panel.ui.put.call_args.args[1])
+                self.assertEqual(displayed["scenario_precedence"],
+                    panel.scenario_precedence_summary() if is_complete else None)
+                self.assertIsNone(displayed["selected_model"])
+                self.assertFalse(displayed["execution_authorized"])
+
     def test_m3_missing_and_synthetic(self):
         for q in [missing_request(),*(packet for _,packet in synthetic_requests())]:
             with TemporaryDirectory() as tmp:
