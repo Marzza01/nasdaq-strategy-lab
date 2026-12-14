@@ -22,7 +22,7 @@ The tests/ scaffold contains __init__.py markers in its root and in each of fabi
 - tests/shared/test_audit_python_dependencies.py
 - tests/shared/test_audit_report_references.py
 
-The two new audit modules contain four and thirteen synthetic test methods respectively. These 17 methods are not verified passes.
+The two new audit modules contain eight and thirteen synthetic test methods respectively. These 21 methods are not verified passes.
 
 The 32 archival test-named files are retained under:
 - Fede/Research_Package_v14/Docs Modelo de Fede/
