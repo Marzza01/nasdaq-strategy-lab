@@ -132,7 +132,10 @@ def is_path_expression(node: ast.AST, aliases: dict[str, str]) -> bool:
     if isinstance(node, ast.Call):
         leaf = dotted_name(node.func).rsplit(".", 1)[-1]
         canonical = aliases.get(leaf, leaf)
-        return canonical in {"Path", "PurePath", "PosixPath", "WindowsPath"}
+        return canonical in {
+            "Path", "PurePath", "PosixPath", "WindowsPath",
+            "resolve", "absolute", "relative_to", "join", "joinpath",
+        }
     if isinstance(node, ast.Attribute) and node.attr in {"parent", "parents"}:
         return is_path_expression(node.value, aliases)
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
