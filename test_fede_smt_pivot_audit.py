@@ -77,6 +77,17 @@ class FedeSmtPivotAuditTests(unittest.TestCase):
         self.assertFalse(result["events"])
         self.assertEqual(result["counts"]["ambiguous_cross_side_bars"], 1)
 
+    def test_nonfinite_ohlc_rejected_for_both_markets(self):
+        for market in ("NQ", "ES"):
+            for field in ("o", "h", "l", "c"):
+                for value in (float("inf"), float("-inf"), float("nan")):
+                    with self.subTest(market=market, field=field, value=value):
+                        nq = make_bars([98], [102], [101])
+                        es = make_bars([198], [202], [201])
+                        (nq if market == "NQ" else es)[0][field] = value
+                        with self.assertRaisesRegex(ValueError, f"{market} non-finite OHLC"):
+                            scan_aligned_segment(nq, es, 1, 2, 2, "2026-06-01")
+
     def test_non_aligned_timestamps_are_rejected(self):
         nq = make_bars([12, 11, 8, 10, 11, 7, 8, 9], [15, 14, 16, 13, 14, 15, 14, 13])
         es = make_bars([22, 21, 18, 20, 21, 19, 20, 21], [25, 24, 26, 23, 24, 22, 23, 24])
