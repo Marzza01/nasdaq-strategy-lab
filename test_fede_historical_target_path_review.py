@@ -101,6 +101,28 @@ class HistoricalTargetPathTests(unittest.TestCase):
         q["direction"]=-1
         with self.assertRaises(ValueError):review(**q)
 
+    def test_threshold_without_traded_contact_remains_distinct(self):
+        q=fixture();q.update(bars=q["bars"][:10],cut=ORIGIN+10*MIN)
+        r=review(**q);a=r["at_review"]["3"]
+        self.assertEqual(a["counts"]["far_edge_not_reached"],0)
+        self.assertEqual(a["counts"]["untouched"],1)
+        self.assertIsNotNone(r["target_after_selection"]["first_target_threshold_at"])
+        self.assertIsNone(r["target_after_selection"]["first_target_price_contact_at"])
+
+    def test_original_archived_source_tracks(self):
+        from hashlib import sha256
+        root=Path(__file__).parent/"Fede/Source_Library/IFVG_Playlist_2024"
+        hashes={
+            "tbkXsppmGcU":"923c89826d7fcf6fb9175464897e21dc54e4c0078266a375a10b70e14b2ac30e",
+            "b3J2WrpJVa8":"223ef9ab5e165dc8ea017a3d738c8581b3a4c5f08c30108fd6d05731525993eb",
+            "VKhWcTvovCc":"0c512affa9d0cd7bfa3dc538099af18bcf9077631dcd740ce7a3d44137660491",
+            "4pTAGalGa9U":"6985bc7ad266c284e30a37597c509a8829aab426ff5bed096b57c47dcb38d3dc"}
+        from fede_historical_target_path_review import SOURCE_IDS
+        self.assertEqual(set(SOURCE_IDS),set(hashes))
+        for vid,h in hashes.items():
+            with self.subTest(vid=vid):
+                self.assertEqual(sha256((root/(vid+".es-orig.vtt")).read_bytes()).hexdigest(),h)
+
     def test_catalog_and_exclusive_cli_export(self):
         q=fixture()
         with TemporaryDirectory() as td:
