@@ -6,6 +6,7 @@ import pandas as pd
 from fede_2026_m3_subminute_intake import (ROOT,DATA,START,CUT,END,SYMBOLS,COLS,hash_file,read_normalized,aggregate,audit_csv)
 from fede_m3_sparse_intake import audit as sparse_audit
 from fede_nt_historical_tick_intake474 import audit as tick_audit,parse,buckets
+from fede_kibot_tick_intake601 import normalized_delivery,audit_result
 from fede_m3_sequence419 import half_clock,decode_request
 from fede_m3_dossier420 import replay
 from fede_local_journal_store import canonical,digest
@@ -18,6 +19,7 @@ def prepare(path,manifest,baseline=None,*,include_volume=False,include_contract=
     if manifest['provenance'] not in ('synthetic_test','declared_observed_30s'):raise ValueError('Explicit provenance required')
     if not isinstance(manifest['permission_ref'],str) or not manifest['permission_ref'].strip():raise ValueError('Declared permission required')
     d=manifest['delivery'];route=manifest['route'];symbol=d['symbol']
+    if route=='kibot_ticks' and symbol=='NQU26':symbol='NQU6'
     if symbol not in SYMBOLS:raise ValueError('Dated contract required')
     base=Path(baseline) if baseline is not None else DATA.with_name(SYMBOLS[symbol]+'_1m_sample.csv')
     h,bh=hash_file(path),hash_file(base)
@@ -34,8 +36,15 @@ def prepare(path,manifest,baseline=None,*,include_volume=False,include_contract=
         if d.get('permission_ref')!=manifest['permission_ref']:raise ValueError('Permission declaration mismatch')
         a=tick_audit(path,d,base);ok=a['geometry_prefix_available']
         x=parse(path,d['format']);f=buckets(x[(x.index>=START)&(x.index<END)],30)
+    elif route=='kibot_ticks':
+        if d.get('permission_ref')!=manifest['permission_ref']:raise ValueError('Permission declaration mismatch')
+        with normalized_delivery(path,d) as (normalized,converted,original):
+            a=audit_result(tick_audit(normalized,converted,base),d,original,converted['input_sha256'])
+            ok=a['geometry_prefix_available']
+            x=parse(normalized,converted['format']);f=buckets(x[(x.index>=START)&(x.index<END)],30)
     else:raise ValueError('Unsupported intake route')
-    if hash_file(path)!=h or hash_file(base)!=bh or a['input_sha256']!=h or a['baseline_sha256']!=bh:raise ValueError('Input changed during handoff')
+    audited_original=a['original_input_sha256'] if route=='kibot_ticks' else a['input_sha256']
+    if hash_file(path)!=h or hash_file(base)!=bh or audited_original!=h or a['baseline_sha256']!=bh:raise ValueError('Input changed during handoff')
     if not ok:raise ValueError('Incomplete or unreconciled prefix: no tape emitted')
     want=pd.date_range(START,CUT,freq='30s',inclusive='left')
     prefix=f.loc[(f.index>=START)&(f.index<CUT)]
