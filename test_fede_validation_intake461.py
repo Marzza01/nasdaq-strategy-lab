@@ -134,3 +134,38 @@ class OperationalIntakeTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     screen_file(req,out)
                 self.assertFalse(out.exists())
+
+class CoverageIdentityTests(unittest.TestCase):
+    def test_pinned_manifest_and_newline_equivalence(self):
+        from fede_validation_intake461 import COVERAGE,coverage_from_report
+        raw=COVERAGE.read_bytes()
+        r=coverage_from_report(raw)
+        lf=raw.replace(b"\r\n",b"\n")
+        self.assertEqual(r,coverage_from_report(lf))
+        self.assertEqual(r,coverage_from_report(lf.replace(b"\n",b"\r\n")))
+        self.assertEqual(len(r["sources"]),3)
+        self.assertEqual(len(r["rows"]),127)
+    def test_omitted_archive_rejected_before_data_access(self):
+        from fede_validation_intake461 import COVERAGE,screen_candidate
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import patch
+        r=json.loads(COVERAGE.read_bytes())
+        r["sources"].pop()
+        with TemporaryDirectory() as d:
+            p=Path(d)/"altered.json"
+            p.write_text(json.dumps(r),encoding="utf-8")
+            with patch("fede_validation_intake461.COVERAGE",p), patch("fede_validation_intake461.file_hash") as h:
+                with self.assertRaisesRegex(ValueError,"Known coverage report identity changed"):
+                    screen_candidate(fixture())
+                h.assert_not_called()
+    def test_rewritten_hash_and_other_edits_rejected(self):
+        from fede_validation_intake461 import COVERAGE,coverage_from_report
+        raw=COVERAGE.read_bytes()
+        for change in ("hash","rows","spacing"):
+            r=json.loads(raw)
+            if change=="hash":r["sources"][0]["sha256"]="f"*64
+            if change=="rows":r["rows"].pop()
+            altered=raw+b" " if change=="spacing" else json.dumps(r).encode("utf-8")
+            with self.subTest(change=change),self.assertRaisesRegex(ValueError,"Known coverage report identity changed"):
+                coverage_from_report(altered)

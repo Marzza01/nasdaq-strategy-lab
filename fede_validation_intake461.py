@@ -11,6 +11,7 @@ from fede_local_journal_store import digest,canonical
 from fede_local_journal_backup import write_new
 PUBLIC=ROOT/"reports/fede_validation_intake_section461_2026-12-13.json"
 COVERAGE=ROOT/"reports/fede_validation_coverage_section212_2026-12-10.json"
+COVERAGE_BLOB="34fb154a213286e8a05eb7a1de99dc0ef4b948f9"
 FLAGS=dict(source_model_certified=False,holdout_certified=False,performance_validated=False,execution_authorized=False,trade_signal=False,backtest_trade=False,live_order=False)
 def clock(v):
     if not isinstance(v,str):raise ValueError("ISO timestamp required")
@@ -23,8 +24,17 @@ def span(a,b):
     if a>=b:raise ValueError("Positive half-open interval required")
     return a,b
 def overlaps(a,b):return max(a[0],b[0])<min(a[1],b[1])
+def coverage_from_report(raw):
+    """Pin the known archive manifest, not merely its caller-supplied hashes."""
+    canonical_raw=raw.replace(b"\r\n",b"\n")
+    identity=sha1(b"blob "+str(len(canonical_raw)).encode("ascii")+b"\0"+canonical_raw).hexdigest()
+    if identity!=COVERAGE_BLOB:
+        raise ValueError("Known coverage report identity changed")
+    return json.loads(raw)
+
 def exposed_inventory():
-    r=json.loads(COVERAGE.read_text(encoding="utf-8-sig"))
+    raw=COVERAGE.read_bytes()
+    r=coverage_from_report(raw)
     if r["untouched_holdout_windows"]!=0 or any(x["untouched_holdout_eligible"] for x in r["rows"]):raise ValueError("Unexpected prior coverage designation")
     files=[]
     for item in r["sources"]:
@@ -42,7 +52,7 @@ def exposed_inventory():
     x=pd.read_parquet(TICKS,columns=["ts"]).ts
     files.append(dict(file=TICKS.name,sha256=SAMPLE_SHA,start=x.min().isoformat(),
         end=(x.max().floor("s")+pd.Timedelta(seconds=1)).isoformat(),basis="conservative second envelope"))
-    return dict(files=files,coverage_report_sha256=file_hash(COVERAGE),prior_windows=len(r["rows"]),
+    return dict(files=files,coverage_report_sha256=sha256(raw).hexdigest(),prior_windows=len(r["rows"]),
         reconciled_post_roll_windows=sum(v["post_roll_complete_context_exact_ohlcv"] for v in r["coverage_by_window"].values()),
         previously_exposed_archive_only=True,inventory_exhaustive=False,untouched_holdout_windows=0)
 def inspect_v1(q,inventory):
