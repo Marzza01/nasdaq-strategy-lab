@@ -1,7 +1,8 @@
 """Metadata-only prospective validation intake. No outcome access or holdout certification."""
 from pathlib import Path
-from datetime import datetime,timezone
-from hashlib import sha256
+from datetime import date,datetime,timedelta,timezone
+from zoneinfo import ZoneInfo
+from hashlib import sha1,sha256
 import json
 import pandas as pd
 from fede_2026_asia_pm_candidates import ROOT,DATA
@@ -44,7 +45,7 @@ def exposed_inventory():
     return dict(files=files,coverage_report_sha256=file_hash(COVERAGE),prior_windows=len(r["rows"]),
         reconciled_post_roll_windows=sum(v["post_roll_complete_context_exact_ohlcv"] for v in r["coverage_by_window"].values()),
         previously_exposed_archive_only=True,inventory_exhaustive=False,untouched_holdout_windows=0)
-def inspect(q,inventory):
+def inspect_v1(q,inventory):
     required={"protocol","data"}
     if not isinstance(q,dict) or set(q)!=required:raise ValueError("Exact intake envelope required")
     p,d=q["protocol"],q["data"]
@@ -73,6 +74,79 @@ def inspect(q,inventory):
         inventory_sha256=digest(inventory),exact_file_matches=matches,overlapping_exposed_envelopes=collisions,
         blockers=blockers,metadata_screen_clear=not blockers,manual_independent_admission_required=True,
         declared_evidence_not_authenticated=True,coverage_not_checked=True,inventory_exhaustive=False,**FLAGS)
+
+# Section 627: date-level exclusion for prospective daily P&L. The archived
+# Section 461 report remains reproducible via inspect_v1/build.
+DATE_REPORT=ROOT/"reports/fede_2026_subminute_coverage_2026-12-08.json"
+DATE_REPORT_BLOB="15c14e9aa45e13d4d3450cfa40985871d04c1995"
+
+def date_label(value):
+    if not isinstance(value,str):
+        raise ValueError("Explicit ISO civil date required")
+    d=date.fromisoformat(value)
+    if d.isoformat()!=value:
+        raise ValueError("Canonical ISO civil date required")
+    return d
+
+def ny_date_span(interval):
+    """Civil NY dates touched by a positive half-open UTC interval."""
+    ny=ZoneInfo("America/New_York")
+    return (interval[0].astimezone(ny).date(),
+            (interval[1]-timedelta(microseconds=1)).astimezone(ny).date())
+
+def known_dates_from_report(raw):
+    canonical_raw=raw.replace(b"\r\n",b"\n")
+    identity=sha1(b"blob "+str(len(canonical_raw)).encode("ascii")+b"\0"+canonical_raw).hexdigest()
+    if identity!=DATE_REPORT_BLOB:
+        raise ValueError("Known exposure report identity changed")
+    r=json.loads(raw)
+    dates=[date_label(x["research_date"]) for x in r["asia_by_date"]]
+    if len(dates)!=132 or len(set(dates))!=132:
+        raise ValueError("Unexpected known research date inventory")
+    examples={date_label(x) for x in r["source_examples"]}
+    return sorted(d.isoformat() for d in set(dates)|examples)
+
+def exposed_inventory_daily():
+    """Known exclusions only, never an exhaustive exposure attestation."""
+    raw=DATE_REPORT.read_bytes()
+    dates=known_dates_from_report(raw)
+    return dict(exposed_inventory(),known_exposed_ny_dates=dates,
+                date_report_sha256=sha256(raw).hexdigest(),
+                date_report_canonical_sha256=sha256(raw.replace(b"\r\n",b"\n")).hexdigest())
+
+def inspect(q,inventory):
+    """Daily screen, independent of provider, resolution and contract.
+
+    Whole-file envelopes are conservative, including their NY civil dates.
+    Unknown inventory completeness still requires independent admission.
+    """
+    r=inspect_v1(q,inventory)
+    d=q["data"]
+    first,last=ny_date_span(span(d["start"],d["end"]))
+    known=inventory.get("known_exposed_ny_dates")
+    if known is None:
+        r["blockers"].append("missing_known_ny_date_inventory")
+        known=[]
+    if not isinstance(known,list):
+        raise ValueError("Known dates must be a list")
+    known=[date_label(x) for x in known]
+    if len(set(known))!=len(known):
+        raise ValueError("Duplicate known date")
+    explicit=sorted(x.isoformat() for x in known if first<=x<=last)
+    envelope_days=[]
+    for f in inventory["files"]:
+        a,b=ny_date_span(span(f["start"],f["end"]))
+        if max(first,a)<=min(last,b):
+            envelope_days.append(f["file"])
+    if explicit or envelope_days:
+        r["blockers"].append("previously_exposed_ny_civil_date")
+    r.update(format="fede_prospective_validation_intake/v2",
+             candidate_ny_dates_inclusive=[first.isoformat(),last.isoformat()],
+             overlapping_known_ny_dates=explicit,
+             overlapping_exposed_envelope_dates=envelope_days,
+             metadata_screen_clear=not r["blockers"])
+    return r
+
 def fixture():
     return dict(protocol=dict(version="august_2026",rules_sha256="a"*64,costs_sha256="b"*64,selection_sha256="c"*64,
         frozen_at="2027-01-01T00:00:00+00:00",source_adjudication_ref="synthetic",independent_reviewer_ref="synthetic"),
@@ -82,7 +156,7 @@ def fixture():
 def build():
     i=exposed_inventory();q=fixture();x=i["files"][0]
     q["data"].update(file_sha256=x["sha256"],start=x["start"],end=x["end"])
-    return dict(section=461,inventory=i,exposed_file_screen=inspect(q,i),synthetic_clear_metadata=inspect(fixture(),i),
+    return dict(section=461,inventory=i,exposed_file_screen=inspect_v1(q,i),synthetic_clear_metadata=inspect_v1(fixture(),i),
         actual_new_data_acquired=False,actual_protocol_frozen=False,no_outcomes_accessed=True,**FLAGS)
 if __name__=="__main__":
     r=build();write_new(PUBLIC,canonical(r).encode("utf-8"));print("INVENTORY",r["inventory"],"EXPOSED",r["exposed_file_screen"]["blockers"],"SYNTHETIC",r["synthetic_clear_metadata"]["blockers"],"SHA",digest(r),flush=True)
