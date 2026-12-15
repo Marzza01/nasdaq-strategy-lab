@@ -1,0 +1,26 @@
+# Fede — Section 583: adjudicación de usos y ciclo de vida de BPR
+Fecha: 2026-12-14. Alcance histórico. Documento de evidencia, no especificación ejecutable.
+
+## Fuentes reabiertas
+Cinco VTT originales en Fede/Source_Library/IFVG_Playlist_2024: jtJpwD6B2G4 (blob ee62b46ee3ced935be29e20fd40d87890f552a98), KNJv6YVXxOI (efcef25d79b0a21da400eb20a767e2a96de71c50), 8S2r0eqPt4g (6a5582da99b1e88453a9f564fee33e3a2c65c30a), rg6Pk9doyAU (994d0e7c69fde2cd670fea2a422b171d5b788a5f), IENxxlTLcpU (08148d30a3193f89bdfd58d37b2b2efabac18ce5). Se revisaron los contextos de los diez grupos conocidos; se excluyen coincidencias accidentales en palabras como previous/activar. Se conserva el inventario validado previamente (7 BPR literal, 3 ambiguos, 0 VPR literal en Whisper local; Sections 577–579 y 582). Las lecturas son ASR, no escucha humana. No se obtuvo nuevo audio ni nuevo ejemplo.
+
+## Adjudicación por afirmación
+| Afirmación | Estado | Evidencia y límite |
+|---|---|---|
+| BPR como POI previo a otro disparador | SUPPORTED_HISTORICAL_CONTEXT | 8S2r0eqPt4g 10:47–11:28: zona de interés; entrada del precio en esa zona preferida, luego búsqueda de IFVG. KNJv6YVXxOI 04:25–04:35: FVG y etiqueta ambigua como alternativas de POI. No basta tocar la zona para certificar una entrada. |
+| BPR asociado a la inversión de FVG | SUPPORTED_HISTORICAL_CONTEXT | rg6Pk9doyAU 11:55–12:06 y 16:37–16:47; IENxxlTLcpU 11:43–11:54. Se describe invalidación del FVG e inversión, no fórmula universal. |
+| Retest o MSS obligatorio después de BPR | NOT_SUPPORTED_AS_UNIVERSAL | rg6Pk9doyAU 16:47–17:10: tras la siguiente vela se describe posible retorno, pero presenta alternativas sin esperar retroceso/MSS; expresa preferencia por confirmación. No convertir preferencia en requisito ni en permiso general. |
+| BPR equivale a cualquier IFVG o MSS | NOT_ESTABLISHED | rg6Pk9doyAU 18:15–18:22 distingue conceptos para testearlos; 8S2r0eqPt4g separa POI y disparador. No equiparar automáticamente. |
+| Cierre de vela como hito en un ejemplo BPR | SUPPORTED_CASE_ONLY | jtJpwD6B2G4 20:03–20:18: cierre de 30m y creación de la zona preceden una entrada ilustrativa; no confirma cadencia obligatoria. |
+| Pareja de FVG opuestos y solapamiento completo | GEOMETRY_CANDIDATE | Caso 26-dic-2023 Sections580–581: una pareja local compatible bajo tolerancia; sin OHLC autenticado. 14-dic-2023 Sections210/211 y 582: rectángulo estrecho transitorio, ampliado y eliminado; no prueba regla alternativa ni certifica solapamiento exacto. |
+| Disponibilidad del BPR necesariamente al cierre del segundo FVG | UNRESOLVED_SOURCE | rg6Pk9doyAU 16:37–16:52 nombra zona al describir IFVG antes de comentar el vacío de la próxima vela; esto no demuestra que el vacío siguiente sea el FVG de la pareja seleccionada. Separar inversión, disponibilidad geométrica de pareja y etiqueta retrospectiva. El comparador existente solo puede certificar su propia geometría después de ambos cierres. |
+| Contacto con la zona extingue BPR | UNRESOLVED_SOURCE | 8S2r0eqPt4g describe entrar en zona como contexto favorable; no establece si se consume con primer contacto, penetración parcial, borde opuesto o cierre. |
+| BPR debe estar sin mitigar | UNRESOLVED_SOURCE | KNJv6YVXxOI 04:38–04:53 vincula zonas HTF sin mitigar con POI/order blocks y ejemplo de OB, no define mitigación específica de BPR. No transferir regla. |
+| Invalidación BPR por mecha o cuerpo | UNRESOLVED_SOURCE | 8S2r0eqPt4g 10:32–10:49 trata invalidación de FVG contextual por mecha; IENxxlTLcpU 11:43–11:54 describe cierre bajo FVG. Ninguna establece invalidación del BPR resultante. |
+| Stop, BE o cambio de día extinguen BPR | UNRESOLVED_SOURCE | rg6Pk9doyAU 17:52–18:15 comenta resultado de operación hipotética, BE/SL y cambio de día; no caducidad de zona. No confundir vida de operación con vida de objeto. |
+| BPR obligatorio en 2026 | UNRESOLVED_SOURCE | No trasladar estos ejemplos históricos al motor definitivo. Dependencia opcional aislada en Section566. |
+
+## Resultado operativo de la auditoría
+Quedan diferenciadas tres preguntas independientes: identificación geométrica, elegibilidad de contexto/entrada y vigencia de zona. El contacto, el cruce por mecha, el cierre más allá del borde y la antigüedad se pueden registrar como hechos geométricos, pero ninguno se promueve a invalidación BPR sin evidencia específica. No añadir comparador duplicado: fede_bpr_geometry_review.py conserva alcance general de solapamiento, no definición fuente. Las métricas de sensibilidad de Sections210/211 y 581 permanecen como mediciones de sus capturas, con alcance corregido por Section582.
+
+Cierre parcial de la investigación de funciones históricas, no cierre de categoría 10. Próxima evidencia discriminante: explicación original explícita de límites/pareja, primer contacto y reacción posterior, invalidación y caducidad de BPR, o un contraejemplo etiquetado inequívocamente. Si no se localiza fuente adicional, no repetir rondas de las mismas pistas como avance; priorizar dependencia de datos originales M3 y adjudicación B-2026. No se ha confirmado dato nuevo, no se modifica código ni se habilita ejecución. 27 checks técnicos cerrados; categorías 10/23/24 continúan bloqueadas. Fabio/Hybrid pausados.
