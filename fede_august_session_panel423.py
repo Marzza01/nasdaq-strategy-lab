@@ -10,7 +10,7 @@ from fede_local_journal_backup import write_new
 class AugustSessionPanel:
     def __init__(self,ui):
         self.ui=ui;self.path=None;self.result=None;self.complete_result=None;self.request_digest=None
-        self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None
+        self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None;self.path_diagnostic=None
         page=ttk.Frame(ui.tabs,padding=10);ui.tabs.add(page,text="Revision conjunta")
         ttk.Label(page,text="Agosto M1 / M2 / M3: presupuesto y expedientes del mismo corte. Sin ejecucion.").pack(anchor="w")
         self.status=tk.StringVar(ui.root,value="Importe una solicitud JSON local.")
@@ -18,7 +18,8 @@ class AugustSessionPanel:
         self.page=page;self.buttons={}
         for actions in (
             (("Importar solicitud",self.load),("Revalidar",self.refresh),("Resumen",self.summary),("Detalle",self.detail),("Exportar verificado",self.export),("Exportar completo",self.export_complete)),
-            (("IFVG M1",self.show_m1_diagnostic),("Exportar IFVG M1",self.export_m1_diagnostic),("IFVG M2",self.show_diagnostic),("Exportar IFVG M2",self.export_diagnostic),("IFVG M3",self.show_m3_diagnostic),("Exportar IFVG M3",self.export_m3_diagnostic))):
+            (("IFVG M1",self.show_m1_diagnostic),("Exportar IFVG M1",self.export_m1_diagnostic),("IFVG M2",self.show_diagnostic),("Exportar IFVG M2",self.export_diagnostic),("IFVG M3",self.show_m3_diagnostic),("Exportar IFVG M3",self.export_m3_diagnostic)),
+            (("Recorridos FVG",self.show_path_diagnostic),("Exportar recorridos",self.export_path_diagnostic))):
             a=ttk.Frame(page);a.pack(fill="x",pady=3)
             for col in range(3):a.columnconfigure(col,weight=1,uniform="action")
             for i,(label,fn) in enumerate(actions):
@@ -31,14 +32,14 @@ class AugustSessionPanel:
         # Keep logical callback guards as well: the widget state is not a trust boundary.
         valid=self.result is not None
         diagnostics={"Exportar IFVG M1":self.m1_diagnostic,"Exportar IFVG M2":self.diagnostic,
-            "Exportar IFVG M3":self.m3_diagnostic}
+            "Exportar IFVG M3":self.m3_diagnostic,"Exportar recorridos":getattr(self,"path_diagnostic",None)}
         for label,button in getattr(self,"buttons",{}).items():
             enabled=(True if label=="Importar solicitud" else self.path is not None if label=="Revalidar"
                 else valid and (label not in diagnostics or diagnostics[label] is not None))
             button.state(["!disabled"] if enabled else ["disabled"])
     def invalidate(self,message):
         self.result=None;self.complete_result=None;self.request_digest=None
-        self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None;self.status.set(message);self.ui.put(self.output,"");AugustSessionPanel._sync_controls(self)
+        self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None;self.path_diagnostic=None;self.status.set(message);self.ui.put(self.output,"");AugustSessionPanel._sync_controls(self)
     def require(self):
         if self.result is None:raise ValueError("No hay revision conjunta vigente")
         return self.result
@@ -152,6 +153,21 @@ class AugustSessionPanel:
             raise
         return r
 
+    def show_path_diagnostic(self):
+        from fede_august_session_objective_paths import derive
+        r=AugustSessionPanel._replay_diagnostic(self,derive)
+        self.path_diagnostic=r
+        AugustSessionPanel._sync_controls(self)
+        return self.display(r)
+    def export_path_diagnostic_path(self,dest):
+        from fede_august_session_objective_paths import derive
+        if getattr(self,"path_diagnostic",None) is None:raise ValueError("Visualice recorridos antes de exportar")
+        r=AugustSessionPanel._replay_diagnostic(self,derive,self.path_diagnostic)
+        write_new(dest,canonical(r).encode("utf-8"));return r
+    def export_path_diagnostic(self):
+        if getattr(self,"path_diagnostic",None) is None:raise ValueError("Visualice recorridos antes de exportar")
+        p=filedialog.asksaveasfilename(parent=self.ui.root,defaultextension=".json")
+        if p:return self.export_path_diagnostic_path(p)
     def show_m1_diagnostic(self):
         from fede_august_session_m1_diagnostic505 import derive
         r=AugustSessionPanel._replay_diagnostic(self,derive)
