@@ -76,6 +76,31 @@ class FedeCausalSwingBreakAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ordered with unique"):
             self.audit(frame)
 
+    def test_overlapping_native_bars_rejected(self):
+        for tf in (15, 60, 240):
+            for side in ("high", "low"):
+                for delta in (1, tf - 1):
+                    with self.subTest(timeframe=tf, side=side, delta=delta):
+                        frame = bars([102, 102], [98, 98], [99, 101] if side == "high" else [101, 99])
+                        start = frame.index[0]
+                        frame.index = pd.DatetimeIndex([start, start + pd.Timedelta(minutes=delta)])
+                        cutoff = (start + pd.Timedelta(minutes=2 * tf)).isoformat()
+                        with self.assertRaisesRegex(ValueError, "bars must not overlap"):
+                            audit_swing_break(frame, swing(), side, tf, cutoff)
+
+    def test_adjacent_bars_and_gaps_remain_supported(self):
+        for tf in (15, 60, 240):
+            for distance in (tf, 2 * tf):
+                with self.subTest(timeframe=tf, distance=distance):
+                    frame = bars([102, 102], [98, 98], [99, 101])
+                    start = frame.index[0]
+                    frame.index = pd.DatetimeIndex([start, start + pd.Timedelta(minutes=distance)])
+                    cutoff = (frame.index[-1] + pd.Timedelta(minutes=tf)).isoformat()
+                    result = audit_swing_break(frame, swing(), "high", tf, cutoff)
+                    self.assertEqual(result["completed_bars_observed_after_swing_available"], 2)
+                    self.assertEqual(result["wick_vs_close_observation"], "wick_then_close_beyond_later_bar")
+                    self.assertFalse(result["eligible_for_trade_signal"])
+
     def test_invalid_ohlc_is_rejected(self):
         frame = bars([101], [98], [102])
         with self.assertRaisesRegex(ValueError, "invalid OHLC"):
