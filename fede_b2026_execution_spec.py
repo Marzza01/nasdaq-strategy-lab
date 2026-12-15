@@ -159,6 +159,7 @@ def validate_execution_row(row: dict[str, str], *, clock_policy="legacy_research
     It uses NY civil-date identity, never converts legacy trading-date rows,
     and cannot return the legacy scenario-runner's ready status.
     """
+    unresolved_ifvg_error = None
     try:
         if clock_policy not in ("legacy_research", "source_2026_research"):
             raise ValueError("Unknown execution clock policy")
@@ -214,10 +215,14 @@ def validate_execution_row(row: dict[str, str], *, clock_policy="legacy_research
         if not source_clock and authorized_strategy_window(entry_time) != window:
             raise ValueError("entry window is not source-authorized for the 2026 strategy")
         if not IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026:
-            raise ValueError(
+            unresolved_ifvg_error = (
                 "ifvg_definition_unresolved_for_2026: "
                 f"{IFVG_RULE_SOURCE_VERSION} remains {IFVG_RULE_STATUS_FOR_DEFINITIVE_2026}"
             )
+            if not source_clock:
+                raise ValueError(unresolved_ifvg_error)
+            # Continue only the independent numerical review. Its result cannot
+            # certify the trigger or become eligible for scenario execution.
         mode = row.get("entry_mode", "").strip()
         if mode not in ENTRY_MODES:
             raise ValueError(f"entry_mode must be one of {sorted(ENTRY_MODES)}")
@@ -298,6 +303,21 @@ def validate_execution_row(row: dict[str, str], *, clock_policy="legacy_research
             result.update(clock_policy=clock_policy, ny_civil_date=ny_day.isoformat(), source_window=window,
                           trading_date_adjudicated=False, execution_authorized=False,
                           source_fidelity_certified=False, backtest_trade=False, live_order=False)
+            if unresolved_ifvg_error is not None:
+                # Keep the entire hypothetical numeric review under an explicit
+                # diagnostic key. Never expose a ready status or top-level sizing.
+                numeric = result
+                return {
+                    "status": "blocked_invalid_execution_spec",
+                    "event_id": row["event_id"],
+                    "errors": [unresolved_ifvg_error],
+                    "numeric_review_status": "hypothetical_numeric_review_complete",
+                    "numeric_review": numeric,
+                    "clock_policy": clock_policy,
+                    "historical_replay_executed": False,
+                    "execution_authorized": False, "source_fidelity_certified": False,
+                    "backtest_trade": False, "live_order": False,
+                }
         return result
     except (TypeError, ValueError) as exc:
         result = {
@@ -308,7 +328,10 @@ def validate_execution_row(row: dict[str, str], *, clock_policy="legacy_research
         }
         if clock_policy == "source_2026_research":
             result.update(clock_policy=clock_policy, execution_authorized=False,
-                          source_fidelity_certified=False, backtest_trade=False, live_order=False)
+                          source_fidelity_certified=False, backtest_trade=False, live_order=False,
+                          numeric_review=None, numeric_review_status="not_completed")
+            if unresolved_ifvg_error is not None:
+                result["errors"] = [unresolved_ifvg_error, str(exc)]
         return result
 
 
