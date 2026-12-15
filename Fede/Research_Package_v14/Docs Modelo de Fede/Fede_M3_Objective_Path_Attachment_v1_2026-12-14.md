@@ -1,0 +1,15 @@
+# Fede — anexo de recorrido M3 (Section 572)
+
+Fecha: 2026-12-14. Geometría de ingeniería, revisión local sin promoción de reglas.
+
+El anexo `fede_m3_objective_path_attachment.py` reproduce la solicitud económica del expediente M3 y exige los hashes exactos de solicitud y economía. Conserva los IDs de reacción y destino seleccionados en el expediente original. Distingue cuatro recorridos: cierre al borde cercano del destino, entrada al borde cercano, entrada al borde lejano, entrada al TP declarado. No considera que el destino sea el TP exacto ni que la entrada sea un fill. No inventa un nivel intermedio. Si un objetivo no está por delante del ancla, el recorrido se marca como no favorable, sin inventario.
+
+La formación de zonas de 1/2/3/5/15/30/60 minutos usa el inventario M3 de velas completas, con identidad de zona preservada. El sufijo de 30s no crea ni completa una vela de 1m. Cuando existe cinta 30s, se verifica su hash contra el trigger del expediente, se compara el contacto de rango y los umbrales de precio al corte real de la cinta, y se añade un inventario separado de FVG nativos de 30s. El hash y disponibilidad de la cinta son explícitos; la última media vela no está reconciliada independientemente con un cierre de minuto futuro. Sin cinta se informa únicamente geometría observada en 1m, sin inventar inventario de 30s. Menos de tres velas completas en una temporalidad implica inventario no disponible, no cero.
+
+La geometría usa intersección positiva de intervalos de precio; distingue conteos que incluyen y excluyen la zona de destino declarada. Contacto de rango y umbral de borde lejano en dirección de mitigación son comparadores separados. Un umbral no certifica contacto ni ejecución al tick. La aproximación al destino usa dirección de la operación, independientemente de las demás zonas. No se seleccionan obstáculos, claridad, unicidad de FVG ni señales automáticamente. Se conservan los bloqueos manuales, geométricos y económicos originales, y los hashes opcionales de revisión de contrato y volumen; no se autentica proveedor.
+
+`from_store` verifica filas del expediente M3 bajo transacción y selecciona su revisión exacta; requiere economía. `export` escribe JSON canónico independiente sin sobrescritura. No hay migración SQLite, nuevo registro, modificación de reglas, ni integración en interfaz.
+
+Primera aceptación focalizada del candidato 1d9d1aaf816038e5aa5b5d3997fd42ea619de2cf: 15/15 pruebas (4 nuevas, 4 de roles M3, 7 de admisión exacta), 2.589 s, exit 0. Fixtures sintéticos. Demuestran separación de identidades y anclas, rechazo de hashes erróneos y ausencia de economía, conservación del prefijo de minuto frente al contacto nuevo de la última media vela, exportación y restauración. La prueba adicional del corte en minuto completo se incorpora en d15cc21dbe120150c85394ec02558bb152fc16f1; la aceptación conjunta debe registrarse por separado.
+
+No se ha adquirido la cinta original del 20-ago-2026; no se certifica M3 como estrategia ni se elimina bloqueo formal B-2026. Sin backtest de rendimiento, órdenes, ni reglas fuente nuevas. Fede exclusivo.
