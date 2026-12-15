@@ -37,6 +37,8 @@ def load_market_data(path: Path) -> tuple[pd.DataFrame, dict]:
     missing = sorted(REQUIRED_DATA_COLUMNS - set(frame.columns))
     if missing:
         raise ValueError(f"MNQ source is missing columns: {missing}")
+    if frame.empty:
+        raise ValueError("MNQ source contains no bars")
     frame = frame.loc[:, ["timestamp", "open", "high", "low", "close", "volume"]].copy()
     parsed = pd.to_datetime(frame["timestamp"], utc=True, errors="raise")
     if parsed.isna().any():
@@ -46,6 +48,10 @@ def load_market_data(path: Path) -> tuple[pd.DataFrame, dict]:
         frame[field] = pd.to_numeric(frame[field], errors="raise")
     if frame[["open", "high", "low", "close", "volume"]].isna().any().any():
         raise ValueError("MNQ source contains null OHLCV cells")
+    if frame[["open", "high", "low", "close", "volume"]].isin([float("inf"), float("-inf")]).any().any():
+        raise ValueError("MNQ source contains nonfinite OHLCV cells")
+    if (frame[["open", "high", "low", "close"]] <= 0).any().any():
+        raise ValueError("MNQ source contains nonpositive prices")
     if frame["timestamp_local"].duplicated().any():
         raise ValueError("MNQ source contains duplicate timestamps")
     if not frame["timestamp_local"].is_monotonic_increasing:
