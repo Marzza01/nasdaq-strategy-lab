@@ -38,7 +38,10 @@ def project(base,inputs,stores,selected,rows,position_lifecycle=None,scenario_ad
         out["format"]="fede_august_complete_review_with_scenario_precedence/v1"
         if position_lifecycle is not None:
             out["format"]="fede_august_complete_review_with_position_lifecycle_and_scenario_precedence/v1"
-        out["scenario_precedence"]=project_scenario_precedence(base,inputs,scenario_adjudications)
+        scenario=project_scenario_precedence(base,inputs,scenario_adjudications)
+        if position_lifecycle is not None:
+            scenario=apply_position_budget_guard(base,scenario,out["position_lifecycle"])
+        out["scenario_precedence"]=scenario
     return dict(out,review_sha256=digest(out))
 
 
@@ -238,4 +241,44 @@ def project_scenario_precedence(base,inputs,block):
         source_basis="F01-07 scenario precedence refinement; manual transcript-derived adjudication",
         chronology_verified_by_function=False,source_model_certified=False,
         execution_authorized=False,trade_signal=False,backtest_trade=False,live_order=False)
+    return dict(out,scenario_precedence_sha256=digest(out))
+
+
+def apply_position_budget_guard(base,scenario,position):
+    """A supplied entry consumes the slot even if the independent ledger omits it.
+
+    Keep both original claims, their hashes and the mismatch visible. Never
+    rewrite ledger history or infer a new actual trade, fill or account count.
+    """
+    from copy import deepcopy
+    r=position["review"]
+    case=base["cases"].get(position["model"])
+    if (position["review_sha256"]!=digest({k:v for k,v in position.items() if k!="review_sha256"})
+            or scenario["scenario_precedence_sha256"]!=digest({k:v for k,v in scenario.items() if k!="scenario_precedence_sha256"})
+            or position["parent_session_sha256"]!=base["review_sha256"]
+            or scenario["binding"]["parent_session_sha256"]!=base["review_sha256"]
+            or r["later_budget_sha256"]!=digest(base["budget_review"])
+            or scenario["binding"]["budget_sha256"]!=r["later_budget_sha256"]
+            or case is None or case["row_hash"]!=position["dossier_row_hash"]
+            or case["opportunity_id"]!=position["opportunity_id"]):
+        raise ValueError("Position and scenario budget identity mismatch")
+    if (r["entry_reported"] is not True or r["session_slot_consumed_from_supplied_entry"] is not True
+            or r["slot_released_by_exit"] is not False or r["reentry_authorized"] is not False):
+        raise ValueError("Invalid supplied position budget evidence")
+    out=deepcopy(scenario);out.pop("scenario_precedence_sha256")
+    q=out["review"]
+    conflict=q["trade_already_taken"] is not True or base["budget_review"]["session_trade_taken"] is not True
+    out["position_budget_crosscheck"]=dict(position_lifecycle_sha256=position["review_sha256"],
+        parent_session_sha256=base["review_sha256"],budget_sha256=r["later_budget_sha256"],
+        entry_reported=True,session_slot_consumed_from_supplied_entry=True,slot_released_by_exit=False,
+        ledger_execution_linked=r["ledger_execution_linked"],
+        ledger_session_trade_taken=base["budget_review"]["session_trade_taken"],
+        manual_trade_already_taken=q["trade_already_taken"],claims_conflict_or_unresolved=conflict,
+        reported_remaining_contracts=r["reported_remaining_contracts"],
+        closure_reason_reported=r["closure_reason_reported"],
+        broker_execution_authenticated=False,execution_authorized=False)
+    if conflict or q["selected_scenario_for_manual_review"] is not None:
+        q["status"]="reported_position_consumes_session_slot"
+    q.update(selected_scenario_for_manual_review=None,m3_no_entry_fallback_satisfied=False,
+        m3_after_missed_requires_adjudication=False)
     return dict(out,scenario_precedence_sha256=digest(out))

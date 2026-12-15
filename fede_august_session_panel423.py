@@ -26,7 +26,7 @@ class AugustSessionPanel:
                 button.grid(row=i//3,column=i%3,sticky="ew",padx=3,pady=2)
                 self.buttons[label]=button
         self.output=ui.text_panel(page,readonly=True)
-        self._sync_controls()
+        AugustSessionPanel._sync_controls(self)
     def _sync_controls(self):
         # Keep logical callback guards as well: the widget state is not a trust boundary.
         valid=self.result is not None
@@ -38,7 +38,7 @@ class AugustSessionPanel:
             button.state(["!disabled"] if enabled else ["disabled"])
     def invalidate(self,message):
         self.result=None;self.complete_result=None;self.request_digest=None
-        self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None;self.status.set(message);self.ui.put(self.output,"");self._sync_controls()
+        self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None;self.status.set(message);self.ui.put(self.output,"");AugustSessionPanel._sync_controls(self)
     def require(self):
         if self.result is None:raise ValueError("No hay revision conjunta vigente")
         return self.result
@@ -62,7 +62,7 @@ class AugustSessionPanel:
                 self.result=r
             r=self.result
             self.status.set("Corte "+r["cut"]+" | "+r["session"]+" | "+str(len(r["blockers"]))+" bloqueos | Sin seleccion automatica")
-            self.summary();self._sync_controls()
+            self.summary();AugustSessionPanel._sync_controls(self)
         except BaseException:
             self.invalidate("Revision no valida; exportacion deshabilitada.");raise
         return r
@@ -130,7 +130,8 @@ class AugustSessionPanel:
             missed_earlier_opportunities=q["missed_earlier_opportunities"],
             m3_no_entry_fallback_satisfied=q["m3_no_entry_fallback_satisfied"],
             m3_after_missed_requires_adjudication=q["m3_after_missed_requires_adjudication"],
-            execution_authorized=False)
+            execution_authorized=False,**({"position_budget_crosscheck":item["position_budget_crosscheck"]}
+                if "position_budget_crosscheck" in item else {}))
 
     def detail(self):
         self.require()
@@ -155,7 +156,7 @@ class AugustSessionPanel:
         from fede_august_session_m1_diagnostic505 import derive
         r=AugustSessionPanel._replay_diagnostic(self,derive)
         self.m1_diagnostic=r
-        self._sync_controls()
+        AugustSessionPanel._sync_controls(self)
         return self.display(r)
     def export_m1_diagnostic_path(self,dest):
         from fede_august_session_m1_diagnostic505 import derive
@@ -170,7 +171,7 @@ class AugustSessionPanel:
         from fede_august_session_m3_diagnostic507 import derive
         r=AugustSessionPanel._replay_diagnostic(self,derive)
         self.m3_diagnostic=r
-        self._sync_controls()
+        AugustSessionPanel._sync_controls(self)
         return self.display(r)
     def export_m3_diagnostic_path(self,dest):
         from fede_august_session_m3_diagnostic507 import derive
@@ -185,7 +186,7 @@ class AugustSessionPanel:
         from fede_august_session_m2_diagnostic504 import derive
         r=AugustSessionPanel._replay_diagnostic(self,derive)
         self.diagnostic=r
-        self._sync_controls()
+        AugustSessionPanel._sync_controls(self)
         return self.display(r)
     def export_diagnostic_path(self,dest):
         from fede_august_session_m2_diagnostic504 import derive
