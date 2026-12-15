@@ -1,0 +1,49 @@
+{
+  "section": 572,
+  "check": "FEDE-M3-OBJECTIVE-PATH-ATTACHMENT-01",
+  "status": "SCOPED_LOCAL_ACCEPTANCE",
+  "tested_code": "d15cc21dbe120150c85394ec02558bb152fc16f1",
+  "prior_integration_head": "85920adcd6a854589965dc048d10a47f9f7fb371",
+  "production_module": "fede_m3_objective_path_attachment.py",
+  "test_module": "test_fede_m3_objective_path_attachment.py",
+  "initial_focused": {
+    "tested_code": "1d9d1aaf816038e5aa5b5d3997fd42ea619de2cf",
+    "passed": 15,
+    "seconds": 2.589,
+    "exit": 0
+  },
+  "regression": {
+    "modules": [
+      "test_fede_m3_objective_path_attachment",
+      "test_fede_m3_role_binding",
+      "test_fede_m3_exact_intake",
+      "test_fede_m1_objective_path_attachment",
+      "test_fede_m2_objective_path_attachment",
+      "test_fede_native_session_panel",
+      "test_fede_session_market_consistency",
+      "test_fede_dossier_volume_evidence",
+      "test_fede_dossier_contract_evidence",
+      "test_fede_historical_target_path_review"
+    ],
+    "executed": 54,
+    "passed": 54,
+    "new_methods": 5,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 64.074,
+    "exit": 0,
+    "whole_repository_validated": false,
+    "prior_289_selection_reexecuted": false
+  },
+  "notes": [
+    "Initial 15 tests overlap final selected regression; do not add.",
+    "M3 path attachment preserves distinct reaction and destination, near/far/TP and native observation cadence; no invented minute or 30s bars.",
+    "Synthetic M3 fixtures cover missing native tape, full-minute native cut and half-minute native cut; exact binding and SQLite restore.",
+    "Existing panel tested for non-regression, not displaying the new attachment.",
+    "No original August 30s data obtained, no source rule promoted, no independent performance validation."
+  ],
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}
