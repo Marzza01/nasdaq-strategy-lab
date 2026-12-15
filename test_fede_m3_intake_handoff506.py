@@ -76,4 +76,53 @@ class HandoffTests(unittest.TestCase):
  def test_attach_mismatch(self):
     q=dict(instrument='MNQ',feed_id='fixture',review=encode(case('MNQ')))
     with self.assertRaisesRegex(ValueError,'Template minute context mismatch'):attach(self.raw,self.m,q,START.isoformat(),self.base)
+ def test_kibot_handoff_and_attach(self):
+    from datetime import datetime
+    from fede_2026_m3_destination_poi_review import inventory
+    from fede_2026_ifvg import detect_fvgs
+    from fede_m3_dossier420 import M3Store
+    from fede_kibot_tick_intake601 import audit
+    p=self.p/'NQU26.txt'
+    rows=[];lines=[]
+    for i,t in enumerate(pd.date_range(START,CUT,freq='30s',inclusive='left')):
+     price=100+((i%40)//5 if i%40<20 else (39-i%40)//5)*3
+     rows.append(dict(timestamp=t.isoformat(),open=price,high=price+0.25,low=price-0.25,close=price))
+     for j,v in enumerate((price,price+0.25,price-0.25,price)):
+      u=t+pd.Timedelta(seconds=j)
+      lines.append(u.strftime('%m/%d/%Y,%H:%M:%S')+','+str(v)+',1')
+    p.write_text(chr(10).join(lines)+chr(10),encoding='utf-8')
+    minute=[]
+    for i in range(0,len(rows),2):
+     a,b=rows[i:i+2]
+     minute.append(dict(timestamp=a['timestamp'],open=a['open'],high=max(a['high'],b['high']),low=min(a['low'],b['low']),close=b['close'],volume=8))
+    pd.DataFrame(minute).to_csv(self.base,index=False)
+    d=dict(symbol='NQU26',provider='Kibot',permission_ref=self.m['permission_ref'],delivery_ref='fixture',timezone='UTC',format='trade',input_sha256=hash_file(p),start=START.isoformat(),end=END.isoformat(),declared_rows=len(lines),unadjusted=True)
+    m=dict(self.m,route='kibot_ticks',delivery=d)
+    h=prepare(p,m,self.base,include_volume=True,include_contract=True)
+    self.assertEqual(h['tape']['bars'],rows)
+    self.assertEqual(h['input_sha256'],hash_file(p))
+    self.assertEqual(h['audit'],audit(p,d,self.base))
+    self.assertEqual(h['instrument'],'NQ')
+    self.assertEqual(h['raw_contract'],'NQU6')
+    self.assertIn('volume_evidence',h);self.assertIn('contract_evidence',h)
+    self.assertFalse(h['source_contract_authenticated'])
+    bars=[dict(b,timestamp=datetime.fromisoformat(b['timestamp'])) for b in h['minute_context']]
+    _,zones=inventory(bars=bars,decision=CUT.to_pydatetime(),direction=1)
+    react=next(z for z in zones if z['direction']==1)
+    dest=next(z for z in zones if z['direction']==-1)
+    gap=next(g for g in detect_fvgs(h['tape']['bars']) if g.direction==-1)
+    q=case('NQ');q.update(bars=bars,cut=CUT.to_pydatetime(),selection=dict(liquidity_bar=bars[0]['timestamp'],width=1,reaction_id=react['id'],destination_id=dest['id'],trigger_formation=None))
+    template=dict(instrument='NQ',feed_id='synthetic template',review=encode(q))
+    r=attach(p,m,template,h['tape']['bars'][gap.created_index]['timestamp'],self.base,include_volume=True,include_contract=True)
+    self.assertEqual(r['handoff_sha256'],h['handoff_sha256'])
+    self.assertIn('synthetic_data_only',r['review']['sequence']['geometry_review']['blockers'])
+    self.assertFalse(r['execution_authorized'])
+    with M3Store(self.p/'kibot.db',create=True) as store:
+     saved=store.save(dict(dossier_id='synthetic',expected_head=None,request=r['request']))
+     self.assertEqual(saved['result'],r['review'])
+    with self.assertRaisesRegex(ValueError,'Permission declaration mismatch'):
+     prepare(p,dict(m,permission_ref='different'),self.base)
+    bad=pd.read_csv(self.base);bad.loc[0,'volume']=9;bad.to_csv(self.base,index=False)
+    with self.assertRaisesRegex(ValueError,'Incomplete'):
+     prepare(p,m,self.base)
 if __name__=='__main__':unittest.main()
