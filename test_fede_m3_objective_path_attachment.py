@@ -62,6 +62,19 @@ class M3PathAttachmentTests(unittest.TestCase):
         self.assertEqual(sum(z["declared_role"]=="destination" for z in hits),1)
         self.assertEqual(q["60"]["counts"]["intersecting"]-q["60"]["non_destination_counts"]["intersecting"],1)
 
+    def test_native_prefix_at_full_minute_cut(self):
+        q,_,_=packet(False);v2,_,_=packet(True)
+        q["review"]["tape"]=deepcopy(v2["review"]["tape"])
+        q["review"]["tape"]["bars"].pop()
+        q["review"]["selection"]["trigger_formation"]=v2["review"]["selection"]["trigger_formation"]
+        r,a=self.bound(q)
+        self.assertTrue(a["native_30s_available"])
+        self.assertFalse(a["trailing_half_used"])
+        self.assertEqual(a["cut"],a["completed_minute_cut"])
+        self.assertEqual(a["native_prefix_sha256"],r["sequence"]["trigger"]["prefix_sha256"])
+        self.assertEqual(a["paths"]["entry_to_destination_far"]["timeframes"]["30"]["complete_bars"],16)
+        self.assertFalse(a["execution_authorized"])
+
     def test_exact_binding_and_missing_economics(self):
         q=self.fixture(True);r,_=self.bound(q);e=r["economic"]["economic_sha256"];h=digest(q)
         for eh,rh in (("foreign",h),(e,"foreign")):
