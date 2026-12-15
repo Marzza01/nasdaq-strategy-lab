@@ -21,6 +21,7 @@ from fede_2026_ifvg import (
     IFVG_RULE_STATUS_FOR_DEFINITIVE_2026,
 )
 from fede_2026_rules import NEW_YORK, strategy_window, authorized_strategy_window
+from fede_2026_source_schedule import SOURCE_WINDOWS, review_source_schedule
 from fede_b2026_review_schema import FIELDS as REVIEW_FIELDS
 
 ROOT = Path(__file__).resolve().parent
@@ -151,9 +152,17 @@ def size_mnq(entry, stop, equity, risk_pct, commission, slip_ticks: int) -> dict
     }
 
 
-def validate_execution_row(row: dict[str, str]) -> dict:
-    """Validate a manually completed execution row; never adjudicate it."""
+def validate_execution_row(row: dict[str, str], *, clock_policy="legacy_research") -> dict:
+    """Validate a manually completed row; never adjudicate it.
+
+    Source-clock mode is an explicit, read-only numeric review of new rows.
+    It uses NY civil-date identity, never converts legacy trading-date rows,
+    and cannot return the legacy scenario-runner's ready status.
+    """
     try:
+        if clock_policy not in ("legacy_research", "source_2026_research"):
+            raise ValueError("Unknown execution clock policy")
+        source_clock = clock_policy == "source_2026_research"
         if row.get("review_status", "").strip() != "adjudicated_valid":
             raise ValueError("only adjudicated_valid cases can receive an execution spec")
         model = row.get("opportunity_model", "").strip()
@@ -174,18 +183,33 @@ def validate_execution_row(row: dict[str, str]) -> dict:
             raise ValueError("trade_direction must be long or short")
         side = 1 if direction == "long" else -1
         parts = row.get("event_id", "").split("|")
-        if len(parts) < 2 or parts[1] not in WINDOWS:
+        labels = SOURCE_WINDOWS if source_clock else WINDOWS
+        if len(parts) < 2 or parts[1] not in labels:
             raise ValueError("event_id must include date and known strategy window")
-        window = WINDOWS[parts[1]]
+        window = parts[1] if source_clock else WINDOWS[parts[1]]
         candidate = timestamp(row.get("candidate_timestamp", ""), "candidate_timestamp")
         entry_time = timestamp(row.get("entry_timestamp", ""), "entry_timestamp")
-        if candidate.date().isoformat() != parts[0] or strategy_window(candidate) != window:
+        ny_day = candidate.astimezone(NEW_YORK).date()
+        def classify(ts):
+            if not source_clock:
+                return strategy_window(ts)
+            schedule = review_source_schedule(ts)
+            return schedule["source_window"] if schedule["phase"] == "operating_window" else None
+        def same_session(ts):
+            return ts.astimezone(NEW_YORK).date() == ny_day and classify(ts) == window
+        if source_clock:
+            if (len(parts) != 3 or not parts[2].strip() or row.get("ny_civil_date") != parts[0]
+                    or row.get("window") != parts[1] or row.get("trading_date")):
+                raise ValueError("Explicit source window and NY civil date required; no legacy trading_date")
+            if timestamp(row.get("ifvg_available_at", ""), "ifvg_available_at") != candidate:
+                raise ValueError("candidate and IFVG availability mismatch")
+        if ny_day.isoformat() != parts[0] or not same_session(candidate):
             raise ValueError("candidate timestamp/date/window mismatch")
-        if authorized_strategy_window(candidate) != window:
-            raise ValueError("asia_window_unresolved: 08:00-09:30 ET remains research-only until AM/PM is confirmed")
-        if entry_time.date() != candidate.date() or strategy_window(entry_time) != window:
+        if not source_clock and authorized_strategy_window(candidate) != window:
+            raise ValueError("asia_window_unresolved: legacy 08:00-09:30 ET is not the confirmed Asia PM source window")
+        if not same_session(entry_time):
             raise ValueError("entry must remain inside the same session window")
-        if authorized_strategy_window(entry_time) != window:
+        if not source_clock and authorized_strategy_window(entry_time) != window:
             raise ValueError("entry window is not source-authorized for the 2026 strategy")
         if not IFVG_RULE_CONFIRMED_FOR_DEFINITIVE_2026:
             raise ValueError(
@@ -228,7 +252,7 @@ def validate_execution_row(row: dict[str, str]) -> dict:
                 raise ValueError("manual break-even requires trigger timestamp and price")
             trigger_time = timestamp(be_time, "break_even_trigger_timestamp")
             _, trigger_ticks = price_ticks(be_price, "break_even_trigger_price")
-            if trigger_time <= entry_time or trigger_time.astimezone(NEW_YORK).date() != entry_time.astimezone(NEW_YORK).date() or strategy_window(trigger_time) != window:
+            if trigger_time <= entry_time or not same_session(trigger_time):
                 raise ValueError("break-even trigger must occur after entry in the same window")
             if not min(entry_ticks, target_ticks) < trigger_ticks < max(entry_ticks, target_ticks):
                 raise ValueError("break-even trigger must lie between entry and target")
@@ -251,8 +275,8 @@ def validate_execution_row(row: dict[str, str]) -> dict:
                           row["commission_round_trip_usd"], int(slip_raw))
         if sizing["contracts"] < 1:
             raise ValueError("risk budget is insufficient for one MNQ contract after costs")
-        return {
-            "status": "spec_validated_for_scenario_replay",
+        result = {
+            "status": "source_clock_numeric_review_only" if source_clock else "spec_validated_for_scenario_replay",
             "event_id": row["event_id"],
             "entry_mode_classification": (
                 "research_assumption_not_source_rule"
@@ -268,13 +292,22 @@ def validate_execution_row(row: dict[str, str]) -> dict:
             "sizing": sizing,
             "historical_replay_executed": False,
         }
+        if source_clock:
+            result.update(clock_policy=clock_policy, ny_civil_date=ny_day.isoformat(), source_window=window,
+                          trading_date_adjudicated=False, execution_authorized=False,
+                          source_fidelity_certified=False, backtest_trade=False, live_order=False)
+        return result
     except (TypeError, ValueError) as exc:
-        return {
+        result = {
             "status": "blocked_invalid_execution_spec",
             "event_id": row.get("event_id", ""),
             "errors": [str(exc)],
             "historical_replay_executed": False,
         }
+        if clock_policy == "source_2026_research":
+            result.update(clock_policy=clock_policy, execution_authorized=False,
+                          source_fidelity_certified=False, backtest_trade=False, live_order=False)
+        return result
 
 
 def merge_adjudications(
