@@ -1,0 +1,114 @@
+{
+  "section": 561,
+  "check": "FEDE-HISTORICAL-BLOCK-SELECTION-01",
+  "status": "SCOPED_LOCAL_ACCEPTANCE",
+  "tested_code": "8827ae3f336496f5d140ad972eac00150d63af7d",
+  "documentation_parent": "fe41434123ba9fe1283d7546a56166edc0ee877e",
+  "prior_integration_head": "9fe7976f107d7b4d84097a00d40ad92b9a79972c",
+  "prior_339_selection_reexecuted": false,
+  "whole_repository_validated": false,
+  "original_regression_errors": 13,
+  "original_errors_resolved": 13,
+  "source_hashes_verified": {
+    "data/mnq/cme.mnq.bars.10s.2026-09.parquet": "9c5ae7ca3b6e0ed636f421a7e1ad01da26db3a1c0b8a916d2615b5758683da67",
+    "data/mnq/cme.mnq.bars.10s.2026-10.parquet": "85fe0e8944059f6110cd3b8bcacb7784abbbf683c61f6818697584a61d342f86",
+    "data/mnq/cme.mnq.bars.10s.2026-11.parquet": "27982d03da7384a5ba210edffe3640c29c836ea2cdd331d1bae88ce614d8a2a2",
+    "data/derived/fede_full_session/MNQ_observed_30s.parquet": "4700e90d3ac9ee88efbc8ecbbe051b999bf59378c04020f3a301c9040b8fca9c",
+    "data/multialphas_sample/MNQ_1m_sample.csv": "5826e18ced6e922d0af461c7038e7d1dfcc77f9040e9fa6d7944fcdc2c69000f"
+  },
+  "rebuilt_private_caches_report_exact_match": [
+    "fede_historical_tapes",
+    "fede_historical_geometry",
+    "fede_historical_context"
+  ],
+  "rebuild_exit": 0,
+  "geometry_windows": 86,
+  "cadence_windows": 172,
+  "prefix_recomputations": 688,
+  "focused": {
+    "passed": 14,
+    "seconds": 3.423,
+    "exit": 0
+  },
+  "separate_historical_run": {
+    "passed": 8,
+    "seconds": 87.378,
+    "exit": 0
+  },
+  "regression": {
+    "modules": [
+      "test_fede_scenario_budget_gate",
+      "test_fede_scenario_clock_gate",
+      "test_fede_exact_mnq_ticks",
+      "test_fede_mnq_fill_economics",
+      "test_fede_mnq_risk_arithmetic",
+      "test_fede_mnq_position_economics",
+      "test_fede_position_economics_acceptance",
+      "test_fede_snapshot_continuity",
+      "test_fede_m3_exact_intake",
+      "test_fede_observer_selected_smt",
+      "test_fede_selected_poi_clock",
+      "test_fede_m1_objective_poi_binding",
+      "test_fede_m2_poi_binding",
+      "test_fede_m3_role_binding",
+      "test_fede_session_poi_projection",
+      "test_fede_session_market_consistency",
+      "test_fede_dossier_volume_evidence",
+      "test_fede_dossier_contract_evidence",
+      "test_fede_native_session_panel",
+      "test_fede_position_precedence_guard",
+      "test_fede_day24_news_review",
+      "test_fede_day31_plan_review",
+      "test_fede_historical_confluence_review",
+      "test_fede_historical_block_review",
+      "test_fede_block_geometry_tool",
+      "test_fede_reference_geometry",
+      "test_fede_structure_liquidity_poi_tool",
+      "test_fede_historical_geometry",
+      "test_fede_historical_cutoff_review",
+      "test_fede_2026_session_budget_review",
+      "test_fede_2026_scenario_precedence",
+      "test_fede_2026_session_guard_clock_alignment",
+      "test_fede_2026_position_budget_lifecycle",
+      "test_fede_2026_position_management_review",
+      "test_fede_2026_risk_position_review",
+      "test_fede_2026_m3_subminute_intake",
+      "test_fede_local_journal_store",
+      "test_fede_live_observer",
+      "test_fede_bias_htf_smt_tool"
+    ],
+    "total_executions": 272,
+    "unique_test_ids": 269,
+    "duplicate_test_ids": [
+      "test_fede_m1_objective_poi_binding.ObjectivePOIBindingTests.test_durable_objective_position_and_backup_replay",
+      "test_fede_m1_objective_poi_binding.ObjectivePOIBindingTests.test_objective_binding_retains_exact_comparison_and_legacy_economics",
+      "test_fede_m1_objective_poi_binding.ObjectivePOIBindingTests.test_wrong_digest_reference_and_future_clock_rejected"
+    ],
+    "main_batch": {
+      "passed": 270,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 132.553,
+      "exit": 0
+    },
+    "separately_passed": [
+      "test_fede_historical_geometry.GeometryTests.test_report_and_no_promotion",
+      "test_fede_historical_cutoff_review.CutoffTests.test_report"
+    ],
+    "combined_passed": 272,
+    "combined_failures": 0,
+    "combined_errors": 0,
+    "combined_skips": 0
+  },
+  "notes": [
+    "Initial duplicate-ID assertion in runner failed before executing tests; corrected to report duplicate imported test IDs rather than reject valid discovery. No production/test modifications.",
+    "Exact Section 555 module selection restored; previous Section 553 339-test selection is different and was not fully rerun.",
+    "14 focused tests overlap regression, not additive.",
+    "Only regenerated private caches in temporary checkout after exact public report comparison; no private data published.",
+    "Category 09 remains PARTIAL. Matrix v228 general counts remain valid. Category 10 BLOCKED_SOURCE; no source promotion or execution authorization."
+  ],
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}
