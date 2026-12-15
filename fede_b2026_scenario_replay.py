@@ -222,9 +222,9 @@ def _replay_execution_row(
     entry_time = _parse_timestamp(row["entry_timestamp"], "entry_timestamp")
     if candidate.isoformat() != (row.get("ifvg_available_at") or "").strip():
         raise ValueError("candidate timestamp does not match immutable IFVG availability")
-    if candidate.date().isoformat() != day_key:
+    if candidate.astimezone(NEW_YORK).date().isoformat() != day_key:
         raise ValueError("candidate timestamp date does not match event_id")
-    if entry_time.date().isoformat() != day_key:
+    if entry_time.astimezone(NEW_YORK).date().isoformat() != day_key:
         raise ValueError("entry timestamp date does not match event_id")
     if entry_time.astimezone(NEW_YORK).time().replace(tzinfo=None) < RULE_WINDOWS[window_name][0]:
         raise ValueError("entry timestamp precedes strategy window")
