@@ -262,5 +262,40 @@ class ScenarioReplayBridgeTests(unittest.TestCase):
                         load_market_data(path)
 
 
+    def test_direct_market_index_rejects_invalid_prices_and_geometry(self):
+        base = self.frame.iloc[[0]].copy()
+        cases = [
+            ({"open": 0.0, "high": 0.0, "low": 0.0, "close": 0.0}, "positive"),
+            ({"high": float("inf")}, "finite"),
+            ({"open": 100.1}, "aligned"),
+            ({"high": 99.0}, "OHLC geometry"),
+        ]
+        for changes, message in cases:
+            with self.subTest(changes=changes):
+                damaged = base.assign(**changes)
+                with self.assertRaisesRegex(ValueError, message):
+                    build_market_index(damaged)
+
+    def test_market_index_rejects_subminute_and_missing_timestamps(self):
+        base = self.frame.iloc[[0]].copy()
+        stamp = pd.Timestamp("2026-11-09T14:30:00Z")
+        for invalid in (stamp + pd.Timedelta(1, unit="ns"), stamp + pd.Timedelta(seconds=1), pd.NaT):
+            with self.subTest(timestamp=invalid):
+                with self.assertRaisesRegex(ValueError, "minute-aligned"):
+                    build_market_index(base.assign(timestamp_local=invalid))
+
+    def test_market_csv_loader_rejects_subminute_timestamps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "mnq.csv"
+            for stamp in ("2026-11-09T14:30:01Z", "2026-11-09T14:30:00.000000001Z"):
+                with self.subTest(timestamp=stamp):
+                    path.write_text(
+                        "timestamp,open,high,low,close,volume\n" + stamp + ",100,100.5,99.5,100,10\n",
+                        encoding="utf-8",
+                    )
+                    with self.assertRaisesRegex(ValueError, "minute-aligned"):
+                        load_market_data(path)
+
+
 if __name__ == "__main__":
     unittest.main()
