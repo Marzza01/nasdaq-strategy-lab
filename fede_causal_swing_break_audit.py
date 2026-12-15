@@ -38,6 +38,8 @@ def audit_swing_break(bars: pd.DataFrame, swing: dict, side: str,
         raise ValueError("bars require timezone-aware DatetimeIndex")
     if not bars.index.is_monotonic_increasing or bars.index.has_duplicates:
         raise ValueError("bars must be ordered with unique starts")
+    if (bars.index[1:] - bars.index[:-1] < pd.Timedelta(minutes=timeframe_minutes)).any():
+        raise ValueError("bars must not overlap for declared timeframe")
     required = {"open", "high", "low", "close"}
     if not required.issubset(bars.columns):
         raise ValueError("OHLC columns required")
