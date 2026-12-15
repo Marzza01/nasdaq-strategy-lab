@@ -101,7 +101,7 @@ def _exit_result(
     }
 
 
-def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_research", auto_be_price=None, partial_contracts=0) -> dict:
+def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_research", auto_be_price=None, partial_contracts=0, exit_slippage_ticks=None) -> dict:
     """Replay a fixed bracket or a separately evidenced manual BE scenario.
 
     Entry uses entry_reference_price when supplied, otherwise the first bar open,
@@ -141,6 +141,11 @@ def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_resea
     slip = plan.slippage_ticks_per_side
     if type(slip) is not int or slip < 0:
         raise ValueError("slippage must be nonnegative integer ticks")
+    exit_slip = slip if exit_slippage_ticks is None else exit_slippage_ticks
+    if type(exit_slip) is not int or exit_slip < 0:
+        raise ValueError("exit slippage must be nonnegative integer ticks")
+    if exit_slippage_ticks is not None and clock_policy!="source_2026_research":
+        raise ValueError("Separate exit slippage requires source-2026 research mode")
     if type(plan.contracts) is not int or plan.contracts < 1:
         raise ValueError("contracts must be a positive integer")
     fee = plan.commission_round_trip_usd
@@ -234,7 +239,7 @@ def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_resea
         else:
             if trigger_touched:
                 if partial_contracts and partial is None:
-                    partial=dict(bar_start=ts.isoformat(),price_ticks=be_trigger-side*slip,contracts=partial_contracts)
+                    partial=dict(bar_start=ts.isoformat(),price_ticks=be_trigger-side*exit_slip,contracts=partial_contracts)
                 be_active = True
                 be_activated_at = ts + MINUTE
             continue
@@ -242,9 +247,9 @@ def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_resea
         # Stop-first ambiguity overrides any partial on this bar. A target
         # reached without stop, or session close after touch, permits both exits.
         if partial_contracts and partial is None and trigger_touched and reason in ("target","target_gap","window_close"):
-            partial=dict(bar_start=ts.isoformat(),price_ticks=be_trigger-side*slip,contracts=partial_contracts)
+            partial=dict(bar_start=ts.isoformat(),price_ticks=be_trigger-side*exit_slip,contracts=partial_contracts)
         result = _exit_result(
-            t=t, ts=ts, raw_exit=raw, entry=entry, side=side, slip=slip,
+            t=t, ts=ts, raw_exit=raw, entry=entry, side=side, slip=exit_slip,
             fee=fee, reason=reason, ambiguous=ambiguous, be_active=be_active,
             be_activated_at=be_activated_at,
             be_trigger_touched=trigger_touched,
@@ -267,6 +272,9 @@ def replay_bracket(plan: Bracket, bars: list[Bar], *, clock_policy="legacy_resea
                 commission_round_trip_usd=round(float(fees),2),net_usd=round(float(gross-fees),2),
                 net_usd_exact=str(gross-fees),remaining_contracts=0,
                 exit_price_is_final_leg=True,partial_hypothesis=True)
+        if exit_slippage_ticks is not None:
+            result.update(entry_slippage_ticks=slip,exit_slippage_ticks=exit_slip,
+                slippage_is_declared_hypothesis=True)
         if auto_be:
             result.update(automatic_be_hypothesis=True,automatic_be_trigger_price=auto_be_price,
                 break_even_net_zero_guaranteed=False)
