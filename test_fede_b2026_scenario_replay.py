@@ -242,5 +242,25 @@ class ScenarioReplayBridgeTests(unittest.TestCase):
             self.assertEqual(str(frame.timestamp_local.iloc[0].tz), "America/New_York")
 
 
+    def test_market_csv_loader_rejects_empty_nonfinite_and_nonpositive_data(self):
+        header = "timestamp,open,high,low,close,volume\n"
+        stamp = "2026-11-09T14:30:00+00:00,"
+        cases = [
+            ("", "no bars"),
+            (stamp + "100,100.5,99.5,100,inf\n", "nonfinite OHLCV"),
+            (stamp + "100,inf,99.5,100,10\n", "nonfinite OHLCV"),
+            (stamp + "100,100.5,99.5,100,-inf\n", "nonfinite OHLCV"),
+            (stamp + "0,0,0,0,10\n", "nonpositive prices"),
+            (stamp + "-100,-99.5,-100.5,-100,10\n", "nonpositive prices"),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "mnq.csv"
+            for row, expected in cases:
+                with self.subTest(row=row):
+                    path.write_text(header + row, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, expected):
+                        load_market_data(path)
+
+
 if __name__ == "__main__":
     unittest.main()
