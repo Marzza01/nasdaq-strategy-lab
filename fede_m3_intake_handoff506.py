@@ -12,7 +12,7 @@ from fede_local_journal_store import canonical,digest
 from fede_local_journal_backup import write_new
 OUT=ROOT/'reports/fede_m3_intake_handoff_section506_2026-12-13.json'
 
-def prepare(path,manifest,baseline=None,*,include_volume=False):
+def prepare(path,manifest,baseline=None,*,include_volume=False,include_contract=False):
     """No network. Both source and baseline bytes pinned through parsing."""
     if set(manifest)!={'route','permission_ref','provenance','delivery'}:raise ValueError('Exact handoff manifest required')
     if manifest['provenance'] not in ('synthetic_test','declared_observed_30s'):raise ValueError('Explicit provenance required')
@@ -60,11 +60,20 @@ def prepare(path,manifest,baseline=None,*,include_volume=False):
         result["volume_evidence"]=build(request,volumes={"60":list(minute_volume(counts).items()),"30":list(counts.items())},
             provenance="synthetic_test" if manifest["provenance"]=="synthetic_test" else "declared_observed_traded_volume",
             evidence_ref="audited_intake:"+digest(dict(input_sha256=h,baseline_sha256=bh,delivery=d)))
+    if include_contract:
+        from fede_dossier_contract_evidence import build
+        # Explicit mapping limited to the fixed August 2026 intake inventory.
+        dated={"NQU6":"NQU2026","MNQU6":"MNQU2026"}[symbol]
+        request=dict(instrument=result["instrument"],feed_id=feed_id,
+            review=dict(bars=minute,cut=result["cut"],tape=result["tape"]))
+        result["contract_evidence"]=build(request,contract=dated,
+            provenance="synthetic_test" if manifest["provenance"]=="synthetic_test" else "declared_audited_intake",
+            evidence_ref="audited_intake:"+digest(dict(input_sha256=h,baseline_sha256=bh,delivery=d)))
     return dict(result,handoff_sha256=digest(result))
 
-def attach(path,manifest,request,formation,baseline=None,*,include_volume=False):
+def attach(path,manifest,request,formation,baseline=None,*,include_volume=False,include_contract=False):
     """Reaudit source, require explicit gap selection and exact existing minute context."""
-    h=prepare(path,manifest,baseline,include_volume=include_volume)
+    h=prepare(path,manifest,baseline,include_volume=include_volume,include_contract=include_contract)
     if set(request)!={'instrument','feed_id','review'} or request['instrument']!=h['instrument']:raise ValueError('Exact M3 template identity required')
     q=decode_request(request['review'])
     if q['tape'] is not None or q['selection']['trigger_formation'] is not None:raise ValueError('Unbound template required')
@@ -79,12 +88,13 @@ def attach(path,manifest,request,formation,baseline=None,*,include_volume=False)
     r=deepcopy(request);r['feed_id']=h['tape']['feed_id'];r['review']['tape']=h['tape']
     r['review']['selection']['trigger_formation']=half_clock(formation).isoformat()
     if include_volume:r["volume_evidence"]=h["volume_evidence"]
+    if include_contract:r["contract_evidence"]=h["contract_evidence"]
     out=replay(r)
     if out['sequence']['trigger']['provenance']!=manifest['provenance']:raise ValueError('Provenance mismatch')
     return dict(request=r,handoff_sha256=h['handoff_sha256'],review=out,source_model_certified=False,execution_authorized=False)
 
-def export(path,manifest,dest,baseline=None,*,include_volume=False):
-    h=prepare(path,manifest,baseline,include_volume=include_volume)
+def export(path,manifest,dest,baseline=None,*,include_volume=False,include_contract=False):
+    h=prepare(path,manifest,baseline,include_volume=include_volume,include_contract=include_contract)
     write_new(dest,canonical(h).encode('utf-8'));return h
 
 def main():
@@ -93,14 +103,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input',required=True);p.add_argument('--manifest',required=True)
     p.add_argument('--baseline');p.add_argument('--output',required=True)
-    p.add_argument('--template');p.add_argument('--formation');p.add_argument('--with-volume',action='store_true')
+    p.add_argument('--template');p.add_argument('--formation');p.add_argument('--with-volume',action='store_true');p.add_argument('--with-contract',action='store_true')
     a=p.parse_args()
     if bool(a.template)!=bool(a.formation):p.error('Template and explicit formation required together')
     m=read_json(a.manifest)
     if a.template:
-        r=attach(a.input,m,read_json(a.template),a.formation,a.baseline,include_volume=a.with_volume)
+        r=attach(a.input,m,read_json(a.template),a.formation,a.baseline,include_volume=a.with_volume,include_contract=a.with_contract)
         write_new(a.output,canonical(r).encode('utf-8'))
     else:
-        r=export(a.input,m,a.output,a.baseline,include_volume=a.with_volume)
+        r=export(a.input,m,a.output,a.baseline,include_volume=a.with_volume,include_contract=a.with_contract)
     print(r['handoff_sha256'],flush=True)
 if __name__=='__main__':main()

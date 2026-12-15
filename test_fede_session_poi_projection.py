@@ -69,6 +69,8 @@ class SessionPOITests(unittest.TestCase):
         from fede_dossier_volume_evidence import build
         p2["volume_evidence"]=build(p2,volumes={"60":[(b["timestamp"],99) for b in p2["review"]["bars"]]},
             provenance="synthetic_test",evidence_ref="synthetic")
+        from fede_dossier_contract_evidence import build as contract
+        p2["contract_evidence"]=contract(p2,contract=config["contract"],provenance="synthetic_test",evidence_ref="synthetic")
         with M2Store(root/"m2.db",create=True) as s:
             b=s.save(dict(dossier_id="m2",expected_head=None,request=p2))
         # M3 minute-context role fixture requires an hour-aligned origin.
@@ -106,6 +108,7 @@ class SessionPOITests(unittest.TestCase):
         c3["review_sha256"]=r3["review_sha256"];ep["poi_role_selection"]=c3
         p3["volume_evidence"]=build(p3,volumes={"60":[(b["timestamp"],100) for b in p3["review"]["bars"]]},
             provenance="synthetic_test",evidence_ref="synthetic")
+        p3["contract_evidence"]=contract(p3,contract=config["contract"],provenance="synthetic_test",evidence_ref="synthetic")
         with M3Store(root/"m3.db",create=True) as s:
             c=s.save(dict(dossier_id="m3",expected_head=None,request=p3))
         manifest=dict(ledger=q,dossiers=dict(M1=dict(observer=str(a.parent),evidence=str(a.path),config="config.json",row_hash=row["row_hash"]),
@@ -119,6 +122,9 @@ class SessionPOITests(unittest.TestCase):
         self.assertEqual(shown["market_consistency"],market)
         self.assertEqual(market["status"],"conflict_or_unresolved")
         self.assertEqual(len(market["pairs"]),3)
+        self.assertTrue(all(p["contract_status"]=="match" for p in market["pairs"]))
+        self.assertEqual(market["contracts"]["M1"]["origin"],"observer_prefix")
+        self.assertTrue(all(x["contract"]==config["contract"] for x in market["contracts"].values()))
         for pair in market["pairs"]:
             self.assertEqual(pair["cadences"]["60"]["status"],"conflict")
             self.assertGreater(pair["cadences"]["60"]["mismatch_bars"],0)

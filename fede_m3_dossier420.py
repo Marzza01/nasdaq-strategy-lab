@@ -11,7 +11,8 @@ FORMAT="fede_august_m3_dossiers/v1"
 
 def replay(q):
     from fede_dossier_volume_evidence import replay_with_volume
-    return replay_with_volume(q,_replay_prices)
+    from fede_dossier_contract_evidence import replay_with_contract
+    return replay_with_contract(q,lambda raw:replay_with_volume(raw,_replay_prices))
 
 def _replay_prices(q):
     if isinstance(q,dict) and "review_version" in q:
@@ -30,6 +31,8 @@ def _replay_prices(q):
 def revise(old,new):
     from fede_dossier_volume_evidence import check_revision
     check_revision(old,new)
+    from fede_dossier_contract_evidence import check_revision as check_contract_revision
+    check_contract_revision(old,new)
     if old.get("review_version")!=new.get("review_version"):raise ValueError("Review version changed")
     if any(old[k]!=new[k] for k in ("instrument","feed_id")):raise ValueError("Dossier identity changed")
     if "economic_plan" in old and old["economic_plan"]!=new.get("economic_plan"):raise ValueError("Economic plan changed")

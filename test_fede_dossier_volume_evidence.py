@@ -73,7 +73,7 @@ class VolumeEvidenceTests(unittest.TestCase):
         self.assertEqual(compare_volume(a,a)["status"],"match")
         self.assertEqual(compare_volume(a,b)["status"],"conflict")
         c={"M1":dict(instrument="MNQ",feed_id="f",row_hash="1"),"M2":dict(instrument="MNQ",feed_id="f",row_hash="2"),"M3":None}
-        r=reconcile(c,{"M1":{"60":p,"volume":{"60":a}},"M2":{"60":p,"volume":{"60":b}}})
+        r=reconcile(c,{"M1":{"60":p,"contract":"MNQU2026","volume":{"60":a}},"M2":{"60":p,"contract":"MNQU2026","volume":{"60":b}}})
         self.assertEqual(r["blockers"],["market_volume_conflict:M1:M2:60"])
         self.assertTrue(r["volume_compared"])
         self.assertEqual(r["pairs"][0]["cadences"]["60"]["status"],"match")
@@ -89,8 +89,8 @@ class VolumeEvidenceTests(unittest.TestCase):
         for right,expected in ((a,"M2"),(None,"M2"),(b,None)):
             with self.subTest(right=right):
                 base["market_consistency"]=reconcile(base["cases"],{
-                    "M1":{"60":p,"volume":{"60":a}},
-                    "M2":{"60":p,"volume":{} if right is None else {"60":right}}})
+                    "M1":{"60":p,"contract":"MNQU2026","volume":{"60":a}},
+                    "M2":{"60":p,"contract":"MNQU2026","volume":{} if right is None else {"60":right}}})
                 r=project_scenario_precedence(base,q,block)
                 self.assertEqual(r["review"]["selected_scenario_for_manual_review"],expected)
                 fixture.assert_safe(r)
@@ -115,7 +115,7 @@ class VolumeEvidenceTests(unittest.TestCase):
             minute.append(dict(timestamp=a.timestamp,open=a.open,high=max(a.high,b.high),
                 low=min(a.low,b.low),close=b.close,volume=4))
         pd.DataFrame(minute).to_csv(f.base,index=False)
-        h=prepare(f.raw,f.m,f.base,include_volume=True)
+        h=prepare(f.raw,f.m,f.base,include_volume=True,include_contract=True)
         bars=[dict(b,timestamp=datetime.fromisoformat(b["timestamp"])) for b in h["minute_context"]]
         _,zones=inventory(bars=bars,decision=CUT.to_pydatetime(),direction=1)
         react=next(z for z in zones if z["direction"]==1)
@@ -127,7 +127,9 @@ class VolumeEvidenceTests(unittest.TestCase):
             bars=bars,cut=CUT.to_pydatetime(),side=1,context=context,tape=None,
             selection=dict(liquidity_bar=bars[0]["timestamp"],width=1,
                 reaction_id=react["id"],destination_id=dest["id"],trigger_formation=None))))
-        r=attach(f.raw,f.m,q,h["tape"]["bars"][gap.created_index]["timestamp"],f.base,include_volume=True)
+        r=attach(f.raw,f.m,q,h["tape"]["bars"][gap.created_index]["timestamp"],f.base,include_volume=True,include_contract=True)
+        self.assertEqual(r["request"]["contract_evidence"],h["contract_evidence"])
+        self.assertEqual(r["review"]["contract_review"]["contract"],"MNQU2026")
         self.assertEqual(r["request"]["volume_evidence"],h["volume_evidence"])
         self.assertTrue(r["review"]["volume_review"]["minute_volume_reconciled"])
         self.assertFalse(r["execution_authorized"])

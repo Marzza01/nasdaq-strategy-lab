@@ -66,8 +66,13 @@ def extract(model,store,row):
             half=normalize(rows,p["cut"],HALF,observer=True)
             from fede_dossier_volume_evidence import volume,minute_volume
             volumes={stamp(r["start"]).isoformat():volume(r["volume"]) for r in rows}
+            from fede_dossier_contract_evidence import contract_id
+            contract=contract_id(store.observer.observer.config["contract"],"MNQ")
+            if any(r["contract"]!=contract for r in rows):raise ValueError("Observer contract mismatch")
             return {"60":minute_projection(half),"30":half,
-                "volume":{"60":minute_volume(volumes),"30":volumes}}
+                "volume":{"60":minute_volume(volumes),"30":volumes},
+                "contract":contract,"contract_origin":"observer_prefix",
+                "contract_evidence_sha256":p["prefix_sha256"]}
     if model not in ("M2","M3"):raise ValueError("Unsupported market model")
     raw=row["request"]["review"];seq=row["result"]["sequence"]
     cut=seq["cut"];basecut=seq.get("completed_minute_cut",cut)
@@ -84,6 +89,12 @@ def extract(model,store,row):
         if summary!=row["result"].get("volume_review"):
             raise ValueError("Volume review replay mismatch")
         result["volume"]=values
+    if "contract_evidence" in row["request"]:
+        from fede_dossier_contract_evidence import validate
+        review=validate(row["request"],row["request"]["contract_evidence"])
+        if review!=row["result"].get("contract_review"):raise ValueError("Contract review replay mismatch")
+        result.update(contract=review["contract"],contract_origin="declared_dossier",
+            contract_evidence_sha256=review["evidence_sha256"])
     return result
 
 
@@ -117,12 +128,29 @@ def reconcile(cases,prefixes):
     pairs=[];blockers=[];volume_compared=False
     if set(prefixes)!={m for m,c in cases.items() if c is not None}:
         raise ValueError("Market prefixes must match selected cases")
+    from fede_dossier_contract_evidence import contract_id
+    contracts={}
+    for m,prefix in sorted(prefixes.items()):
+        value=prefix.get("contract")
+        if value is None or cases[m]["instrument"] is None:
+            contracts[m]=dict(contract=None,status="unresolved",origin=None,evidence_sha256=None)
+        else:
+            contract_id(value,cases[m]["instrument"])
+            contracts[m]=dict(contract=value,status="declared",origin=prefix.get("contract_origin"),
+                evidence_sha256=prefix.get("contract_evidence_sha256"))
     for a,b in combinations(sorted(prefixes),2):
         x,y=cases[a],cases[b]
         identity=(x["instrument"],x["feed_id"])
         same=all(identity) and identity==(y["instrument"],y["feed_id"])
+        left_contract,right_contract=(contracts[m]["contract"] for m in (a,b))
+        contract_status=("not_comparable" if not same else "unresolved" if None in (left_contract,right_contract)
+            else "match" if left_contract==right_contract else "conflict")
+        if same and contract_status!="match":
+            blockers.append("market_contract_"+contract_status+":"+a+":"+b)
         comparisons={};volumes={}
-        if same:
+        # Missing identity permits diagnostics, not readiness. Different known
+        # contracts cannot be treated as comparable market data.
+        if same and contract_status!="conflict":
             for cadence in ("60","30"):
                 left=prefixes[a].get(cadence);right=prefixes[b].get(cadence)
                 if left is None or right is None:
@@ -141,8 +169,9 @@ def reconcile(cases,prefixes):
             if comparisons["60"]["status"]=="not_shared":
                 blockers.append("market_minute_prefix_unavailable:"+a+":"+b)
         pairs.append(dict(models=[a,b],row_hashes=[x["row_hash"],y["row_hash"]],
-            declared_market_identity_matches=bool(same),cadences=comparisons,volume=volumes))
-    body=dict(format="fede_session_market_consistency/v2",pairs=pairs,blockers=blockers,
+            declared_market_identity_matches=bool(same),contract_status=contract_status,
+            cadences=comparisons,volume=volumes))
+    body=dict(format="fede_session_market_consistency/v3",pairs=pairs,blockers=blockers,contracts=contracts,
         status="conflict_or_unresolved" if blockers else "overlap_matches" if pairs and all(p["declared_market_identity_matches"] for p in pairs) else "not_comparable",
         comparison_scope="shared_completed_ohlc_and_declared_volume_where_available",volume_compared=volume_compared,
         provider_authenticated=False,contract_identity_authenticated=False,atomic_cross_store_snapshot=False,
