@@ -3,7 +3,6 @@ from datetime import datetime
 from fede_structure_liquidity_poi_tool import inventory,clock,MIN
 from fede_2026_asia_pm_candidates import aggregate
 from fede_2026_bound_context_review import digest
-from fede_bpr_geometry_review import review_pair
 from fede_reference_geometry import scan_reference
 
 def checked(output,bars):
@@ -58,6 +57,8 @@ def block(*,output,bars,pivot_id):
                 zones=zones,source_structure_shift_confirmed=False,source_quality_confirmed=False)
 
 def overlap(*,output,bars,first_id,second_id):
+    # Load the optional generic overlap comparator only for an explicit overlap review.
+    from fede_bpr_geometry_review import review_pair
     p,origin,data=checked(output,bars);a=selected(p["poi"],first_id);b=selected(p["poi"],second_id)
     if a["timeframe"]!=b["timeframe"]:raise ValueError("Same timeframe required for pair comparator")
     tf=a["timeframe"];n=len(data)//tf*tf
