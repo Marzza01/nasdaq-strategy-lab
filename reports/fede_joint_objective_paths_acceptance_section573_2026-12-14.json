@@ -1,0 +1,44 @@
+{
+  "section": 573,
+  "check": "FEDE-JOINT-OBJECTIVE-PATH-PANEL-01",
+  "status": "SCOPED_LOCAL_ACCEPTANCE",
+  "tested_code": "12c4dbc3e3990920943e6ff6dbbead6f2278efcc",
+  "prior_integration_head": "c36c117c9e7998723a03744593bb6905e66a398c",
+  "native": {
+    "module": "test_fede_native_session_panel",
+    "executed": 1,
+    "passed": 1,
+    "seconds": 18.573,
+    "exit": 0,
+    "controls": 14,
+    "window": "760x560",
+    "synthetic_dossiers": true
+  },
+  "regression": {
+    "modules": [
+      "test_fede_session_poi_projection.SessionPOITests",
+      "test_fede_session_market_consistency",
+      "test_fede_m1_objective_path_attachment",
+      "test_fede_m2_objective_path_attachment",
+      "test_fede_m3_objective_path_attachment"
+    ],
+    "executed": 24,
+    "passed": 24,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 22.867,
+    "exit": 0,
+    "whole_repository_validated": false
+  },
+  "scope": [
+    "Three paths displayed from exact selected dossier revisions; M1 embedded objective declaration, not inferred separate row.",
+    "Native test uses M3 without native tape; native half-minute path tested separately in regression.",
+    "Preserves case and session blockers, market consistency, budget, no ranking. Counts not directly comparable.",
+    "Export reproduces diagnostic, rejects overwrite; revalidation clears cached result, prior stale-session controls preserved.",
+    "No cross-store atomicity, no new source data, no real-market validation, no GUI release build."
+  ],
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}
