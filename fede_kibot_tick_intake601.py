@@ -8,6 +8,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from contextlib import contextmanager
 from zoneinfo import ZoneInfo
 
 from fede_nt_historical_tick_intake474 import audit as audit_last
@@ -33,8 +34,9 @@ def utc_second(date, time, zone):
     return a.astimezone(timezone.utc)
 
 
-def audit(path, manifest, baseline=None):
-    """Review caller-declared NQU26 data; preserve source row order at ties."""
+@contextmanager
+def normalized_delivery(path, manifest):
+    """Yield temporary UTC Last-format data, pinned to the original bytes."""
     if not isinstance(manifest, dict) or set(manifest) != FIELDS:
         raise ValueError("Exact Kibot delivery manifest required")
     if (manifest["provider"] != "Kibot" or manifest["symbol"] != "NQU26"
@@ -79,9 +81,14 @@ def audit(path, manifest, baseline=None):
             "input_sha256": converted_hash, "start": manifest["start"],
             "end": manifest["end"], "declared_rows": count,
         }
-        result = audit_last(normalized, converted, baseline)
-        if hash_file(path) != original:
-            raise ValueError("Original input changed during audit")
+        yield normalized, converted, original
+        if hash_file(path) != original or hash_file(normalized) != converted_hash:
+            raise ValueError("Input changed during audit")
+
+
+def audit_result(result, manifest, original, converted_hash):
+    if result["input_sha256"] != converted_hash:
+        raise ValueError("Normalized input hash mismatch")
     return {
         **result, "format": "fede_kibot_tick_audit/v1",
         "provider_symbol": "NQU26", "provider_format": manifest["format"],
@@ -91,3 +98,10 @@ def audit(path, manifest, baseline=None):
         "normalized_file_retained": False, "contract_mapping_authenticated": False,
         "delivery_authenticated": False, "source_contract_authenticated": False,
     }
+
+
+def audit(path, manifest, baseline=None):
+    """Review caller-declared NQU26 data; preserve source row order at ties."""
+    with normalized_delivery(path, manifest) as (normalized, converted, original):
+        result = audit_last(normalized, converted, baseline)
+        return audit_result(result, manifest, original, converted["input_sha256"])
