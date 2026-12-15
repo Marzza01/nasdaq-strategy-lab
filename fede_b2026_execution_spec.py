@@ -163,6 +163,8 @@ def validate_execution_row(row: dict[str, str], *, clock_policy="legacy_research
         if clock_policy not in ("legacy_research", "source_2026_research"):
             raise ValueError("Unknown execution clock policy")
         source_clock = clock_policy == "source_2026_research"
+        if not source_clock and "ny_civil_date" in row:
+            raise ValueError("Source-clock rows require explicit source_2026_research policy")
         if row.get("review_status", "").strip() != "adjudicated_valid":
             raise ValueError("only adjudicated_valid cases can receive an execution spec")
         model = row.get("opportunity_model", "").strip()
