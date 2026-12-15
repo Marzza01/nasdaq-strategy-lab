@@ -1,0 +1,18 @@
+# Section 590 — dos fuentes nuevas de noviembre 2026, atribución pendiente
+Fecha de investigación: 2026-12-14. Fede exclusivamente. No especificación ejecutable.
+
+## Adquisición
+Localizados por índice público del canal (https://socialdiscovery.app/es/youtube/channel/fede-esses); identificadores obtenidos de las miniaturas originales, y verificados con metadata de yt-dlp al recuperar pistas originales. Ambos pertenecen al canal UCHy4HPyx9VoLHNWGlCKj0Xw, no implica que cada interlocutor sea Fede. Descarga de subtítulos únicamente, 2/2 exit 0, 8.56 s. Copias archivadas verificadas por hash en reports/_source_caption_temp/<ID>_section590.es-orig.vtt. No descarga de precios o video ni publicación de subtítulos.
+| Video | Publicación | Duración s | Cues | SHA256 VTT |
+|---|---|---:|---:|---|
+| XGGZ23tH9UA | 2026-11-07 |1797|1971|67383021eefb7c552dd9d612764cd5bf47286b09035311bd956222f3c7ad75e4 |
+| D152FAyFGuM | 2026-11-11 |1529|1745|69f9c369613ddc4bb94b116d80d39ae5f798a10469122be87b626b9686094650 |
+3716 cues totales; bloques rodantes, no afirmaciones independientes. No transcripción alternativa ni diarización.
+
+## Pasajes seleccionados y alcance
+XGGZ23tH9UA (Cómo crecer una cuenta pequeña): 228–235s, porcentaje de riesgo en un ejemplo de escalamiento, no umbral IFVG ni recomendación importada; 1184–1206s, remisión a video explicativo de IFVG compartido por interlocutores, no definición nueva. Las afirmaciones comerciales de rentabilidad no son validación.
+D152FAyFGuM (Logramos retirar...): 361–404s entrevista sobre evolución y familiaridad con tres modelos; algunos nombres deformados por ASR, no adoptar nuevos nombres. 405–440s conversación sobre tres variantes en función del comportamiento de apertura, narrativa y experiencia. 442–454s Stop Hunt mencionado, remisión a mentoría, sin umbral. 455–477s otro turno describe Power of Three, apertura/cierre de velas de 15 minutos, manipulación de máximo/mínimo y acumulación/manipulación/distribución por horario. 479–521s otro turno habla de añadir contratos mientras el movimiento favorece la narrativa y desplazar stop a zonas protegidas, desarrollo compartido, no regla exacta. 546–601s rutina premarket descrita por un interlocutor: marcar 09:30 y máximos/mínimos cercanos, D1/H4/H1, tendencia general, 5–10 minutos de preparación, 3–4 puntos; no norma de cobertura mínima ni selector cuantitativo. 603–633s preferencia de setup del interlocutor, ASR de nombres incompleta; no convertir en preferencia personal de Fede.
+Todos los pasajes de entrevista quedan SOURCE_CANDIDATE_SPEAKER_UNRESOLVED hasta contrastar quién habla por audio/video. La coocurrencia en canal oficial no autoriza adjudicar PO3 de 15m, riesgo, rutina, stop hunt o preferencias a Fede. El marco de tres modelos y la gestión incremental son compatibles con evidencia previa de agosto/octubre, no nueva certificación. No se localizó regla explícita BPR, invalidación, entrada anticipada o selector universal en las ventanas recuperadas por búsqueda léxica; no afirmar ausencia exhaustiva en el contenido.
+
+## Acción siguiente
+Contrastar audiovisual acotado 405–521s y 546–633s para delimitar turnos, nombres verbales y atribución sin inferir identidad por aspecto. Priorizar PO3/Stop Hunt solo si se confirma que aporta una regla de Fede, y examinar anclas y condiciones. No repetir la búsqueda histórica ya agotada. La muestra M3 sigue pendiente de envío/recepción; holdout no admitido. Sin cambio de reglas, código, pruebas ni backtest; 27 checks técnicos, 3 bloqueos abiertos. Desktop Commander solo para adquisición/lectura de subtítulos, no costes contratados ni instalaciones. Fabio/Hybrid pausados.
