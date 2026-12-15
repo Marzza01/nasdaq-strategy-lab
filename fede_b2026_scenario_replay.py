@@ -43,6 +43,8 @@ def load_market_data(path: Path) -> tuple[pd.DataFrame, dict]:
     parsed = pd.to_datetime(frame["timestamp"], utc=True, errors="raise")
     if parsed.isna().any():
         raise ValueError("MNQ source contains null timestamps")
+    if not bool((parsed == parsed.dt.floor("min")).all()):
+        raise ValueError("MNQ source timestamps must be minute-aligned")
     frame["timestamp_local"] = parsed.dt.tz_convert(NEW_YORK)
     for field in ("open", "high", "low", "close", "volume"):
         frame[field] = pd.to_numeric(frame[field], errors="raise")
@@ -91,14 +93,18 @@ def build_market_index(frame: pd.DataFrame) -> tuple[dict[datetime, Bar], dict[t
     bar_by_time: dict[datetime, Bar] = {}
     for item in frame.itertuples(index=False):
         raw_ts = getattr(item, "timestamp_local")
+        if pd.isna(raw_ts) or getattr(raw_ts, "nanosecond", 0):
+            raise ValueError("market timestamps must be timezone-aware and minute-aligned")
         ts = raw_ts.to_pydatetime() if hasattr(raw_ts, "to_pydatetime") else raw_ts
-        if ts.tzinfo is None or ts.second or ts.microsecond:
+        if not isinstance(ts, datetime) or ts.utcoffset() is None or ts.second or ts.microsecond:
             raise ValueError("market timestamps must be timezone-aware and minute-aligned")
         if ts in bar_by_time:
             raise ValueError(f"duplicate MNQ minute bar: {ts.isoformat()}")
-        bar_by_time[ts] = Bar(
-            ts, float(item.open), float(item.high), float(item.low), float(item.close)
-        )
+        prices = [price_ticks(getattr(item, name), name) for name in ("open", "high", "low", "close")]
+        o, h, l, c = (value[1] for value in prices)
+        if not l <= min(o, c) <= max(o, c) <= h:
+            raise ValueError("invalid OHLC geometry in normalized market frame")
+        bar_by_time[ts] = Bar(ts, *(value[0] for value in prices))
 
     # The source is a CME Globex full-session series: bars at/after 18:00 ET
     # belong to the following trading date. Asia/NY-AM windows are daytime
