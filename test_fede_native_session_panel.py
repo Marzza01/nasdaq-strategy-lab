@@ -25,7 +25,7 @@ class NativePanelTests(unittest.TestCase):
                 ui.tabs.select(panel.page)
                 root.deiconify();root.update()
                 self.assertTrue(panel.page.winfo_ismapped())
-                self.assertEqual(len(panel.buttons),12)
+                self.assertEqual(len(panel.buttons),14)
                 for label,b in panel.buttons.items():
                     self.assertTrue(b.winfo_ismapped(),label)
                     self.assertLessEqual(b.winfo_x()+b.winfo_width(),b.master.winfo_width(),label)
@@ -46,10 +46,32 @@ class NativePanelTests(unittest.TestCase):
                 self.assertTrue(all(x["volume"]["60"]["status"]=="conflict" for x in shown["market_consistency"]["pairs"]))
                 for model,h in hashes.items():self.assertEqual(shown["models"][model]["poi_selection"]["review_sha256"],h)
                 for label,b in panel.buttons.items():
-                    self.assertEqual(b.instate(["disabled"]),label.startswith("Exportar IFVG"),label)
+                    self.assertEqual(b.instate(["disabled"]),label.startswith("Exportar IFVG") or label=="Exportar recorridos",label)
+                invoke("Recorridos FVG")
+                paths=panel.path_diagnostic
+                self.assertEqual(json.loads(ui.get(panel.output)),paths)
+                self.assertEqual(paths["parent_session_sha256"],r["review_sha256"])
+                self.assertEqual(paths["session_blockers"],r["blockers"])
+                self.assertFalse(paths["comparison_ready"])
+                self.assertFalse(paths["comparable_path_counts_across_models"])
+                for model,c in paths["cases"].items():
+                    self.assertEqual(c["row_hash"],r["cases"][model]["row_hash"])
+                    self.assertEqual(c["status"],"geometry_only")
+                    self.assertFalse(c["attachment"]["execution_authorized"])
+                self.assertFalse(paths["cases"]["M3"]["attachment"]["native_30s_available"])
+                self.assertFalse(panel.buttons["Exportar recorridos"].instate(["disabled"]))
+                pdest=rootdir/"native-paths.json"
+                with patch("fede_august_session_panel423.filedialog.asksaveasfilename",return_value=str(pdest)):
+                    invoke("Exportar recorridos")
+                self.assertEqual(json.loads(pdest.read_text(encoding="utf-8")),paths)
+                with patch("fede_august_session_panel423.filedialog.asksaveasfilename",return_value=str(pdest)),patch("tkinter.messagebox.showerror") as error:
+                    invoke("Exportar recorridos");error.assert_called_once()
+                self.assertEqual(panel.path_diagnostic,paths)
                 invoke("Detalle");self.assertEqual(json.loads(ui.get(panel.output)),r)
                 invoke("Resumen");self.assertEqual(json.loads(ui.get(panel.output)),shown)
                 invoke("Revalidar");self.assertEqual(panel.result,r)
+                self.assertIsNone(panel.path_diagnostic)
+                self.assertTrue(panel.buttons["Exportar recorridos"].instate(["disabled"]))
                 dest=rootdir/"native-export.json"
                 with patch("fede_august_session_panel423.filedialog.asksaveasfilename",return_value=str(dest)):
                     invoke("Exportar verificado")
