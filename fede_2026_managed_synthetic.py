@@ -50,13 +50,13 @@ def run(*,context_packet,plan,target,management,managed_sha256,frozen_sha256,bar
         "synthetic_slot_consumed":True,"synthetic_slot_released":False,**FLAGS}
 
 def _simulate(f,m,bars,seconds):
-    q=f["risk"];side=q["side"];slip=q["entry_slippage_ticks"]
+    q=f["risk"];side=q["side"];slip=q["entry_slippage_ticks"];exit_slip=q["exit_slippage_ticks"]
     entry=q["entry_ticks"]+side*slip;stop=q["initial_stop_ticks"];target_tick=f["target_ticks"]
     rem=q["contracts"];partials=list(m["partials"]);be=m["be_trigger_ticks"]
     fills=[];ambiguous=[];activation=None;gross=Fraction(0);exit_fee=Fraction(q["exit_fee_per_contract"])
     def close(n,raw,reason,ts):
         nonlocal rem,gross
-        price=raw-side*slip
+        price=raw-side*exit_slip
         if price<=0 or not 0<n<=rem:raise ValueError("Invalid simulated exit")
         g=Fraction(side*(price-entry)*n,2);gross+=g;rem-=n
         fills.append({"bar_start":clock(ts).isoformat(),"reason":reason,"contracts":n,"price_ticks":price,
