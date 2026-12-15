@@ -169,3 +169,40 @@ class CoverageIdentityTests(unittest.TestCase):
             altered=raw+b" " if change=="spacing" else json.dumps(r).encode("utf-8")
             with self.subTest(change=change),self.assertRaisesRegex(ValueError,"Known coverage report identity changed"):
                 coverage_from_report(altered)
+
+class ArchivedM3IdentityTests(unittest.TestCase):
+    def test_pinned_archived_manifest(self):
+        from fede_validation_intake461 import M3_INVENTORY_REPORT,known_m3_archive_from_report
+        raw=M3_INVENTORY_REPORT.read_bytes()
+        files=known_m3_archive_from_report(raw)
+        self.assertEqual(len(files),9)
+        self.assertEqual(files,known_m3_archive_from_report(raw.replace(b"\r\n",b"\n")))
+        for altered in (raw+b" ",json.dumps({"files":[]}).encode()):
+            with self.assertRaisesRegex(ValueError,"Known M3 inventory report identity changed"):
+                known_m3_archive_from_report(altered)
+    def test_all_missing_archive_hashes_blocked_even_with_disjoint_dates(self):
+        from fede_validation_intake461 import exposed_inventory,exposed_inventory_daily
+        old=exposed_inventory()
+        new=exposed_inventory_daily()
+        old_hashes={x["sha256"] for x in old["files"]}
+        added=[x for x in new["files"] if x["sha256"] not in old_hashes]
+        self.assertEqual(len(old["files"]),5)
+        self.assertEqual(len(new["files"]),10)
+        self.assertEqual(len(added),5)
+        for item in added:
+            with self.subTest(file=item["file"]):
+                q=fixture();q["data"]["file_sha256"]=item["sha256"]
+                self.assertTrue(inspect(q,old)["metadata_screen_clear"])
+                r=inspect_daily(q,new)
+                self.assertIn("previously_exposed_file_identity",r["blockers"])
+                self.assertEqual(r["exact_file_matches"],[item["file"]])
+                self.assertFalse(r["metadata_screen_clear"])
+                self.assertFalse(r["holdout_certified"])
+    def test_archive_conflict_fails_closed(self):
+        from fede_validation_intake461 import exposed_inventory,exposed_inventory_daily
+        from unittest.mock import patch
+        inv=exposed_inventory()
+        inv["files"][0]["end"]="2026-09-29T00:00:00+00:00"
+        with patch("fede_validation_intake461.exposed_inventory",return_value=inv):
+            with self.assertRaisesRegex(ValueError,"Known archive metadata disagreement"):
+                exposed_inventory_daily()

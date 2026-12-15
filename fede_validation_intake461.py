@@ -116,11 +116,54 @@ def known_dates_from_report(raw):
     examples={date_label(x) for x in r["source_examples"]}
     return sorted(d.isoformat() for d in set(dates)|examples)
 
+M3_INVENTORY_REPORT=ROOT/"reports/fede_2026_m3_subminute_intake_2026-12-10.json"
+M3_INVENTORY_BLOB="b5c57539584475028ec440e94d43ac0c75d9e45a"
+
+def known_m3_archive_from_report(raw):
+    """Historical inventory exclusions, not re-authentication of market data."""
+    canonical_raw=raw.replace(b"\r\n",b"\n")
+    identity=sha1(b"blob "+str(len(canonical_raw)).encode("ascii")+b"\0"+canonical_raw).hexdigest()
+    if identity!=M3_INVENTORY_BLOB:
+        raise ValueError("Known M3 inventory report identity changed")
+    r=json.loads(raw)
+    files=[]
+    for item in r["files"]:
+        name=Path(item["file"]).name
+        first,last=clock(item["first_utc"]),clock(item["last_utc"])
+        if first>last or not is_sha(item["sha256"]):
+            raise ValueError("Invalid archived metadata")
+        # Conservative envelope: include the full final bar or second.
+        if name.endswith("_1m.parquet"):end=last+timedelta(minutes=1)
+        elif name.endswith("_30s.parquet"):end=last+timedelta(seconds=30)
+        elif ".bars.10s." in name:end=last+timedelta(seconds=10)
+        elif name.endswith("_ticks.parquet") or ".tick." in name:
+            end=last.replace(microsecond=0)+timedelta(seconds=1)
+        else:raise ValueError("Unknown historical archive cadence")
+        files.append(dict(file=name,sha256=item["sha256"],start=first.isoformat(),
+            end=end.isoformat(),basis="pinned M3 inventory metadata; conservative envelope"))
+    if len(files)!=9 or len({x["sha256"] for x in files})!=9:
+        raise ValueError("Unexpected M3 archive inventory")
+    return files
+
 def exposed_inventory_daily():
     """Known exclusions only, never an exhaustive exposure attestation."""
     raw=DATE_REPORT.read_bytes()
     dates=known_dates_from_report(raw)
-    return dict(exposed_inventory(),known_exposed_ny_dates=dates,
+    m3_raw=M3_INVENTORY_REPORT.read_bytes()
+    archived=known_m3_archive_from_report(m3_raw)
+    inventory=exposed_inventory()
+    known={x["sha256"]:x for x in inventory["files"]}
+    for item in archived:
+        prior=known.get(item["sha256"])
+        if prior is not None:
+            if prior["file"]!=item["file"] or span(prior["start"],prior["end"])!=span(item["start"],item["end"]):
+                raise ValueError("Known archive metadata disagreement")
+        else:
+            inventory["files"].append(item)
+            known[item["sha256"]]=item
+    return dict(inventory,known_exposed_ny_dates=dates,
+                m3_inventory_report_sha256=sha256(m3_raw).hexdigest(),
+                m3_inventory_report_canonical_sha256=sha256(m3_raw.replace(b"\r\n",b"\n")).hexdigest(),
                 date_report_sha256=sha256(raw).hexdigest(),
                 date_report_canonical_sha256=sha256(raw.replace(b"\r\n",b"\n")).hexdigest())
 
