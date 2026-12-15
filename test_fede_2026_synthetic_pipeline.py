@@ -61,11 +61,24 @@ class PipelineTests(unittest.TestCase):
         a=fixture();b=a["bars"][0];a["bars"][0]=Bar(b.start,100.25,101,99,100)
         a["path_binding"]["path_sha256"]=path_digest(a["bars"])
         r=run(**a);self.assertEqual(r["status"],"synthetic_no_fill");self.assertFalse(r["synthetic_slot_consumed"])
-    def test_asymmetric_slippage_blocked(self):
-        a=fixture();a["plan"]["exit_slippage_ticks"]=0
-        r=review_plan(context_packet=a["context_packet"],plan=a["plan"]);a["target"]["risk_plan_sha256"]=r["risk_plan_sha256"]
-        p=prepare(context_packet=a["context_packet"],plan=a["plan"],target=a["target"])
-        self.assertIn("asymmetric_slippage_not_supported",p["frozen"]["blockers"])
+    def test_asymmetric_slippage_both_models_sessions_sides(self):
+        for model in ("M1","M2"):
+            for session in ("NY_AM","ASIA_PM"):
+                for side in (-1,1):
+                    a=fixture(model,session,side)
+                    a["plan"].update(entry_slippage_ticks=2,exit_slippage_ticks=0,contracts=3)
+                    r=review_plan(context_packet=a["context_packet"],plan=a["plan"])
+                    a["target"]["risk_plan_sha256"]=r["risk_plan_sha256"]
+                    p=prepare(context_packet=a["context_packet"],plan=a["plan"],target=a["target"])
+                    a["frozen_sha256"]=a["path_binding"]["frozen_sha256"]=p["frozen_sha256"]
+                    result=run(**a);n=result["numerical_result"]
+                    self.assertEqual(result["status"],"synthetic_scenario_complete")
+                    self.assertEqual(n["entry_price"],100+side*0.5)
+                    self.assertEqual(n["exit_price"],100+side*10)
+                    self.assertEqual(n["net_usd"],52.5)
+                    self.assertEqual(n["entry_slippage_ticks"],2)
+                    self.assertEqual(n["exit_slippage_ticks"],0)
+                    self.assertFalse(result["execution_authorized"])
     def test_immutability_and_availability(self):
         a=fixture();before=deepcopy(a);run(**a);self.assertEqual(a,before)
         a["path_binding"]["known_at"]-=timedelta(seconds=1)
