@@ -29,7 +29,7 @@ def _prepare_for_cadence(*,context_packet,plan,target,seconds):
     blockers=list(r["blockers"])
     if (ctx["model"]=="M3")!=(seconds==30) or ctx["trigger_seconds"]!=seconds:blockers.append("native_trigger_execution_bridge_unavailable")
     if cut.second%seconds or cut.microsecond or cut>=end:blockers.append("minute_boundary_required" if seconds==60 else "half_minute_boundary_required")
-    if q["entry_slippage_ticks"]!=q["exit_slippage_ticks"]:blockers.append("asymmetric_slippage_not_supported")
+    if entry+side*q["entry_slippage_ticks"]<=0:raise ValueError("Nonpositive hypothetical entry after slippage")
     bound=bound_review(**context_packet)
     if bound["context_sha256"]!=r["context_sha256"] or bound["budget_sha256"]!=r["budget_snapshot_sha256"]:
         raise ValueError("Review snapshot mismatch")
@@ -72,7 +72,9 @@ def run(*,context_packet,plan,target,frozen_sha256,bars,path_binding):
         return result
     bracket=Bracket(cut,q["side"],q["initial_stop_ticks"]/4,f["target_ticks"]/4,q["entry_slippage_ticks"],
         float(Fraction(q["entry_fee_per_contract"])+Fraction(q["exit_fee_per_contract"])),contracts=q["contracts"])
-    numeric=replay_bracket(bracket,bars,clock_policy="source_2026_research")
+    # Preserve identical output for symmetric legacy scenarios.
+    kwargs={} if q["entry_slippage_ticks"]==q["exit_slippage_ticks"] else {"exit_slippage_ticks":q["exit_slippage_ticks"]}
+    numeric=replay_bracket(bracket,bars,clock_policy="source_2026_research",**kwargs)
     filled=numeric["status"]=="simulated_bracket_scenario_only"
     result.update(status="synthetic_scenario_complete" if filled else "synthetic_no_fill",
         numerical_result=numeric,synthetic_slot_consumed=filled,path_sha256=path_binding["path_sha256"])
