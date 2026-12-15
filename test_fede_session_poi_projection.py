@@ -51,7 +51,7 @@ class SessionPOITests(unittest.TestCase):
         path.write_text(canonical(encode(obj)),encoding="utf-8")
         return path
 
-    def test_m1_m2_m3_same_cut_and_panel_export(self):
+    def session_fixture(self):
         f=ObjectivePOIBindingTests();self.addCleanup(f.doCleanups);f.setUp()
         args=f.with_selection();cut=args["context_packet"]["context"]["as_of"]
         root=f.fixture.fixture.parent.parent
@@ -114,8 +114,12 @@ class SessionPOITests(unittest.TestCase):
         manifest=dict(ledger=q,dossiers=dict(M1=dict(observer=str(a.parent),evidence=str(a.path),config="config.json",row_hash=row["row_hash"]),
             M2=dict(database="m2.db",row_hash=b["row_hash"]),M3=dict(database="m3.db",row_hash=c["row_hash"])))
         path=self.write(root/"session.json",manifest)
+        return root,manifest,path,config,{"M1":f.comparison["review_sha256"],"M2":r2["review_sha256"],"M3":r3["review_sha256"]}
+
+    def test_m1_m2_m3_same_cut_and_panel_export(self):
+        root,manifest,path,config,hashes=self.session_fixture()
         ui=PanelHarness();result=ui.load_path(path);shown=ui.shown
-        for model,h in (("M1",f.comparison["review_sha256"]),("M2",r2["review_sha256"]),("M3",r3["review_sha256"])):
+        for model,h in hashes.items():
             self.assertEqual(shown["models"][model]["poi_selection"]["review_sha256"],h)
             self.assertEqual(result["cases"][model]["poi_selection"]["review_sha256"],h)
         market=result["market_consistency"]

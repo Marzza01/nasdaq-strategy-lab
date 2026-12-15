@@ -15,16 +15,30 @@ class AugustSessionPanel:
         ttk.Label(page,text="Agosto M1 / M2 / M3: presupuesto y expedientes del mismo corte. Sin ejecucion.").pack(anchor="w")
         self.status=tk.StringVar(ui.root,value="Importe una solicitud JSON local.")
         ttk.Label(page,textvariable=self.status,wraplength=850).pack(anchor="w",pady=4)
-        a=ttk.Frame(page);a.pack(fill="x",pady=6)
-        for label,fn in (("Importar solicitud",self.load),("Revalidar",self.refresh),("Resumen",self.summary),("Detalle",self.detail),("Exportar verificado",self.export),("Exportar completo",self.export_complete)):
-            ttk.Button(a,text=label,command=lambda f=fn:ui.attempt(f)).pack(side="left",padx=3)
-        a=ttk.Frame(page);a.pack(fill="x",pady=3)
-        for label,fn in (("IFVG M1",self.show_m1_diagnostic),("Exportar IFVG M1",self.export_m1_diagnostic),("IFVG M2",self.show_diagnostic),("Exportar IFVG M2",self.export_diagnostic),("IFVG M3",self.show_m3_diagnostic),("Exportar IFVG M3",self.export_m3_diagnostic)):
-            ttk.Button(a,text=label,command=lambda f=fn:ui.attempt(f)).pack(side="left",padx=3)
+        self.page=page;self.buttons={}
+        for actions in (
+            (("Importar solicitud",self.load),("Revalidar",self.refresh),("Resumen",self.summary),("Detalle",self.detail),("Exportar verificado",self.export),("Exportar completo",self.export_complete)),
+            (("IFVG M1",self.show_m1_diagnostic),("Exportar IFVG M1",self.export_m1_diagnostic),("IFVG M2",self.show_diagnostic),("Exportar IFVG M2",self.export_diagnostic),("IFVG M3",self.show_m3_diagnostic),("Exportar IFVG M3",self.export_m3_diagnostic))):
+            a=ttk.Frame(page);a.pack(fill="x",pady=3)
+            for col in range(3):a.columnconfigure(col,weight=1,uniform="action")
+            for i,(label,fn) in enumerate(actions):
+                button=ttk.Button(a,text=label,command=lambda f=fn:ui.attempt(f))
+                button.grid(row=i//3,column=i%3,sticky="ew",padx=3,pady=2)
+                self.buttons[label]=button
         self.output=ui.text_panel(page,readonly=True)
+        self._sync_controls()
+    def _sync_controls(self):
+        # Keep logical callback guards as well: the widget state is not a trust boundary.
+        valid=self.result is not None
+        diagnostics={"Exportar IFVG M1":self.m1_diagnostic,"Exportar IFVG M2":self.diagnostic,
+            "Exportar IFVG M3":self.m3_diagnostic}
+        for label,button in getattr(self,"buttons",{}).items():
+            enabled=(True if label=="Importar solicitud" else self.path is not None if label=="Revalidar"
+                else valid and (label not in diagnostics or diagnostics[label] is not None))
+            button.state(["!disabled"] if enabled else ["disabled"])
     def invalidate(self,message):
         self.result=None;self.complete_result=None;self.request_digest=None
-        self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None;self.status.set(message);self.ui.put(self.output,"")
+        self.diagnostic=None;self.m1_diagnostic=None;self.m3_diagnostic=None;self.status.set(message);self.ui.put(self.output,"");self._sync_controls()
     def require(self):
         if self.result is None:raise ValueError("No hay revision conjunta vigente")
         return self.result
@@ -48,7 +62,7 @@ class AugustSessionPanel:
                 self.result=r
             r=self.result
             self.status.set("Corte "+r["cut"]+" | "+r["session"]+" | "+str(len(r["blockers"]))+" bloqueos | Sin seleccion automatica")
-            self.summary()
+            self.summary();self._sync_controls()
         except BaseException:
             self.invalidate("Revision no valida; exportacion deshabilitada.");raise
         return r
@@ -141,6 +155,7 @@ class AugustSessionPanel:
         from fede_august_session_m1_diagnostic505 import derive
         r=AugustSessionPanel._replay_diagnostic(self,derive)
         self.m1_diagnostic=r
+        self._sync_controls()
         return self.display(r)
     def export_m1_diagnostic_path(self,dest):
         from fede_august_session_m1_diagnostic505 import derive
@@ -155,6 +170,7 @@ class AugustSessionPanel:
         from fede_august_session_m3_diagnostic507 import derive
         r=AugustSessionPanel._replay_diagnostic(self,derive)
         self.m3_diagnostic=r
+        self._sync_controls()
         return self.display(r)
     def export_m3_diagnostic_path(self,dest):
         from fede_august_session_m3_diagnostic507 import derive
@@ -169,6 +185,7 @@ class AugustSessionPanel:
         from fede_august_session_m2_diagnostic504 import derive
         r=AugustSessionPanel._replay_diagnostic(self,derive)
         self.diagnostic=r
+        self._sync_controls()
         return self.display(r)
     def export_diagnostic_path(self,dest):
         from fede_august_session_m2_diagnostic504 import derive
