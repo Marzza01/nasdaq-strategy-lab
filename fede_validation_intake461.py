@@ -147,6 +147,30 @@ def inspect(q,inventory):
              metadata_screen_clear=not r["blockers"])
     return r
 
+
+def screen_candidate(q):
+    """Operational metadata screen. Callers cannot supply the inventory.
+
+    Existing inspect(q, inventory) remains a pure comparison helper for tests.
+    A clear screen never constitutes independent admission.
+    """
+    result=inspect(q,exposed_inventory_daily())
+    return dict(result,inventory_loaded_from_project=True,
+                independent_admission_granted=False)
+
+def screen_file(request_path,output_path):
+    """Read bounded metadata JSON and exclusively create its review artifact."""
+    from fede_local_journal_ui import strict_json
+    with Path(request_path).open("rb") as source:
+        raw=source.read(256*1024+1)
+    if len(raw)>256*1024:
+        raise ValueError("Metadata request exceeds 256 KiB")
+    q=strict_json(raw.decode("utf-8-sig"))
+    r=screen_candidate(q)
+    r["request_file_sha256"]=sha256(raw).hexdigest()
+    write_new(output_path,canonical(r).encode("utf-8"))
+    return r
+
 def fixture():
     return dict(protocol=dict(version="august_2026",rules_sha256="a"*64,costs_sha256="b"*64,selection_sha256="c"*64,
         frozen_at="2027-01-01T00:00:00+00:00",source_adjudication_ref="synthetic",independent_reviewer_ref="synthetic"),
@@ -159,4 +183,17 @@ def build():
     return dict(section=461,inventory=i,exposed_file_screen=inspect_v1(q,i),synthetic_clear_metadata=inspect_v1(fixture(),i),
         actual_new_data_acquired=False,actual_protocol_frozen=False,no_outcomes_accessed=True,**FLAGS)
 if __name__=="__main__":
-    r=build();write_new(PUBLIC,canonical(r).encode("utf-8"));print("INVENTORY",r["inventory"],"EXPOSED",r["exposed_file_screen"]["blockers"],"SYNTHETIC",r["synthetic_clear_metadata"]["blockers"],"SHA",digest(r),flush=True)
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--request",type=Path)
+    parser.add_argument("--output",type=Path)
+    args=parser.parse_args()
+    if args.request is None and args.output is None:
+        r=build();write_new(PUBLIC,canonical(r).encode("utf-8"));print("INVENTORY",r["inventory"],"EXPOSED",r["exposed_file_screen"]["blockers"],"SYNTHETIC",r["synthetic_clear_metadata"]["blockers"],"SHA",digest(r),flush=True)
+    elif args.request is None or args.output is None:
+        parser.error("Both --request and --output required")
+    else:
+        r=screen_file(args.request,args.output)
+        print("METADATA_SCREEN_CLEAR",r["metadata_screen_clear"],"BLOCKERS",r["blockers"],"SHA",digest(r),flush=True)
+        raise SystemExit(0 if r["metadata_screen_clear"] else 2)
+

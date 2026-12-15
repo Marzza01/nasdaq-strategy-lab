@@ -74,3 +74,63 @@ class DailyIntakeTests(unittest.TestCase):
         self.assertIn("2026-08-20",dates)
         with self.assertRaises(ValueError):
             known_dates_from_report(raw+b" ")
+
+class OperationalIntakeTests(unittest.TestCase):
+    def test_real_known_date_cannot_be_erased(self):
+        from fede_validation_intake461 import screen_candidate
+        q=fixture()
+        q["data"].update(start="2026-08-20T12:00:00+00:00",
+            end="2026-08-20T15:00:00+00:00",provider="hypothetical",
+            contract="NQU26")
+        self.assertTrue(inspect_daily(q,dict(files=[],known_exposed_ny_dates=[]))["metadata_screen_clear"])
+        r=screen_candidate(q)
+        self.assertIn("2026-08-20",r["overlapping_known_ny_dates"])
+        self.assertFalse(r["metadata_screen_clear"])
+        self.assertTrue(r["inventory_loaded_from_project"])
+        self.assertFalse(r["independent_admission_granted"])
+    def test_caller_inventory_not_accepted(self):
+        from fede_validation_intake461 import screen_candidate
+        from unittest.mock import patch
+        q=fixture();q["inventory"]={"files":[],"known_exposed_ny_dates":[]}
+        with patch("fede_validation_intake461.exposed_inventory_daily",return_value={"files":[],"known_exposed_ny_dates":[]}):
+            with self.assertRaises(ValueError):
+                screen_candidate(q)
+    def test_inventory_failure_not_swallowed(self):
+        from fede_validation_intake461 import screen_candidate
+        from unittest.mock import patch
+        with patch("fede_validation_intake461.exposed_inventory_daily",side_effect=ValueError("archive mismatch")):
+            with self.assertRaisesRegex(ValueError,"archive mismatch"):
+                screen_candidate(fixture())
+    def test_file_exclusive_and_hash(self):
+        from fede_validation_intake461 import screen_file
+        from unittest.mock import patch
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from hashlib import sha256
+        with TemporaryDirectory() as d:
+            req,out=Path(d)/"request.json",Path(d)/"review.json"
+            raw=json.dumps(fixture()).encode("utf-8")
+            req.write_bytes(raw)
+            with patch("fede_validation_intake461.exposed_inventory_daily",return_value={"files":[],"known_exposed_ny_dates":[]}):
+                r=screen_file(req,out)
+                self.assertEqual(r,json.loads(out.read_text(encoding="utf-8")))
+                self.assertEqual(r["request_file_sha256"],sha256(raw).hexdigest())
+                self.assertTrue(r["metadata_screen_clear"])
+                self.assertFalse(r["independent_admission_granted"])
+                self.assertFalse(r["holdout_certified"])
+                self.assertFalse(r["execution_authorized"])
+                prior=out.read_bytes()
+                with self.assertRaises(FileExistsError):
+                    screen_file(req,out)
+                self.assertEqual(out.read_bytes(),prior)
+    def test_invalid_requests_no_artifact(self):
+        from fede_validation_intake461 import screen_file
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        with TemporaryDirectory() as d:
+            req,out=Path(d)/"request.json",Path(d)/"review.json"
+            for raw in (b'{"protocol":1,"protocol":2}',b'{"x":NaN}',b" "*(256*1024+1)):
+                req.write_bytes(raw)
+                with self.assertRaises(ValueError):
+                    screen_file(req,out)
+                self.assertFalse(out.exists())
