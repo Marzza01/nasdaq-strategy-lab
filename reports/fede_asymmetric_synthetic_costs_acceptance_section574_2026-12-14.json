@@ -1,0 +1,42 @@
+{
+  "section": 574,
+  "status": "SCOPED_SYNTHETIC_ENGINE_ACCEPTANCE",
+  "tested_code": "42527ba553493bd050e5af78d1750840dcbcaa38",
+  "prior_integration_head": "d8831f6739f2ca495d95c84c297ff292174be117",
+  "change": "Independent declared entry and exit slippage for fixed and managed synthetic scenarios including native M3",
+  "regression": {
+    "modules": [
+      "test_fede_2026_synthetic_pipeline",
+      "test_fede_2026_managed_synthetic",
+      "test_fede_2026_m3_synthetic_bridge",
+      "test_fede_2026_asymmetric_synthetic_costs",
+      "test_fede_b2026_bracket_replay",
+      "test_fede_2026_synthetic_cohort",
+      "test_fede_2026_frozen_synthetic_cohort",
+      "test_fede_day17_19_execution_review",
+      "test_fede_2026_risk_position_review"
+    ],
+    "executed": 100,
+    "passed": 100,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 4.813,
+    "exit": 0,
+    "whole_repository_validated": false
+  },
+  "archive_verification": {
+    "reports": 5,
+    "hashes": 27,
+    "exit": 0,
+    "historical_reports_unchanged": true
+  },
+  "limits": [
+    "60 initial passes included in final 100, not additive.",
+    "Synthetic fixtures; no source cost policy certified or market fills authenticated.",
+    "Legacy symmetric scenarios retain existing default and output. Asymmetric scenarios formerly blocked now use explicit exit slippage. Old blocked-case hashes may differ; no migration of existing cohorts claimed.",
+    "No new real data, performance validation or execution; 27 technical checks remain closed, three formal blockers open."
+  ],
+  "source_assertions_added": 0,
+  "execution_authorized": false,
+  "backtest_trades": 0
+}
