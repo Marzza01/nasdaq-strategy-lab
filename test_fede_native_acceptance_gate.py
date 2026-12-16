@@ -11,6 +11,32 @@ from fede_native_acceptance_gate import git, verify_checkout, summarize, run_gro
 
 
 class GateTests(unittest.TestCase):
+    def test_required_cross_layer_coverage(self):
+        required = {
+            'blocks': {'test_fede_block_geometry_tool', 'test_fede_block_replay_cli',
+                       'test_fede_m1_block_workflow', 'test_fede_m1_block_sqlite'},
+            'take_profit': {'test_fede_m1_target_offset_cli', 'test_fede_m1_target_offset_store',
+                            'test_fede_m1_target_offset_ui', 'test_fede_m23_target_offset_store',
+                            'test_fede_m23_target_offset_panel', 'test_fede_m1_tp_sqlite',
+                            'test_fede_m23_tp_sqlite'},
+            'stop_loss': {'test_fede_2026_m1_stop_geometry', 'test_fede_m2_economic418',
+                          'test_fede_m3_economic421', 'test_fede_m3_half_economic435',
+                          'test_fede_stop_panel_routing', 'test_fede_m1_stop_sqlite',
+                          'test_fede_m23_stop_sqlite'},
+            'break_even': {'test_fede_partial_entry_review', 'test_fede_mnq_risk_arithmetic',
+                           'test_fede_partial_be_panel', 'test_fede_saved_fifo_break_even'},
+            'multi_order_risk': {'test_fede_2026_session_budget_review',
+                                 'test_fede_2026_partial_budget_review',
+                                 'test_fede_partial_journal_lifecycle',
+                                 'test_fede_partial_multi_risk_panel'},
+        }
+        self.assertEqual(set(required), set(GROUPS))
+        all_modules = [module for group in GROUPS.values() for module in group]
+        self.assertEqual(len(all_modules), len(set(all_modules)))
+        for group, modules in required.items():
+            with self.subTest(group=group):
+                self.assertTrue(modules <= set(GROUPS[group]), modules - set(GROUPS[group]))
+
     def test_strict_result_accounting(self):
         class Cases(unittest.TestCase):
             def test_ok(self): pass
