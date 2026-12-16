@@ -120,6 +120,22 @@ def run_groups(root, groups=GROUPS, *, expected_head=None, results=None):
     return results
 
 
+def suite_provenance(suite, module):
+    """Keep imported tests running, but distinguish them from owned tests."""
+    owned, imported = [], []
+
+    def visit(node):
+        if isinstance(node, unittest.TestSuite):
+            for child in node:
+                visit(child)
+        else:
+            target = owned if type(node).__module__ == module else imported
+            target.append(node.id())
+
+    visit(suite)
+    return dict(owned_test_ids=owned, imported_test_ids=imported)
+
+
 def worker(root,module,destination):
     if not module.isidentifier() or not (root/(module+".py")).is_file():
         raise ValueError("Explicit local test module required")
@@ -128,8 +144,10 @@ def worker(root,module,destination):
     if Path(loaded.__file__).resolve()!=(root/(module+".py")).resolve():
         raise ValueError("Imported test module does not match checkout")
     suite=unittest.TestLoader().loadTestsFromModule(loaded)
+    provenance=suite_provenance(suite,module)
     result=unittest.TextTestRunner(verbosity=2,resultclass=GateResult).run(suite)
-    report=dict(module=module,**summarize(result))
+    report=dict(module=module,**summarize(result),**provenance)
+    report["accepted"]=report["accepted"] and bool(provenance["owned_test_ids"])
     publish(destination,report)
     return 0 if report["accepted"] else 1
 
@@ -159,7 +177,7 @@ def main():
     if a.expected_head is None:p.error("--expected-head required")
     verify_checkout(root,a.expected_head)
     selected=GROUPS if a.group=="all" else {a.group:GROUPS[a.group]}
-    report=dict(format="fede_native_acceptance_gate/v2", commit=a.expected_head,
+    report=dict(format="fede_native_acceptance_gate/v3", commit=a.expected_head,
                 python=platform.python_version(), platform=platform.system(),
                 groups={}, requested_group=a.group, selected_groups_passed=False, checkout_clean_after=False, accepted=False,
                 source_methodology_certified=False, broker_authenticated=False,
