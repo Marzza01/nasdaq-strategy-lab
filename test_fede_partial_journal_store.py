@@ -31,6 +31,34 @@ class PartialJournalTests(unittest.TestCase):
             self.assertEqual(s.history("partial-1"),[a,b]);r=s.inventory()
             self.assertEqual(r["v1_latest"],[self.anchor]);self.assertEqual(r["partial_latest"],[b]);self.assertFalse(r["combined_pnl_computed"])
         self.assertEqual(before,self.v1.read_bytes())
+    def test_saved_break_even_export_and_reopen(self):
+        import json
+        from fede_saved_fifo_break_even import from_store,export
+        v1_before=self.v1.read_bytes()
+        dest=self.p.with_name("break-even.json")
+        with PartialJournal(self.p,self.v1) as s:
+            a=s.save(record=self.q,expected_revision=0)
+            before=s.inventory()
+            args=dict(journal=s,trade_id="partial-1",row_hash=a["row_hash"])
+            r=export(**args,destination=dest)
+            self.assertEqual(json.loads(dest.read_bytes()),r)
+            self.assertEqual(r["comparison"]["weighted_entry_ticks_exact"],"404")
+            self.assertEqual(r["fill_accounting_sha256"],a["review"]["fill_review"]["payload_sha256"])
+            self.assertIsNone(r["current_broker_stop_ticks"])
+            self.assertFalse(r["execution_authorized"])
+            with self.assertRaises(FileExistsError):export(**args,destination=dest)
+            self.assertEqual(s.inventory(),before)
+        with PartialJournal(self.p,self.v1) as s:
+            self.assertEqual(from_store(journal=s,trade_id="partial-1",row_hash=a["row_hash"]),r)
+            self.q["events"].append(event(5,"exit",104,1))
+            b=s.save(record=self.q,expected_revision=1,revision_reason="additional fill")
+            with self.assertRaisesRegex(ValueError,"stale"):
+                from_store(journal=s,trade_id="partial-1",row_hash=a["row_hash"])
+            flat=from_store(journal=s,trade_id="partial-1",row_hash=b["row_hash"])
+            self.assertIsNone(flat["comparison"]["residual"])
+            self.assertFalse(flat["slot_released_by_exit"])
+        self.assertEqual(self.v1.read_bytes(),v1_before)
+
     def test_conflicts_and_atomicity(self):
         with PartialJournal(self.p,self.v1) as s:
             s.save(record=self.q,expected_revision=0)
