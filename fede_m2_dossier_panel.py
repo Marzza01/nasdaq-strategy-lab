@@ -27,6 +27,24 @@ class M2Panel:
         a=ttk.Frame(page);a.pack(fill="x",pady=6)
         for label,fn in (("Exportar revision",self.export),("Exportar lista",self.export_list),("Respaldar",self.backup),("Verificar",self.verify),("Restaurar",self.restore)):
             ttk.Button(a,text=label,command=lambda f=fn:ui.attempt(f)).pack(side="left",padx=2)
+        a=ttk.Frame(page);a.pack(fill="x",pady=4)
+        for label,fn in (("Comparar TP",self.show_target_offset),("Exportar comparacion TP",self.export_target_offset)):
+            ttk.Button(a,text=label,command=lambda f=fn:ui.attempt(f)).pack(side="left",padx=2)
+    def show_target_offset(self):
+        from fede_m23_target_offset_review import from_store
+        self.ui.put(self.output,"")
+        db=self.require();row=self.choice.get()
+        if not row:raise ValueError("Seleccione revision "+self.model)
+        with self.store_type(db) as s:r=from_store(model=self.model,store=s,row_hash=row)
+        return self.display(r)
+    def export_target_offset(self):
+        from fede_m23_target_offset_review import export
+        db=self.require();row=self.choice.get()
+        if not row:raise ValueError("Seleccione revision "+self.model)
+        p=filedialog.asksaveasfilename(parent=self.ui.root,defaultextension=".json",filetypes=[("JSON","*.json")])
+        if not p:return
+        if self.path!=db or self.choice.get()!=row:raise ValueError("La seleccion cambio; revise de nuevo")
+        with self.store_type(db) as s:return export(model=self.model,store=s,row_hash=row,destination=p)
     def display(self,x):
         import json
         self.ui.put(self.output,json.dumps(x,ensure_ascii=False,indent=2));return x
