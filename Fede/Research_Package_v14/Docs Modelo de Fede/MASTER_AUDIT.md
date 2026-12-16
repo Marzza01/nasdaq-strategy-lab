@@ -1,3 +1,5 @@
+> **Actualización 2026-12-16 — estado vigente:** consultar la [matriz maestra v235](Fede_Methodology_Status_Matrix_v235_2026-12-16.md). El contenido que sigue es una fotografía histórica de diciembre 7; en particular, la incertidumbre AM/PM de Asia descrita allí fue superada por la adjudicación horaria documentada en v234. El estado de integración y los bloqueos actuales se rigen por la matriz vigente. No se modifica retrospectivamente el texto histórico ni se habilita ejecución.
+
 > Estado vigente 2026-12-07: corpus de captions 50/50 archivado; Day15 y Day19 revisados; Day17 con auditor?a ASR preliminar; Day38 con revisi?n de fuente completa (hist?rico 2025) y adjudicaci?n visual pendiente. Las reglas hist?ricas siguen separadas de la estrategia definitiva 2026.
 
 # Fede — auditoría maestra consolidada
