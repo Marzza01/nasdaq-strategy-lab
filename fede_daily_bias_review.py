@@ -188,6 +188,8 @@ def build_daily_bias_review_manifest(
         raise ValueError("duplicate daily_context trading_date")
     if source.duplicated(["trading_date", "window"]).any():
         raise ValueError("duplicate trading_date/window snapshot")
+    if source["window"].isna().any():
+        raise ValueError("strategy window cannot be missing")
     invalid_windows = sorted(set(source["window"].dropna()) - set(WINDOWS))
     if invalid_windows:
         raise ValueError(f"unsupported strategy windows: {invalid_windows}")
