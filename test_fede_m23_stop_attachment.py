@@ -4,9 +4,12 @@ from datetime import timedelta
 from fede_m23_stop_attachment import project
 from fede_stop_reference_review import digest
 from test_fede_stop_reference_review import fixture, ORIGIN
+from test_fede_m23_stop_native_binding import fixture as native_fixture
 
 
 def case(model, side, cadence, v2=False):
+    if v2:
+        return native_fixture(side, cadence)
     q = fixture(side, cadence, 6)
     def raw(rows):
         return [dict(timestamp=b['timestamp'].isoformat(), **{k:b[k]/4 for k in ('open','high','low','close')}) for b in rows]
