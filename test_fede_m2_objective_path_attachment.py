@@ -97,11 +97,22 @@ class M2PathAttachmentTests(unittest.TestCase):
                 self.assertEqual(json.loads(out.read_bytes()),x)
                 self.assertEqual(x["paths"],self.bound()[1]["paths"])
                 with self.assertRaises(FileExistsError):export(store=s,row_hash=b["row_hash"],destination=out)
+                from fede_m23_target_offset_review import from_store as offset_from_store, export as offset_export, review as offset_review
+                offset_path=p/"offset.json"
+                offset=offset_export(model="M2",store=s,row_hash=b["row_hash"],destination=offset_path)
+                self.assertEqual(json.loads(offset_path.read_bytes()),offset)
+                self.assertEqual(offset["comparisons"],offset_review(x)["comparisons"])
+                self.assertEqual(offset["attachment_sha256"],x["attachment_sha256"])
+                self.assertEqual(offset["dossier_revision"],2)
+                self.assertFalse(offset["execution_authorized"])
+                with self.assertRaises(FileExistsError):
+                    offset_export(model="M2",store=s,row_hash=b["row_hash"],destination=offset_path)
                 self.assertEqual(s.history(),before)
             m=backup(db,arc);self.assertEqual(verify_archive(arc),m)
             restore(arc,p/"restored.db")
             with M2Store(p/"restored.db") as s:
                 self.assertEqual(s.history(),before)
                 self.assertEqual(from_store(store=s,row_hash=b["row_hash"]),x)
+                self.assertEqual(offset_from_store(model="M2",store=s,row_hash=b["row_hash"]),offset)
 
 if __name__=="__main__":unittest.main()
