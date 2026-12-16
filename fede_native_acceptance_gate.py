@@ -1,0 +1,135 @@
+"""Sequential native acceptance of the five Fede research capabilities.
+
+Run in a clean checkout with installed dependencies and a graphical display:
+  python -I -B fede_native_acceptance_gate.py --expected-head FULL_SHA --output /outside/repo/result.json
+No install, download, order execution, CI dispatch or source certification.
+"""
+import argparse
+import json
+import platform
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+GROUPS = {
+    "blocks": (
+        "test_fede_block_selection_replay", "test_fede_m1_block_replay_binding",
+        "test_fede_m1_integrated_review", "test_fede_m1_block_sqlite",
+    ),
+    "take_profit": (
+        "test_fede_m1_objective_path_attachment", "test_fede_m2_objective_path_attachment",
+        "test_fede_m3_objective_path_attachment", "test_fede_m1_target_offset_review",
+        "test_fede_m1_target_offset_integrity", "test_fede_m1_tp_sqlite",
+        "test_fede_m23_target_offset_review", "test_fede_m23_target_offset_integrity",
+        "test_fede_m23_tp_sqlite",
+    ),
+    "stop_loss": (
+        "test_fede_2026_m1_objective_risk_binding", "test_fede_stop_reference_review",
+        "test_fede_m1_stop_attachment", "test_fede_m1_stop_sqlite",
+        "test_fede_m23_stop_attachment", "test_fede_m23_stop_native_binding",
+        "test_fede_m23_stop_sqlite",
+    ),
+    "break_even": (
+        "test_fede_mnq_position_economics", "test_fede_mnq_break_even_review",
+        "test_fede_mnq_fifo_break_even", "test_fede_saved_fifo_break_even",
+        "test_fede_partial_journal_store", "test_fede_partial_be_panel",
+    ),
+    "multi_order_risk": (
+        "test_fede_mnq_multi_order_risk", "test_fede_saved_multi_order_risk",
+        "test_fede_partial_multi_risk_panel",
+    ),
+}
+
+
+def git(root, *args):
+    return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+
+
+def verify_checkout(root, expected_head):
+    if len(expected_head) != 40 or any(c not in "0123456789abcdef" for c in expected_head):
+        raise ValueError("Explicit full lowercase commit SHA required")
+    if Path(git(root, "rev-parse", "--show-toplevel")).resolve() != root:
+        raise ValueError("Run from the repository root")
+    if git(root, "rev-parse", "HEAD") != expected_head:
+        raise ValueError("Checkout HEAD differs from expected commit")
+    if git(root, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("Clean checkout required")
+
+
+class GateResult(unittest.TextTestResult):
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.passed=0
+
+    def addSuccess(self,test):
+        super().addSuccess(test)
+        self.passed+=1
+
+
+def summarize(result):
+    counts = dict(tests=result.testsRun, failures=len(result.failures), errors=len(result.errors),
+                  skipped=len(result.skipped), expected_failures=len(result.expectedFailures),
+                  unexpected_successes=len(result.unexpectedSuccesses))
+    # Failure/skip counts are events; one method can have multiple failed subtests.
+    counts["passed"] = result.passed
+    counts["accepted"] = counts["tests"] > 0 and counts["passed"] == counts["tests"] and result.wasSuccessful() and not any(counts[k] for k in ("skipped","expected_failures"))
+    return counts
+
+
+def run_groups(root, groups=GROUPS):
+    tracked=set(git(root, "ls-files").splitlines())
+    for modules in groups.values():
+        if not modules or any(m+".py" not in tracked or not (root/(m+".py")).is_file() for m in modules):
+            raise ValueError("Required tracked test module missing")
+    results={}
+    for name, modules in groups.items():
+        print("\n===", name, "===", flush=True)
+        by_module={}
+        for module in modules:
+            suite=unittest.TestLoader().loadTestsFromName(module)
+            result=unittest.TextTestRunner(verbosity=2,resultclass=GateResult).run(suite)
+            by_module[module]=summarize(result)
+        results[name]=dict(modules=by_module, accepted=all(r["accepted"] for r in by_module.values()))
+    return results
+
+
+def publish(destination, report):
+    with destination.open("x", encoding="utf-8", newline="\n") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
+        f.write("\n")
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--expected-head", required=True)
+    p.add_argument("--output", type=Path, required=True)
+    a=p.parse_args()
+    root=Path(__file__).resolve().parent
+    destination=a.output.resolve()
+    if not sys.flags.isolated or not sys.dont_write_bytecode:
+        p.error("Use python -I -B")
+    if destination.is_relative_to(root) or destination.exists() or not destination.parent.is_dir():
+        p.error("Output must be a new file outside the checkout, in an existing directory")
+    verify_checkout(root,a.expected_head)
+    sys.path.insert(0,str(root))
+    report=dict(format="fede_native_acceptance_gate/v1", commit=a.expected_head,
+                python=platform.python_version(), platform=platform.system(),
+                groups={}, checkout_clean_after=False, accepted=False,
+                source_methodology_certified=False, broker_authenticated=False,
+                execution_authorized=False)
+    try:
+        report["groups"]=run_groups(root)
+        verify_checkout(root,a.expected_head)
+        report["checkout_clean_after"]=True
+        report["accepted"]=all(r["accepted"] for r in report["groups"].values()) and set(report["groups"])==set(GROUPS)
+    except Exception as exc:
+        report["gate_error_type"]=type(exc).__name__
+        print(f"Acceptance gate interrupted: {exc}", file=sys.stderr)
+    publish(destination,report)
+    print("Acceptance:", "PASS" if report["accepted"] else "NOT ACCEPTED")
+    return 0 if report["accepted"] else 1
+
+
+if __name__=="__main__":
+    raise SystemExit(main())
