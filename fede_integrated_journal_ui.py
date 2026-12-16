@@ -69,7 +69,7 @@ class IntegratedJournalUI(ReviewJournalUI):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
         self.m1_poi_state=None
         actions=ttk.Frame(page);actions.pack(fill="x",pady=4)
-        for label,fn in (("Revisar POI local",lambda:self.import_m1_poi(False)),("Revisar POI historico",lambda:self.import_m1_poi(True)),("Exportar revision POI",self.export_m1_poi)):
+        for label,fn in (("Revisar POI local",lambda:self.import_m1_poi(False)),("Revisar POI historico",lambda:self.import_m1_poi(True)),("Exportar revision POI",self.export_m1_poi),("Cronologia bloques",self.show_m1_block_replay)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
         ttk.Label(page,text="Seleccione el expediente y aporte la seleccion JSON. Exportaciones privadas, no cifradas.",wraplength=850).pack(anchor="w")
         self.m1_choice=tk.StringVar(root)
@@ -255,6 +255,14 @@ class IntegratedJournalUI(ReviewJournalUI):
         path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
         if path:
             with open_pair(*self.m1_pair) as e:return export(e,self.m1_choice.get(),path)
+
+    def show_m1_block_replay(self):
+        self.invalidate_m1_poi()
+        self.put(self.m1_output,"")
+        from fede_m1_review_workflow import open_pair,read_block_replay
+        if self.m1_pair is None or not self.m1_choice.get():raise ValueError("Seleccione un expediente guardado")
+        with open_pair(*self.m1_pair) as e:r=read_block_replay(e,self.m1_choice.get())
+        self.put(self.m1_output,pretty(r));return r
 
     def invalidate_m1_poi(self):
         self.m1_poi_state=None
