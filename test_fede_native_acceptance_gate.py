@@ -2,11 +2,12 @@
 import io
 import json
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
-from fede_native_acceptance_gate import git, verify_checkout, summarize, run_groups, publish, GateResult
+from fede_native_acceptance_gate import git, verify_checkout, summarize, run_groups, publish, GateResult, GROUPS
 
 
 class GateTests(unittest.TestCase):
@@ -54,6 +55,52 @@ class GateTests(unittest.TestCase):
             (root/'untracked.txt').unlink()
             (root/'test_fixture.py').write_text('changed',encoding='utf-8')
             with self.assertRaisesRegex(ValueError,'Clean checkout'):verify_checkout(root,head)
+
+    def test_process_isolation_and_crash(self):
+        with TemporaryDirectory() as td:
+            root=Path(td).resolve()
+            subprocess.run(['git','init','-q',str(root)],check=True)
+            script=Path(__file__).with_name('fede_native_acceptance_gate.py')
+            (root/script.name).write_bytes(script.read_bytes())
+            modules={
+                'test_a':'import unittest, builtins\nclass T(unittest.TestCase):\n def test_a(self): builtins.fede_gate_marker=True\n',
+                'test_b':'import unittest, builtins\nclass T(unittest.TestCase):\n def test_b(self): self.assertFalse(hasattr(builtins,"fede_gate_marker"))\n',
+                'test_crash':'import os\nos._exit(7)\n',
+                'test_skip':'import unittest\nclass T(unittest.TestCase):\n @unittest.skip("fixture")\n def test_skip(self): pass\n',
+                'test_dirty':'import unittest\nfrom pathlib import Path\nclass T(unittest.TestCase):\n def test_dirty(self): Path("untracked.txt").touch()\n',
+            }
+            for name,body in modules.items():(root/(name+'.py')).write_text(body,encoding='utf-8')
+            git(root,'add','.')
+            git(root,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','fixture')
+            head=git(root,'rev-parse','HEAD')
+            r=run_groups(root,{'fixture':('test_a','test_b','test_crash','test_skip')},expected_head=head)['fixture']
+            self.assertFalse(r['accepted'])
+            self.assertTrue(r['modules']['test_a']['accepted']);self.assertTrue(r['modules']['test_b']['accepted'])
+            self.assertEqual(r['modules']['test_crash']['worker_returncode'],7)
+            self.assertTrue(r['modules']['test_crash']['worker_result_missing'])
+            self.assertFalse(r['modules']['test_skip']['accepted'])
+            partial={}
+            with self.assertRaisesRegex(ValueError,'Clean checkout'):
+                run_groups(root,{'fixture':('test_a','test_dirty','test_b')},expected_head=head,results=partial)
+            self.assertEqual(set(partial['fixture']['modules']),{'test_a','test_dirty'})
+            self.assertFalse(partial['fixture']['accepted'])
+
+    def test_selected_group_is_not_full_acceptance(self):
+        with TemporaryDirectory() as td:
+            base=Path(td).resolve();root=base/'repo';root.mkdir()
+            subprocess.run(['git','init','-q',str(root)],check=True)
+            script=Path(__file__).with_name('fede_native_acceptance_gate.py')
+            (root/script.name).write_bytes(script.read_bytes())
+            for module in GROUPS['blocks']:
+                (root/(module+'.py')).write_text('import unittest\nclass T(unittest.TestCase):\n def test_ok(self): pass\n',encoding='utf-8')
+            git(root,'add','.')
+            git(root,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','fixture')
+            out=base/'report.json'
+            r=subprocess.run([sys.executable,'-I','-B',str(root/script.name),'--expected-head',git(root,'rev-parse','HEAD'),'--group','blocks','--output',str(out)],cwd=root,capture_output=True,text=True)
+            self.assertEqual(r.returncode,0,r.stderr)
+            report=json.loads(out.read_text(encoding='utf-8'))
+            self.assertTrue(report['selected_groups_passed']);self.assertFalse(report['accepted'])
+            self.assertTrue(report['checkout_clean_after']);self.assertEqual(set(report['groups']),{'blocks'})
 
     def test_exclusive_report(self):
         with TemporaryDirectory() as td:
