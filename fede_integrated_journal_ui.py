@@ -71,6 +71,9 @@ class IntegratedJournalUI(ReviewJournalUI):
         actions=ttk.Frame(page);actions.pack(fill="x",pady=4)
         for label,fn in (("Revisar POI local",lambda:self.import_m1_poi(False)),("Revisar POI historico",lambda:self.import_m1_poi(True)),("Exportar revision POI",self.export_m1_poi),("Cronologia bloques",self.show_m1_block_replay)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+        actions=ttk.Frame(page);actions.pack(fill="x",pady=4)
+        for label,fn in (("Objetivos TP",self.show_m1_objectives),("Comparar TP",self.review_m1_target_offset),("Exportar comparacion TP",self.export_m1_target_offset)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
         ttk.Label(page,text="Seleccione el expediente y aporte la seleccion JSON. Exportaciones privadas, no cifradas.",wraplength=850).pack(anchor="w")
         self.m1_choice=tk.StringVar(root)
         self.m1_box=ttk.Combobox(page,textvariable=self.m1_choice,state="readonly");self.m1_box.pack(fill="x")
@@ -263,6 +266,33 @@ class IntegratedJournalUI(ReviewJournalUI):
         if self.m1_pair is None or not self.m1_choice.get():raise ValueError("Seleccione un expediente guardado")
         with open_pair(*self.m1_pair) as e:r=read_block_replay(e,self.m1_choice.get())
         self.put(self.m1_output,pretty(r));return r
+
+    def show_m1_objectives(self):
+        from fede_m1_review_workflow import open_pair,list_objectives
+        self.invalidate_m1_poi();self.put(self.m1_output,"")
+        if self.m1_pair is None:raise ValueError("Abra un par M1 primero")
+        with open_pair(*self.m1_pair) as e:r=list_objectives(e)
+        self.put(self.m1_output,pretty(r));return r
+
+    def review_m1_target_offset(self):
+        from fede_m1_review_workflow import open_pair
+        from fede_m1_target_offset_review import from_store
+        if self.m1_pair is None:raise ValueError("Abra un par M1 primero")
+        row=simpledialog.askstring("Comparar TP","Identificador de fila del objetivo (catalogo Objetivos TP)",parent=self.root)
+        if not row:return
+        self.invalidate_m1_poi();self.put(self.m1_output,"")
+        with open_pair(*self.m1_pair) as e:r=from_store(store=e,row_hash=row.strip())
+        self.put(self.m1_output,pretty(r));return r
+
+    def export_m1_target_offset(self):
+        from fede_m1_review_workflow import open_pair
+        from fede_m1_target_offset_review import export
+        if self.m1_pair is None:raise ValueError("Abra un par M1 primero")
+        row=simpledialog.askstring("Exportar comparacion TP","Identificador de fila del objetivo (catalogo Objetivos TP)",parent=self.root)
+        if not row:return
+        path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
+        if not path:return
+        with open_pair(*self.m1_pair) as e:return export(store=e,row_hash=row.strip(),destination=path)
 
     def invalidate_m1_poi(self):
         self.m1_poi_state=None
