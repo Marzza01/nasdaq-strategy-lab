@@ -5,6 +5,59 @@ from fede_stop_reference_review import review, clock, digest
 from fede_day17_19_execution_review import ticks
 
 
+
+def native_binding(request, sequence, economic, decision, basecut):
+    """Reconcile the complete native prefix even for a minute-based stop."""
+    q = request["review"]
+    tape = q.get("tape")
+    if not isinstance(tape, dict) or set(tape) != {"feed_id", "provenance", "bars"}:
+        raise ValueError("Half-minute decision requires supplied native tape")
+    if (not isinstance(tape["feed_id"], str) or not tape["feed_id"].strip() or
+            tape["feed_id"] != request.get("feed_id") or
+            tape["provenance"] not in ("declared_observed_30s", "synthetic_test")):
+        raise ValueError("Native tape identity mismatch")
+    if (sequence.get("format") != "fede_august_m3_sequence/v2" or
+            sequence.get("cut") != decision.isoformat() or sequence.get("completed_minute_cut") != basecut.isoformat()):
+        raise ValueError("Half-minute sequence cutoff mismatch")
+    minute, rows = q["bars"], tape["bars"]
+    if not isinstance(minute, list) or not minute or not isinstance(rows, list) or len(rows) != 2*len(minute)+1:
+        raise ValueError("Native prefix length mismatch")
+    origin = clock(datetime.fromisoformat(minute[0]["timestamp"]))
+    step = timedelta(seconds=30)
+    if origin.microsecond or origin.second or origin + len(rows)*step != decision:
+        raise ValueError("Native prefix cutoff mismatch")
+    def normalize(row, expected):
+        if set(row) != {"timestamp", "open", "high", "low", "close"} or clock(datetime.fromisoformat(row["timestamp"])) != expected:
+            raise ValueError("Native prefix chronology or schema mismatch")
+        b = {k:ticks(row[k]) for k in ("open","high","low","close")}
+        if not b["low"] <= min(b["open"],b["close"]) <= max(b["open"],b["close"]) <= b["high"]:
+            raise ValueError("Native prefix OHLC mismatch")
+        return b
+    native = [normalize(b, origin+i*step) for i,b in enumerate(rows)]
+    for i,b in enumerate(minute):
+        m = normalize(b, origin+2*i*step)
+        a,z = native[2*i:2*i+2]
+        if m != dict(open=a["open"], high=max(a["high"],z["high"]), low=min(a["low"],z["low"]), close=z["close"]):
+            raise ValueError("Native prefix does not reconcile to completed minutes")
+    from fede_2026_bound_context_review import digest as source_digest
+    if source_digest({k:v for k,v in sequence.items() if k != "review_sha256"}) != sequence.get("review_sha256"):
+        raise ValueError("Native sequence hash mismatch")
+    # The sequence producer hashes UTC clocks and integer OHLC ticks.
+    h = source_digest(dict(origin=origin.isoformat(),cut=decision.isoformat(),bars=native))
+    trigger = sequence.get("trigger")
+    if (not isinstance(trigger, dict) or trigger.get("prefix_sha256") != h or economic.get("trigger_prefix_sha256") != h or
+            trigger.get("feed_id") != tape["feed_id"] or trigger.get("provenance") != tape["provenance"]):
+        raise ValueError("Native prefix binding mismatch")
+    if (trigger.get("minute_ohlc_reconciled") is not True or type(trigger.get("reconciled_complete_minutes")) is not int or
+            trigger.get("reconciled_complete_minutes") != len(minute) or
+            trigger.get("trailing_half_independently_reconciled") is not False or economic.get("trailing_half_independently_reconciled") is not False or
+            economic.get("stop_cadence_is_reviewer_choice") is not True):
+        raise ValueError("Native reconciliation status mismatch")
+    return dict(native_prefix_sha256=h, native_feed_id=tape["feed_id"], native_provenance=tape["provenance"],
+                reconciled_complete_minutes=len(minute), trailing_half_independently_reconciled=False,
+                stop_cadence_is_reviewer_choice=True)
+
+
 def project(*, model, request, result):
     """Diagnostic on supplied snapshot; only from_store verifies replay."""
     if model not in ("M2", "M3"):
@@ -38,6 +91,7 @@ def project(*, model, request, result):
         raise ValueError("Invalid stop cadence")
     if cadence == 30 and (not v2 or q.get("tape") is None):
         raise ValueError("30s stop requires supplied native tape")
+    native = native_binding(request, result["sequence"], e, decision, basecut) if v2 else None
     raw = q["tape"]["bars"] if cadence == 30 else q["bars"]
     bars = [dict(timestamp=clock(datetime.fromisoformat(b["timestamp"])),
                  **{k:ticks(b[k]) for k in ("open","high","low","close")}) for b in raw]
@@ -62,6 +116,8 @@ def project(*, model, request, result):
         tape_provenance=q["tape"]["provenance"] if cadence==30 else None,
         persisted_record_verified=False, provider_authenticated=False,
         source_stop_rule_confirmed=False, stop_fill_confirmed=False, execution_authorized=False)
+    if v2:
+        body.update(native_decision_evidence=native, chronology_selection_is_observation_boundary=selected!=decision)
     return dict(body, attachment_sha256=digest(body))
 
 
