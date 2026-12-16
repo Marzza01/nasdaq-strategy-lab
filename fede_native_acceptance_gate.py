@@ -16,7 +16,9 @@ from tempfile import TemporaryDirectory
 
 GROUPS = {
     "blocks": (
-        "test_fede_block_selection_replay", "test_fede_m1_block_replay_binding",
+        "test_fede_block_geometry_tool", "test_fede_block_selection_replay",
+        "test_fede_block_replay_cli", "test_fede_m1_block_workflow",
+        "test_fede_m1_block_replay_binding",
         "test_fede_m1_integrated_review", "test_fede_m1_block_sqlite",
     ),
     "take_profit": (
@@ -24,22 +26,28 @@ GROUPS = {
         "test_fede_m3_objective_path_attachment", "test_fede_m1_target_offset_review",
         "test_fede_m1_target_offset_integrity", "test_fede_m1_tp_sqlite",
         "test_fede_m23_target_offset_review", "test_fede_m23_target_offset_integrity",
-        "test_fede_m23_tp_sqlite",
+        "test_fede_m23_tp_sqlite", "test_fede_m1_target_offset_cli",
+        "test_fede_m1_target_offset_store", "test_fede_m1_target_offset_ui",
+        "test_fede_m23_target_offset_store", "test_fede_m23_target_offset_panel",
     ),
     "stop_loss": (
         "test_fede_2026_m1_objective_risk_binding", "test_fede_stop_reference_review",
         "test_fede_m1_stop_attachment", "test_fede_m1_stop_sqlite",
         "test_fede_m23_stop_attachment", "test_fede_m23_stop_native_binding",
-        "test_fede_m23_stop_sqlite",
+        "test_fede_m23_stop_sqlite", "test_fede_2026_m1_stop_geometry",
+        "test_fede_m2_economic418", "test_fede_m3_economic421",
+        "test_fede_m3_half_economic435", "test_fede_stop_panel_routing",
     ),
     "break_even": (
         "test_fede_mnq_position_economics", "test_fede_mnq_break_even_review",
         "test_fede_mnq_fifo_break_even", "test_fede_saved_fifo_break_even",
         "test_fede_partial_journal_store", "test_fede_partial_be_panel",
+        "test_fede_partial_entry_review", "test_fede_mnq_risk_arithmetic",
     ),
     "multi_order_risk": (
         "test_fede_mnq_multi_order_risk", "test_fede_saved_multi_order_risk",
-        "test_fede_partial_multi_risk_panel",
+        "test_fede_partial_multi_risk_panel", "test_fede_2026_session_budget_review",
+        "test_fede_2026_partial_budget_review", "test_fede_partial_journal_lifecycle",
     ),
 }
 
