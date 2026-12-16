@@ -9,6 +9,7 @@ from fede_2026_model_review_contract import bound_minute_prefix
 from fede_2026_position_management_review import utc
 from fede_historical_target_path_review import normalize,project,path_view
 from fede_local_journal_store import digest,canonical
+from fede_2026_bound_context_review import digest as source_digest
 from fede_day17_19_execution_review import ticks
 from fede_2026_opportunity_ledger_review import ident
 
@@ -16,7 +17,7 @@ def review(*,objective_binding_sha256,output,prefix_rows,record_id,context_packe
     base=review_objective_risk(output=output,prefix_rows=prefix_rows,record_id=record_id,
         context_packet=context_packet,plan=plan,selection=selection,htf_history=htf_history)
     d=base["objective_declaration"]
-    if objective_binding_sha256!=base["objective_declaration_sha256"] or digest(d)!=objective_binding_sha256:
+    if objective_binding_sha256!=base["objective_declaration_sha256"] or source_digest(d)!=objective_binding_sha256:
         raise ValueError("Objective declaration binding mismatch")
     p=output["payload"];cut=utc(datetime.fromisoformat(p["cut"]))
     if utc(datetime.fromisoformat(d["known_at"]))!=cut:
