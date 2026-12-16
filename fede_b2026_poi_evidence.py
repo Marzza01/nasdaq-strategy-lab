@@ -24,6 +24,8 @@ def select_history(minute, day, cutoff):
     for key, bars in selected.groupby("trading_date", sort=True):
         start = session_open_for(pd.Timestamp(key).date())
         end = cutoff if str(key) == day else bars.index[-1] + pd.Timedelta(minutes=1)
+        start = pd.Timestamp(start).tz_convert(bars.index.tz)
+        end = pd.Timestamp(end).tz_convert(bars.index.tz)
         expected = pd.date_range(start, end, freq="min", inclusive="left")
         if not bars.index.equals(expected):
             raise ValueError(f"{key}: incomplete observed minute sequence")
