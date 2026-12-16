@@ -41,5 +41,19 @@ class EconomicTests(unittest.TestCase):
                 self.assertNotIn("economic",a["result"])
                 b=s.save(dict(dossier_id="case",expected_head=a["row_hash"],request=q))
                 self.assertIn("economic",b["result"]);self.assertEqual(s.history(),[a,b])
+                from fede_m23_stop_attachment import from_store as stop_review, export as stop_export
+                import json
+                with self.assertRaisesRegex(ValueError,"economics required"):
+                    stop_review(model="M2",store=s,row_hash=a["row_hash"])
+                stop_path=Path(d)/"stop.json"
+                stop=stop_export(model="M2",store=s,row_hash=b["row_hash"],destination=stop_path)
+                self.assertEqual(json.loads(stop_path.read_bytes()),stop)
+                self.assertEqual(stop["chronology"]["stop_ticks"],b["result"]["economic"]["initial_stop_ticks"])
+                self.assertEqual(stop["economic_sha256"],b["result"]["economic"]["economic_sha256"])
+                self.assertTrue(stop["persisted_record_verified"])
+                self.assertFalse(stop["stop_fill_confirmed"])
+                with self.assertRaises(FileExistsError):
+                    stop_export(model="M2",store=s,row_hash=b["row_hash"],destination=stop_path)
+                self.assertEqual(s.history(),[a,b])
                 z=deepcopy(q);z["economic_plan"]["contracts"]=1
                 with self.assertRaisesRegex(ValueError,"Economic plan"):s.save(dict(dossier_id="case",expected_head=b["row_hash"],request=z))
