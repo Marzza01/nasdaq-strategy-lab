@@ -13,12 +13,12 @@ def digest(value):
 
 def compare(a, b, side, tfs, id_key):
     entry = a["anchor_ticks"]
-    if type(entry) is not int or b["anchor_ticks"] != entry:
+    if type(entry) is not int or entry <= 0 or type(b["anchor_ticks"]) is not int or b["anchor_ticks"] != entry:
         raise ValueError("Path anchors differ")
     for p in (a, b):
         t = p["target_ticks"]
-        if (type(t) is not int or side * (t-entry) <= 0 or
-                p["distance_ticks"] != side * (t-entry) or
+        if (type(t) is not int or t <= 0 or side * (t-entry) <= 0 or
+                type(p["distance_ticks"]) is not int or p["distance_ticks"] != side * (t-entry) or
                 p["status"] != "geometry_only" or set(p["timeframes"]) != set(tfs)):
             raise ValueError("Invalid forward path or timeframe inventory")
     offset = side * (b["target_ticks"]-a["target_ticks"])
@@ -29,6 +29,11 @@ def compare(a, b, side, tfs, id_key):
         out = {}
         for z in v["zones"]:
             key = z[id_key]
+            if not isinstance(key, str) or not key.strip():
+                raise ValueError("Invalid zone identity")
+            if (any(type(z[k]) is not int for k in ("lower_ticks", "upper_ticks", "path_overlap_ticks")) or
+                    not 0 < z["lower_ticks"] < z["upper_ticks"]):
+                raise ValueError("Invalid zone tick geometry")
             if key in out or width(z, target) <= 0 or width(z, target) != z["path_overlap_ticks"]:
                 raise ValueError("Invalid or duplicate zone overlap")
             out[key] = z
@@ -37,7 +42,7 @@ def compare(a, b, side, tfs, id_key):
     for tf in tfs:
         x, y = a["timeframes"][tf], b["timeframes"][tf]
         n = x["complete_bars"]
-        if (type(n) is not int or n < 0 or n != y["complete_bars"] or
+        if (type(n) is not int or n < 0 or type(y["complete_bars"]) is not int or n != y["complete_bars"] or
                 x["inventory_available"] is not (n >= 3) or y["inventory_available"] is not (n >= 3)):
             raise ValueError("Path coverage mismatch")
         if n < 3:
@@ -80,12 +85,12 @@ def review(attachment):
     tp = paths["entry_to_declared_tp"]
     if model == "M2":
         comparisons = {"final_reference":compare(paths["entry_to_reference"],tp,side,M2_TFS,"reference_id")}
-        if comparisons["final_reference"]["directional_offset_ticks"] != attachment["directional_offset_ticks"]:
+        if type(attachment["directional_offset_ticks"]) is not int or comparisons["final_reference"]["directional_offset_ticks"] != attachment["directional_offset_ticks"]:
             raise ValueError("Declared offset mismatch")
         unit, native = "minutes", None
     else:
         native = attachment["native_30s_available"]
-        if type(native) is not bool or attachment["observation_cadence_seconds"] != (30 if native else 60):
+        if type(native) is not bool or type(attachment["observation_cadence_seconds"]) is not int or attachment["observation_cadence_seconds"] != (30 if native else 60):
             raise ValueError("Observation cadence mismatch")
         if (attachment["native_prefix_sha256"] is not None) != native or attachment["partial_minute_used_for_formation"] is not False:
             raise ValueError("Invalid native prefix or formation scope")
@@ -94,6 +99,8 @@ def review(attachment):
         if side*(far["target_ticks"]-near["target_ticks"]) <= 0: raise ValueError("Invalid destination edge order")
         comparisons = {"destination_near":compare(near,tp,side,tfs,"zone_id"),
                        "destination_far":compare(far,tp,side,tfs,"zone_id")}
+        # The TP can end before both edges. Check those two paths directly as well.
+        compare(near,far,side,tfs,"zone_id")
         unit = "seconds"
     body = dict(format="fede_m23_target_offset_review/v1",model=model,attachment_sha256=attachment["attachment_sha256"],
                 request_sha256=attachment["request_sha256"],economic_sha256=attachment["economic_sha256"],
