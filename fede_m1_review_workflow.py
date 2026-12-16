@@ -28,10 +28,24 @@ def open_pair(observer_path,evidence_path,config,*,create=False):
 def save_review(store,packet):
     if set(packet)!={"observer_seq","observer_row_hash","expected_head","review_inputs"}:raise ValueError("Exact review request required")
     q=packet["review_inputs"]
-    allowed={"record_id","htf_history","context_packet","plan","selection","daily","nq","es","liquidity_poi","block_pivot_id","overlap_pair"}
+    allowed={"record_id","htf_history","context_packet","plan","selection","daily","nq","es","liquidity_poi","block_pivot_id","overlap_pair","block_selection_at"}
     if not isinstance(q,dict) or "record_id" not in q or not set(q)<=allowed:raise ValueError("Invalid review inputs")
+    if q.get("block_selection_at") is not None and q.get("block_pivot_id") is None:
+        raise ValueError("Block selection cutoff requires a pivot ID")
     return strict_json(canonical(store.save(kind="integrated_review",observer_seq=packet["observer_seq"],observer_row_hash=packet["observer_row_hash"],
                       expected_head=packet["expected_head"],**q)))
+
+
+def read_block_replay(store,row_hash):
+    """Read the saved chronology after the store reproduces its evidence history."""
+    matches=[r for r in store.history() if r["kind"]=="integrated_review" and r["row_hash"]==row_hash]
+    if len(matches)!=1:raise ValueError("Unknown saved review")
+    row=matches[0];result=row["result"]
+    replay=result["sections"].get("block_selection_replay")
+    if replay is None:raise ValueError("El expediente no contiene cronologia de bloques")
+    return dict(row_hash=row_hash,identity=result["identity"],
+                section_sha256=result["section_sha256"]["block_selection_replay"],
+                block_selection_replay=replay)
 
 def list_reviews(store):
     return [dict(seq=r["seq"],row_hash=r["row_hash"],record_id=r["result"]["identity"]["record_id"],
