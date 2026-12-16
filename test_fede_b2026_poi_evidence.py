@@ -85,3 +85,19 @@ class PoiEvidenceTests(unittest.TestCase):
                         completed_candles(candidate, tf)
             with self.subTest(timeframe=tf, case="valid_partial_tail"):
                 self.assertEqual(len(completed_candles(frame, tf)), 2)
+
+    def test_session_history_accepts_equivalent_aware_timezone_representations(self):
+        from zoneinfo import ZoneInfo
+        for day in ("2026-06-03", "2026-11-10"):
+            start = pd.Timestamp(day, tz=ZoneInfo("America/New_York")) - pd.Timedelta(hours=6)
+            ix = pd.date_range(start, periods=8, freq="min")
+            for index_tz in ("America/New_York", ZoneInfo("America/New_York"), "UTC"):
+                frame = pd.DataFrame({"trading_date": day}, index=ix.tz_convert(index_tz))
+                for cutoff_tz in ("America/New_York", ZoneInfo("America/New_York"), "UTC"):
+                    with self.subTest(day=day, index_tz=str(index_tz), cutoff_tz=str(cutoff_tz)):
+                        cutoff = ix[7].tz_convert(cutoff_tz)
+                        selected, dates = select_history(frame, day, cutoff)
+                        pd.testing.assert_frame_equal(selected, frame.iloc[:7])
+                        self.assertEqual(dates, [day])
+                        with self.assertRaisesRegex(ValueError, "incomplete"):
+                            select_history(frame.drop(frame.index[2]), day, cutoff)
