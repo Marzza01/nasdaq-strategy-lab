@@ -4,12 +4,14 @@ from fede_2026_bound_context_review import digest
 from fede_2026_model_review_contract import observer_m1_review,bound_minute_prefix
 from fede_2026_m1_abstention_review import review as abstention
 from fede_structure_liquidity_poi_tool import from_observer as structural,compare
-from fede_block_geometry_tool import block,overlap
+from fede_block_geometry_tool import block,overlap,block_at
 from fede_bias_htf_smt_tool import review as bias_local,from_observer as bias_history
 from fede_local_journal_store import encode
 
 def review(*,output,prefix_rows,record_id,htf_history=None,context_packet=None,plan=None,selection=None,
-           daily=None,nq=None,es=None,liquidity_poi=None,block_pivot_id=None,overlap_pair=None):
+           daily=None,nq=None,es=None,liquidity_poi=None,block_pivot_id=None,overlap_pair=None,block_selection_at=None):
+    if block_selection_at is not None and block_pivot_id is None:
+        raise ValueError("Block selection cutoff requires a pivot ID")
     # The legacy review independently validates the observer identity and flags.
     rows=observer_m1_review(output,prefix_rows=prefix_rows,htf_history=htf_history,
                            include_trigger_context=htf_history is not None)
@@ -31,7 +33,12 @@ def review(*,output,prefix_rows,record_id,htf_history=None,context_packet=None,p
     if liquidity_poi is not None:
         if set(liquidity_poi)!={"liquidity_id","poi_id"}:raise ValueError("Explicit liquidity/POI pair required")
         pair=compare(output=inv,**liquidity_poi)
-    if block_pivot_id is not None:zone=block(output=inv,bars=bars,pivot_id=block_pivot_id)
+    replay=None
+    if block_pivot_id is not None:
+        if block_selection_at is None:zone=block(output=inv,bars=bars,pivot_id=block_pivot_id)
+        else:
+            replay=block_at(output=inv,bars=bars,pivot_id=block_pivot_id,selection_at=block_selection_at)
+            zone=replay["at_review"]
     if overlap_pair is not None:
         if set(overlap_pair)!={"first_id","second_id"}:raise ValueError("Explicit FVG pair required")
         over=overlap(output=inv,bars=bars,**overlap_pair)
@@ -49,6 +56,7 @@ def review(*,output,prefix_rows,record_id,htf_history=None,context_packet=None,p
         if declaration['objective_declaration_sha256']!=decisions['objective_declaration_sha256']:raise ValueError('Objective review identity mismatch')
     sections=dict(core=core,structure=inv,bias_htf_smt=bias,liquidity_poi=pair,block_geometry=zone,
                   opposing_fvg_overlap=over,abstention=decisions,objective_risk=declaration)
+    if replay is not None:sections["block_selection_replay"]=replay
     sections=encode(sections)
     result=dict(format="fede_m1_integrated_review/v1",identity=identity,identity_sha256=digest(identity),
         sections=sections,section_sha256={k:digest(v) for k,v in sections.items()},
