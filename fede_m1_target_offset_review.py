@@ -23,26 +23,34 @@ def review(attachment):
         raise ValueError("Invalid direction")
     a, b = (attachment["paths"][key] for key in ("entry_to_reference", "entry_to_declared_tp"))
     entry = a["anchor_ticks"]
-    if type(entry) is not int or entry != b["anchor_ticks"]:
+    if type(entry) is not int or entry <= 0 or type(b["anchor_ticks"]) is not int or entry != b["anchor_ticks"]:
         raise ValueError("Path anchors differ")
     for path in (a, b):
         target = path["target_ticks"]
-        if (type(target) is not int or side * (target - entry) <= 0 or
-                path["distance_ticks"] != side * (target - entry) or
+        if (type(target) is not int or target <= 0 or side * (target - entry) <= 0 or
+                type(path["distance_ticks"]) is not int or path["distance_ticks"] != side * (target - entry) or
                 path["status"] != "geometry_only" or set(path["timeframes"]) != set(TFS)):
             raise ValueError("Invalid forward path")
     offset = side * (b["target_ticks"] - a["target_ticks"])
     if type(attachment["directional_offset_ticks"]) is not int or offset != attachment["directional_offset_ticks"]:
         raise ValueError("Target offset mismatch")
 
-    def zones(view, target):
+    def overlap(z, target):
         lo, hi = sorted((entry, target))
+        return max(0, min(hi, z["upper_ticks"]) - max(lo, z["lower_ticks"]))
+
+    def zones(view, target):
         out = {}
         for z in view["zones"]:
             rid = z["reference_id"]
+            if not isinstance(rid, str) or not rid.strip():
+                raise ValueError("Invalid path reference")
             if rid in out:
                 raise ValueError("Duplicate path reference")
-            width = min(hi, z["upper_ticks"]) - max(lo, z["lower_ticks"])
+            if (any(type(z[k]) is not int for k in ("lower_ticks", "upper_ticks", "path_overlap_ticks")) or
+                    not 0 < z["lower_ticks"] < z["upper_ticks"]):
+                raise ValueError("Invalid zone tick geometry")
+            width = overlap(z, target)
             if width <= 0 or width != z["path_overlap_ticks"]:
                 raise ValueError("Path overlap mismatch")
             out[rid] = z
@@ -51,8 +59,9 @@ def review(attachment):
     results = {}
     for tf in TFS:
         av, bv = a["timeframes"][tf], b["timeframes"][tf]
-        if (av["complete_bars"] != bv["complete_bars"] or
-                av["inventory_available"] is not bv["inventory_available"]):
+        n = av["complete_bars"]
+        if (type(n) is not int or n < 0 or type(bv["complete_bars"]) is not int or n != bv["complete_bars"] or
+                av["inventory_available"] is not (n >= 3) or bv["inventory_available"] is not (n >= 3)):
             raise ValueError("Path coverage mismatch")
         if av["inventory_available"] is False:
             if av["zones"] is not None or bv["zones"] is not None:
@@ -66,6 +75,10 @@ def review(attachment):
         added, removed = sorted(y.keys() - x.keys()), sorted(x.keys() - y.keys())
         if (offset >= 0 and removed) or (offset <= 0 and added):
             raise ValueError("Non-nested target paths")
+        for rid in sorted(x.keys() | y.keys()):
+            z = x[rid] if rid in x else y[rid]
+            if (rid in x) != (overlap(z, a["target_ticks"]) > 0) or (rid in y) != (overlap(z, b["target_ticks"]) > 0):
+                raise ValueError("Path membership mismatch")
         resized, unchanged = [], []
         for rid in sorted(x.keys() & y.keys()):
             before, after = x[rid], y[rid]
