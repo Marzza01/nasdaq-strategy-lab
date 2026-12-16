@@ -36,6 +36,8 @@ def completed_candles(minute, tf):
     """Aggregate session-anchored full-duration bars; discard any partial tail."""
     pieces = []
     for _, group in minute.groupby("trading_date", sort=True):
+        if len(group) and not group.index.equals(pd.date_range(group.index[0], periods=len(group), freq="min")):
+            raise ValueError("incomplete or unordered observed minute sequence in candle aggregation")
         n = len(group) // tf * tf
         if not n:
             continue

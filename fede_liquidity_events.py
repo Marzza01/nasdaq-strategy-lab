@@ -43,6 +43,8 @@ def scan_level_events(bars: pd.DataFrame, level_name: str, level_price: float) -
         return []
     level = float(level_price)
     ordered = bars.sort_values('timestamp_local').reset_index(drop=True)
+    if ordered['timestamp_local'].duplicated().any():
+        raise ValueError('duplicate bar starts in liquidity scan')
     events = []
     touched = False
     penetrated = False

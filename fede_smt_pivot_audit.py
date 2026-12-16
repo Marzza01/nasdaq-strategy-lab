@@ -12,6 +12,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
 import json
 from pathlib import Path
+from math import isfinite
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -68,6 +69,8 @@ def _validate_aligned_segment(
         if previous is not None and nt - previous != interval:
             raise ValueError(f"non-contiguous segment at bar {index}; split gaps before scanning")
         for symbol, bar in (("NQ", nq), ("ES", es)):
+            if not all(isfinite(float(bar[k])) for k in ("o", "h", "l", "c")):
+                raise ValueError(f"{symbol} non-finite OHLC at bar {index}")
             if not (float(bar["l"]) <= float(bar["o"]) <= float(bar["h"])):
                 raise ValueError(f"{symbol} invalid OHLC at bar {index}")
             if not (float(bar["l"]) <= float(bar["c"]) <= float(bar["h"])):

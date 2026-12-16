@@ -48,6 +48,18 @@ class FedeLiquidityEventTests(unittest.TestCase):
         self.assertEqual(events[-1]['bar_index'], 1)
         self.assertEqual(events[-1]['bars_since_penetration'], 1)
 
+    def test_duplicate_bar_starts_rejected(self):
+        timestamp = '2026-11-10T09:30:00-05:00'
+        for side, rows in (
+            ('high', [(99, 102, 98, 101), (101, 102, 98, 99)]),
+            ('low', [(101, 102, 98, 99), (99, 102, 98, 101)]),
+        ):
+            frame = bars([(timestamp, *row) for row in rows])
+            for candidate in (frame, frame.iloc[::-1], pd.concat([frame.iloc[:1], frame.iloc[:1]])):
+                with self.subTest(side=side):
+                    with self.assertRaisesRegex(ValueError, 'duplicate bar starts'):
+                        scan_level_events(candidate, 'prev_day_' + side, 100)
+
     def test_future_bar_does_not_change_prefix_events(self):
         frame = bars([
             ('2026-11-10T09:30:00-05:00', 99, 102, 98, 101),
