@@ -40,6 +40,7 @@ class IntegratedJournalUI(ReviewJournalUI):
         self.partial_summary=ttk.Label(page,text="Sin consulta.");self.partial_summary.pack(anchor="w")
         self.partial_text=self.text_panel(page,readonly=True)
         self.add_partial_be_actions(page)
+        self.add_partial_multi_risk_actions(page)
         actions=ttk.Frame(page);actions.pack(fill="x")
         for label,fn in (("Respaldo conjunto",self.backup_joint),("Verificar respaldo",self.verify_joint),("Restaurar a carpeta nueva",self.restore_joint)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
@@ -512,6 +513,60 @@ class IntegratedJournalUI(ReviewJournalUI):
         if self.partial_be_selection()!=selected:raise ValueError("La seleccion cambio; revise de nuevo")
         tid,row,_,_=selected
         with self.companion() as j:return export(journal=j,trade_id=tid,row_hash=row,destination=path)
+
+    def add_partial_multi_risk_actions(self,page):
+        actions=ttk.Frame(page);actions.pack(fill="x",pady=4)
+        for label,fn in (("Catalogo riesgo multiorden",self.show_partial_multi_risk_catalog),("Comparar riesgo multiorden",self.show_partial_multi_risk),("Exportar riesgo multiorden",self.export_partial_multi_risk)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+
+    def partial_multi_risk_context(self):
+        if self.partial_record is not None:raise ValueError("Guarde o descarte el borrador importado primero")
+        if not self.companion_path.is_file() or not self.legacy_path.is_file():raise ValueError("Diarios existentes requeridos")
+        return self.companion_path.resolve(),self.legacy_path.resolve()
+
+    def show_partial_multi_risk_catalog(self):
+        self.partial_multi_risk_context()
+        self.put(self.partial_text,"");self.partial_summary.configure(text="Sin catalogo valido.")
+        with self.companion() as j:rows=j.inventory()["partial_latest"]
+        groups={}
+        for row in rows:
+            q=row["input"];key=(q["day"],q["session"],q["as_of"])
+            groups.setdefault(key,[]).append(dict(trade_id=q["trade_id"],row_hash=row["row_hash"]))
+        r=dict(groups=[dict(day=d,session=s,as_of=c,selections=sorted(items,key=lambda x:x["trade_id"])) for (d,s,c),items in sorted(groups.items())],
+               selection_fields=["account_scope","scope_evidence_ref","as_of","selections"],
+               instructions="Prepare JSON con alcance y evidencia declarados, corte comun y al menos dos selecciones del mismo grupo. No combina diario principal.")
+        self.put(self.partial_text,pretty(r));self.partial_summary.configure(text="Catalogo de revisiones guardadas | Alcance de cuenta no autenticado")
+        return r
+
+    def choose_partial_multi_risk(self):
+        from fede_saved_multi_order_risk import read_selection
+        context=self.partial_multi_risk_context()
+        path=filedialog.askopenfilename(parent=self.root,filetypes=[("JSON","*.json")])
+        if not path:return None
+        if self.partial_multi_risk_context()!=context:raise ValueError("Los diarios cambiaron; revise de nuevo")
+        return context,read_selection(path)
+
+    def show_partial_multi_risk(self):
+        from fede_saved_multi_order_risk import from_store
+        self.partial_multi_risk_context()
+        self.put(self.partial_text,"");self.partial_summary.configure(text="Sin comparacion multiorden valida.")
+        chosen=self.choose_partial_multi_risk()
+        if chosen is None:return
+        context,packet=chosen
+        if self.partial_multi_risk_context()!=context:raise ValueError("Los diarios cambiaron; revise de nuevo")
+        with self.companion() as j:r=from_store(journal=j,**packet)
+        self.put(self.partial_text,pretty(r));self.partial_summary.configure(text="Riesgo hipotetico bruto | Subconjunto seleccionado | Sin ejecucion")
+        return r
+
+    def export_partial_multi_risk(self):
+        from fede_saved_multi_order_risk import export
+        chosen=self.choose_partial_multi_risk()
+        if chosen is None:return
+        context,packet=chosen
+        path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
+        if not path:return
+        if self.partial_multi_risk_context()!=context:raise ValueError("Los diarios cambiaron; revise de nuevo")
+        with self.companion() as j:return export(journal=j,**packet,destination=path)
 
     def backup_joint(self):
         path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".zip",filetypes=[("ZIP","*.zip")])
