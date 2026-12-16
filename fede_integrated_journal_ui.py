@@ -39,6 +39,7 @@ class IntegratedJournalUI(ReviewJournalUI):
             if i==0:self.partial_box=w;w.bind("<<ComboboxSelected>>",lambda e:self.attempt(self.show_history))
         self.partial_summary=ttk.Label(page,text="Sin consulta.");self.partial_summary.pack(anchor="w")
         self.partial_text=self.text_panel(page,readonly=True)
+        self.add_partial_be_actions(page)
         actions=ttk.Frame(page);actions.pack(fill="x")
         for label,fn in (("Respaldo conjunto",self.backup_joint),("Verificar respaldo",self.verify_joint),("Restaurar a carpeta nueva",self.restore_joint)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
@@ -481,6 +482,37 @@ class IntegratedJournalUI(ReviewJournalUI):
         with self.companion() as j:rows=j.history(tid)
         self.put(self.partial_text,pretty(rows))
         return rows
+    def add_partial_be_actions(self,page):
+        actions=ttk.Frame(page);actions.pack(fill="x",pady=4)
+        for label,fn in (("Comparar Break Even",self.show_partial_break_even),("Exportar Break Even",self.export_partial_break_even)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+
+    def partial_be_selection(self):
+        if self.partial_record is not None:raise ValueError("Guarde o descarte el borrador importado primero")
+        tid=self.partial_choice.get();row=self.partial_rows.get(tid)
+        if not row or not self.companion_path.is_file() or not self.legacy_path.is_file():
+            raise ValueError("Seleccione una operacion guardada; actualice la lista")
+        return tid,row["row_hash"],self.companion_path,self.legacy_path
+
+    def show_partial_break_even(self):
+        from fede_saved_fifo_break_even import from_store
+        if self.partial_record is not None:raise ValueError("Guarde o descarte el borrador importado primero")
+        self.put(self.partial_text,"");self.partial_summary.configure(text="Sin comparacion BE valida.")
+        tid,row,_,_=self.partial_be_selection()
+        with self.companion() as j:r=from_store(journal=j,trade_id=tid,row_hash=row)
+        self.put(self.partial_text,pretty(r))
+        self.partial_summary.configure(text="BE hipotetico | Stop inicial declarado, no stop vigente | Sin ejecucion")
+        return r
+
+    def export_partial_break_even(self):
+        from fede_saved_fifo_break_even import export
+        selected=self.partial_be_selection()
+        path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
+        if not path:return
+        if self.partial_be_selection()!=selected:raise ValueError("La seleccion cambio; revise de nuevo")
+        tid,row,_,_=selected
+        with self.companion() as j:return export(journal=j,trade_id=tid,row_hash=row,destination=path)
+
     def backup_joint(self):
         path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".zip",filetypes=[("ZIP","*.zip")])
         if path:
