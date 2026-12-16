@@ -57,6 +57,13 @@ def export_review(store,row_hash,path):
     if len(matches)!=1:raise ValueError("Unknown saved review")
     r=matches[0];write_new(path,canonical(r).encode("utf-8"));return r
 
+def list_objectives(store):
+    """Catalog objective-risk rows, not integrated-review row IDs."""
+    return [dict(seq=r["seq"],row_hash=r["row_hash"],record_id=r["input"]["record_id"],
+                 objective_declaration_sha256=r["result"]["objective_declaration_sha256"])
+            for r in store.history() if r["kind"]=="objective_risk"]
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--observer",required=True);p.add_argument("--evidence",required=True);p.add_argument("--config",required=True)
@@ -69,12 +76,18 @@ def main():
     a=sub.add_parser("review-selection");a.add_argument("--request",required=True);a.add_argument("--output",required=True)
     a=sub.add_parser("review-poi");a.add_argument("--request",required=True);a.add_argument("--output",required=True)
     a=sub.add_parser("review-expanded-poi");a.add_argument("--request",required=True);a.add_argument("--output",required=True)
+    sub.add_parser("list-objectives")
+    a=sub.add_parser("review-target-offset");a.add_argument("--row-hash",required=True);a.add_argument("--output",required=True)
     a=p.parse_args();config=read_packet(a.config)
     with open_pair(a.observer,a.evidence,config,create=a.action=="save") as e:
         if a.action=="save":
             r=save_review(e,read_packet(a.request))
             result=dict(seq=r["seq"],row_hash=r["row_hash"],review_sha256=r["result"]["review_sha256"])
         elif a.action=="list":result=list_reviews(e)
+        elif a.action=="list-objectives":result=list_objectives(e)
+        elif a.action=="review-target-offset":
+            from fede_m1_target_offset_review import export
+            r=export(store=e,row_hash=a.row_hash,destination=a.output);result=dict(row_hash=a.row_hash,review_sha256=r["review_sha256"])
         elif a.action=="revise-conditions":
             from fede_m1_condition_revision import save
             r=save(e,read_packet(a.request));result=dict(seq=r["seq"],row_hash=r["row_hash"],parent_row_hash=r["input"]["revision_parent_hash"])
