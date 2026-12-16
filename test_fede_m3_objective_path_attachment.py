@@ -111,6 +111,17 @@ class M3PathAttachmentTests(unittest.TestCase):
                 self.assertFalse(offset["execution_authorized"])
                 with self.assertRaises(FileExistsError):
                     offset_export(model="M3",store=s,row_hash=b["row_hash"],destination=offset_path)
+                from fede_m23_stop_attachment import from_store as stop_from_store, export as stop_export
+                stop_path=p/"stop.json"
+                stop=stop_export(model="M3",store=s,row_hash=b["row_hash"],destination=stop_path)
+                self.assertEqual(json.loads(stop_path.read_bytes()),stop)
+                self.assertEqual(stop["native_decision_evidence"]["native_prefix_sha256"],x["native_prefix_sha256"])
+                self.assertEqual(stop["economic_sha256"],x["economic_sha256"])
+                self.assertTrue(stop["chronology_selection_is_observation_boundary"])
+                self.assertTrue(stop["trailing_half_excluded_from_stop_observation"])
+                self.assertFalse(stop["native_decision_evidence"]["trailing_half_independently_reconciled"])
+                with self.assertRaises(FileExistsError):
+                    stop_export(model="M3",store=s,row_hash=b["row_hash"],destination=stop_path)
                 self.assertEqual(s.history(),before)
             m=backup(db,arc);self.assertEqual(verify_archive(arc),m)
             restore(arc,p/"restored.db")
@@ -118,5 +129,6 @@ class M3PathAttachmentTests(unittest.TestCase):
                 self.assertEqual(s.history(),before)
                 self.assertEqual(from_store(store=s,row_hash=b["row_hash"]),x)
                 self.assertEqual(offset_from_store(model="M3",store=s,row_hash=b["row_hash"]),offset)
+                self.assertEqual(stop_from_store(model="M3",store=s,row_hash=b["row_hash"]),stop)
 
 if __name__=="__main__":unittest.main()
