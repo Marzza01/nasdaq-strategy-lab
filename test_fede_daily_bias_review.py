@@ -117,6 +117,15 @@ class DailyBiasManifestTests(unittest.TestCase):
         result=build_daily_bias_review_manifest(daily,snapshots).iloc[0]
         self.assertEqual(result["prewindow_context_status"],"incomplete")
 
+    def test_rejects_missing_strategy_window(self):
+        for missing in (None, float("nan"), pd.NA, pd.NaT):
+            for row in (0, 1):
+                with self.subTest(missing=repr(missing), row=row):
+                    daily, snapshots = sample_inputs()
+                    snapshots.loc[row, "window"] = missing
+                    with self.assertRaisesRegex(ValueError, "strategy window cannot be missing"):
+                        build_daily_bias_review_manifest(daily, snapshots)
+
     def test_rejects_duplicate_date_window(self):
         daily, snapshots = sample_inputs()
         duplicate = pd.concat([snapshots, snapshots.iloc[[0]]], ignore_index=True)
