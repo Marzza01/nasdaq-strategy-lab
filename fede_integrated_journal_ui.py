@@ -74,6 +74,9 @@ class IntegratedJournalUI(ReviewJournalUI):
         actions=ttk.Frame(page);actions.pack(fill="x",pady=4)
         for label,fn in (("Objetivos TP",self.show_m1_objectives),("Comparar TP",self.review_m1_target_offset),("Exportar comparacion TP",self.export_m1_target_offset)):
             ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
+        actions=ttk.Frame(page);actions.pack(fill="x",pady=4)
+        for label,fn in (("Cronologia SL",self.review_m1_stop),("Exportar cronologia SL",self.export_m1_stop)):
+            ttk.Button(actions,text=label,command=lambda f=fn:self.attempt(f)).pack(side="left",padx=3)
         ttk.Label(page,text="Seleccione el expediente y aporte la seleccion JSON. Exportaciones privadas, no cifradas.",wraplength=850).pack(anchor="w")
         self.m1_choice=tk.StringVar(root)
         self.m1_box=ttk.Combobox(page,textvariable=self.m1_choice,state="readonly");self.m1_box.pack(fill="x")
@@ -293,6 +296,31 @@ class IntegratedJournalUI(ReviewJournalUI):
         path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
         if not path:return
         with open_pair(*self.m1_pair) as e:return export(store=e,row_hash=row.strip(),destination=path)
+
+    def review_m1_stop(self):
+        from fede_m1_review_workflow import open_pair
+        from fede_m1_stop_attachment import from_store
+        pair=self.m1_pair
+        if pair is None:raise ValueError("Abra un par M1 primero")
+        row=simpledialog.askstring("Cronologia SL","Identificador de fila del objetivo (catalogo Objetivos TP)",parent=self.root)
+        if row is None:return
+        self.invalidate_m1_poi();self.put(self.m1_output,"")
+        if not row.strip() or self.m1_pair!=pair:raise ValueError("Seleccion invalida o par cambiado")
+        with open_pair(*pair) as e:r=from_store(store=e,row_hash=row.strip())
+        self.put(self.m1_output,pretty(r));return r
+
+    def export_m1_stop(self):
+        from fede_m1_review_workflow import open_pair
+        from fede_m1_stop_attachment import export
+        pair=self.m1_pair
+        if pair is None:raise ValueError("Abra un par M1 primero")
+        row=simpledialog.askstring("Exportar cronologia SL","Identificador de fila del objetivo (catalogo Objetivos TP)",parent=self.root)
+        if row is None:return
+        if not row.strip() or self.m1_pair!=pair:raise ValueError("Seleccion invalida o par cambiado")
+        path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".json",filetypes=[("JSON","*.json")])
+        if not path:return
+        if self.m1_pair!=pair:raise ValueError("El par cambio; revise de nuevo")
+        with open_pair(*pair) as e:return export(store=e,row_hash=row.strip(),destination=path)
 
     def invalidate_m1_poi(self):
         self.m1_poi_state=None
