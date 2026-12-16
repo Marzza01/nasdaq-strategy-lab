@@ -109,3 +109,34 @@ def review(attachment):
     else:
         body.update(final_reference_id=attachment["final_reference_id"],intermediate_reference_id=attachment["intermediate_reference_id"])
     return dict(body,review_sha256=digest(body))
+
+
+def from_store(*, model, store, row_hash):
+    """Reproduce the explicitly chosen M2 or M3 dossier before comparing."""
+    if model == "M2":
+        from fede_m2_objective_path_attachment import from_store as reproduce
+    elif model == "M3":
+        from fede_m3_objective_path_attachment import from_store as reproduce
+    else:
+        raise ValueError("Explicit M2 or M3 model required")
+    attachment = reproduce(store=store, row_hash=row_hash)
+    if (attachment.get("format") != f"fede_{model.lower()}_objective_path_attachment/v1" or
+            attachment.get("evidence_row_hash") != row_hash or
+            attachment.get("persisted_record_verified") is not True):
+        raise ValueError("Persisted dossier identity mismatch")
+    result = review(attachment)
+    body = {k: v for k, v in result.items() if k != "review_sha256"}
+    body.update(evidence_row_hash=row_hash, dossier_id=attachment["dossier_id"],
+                dossier_revision=attachment["dossier_revision"],
+                persisted_record_verified=True)
+    return dict(body, review_sha256=digest(body))
+
+
+def export(*, model, store, row_hash, destination):
+    from pathlib import Path
+    from fede_local_journal_backup import write_new
+
+    result = from_store(model=model, store=store, row_hash=row_hash)
+    write_new(Path(destination), json.dumps(result, ensure_ascii=False, sort_keys=True,
+              separators=(",", ":"), allow_nan=False).encode("utf-8"))
+    return result
