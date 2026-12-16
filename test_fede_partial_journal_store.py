@@ -59,6 +59,34 @@ class PartialJournalTests(unittest.TestCase):
             self.assertFalse(flat["slot_released_by_exit"])
         self.assertEqual(self.v1.read_bytes(),v1_before)
 
+    def test_saved_multi_order_risk_export_and_reopen(self):
+        import json
+        from fede_saved_multi_order_risk import from_store,export
+        from test_fede_mnq_multi_order_risk import order
+        v1_before=self.v1.read_bytes()
+        dest=self.p.with_name("multi-risk.json")
+        rows=[]
+        with PartialJournal(self.p,self.v1) as s:
+            for q in (order("a",1,1,3),order("b",-1,3,5)):
+                record=dict(self.q,**q)
+                rows.append(s.save(record=record,expected_revision=0))
+            before=s.inventory()
+            selection=[dict(trade_id=r["input"]["trade_id"],row_hash=r["row_hash"]) for r in rows]
+            args=dict(account_scope="declared",scope_evidence_ref="fixture",as_of=self.q["as_of"],selections=selection)
+            report=export(journal=s,**args,destination=dest)
+            self.assertEqual(json.loads(dest.read_bytes()),report)
+            self.assertEqual(report["risk_review"]["peak_gross_risk_lower_usd_exact"],"23/2")
+            self.assertEqual(report["risk_review"]["peak_gross_risk_upper_usd_exact"],"23")
+            self.assertFalse(report["account_membership_authenticated"])
+            with self.assertRaises(FileExistsError):export(journal=s,**args,destination=dest)
+            self.assertEqual(s.inventory(),before)
+        with PartialJournal(self.p,self.v1) as s:
+            self.assertEqual(from_store(journal=s,**args),report)
+            record=dict(self.q,**order("b",-1,3,5),notes="correction")
+            s.save(record=record,expected_revision=1,revision_reason="notes")
+            with self.assertRaisesRegex(ValueError,"stale"):from_store(journal=s,**args)
+        self.assertEqual(self.v1.read_bytes(),v1_before)
+
     def test_conflicts_and_atomicity(self):
         with PartialJournal(self.p,self.v1) as s:
             s.save(record=self.q,expected_revision=0)
