@@ -89,6 +89,16 @@ class ObjectivePathAttachmentTests(unittest.TestCase):
             self.assertEqual(out["evidence_row_hash"],saved["row_hash"])
             self.assertEqual(out["attachment_sha256"],digest({k:v for k,v in out.items() if k!="attachment_sha256"}))
             with self.assertRaises(FileExistsError):export(store=s,row_hash=saved["row_hash"],destination=dest)
+            from fede_m1_target_offset_review import from_store as offset_from_store, export as offset_export, review as offset_review
+            offset_path=dest.with_name("objective-offset.json")
+            offset=offset_export(store=s,row_hash=saved["row_hash"],destination=offset_path)
+            self.assertEqual(json.loads(offset_path.read_bytes()),offset)
+            self.assertEqual(offset["timeframes"],offset_review(out)["timeframes"])
+            self.assertEqual(offset["attachment_sha256"],out["attachment_sha256"])
+            self.assertEqual(offset["objective_declaration_sha256"],b["objective_declaration_sha256"])
+            self.assertFalse(offset["execution_authorized"])
+            with self.assertRaises(FileExistsError):
+                offset_export(store=s,row_hash=saved["row_hash"],destination=offset_path)
             self.assertEqual(s.history(),before)
             m=backup(store=s,destination=archive)
         restored=f.parent.with_name("path-restored")
@@ -96,5 +106,6 @@ class ObjectivePathAttachmentTests(unittest.TestCase):
         with ObserverStore(restored/NAMES[0],**CFG) as o,M1EvidenceStore(restored/NAMES[1],o) as s:
             self.assertEqual(s.history(),before)
             self.assertEqual(from_store(store=s,row_hash=saved["row_hash"]),out)
+            self.assertEqual(offset_from_store(store=s,row_hash=saved["row_hash"]),offset)
 
 if __name__=="__main__":unittest.main()
