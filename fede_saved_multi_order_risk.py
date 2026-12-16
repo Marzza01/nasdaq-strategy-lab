@@ -68,3 +68,19 @@ def export(*, journal, account_scope, scope_evidence_ref, as_of, selections, des
                    as_of=as_of, selections=selections)
     write_new(Path(destination), canonical(r).encode("utf-8"))
     return r
+
+
+def read_selection(path):
+    """Read an explicit selection packet; the store revalidates all revisions."""
+    from datetime import datetime
+    from fede_local_journal_ui import strict_json
+    with Path(path).open("rb") as f:
+        data = f.read(2*1024*1024+1)
+    if len(data)>2*1024*1024:
+        raise ValueError("Selection packet too large")
+    q = strict_json(data.decode("utf-8-sig"))
+    if not isinstance(q, dict) or set(q)!={"account_scope","scope_evidence_ref","as_of","selections"} or not isinstance(q["as_of"],str):
+        raise ValueError("Exact multi-order selection packet required")
+    q["as_of"] = clock(datetime.fromisoformat(q["as_of"]))
+    ident(q["account_scope"]); ident(q["scope_evidence_ref"])
+    return q
