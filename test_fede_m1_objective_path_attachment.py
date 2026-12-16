@@ -70,6 +70,18 @@ class ObjectivePathAttachmentTests(unittest.TestCase):
         q=deepcopy(self.args);q["prefix_rows"].append(deepcopy(q["prefix_rows"][-1]))
         with self.assertRaises(ValueError):review(**q,objective_binding_sha256=h)
 
+    def test_unicode_objective_declaration_uses_source_digest(self):
+        q=deepcopy(self.args)
+        q["selection"]["evidence_ref"]="Declaración ñ / Δ"
+        b,r=self.bound(q)
+        from fede_2026_bound_context_review import digest as source_digest
+        d=b["objective_declaration"]
+        self.assertEqual(r["objective_declaration_sha256"],source_digest(d))
+        self.assertNotEqual(digest(d),source_digest(d))
+        self.assertEqual(r["attachment_sha256"],digest({k:v for k,v in r.items() if k!="attachment_sha256"}))
+        with self.assertRaisesRegex(ValueError,"binding mismatch"):
+            review(**q,objective_binding_sha256=digest(d))
+
     def test_store_export_and_restore(self):
         from fede_m1_evidence_backup import backup,restore,NAMES
         f=self.f.fixture
