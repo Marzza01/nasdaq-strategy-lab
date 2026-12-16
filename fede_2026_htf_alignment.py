@@ -23,7 +23,7 @@ def evaluate_2026_htf_trend_alignment(
     not a universal eligibility/direction rule. The 15:31 short is a separate
     19-Aug chart. M3 therefore remains manual-review-only.
     """
-    if scenario not in SCENARIOS:
+    if not isinstance(scenario, str) or scenario not in SCENARIOS:
         raise ValueError("scenario must be M1, M2 or M3")
 
     directions = {
