@@ -69,3 +69,19 @@ class PoiEvidenceTests(unittest.TestCase):
         data, dates = select_history(self.minute,"2026-06-03",self.cutoff)
         self.assertEqual(len(data),7)
         self.assertEqual(dates,["2026-06-03"])
+
+    def test_aggregation_rejects_missing_duplicate_or_unordered_minutes(self):
+        for tf in (5, 15, 60, 240):
+            idx = pd.date_range("2026-06-02 18:00", periods=2*tf+2, freq="min", tz="America/New_York")
+            frame = pd.DataFrame({"open": 100, "high": 102, "low": 98, "close": 101,
+                                  "trading_date": "2026-06-03"}, index=idx)
+            cases = {"internal_gap": frame.drop(idx[1]),
+                     "tail_gap": frame.drop(idx[-2]),
+                     "duplicate": pd.concat([frame.iloc[:1], frame]),
+                     "unordered": frame.iloc[[1, 0, *range(2, len(frame))]]}
+            for name, candidate in cases.items():
+                with self.subTest(timeframe=tf, case=name):
+                    with self.assertRaisesRegex(ValueError, "observed minute sequence"):
+                        completed_candles(candidate, tf)
+            with self.subTest(timeframe=tf, case="valid_partial_tail"):
+                self.assertEqual(len(completed_candles(frame, tf)), 2)
