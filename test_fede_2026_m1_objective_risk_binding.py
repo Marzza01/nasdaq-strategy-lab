@@ -290,12 +290,26 @@ class ObjectiveBindingTests(unittest.TestCase):
             self.assertEqual(stop["history_sha256"],history["payload_sha256"])
             self.assertEqual(stop["reference"],r)
             self.assertEqual(row["result"]["objective_declaration"]["independent_contextual_dol"]["reference"],ref)
+            from fede_m1_stop_attachment import from_store as stop_review, export as stop_export
+            import json
+            stop_path=f.parent.with_name("expanded_stop_review.json")
+            attachment=stop_export(store=e,row_hash=row["row_hash"],destination=stop_path)
+            self.assertEqual(json.loads(stop_path.read_bytes()),attachment)
+            self.assertEqual(attachment["analysis"]["scope"],"bound_current_session")
+            self.assertEqual(attachment["stop_reference"],stop)
+            self.assertEqual(attachment["history_sha256"],history["payload_sha256"])
+            self.assertTrue(attachment["persisted_record_verified"])
+            self.assertFalse(attachment["stop_fill_confirmed"])
+            with self.assertRaises(FileExistsError):
+                stop_export(store=e,row_hash=row["row_hash"],destination=stop_path)
+            self.assertEqual(e.history(),[row])
             m=backup(store=e,destination=archive)
         dest=f.parent.with_name("expanded_stop_restored")
         self.assertEqual(restore(archive=archive,destination=dest),m)
         with ObserverStore(dest/NAMES[0],**CFG) as o,M1EvidenceStore(dest/NAMES[1],o) as e:
             self.assertEqual(e.history(),[row])
             self.assertFalse(e.history()[0]["result"]["execution_authorized"])
+            self.assertEqual(stop_review(store=e,row_hash=row["row_hash"]),attachment)
 
     def test_weekly_dol_position_and_restore(self):
         self.check_period_dol_position_and_restore(daily=False)
