@@ -90,3 +90,30 @@ def review(attachment):
                 source_target_rule_confirmed=False, execution_authorized=False, trade_signal=False,
                 backtest_trade=False, live_order=False)
     return dict(body, review_sha256=digest(body))
+
+
+def from_store(*, store, row_hash):
+    """Reproduce the persisted objective attachment before comparing paths."""
+    from fede_m1_objective_path_attachment import from_store as attachment_from_store
+
+    attachment = attachment_from_store(store=store, row_hash=row_hash)
+    if (attachment.get("evidence_row_hash") != row_hash or
+            attachment.get("persisted_record_verified") is not True):
+        raise ValueError("Persisted objective attachment identity mismatch")
+    result = review(attachment)
+    body = {k: v for k, v in result.items() if k != "review_sha256"}
+    body.update(evidence_row_hash=row_hash, observer_row_hash=attachment["observer_row_hash"],
+                observer_seq=attachment["observer_seq"],
+                objective_declaration_sha256=attachment["objective_declaration_sha256"],
+                persisted_record_verified=True)
+    return dict(body, review_sha256=digest(body))
+
+
+def export(*, store, row_hash, destination):
+    from fede_local_journal_backup import write_new
+    from pathlib import Path
+
+    result = from_store(store=store, row_hash=row_hash)
+    write_new(Path(destination), json.dumps(result, ensure_ascii=False, sort_keys=True,
+              separators=(",", ":"), allow_nan=False).encode("utf-8"))
+    return result
