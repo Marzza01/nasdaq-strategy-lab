@@ -128,6 +128,34 @@ class GateTests(unittest.TestCase):
             self.assertTrue(report['selected_groups_passed']);self.assertFalse(report['accepted'])
             self.assertTrue(report['checkout_clean_after']);self.assertEqual(set(report['groups']),{'blocks'})
 
+    def test_worker_reports_ownership_without_suppressing_imported_tests(self):
+        with TemporaryDirectory() as td:
+            base=Path(td).resolve()
+            root=base/'repo';root.mkdir()
+            script=Path(__file__).with_name('fede_native_acceptance_gate.py')
+            (root/script.name).write_bytes(script.read_bytes())
+            (root/'foreign_fixture.py').write_text('import unittest\nclass Foreign(unittest.TestCase):\n def test_ok(self): pass\n',encoding='utf-8')
+            (root/'foreign_fail_fixture.py').write_text('import unittest\nclass Foreign(unittest.TestCase):\n def test_fail(self): self.fail("fixture")\n',encoding='utf-8')
+            local='import unittest\nclass Local(unittest.TestCase):\n def test_ok(self): pass\n'
+            fixtures={
+                'test_import_only':('from foreign_fixture import Foreign\n',1,0,1,False),
+                'test_mixed':('from foreign_fixture import Foreign\n'+local,2,1,1,True),
+                'test_import_fail':('from foreign_fail_fixture import Foreign\n'+local,2,1,1,False),
+                'test_empty':('import unittest\n',0,0,0,False),
+                'test_inherited':('import foreign_fixture\nclass Local(foreign_fixture.Foreign): pass\n',1,1,0,True),
+            }
+            for name,(body,count,owned,imported,accepted) in fixtures.items():
+                with self.subTest(module=name):
+                    (root/(name+'.py')).write_text(body,encoding='utf-8')
+                    out=base/(name+'.json')
+                    p=subprocess.run([sys.executable,'-I','-B',str(root/script.name),'--worker',name,'--output',str(out)],cwd=root,capture_output=True,text=True)
+                    self.assertEqual(p.returncode,0 if accepted else 1,p.stderr)
+                    report=json.loads(out.read_text(encoding='utf-8'))
+                    self.assertEqual((report['tests'],len(report['owned_test_ids']),len(report['imported_test_ids']),report['accepted']),(count,owned,imported,accepted))
+                    self.assertTrue(all(i.startswith(name+'.') for i in report['owned_test_ids']))
+                    self.assertTrue(all(not i.startswith(name+'.') for i in report['imported_test_ids']))
+                    if name=='test_import_fail':self.assertEqual(report['failures'],1)
+
     def test_exclusive_report(self):
         with TemporaryDirectory() as td:
             dest=Path(td)/'report.json';r={'accepted':False,'description':'ñ'}
