@@ -5,8 +5,6 @@ from hashlib import sha256
 import json
 import numpy as np
 import pandas as pd
-import pyarrow.parquet as pq
-import pyarrow.compute as pc
 from fede_2026_asia_pm_candidates import ROOT,DATA
 from fede_2026_asia_pm_adjudication import PRIVATE as PACKETS
 from fede_2026_asia_pm_prior_htf import start_for
@@ -48,6 +46,10 @@ def prefix_count(index,origin,n,seconds):
     return int(expected.isin(index).sum())
 
 def build():
+    # Only the on-disk coverage audit needs the Parquet reader.
+    import pyarrow.parquet as pq
+    import pyarrow.compute as pc
+
     sources=sorted((ROOT/"data/mnq").glob("cme.mnq.bars.10s.*.parquet"))
     if len(sources)!=3: raise ValueError("Unexpected source inventory")
     raw=pd.concat([pd.read_parquet(p) for p in sources],ignore_index=True)

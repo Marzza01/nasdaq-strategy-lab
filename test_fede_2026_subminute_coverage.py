@@ -1,4 +1,7 @@
 import json
+from pathlib import Path
+import subprocess
+import sys
 import unittest
 import pandas as pd
 from fede_2026_subminute_coverage import aggregate_complete,reconcile,prefix_count,PUBLIC,PRIVATE
@@ -10,6 +13,31 @@ def sample():
         "volume":[1,2,3,4,5,6],"trade_count":[1]*6})
 
 class SubminuteCoverageTests(unittest.TestCase):
+    def test_in_memory_review_without_pyarrow(self):
+        # A fresh process keeps installed modules and earlier tests out of this check.
+        script = """
+import sys
+sys.path.insert(0, sys.argv[1])
+sys.modules["pyarrow"] = None
+from fede_2026_subminute_coverage import aggregate_complete, build, reconcile
+from test_fede_2026_subminute_coverage import sample
+
+minutes, partial = aggregate_complete(sample(), 60)
+if partial or len(minutes) != 1 or not reconcile(minutes, minutes).mapped_ohlcv.iloc[0]:
+    raise AssertionError("Unexpected in-memory minute reconciliation")
+try:
+    build()
+except ModuleNotFoundError as exc:
+    if exc.name not in ("pyarrow", "pyarrow.parquet", "pyarrow.compute"):
+        raise
+else:
+    raise AssertionError("On-disk coverage audit must require PyArrow")
+"""
+        subprocess.run(
+            [sys.executable, "-I", "-B", "-c", script, str(Path(__file__).resolve().parent)],
+            check=True, timeout=30,
+        )
+
     def test_aggregation_and_missing(self):
         a,n=aggregate_complete(sample(),30)
         self.assertEqual(n,0)
