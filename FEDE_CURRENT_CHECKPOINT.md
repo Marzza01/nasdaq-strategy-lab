@@ -3,13 +3,14 @@
 Este resumen reemplaza la guía de Section 639 **solo en la rama consolidada**. El historial original permanece en [d1ee734](https://github.com/Marzza01/nasdaq-strategy-lab/blob/d1ee73458a5cc08c9c7d0dfed0b0f41503c750c4/FEDE_CURRENT_CHECKPOINT.md). No es certificación metodológica.
 
 ## Referencia técnica
-- Rama de continuación: `work/fede-data-integrity-integration`. Base de código y pruebas: [614a96a](https://github.com/Marzza01/nasdaq-strategy-lab/commit/614a96af2688e79d896450855a04e32cfce6a6e1). El presente cambio es documental; no atribuir pruebas a su nuevo SHA. Verificar HEAD real antes de ejecutar.
+- La rama de trabajo es `work/fede-data-integrity-integration`. El código probado corresponde a [ea53af7](https://github.com/Marzza01/nasdaq-strategy-lab/commit/ea53af782b876c725e0f1fa5f226514bbb792b89). Para una ejecución integral, comprobar el SHA completo del checkout. Los resultados de código anteriores no se transfieren a nuevos commits.
 - Las ramas `work/fede-scenario-precedence-ui-integration` y `work/fede-section554-candidate` permanecen en d1ee734 como referencias anteriores. No modificar main/project-main ni fusionar ramas por este checkpoint.
 - [Matriz v235](Fede/Research_Package_v14/Docs%20Modelo%20de%20Fede/Fede_Methodology_Status_Matrix_v235_2026-12-16.md): 28 categorías; 1 SOURCE_CLOCK_VERIFIED, 6 MANUAL_REVIEW_IMPLEMENTED, 17 PARTIAL, 1 DOCUMENTED_ONLY, 2 BLOCKED_INTEGRATION, 1 BLOCKED_SOURCE. 27 checks técnicos históricos, 11 correcciones/refuerzos, sin promociones.
 - Cinco capacidades candidatas: cronología de bloques, TP, SL, BE FIFO y riesgo multiorden. 5/5 con SQLite aislado, 0/5 aceptación integral. [59/59 métodos aislados](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1#issuecomment-7762080798) corresponden a entornos con adaptadores/productores simulados, no a aplicación completa.
-- [Puerta nativa ampliada](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1#issuecomment-7762271727): 47 módulos únicos (7/14/12/8/6), 6/6 métodos propios del ejecutor reportados; los 47 módulos originales todavía no ejecutados conjuntamente. No sumar baterías históricas ni transferir sus resultados a HEAD nuevo.
-- El 16-dic se comprobó de nuevo que git ls-remote falla por DNS github.com en el entorno de ejecución. El conector GitHub permite leer archivos/commits pero no demuestra disponer de una copia ejecutable. No se ejecutaron pruebas nuevas en esta reconciliación.
+- [Pruebas por módulo](reports/fede_worker_observations_ea53af7_2026-12-16.json) del 16-dic. Se invocaron los 47 módulos con `--worker` en serie. Pasaron 39 completos con 166 métodos propios. Un método adicional pasó en el módulo incompleto de geometría de SL. Por grupo pasaron 6/7 de bloques, 13/14 de TP, 8/12 de SL, 7/8 de BE y 5/6 de riesgo multiorden. Los 33 de BE ya están incluidos.
+- Se verificaron los hashes Git de 333 archivos antes y después de la primera pasada. Al recuperar el informe versionado de la sección 404 se verificaron 334 archivos y se repitieron solo los dos módulos afectados de M2 y M3. Ambos pasaron (10 métodos). La copia parcial carece de checkout Git completo. El resultado no certifica grupos ni la metodología.
 - La regresión 327/327 (b8b41fa) y las 25/25 específicas (e8d4eec) de Section 639 siguen siendo antecedentes, no evidencia de aceptación actual.
+- El cálculo en memoria ya funciona sin PyArrow. La auditoría de archivos sigue exigiéndolo. Cuatro comprobaciones específicas pasaron fuera de los 47 módulos. Falta probar la cobertura persistida con Parquet privado.
 
 ## Puertas de aceptación — las tres permanecen abiertas
 
@@ -24,7 +25,7 @@ Estimaciones comunicadas 80/70/25 son orientativas, no porcentaje de certificaci
 
 ## Próxima acción material
 
-1. Con copia original completa, dependencias instaladas y display disponible, ejecutar la puerta nativa en serie; empezar por blocks (7 módulos), luego take_profit, stop_loss, break_even y multi_order_risk. Registrar SHA real, JSON y causas de fallos. Un grupo aprobado no certifica todos. Ejemplo desde raíz limpia, sin instalar ni descargar desde el ejecutor:
+1. Resolver primero los ocho módulos incompletos. Cuatro requieren el archivo local `data/multialphas_sample/MNQ_1m_sample.csv`. Tres necesitan pantalla para Tk (TP M2/M3, BE y riesgo multiorden). El módulo M3 de 30 segundos se detuvo al importar PyArrow y requiere además la muestra local de ticks del 9 de noviembre. Comprobar ambas identidades contra [el manifiesto local](docs/LOCAL_DATASET_MANIFEST_2026-12-07.csv) en un equipo autorizado. Con el checkout limpio, dependencias, datos locales y pantalla, ejecutar secuencialmente la puerta nativa. Para empezar por bloques desde la raíz del repositorio, usar el comando siguiente.
 
    ```sh
    python -I -B fede_native_acceptance_gate.py --expected-head FULL_SHA_VERIFICADO --group blocks --output RUTA_NUEVA_FUERA_DEL_REPO.json

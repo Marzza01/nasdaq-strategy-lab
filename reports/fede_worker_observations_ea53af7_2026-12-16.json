@@ -1,0 +1,1187 @@
+{
+  "format": "fede_worker_observations/v1",
+  "source_commit": "ea53af782b876c725e0f1fa5f226514bbb792b89",
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "gate_blob_sha1": "207527bfdc7368fd7869cd395748d05f619ad17e",
+  "mode": "Sequential isolated --worker calls on a verified source subset. Not a clean checkout gate run.",
+  "checkout_verified": false,
+  "gate_accepted": false,
+  "methodology_certified": false,
+  "execution_authorized": false,
+  "groups": {
+    "blocks": [
+      {
+        "module": "test_fede_block_geometry_tool",
+        "test_blob_sha1": "7c9a6c84d00d2bf846343a243eb32402d05e5bd7",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_block_geometry_tool",
+          "owned_test_ids": [
+            "test_fede_block_geometry_tool.BlockTests.test_block_and_later_retest",
+            "test_fede_block_geometry_tool.BlockTests.test_cli_block_export",
+            "test_fede_block_geometry_tool.BlockTests.test_native_close_distinct_from_minute",
+            "test_fede_block_geometry_tool.BlockTests.test_no_break",
+            "test_fede_block_geometry_tool.BlockTests.test_no_future_retest",
+            "test_fede_block_geometry_tool.BlockTests.test_pair_and_bounds",
+            "test_fede_block_geometry_tool.BlockTests.test_tampered_prefix"
+          ],
+          "passed": 7,
+          "skipped": 0,
+          "tests": 7,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "b9f8c3aab96ca9f91a1cca4c415d55c41ca04f8385e78bd2ba5a74b3840d41e6"
+      },
+      {
+        "module": "test_fede_block_selection_replay",
+        "test_blob_sha1": "038f6e01c02e17c5c826690c091cf187a28e42fd",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_block_selection_replay",
+          "owned_test_ids": [
+            "test_fede_block_selection_replay.BlockSelectionReplayTests.test_first_events_preserved_across_selection_cutoffs",
+            "test_fede_block_selection_replay.BlockSelectionReplayTests.test_rejects_early_future_and_tampered_selections"
+          ],
+          "passed": 2,
+          "skipped": 0,
+          "tests": 2,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "b4c8d7285d722f8ae4fad4667ca1b4d587ef28640602257049896a1be8783483"
+      },
+      {
+        "module": "test_fede_block_replay_cli",
+        "test_blob_sha1": "acb06c9ed14c63944b716f7c4b93304a0114c930",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_block_replay_cli",
+          "owned_test_ids": [
+            "test_fede_block_replay_cli.BlockReplayCliTests.test_invalid_selection_and_conflicting_modes_do_not_export",
+            "test_fede_block_replay_cli.BlockReplayCliTests.test_legacy_and_replay_exports_match_api"
+          ],
+          "passed": 2,
+          "skipped": 0,
+          "tests": 2,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "f112119bac8a928169277446161a9b1e50dfe04daa146d5b1b7df577ca95bb2d"
+      },
+      {
+        "module": "test_fede_m1_block_workflow",
+        "test_blob_sha1": "e5e2df7463bf9b0a1cdeacfcf347432f2df31c49",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_block_workflow",
+          "owned_test_ids": [
+            "test_fede_m1_block_workflow.BlockWorkflowTests.test_invalid_requests_not_saved",
+            "test_fede_m1_block_workflow.BlockWorkflowTests.test_read_saved_section_and_reject_absence",
+            "test_fede_m1_block_workflow.BlockWorkflowTests.test_save_routes_optional_cutoff_and_preserves_legacy",
+            "test_fede_m1_block_workflow.BlockWorkflowTests.test_ui_reads_selected_row_and_clears_stale_view"
+          ],
+          "passed": 4,
+          "skipped": 0,
+          "tests": 4,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "ba69b77945f02398554d5c4609dcce8a38ad1d7034ce9c1393f337feb0277b1c"
+      },
+      {
+        "module": "test_fede_m1_block_replay_binding",
+        "test_blob_sha1": "ceebb0e44402a49e96ed6c9988898206cbd9e366",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_block_replay_binding",
+          "owned_test_ids": [
+            "test_fede_m1_block_replay_binding.M1BlockReplayBindingTests.test_optional_replay_preserves_legacy_geometry_and_abstention",
+            "test_fede_m1_block_replay_binding.M1BlockReplayBindingTests.test_selection_requires_pivot_and_available_clock"
+          ],
+          "passed": 2,
+          "skipped": 0,
+          "tests": 2,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "93bfc1813e86d05950b4c7e028d9641b8285aaf5ae2134565bea48e986836cc0"
+      },
+      {
+        "module": "test_fede_m1_integrated_review",
+        "test_blob_sha1": "fd627fff51f4a940a1a20f8a17f580e8f0ffcfa2",
+        "worker_returncode": 1,
+        "result": {
+          "accepted": false,
+          "errors": 2,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [
+            "test_fede_2026_m1_session_opening_context.ExpandedOpeningTests.test_earlier_trigger_late_history",
+            "test_fede_2026_m1_session_opening_context.ExpandedOpeningTests.test_expanded_stop_and_risk_binding",
+            "test_fede_2026_m1_session_opening_context.ExpandedOpeningTests.test_history_guards",
+            "test_fede_2026_m1_session_opening_context.ExpandedOpeningTests.test_independent_contextual_dol",
+            "test_fede_2026_m1_session_opening_context.ExpandedOpeningTests.test_source_case_and_identity"
+          ],
+          "module": "test_fede_m1_integrated_review",
+          "owned_test_ids": [
+            "test_fede_m1_integrated_review.IntegratedTests.test_declared_objective_risk",
+            "test_fede_m1_integrated_review.IntegratedTests.test_expanded_context",
+            "test_fede_m1_integrated_review.IntegratedTests.test_guards",
+            "test_fede_m1_integrated_review.IntegratedTests.test_local_identity_and_abstention",
+            "test_fede_m1_integrated_review.IntegratedTests.test_optional_geometry",
+            "test_fede_m1_integrated_review.IntegratedTests.test_reproduce_and_export"
+          ],
+          "passed": 0,
+          "skipped": 0,
+          "tests": 0,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "5feea17968d050c8d0b8a414dfd150f718173950b8476583a65272a2be79edd8",
+        "blocker": "Local MNQ_1m_sample.csv missing"
+      },
+      {
+        "module": "test_fede_m1_block_sqlite",
+        "test_blob_sha1": "51e11411d86b0cd07a8043d0767ac3fc988fcd8c",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_block_sqlite",
+          "owned_test_ids": [
+            "test_fede_m1_block_sqlite.BlockSQLiteTests.test_recovered_or_changed_observer_rejected",
+            "test_fede_m1_block_sqlite.BlockSQLiteTests.test_roundtrip_and_distinct_selection"
+          ],
+          "passed": 2,
+          "skipped": 0,
+          "tests": 2,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "1b1dff62405b023d9e68695a8bcc21cf42c9e4c93c6d3b08351e70e7bb530032"
+      }
+    ],
+    "take_profit": [
+      {
+        "module": "test_fede_m1_objective_path_attachment",
+        "test_blob_sha1": "e4b6fad51c97bffed1043d3ceb877c38cc4cd2e3",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_objective_path_attachment",
+          "owned_test_ids": [
+            "test_fede_m1_objective_path_attachment.ObjectivePathAttachmentTests.test_exact_binding_and_legacy_unchanged",
+            "test_fede_m1_objective_path_attachment.ObjectivePathAttachmentTests.test_offset_and_entry_anchor_distinct",
+            "test_fede_m1_objective_path_attachment.ObjectivePathAttachmentTests.test_offsets_do_not_change_reference_path",
+            "test_fede_m1_objective_path_attachment.ObjectivePathAttachmentTests.test_store_export_and_restore",
+            "test_fede_m1_objective_path_attachment.ObjectivePathAttachmentTests.test_unicode_objective_declaration_uses_source_digest",
+            "test_fede_m1_objective_path_attachment.ObjectivePathAttachmentTests.test_wrong_declaration_or_prefix_rejected"
+          ],
+          "passed": 6,
+          "skipped": 0,
+          "tests": 6,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "52b0282712c1f59cf479909c7385023c69c8b66598cf6e93d51e6f4f3e6b9163"
+      },
+      {
+        "module": "test_fede_m2_objective_path_attachment",
+        "test_blob_sha1": "b86162ef9565873b59dbdd35bde39f16687b5ff2",
+        "worker_returncode": 0,
+        "retry_after_restoring_tracked_report": true,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m2_objective_path_attachment",
+          "owned_test_ids": [
+            "test_fede_m2_objective_path_attachment.M2PathAttachmentTests.test_binding_and_absence_guards",
+            "test_fede_m2_objective_path_attachment.M2PathAttachmentTests.test_exact_paths_and_unchanged_sequence",
+            "test_fede_m2_objective_path_attachment.M2PathAttachmentTests.test_offsets_and_anchors_remain_independent",
+            "test_fede_m2_objective_path_attachment.M2PathAttachmentTests.test_optional_market_metadata_is_bound_not_authenticated",
+            "test_fede_m2_objective_path_attachment.M2PathAttachmentTests.test_store_export_revision_and_backup"
+          ],
+          "passed": 5,
+          "skipped": 0,
+          "tests": 5,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "097ab2bc33c79603d5ca3628e47512b9937d3f3e8af3b8c0efaec1f5d12201a3"
+      },
+      {
+        "module": "test_fede_m3_objective_path_attachment",
+        "test_blob_sha1": "591f973b4ad5faa3a21c28afd5b66f3aed0e4655",
+        "worker_returncode": 0,
+        "retry_after_restoring_tracked_report": true,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m3_objective_path_attachment",
+          "owned_test_ids": [
+            "test_fede_m3_objective_path_attachment.M3PathAttachmentTests.test_exact_binding_and_missing_economics",
+            "test_fede_m3_objective_path_attachment.M3PathAttachmentTests.test_native_prefix_at_full_minute_cut",
+            "test_fede_m3_objective_path_attachment.M3PathAttachmentTests.test_roles_and_anchors_remain_distinct",
+            "test_fede_m3_objective_path_attachment.M3PathAttachmentTests.test_store_export_restore",
+            "test_fede_m3_objective_path_attachment.M3PathAttachmentTests.test_trailing_half_updates_observation_not_minute_formation"
+          ],
+          "passed": 5,
+          "skipped": 0,
+          "tests": 5,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "6bee904d5498938fa61c77f7526a45109ac71f526ac6fa86c0be0a31b48fac05"
+      },
+      {
+        "module": "test_fede_m1_target_offset_review",
+        "test_blob_sha1": "8634a2ec2cf8cc42fb321ed49a6f621d113ebeae",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_target_offset_review",
+          "owned_test_ids": [
+            "test_fede_m1_target_offset_review.TargetOffsetTests.test_both_directions_and_offset_signs",
+            "test_fede_m1_target_offset_review.TargetOffsetTests.test_insufficient_inventory_is_not_zero",
+            "test_fede_m1_target_offset_review.TargetOffsetTests.test_tamper_and_inconsistent_evidence_rejected"
+          ],
+          "passed": 3,
+          "skipped": 0,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "87377c69d4b1c291c39ce3acae5cc6660f2e43f409f6b971cc47fd194d4484a5"
+      },
+      {
+        "module": "test_fede_m1_target_offset_integrity",
+        "test_blob_sha1": "e7c9f3ea926dbab69ac2fb1e6b70d613d4ea1ff2",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_target_offset_integrity",
+          "owned_test_ids": [
+            "test_fede_m1_target_offset_integrity.OffsetIntegrityTests.test_canonical_unicode_and_valid_geometry",
+            "test_fede_m1_target_offset_integrity.OffsetIntegrityTests.test_exact_tick_types_and_reference_identity",
+            "test_fede_m1_target_offset_integrity.OffsetIntegrityTests.test_missing_zone_in_geometrically_intersecting_path",
+            "test_fede_m1_target_offset_integrity.OffsetIntegrityTests.test_strict_coverage"
+          ],
+          "passed": 4,
+          "skipped": 0,
+          "tests": 4,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "349832e2dea9b7428b8ead846504a25c189113bd72b401ab7258e5ac00ffd8b4"
+      },
+      {
+        "module": "test_fede_m1_tp_sqlite",
+        "test_blob_sha1": "015f6201516c8dcd78f6686402854f51302c3967",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_tp_sqlite",
+          "owned_test_ids": [
+            "test_fede_m1_tp_sqlite.M1TPSQLiteTests.test_roundtrip_and_hash_domains"
+          ],
+          "passed": 1,
+          "skipped": 0,
+          "tests": 1,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "a7d6470db2cacace91f3df4b2ded6d2d85da5963f4af81ef492f6a09cb2bc1ec"
+      },
+      {
+        "module": "test_fede_m23_target_offset_review",
+        "test_blob_sha1": "bfe5839c3c971a0e7a4c41a3c7e7598c1bbb4add",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m23_target_offset_review",
+          "owned_test_ids": [
+            "test_fede_m23_target_offset_review.OffsetTests.test_invalid",
+            "test_fede_m23_target_offset_review.OffsetTests.test_m2",
+            "test_fede_m23_target_offset_review.OffsetTests.test_m3"
+          ],
+          "passed": 3,
+          "skipped": 0,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "59ec7ca3322cdfd500ba5b5520b711bf333fd23c165a60fa99eada919ef9112c"
+      },
+      {
+        "module": "test_fede_m23_target_offset_integrity",
+        "test_blob_sha1": "7e6d0d4ddca0296eed229f3d923516fbbeb99474",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m23_target_offset_integrity",
+          "owned_test_ids": [
+            "test_fede_m23_target_offset_integrity.OffsetIntegrityTests.test_exact_tick_and_coverage_types",
+            "test_fede_m23_target_offset_integrity.OffsetIntegrityTests.test_near_far_evidence_outside_tp"
+          ],
+          "passed": 2,
+          "skipped": 0,
+          "tests": 2,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "eb91aa28f9162b79ff8cea256d85edd946cadd980d48466a21671c93af440dc9"
+      },
+      {
+        "module": "test_fede_m23_tp_sqlite",
+        "test_blob_sha1": "10f5407f83a2f64ebd644a038158462d85b211fa",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m23_tp_sqlite",
+          "owned_test_ids": [
+            "test_fede_m23_tp_sqlite.TargetSQLiteTests.test_roundtrip"
+          ],
+          "passed": 1,
+          "skipped": 0,
+          "tests": 1,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "1c0e7766700fc7442e7e40fd8dacef223c7b6c8fc2d1608388f5cef49c952cfb"
+      },
+      {
+        "module": "test_fede_m1_target_offset_cli",
+        "test_blob_sha1": "86ee0df841e9b9659ea0a5df050577b5b30559c8",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_target_offset_cli",
+          "owned_test_ids": [
+            "test_fede_m1_target_offset_cli.TargetOffsetCliTests.test_catalog_excludes_integrated_review",
+            "test_fede_m1_target_offset_cli.TargetOffsetCliTests.test_export_and_wrong_row"
+          ],
+          "passed": 2,
+          "skipped": 0,
+          "tests": 2,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "e8ea3e42052b131c91a55214155b1a172186bc5db5599a76b0c92b16b7b10796"
+      },
+      {
+        "module": "test_fede_m1_target_offset_store",
+        "test_blob_sha1": "ef392ce32ee94ec60e11d2721b19c68c0f2e4ce5",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_target_offset_store",
+          "owned_test_ids": [
+            "test_fede_m1_target_offset_store.TargetOffsetStoreTests.test_bad_lineage_and_tamper_rejected",
+            "test_fede_m1_target_offset_store.TargetOffsetStoreTests.test_exclusive_export_and_reproduction_failure",
+            "test_fede_m1_target_offset_store.TargetOffsetStoreTests.test_preserves_attachment_and_evidence_lineage"
+          ],
+          "passed": 3,
+          "skipped": 0,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "38515946b2434375ef42c30dbe2d741161a0c2ce8f64cd804aa7520e232dace8"
+      },
+      {
+        "module": "test_fede_m1_target_offset_ui",
+        "test_blob_sha1": "04559ba8b27a3250108214a60ecdd592be5dbee8",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_target_offset_ui",
+          "owned_test_ids": [
+            "test_fede_m1_target_offset_ui.TargetOffsetUiTests.test_cancel_and_invalid_preview",
+            "test_fede_m1_target_offset_ui.TargetOffsetUiTests.test_catalog_and_preview",
+            "test_fede_m1_target_offset_ui.TargetOffsetUiTests.test_export_explicit_row_and_cancel"
+          ],
+          "passed": 3,
+          "skipped": 0,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "299f7d7aec22e0597a46e2cd371b8f8f8b8caf2509d11a12ef1487631d586054"
+      },
+      {
+        "module": "test_fede_m23_target_offset_store",
+        "test_blob_sha1": "0f822dbc88d76f3c255c9375324b2fcfaff4e0de",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m23_target_offset_store",
+          "owned_test_ids": [
+            "test_fede_m23_target_offset_store.OffsetStoreTests.test_exclusive_exports_and_reproduction_failure",
+            "test_fede_m23_target_offset_store.OffsetStoreTests.test_identity_and_wrong_model_guards",
+            "test_fede_m23_target_offset_store.OffsetStoreTests.test_lineage_and_model_routing"
+          ],
+          "passed": 3,
+          "skipped": 0,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "781d03464181bf8bd5909a984d2828d2a76db8ffc21bfc2cc3e2b9386d526784"
+      },
+      {
+        "module": "test_fede_m23_target_offset_panel",
+        "test_blob_sha1": "b54d71b0b70973e23a15d8390cfb9785bdc906b1",
+        "worker_returncode": 1,
+        "result": {
+          "accepted": false,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m23_target_offset_panel",
+          "owned_test_ids": [
+            "test_fede_m23_target_offset_panel.OffsetPanelTests.test_export_cancel_overwrite_and_changed_selection",
+            "test_fede_m23_target_offset_panel.OffsetPanelTests.test_no_selection_or_database",
+            "test_fede_m23_target_offset_panel.OffsetPanelTests.test_preview_and_model_routing"
+          ],
+          "passed": 0,
+          "skipped": 3,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "05b92c05ad450949c57750cd34612db6dc4da44891f0e3ca776e0b245c825a49",
+        "blocker": "Tk display unavailable"
+      }
+    ],
+    "stop_loss": [
+      {
+        "module": "test_fede_2026_m1_objective_risk_binding",
+        "test_blob_sha1": "0b25d5dd96a6f21f3fc5d513c706fb0b6970d760",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_2026_m1_objective_risk_binding",
+          "owned_test_ids": [
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_abstention_nonpositive_reward_and_budget",
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_abstention_reported_consumption_not_source_confirmation",
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_abstention_review_separates_evidence",
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_bound_risk_and_position",
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_daily_fvg_dol_position_and_restore",
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_declared_offset_geometry",
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_durable_objective_position_and_backup",
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_durable_offset_position_and_backup",
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_expanded_stop_history_persist_and_restore",
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_reject_changed_declaration",
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_structural_stop_binding",
+            "test_fede_2026_m1_objective_risk_binding.ObjectiveBindingTests.test_weekly_dol_position_and_restore"
+          ],
+          "passed": 12,
+          "skipped": 0,
+          "tests": 12,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "dc866c8646c5b7dddb204ac96380479a61388b0f5fe16eb41b402ce9ad54d60c"
+      },
+      {
+        "module": "test_fede_stop_reference_review",
+        "test_blob_sha1": "85c4a5dd3b5530ba4d810e4771ca375cfb3d1492",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_stop_reference_review",
+          "owned_test_ids": [
+            "test_fede_stop_reference_review.StopReviewTests.test_event_clocks_and_buffer",
+            "test_fede_stop_reference_review.StopReviewTests.test_gap_through_and_prefix_reproduction",
+            "test_fede_stop_reference_review.StopReviewTests.test_invalid_inputs"
+          ],
+          "passed": 3,
+          "skipped": 0,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "212db427a69c156de41d3070ff8258ba6684550c32a4a9c3af3439abff658d56"
+      },
+      {
+        "module": "test_fede_m1_stop_attachment",
+        "test_blob_sha1": "2aabfb678ece2b3c185e4f8c06e9806540d6c0ac",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_stop_attachment",
+          "owned_test_ids": [
+            "test_fede_m1_stop_attachment.StopAttachmentTests.test_expanded_availability_boundary",
+            "test_fede_m1_stop_attachment.StopAttachmentTests.test_local_scope",
+            "test_fede_m1_stop_attachment.StopAttachmentTests.test_reject_binding_and_scope_errors"
+          ],
+          "passed": 3,
+          "skipped": 0,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "07f7282241af46212276491e8e3f0a779a5b83f1e8b440f372ed431497b3353e"
+      },
+      {
+        "module": "test_fede_m1_stop_sqlite",
+        "test_blob_sha1": "86375e6173695b1959cadc8b8dc858f0246372b1",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m1_stop_sqlite",
+          "owned_test_ids": [
+            "test_fede_m1_stop_sqlite.M1StopSQLiteTests.test_local_and_htf_roundtrip",
+            "test_fede_m1_stop_sqlite.M1StopSQLiteTests.test_observer_chain_tamper_and_recovery"
+          ],
+          "passed": 2,
+          "skipped": 0,
+          "tests": 2,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "0e218e6d5bf300fc72db72467f9e7da35de0d2e6acfa90bfea60c2297228fc38"
+      },
+      {
+        "module": "test_fede_m23_stop_attachment",
+        "test_blob_sha1": "0080bf40ca01ddc081cc548eb1d03d9a990c3257",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m23_stop_attachment",
+          "owned_test_ids": [
+            "test_fede_m23_stop_attachment.StopAttachmentTests.test_binding_and_geometry_rejections",
+            "test_fede_m23_stop_attachment.StopAttachmentTests.test_model_cadence_and_direction"
+          ],
+          "passed": 2,
+          "skipped": 0,
+          "tests": 2,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "4405fad6fbe8f17ec66e87f5395d03b488e57463059c6ac9313b0c25286a0d33"
+      },
+      {
+        "module": "test_fede_m23_stop_native_binding",
+        "test_blob_sha1": "553a404f09ad2aba144215859031b9d39759b8bc",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m23_stop_native_binding",
+          "owned_test_ids": [
+            "test_fede_m23_stop_native_binding.NativeStopBindingTests.test_both_cadences_and_directions",
+            "test_fede_m23_stop_native_binding.NativeStopBindingTests.test_reject_native_prefix_mutations_even_with_minute_stop",
+            "test_fede_m23_stop_native_binding.NativeStopBindingTests.test_reject_rehashed_foreign_binding"
+          ],
+          "passed": 3,
+          "skipped": 0,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "f214f8e15dbdcf867e09885d16b810f1630e061ed331c92a0b7a1d63a0403814"
+      },
+      {
+        "module": "test_fede_m23_stop_sqlite",
+        "test_blob_sha1": "9fbe2ea29c22f9d4bb49dc94df0f64080db3cd21",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m23_stop_sqlite",
+          "owned_test_ids": [
+            "test_fede_m23_stop_sqlite.SQLiteStopScoped.test_persistence_roundtrip"
+          ],
+          "passed": 1,
+          "skipped": 0,
+          "tests": 1,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "3d1a5728dc6457be06772008012bf71eba1b0337cec797afecbbe3d55647a392"
+      },
+      {
+        "module": "test_fede_2026_m1_stop_geometry",
+        "test_blob_sha1": "d4fedbdf8b1c524d348972ef635b949c1822fc16",
+        "worker_returncode": 1,
+        "result": {
+          "accepted": false,
+          "errors": 1,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_2026_m1_stop_geometry",
+          "owned_test_ids": [
+            "test_fede_2026_m1_stop_geometry.StopGeometryTests.test_directional_buffer",
+            "test_fede_2026_m1_stop_geometry.StopGeometryTests.test_source_case"
+          ],
+          "passed": 1,
+          "skipped": 0,
+          "tests": 2,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "43eb608901af4ee8aa86c64e7a822969320e7007dcceb11b1c382b838a5577ab",
+        "blocker": "Local MNQ_1m_sample.csv missing"
+      },
+      {
+        "module": "test_fede_m2_economic418",
+        "test_blob_sha1": "c6902df26589f94afa3213f6d7055c49a08cee9c",
+        "worker_returncode": 1,
+        "result": {
+          "accepted": false,
+          "errors": 4,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m2_economic418",
+          "owned_test_ids": [
+            "test_fede_m2_economic418.EconomicTests.test_exact_costs_and_blockers",
+            "test_fede_m2_economic418.EconomicTests.test_excess_budget",
+            "test_fede_m2_economic418.EconomicTests.test_persistent_legacy_and_immutable_plan",
+            "test_fede_m2_economic418.EconomicTests.test_reject_foreign_and_future"
+          ],
+          "passed": 0,
+          "skipped": 0,
+          "tests": 4,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "310b712eda7cea811f17f45d2b1704ba31c7c0881c361501a49b189b9b2793f5",
+        "blocker": "Local MNQ_1m_sample.csv missing"
+      },
+      {
+        "module": "test_fede_m3_economic421",
+        "test_blob_sha1": "c2e0594c705ef32ab66cee71ba6daa3b868d278d",
+        "worker_returncode": 1,
+        "result": {
+          "accepted": false,
+          "errors": 4,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_m3_economic421",
+          "owned_test_ids": [
+            "test_fede_m3_economic421.EconomicTests.test_explicit_target_relations",
+            "test_fede_m3_economic421.EconomicTests.test_legacy_and_plan_revisions",
+            "test_fede_m3_economic421.EconomicTests.test_reject_false_binding",
+            "test_fede_m3_economic421.EconomicTests.test_scenario_math_and_missing_tape"
+          ],
+          "passed": 0,
+          "skipped": 0,
+          "tests": 4,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "16d1377e2feaca8634d67041ab863da600348473ddde22abbb6c7293acc2c830",
+        "blocker": "Local MNQ_1m_sample.csv missing"
+      },
+      {
+        "module": "test_fede_m3_half_economic435",
+        "test_blob_sha1": "7f3708b6a3955c2188fd8335f4828b7762dac1b7",
+        "worker_returncode": 1,
+        "blocker": "PyArrow missing at import. The test also needs the local 2026-11-09 Parquet sample."
+      },
+      {
+        "module": "test_fede_stop_panel_routing",
+        "test_blob_sha1": "5a43116d76107bcf33e286fb312183404bbb614b",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_stop_panel_routing",
+          "owned_test_ids": [
+            "test_fede_stop_panel_routing.StopPanelRoutingTests.test_m1_export_cancellation_and_changed_pair",
+            "test_fede_stop_panel_routing.StopPanelRoutingTests.test_m1_preview_and_failed_lookup",
+            "test_fede_stop_panel_routing.StopPanelRoutingTests.test_m23_export_selection_guard",
+            "test_fede_stop_panel_routing.StopPanelRoutingTests.test_m23_preview_and_failed_lookup"
+          ],
+          "passed": 4,
+          "skipped": 0,
+          "tests": 4,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "00188354d9f78f5c6af6bd4b82dbcbe618d0f0c8920de32a14b579ad25d7d310"
+      }
+    ],
+    "break_even": [
+      {
+        "module": "test_fede_mnq_position_economics",
+        "test_blob_sha1": "f3389447c685698ccda9f04c19823daee2c73ab8",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_mnq_position_economics",
+          "owned_test_ids": [
+            "test_fede_mnq_position_economics.ResidualEconomicsTests.test_exact_projection_grid",
+            "test_fede_mnq_position_economics.ResidualEconomicsTests.test_flat_never_projects_stop",
+            "test_fede_mnq_position_economics.ResidualEconomicsTests.test_nonpositive_modeled_fill_not_promoted",
+            "test_fede_mnq_position_economics.ResidualEconomicsTests.test_partial_at_entry_is_not_cost_neutral",
+            "test_fede_mnq_position_economics.ResidualEconomicsTests.test_rejects_invalid_inputs"
+          ],
+          "passed": 5,
+          "skipped": 0,
+          "tests": 5,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "40b86e59744d2935d8f781a07436fc5bcdf27f7de10ddf3da9fb9b2b6a4214f1"
+      },
+      {
+        "module": "test_fede_mnq_break_even_review",
+        "test_blob_sha1": "3833e1de20ac9f398e90982cd3093bd89d99ee20",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_mnq_break_even_review",
+          "owned_test_ids": [
+            "test_fede_mnq_break_even_review.BreakEvenTests.test_exact_minimum_grid",
+            "test_fede_mnq_break_even_review.BreakEvenTests.test_flat_and_positive_price_boundaries",
+            "test_fede_mnq_break_even_review.BreakEvenTests.test_invalid_inputs"
+          ],
+          "passed": 3,
+          "skipped": 0,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "6d36a32e58723fb9611b91d96035fdcfaabf8da3848123a93041f3d1db7df531"
+      },
+      {
+        "module": "test_fede_mnq_fifo_break_even",
+        "test_blob_sha1": "ea31ebead736016c68b4a8aa50a16cee8ffb19f9",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_mnq_fifo_break_even",
+          "owned_test_ids": [
+            "test_fede_mnq_fifo_break_even.FifoBreakEvenTests.test_interleaved_fifo",
+            "test_fede_mnq_fifo_break_even.FifoBreakEvenTests.test_multi_price_grid",
+            "test_fede_mnq_fifo_break_even.FifoBreakEvenTests.test_single_entry_parity_and_flat"
+          ],
+          "passed": 3,
+          "skipped": 0,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "cc037043ef8d296e073b238618b3154593cceccc0ae5071cddd08e7aa217cefa"
+      },
+      {
+        "module": "test_fede_saved_fifo_break_even",
+        "test_blob_sha1": "4dfa456735810fe3b4cd938ec4ef65eb66e52a0e",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_saved_fifo_break_even",
+          "owned_test_ids": [
+            "test_fede_saved_fifo_break_even.SavedBreakEvenTests.test_exclusive_export",
+            "test_fede_saved_fifo_break_even.SavedBreakEvenTests.test_flat_and_parent_warnings",
+            "test_fede_saved_fifo_break_even.SavedBreakEvenTests.test_reject_stale_and_accounting_mismatch",
+            "test_fede_saved_fifo_break_even.SavedBreakEvenTests.test_reproduction_and_no_mutation"
+          ],
+          "passed": 4,
+          "skipped": 0,
+          "tests": 4,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "e52c8d9de6344b9229e4f21387589cc3e7ddabed3c75914771d19df8120fd6ed"
+      },
+      {
+        "module": "test_fede_partial_journal_store",
+        "test_blob_sha1": "1f361598ca22c24827569c9c93f526726372e627",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_partial_journal_store",
+          "owned_test_ids": [
+            "test_fede_partial_journal_store.PartialJournalTests.test_conflicts_and_atomicity",
+            "test_fede_partial_journal_store.PartialJournalTests.test_integrity_and_missing_entry",
+            "test_fede_partial_journal_store.PartialJournalTests.test_newer_parent_and_no_trade_warning",
+            "test_fede_partial_journal_store.PartialJournalTests.test_revision_roundtrip_and_v1_unchanged",
+            "test_fede_partial_journal_store.PartialJournalTests.test_saved_break_even_export_and_reopen",
+            "test_fede_partial_journal_store.PartialJournalTests.test_saved_multi_order_risk_export_and_reopen",
+            "test_fede_partial_journal_store.PartialJournalTests.test_v1_later_conflict_detected"
+          ],
+          "passed": 7,
+          "skipped": 0,
+          "tests": 7,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "6f74737a06f18d0c54005192610ce1e025c8e214a3bc99ce85bfc023e8354212"
+      },
+      {
+        "module": "test_fede_partial_be_panel",
+        "test_blob_sha1": "c31013418e322395e233dba136572fc9aefc6a8d",
+        "worker_returncode": 1,
+        "result": {
+          "accepted": false,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_partial_be_panel",
+          "owned_test_ids": [
+            "test_fede_partial_be_panel.PartialBEPanelTests.test_draft_and_missing_database",
+            "test_fede_partial_be_panel.PartialBEPanelTests.test_export_and_selection_guard",
+            "test_fede_partial_be_panel.PartialBEPanelTests.test_preview_and_stale_revision"
+          ],
+          "passed": 0,
+          "skipped": 3,
+          "tests": 3,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "e60f8bbea5ba3247fa54f1cf6f9e918a73fe045ac3873876579e9d4563f0c935",
+        "blocker": "Tk display unavailable"
+      },
+      {
+        "module": "test_fede_partial_entry_review",
+        "test_blob_sha1": "10d63fc29dad2a9df1dc65a92c1e01f07c6323f9",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_partial_entry_review",
+          "owned_test_ids": [
+            "test_fede_partial_entry_review.PartialEntryTests.test_fifo_interleaving",
+            "test_fede_partial_entry_review.PartialEntryTests.test_full_close_and_no_reentry",
+            "test_fede_partial_entry_review.PartialEntryTests.test_incomplete_order_not_cancelled",
+            "test_fede_partial_entry_review.PartialEntryTests.test_invalid_fills",
+            "test_fede_partial_entry_review.PartialEntryTests.test_risk_over_cap_and_no_profit_credit",
+            "test_fede_partial_entry_review.PartialEntryTests.test_short_and_single_fill_parity"
+          ],
+          "passed": 6,
+          "skipped": 0,
+          "tests": 6,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "a0f059d3d20296c8205252b9353c90ed7cc831985a57f47d78d9da8340f75066"
+      },
+      {
+        "module": "test_fede_mnq_risk_arithmetic",
+        "test_blob_sha1": "c94161ff497585db9c2f05a949d2ed0d944d0afb",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_mnq_risk_arithmetic",
+          "owned_test_ids": [
+            "test_fede_mnq_risk_arithmetic.MNQRiskArithmeticTests.test_actual_fill_replaces_entry_estimate",
+            "test_fede_mnq_risk_arithmetic.MNQRiskArithmeticTests.test_boundary_and_zero_contracts",
+            "test_fede_mnq_risk_arithmetic.MNQRiskArithmeticTests.test_invalid_fills",
+            "test_fede_mnq_risk_arithmetic.MNQRiskArithmeticTests.test_invalid_plans",
+            "test_fede_mnq_risk_arithmetic.MNQRiskArithmeticTests.test_legacy_and_position_formulas"
+          ],
+          "passed": 5,
+          "skipped": 0,
+          "tests": 5,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "bdc125f749efe878e610494c0cd51ac0055b685837ff20238723639fd20cccb3"
+      }
+    ],
+    "multi_order_risk": [
+      {
+        "module": "test_fede_mnq_multi_order_risk",
+        "test_blob_sha1": "9f66745d5d6c1b385cb46ea20329da7042ff8c5f",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_mnq_multi_order_risk",
+          "owned_test_ids": [
+            "test_fede_mnq_multi_order_risk.MultiOrderRiskTests.test_invalid_identity_and_inputs",
+            "test_fede_mnq_multi_order_risk.MultiOrderRiskTests.test_pending_and_retrospective",
+            "test_fede_mnq_multi_order_risk.MultiOrderRiskTests.test_same_clock_peak_bounds_exhaustive",
+            "test_fede_mnq_multi_order_risk.MultiOrderRiskTests.test_sequential_overlap_and_no_netting"
+          ],
+          "passed": 4,
+          "skipped": 0,
+          "tests": 4,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "3609a83d84054dffe705a9a1eef8c8d62ff11ac3ad810b599def7c2a4b97a118"
+      },
+      {
+        "module": "test_fede_saved_multi_order_risk",
+        "test_blob_sha1": "9dbf76400d8c645fb01e7267333ee8b2f3807666",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_saved_multi_order_risk",
+          "owned_test_ids": [
+            "test_fede_saved_multi_order_risk.SavedMultiOrderTests.test_accounting_and_parent_warnings",
+            "test_fede_saved_multi_order_risk.SavedMultiOrderTests.test_exclusive_export",
+            "test_fede_saved_multi_order_risk.SavedMultiOrderTests.test_reproduce_and_preserve_bounds",
+            "test_fede_saved_multi_order_risk.SavedMultiOrderTests.test_selection_and_scope_guards"
+          ],
+          "passed": 4,
+          "skipped": 0,
+          "tests": 4,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "5fdd25e3ec1ebf19f2a89be546af30d34ea31781aef009be3de43e4ed3af35ed"
+      },
+      {
+        "module": "test_fede_partial_multi_risk_panel",
+        "test_blob_sha1": "84e8ad2ee8c5f8d41e253893d9d02213f402432d",
+        "worker_returncode": 1,
+        "result": {
+          "accepted": false,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_partial_multi_risk_panel",
+          "owned_test_ids": [
+            "test_fede_partial_multi_risk_panel.MultiRiskPanelTests.test_cancel_and_path_change",
+            "test_fede_partial_multi_risk_panel.MultiRiskPanelTests.test_catalog_preview_export",
+            "test_fede_partial_multi_risk_panel.MultiRiskPanelTests.test_selection_file_validation",
+            "test_fede_partial_multi_risk_panel.MultiRiskPanelTests.test_stale_and_draft_guards"
+          ],
+          "passed": 0,
+          "skipped": 4,
+          "tests": 4,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "410fe0a4f998462a289006b9fd42a66e8f8d98bba3c5451d75870d6c7afab69a",
+        "blocker": "Tk display unavailable"
+      },
+      {
+        "module": "test_fede_2026_session_budget_review",
+        "test_blob_sha1": "cc0014919f95593157a000c602f237ff87c4129f",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_2026_session_budget_review",
+          "owned_test_ids": [
+            "test_fede_2026_session_budget_review.AdapterTests.test_conflicting_candidate_blocked",
+            "test_fede_2026_session_budget_review.AdapterTests.test_contract_not_authorized",
+            "test_fede_2026_session_budget_review.AdapterTests.test_digest_binds_coverage_and_suitability_evidence",
+            "test_fede_2026_session_budget_review.AdapterTests.test_existing_blocker_prevents_contract_invocation",
+            "test_fede_2026_session_budget_review.AdapterTests.test_mapping_and_separate_trigger_coverage",
+            "test_fede_2026_session_budget_review.AdapterTests.test_missing_data_blocker_preserved",
+            "test_fede_2026_session_budget_review.AdapterTests.test_simultaneous_and_missed_stay_blocked",
+            "test_fede_2026_session_budget_review.BudgetTests.test_daily_mode_incomplete_history",
+            "test_fede_2026_session_budget_review.BudgetTests.test_daily_prior_trade_consumes_budget",
+            "test_fede_2026_session_budget_review.BudgetTests.test_duplicate_id_and_multiple_reports",
+            "test_fede_2026_session_budget_review.BudgetTests.test_late_and_future_reports",
+            "test_fede_2026_session_budget_review.BudgetTests.test_matching_taken_not_double_counted",
+            "test_fede_2026_session_budget_review.BudgetTests.test_multiple_prior_reports",
+            "test_fede_2026_session_budget_review.BudgetTests.test_outside_window_and_day",
+            "test_fede_2026_session_budget_review.BudgetTests.test_plan_timing_and_unknown",
+            "test_fede_2026_session_budget_review.BudgetTests.test_prior_coverage_and_clock",
+            "test_fede_2026_session_budget_review.BudgetTests.test_session_end_report",
+            "test_fede_2026_session_budget_review.BudgetTests.test_session_mode_requires_no_daily_claim",
+            "test_fede_2026_session_budget_review.BudgetTests.test_two_session_plan_prior_am_trade",
+            "test_fede_2026_session_budget_review.BudgetTests.test_unclassified_current_execution",
+            "test_fede_2026_session_budget_review.BudgetTests.test_unmatched_clock_is_unresolved",
+            "test_fede_2026_session_budget_review.BudgetTests.test_unmatched_taken_not_silently_merged"
+          ],
+          "passed": 22,
+          "skipped": 0,
+          "tests": 22,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "09b2b43991e79d82d038d139446dc356224bc605f679af8459fba94767a4b4bf"
+      },
+      {
+        "module": "test_fede_2026_partial_budget_review",
+        "test_blob_sha1": "c5536369380c4c30a68233e48050b686f2dbe12f",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_2026_partial_budget_review",
+          "owned_test_ids": [
+            "test_fede_2026_partial_budget_review.PartialBudgetTests.test_exact_budget_and_bad_quantity",
+            "test_fede_2026_partial_budget_review.PartialBudgetTests.test_first_fill_clock_and_availability",
+            "test_fede_2026_partial_budget_review.PartialBudgetTests.test_no_fill_not_proof_of_no_trade",
+            "test_fede_2026_partial_budget_review.PartialBudgetTests.test_no_link_still_consumed",
+            "test_fede_2026_partial_budget_review.PartialBudgetTests.test_one_slot_both_sessions_and_sides",
+            "test_fede_2026_partial_budget_review.PartialBudgetTests.test_risk_and_prior_history",
+            "test_fede_2026_partial_budget_review.PartialBudgetTests.test_tampering_and_order_identity"
+          ],
+          "passed": 7,
+          "skipped": 0,
+          "tests": 7,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "d1733fe611d6c55e1bdb711ae79c1ffe233f85321dbef3c78bc5ea8dc71be289"
+      },
+      {
+        "module": "test_fede_partial_journal_lifecycle",
+        "test_blob_sha1": "8fe87fb2c4df07701e15975304d84639209b1959",
+        "worker_returncode": 0,
+        "result": {
+          "accepted": true,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "imported_test_ids": [],
+          "module": "test_fede_partial_journal_lifecycle",
+          "owned_test_ids": [
+            "test_fede_partial_journal_lifecycle.LifecycleTests.test_changed_fills_even_with_new_binding",
+            "test_fede_partial_journal_lifecycle.LifecycleTests.test_changed_risk_even_with_new_binding",
+            "test_fede_partial_journal_lifecycle.LifecycleTests.test_roundtrip_and_no_mutation",
+            "test_fede_partial_journal_lifecycle.LifecycleTests.test_stale_revision",
+            "test_fede_partial_journal_lifecycle.LifecycleTests.test_unlinked_execution_still_consumed",
+            "test_fede_partial_journal_lifecycle.LifecycleTests.test_wrong_row"
+          ],
+          "passed": 6,
+          "skipped": 0,
+          "tests": 6,
+          "unexpected_successes": 0
+        },
+        "result_sha256": "b085297214aef20f62ce86359bee6f92c57520c7a72be7ab7c27de865954b742"
+      }
+    ]
+  },
+  "counts": {
+    "tests": 186,
+    "passed": 167,
+    "failures": 0,
+    "errors": 11,
+    "skipped": 10,
+    "unexpected_successes": 0,
+    "expected_failures": 0,
+    "own_discovered": 192,
+    "imported_discovered": 5,
+    "accepted_owned": 166,
+    "no_report": 1,
+    "modules_attempted": 47,
+    "worker_reports": 46,
+    "complete_groups": 0,
+    "accepted_modules": 39
+  },
+  "verification": {
+    "initial_files_checked_before_and_after": 333,
+    "retry_files_checked_before_and_after": 334,
+    "retry_source": "reports/fede_m1_bracket_source_boundary_section404_2026-12-12.json",
+    "retry_blob_sha1": "ab423b2794faad378a6a350cd632b89df1888c57",
+    "policy": "One final result per module. Two missing-reference errors on the first pass were resolved by restoring the tracked report. No replacement of tests or private market data."
+  },
+  "command": "python -I -B fede_native_acceptance_gate.py --worker MODULE --output NEW_PATH",
+  "interpretation": "166 successful owned methods across 39 complete modules, plus one successful method in an incomplete module. 11 error events include 2 class setup errors, outside the 186 started tests. There were 10 skipped Tk tests and one module import without a report. The 4 targeted coverage checks are separate."
+}

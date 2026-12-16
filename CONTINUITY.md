@@ -1,6 +1,12 @@
 # NASDAQ Strategy Lab ? Continuity
 
-Current checkpoint: FEDE_CONTINUIDAD_2026-12-07.md. Read this first when opening a new chat or resuming work.
+## Fede · 2026-12-16 · integration branch
+
+Resume from [the current checkpoint](FEDE_CURRENT_CHECKPOINT.md) and [Issue #1](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1). The last tested code is [ea53af7](https://github.com/Marzza01/nasdaq-strategy-lab/commit/ea53af782b876c725e0f1fa5f226514bbb792b89) on `work/fede-data-integrity-integration`. PyArrow is loaded by the on-disk audit so in-memory callers can run independently. Four focused checks passed. The persisted Parquet test still requires local data.
+
+[Worker results](reports/fede_worker_observations_ea53af7_2026-12-16.json) cover 47 sequential invocations on a verified subset, with two affected modules retried after restoring a tracked report. One result per module is counted. 39 modules passed completely (166 owned methods). One more method passed in a partial module. Eight modules remain incomplete. Four need the local MNQ minute CSV, three need a Tk display, and one needs PyArrow and the local November 9 tick file. Verify local data against the manifest before attempting the full gate in a clean checkout. No group accepted in full. Source status and the three formal blockers remain unchanged. Keep raw data local.
+
+Previous checkpoint retained for history in [FEDE_CONTINUIDAD_2026-12-07.md](FEDE_CONTINUIDAD_2026-12-07.md).
 
 ## Priority and guardrails
 - Work exclusively on Fede until the complete audit is closed. Fabio and Hybrid remain paused; their historical files are preserved, not actively developed.
