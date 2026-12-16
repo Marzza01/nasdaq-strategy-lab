@@ -6,11 +6,13 @@ No install, download, order execution, CI dispatch or source certification.
 """
 import argparse
 import json
+import importlib
 import platform
 import subprocess
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 GROUPS = {
     "blocks": (
@@ -77,21 +79,51 @@ def summarize(result):
     return counts
 
 
-def run_groups(root, groups=GROUPS):
+def run_module(root, module):
+    """A fresh isolated interpreter prevents leakage between test modules."""
+    with TemporaryDirectory(prefix="fede-acceptance-") as tmp:
+        output=Path(tmp)/"module.json"
+        process=subprocess.run([sys.executable,"-I","-B",str(root/"fede_native_acceptance_gate.py"),
+                                "--worker",module,"--output",str(output)],cwd=root)
+        if not output.is_file():
+            return dict(accepted=False,worker_returncode=process.returncode,worker_result_missing=True)
+        result=json.loads(output.read_text(encoding="utf-8"))
+        if result.get("module")!=module or type(result.get("accepted")) is not bool:
+            raise ValueError("Worker result identity mismatch")
+        result["worker_returncode"]=process.returncode
+        result["accepted"]=result["accepted"] and process.returncode==0
+        return result
+
+
+def run_groups(root, groups=GROUPS, *, expected_head=None, results=None):
     tracked=set(git(root, "ls-files").splitlines())
     for modules in groups.values():
         if not modules or any(m+".py" not in tracked or not (root/(m+".py")).is_file() for m in modules):
             raise ValueError("Required tracked test module missing")
-    results={}
+    if results is None:results={}
     for name, modules in groups.items():
         print("\n===", name, "===", flush=True)
-        by_module={}
+        group=dict(modules={}, accepted=False);results[name]=group
         for module in modules:
-            suite=unittest.TestLoader().loadTestsFromName(module)
-            result=unittest.TextTestRunner(verbosity=2,resultclass=GateResult).run(suite)
-            by_module[module]=summarize(result)
-        results[name]=dict(modules=by_module, accepted=all(r["accepted"] for r in by_module.values()))
+            if expected_head is not None:verify_checkout(root,expected_head)
+            group["modules"][module]=run_module(root,module)
+            if expected_head is not None:verify_checkout(root,expected_head)
+        group["accepted"]=all(r["accepted"] for r in group["modules"].values())
     return results
+
+
+def worker(root,module,destination):
+    if not module.isidentifier() or not (root/(module+".py")).is_file():
+        raise ValueError("Explicit local test module required")
+    sys.path.insert(0,str(root))
+    loaded=importlib.import_module(module)
+    if Path(loaded.__file__).resolve()!=(root/(module+".py")).resolve():
+        raise ValueError("Imported test module does not match checkout")
+    suite=unittest.TestLoader().loadTestsFromModule(loaded)
+    result=unittest.TextTestRunner(verbosity=2,resultclass=GateResult).run(suite)
+    report=dict(module=module,**summarize(result))
+    publish(destination,report)
+    return 0 if report["accepted"] else 1
 
 
 def publish(destination, report):
@@ -102,7 +134,9 @@ def publish(destination, report):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--expected-head", required=True)
+    p.add_argument("--expected-head")
+    p.add_argument("--group", choices=("all",*GROUPS),default="all")
+    p.add_argument("--worker",help=argparse.SUPPRESS)
     p.add_argument("--output", type=Path, required=True)
     a=p.parse_args()
     root=Path(__file__).resolve().parent
@@ -111,24 +145,30 @@ def main():
         p.error("Use python -I -B")
     if destination.is_relative_to(root) or destination.exists() or not destination.parent.is_dir():
         p.error("Output must be a new file outside the checkout, in an existing directory")
+    if a.worker is not None:
+        if a.expected_head is not None or a.group!="all":p.error("Worker arguments cannot select a checkout or group")
+        return worker(root,a.worker,destination)
+    if a.expected_head is None:p.error("--expected-head required")
     verify_checkout(root,a.expected_head)
-    sys.path.insert(0,str(root))
-    report=dict(format="fede_native_acceptance_gate/v1", commit=a.expected_head,
+    selected=GROUPS if a.group=="all" else {a.group:GROUPS[a.group]}
+    report=dict(format="fede_native_acceptance_gate/v2", commit=a.expected_head,
                 python=platform.python_version(), platform=platform.system(),
-                groups={}, checkout_clean_after=False, accepted=False,
+                groups={}, requested_group=a.group, selected_groups_passed=False, checkout_clean_after=False, accepted=False,
                 source_methodology_certified=False, broker_authenticated=False,
                 execution_authorized=False)
     try:
-        report["groups"]=run_groups(root)
+        run_groups(root,selected,expected_head=a.expected_head,results=report["groups"])
         verify_checkout(root,a.expected_head)
         report["checkout_clean_after"]=True
-        report["accepted"]=all(r["accepted"] for r in report["groups"].values()) and set(report["groups"])==set(GROUPS)
-    except Exception as exc:
+        report["selected_groups_passed"]=all(r["accepted"] for r in report["groups"].values()) and set(report["groups"])==set(selected)
+        report["accepted"]=report["selected_groups_passed"] and a.group=="all"
+    except (Exception,KeyboardInterrupt) as exc:
         report["gate_error_type"]=type(exc).__name__
         print(f"Acceptance gate interrupted: {exc}", file=sys.stderr)
     publish(destination,report)
-    print("Acceptance:", "PASS" if report["accepted"] else "NOT ACCEPTED")
-    return 0 if report["accepted"] else 1
+    print("Acceptance:", "PASS" if report["accepted"] else
+          "SELECTED GROUP PASSED; FULL ACCEPTANCE PENDING" if report["selected_groups_passed"] else "NOT ACCEPTED")
+    return 0 if report["selected_groups_passed"] else 1
 
 
 if __name__=="__main__":
