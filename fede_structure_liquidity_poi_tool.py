@@ -167,12 +167,16 @@ def main():
     except KeyError:raise ValueError("Missing minute in requested prefix") from None
     out=inventory(bars=bars,cut=cut)
     if (a.liquidity_id is None)!=(a.poi_id is None):p.error("Both selection IDs required")
-    if a.selection_at is not None and a.liquidity_id is None:p.error("Selection cutoff requires both liquidity and POI IDs")
+    if a.selection_at is not None and a.liquidity_id is None and a.block_pivot_id is None:p.error("Selection cutoff requires a liquidity/POI pair or block pivot ID")
     if (a.overlap_first_id is None)!=(a.overlap_second_id is None):p.error("Both overlap IDs required")
     if sum(x is not None for x in (a.liquidity_id,a.block_pivot_id,a.overlap_first_id))>1:p.error("Choose one comparison mode")
     if a.block_pivot_id is not None:
-        from fede_block_geometry_tool import block
-        result=block(output=out,bars=bars,pivot_id=a.block_pivot_id)
+        if a.selection_at is None:
+            from fede_block_geometry_tool import block
+            result=block(output=out,bars=bars,pivot_id=a.block_pivot_id)
+        else:
+            from fede_block_geometry_tool import block_at
+            result=block_at(output=out,bars=bars,pivot_id=a.block_pivot_id,selection_at=datetime.fromisoformat(a.selection_at))
     elif a.overlap_first_id is not None:
         from fede_block_geometry_tool import overlap
         result=overlap(output=out,bars=bars,first_id=a.overlap_first_id,second_id=a.overlap_second_id)
