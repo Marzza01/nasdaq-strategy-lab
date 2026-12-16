@@ -1,14 +1,15 @@
-# Fede — checkpoint operativo vigente (Section 639)
+# Fede — checkpoint operativo vigente (16-dic-2026)
 
-Fecha: 2026-12-15. Este resumen sustituye las indicaciones de reanudación antiguas de CONTINUITY.md y FEDE_CONTINUIDAD_2026-12-07.md, que se conservan como historia. No es una certificación de la estrategia.
+Este resumen reemplaza la guía de Section 639 **solo en la rama consolidada**. El historial original permanece en [d1ee734](https://github.com/Marzza01/nasdaq-strategy-lab/blob/d1ee73458a5cc08c9c7d0dfed0b0f41503c750c4/FEDE_CURRENT_CHECKPOINT.md). No es certificación metodológica.
 
 ## Referencia técnica
-- Base de código verificada: [e8d4eec](https://github.com/Marzza01/nasdaq-strategy-lab/commit/e8d4eec879aef18827d11d047cd19c1bcbbb7be7), Section 638.
-- Ramas funcionales: `work/fede-scenario-precedence-ui-integration` y `work/fede-section554-candidate`. Verificar ambos HEAD antes de cualquier cambio. No modificar main/project-main ni sustituir el checkout local.
-- [Matriz maestra v234](Fede/Research_Package_v14/Docs%20Modelo%20de%20Fede/Fede_Methodology_Status_Matrix_v234_2026-12-15.md): 28 categorías (17 PARTIAL, 6 MANUAL_REVIEW_IMPLEMENTED, 2 BLOCKED_INTEGRATION, 1 BLOCKED_SOURCE, 1 SOURCE_CLOCK_VERIFIED, 1 DOCUMENTED_ONLY). Sin promociones. 27 checks técnicos locales cerrados.
-- Regresión ampliada Section635: [327/327 en 28 módulos](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1#issuecomment-7750627954), código b8b41fa, 131 archivos Python coincidentes, no suite global.
-- Section638: [25/25 pruebas específicas](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1#issuecomment-7750876583) con -W error, código e8d4eec; 10 identidades históricas excluidas (5 nuevas referencias de inventario), 132 fechas explícitas y envolventes conservadoras. El inventario no es exhaustivo; ningún holdout admitido. No sumar ambas baterías como pruebas únicas ni atribuir 327 al último commit.
-- Section602: [ruta Kibot probada con ticks sintéticos](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1#issuecomment-7744239981); sin cinta original. Section630: [linaje DodgysDD](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1#issuecomment-7750176583) apoyado por captions, no herencia automática. Section636: [replicador declarado históricamente](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1#issuecomment-7750777738), nombre exacto pendiente de imagen/audio. Sin reglas nuevas.
+- Rama de continuación: `work/fede-data-integrity-integration`. Base de código y pruebas: [614a96a](https://github.com/Marzza01/nasdaq-strategy-lab/commit/614a96af2688e79d896450855a04e32cfce6a6e1). El presente cambio es documental; no atribuir pruebas a su nuevo SHA. Verificar HEAD real antes de ejecutar.
+- Las ramas `work/fede-scenario-precedence-ui-integration` y `work/fede-section554-candidate` permanecen en d1ee734 como referencias anteriores. No modificar main/project-main ni fusionar ramas por este checkpoint.
+- [Matriz v235](Fede/Research_Package_v14/Docs%20Modelo%20de%20Fede/Fede_Methodology_Status_Matrix_v235_2026-12-16.md): 28 categorías; 1 SOURCE_CLOCK_VERIFIED, 6 MANUAL_REVIEW_IMPLEMENTED, 17 PARTIAL, 1 DOCUMENTED_ONLY, 2 BLOCKED_INTEGRATION, 1 BLOCKED_SOURCE. 27 checks técnicos históricos, 11 correcciones/refuerzos, sin promociones.
+- Cinco capacidades candidatas: cronología de bloques, TP, SL, BE FIFO y riesgo multiorden. 5/5 con SQLite aislado, 0/5 aceptación integral. [59/59 métodos aislados](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1#issuecomment-7762080798) corresponden a entornos con adaptadores/productores simulados, no a aplicación completa.
+- [Puerta nativa ampliada](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1#issuecomment-7762271727): 47 módulos únicos (7/14/12/8/6), 6/6 métodos propios del ejecutor reportados; los 47 módulos originales todavía no ejecutados conjuntamente. No sumar baterías históricas ni transferir sus resultados a HEAD nuevo.
+- El 16-dic se comprobó de nuevo que git ls-remote falla por DNS github.com en el entorno de ejecución. El conector GitHub permite leer archivos/commits pero no demuestra disponer de una copia ejecutable. No se ejecutaron pruebas nuevas en esta reconciliación.
+- La regresión 327/327 (b8b41fa) y las 25/25 específicas (e8d4eec) de Section 639 siguen siendo antecedentes, no evidencia de aceptación actual.
 
 ## Puertas de aceptación — las tres permanecen abiertas
 
@@ -20,11 +21,19 @@ Fecha: 2026-12-15. Este resumen sustituye las indicaciones de reanudación antig
 
 Estimaciones comunicadas 80/70/25 son orientativas, no porcentaje de certificación ni rentabilidad. 0/3 bloqueos eliminados. No aumentarlas por documentos o regresiones.
 
+
 ## Próxima acción material
 
-1. Obtener muestra gratuita personalizada de [Kibot](https://www.kibot.com/custom-order.html) con permiso de investigación y cobertura solicitada, sin compra. El titular debe solicitarla con nombre/email elegido o adjuntar exportación autorizada. Petición aún NO enviada, archivo NO recibido. No confundir muestras fijas del 9-nov con M3 de agosto.
-2. Obtener fuente primaria discriminante de Fede sobre IFVG y BPR, idealmente acompañada de ejemplo completo y reloj. No contactar en nombre del usuario sin autorización y canal definido.
-3. Si llega un insumo, validar identidad y alcance antes de leer o promover. Si no llega, mantener los bloqueos explícitos; solo corregir defectos reproducibles y pertinentes, no repetir búsquedas, transcripciones, geometrías ni regresiones sin cambios.
-4. Preparar validación independiente únicamente tras congelación y admisión, no inspeccionar precios de candidatos holdout por anticipado.
+1. Con copia original completa, dependencias instaladas y display disponible, ejecutar la puerta nativa en serie; empezar por blocks (7 módulos), luego take_profit, stop_loss, break_even y multi_order_risk. Registrar SHA real, JSON y causas de fallos. Un grupo aprobado no certifica todos. Ejemplo desde raíz limpia, sin instalar ni descargar desde el ejecutor:
 
-Fabio/Hybrid pausados. Presupuesto adicional $0. No órdenes, backtest de rendimiento, GitHub Actions ni servicios pagados. Desktop Commander exclusivamente si hace falta para pruebas/recuperación autorizada. Issue #1 mantiene la auditoría y el historial por sección.
+   ```sh
+   python -I -B fede_native_acceptance_gate.py --expected-head FULL_SHA_VERIFICADO --group blocks --output RUTA_NUEVA_FUERA_DEL_REPO.json
+   ```
+
+   Sustituir ambos marcadores por valores reales; para aceptación integral usar `--group all`. No usar una salida ya existente. El informe debe acreditar ejecución original y checkout limpio; no reemplazar pruebas nativas por simulaciones.
+2. Kibot: solicitud de muestra gratuita NQU26 enviada el 15-dic-2026 según confirmación registrada en Issue #1, pendiente de respuesta/entrega. No reenviar ni comprar. Validar procedencia, permisos y cobertura al recibirla. No confundir con muestras fijas del 9-nov; agosto20 sigue siendo desarrollo.
+3. Obtener evidencia primaria discriminante de IFVG/BPR de Fede; no repetir búsquedas sin nuevo material. Mantener separadas las variantes históricas y las reglas de 2026. No contactar a terceros en nombre del usuario.
+4. Congelar reglas, costes y código antes de admitir holdout independiente; no inspeccionar resultados anticipadamente. Sin certificación, señales u órdenes.
+5. Mientras no exista entorno de ejecución original, priorizar dependencias externas y defectos reproducibles; no multiplicar ejecutores, pruebas simuladas o documentos como sustituto de aceptación real.
+
+Fabio/Hybrid pausados. Sin compras, Actions ni ejecución remota en esta reconciliación. Issue #1 registra el historial; objetivo 28/28 solo con fuente, implementación y aceptación.
