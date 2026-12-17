@@ -1,10 +1,12 @@
-# NASDAQ Strategy Lab ? Continuity
+# NASDAQ Strategy Lab · Continuity
 
 ## Fede · 2026-12-16 · integration branch
 
-Resume from [the current checkpoint](FEDE_CURRENT_CHECKPOINT.md) and [Issue #1](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1). The last tested code is [ea53af7](https://github.com/Marzza01/nasdaq-strategy-lab/commit/ea53af782b876c725e0f1fa5f226514bbb792b89) on `work/fede-data-integrity-integration`. PyArrow is loaded by the on-disk audit so in-memory callers can run independently. Four focused checks passed. The persisted Parquet test still requires local data.
+Resume from [the current checkpoint](FEDE_CURRENT_CHECKPOINT.md) and [Issue #1](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1). The [Windows acceptance run](reports/fede_native_acceptance_8e6b710_2026-12-16.json) passed all five groups on [8e6b710](https://github.com/Marzza01/nasdaq-strategy-lab/commit/8e6b710277838a640ceb0e810750f2abcca2de95) in `work/fede-data-integrity-integration`. The original v3 gate ran all 47 modules in sequence with a clean checkout. All 200 distinct tests passed, including five imported tests. The prior 39/47 Linux subset is historical and overlaps this run.
 
-[Worker results](reports/fede_worker_observations_ea53af7_2026-12-16.json) cover 47 sequential invocations on a verified subset, with two affected modules retried after restoring a tracked report. One result per module is counted. 39 modules passed completely (166 owned methods). One more method passed in a partial module. Eight modules remain incomplete. Four need the local MNQ minute CSV, three need a Tk display, and one needs PyArrow and the local November 9 tick file. Verify local data against the manifest before attempting the full gate in a clean checkout. No group accepted in full. Source status and the three formal blockers remain unchanged. Keep raw data local.
+The [five separate coverage tests](reports/fede_subminute_tests_8e6b710_2026-12-16.json) also passed. Eight input digests matched. Rebuilding the 30-second data gave an exact match for all 173,207 stored bars and the complete coverage report. Local market data remain private. Keep the November sample separate from the original August example.
+
+[Matrix v236](Fede/Research_Package_v14/Docs%20Modelo%20de%20Fede/Fede_Methodology_Status_Matrix_v236_2026-12-16.md) retains the 28 source and implementation classifications. Outstanding items include primary VPR/BPR evidence, B-2026 August data and causal adjudication, and protocol freeze with independent holdout admission. No live execution or performance evaluation.
 
 Previous checkpoint retained for history in [FEDE_CONTINUIDAD_2026-12-07.md](FEDE_CONTINUIDAD_2026-12-07.md).
 

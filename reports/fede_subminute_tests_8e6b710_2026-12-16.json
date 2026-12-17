@@ -1,0 +1,19 @@
+{
+  "accepted": true,
+  "errors": 0,
+  "expected_failures": 0,
+  "failures": 0,
+  "imported_test_ids": [],
+  "module": "test_fede_2026_subminute_coverage",
+  "owned_test_ids": [
+    "test_fede_2026_subminute_coverage.SubminuteCoverageTests.test_aggregation_and_missing",
+    "test_fede_2026_subminute_coverage.SubminuteCoverageTests.test_in_memory_review_without_pyarrow",
+    "test_fede_2026_subminute_coverage.SubminuteCoverageTests.test_invalid_grid_duplicate_and_ohlc",
+    "test_fede_2026_subminute_coverage.SubminuteCoverageTests.test_persisted_coverage_invariants",
+    "test_fede_2026_subminute_coverage.SubminuteCoverageTests.test_reconciliation"
+  ],
+  "passed": 5,
+  "skipped": 0,
+  "tests": 5,
+  "unexpected_successes": 0
+}
