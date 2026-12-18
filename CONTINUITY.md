@@ -1,5 +1,15 @@
 # NASDAQ Strategy Lab · Continuity
 
+## Fede · 2026-12-17 · Local MNQ opening comparison
+
+Windows checkout d4e17de passed the 41 focused tests. FedeOpeningWatch.cs compiled against the installed NinjaTrader assemblies in a temporary directory. NinjaScript import and runtime are pending.
+
+The local NinjaTrader Last exports contain 990,291 one-minute rows across 11 MNQ contracts. UTC end stamps were shifted back one minute before conversion to New York. There were 659 unique weekdays with at least one complete 09:28–10:00 window (154 in 2024, 256 in 2025, 249 in 2026), 58 additional overlapping contract windows and three partial-only days. This is coverage before eligibility checks.
+
+Compared the dated December 2026 export with the prior MNQ archive using first_ny_gap_0930_0945_until_1000_v1. All 48 timing records agreed. For Sep 21–Oct 2 the counts were 2 same-minute, 1 later, 3 wick-only, 4 no cross. For Oct 5–Nov 25 they were 13 same-minute, 9 later (median 5 min), 3 wick-only, 11 no cross and 2 no gap. OHLC matched exactly in 858 of 1,536 minutes. Differences affected 407 opens, 12 highs, 13 lows and 420 closes, with a maximum absolute difference of 70 ticks. Investigate before any price-sensitive evaluation.
+
+MNQ Sep 2026 covers all 180 minutes from 08:00 to 11:00 NY on Aug 17, 19 and 20. The Aug 17 first wick/strict close times reproduce 09:31/09:33 for the 09:26 formation and 09:33/09:33 for the 09:31 formation. Source choice is unresolved. Original subminute NQU26 is still needed for M3. No provider files uploaded or trades generated.
+
 ## Fede · 2026-12-17 · In-chart opening study
 
 [FedeOpeningWatch](integrations/ninjatrader/FedeOpeningWatch.cs) is an experimental display-only NinjaScript source for a dated MNQ chart. Native compilation and chart behavior remain unverified. A separate Python reproduction of its reverse indexing matched the opening comparator at 3,000 synthetic minute cuts (100 paths, seed 1217). Verify in Windows against the actual chart before relying on the display. Provider authorization for external capture is still unresolved.
