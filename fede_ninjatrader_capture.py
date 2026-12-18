@@ -30,9 +30,13 @@ def main():
     p.add_argument("--day",type=date.fromisoformat,required=True);p.add_argument("--session",choices=("NY_AM","ASIA_PM"),required=True)
     p.add_argument("--htf-history",type=Path);p.add_argument("--contract",required=True);p.add_argument("--steps",type=int)
     p.add_argument("--preflight",action="store_true",help="Read-only local startup checks; no capture or database creation")
+    p.add_argument("--opening-crossings", action="store_true",
+                   help="Include experimental NY opening wick/close snapshots in local output")
     p.add_argument("--expanded-m1",action="store_true",help="Include private detailed M1 reviews in local stdout; requires bound history")
     p.add_argument("--review-dir",type=Path,help="Store full expanded reviews in a separate existing local directory; stdout contains digest and filename only")
     a=p.parse_args()
+    if a.opening_crossings and (a.preflight or a.session != "NY_AM"):
+        p.error("Opening comparison requires NY_AM capture")
     if a.review_dir is not None and not a.expanded_m1:p.error("review directory requires expanded M1")
     if a.expanded_m1 and (a.preflight or a.htf_history is None):p.error("expanded M1 requires capture with HTF history")
     if not a.preflight and (a.steps is None or not 1<=a.steps<=10000):p.error("steps must be 1..10000")
@@ -66,6 +70,9 @@ def main():
             report=dict(status=r["status"],accepted_bars=s.count,halt=s.halt,
                 m1_review_candidates=len(reviews),m1_source_selected=0,history_declared_available_at_cut=history_at_cut,
                 live_feed_authenticated=False,execution_authorized=False)
+            if a.opening_crossings:
+                from fede_m1_opening_crossings import capture_snapshot
+                report["opening_crossings"] = capture_snapshot(s.observer, r)
             if a.expanded_m1:
                 report["expanded_context_available"]=history_at_cut
                 if review_dir is not None:report.update(publish(review_dir,reviews))

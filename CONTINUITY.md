@@ -1,5 +1,13 @@
 # NASDAQ Strategy Lab · Continuity
 
+## Fede · 2026-12-17 · NY opening timing
+
+The optional `--opening-crossings` flag in `fede_ninjatrader_capture.py` adds a local diagnostic snapshot at accepted whole-minute closes from 09:31 through 10:00 New York. It uses the first three-bar gap whose final bar starts in [09:30,09:45), including the preceding two minutes. Timestamps are UTC bar availability, with the current receipt clock and prefix digest. A restored prefix may include backfill. Historical crossings in a snapshot are context only. The experimental selection is unconfirmed for B-2026.
+
+Run `python fede_m1_opening_crossings.py LOCAL_MNQ_1M_CSV 2026-10-05 2026-11-25` locally on the start-stamped archive when available. Check incomplete weekdays separately. The ten-session exploratory comparison from Sep 21 to Oct 2 is the initial reference. The [existing geometry summary](reports/fede_historical_geometry_section214_2026-12-10.json) covers a broader population. Filtering NY_AM, 60 seconds and dates after Oct 2 gives 30 sessions and 481 first wick events across all tracked gaps, including pre-open formations. Of these, 258 closed beyond in the same bar, 180 later and 43 lacked a strict close before 11:00. This aggregate cannot validate the first-gap policy.
+
+41 focused tests passed on Linux (opening crossings, spool, preflight, observer store, ObserverTests and M1ObserverReviewTests). Separate synthetic check with seed 1217 matched direct extremum and close comparisons on 3,000 prefixes across 100 paths. Windows deployment, private historical extension, provider evidence and native live capture pending. Research only, zero trade signals.
+
 ## Fede · 2026-12-16 · integration branch
 
 Resume from [the current checkpoint](FEDE_CURRENT_CHECKPOINT.md) and [Issue #1](https://github.com/Marzza01/nasdaq-strategy-lab/issues/1). The [Windows acceptance run](reports/fede_native_acceptance_8e6b710_2026-12-16.json) passed all five groups on [8e6b710](https://github.com/Marzza01/nasdaq-strategy-lab/commit/8e6b710277838a640ceb0e810750f2abcca2de95) in `work/fede-data-integrity-integration`. The original v3 gate ran all 47 modules in sequence with a clean checkout. All 200 distinct tests passed, including five imported tests. The prior 39/47 Linux subset is historical and overlaps this run.
