@@ -1,0 +1,148 @@
+// Experimental first_ny_gap_0930_0945_until_1000_v1. Chart display only.
+using System;
+using NinjaTrader.Data;
+using NinjaTrader.Gui.Tools;
+using NinjaTrader.NinjaScript;
+using NinjaTrader.NinjaScript.DrawingTools;
+
+namespace NinjaTrader.NinjaScript.Indicators
+{
+    public class FedeOpeningWatch : Indicator
+    {
+        private TimeZoneInfo chartZone;
+        private TimeZoneInfo newYork;
+
+        [NinjaScriptProperty]
+        public string ChartTimeZoneId { get; set; }
+
+        protected override void OnStateChange()
+        {
+            if (State == State.SetDefaults)
+            {
+                Name = "FedeOpeningWatch";
+                Description = "Observación experimental de la primera zona de MNQ. Indique la zona horaria de NinjaTrader.";
+                Calculate = Calculate.OnBarClose;
+                IsOverlay = true;
+                IsSuspendedWhileInactive = false;
+                ChartTimeZoneId = "";
+            }
+            else if (State == State.DataLoaded)
+            {
+                chartZone = null;
+                newYork = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
+                if (!String.IsNullOrWhiteSpace(ChartTimeZoneId))
+                {
+                    foreach (TimeZoneInfo zone in TimeZoneInfo.GetSystemTimeZones())
+                        if (zone.Id == ChartTimeZoneId.Trim())
+                            chartZone = zone;
+                }
+            }
+        }
+
+        private void ShowStatus(string text)
+        {
+            Draw.TextFixed(this, "FedeOpeningWatchStatus",
+                "Fede M1 · Observación experimental\n" + text, TextPosition.TopLeft);
+        }
+
+        private static string Label(DateTime? value)
+        {
+            return value.HasValue ? value.Value.ToString("HH:mm") : "—";
+        }
+
+        protected override void OnBarUpdate()
+        {
+            if (BarsInProgress != 0 || (State != State.Historical && State != State.Realtime))
+                return;
+            if (chartZone == null)
+            {
+                ShowStatus("Configure ChartTimeZoneId según la zona horaria de NinjaTrader.");
+                return;
+            }
+            if (Instrument.MasterInstrument.Name != "MNQ" || BarsPeriod.BarsPeriodType != BarsPeriodType.Second
+                || BarsPeriod.Value != 30 || Calculate != Calculate.OnBarClose)
+            {
+                ShowStatus("Se requiere MNQ de 30 segundos con cálculo al cierre.");
+                return;
+            }
+
+            DateTime chartClose = DateTime.SpecifyKind(Time[0], DateTimeKind.Unspecified);
+            if (chartZone.IsInvalidTime(chartClose) || chartZone.IsAmbiguousTime(chartClose))
+            {
+                ShowStatus("Hora de gráfico ambigua o inválida.");
+                return;
+            }
+            DateTime nowNy = TimeZoneInfo.ConvertTime(chartClose, chartZone, newYork);
+            DateTime opening = nowNy.Date.AddHours(9).AddMinutes(30);
+            string header = "Última vela NY " + nowNy.ToString("yyyy-MM-dd HH:mm:ss") + "\n";
+            if (nowNy < opening.AddMinutes(1) || nowNy > opening.AddMinutes(30))
+            {
+                ShowStatus(header + "Ventana de observación de 09:31 a 10:00 NY");
+                return;
+            }
+            if (chartClose.Ticks % TimeSpan.TicksPerMinute != 0)
+            {
+                if (chartClose.Ticks % (30 * TimeSpan.TicksPerSecond) != 0)
+                    ShowStatus(header + "Vela desalineada.");
+                return;
+            }
+
+            // Rebuild from the same 09:28 prefix on each completed minute.
+            int elapsed = (int)(nowNy - opening).TotalMinutes;
+            int required = 2 * (elapsed + 2);
+            if (CurrentBar + 1 < required)
+            {
+                ShowStatus(header + "Faltan velas desde las 09:28 NY.");
+                return;
+            }
+            for (int offset = 0; offset < required; offset++)
+            {
+                if (Time[offset] != chartClose.AddSeconds(-30 * offset))
+                {
+                    ShowStatus(header + "Serie incompleta o duplicada.");
+                    return;
+                }
+            }
+
+            DateTime? formed = null, wick = null, confirmed = null;
+            bool bullish = false;
+            double boundary = 0;
+            for (int minute = 1; minute <= elapsed; minute++)
+            {
+                int offset = 2 * (elapsed - minute);
+                DateTime cut = opening.AddMinutes(minute);
+                double high = Math.Max(High[offset], High[offset + 1]);
+                double low = Math.Min(Low[offset], Low[offset + 1]);
+                if (!formed.HasValue)
+                {
+                    if (minute > 15) break;
+                    double firstHigh = Math.Max(High[offset + 4], High[offset + 5]);
+                    double firstLow = Math.Min(Low[offset + 4], Low[offset + 5]);
+                    if (low > firstHigh || high < firstLow)
+                    {
+                        formed = cut;
+                        bullish = low > firstHigh;
+                        boundary = bullish ? firstHigh : firstLow;
+                    }
+                    continue;
+                }
+                if (!wick.HasValue && (bullish ? low < boundary : high > boundary))
+                    wick = cut;
+                if (bullish ? Close[offset] < boundary : Close[offset] > boundary)
+                {
+                    confirmed = cut;
+                    break;
+                }
+            }
+            string summary = "Zona " + Label(formed) + "    Mecha " + Label(wick)
+                + "    Cierre " + Label(confirmed);
+            if (confirmed.HasValue && wick.HasValue)
+                summary += "\nDiferencia de " + (confirmed.Value - wick.Value).TotalMinutes + " min";
+            else if (!formed.HasValue && elapsed >= 15)
+                summary += "\nSin zona en el intervalo de selección";
+            else if (elapsed == 30)
+                summary += wick.HasValue ? "\nSin cierre al corte" : "\nSin cruce al corte";
+            ShowStatus(header + summary);
+        }
+    }
+}

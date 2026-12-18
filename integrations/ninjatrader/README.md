@@ -30,3 +30,11 @@ Use --expanded-m1 only with --htf-history and normal bounded capture, not --pref
 
 ## Optional compact expanded review output (section 306)
 Add `--review-dir` to normal capture with `--expanded-m1` and `--htf-history`. Supply a pre-existing private local directory separate from repository, spool and capture files; filesystem must support hard links. Full canonical review list is written under its SHA-256 filename, without overwriting existing conflicting files; terminal reports digest, filename and byte count instead of full list. No file for empty reviews. Keep files outside cloud sync and do not distribute market data. Paths alone do not establish privacy/permissions. Earlier stdout modes unchanged. Export is not part of the observer database transaction; publication failure stops capture, and the accepted bar may already be committed. No automatic retry or claim of timely reconstructed output. No power-loss guarantee. Offline tests and benchmark passed; no live throughput certification.
+
+## Separate chart-only prototype
+
+FedeOpeningWatch.cs displays experimental first-gap timing inside NinjaTrader. Use only this indicator source for a display test. The exporter and its offline harness are separate. This study has no file, network, account or order calls. It does not validate provider entitlement, live freshness or entry rules.
+
+Compile in NinjaScript Editor before testing. Use a dated MNQ 30-second chart with complete coverage from 09:28 New York, standard OHLC and OnBarClose. Verify the platform time zone and enter its exact Windows ID in ChartTimeZoneId. Example values are Eastern Standard Time for New York and Central America Standard Time for El Salvador. The default is blank and displays a configuration prompt. Compare the last displayed NY time against the corresponding closed minute. Chart timestamps are close times.
+
+Each whole minute from 09:31 through 10:00 NY, the panel rebuilds the first gap whose final minute opened during 09:30–09:44. Times mark the completed minute of formation, first strict crossing by the high or low and first strict close. A dash indicates an event has yet to be observed. Missing or duplicate bars in the required prefix block the calculation. Check agreement with the Python comparator on synthetic inputs before native use. Native compilation and live verification are pending.

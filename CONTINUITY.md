@@ -1,5 +1,9 @@
 # NASDAQ Strategy Lab · Continuity
 
+## Fede · 2026-12-17 · In-chart opening study
+
+[FedeOpeningWatch](integrations/ninjatrader/FedeOpeningWatch.cs) is an experimental display-only NinjaScript source for a dated MNQ chart. Native compilation and chart behavior remain unverified. A separate Python reproduction of its reverse indexing matched the opening comparator at 3,000 synthetic minute cuts (100 paths, seed 1217). Verify in Windows against the actual chart before relying on the display. Provider authorization for external capture is still unresolved.
+
 ## Fede · 2026-12-17 · NY opening timing
 
 The optional `--opening-crossings` flag in `fede_ninjatrader_capture.py` adds a local diagnostic snapshot at accepted whole-minute closes from 09:31 through 10:00 New York. It uses the first three-bar gap whose final bar starts in [09:30,09:45), including the preceding two minutes. Timestamps are UTC bar availability, with the current receipt clock and prefix digest. A restored prefix may include backfill. Historical crossings in a snapshot are context only. The experimental selection is unconfirmed for B-2026.
