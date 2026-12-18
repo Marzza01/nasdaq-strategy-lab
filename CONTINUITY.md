@@ -1,5 +1,13 @@
 # NASDAQ Strategy Lab · Continuity
 
+## Fede · 2026-12-18 · Opening display and feed comparison
+
+FedeOpeningWatch supports native 1m and aggregated 30s charts with platform time zone detection. Source compiled against the local platform references and was copied to the local Indicators directory. NinjaScript runtime verification on the chart remains pending. An isolated Windows harness with simulated chart methods compared the C# output against the Python reference at 1,440 cuts across 48 actual 1m openings plus 720 cuts across 24 synthetic 30s windows around the DST transition. All matched, including the summary after 10:00. Five missing, repeated or misaligned input checks passed.
+
+Of 678 unequal candles across 1,536 minutes, 653 differed only at open or close. High and low agreed on 1,511 minutes at zero offset, versus 2 and 1 with adjacent-minute offsets. Of 46 paired first zones, 45 matched bounds and direction as well as formation. Among 25 timed strict confirmations, 10 had different closing prices (maximum nine ticks). Shared timing cannot establish price equivalence.
+
+On Nov 9, 09:28–11:00 NY, the archived ticks aggregated to exactly 92 of 92 reference minutes and 44 of 92 platform minutes. All 92 platform highs and lows matched. Seventeen clock offsets between -500 and +500 ms gave at most 49 matches. Right-inclusive buckets yielded 37. Keep original clocks and separate source identities. Cause unresolved. No execution or profitability assessment.
+
 ## Fede · 2026-12-17 · Local MNQ opening comparison
 
 Windows checkout d4e17de passed the 41 focused tests. FedeOpeningWatch.cs compiled against the installed NinjaTrader assemblies in a temporary directory. NinjaScript import and runtime are pending.

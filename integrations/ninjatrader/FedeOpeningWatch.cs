@@ -11,6 +11,8 @@ namespace NinjaTrader.NinjaScript.Indicators
     {
         private TimeZoneInfo chartZone;
         private TimeZoneInfo newYork;
+        private DateTime completedDay;
+        private string completedSummary;
 
         [NinjaScriptProperty]
         public string ChartTimeZoneId { get; set; }
@@ -20,7 +22,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             if (State == State.SetDefaults)
             {
                 Name = "FedeOpeningWatch";
-                Description = "Observación experimental de la primera zona de MNQ. Indique la zona horaria de NinjaTrader.";
+                Description = "Primera zona de MNQ. Deje ChartTimeZoneId vacío para usar la hora de NinjaTrader.";
                 Calculate = Calculate.OnBarClose;
                 IsOverlay = true;
                 IsSuspendedWhileInactive = false;
@@ -28,10 +30,13 @@ namespace NinjaTrader.NinjaScript.Indicators
             }
             else if (State == State.DataLoaded)
             {
-                chartZone = null;
+                completedDay = DateTime.MinValue;
+                completedSummary = null;
+                chartZone = NinjaTrader.Core.Globals.GeneralOptions.TimeZoneInfo;
                 newYork = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
                 if (!String.IsNullOrWhiteSpace(ChartTimeZoneId))
                 {
+                    chartZone = null;
                     foreach (TimeZoneInfo zone in TimeZoneInfo.GetSystemTimeZones())
                         if (zone.Id == ChartTimeZoneId.Trim())
                             chartZone = zone;
@@ -59,10 +64,12 @@ namespace NinjaTrader.NinjaScript.Indicators
                 ShowStatus("Configure ChartTimeZoneId según la zona horaria de NinjaTrader.");
                 return;
             }
-            if (Instrument.MasterInstrument.Name != "MNQ" || BarsPeriod.BarsPeriodType != BarsPeriodType.Second
-                || BarsPeriod.Value != 30 || Calculate != Calculate.OnBarClose)
+            bool minuteBars = BarsPeriod.BarsPeriodType == BarsPeriodType.Minute && BarsPeriod.Value == 1;
+            bool halfMinutes = BarsPeriod.BarsPeriodType == BarsPeriodType.Second && BarsPeriod.Value == 30;
+            if (Instrument.MasterInstrument.Name != "MNQ" || !(minuteBars || halfMinutes)
+                || Calculate != Calculate.OnBarClose)
             {
-                ShowStatus("Se requiere MNQ de 30 segundos con cálculo al cierre.");
+                ShowStatus("Use MNQ de 1 minuto o 30 segundos con cálculo al cierre.");
                 return;
             }
 
@@ -74,22 +81,27 @@ namespace NinjaTrader.NinjaScript.Indicators
             }
             DateTime nowNy = TimeZoneInfo.ConvertTime(chartClose, chartZone, newYork);
             DateTime opening = nowNy.Date.AddHours(9).AddMinutes(30);
-            string header = "Última vela NY " + nowNy.ToString("yyyy-MM-dd HH:mm:ss") + "\n";
+            string header = "Vela NY " + nowNy.ToString("yyyy-MM-dd HH:mm:ss") + "\n";
             if (nowNy < opening.AddMinutes(1) || nowNy > opening.AddMinutes(30))
             {
-                ShowStatus(header + "Ventana de observación de 09:31 a 10:00 NY");
+                if (completedDay == nowNy.Date && nowNy > opening.AddMinutes(30))
+                    ShowStatus(header + "Resumen al corte de las 10:00 NY\n" + completedSummary);
+                else
+                    ShowStatus(header + "Ventana de observación de 09:31 a 10:00 NY");
                 return;
             }
+            completedDay = DateTime.MinValue;
             if (chartClose.Ticks % TimeSpan.TicksPerMinute != 0)
             {
-                if (chartClose.Ticks % (30 * TimeSpan.TicksPerSecond) != 0)
+                if (minuteBars || chartClose.Ticks % (30 * TimeSpan.TicksPerSecond) != 0)
                     ShowStatus(header + "Vela desalineada.");
                 return;
             }
 
             // Rebuild from the same 09:28 prefix on each completed minute.
             int elapsed = (int)(nowNy - opening).TotalMinutes;
-            int required = 2 * (elapsed + 2);
+            int barsPerMinute = minuteBars ? 1 : 2;
+            int required = barsPerMinute * (elapsed + 2);
             if (CurrentBar + 1 < required)
             {
                 ShowStatus(header + "Faltan velas desde las 09:28 NY.");
@@ -97,7 +109,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             }
             for (int offset = 0; offset < required; offset++)
             {
-                if (Time[offset] != chartClose.AddSeconds(-30 * offset))
+                if (Time[offset] != chartClose.AddSeconds(-60 * offset / barsPerMinute))
                 {
                     ShowStatus(header + "Serie incompleta o duplicada.");
                     return;
@@ -109,15 +121,16 @@ namespace NinjaTrader.NinjaScript.Indicators
             double boundary = 0;
             for (int minute = 1; minute <= elapsed; minute++)
             {
-                int offset = 2 * (elapsed - minute);
+                int offset = barsPerMinute * (elapsed - minute);
                 DateTime cut = opening.AddMinutes(minute);
-                double high = Math.Max(High[offset], High[offset + 1]);
-                double low = Math.Min(Low[offset], Low[offset + 1]);
+                double high = minuteBars ? High[offset] : Math.Max(High[offset], High[offset + 1]);
+                double low = minuteBars ? Low[offset] : Math.Min(Low[offset], Low[offset + 1]);
                 if (!formed.HasValue)
                 {
                     if (minute > 15) break;
-                    double firstHigh = Math.Max(High[offset + 4], High[offset + 5]);
-                    double firstLow = Math.Min(Low[offset + 4], Low[offset + 5]);
+                    int first = offset + 2 * barsPerMinute;
+                    double firstHigh = minuteBars ? High[first] : Math.Max(High[first], High[first + 1]);
+                    double firstLow = minuteBars ? Low[first] : Math.Min(Low[first], Low[first + 1]);
                     if (low > firstHigh || high < firstLow)
                     {
                         formed = cut;
@@ -142,6 +155,11 @@ namespace NinjaTrader.NinjaScript.Indicators
                 summary += "\nSin zona en el intervalo de selección";
             else if (elapsed == 30)
                 summary += wick.HasValue ? "\nSin cierre al corte" : "\nSin cruce al corte";
+            if (elapsed == 30)
+            {
+                completedDay = nowNy.Date;
+                completedSummary = summary;
+            }
             ShowStatus(header + summary);
         }
     }
